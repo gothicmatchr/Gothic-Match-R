@@ -14,8 +14,10 @@ const Music=(()=>{
   // Battle themes: [calm, rage] pairs of the same length, synced bar for bar. A battle starts on the enemy's own
   // theme (or a random one); when a track ends the next one plays, cycling through the list.
   // 0: original theme, 1: Varro's theme, 2: Sister Morwen's theme.
+  // ?v=<build> makes phones fetch new audio after each deploy instead of reusing cached files
+  const AV='?v='+((document.querySelector('meta[name=build]')||{}).content||'dev');
   const TRACKS=[['audio/battle_theme.ogg','audio/battle_theme_rage.ogg'],['audio/battle_theme2.ogg','audio/battle_theme2_rage.ogg'],
-    ['audio/battle_theme3.ogg','audio/battle_theme3_rage.ogg']];
+    ['audio/battle_theme3.ogg','audio/battle_theme3_rage.ogg']].map(p=>p.map(u=>u+AV));
   let ti=Math.floor(Math.random()*TRACKS.length);
   const mk=src=>{const a=new Audio(src);a.preload='auto';a.volume=0;a.addEventListener('ended',()=>{if(a===cur)next()});return a};
   const calm=mk(TRACKS[ti][0]),rageEl=mk(TRACKS[ti][1]);
@@ -50,7 +52,7 @@ const Sfx=(()=>{
   // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to an octave
   const SCALE=[0,2,3,5,7,8,11,12];
   let ctx=null,master=null;const buf={},last={};let voices=0;
-  function load(name){const x=new XMLHttpRequest();x.open('GET','audio/sfx/'+name+'.ogg');x.responseType='arraybuffer';
+  function load(name){const x=new XMLHttpRequest();x.open('GET','audio/sfx/'+name+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
     x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>buf[name]=b,()=>{})};x.send()}
   function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     ctx=new AC();master=ctx.createGain();master.gain.value=Vol.sfx;master.connect(ctx.destination);Object.keys(FILES).forEach(load)}

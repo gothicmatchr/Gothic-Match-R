@@ -9,6 +9,9 @@ Jamil tests every build on his phone through GitHub Pages (this repo's `main` br
 published automatically by `.github/workflows/pages.yml`). After every change: commit, push
 to `main`, and tell him the build is live at https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2
 (he refreshes the page on his phone). The original game lives on separately in the `Gothic-Match-R` repo.
+Cache busting: `index.html` loads every script and the stylesheet with `?v=dev` and has `<meta name="build" content="dev">`;
+the Pages workflow replaces `dev` with the commit SHA, and audio.js appends the same `?v=` to music and sound URLs.
+Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cached file for ~10 minutes after a deploy.
 
 ## Standing rules (always apply)
 - **Google Play compliance on everything.** Original IP only (no copied characters, art, music

@@ -8,7 +8,7 @@ const stats=ft=>{const d=ft.slice(1).map((t,i)=>t-ft[i]).sort((a,b)=>a-b),m=d.re
 const dst=fs.mkdtempSync(path.join(os.tmpdir(),'gs_perf_'));
 for(const n of['index.html','js','css','fonts','audio'])fs.cpSync(path.join(ROOT,n),path.join(dst,n),{recursive:true});
 fs.copyFileSync(path.join(__dirname,'perf_hook.js'),path.join(dst,'js','perf_hook.js'));
-const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf8').replace('<script src="js/game.js"></script>','<script src="js/game.js"></script>\n<script src="js/perf_hook.js"></script>'));
+const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf8').replace('<script src="js/game.js?v=dev"></script>','<script src="js/game.js?v=dev"></script>\n<script src="js/perf_hook.js"></script>'));
 (async()=>{const b=await chromium.launch(process.argv[2]?{executablePath:process.argv[2]}:{});
   for(const rate of[1,4,6]){const pg=await b.newPage({viewport:{width:393,height:851},deviceScaleFactor:2.75});
     const cdp=await pg.context().newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate});

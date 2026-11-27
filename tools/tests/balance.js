@@ -5,7 +5,7 @@ const ROOT=path.resolve(__dirname,'..','..'),N=+process.argv[2]||4;
 const dst=fs.mkdtempSync(path.join(os.tmpdir(),'gs_bal_'));
 for(const n of['index.html','js','css','fonts','audio'])fs.cpSync(path.join(ROOT,n),path.join(dst,n),{recursive:true});
 fs.copyFileSync(path.join(__dirname,'balance_bot.js'),path.join(dst,'js','balance_bot.js'));
-const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf8').replace('<script src="js/game.js"></script>','<script src="js/game.js"></script>\n<script src="js/balance_bot.js"></script>'));
+const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf8').replace('<script src="js/game.js?v=dev"></script>','<script src="js/game.js?v=dev"></script>\n<script src="js/balance_bot.js"></script>'));
 (async()=>{const b=await chromium.launch();const rows=[];
   const FOE=process.env.FOE!==undefined?+process.env.FOE:-1;
   for(let fi=0;fi<4;fi++)if(FOE<0||FOE===fi)for(let k=0;k<N;k++){const pg=await b.newPage({viewport:{width:393,height:780}});
