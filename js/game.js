@@ -721,7 +721,7 @@ function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.
   for(let i=0;i<5;i++){ctx.fillStyle=i<chainN?'#ffd166':'rgba(20,10,18,.75)';ctx.fillRect(Math.round(sx+i*(w+gap)),Math.round(y),Math.round(w),Math.max(2,Math.round(cell*.05)))}}
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}
+  if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}
   if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,.3)':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
   if(hl){ctx.fillStyle='rgba(255,77,94,'+Math.min(.35,hl.life*.5)+')';hl.axis==='h'?ctx.fillRect(0,hl.i*cell,size,cell):ctx.fillRect(hl.i*cell,0,cell,size)}
   if(charge&&state==='charging'&&!charge.crush){const rad=burstSize(charge.f);ctx.fillStyle='rgba(255,209,102,.2)';

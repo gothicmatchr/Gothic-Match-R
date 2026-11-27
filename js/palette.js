@@ -17,7 +17,13 @@ const RAMPS={
   skin:['#2a1418','#4a2828','#7a4a3c','#a8735a','#cf9e80','#ecc8aa','#fbe6d2'],
   leather:['#1a100c','#2a1a12','#4a3020','#6e4a30','#9a6a44','#c4945e'],
   rose:['#4a1430','#8a2450','#c8507a','#f0a0bc'],
-  bone:['#6a5e4e','#a89880','#d8ccb4','#f4ecdc']};
+  bone:['#6a5e4e','#a89880','#d8ccb4','#f4ecdc'],
+  // jewel ramps: only the gems use these, so they glow against the muted world
+  sapphire:['#0e1438','#1a2a6e','#2a48a8','#3e6ed0','#6a9ae8','#b0d0f8','#eef6ff'],
+  emerald:['#0a2418','#124a2c','#1e7442','#34a05a','#6cc884','#b8ecc4','#f0fff4'],
+  amethyst:['#1a0a30','#34145e','#5a2894','#8048c4','#ac80e0','#dcc4f8','#fbf4ff'],
+  garnet:['#3a0a1e','#6e1438','#a8245a','#d84a80','#f08ab0','#fcd0e0','#fff4f8']};
 // flat lookup: PAL[i] = {r,g,b,ramp,idx}
-const PAL=[];const RAMPKEYS=Object.keys(RAMPS);
+const JEWELS={sapphire:1,emerald:1,amethyst:1,garnet:1};  // gem-only ramps stay out of PAL, so enemy art never snaps to them
+const PAL=[];const RAMPKEYS=Object.keys(RAMPS).filter(k=>!JEWELS[k]);
 for(const k of RAMPKEYS)RAMPS[k].forEach((h,i)=>{const n=parseInt(h.slice(1),16);PAL.push({r:n>>16,g:(n>>8)&255,b:n&255,ramp:k,idx:i})});

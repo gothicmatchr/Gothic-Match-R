@@ -7,8 +7,8 @@ Target: Google Play (wrap with Capacitor, AAB, target API 36).
 
 Jamil tests every build on his phone through GitHub Pages (this repo's `main` branch is
 published automatically by `.github/workflows/pages.yml`). After every change: commit, push
-to `main`, and tell him the build is live at https://gothicmatchr.github.io/Gothic-Match-R/
-(he refreshes the page on his phone).
+to `main`, and tell him the build is live at https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2
+(he refreshes the page on his phone). The original game lives on separately in the `Gothic-Match-R` repo.
 
 ## Standing rules (always apply)
 - **Google Play compliance on everything.** Original IP only (no copied characters, art, music
@@ -48,10 +48,16 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/Goth
   `backdropV2`: candlelit chapel at the stage's real aspect, window light from `scene.win`, dust motes.
 - Rules for V2 art: one pixel size everywhere (1 art px ≈ 1.6 CSS px); never rotate, scale or skew pixel art with CSS
   (`.art2` overrides in game.css use whole-pixel translate steps); no CSS filters on the enemy.
+- `js/board2.js` (only with `ART2`): 28 px faceted gems keeping the six silhouettes, using gem-only jewel ramps
+  (`sapphire`, `emerald`, `amethyst`, `garnet`, plus `gold` for the coin; these stay out of `PAL` so enemy art never
+  snaps to them); the enemy Diamond is matte obsidian with an oxblood heart; force/slingshot/crush are shaded pixel
+  orbs. Overrides `gemArt`/`gemCanvas` and the `COLORS` used by bursts and dust. `boardTile()` is the carved-stone
+  board with gold studs (drawn by `draw()` in game.js when present). `--frame` is a gold 9-slice frame used by CSS
+  `border-image` on the stage, board, buckets and satchel slots. V2 UI styles are the `.art2` rules at the end of game.css.
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files
-- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, game
+- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, game
   (classic scripts sharing global scope, no modules).
 - `js/config.js` — constants (board size, gem types, timings), and the one-time move of saved data
   from the old `gemslide-*` localStorage keys to `gothicmatchr-*`.

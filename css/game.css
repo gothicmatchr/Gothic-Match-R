@@ -210,3 +210,42 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 #foe.attack .fig{animation:lunge2 .55s steps(1,end)}
 @keyframes lunge2{0%{transform:translateY(-3px)}25%{transform:translateY(-5px)}45%{transform:translateY(10px)}70%{transform:translateY(5px)}100%{transform:none}}
 .art2 #bg{object-fit:cover}
+/* V2 board and UI chrome: gold pixel frame (--frame, drawn in board2.js), palette colours, square pixel edges */
+.art2 .box{border-radius:0;background:#0a080c;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.art2 .box::before,.art2 .stage::before{content:"";position:absolute;pointer-events:none;z-index:3;border:9px solid transparent;border-image:var(--frame) 6 / 9px round;image-rendering:pixelated;box-shadow:none;border-radius:0}
+.art2 .box::before{inset:-4px}.art2 .stage::before{inset:0}
+.art2 .stage,.art2 #c{border-radius:0}
+.art2 .box.locked{box-shadow:0 0 0 3px #9a2a2e}
+.art2 .vbar{border-radius:0;background:#0a080c;box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}
+.art2 .vbar i{border-radius:0}
+.art2 .vbar.me i{background:linear-gradient(90deg,#8cc0aa 0 2px,#4f8a7a 2px 8px,#2f5e55 8px)}
+.art2 .vbar.foe i{background:linear-gradient(90deg,#e07a60 0 2px,#9a2a2e 2px 8px,#6e1a22 8px)}
+.art2 .vbar i.ghost{background:#f4ecdc!important}
+.art2 .vbar::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;bottom:-6px;pointer-events:none;
+  background:linear-gradient(#e8d08a 0 1px,#a07a32 1px 4px,#3a2a10 4px 6px) top/100% 6px no-repeat,linear-gradient(#3a2a10 0 2px,#a07a32 2px 5px,#6b4e1e 5px 6px) bottom/100% 6px no-repeat}
+.art2 .g{background:linear-gradient(#2c2533,#1f1a24 55%,#141018);border-radius:0;border:7px solid transparent;border-image:var(--frame) 6 / 7px round;image-rendering:pixelated;box-shadow:0 3px 6px rgba(0,0,0,.6);padding:3px 3px 4px}
+.art2 .g::before{display:none}
+.art2 .g img,.art2 .chips img,.art2 .pw img{image-rendering:pixelated}
+.art2 .g .bar{border-radius:0;background:#0a080c;box-shadow:inset 0 0 0 1px #2c2533}
+.art2 .g .bar i{border-radius:0;background:linear-gradient(#e8d08a 0 1px,#c9a24a 1px 4px,#a07a32 4px)}
+.art2 .g.full{background:linear-gradient(#6e1a22,#4a1018 55%,#2a0a10);box-shadow:0 0 12px rgba(201,162,74,.55)}
+.art2 .g.full::after{border-radius:0;box-shadow:0 0 0 2px #e8d08a,0 0 18px rgba(232,208,138,.8);inset:-7px}
+.art2 .g.full .bar i{background:linear-gradient(#fff2c4 0 1px,#e8d08a 1px 4px,#c9a24a 4px)}
+.art2 .segs i{border-radius:0;background:#0a080c;box-shadow:inset 0 0 0 1px #2c2533}
+.art2 .segs i b{background:linear-gradient(#eceef2 0 1px,#9aa2ae 1px 5px,#6e7684 5px)}
+.art2 .segs i.cur{box-shadow:0 0 0 1px #0a080c,0 0 0 2px #c9a24a}
+.art2 .bar,.art2 .bar i{border-radius:0}
+.art2 .slot{border-radius:0;background:#141018;box-shadow:none;border:6px solid transparent;border-image:var(--frame) 6 / 6px round;image-rendering:pixelated}
+.art2 .shopbtn{border-radius:0;background:linear-gradient(#fff2c4 0 2px,#e8d08a 2px 6px,#c9a24a 6px 70%,#a07a32 70%);box-shadow:0 0 0 1px #3a2a10,0 3px 0 #3a2a10;color:#2a1c0a}
+.art2 button.btn{border-radius:0;background:linear-gradient(#fff2c4 0 2px,#e8d08a 2px 6px,#c9a24a 6px 65%,#a07a32 65%);color:#2a1c0a;box-shadow:0 0 0 2px #3a2a10,0 4px 0 2px #3a2a10}
+.art2 button.btn.alt{background:linear-gradient(#cdb4ec 0 2px,#9a72c4 2px 65%,#5e3a8a 65%);color:#140a20}
+.art2 button.btn.red{background:linear-gradient(#e07a60 0 2px,#9a2a2e 2px 65%,#6e1a22 65%);color:#fbe6d2}
+.art2 button.btn:active{transform:translateY(2px);box-shadow:0 0 0 2px #3a2a10,0 2px 0 2px #3a2a10}
+.art2 .over{border-radius:0;background:rgba(20,16,24,.94);box-shadow:inset 0 0 0 1px #6b4e1e}
+.art2 .over h3{color:#e8d08a}
+.art2 .mult,.art2 .choose,.art2 .turns,.art2 .pop,.art2 .ward,.art2 .volpanel{border-radius:0}
+.art2 .mult{background:rgba(20,16,24,.92);box-shadow:inset 0 0 0 1px #c9a24a;color:#e8d08a}.art2 .mult.foe{box-shadow:inset 0 0 0 1px #9a2a2e;color:#e07a60}
+.art2 .coin::before{border-radius:0;width:8px;height:8px;background:linear-gradient(#fff2c4 0 2px,#c9a24a 2px 6px,#6b4e1e 6px)}
+.art2 body,.art2{background:#0a080c}
+.art2 body{background:radial-gradient(120% 70% at 50% 0%,#1f1a24 0%,#0a080c 65%)}
+.art2 .box.locked::after{border-radius:0;background:#4a1018;color:#fbe6d2;box-shadow:0 0 0 1px #0a080c,0 0 0 2px #9a2a2e,0 0 0 3px #0a080c,0 2px 8px rgba(0,0,0,.5)}
