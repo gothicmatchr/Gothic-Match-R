@@ -178,40 +178,44 @@ const FACES={Varro:{o:[74,29],
       P(X(7),20,sk(2));P(X(8),20,C_('bone',2));P(X(9),20,hr(3));P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1));P(X(12),20,sk(2))}
     P(13,22,sk(3));P(18,22,sk(2));
     for(let x=11;x<=20;x++)P(x,33,C_('oxblood',1));for(let x=12;x<=19;x++)P(x,34,x===14||x===17?C_('bone',1):C_('bone',2));for(let x=13;x<=18;x++)P(x,35,C_('oxblood',0))}}};
-// Sister Morwen: moon-pale skin with cool violet shadows, thin high-arched brows, green almond eyes with heavy lashes,
-// dark berry lips. fn: serene and knowing (a faint one-sided smile), ff: wide-eyed shock, fa: a cold, cruel smile.
-FACES.Morwen={o:[74,29],
-  base(P){const k=i=>C_('pale',i);
-    for(let x=6;x<=13;x++)P(x,18,k(4));for(let x=18;x<=25;x++)P(x,18,k(3));                 // soft eye sockets
-    for(let x=8;x<=11;x++)P(x,21,k(4));for(let x=20;x<=23;x++)P(x,21,k(3));
-    for(let y=21;y<=26;y++)P(14,y,k(6));for(let y=23;y<=27;y++)P(17,y,k(4));                  // a fine, straight nose
-    P(14,28,k(5));P(15,28,k(5));P(16,28,k(5));P(17,28,k(4));P(14,29,k(3));P(17,29,k(3));P(15,30,k(4));P(16,30,k(4));
-    for(const[x,y]of[[4,22],[5,22],[4,23],[5,23],[6,23],[5,24]])P(x,y,k(6));                 // high cheekbone catching the candle
-    for(let y=24;y<=30;y++)for(let x=24;x<=27;x++)if(x-24<=(y-23)*.7)P(x,y,k(3));               // hollow under the far cheek
-    for(let x=14;x<=17;x++)P(x,40,k(4))},                                                       // soft shadow under the lip
-  fn(P){const v=i=>C_('violet',i),k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i);
-    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
-      [[6,17],[7,16],[8,15],[9,15],[10,15],[11,15],[12,16],[13,16]].forEach(([x,y])=>P(X(x),y,v(1)));   // thin arched brow
-      for(let x=7;x<=13;x++)P(X(x),18,v(0));P(X(6),18,v(0));P(X(5),17,v(0));                         // lash line with an outer flick
-      P(X(7),19,k(4));P(X(8),19,C_('bone',3));P(X(9),19,g(3));P(X(10),19,C_('obsidian',0));P(X(11),19,g(2));P(X(12),19,C_('bone',2));P(X(13),19,k(4));
-      for(let x=9;x<=11;x++)P(X(x),20,k(3));P(X(9),20,g(2))}
-    for(let x=14;x<=17;x++)P(x,33,r(0));P(13,34,r(0));for(let x=14;x<=17;x++)P(x,34,r(1));P(18,34,r(0));P(19,33,r(0));  // berry lips, one corner lifted
-    for(let x=14;x<=17;x++)P(x,35,r(2));P(15,35,r(3))},
-  ff(P){const v=i=>C_('violet',i),k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i);
-    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
-      [[6,15],[7,15],[8,14],[9,14],[10,13],[11,13],[12,13],[13,14]].forEach(([x,y])=>P(X(x),y,v(1)));   // brows thrown up, pinched inward
-      for(let x=7;x<=13;x++)P(X(x),17,v(0));P(X(6),17,v(0));
-      for(let x=7;x<=12;x++){P(X(x),18,C_('bone',3));P(X(x),19,C_('bone',3))}P(X(13),18,k(4));P(X(13),19,k(4));
-      P(X(9),18,g(3));P(X(10),18,g(3));P(X(9),19,g(2));P(X(10),19,C_('obsidian',0));for(let x=8;x<=12;x++)P(X(x),20,k(3))}
-    for(let x=14;x<=17;x++)P(x,33,r(1));for(let x=13;x<=18;x++){P(x,34,C_('oxblood',0));P(x,35,C_('oxblood',0))}for(let x=14;x<=17;x++)P(x,36,r(2))},
-  fa(P){const v=i=>C_('violet',i),k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i);
-    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
-      [[6,14],[7,14],[8,14],[9,15],[10,15],[11,16],[12,16],[13,17]].forEach(([x,y])=>P(X(x),y,v(1)));   // brows sharpened down: a cold glare
-      for(let x=7;x<=13;x++)P(X(x),18,v(0));P(X(6),17,v(0));P(X(5),17,v(0));
-      P(X(8),19,C_('bone',2));P(X(9),19,g(4));P(X(10),19,C_('obsidian',0));P(X(11),19,g(3));P(X(12),19,k(3));P(X(7),19,k(3));
-      for(let x=8;x<=12;x++)P(X(x),20,k(2))}                                                              // narrowed lower lid
-    P(11,32,r(0));P(20,32,r(0));for(let x=12;x<=19;x++)P(x,33,r(0));for(let x=13;x<=18;x++)P(x,34,x===15||x===16?C_('bone',3):C_('bone',2));  // a thin, cruel smile
-    for(let x=13;x<=18;x++)P(x,35,r(1));P(15,35,r(2))}};
+// Sister Morwen: a narrow oval face (art.js gives fem enemies their own face shape), moon-pale skin modelled by the
+// candle on the left (lit cheekbone, the far side rounding into cool violet shadow, a shadow under the jaw), almond eyes
+// two pixels tall (whites, green iris, pupil, lashes, lid crease), a short nose drawn by its shadow side and nostrils,
+// full berry lips. Proportions: eyes at mid-head, nose tip halfway to the chin, mouth a third of the way below it.
+// fn: serene and knowing (one corner lifted), ff: wide-eyed shock, fa: a cold, cruel smile.
+{const k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0);
+ const eye=(P,X,o)=>{o=o||{};const top=o.top??19;  // one eye; X mirrors the columns; o: wide / narrow / lookAt
+   if(!o.narrow)for(let x=8;x<=11;x++)P(X(x),top-1,k(4));                      // lid crease
+   for(let x=7;x<=12;x++)P(X(x),top,v(0));P(X(6),top-1,v(0));                    // lashes, with an outer flick
+   const rows=o.wide?[top+1,top+2,top+3]:o.narrow?[top+1]:[top+1,top+2];
+   for(const y of rows){P(X(7),y,y===rows[0]?W(2):k(4));P(X(8),y,W(3));P(X(11),y,W(2));P(X(12),y,k(4))}
+   const ir=o.narrow?[top+1]:o.wide?[top+1,top+2]:rows;
+   P(X(9),ir[0],g(4));P(X(10),ir[0],K);if(ir[1]){P(X(9),ir[1],g(3));P(X(10),ir[1],g(2))}  // iris with pupil and a glint
+   for(let x=8;x<=11;x++)P(X(x),rows[rows.length-1]+1,k(3))};                     // lower lid
+ const brow=(P,X,pts)=>pts.forEach(([x,y])=>P(X(x),y,v(1)));
+ FACES.Morwen={o:[74,29],
+  base(P,S){// her head lit as an oval by the candle (upper left, from the front): light and shadow curve round the face.
+    // Skin outside the oval below the jaw is her neck, in the jaw's shadow, so the chin stands clear of it.
+    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=(x+.5-16)/12.6,dy=(y+.5-23.5)/21.5,rr=dx*dx+dy*dy;
+      if(rr>1){if(y>=34)S(x,y,k(y<=47?2:3));continue}
+      const nz=Math.sqrt(1-rr),l=-.52*dx-.3*dy+.8*nz;let t=l>.9?6:l>.6?5:l>.34?4:3;
+      if(y<=8)t=Math.min(t,4);                                                          // the helm's brim shades her brow
+      S(x,y,k(t))}
+    for(let x=8;x<=11;x++)S(x,24,k(4));for(let x=20;x<=23;x++)S(x,24,k(3));           // soft shadow beneath the eyes
+    // nose: a light bridge, its shadow side, the tip and nostrils
+    P(14,23,k(6));P(14,24,k(6));P(14,25,k(6));P(17,25,k(4));P(17,26,k(4));P(17,27,k(3));
+    P(15,28,k(6));P(16,28,k(5));P(13,29,k(4));P(14,29,k(3));P(17,29,k(3));P(18,29,k(4));P(15,30,k(4));P(16,30,k(4));
+    P(15,31,k(5))},                                                                      // philtrum
+  fn(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;brow(P,X,[[6,17],[7,16],[8,16],[9,15],[10,15],[11,15],[12,16],[13,16]]);eye(P,X)}
+    P(13,32,r(0));for(let x=14;x<=17;x++)P(x,32,r(1));P(18,32,r(0));                  // upper lip
+    for(let x=12;x<=19;x++)P(x,33,r(0));P(20,32,r(0));                                 // mouth line, one corner lifted
+    for(let x=13;x<=18;x++)P(x,34,r(2));P(14,34,r(3));for(let x=14;x<=17;x++)P(x,35,k(4))},
+  ff(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;brow(P,X,[[6,16],[7,15],[8,15],[9,14],[10,14],[11,13],[12,13],[13,14]]);eye(P,X,{wide:1,top:18})}
+    for(let x=14;x<=17;x++)P(x,32,r(1));for(let x=13;x<=18;x++){P(x,33,C_('oxblood',0));P(x,34,C_('oxblood',0))}
+    for(let x=14;x<=17;x++){P(x,35,r(2));P(x,36,k(4))}},
+  fa(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;brow(P,X,[[6,15],[7,15],[8,15],[9,16],[10,16],[11,17],[12,17],[13,18]]);eye(P,X,{narrow:1,top:19})}
+    P(11,31,r(0));P(20,31,r(0));for(let x=12;x<=19;x++)P(x,32,r(0));                    // a thin smile, corners drawn up
+    for(let x=13;x<=18;x++)P(x,33,x===15||x===16?W(3):W(2));for(let x=13;x<=18;x++)P(x,34,r(1));P(15,34,r(2))}}}
 // Captain Oren: a weathered veteran. Steady grey-blue eyes under heavy grey brows, crow's feet, a once-broken nose,
 // grey stubble on a square jaw, and an old scar cut down through the right brow and cheek.
 // fn: stern and level, ff: alarmed, mouth open mid-shout ("Hold the line!"), fa: teeth gritted, brows driven down.

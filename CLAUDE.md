@@ -49,6 +49,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   canvases stay in the DOM but invisible, so hit tests (`pixHit`, `armourSpot`) and `Scars` work unchanged.
   `FACES` holds hand-placed pixel faces (base + `fn`/`ff`/`fa`), used when an enemy has `pxFace:1` (Varro, Morwen, Oren). In a face's
   `base(P,S)`, `S` paints only over skin already there (stubble, scars), so detail never spills onto hair or armour.
+  Fem enemies get their own narrower oval face path in art.js (softer, rounder chin; no ears, the hair covers them).
+  Morwen's face is lit as an oval (a sphere-like normal per pixel against the candle's direction, quantised to the
+  `pale` ramp) so light and shadow curve round it; skin outside the oval below the jaw is neck in shadow. Her eyes are
+  two pixels tall with whites, iris, pupil, lashes and lid crease; nose drawn by its shadow side; proportions follow
+  eyes at mid-head, nose tip halfway to the chin, mouth a third below. Jamil found the first version mask-like.
   Per-enemy palettes: `FOES[].ramps` limits which ramps that enemy's layers (and its lackey/familiar) snap to; ramps in
   `ENEMY_ONLY` (palette.js: `pale` cool skin, `vsteel` violet-blued plate, `osteel` Oren's olive-blackened plate) are used only by enemies that list them, so
   e.g. Varro's steel never drifts purple. Morwen uses `pale` + `vsteel` (her plate used to snap to grey steel).
