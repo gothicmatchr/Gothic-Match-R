@@ -266,6 +266,32 @@ FACES.Oren={o:[74,29],
     for(let x=11;x<=20;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,(x%2)?C_('bone',2):C_('bone',1));for(let x=11;x<=20;x++)P(x,35,k(1))}};  // gritted teeth
 // P(x,y,col) paints a pixel; S(x,y,col) paints only over skin already there (for stubble, freckles, scars on the face)
 const SKIN=new Set([...RAMPS.skin,...RAMPS.pale].map(h=>parseInt(h.slice(1),16)));
+// ?face=anime: an anime-style Morwen to compare with (preview only). Big eyes (4 px tall: lash line, irises shading
+// from dark to a glow, pupil, white highlight), thin short brows, a tiny nose, a small mouth, flat two-tone cel shading
+// with hard shadow shapes, a touch of blush.
+if(/face=anime/.test(location.search)){const k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0);
+  const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,top=o.top??18,h=o.h??4;
+    for(let x=6;x<=12;x++)P(X(x),top,v(0));P(X(5),top-1,v(0));P(X(6),top-1,v(0));             // heavy upper lash, outer flick
+    for(let y=top+1;y<=top+h;y++){P(X(7),y,W(3));P(X(12),y,W(2))}
+    const tones=[g(1),g(2),g(3),g(4)];for(let j=0;j<h;j++)for(let x=8;x<=11;x++)P(X(x),top+1+j,tones[Math.min(3,Math.round(j*3/(h-1||1)))]);
+    if(h>=2){P(X(9),top+2,K);P(X(10),top+2,K);if(h>=3){P(X(9),top+3,K);P(X(10),top+3,g(2))}}  // pupil
+    P(s>0?8:20,top+1,W(3));P(s>0?9:21,top+1,W(3));if(h>=4)P(s>0?11:23,top+h,W(3));          // highlights on the same side in both eyes
+    for(let x=8;x<=11;x++)P(X(x),top+h+1,k(3))};                                             // thin lower lash
+  FACES.Morwen={o:[74,29],
+    base(P,S){const hw=y=>y<23?12.5:y<28.6?12.5-(y-23)*.3:y<40.3?10.8-(y-28.6)*.69:Math.max(0,2.7-(y-40.3)*1.6);
+      for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y);
+        if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?3:4));continue}                               // neck: one hard shadow tone
+        let t=5;if(dx>h-3.5&&y>=14)t=4;if(y>=33&&dx>h-4.5)t=4;if(y<=8)t=4;                      // cel shadow down the far side
+        S(x,y,k(t))}
+      P(17,28,k(4));P(16,29,k(3));                                                                // a tiny nose
+      for(const[x,y]of[[5,27],[6,27],[7,26],[24,26],[25,27],[26,27]])S(x,y,r(3))},              // blush
+    fn(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[7,15],[8,14],[9,14],[10,14],[11,15]].forEach(([x,y])=>P(X(x),y,v(1)));eye(P,s)}
+      for(let x=14;x<=17;x++)P(x,33,r(1));P(18,32,r(1));P(15,34,r(3))},                          // small mouth, one corner up
+    ff(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[7,14],[8,13],[9,13],[10,13],[11,14]].forEach(([x,y])=>P(X(x),y,v(1)));eye(P,s,{top:17,h:5})}
+      for(let x=14;x<=17;x++){P(x,32,r(1));P(x,35,r(2))}P(14,33,K);P(14,34,K);for(let x=15;x<=16;x++){P(x,33,C_('oxblood',0));P(x,34,C_('oxblood',1))}P(17,33,K);P(17,34,K)},
+    fa(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17]].forEach(([x,y])=>P(X(x),y,v(1)));eye(P,s,{top:19,h:2})}
+      for(let x=13;x<=18;x++)P(x,33,r(1));P(12,32,r(1));P(19,32,r(1));P(17,34,W(3))}};            // a sly smile with a little fang
+}
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
   const at=(px,py)=>{const X=o[0]+px,Y=o[1]+py;return X<0||Y<0||X>=c.width||Y>=c.height?-1:(Y*c.width+X)*4};
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
