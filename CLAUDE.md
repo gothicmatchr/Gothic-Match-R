@@ -82,6 +82,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `battle_theme3*.ogg` (Sister Morwen's theme, 140 BPM, 96 bars ≈ 2:45, softer and atmospheric).
   A battle starts on the enemy's `theme` (index into `TRACKS` in audio.js; random if none); when a track
   ends the next one plays, cycling through the list, staying on rage versions while raging. `sfx/*.ogg`.
+  The Sound panel (♪) shows the current track and has a Next button (`Music.next`, names in `NAMES` in audio.js).
 - `tools/music/` — MIDI sources and Python generators for all audio (see below).
 - `tools/tests/` — headless Playwright stress bot and performance test (see below).
 

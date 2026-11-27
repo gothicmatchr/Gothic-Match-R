@@ -43,8 +43,9 @@ const Music=(()=>{
   // switch theme: both versions change together and start from the top. keepRage: stay on the rage version
   function setTrack(i,keepRage){if(i===ti&&!keepRage)return;ti=i;const was=on()&&(!cur.paused||keepRage);clearInterval(fading);fading=null;stop();
     calm.src=TRACKS[i][0];rageEl.src=TRACKS[i][1];if(!keepRage)raging=false;mixT=raging?1:0;cur=raging?rageEl:calm;apply();if(was)play()}
-  function next(){setTrack((ti+1)%TRACKS.length,true)}
-  return{play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return TRACKS.length},get track(){return ti},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
+  const NAMES=['Requiem',"Varro's theme","Morwen's theme"];
+  function next(){setTrack((ti+1)%TRACKS.length,true);document.dispatchEvent(new Event('trackchange'))}
+  return{play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
 })();
 
 const Sfx=(()=>{
@@ -102,6 +103,10 @@ const Sfx=(()=>{
   document.addEventListener('pointerdown',e=>{if(panel&&!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)open(false)});
   const close=document.getElementById('volClose');if(close)close.addEventListener('click',()=>open(false));
   if(bgmIn)bgmIn.addEventListener('input',()=>{Vol.bgm=bgmIn.value/100;Music.apply();Music.play();show()});
+  // skip to the next theme (the playlist then carries on cycling from there; stays on the rage version while raging)
+  const nt=document.getElementById('nextTrack'),tn=document.getElementById('trackName'),showTrack=()=>{if(tn)tn.textContent=Music.name};
+  if(nt)nt.addEventListener('click',()=>{Music.next();showTrack()});document.addEventListener('trackchange',showTrack);showTrack();
+  setInterval(showTrack,1000);  // battle starts change the track too
   if(sfxIn){sfxIn.addEventListener('input',()=>{Vol.sfx=sfxIn.value/100;Sfx.setVol(Vol.sfx);show()});
     sfxIn.addEventListener('change',()=>Sfx.match(4))}  // preview the effects level when the slider is let go
   show();
