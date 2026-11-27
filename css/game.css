@@ -347,3 +347,5 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .box.drop #c{animation:slab .5s cubic-bezier(.55,0,.95,.45) both}
 @keyframes slab{from{transform:translateY(-135%)}to{transform:none}}
 .art2 .over.prelude-on{background:var(--parch) 0 0/179.2px 179.2px}
+/* broken armour no longer slides off: smash() in game.js throws it off in chunks */
+#foe .arm.off{transition:none;transform:none;opacity:0}

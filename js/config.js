@@ -19,14 +19,18 @@ const ITEMS={draught:{n:'Healing draught',p:70,d:'Restores 35 HP'},glass:{n:'Hou
 const SATCHEL=3,EMERGENCY_MULT=2,DRAUGHT_HP=35;
 // Crush gem: made by every 2nd perfect force hit in a row; cuts the current armour piece by this share of its
 // total (perfect release / outside the band / overshoot). Its ring charges at force-chain stage CRUSH_STAGE speed.
-const CRUSH_CUT={perfect:.5,weak:.25,fizzle:.1},CRUSH_STAGE=3;
+const CRUSH_CUT={perfect:1,weak:.6,fizzle:.25},CRUSH_STAGE=3;  // a perfect Crush knocks the piece clean off
+// Gem matches hit the current armour piece as well as HP: each gem deals DMG x ARMOUR_HIT to it (x chain multiplier),
+// x1.5 if it is the piece's weakness, x0.5 if resisted. Coin gems hit armour too (they still do no HP damage).
+// Overflow carries on to the next piece. Plus (heal) and enemy diamond gems never hit armour.
+const ARMOUR_HIT=.4;
 // Crush aim (golf style): hold the Crush gem and a marker sweeps across a meter while you hold; let go to stop it.
 // CRUSH_SWEEP = seconds for one pass, CRUSH_ZONE = width of the gold zone (share of the meter), CRUSH_NEAR = the band
 // either side of it that still counts as a weak blow. Anywhere else is a glancing blow (CRUSH_CUT.fizzle).
 const CRUSH_SWEEP=.75,CRUSH_ZONE=.14,CRUSH_NEAR=.12;
-// Enemy HP damage shows as strikes on his body and armour: one strike per STRIKE_HP (a basic 3-gem match = 7.5 = one
-// strike; big cascades of 40-70 damage = 5-9 strikes), at most STRIKE_MAX, STRIKE_GAP seconds apart.
-const STRIKE_HP=7.5,STRIKE_MAX=10,STRIKE_GAP=.07;
+// Damage to the enemy (HP + armour) shows as strikes on his body and armour: one strike per STRIKE_HP (a basic 3-gem
+// match ~10 = one strike; big cascades ~60-100 = 6-10), at most STRIKE_MAX, STRIKE_GAP seconds apart.
+const STRIKE_HP=10,STRIKE_MAX=10,STRIKE_GAP=.07;
 // Matching this many different kinds of gem in one move makes it a free move (the enemy's counter doesn't go down).
 // 2 made fights ~30% easier in balance runs; 3 keeps it a rarer reward.
 const FREE_KINDS=3;

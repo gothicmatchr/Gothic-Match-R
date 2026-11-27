@@ -52,13 +52,34 @@ const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0?4:i};
 function chips(){const p=piece(),a=foe.arm[p];
   $('segs').innerHTML=armDur.map((d,i)=>'<i class="'+(i===p?'cur':'')+'"><b style="width:'+(d/foe.arm[i][2]*100)+'%"></b></i>').join('');
   $('chips').innerHTML=a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
+let lastDur=[];
+/* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
+   crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
+let debris=[];
+function smash(el,p){const r=el.getBoundingClientRect(),W=el.width,H=el.height,sx=r.width/W,sy=r.height/H,d=el.getContext('2d').getImageData(0,0,W,H).data;
+  let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<x0)return;const cx=r.left+(x0+x1)/2*sx,cy=r.top+(y0+y1)/2*sy,cols=p===0?6:4,rows=p===0?2:3,cw=(x1-x0+1)/cols,ch=(y1-y0+1)/rows;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const ax=Math.floor(x0+i*cw),ay=Math.floor(y0+j*ch),aw=Math.ceil(cw),ah=Math.ceil(ch);
+    let any=false;for(let y=ay;y<ay+ah&&!any;y+=2)for(let x=ax;x<ax+aw;x+=2)if(d[(y*W+x)*4+3]){any=true;break}if(!any)continue;
+    const c=document.createElement('canvas');c.width=aw;c.height=ah;c.getContext('2d').drawImage(el,ax,ay,aw,ah,0,0,aw,ah);
+    const px=r.left+(ax+aw/2)*sx,py=r.top+(ay+ah/2)*sy,dx=px-cx,dy=py-cy,L=Math.hypot(dx,dy)||1,v=cell*(3+Math.random()*3);
+    if(debris.length<60)debris.push({c,x:px,y:py,w:aw*sx,h:ah*sy,vx:dx/L*v*.8+(Math.random()-.5)*cell*2,vy:dy/L*v*.5-cell*(4+Math.random()*3),r:0,vr:(Math.random()-.5)*10,t:0})}
+  burstFx(cx,cy,['#eceef2','#c4cad2','#9aa2ae','#e8d08a','#ffffff'],22,cell*5);rings.push({x:cx,y:cy,t:0});
+  Sfx.crush(true);shake();buzz([60,30,140]);hitStop=Math.max(hitStop,.06)}
+function debrisTick(dt){for(const b of debris){b.t+=dt;b.vy+=cell*22*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.vr*dt}debris=debris.filter(b=>b.t<1.1&&b.y<innerHeight+80)}
+function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothingEnabled=false;
+  for(const b of debris){fctx.save();fctx.globalAlpha=Math.min(1,(1.1-b.t)*3);
+    if(px){fctx.drawImage(b.c,Math.round(b.x-b.w/2),Math.round(b.y-b.h/2),b.w,b.h)}  // pixel art never rotates: chunks tumble without spinning
+    else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
+    fctx.restore()}}
 function renderFoe(){
   $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.lackey||foe.familiar?'Summon':'Power';
   {const pct=foeHp/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',foeHp,'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,foe.cap);$('pwBar').style.width=Math.min(100,power/foe.cap*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=foe.cap);$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>EVERY);
-  $('foe').querySelectorAll('.arm').forEach(g=>g.classList.toggle('off',armDur[g.dataset.p]<=0));chips();
+  $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;if(off&&!g.classList.contains('off')&&lastDur[p]>0)smash(g,p);g.classList.toggle('off',off)});
+  lastDur=armDur.slice();chips();
 }
 const lastV={};
 function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key]=v;return}const el=$(id),cls=v<lastV[key]?'dmg':'heal';lastV[key]=v;
@@ -153,7 +174,14 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens){mult=mult||1;
   const healer=false;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
   if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
-  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm);if(dm>=15)Scars.skin(dm>=27?2:1);const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')}
+  let ad=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x1.5, resisted x0.5)
+    for(const g of gs){if(!ATK.includes(g.t))continue;const pc=foe.arm[ap],m=pc[0]===g.t?1.5:pc[1]===g.t?.5:1;ad+=DMG*ARMOUR_HIT*mult*cm*m}
+    ad=Math.round(ad);let left=ad,p=ap;const broke=[];while(left>0&&p<4){const d=Math.min(left,armDur[p]);armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);p++}}
+    if(ad>=10)Scars.armour(ap,ad>=24);
+    if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken!</span>');say('armour',true)}
+    if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
+  if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
+  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1);const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')}
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.name.split(' ')[0]+' recovers +'+h+'</span>','foe')}
@@ -406,7 +434,7 @@ window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);
 function battle(opt){
   Music.setTrack(FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count));
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;turns=EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;freeMove=false;aim=null;strikes=[];$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   if(pre)prelude();
@@ -624,7 +652,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);for(const p of fxp){p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length)strikeTick(dt)}
+function fxTick(dt){for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);for(const p of fxp){p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length)strikeTick(dt);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, crimson torn edges, tapered ends)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -640,7 +668,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#c8283e':'#3a0c14',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
+  const any=debris.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -660,6 +688,7 @@ function drawFx(){
     fctx.globalAlpha=Math.min(1,(1-k)*3)*.9;const z=cell*.5;fctx.drawImage(halo('#c89aff'),x-z/2,y-z/2,z,z);fctx.fillStyle='#f4e8ff';fctx.fillRect(Math.round(x-1.5),Math.round(y-1.5),3,3);fctx.globalAlpha=1}
   for(const sl of slashes)drawShred(sl);
   for(const s of strikes)drawStrike(s);
+  if(debris.length)drawDebris();
   for(const v of slivers){fctx.save();fctx.globalAlpha=Math.min(1,v.life*3);fctx.translate(v.x,v.y);fctx.rotate(v.r);fctx.fillStyle=v.c;fctx.beginPath();fctx.moveTo(-v.l/2,0);fctx.lineTo(v.l/2,-v.h);fctx.lineTo(v.l/3,v.h);fctx.closePath();fctx.fill();fctx.restore()}
   for(const p of dust){if(p.delay>0)continue;fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1;
   if(arrow){const ang=Math.atan2(arrow.ty-arrow.sy,arrow.tx-arrow.sx);fctx.save();fctx.translate(arrow.x,arrow.y);fctx.rotate(ang);
@@ -690,9 +719,10 @@ function drawAim(){const a=aim;if(!a)return;const u=cell/30,W=cell*6,H=cell*.62,
   S(mx-u,y0-u,2*u,H+2*u,'#0a080c');S(mx-u*.5,y0,u,H,done&&k==='perfect'?'#fff2c4':'#c4cad2');S(mx-4*u,y0-3*u,8*u,3*u,'#0a080c');S(mx-3*u,y0-2.5*u,6*u,2*u,'#9aa2ae');S(mx-3*u,y0-2.5*u,6*u,u*.7,'#eceef2')}
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
-function strikeFx(d){const base=$('foe').querySelector('.basec');if(!base||!d)return;const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
-  const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off'));
-  for(let i=0;i<n;i++){let x=0,y=0;for(let k=0;k<30;k++){x=r.left+r.width*(.15+Math.random()*.7);y=r.top+r.height*(.1+Math.random()*.75);if(pixHit(base,x,y))break}
+function strikeFx(d,p){const base=$('foe').querySelector('.basec');if(!base||!d)return;const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
+  const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
+  for(let i=0;i<n;i++){let x=0,y=0;const onArm=tp&&!tp.classList.contains('off')&&Math.random()<.8,el=onArm?tp:base,R=onArm?tp.getBoundingClientRect():r;
+    for(let k=0;k<40;k++){x=R.left+R.width*(onArm?Math.random():.15+Math.random()*.7);y=R.top+R.height*(onArm?Math.random():.1+Math.random()*.75);if(pixHit(el,x,y))break}
     const arm=arms.some(el=>pixHit(el,x,y)),dir=Math.random()<.5?-1:1;
     strikes.push({x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)})}}
 function strikeTick(dt){for(const s of strikes){s.t+=dt;if(s.t>=0&&!s.fired){s.fired=1;

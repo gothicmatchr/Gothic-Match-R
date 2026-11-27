@@ -108,7 +108,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')?'a':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0].join(',');
   const anim=falling||tg||this.flash>0;if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
-  const piece=p=>{const a=this.arm[p];if(!a)return;let dy=0;if(this.falls[p]){const t=(now-this.falls[p])/1000;if(t>.75)return;dy=Math.round(140*t*t);x.globalAlpha=Math.max(0,1-t/.75)}
+  const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}};
   x.drawImage(this.base,OX,OY);

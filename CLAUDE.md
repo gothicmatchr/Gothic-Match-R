@@ -90,9 +90,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - Gems: Diamond (enemy gem, dark matte purple), Shield (blue), Plus (green, heals you), Coin
   (gold coin), Square (purple), Star (pink).
 - Enemy HP = right board border; player HP = left border. Matches damage enemy HP (`DMG` 2.5 per gem,
-  lowered from 3 so armour has time to come off without fights dragging). Armour comes off
-  only from slingshot hits, perfect force hits and Crush gems (buckets no longer damage the enemy). Armour comes off in order: shoulders, helmet, lower chest,
-  upper chest; each piece has its own weakness/resistance. Goal: strip all armour before the
+  lowered from 3 so armour has time to come off without fights dragging). Armour comes off from **gem matches**
+  (each Shield/Coin/Square/Star gem deals `DMG`×`ARMOUR_HIT` (0.4) × chain to the current piece, ×1.5 if it is the
+  piece's weakness, ×0.5 if resisted; overflow carries to the next piece; coins hit armour though not HP), slingshot
+  hits, perfect force hits and Crush gems (buckets no longer damage the enemy). Balance bot with 0.4: ~3 pieces per
+  fight on average (2.0 Varro … 4.0 Dask), full strip about half the time; 0.8 stripped nearly everything; before
+  matches hit armour it was ~0.5–1.3. Armour comes off in order: shoulders, helmet, lower chest,
+  upper chest; each piece has its own weakness/resistance. A piece that breaks is **smashed off** (`smash()` in
+  renderFoe, for every source): it bursts into chunks of its own pixels that tumble away (no spin in V2), with steel
+  sparks, a ring, `Sfx.crush` and a shake. Goal: strip all armour before the
   enemy dies (bonus 300 per piece + 1000 for a full strip; less reward with armour left).
 - Coins: your coin matches give 1 gold per coin gem, no damage, still fill the Coin bucket.
   Enemy coin matches take half that (rounded) from your gold, no damage.
@@ -118,7 +124,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   A short tap only wiggles it.
   In the gold zone (`CRUSH_ZONE`, random position each time) = perfect, in the bands beside it (`CRUSH_NEAR`) = weak,
   elsewhere = glancing. Then a warhammer swings down onto the current armour piece (`crushAt`, `drawHammer`,
-  `Sfx.crush`) and cuts it by 50% / 25% / 10% of its total (`CRUSH_CUT`); with no armour left it hits HP. Uses your turn.
+  `Sfx.crush`) and cuts it by 100% (a perfect Crush knocks the piece clean off) / 60% / 25% of its total (`CRUSH_CUT`); with no armour left it hits HP. Uses your turn.
   Treated as a special: no gravity, slingshots push it aside, Andressa can shoot it.
 - **Slingshot gem** (L/T/cross): pull down and release; free action; pops gems in its path;
   hitting the current armour piece fires that piece's weak bucket ×1.5; no armour = reduced
@@ -180,9 +186,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Each blow tears the screen: 2–3 parallel jagged rips (dark inside, crimson torn edges) that shed
   slivers (`drawShred`). Varro's short sword is serrated (`serrated:1`) and he holds it up in a guard
   at rest (`rest` pose in FOES, `Pose.setRest`) so it is always in view.
-- Enemy HP damage shows as **strikes** on his body and armour (`strikeFx`): one per `STRIKE_HP` (7.5; a basic
-  3-gem match = 1, a big 40–70 cascade = 5–9), max `STRIKE_MAX`, `STRIKE_GAP` apart; steel sparks + clank on intact
-  armour, pale dust + thwack on the body (no blood). Hooked into every HP loss: matches, bucket body blows, crush on skin.
+- Damage to the enemy shows as **strikes** (`strikeFx`): one per `STRIKE_HP` (10) of HP + armour damage (a basic
+  3-gem match = 1, a big cascade = 6–10), max `STRIKE_MAX`, `STRIKE_GAP` apart. When a match hits armour ~80% of the
+  strikes land on that piece (steel sparks + clank), the rest on the body (pale dust + thwack; no blood). Also on
+  bucket body blows and crush on skin.
 - The Summon/Power bar pulses (slow opacity, `.bar.warn`) once it is `SUMMON_WARN` (75%) full, as a warning.
 - Merchant: a button in the top bar (`#merchBtn`, a coin pouch in V2) opens the mid-battle merchant on your turn at
   `EMERGENCY_MULT` prices (same as the satchel's +), because the satchel row sits below the fold on most phones.
