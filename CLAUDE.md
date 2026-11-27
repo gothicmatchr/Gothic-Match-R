@@ -196,7 +196,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Multi-strike (yours)**: every different gem kind matched during your whole move, **cascades included** (`mv` in
   step(), Jamil's call), counts; 2–4 kinds give 1–3 extra strikes, decided when the cascade settles. Each extra strike
   replays your **opening match** at an escalating multiplier: 2nd ×2, 3rd ×3, 4th ×4 (`resolve(...,mult=r.n)`, on HP,
-  armour, chalices, gold), lands ~0.3 s after the board settles and bursts on its own (`quietT` nudged). Before, only
+  armour, chalices, gold), lands ~0.3 s after the board settles; its HP damage goes **onto the current armour** instead
+  (`onArmour` in resolve(); only what is left once every piece is gone spills into HP; Jamil: one lucky first move took
+  31% of Morwen's HP with all her armour still on). It bursts on its own (`quietT` nudged). Before, only
   the slide's own kinds counted and every extra strike was ×1, 2.5 s later. The enemy's multi-strike is unchanged
   (own move only, ×1) so Morwen's Third-strike spell and enemy balance hold. A move is **free** when your *own slide*
   matches `FREE_KINDS` (3)+ kinds (cascade kinds don't count for this; counting them made Morwen fights ~8 turns).

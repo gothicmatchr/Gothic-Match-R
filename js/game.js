@@ -166,7 +166,7 @@ function hurtMe(d,label,backlash){
   if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();if(backlash){buzz(90);shake();const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
 }
-function resolve(gs,bonus,x,y,isMatch,mult,healGreens){mult=mult||1;
+function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2));if(st>0){addMoney(-st);pop('<span style="color:#d4af37">'+foe.name.split(' ')[0]+' pockets '+st+' gold</span>','foe')}}
     if(greens){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.name.split(' ')[0]+' heals +'+h+'</span>','foe')}
@@ -181,14 +181,17 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens){mult=mult||1;
   const healer=false;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
   if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
-  let ad=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x1.5, resisted x0.5)
+  let ad=0,spill=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x1.5, resisted x0.5)
     for(const g of gs){if(!ATK.includes(g.t))continue;const pc=foe.arm[ap],m=pc[0]===g.t?ARMOUR_WEAK:pc[1]===g.t?ARMOUR_RESIST:1;ad+=DMG*ARMOUR_HIT*mult*cm*m}
+    if(onArmour)ad+=hits*DMG*mult*cm;  // your extra multi-strikes land on the armour; only what is left once it is all gone reaches HP
     ad=Math.round(ad);let left=ad,p=ap;const broke=[];while(left>0&&p<4){const d=Math.min(left,armDur[p]);armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);p++}}
+    if(onArmour){ad-=left;spill=left}
     if(ad>=10)Scars.armour(ap,ad>=24);
     if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken!</span>');say('armour',true)}
     if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
-  if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
-  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}  // he reacts when the held blows go off (erupt)
+  if(onArmour&&ap<4){if(spill&&foeHp>0){foeHp=Math.max(0,foeHp-spill);strikeFx(spill+ad,ap)}else if(ad)strikeFx(ad,ap)}
+  else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
+  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.name.split(' ')[0]+' recovers +'+h+'</span>','foe')}
@@ -215,7 +218,7 @@ function afterTurn(){
     setTimeout(()=>{if(state!=='replay')return;const prev=phase;phase=r.ph;combo=1;
       const ord=['','','Second','Third','Fourth'][r.n],xm=mine?' x'+r.n:'';pop('<span style="color:#ff9ad5">'+ord+' strike'+xm+'!</span>',r.ph==='enemy'?'foe':'me');floats.push({s:ord.toUpperCase()+' STRIKE'+xm+'!',x:N/2,y:N/2,life:1.6});shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
-      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
+      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.delay){delayQ+=r.delay;}
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
