@@ -20,7 +20,7 @@ const SATCHEL=3,EMERGENCY_MULT=2,DRAUGHT_HP=35;
 // Crush gem: made by every 2nd perfect force hit in a row; cuts the current armour piece by this share of its
 // total (perfect release / outside the band / overshoot). Its ring charges at force-chain stage CRUSH_STAGE speed.
 const CRUSH_CUT={perfect:.5,weak:.25,fizzle:.1},CRUSH_STAGE=3;
-// Crush aim (golf style): tap the Crush gem and a marker sweeps across a meter; tap again to stop it.
+// Crush aim (golf style): hold the Crush gem and a marker sweeps across a meter while you hold; let go to stop it.
 // CRUSH_SWEEP = seconds for one pass, CRUSH_ZONE = width of the gold zone (share of the meter), CRUSH_NEAR = the band
 // either side of it that still counts as a weak blow. Anywhere else is a glancing blow (CRUSH_CUT.fizzle).
 const CRUSH_SWEEP=.75,CRUSH_ZONE=.14,CRUSH_NEAR=.12;

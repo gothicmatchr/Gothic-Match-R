@@ -110,8 +110,9 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   Drag horizontally only; other gems slide through it on both axes. No gravity.
 - **Crush gem** (`CR`): every 2nd perfect force hit in a row (chain links 2 and 4) earns one. Once that
   burst settles it falls from the top of that column and smashes into the second force gem's spot
-  (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: tap it and a meter appears across the board with an iron marker
-  sweeping back and forth (`startAim`/`aimTick`/`drawAim`, `CRUSH_SWEEP` s per pass); tap the board to stop it.
+  (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: hold it (after `HOLD`, like the force gem) and a meter appears across the board with an iron
+  marker sweeping back and forth while you hold (`startAim`/`aimTick`/`drawAim`, `CRUSH_SWEEP` s per pass); let go to stop it.
+  A short tap only wiggles it.
   In the gold zone (`CRUSH_ZONE`, random position each time) = perfect, in the bands beside it (`CRUSH_NEAR`) = weak,
   elsewhere = glancing. Then a warhammer swings down onto the current armour piece (`crushAt`, `drawHammer`,
   `Sfx.crush`) and cuts it by 50% / 25% / 10% of its total (`CRUSH_CUT`); with no armour left it hits HP. Uses your turn.

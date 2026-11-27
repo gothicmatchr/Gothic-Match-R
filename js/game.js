@@ -639,8 +639,8 @@ function drawFx(){
   for(const r of rings){const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
   for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
 }
-/* Crush aim, golf style: tapping the Crush gem brings up a meter across the board with a marker sweeping back and
-   forth. Tap the board to stop it: inside the gold zone = perfect blow, beside it = weak, anywhere else = a glancing
+/* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
+   forth while you hold. Let go to stop it: inside the gold zone = perfect blow, beside it = weak, anywhere else = a glancing
    blow. Then the warhammer swings as before (crushAt). The zone moves each time. */
 function startAim(D){aim={r:D.r,c:D.c,g:D.g,x:0,dir:1,z:.22+Math.random()*.56,stop:-1,t:0};state='crushAim';buzz(15);Sfx.snap();boardDirty=true}
 function aimKind(a){const d=Math.abs(a.stop-a.z);return d<=CRUSH_ZONE/2?'perfect':d<=CRUSH_ZONE/2+CRUSH_NEAR?'weak':'fizzle'}
@@ -676,6 +676,7 @@ function drawStrike(s){if(s.t<0)return;const k=s.t/.28,ext=Math.min(1,s.t/.06),f
     fctx.fillStyle=s.arm?'#9aa2ae':'#a89880';fctx.fillRect(px-u,py-u,(w+1)*u,(w+1)*u);fctx.fillStyle='#fff6e0';fctx.fillRect(px,py,w*u,w*u)}
   fctx.globalAlpha=1}
 function chargeTick(dt){
+  if(drag&&drag.crush&&!drag.axis&&!drag.cancel&&state==='idle'){drag.hold=(drag.hold||0)+dt;if(drag.hold>=HOLD)startAim(drag)}  // hold the Crush gem: the meter starts
   if(drag&&drag.special&&!drag.crush&&!drag.axis&&!drag.cancel&&state==='idle'&&!charge){drag.hold=(drag.hold||0)+dt;if(drag.hold>=HOLD)startCharge()}
   if(state==='charging'){charge.f+=dt/(CHARGE*(1-CHAIN_SPEEDUP*(charge.crush?CRUSH_STAGE:chainN)));const lv=burstSize(charge.f);if(lv!==charge.lv){charge.lv=lv;buzz(12)}
     if(charge.f>=charge.T){drag=null;state='fizzle';fz=0;charge.g.dark=true;buzz(120);Sfx.fizzle()}}
@@ -827,22 +828,22 @@ function draw(){
 function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
 cv.addEventListener('pointerdown',e=>{
   if(locked){Sfx.clunk(true);nudge(cv.parentNode);buzz(20);return}
-  if(state==='crushAim'){stopAim();return}
   if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}starPick(g.t,r,c);return}
   if(state!=='idle'||drag)return;const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;
   drag={r,c,sx:x,sy:y,axis:null,d:0,g:grid[r][c],id:e.pointerId,special:grid[r][c].t===SP||grid[r][c].t===CR,crush:grid[r][c].t===CR,sling:grid[r][c].t===SL,px:0,py:0};if(drag.sling)setTarget(true);cv.setPointerCapture(e.pointerId);buzz(8);
 });
 cv.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id||drag.cancel||charge)return;const[x,y]=pos(e),dx=x-drag.sx,dy=y-drag.sy;
+  if(!drag||e.pointerId!==drag.id||drag.cancel||charge||state==='crushAim')return;const[x,y]=pos(e),dx=x-drag.sx,dy=y-drag.sy;
   if(drag.sling){const L=Math.hypot(dx,dy),m=cell*2.2,k=L>m?m/L:1;drag.px=dx*k;drag.py=dy*k;return}
   if(!drag.axis){if(Math.hypot(dx,dy)<8)return;drag.axis=Math.abs(dx)>Math.abs(dy)?'h':'v';drag.o=drag.axis==='h'?drag.c:drag.r;drag.i=drag.axis==='h'?drag.r:drag.c;if(drag.special&&drag.axis==='v'){drag.cancel=true;drag.axis=null;return}[drag.lo,drag.hi]=span(lineOf(grid,drag.axis,drag.i),drag.o,drag.axis)}
   const d=drag.axis==='h'?dx:dy;drag.d=Math.max((drag.lo-drag.o)*cell,Math.min((drag.hi-drag.o)*cell,d));
 });
 function release(e){
+  if(state==='crushAim'&&aim&&aim.stop<0){if(drag&&e.pointerId!==drag.id)return;drag=null;stopAim();return}  // let go to stop the Crush marker
   if(state==='charging'&&charge){drag=null;const ch=charge;charge=null;if(ch.crush)crushAt(ch,ch.f>=ch.T-PERFECT?'perfect':'weak');else burstAt(ch.r,ch.c,burstSize(ch.f),true,ch.f>=ch.T-PERFECT);return}
   if(!drag||e.pointerId!==drag.id)return;const D=drag;drag=null;
   if(D.sling){setTarget(false);if(slingOk(D)&&state==='idle')fireSling(D);else slack(D);return}
-  if(D.special&&!D.axis){const[x,y]=pos(e);if(!D.cancel&&(D.hold||0)<HOLD&&Math.hypot(x-D.sx,y-D.sy)<cell*.6&&state==='idle'){if(D.crush)startAim(D);else burstAt(D.r,D.c,1,'tap')}return}
+  if(D.special&&!D.axis){const[x,y]=pos(e);if(!D.cancel&&(D.hold||0)<HOLD&&Math.hypot(x-D.sx,y-D.sy)<cell*.6&&state==='idle'){if(D.crush){D.g.wig=0;buzz(10)}else burstAt(D.r,D.c,1,'tap')}return}
   if(!D.axis)return;const t=Math.max(0,Math.min(N-1,Math.round(D.o+D.d/cell)));if(t===D.o)return;
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
   if(matchesIn(types(),'p').hit.size){clearLog();chainN=0;firstStep=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling'}
