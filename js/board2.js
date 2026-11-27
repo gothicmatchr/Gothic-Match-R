@@ -117,4 +117,77 @@ window.boardTile=function(){if(tile)return tile;const W=CT*N;tile=document.creat
   // corner ornaments: small gold diamond studs with a garnet
   for(const[a,b]of[[0,0],[F-6,0],[0,F-6],[F-6,F-6]]){f(O[0],a,b,6,6);f(G[3],a+1,b+1,4,4);f(G[5],a+1,b+1,3,1);f(G[5],a+1,b+1,1,3);f(G[1],a+4,b+2,1,3);f(R_.oxblood[4],a+2,b+2,2,2);f(R_.oxblood[6],a+2,b+2,1,1)}
   document.documentElement.style.setProperty('--frame','url('+c.toDataURL()+')')}
+/* ---------- pixel versions of the live-drawn effects ---------- */
+// art pixel size in CSS px: the board is N*30 art pixels wide, so one art pixel is cell/30
+const artPx=()=>typeof cell!=='undefined'&&cell?cell/30:1.6;
+let pxC=null,pxX=null;
+// Draw a vector shape at art resolution, snap it to the palette, outline it, then scale it up crisply.
+// fn(c) draws in the target's own coordinates; (x0,y0,w,h) is the area it may cover.
+function pixelDraw(ctx,x0,y0,w,h,alpha,fn){const u=artPx(),W=Math.max(1,Math.ceil(w/u)+2),H=Math.max(1,Math.ceil(h/u)+2),ox=Math.floor(x0/u)-1,oy=Math.floor(y0/u)-1;
+  if(!pxC){pxC=document.createElement('canvas');pxX=pxC.getContext('2d',{willReadFrequently:true})}
+  if(pxC.width<W||pxC.height<H){pxC.width=Math.max(W,pxC.width);pxC.height=Math.max(H,pxC.height)}
+  const x=pxX;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,pxC.width,pxC.height);x.globalAlpha=1;x.setTransform(1/u,0,0,1/u,-ox,-oy);fn(x);x.setTransform(1,0,0,1,0,0);
+  const im=x.getImageData(0,0,W,H),d=im.data,on=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++){if(d[i*4+3]<100){d[i*4+3]=0;continue}on[i]=1;const p=PAL[nearestPal(d[i*4],d[i*4+1],d[i*4+2])];d[i*4]=p.r;d[i*4+1]=p.g;d[i*4+2]=p.b;d[i*4+3]=255}
+  for(let i=0;i<W*H;i++){if(on[i])continue;const X=i%W;if((X>0&&on[i-1])||(X<W-1&&on[i+1])||(i>=W&&on[i-W])||(i<W*H-W&&on[i+W])){d[i*4]=10;d[i*4+1]=8;d[i*4+2]=12;d[i*4+3]=255}}
+  x.putImageData(im,0,0);const ga=ctx.globalAlpha,sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;ctx.globalAlpha=ga*alpha;
+  ctx.drawImage(pxC,0,0,W,H,ox*u,oy*u,W*u,H*u);ctx.globalAlpha=ga;ctx.imageSmoothingEnabled=sm}
+const nearMap=new Map();
+function nearestPal(r,g,b){const k=(r<<16)|(g<<8)|b;let v=nearMap.get(k);if(v!==undefined)return v;let best=0,bd=1e9;
+  for(let i=0;i<PAL.length;i++){const p=PAL[i],dr=r-p.r,dg=g-p.g,db=b-p.b,dd=dr*dr*2+dg*dg*4+db*db*3;if(dd<bd){bd=dd;best=i}}nearMap.set(k,best);return best}
+// match-burst sparkle: a four-point star built from whole art pixels (no rotation), shrinking as it fades
+window.pxGlint=function(ctx,cx,cy,L,a,cl){const u=cl/30,n=Math.max(2,Math.round(L/u*.7)),X=Math.round(cx/u)*u,Y=Math.round(cy/u)*u,ga=ctx.globalAlpha;
+  ctx.globalAlpha=a;ctx.fillStyle='#fff6e0';ctx.fillRect(X-n*u,Y,(2*n+1)*u,u);ctx.fillRect(X,Y-n*u,u,(2*n+1)*u);
+  const m=Math.max(1,Math.round(n/3));ctx.fillRect(X-m*u,Y-u,(2*m+1)*u,u*3);ctx.fillRect(X-u,Y-m*u,u*3,(2*m+1)*u);
+  ctx.fillStyle='#e8d08a';const dg=Math.max(1,Math.round(n/2));for(const[sx,sy]of[[-1,-1],[1,-1],[-1,1],[1,1]])ctx.fillRect(X+sx*dg*u,Y+sy*dg*u,u,u);
+  ctx.globalAlpha=ga};
+// the warhammer swing (same arc and timing as before), drawn at art resolution
+function hammerVec(c,h){const k=Math.min(1,h.t/.28),e=k*k*k,L=cell*2.4,a=.6+(-Math.PI/2-.6)*e;
+  c.save();c.translate(h.x+L,h.y);c.rotate(a);
+  c.fillStyle='#2a1a12';c.fillRect(-cell*.13,-L-2,cell*.26,L+4);c.fillStyle='#6e4a30';c.fillRect(-cell*.09,-L,cell*.18,L);c.fillStyle='#9a6a44';c.fillRect(-cell*.09,-L,cell*.05,L);
+  c.fillStyle='#c9a24a';c.fillRect(-cell*.11,-cell*.5,cell*.22,cell*.12);c.fillRect(-cell*.11,-L*.55,cell*.22,cell*.1);
+  const hx=-cell*.75,hy=-L-cell*.45;c.fillStyle='#1c1e26';c.fillRect(hx-2,hy-2,cell*1.5+4,cell*.9+4);
+  c.fillStyle='#9aa2ae';c.fillRect(hx,hy,cell*1.5,cell*.9);c.fillStyle='#eceef2';c.fillRect(hx,hy,cell*1.5,cell*.18);c.fillStyle='#4a505e';c.fillRect(hx,hy+cell*.68,cell*1.5,cell*.22);
+  c.fillStyle='#9aa2ae';c.beginPath();c.moveTo(hx+cell*1.5,hy+cell*.2);c.lineTo(hx+cell*1.95,hy+cell*.45);c.lineTo(hx+cell*1.5,hy+cell*.7);c.fill();
+  c.fillStyle='#c24a44';c.fillRect(hx+cell*.62,hy+cell*.3,cell*.26,cell*.26);c.restore()}
+addEventListener('DOMContentLoaded',()=>{  // game.js functions exist only after it has loaded
+  const cb=crossbow;
+  crossbow=function(c,ox,oy,ang,pull,nx,ny,sc,alpha){const R=cell*1.25*sc,x0=Math.min(ox-R,nx-4),y0=Math.min(oy-R,ny-4),x1=Math.max(ox+R,nx+4),y1=Math.max(oy+R,ny+4);
+    pixelDraw(c,x0,y0,x1-x0,y1-y0,alpha,x=>cb(x,ox,oy,ang,pull,nx,ny,sc,1))};
+  drawHammer=function(){const h=hammer;if(!h)return;const fade=h.t>.45?Math.max(0,1-(h.t-.45)/.17):1,L=cell*2.4,R=L+cell*2.2;
+    pixelDraw(fctx,h.x+L-R,h.y-R,R*2,R*2,fade,x=>hammerVec(x,h))}});
+/* ---------- satchel item icons (20 px, palette) ---------- */
+const IS=20;
+itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},G=R_.gold,S=R_.silver,L=R_.leather,B=R_.bone;
+  if(k==='draught'){  // round flask of green draught, cork stopper
+    for(let Y=0;Y<IS;Y++)for(let X=0;X<IS;X++){const d=Math.hypot(X-9.5,Y-12.5);if(d>6.6)continue;const liq=Y>=11,lit=(X-9.5)*-.6+(Y-12.5)*-.8;
+      R(liq?(lit>2?R_.emerald[4]:lit>-1.5?R_.emerald[3]:R_.emerald[2]):(lit>1?R_.moon[2]:R_.moon[0]),X,Y,1,1)}
+    R(R_.moon[1],8,3,4,4);R(R_.moon[2],8,3,1,4);R(L[3],7,1,6,3);R(L[4],7,1,6,1);R(R_.emerald[5],7,12,3,1);R(B[3],6,8,1,2);R(B[3],7,7,1,1)}
+  else if(k==='holy'){  // slender vial of holy water with a silver cap and a cross
+    R(R_.moon[0],7,5,6,13);R(R_.moon[1],7,5,2,13);R(R_.sapphire[3],8,10,4,7);R(R_.sapphire[4],8,10,1,7);R(R_.sapphire[2],11,10,1,7);
+    R(S[4],6,3,8,2);R(S[6],6,3,8,1);R(S[3],8,1,4,2);R(B[3],9,11,2,5);R(B[3],8,12,4,1);R(R_.moon[3],7,6,1,3)}
+  else if(k==='hammer'){  // warhammer on the diagonal
+    for(let i=0;i<13;i++){R(L[3],4+i,15-i,2,2);R(L[4],4+i,15-i,1,1)}R(G[4],6,13,2,2);
+    // head: a solid block set across the haft (u runs along the haft, v across it)
+    for(let Y=0;Y<IS;Y++)for(let X=0;X<IS;X++){const dx=X+.5-14.5,dy=Y+.5-5.5,u=(dx-dy)/1.414,v=(dx+dy)/1.414;if(Math.abs(u)>2.3||Math.abs(v)>5.2)continue;
+      R(u<-1.2?S[6]:u>1.2?S[2]:v<-3.5?S[5]:S[4],X,Y,1,1)}
+    R(R_.oxblood[4],14,5,2,2);R(R_.oxblood[6],14,5,1,1)}
+  else{  // hourglass: gold caps and posts, pale sand running down
+    R(G[4],3,1,14,2);R(G[5],3,1,14,1);R(G[4],3,17,14,2);R(G[2],3,18,14,1);R(G[3],4,3,2,14);R(G[3],14,3,2,14);R(G[5],4,3,1,14);
+    for(let Y=3;Y<17;Y++){const w=Math.max(1,Math.round(Math.abs(Y-10)*.75));for(let X=10-w;X<10+w;X++)R(R_.moon[0],X,Y,1,1)}
+    for(let Y=4;Y<8;Y++){const w=Math.max(1,Math.round(Math.abs(Y-10)*.75)-1);R(B[2],10-w,Y,2*w,1)}R(B[2],9,10,2,4);for(let Y=14;Y<17;Y++){const w=Y-12;R(B[2],10-w,Y,2*w,1)}}
+  // outline every shape in the darkest ink
+  const im=x.getImageData(0,0,IS,IS),d=im.data,on=new Uint8Array(IS*IS);for(let i=0;i<IS*IS;i++)on[i]=d[i*4+3]>0?1:0;
+  for(let i=0;i<IS*IS;i++){if(on[i])continue;const X=i%IS;if((X>0&&on[i-1])||(X<IS-1&&on[i+1])||(i>=IS&&on[i-IS])||(i<IS*IS-IS&&on[i+IS])){d[i*4]=10;d[i*4+1]=8;d[i*4+2]=12;d[i*4+3]=255}}
+  x.putImageData(im,0,0);return c};
+/* ---------- chalice buckets: a gold chalice that fills with the gem's colour ---------- */
+{const W=25,H=24,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),G=R_.gold,R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+  for(let Y=3;Y<=11;Y++){const l=2+Math.round((Y-3)*.55),r=22-Math.round((Y-3)*.55);R(G[4],l,Y,2,1);R(G[2],r-1,Y,2,1);R(R_.obsidian[1],l+2,Y,r-l-3,1)}
+  R(G[5],1,1,23,2);R(G[6],2,1,10,1);R(G[3],1,2,23,1);  // rim
+  R(G[3],7,12,11,1);R(G[4],8,12,4,1);R(G[4],9,13,7,2);R(G[5],9,13,2,1);R(R_.oxblood[4],12,13,2,2);R(R_.oxblood[6],12,13,1,1);  // knot with a garnet
+  R(G[3],11,15,3,4);R(G[5],11,15,1,4);R(G[4],10,19,5,1);
+  for(let Y=20;Y<=22;Y++){const w=3+(Y-20)*2;R(G[4],12-w,Y,2*w+1,1);R(G[5],12-w,Y,2,1);R(G[2],12+w-1,Y,2,1)}R(G[2],4,23,17,1);
+  const im=x.getImageData(0,0,W,H),d=im.data,on=new Uint8Array(W*H);for(let i=0;i<W*H;i++)on[i]=d[i*4+3]>0?1:0;
+  for(let i=0;i<W*H;i++){if(on[i])continue;const X=i%W;if((X>0&&on[i-1])||(X<W-1&&on[i+1])||(i>=W&&on[i-W])||(i<W*H-W&&on[i+W])){d[i*4]=10;d[i*4+1]=8;d[i*4+2]=12;d[i*4+3]=255}}
+  x.putImageData(im,0,0);document.documentElement.style.setProperty('--chalice','url('+c.toDataURL()+')')}
 })();

@@ -72,7 +72,7 @@ function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('amm
 let shown=Array(TYPES).fill(0),gaugeWait=Array(TYPES).fill(0),gq=[[],[],[],[],[],[]];// gq: value of each scored gem still to burst, per type
 const ready=t=>shown[t]>=GEMS[t].cap;
 function renderGauges(){for(const t of ATK){if(shown[t]>gauge[t])shown[t]=gauge[t]}
-  $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.classList.toggle('full',ready(t))})}
+  $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t))})}
 function addMoney(d){money=Math.max(0,money+d);hud();try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}}
 function hud(){$('money').textContent=money}
 function pop(html,side){side=side||'me';const fd=$('feed-'+side);while(fd.children.length>=4)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=html;fd.prepend(d)}
@@ -775,8 +775,8 @@ function draw(){
     for(const f of flares){const k=f.t/FLARE,cx=f.x*cell,cy=f.y*cell,S=f.big?1.35:1;
       ctx.globalAlpha=Math.max(0,1-k)*.9;let z=cell*(.9+1.6*k)*S;ctx.drawImage(halo(f.c),cx-z/2,cy-z/2,z,z);
       if(k<.45){ctx.globalAlpha=1-k/.45;z=cell*(.7+.6*k)*S;ctx.drawImage(halo('#ffffff'),cx-z/2,cy-z/2,z,z)}
-      if(!lowFx&&k<.7){const a=1-k/.7,L=cell*(.95-.5*k)*S,w=Math.max(1.5,cell*.06*a);ctx.globalAlpha=a;ctx.fillStyle='#ffffff';ctx.translate(cx,cy);ctx.rotate(k*1.6+.3);
-        ctx.fillRect(-L,-w/2,L*2,w);ctx.fillRect(-w/2,-L,w,L*2);ctx.setTransform(dpr,0,0,dpr,0,0)}}
+      if(!lowFx&&k<.7){const a=1-k/.7,L=cell*(.95-.5*k)*S,w=Math.max(1.5,cell*.06*a);if(window.pxGlint)pxGlint(ctx,cx,cy,L,a,cell);else{ctx.globalAlpha=a;ctx.fillStyle='#ffffff';ctx.translate(cx,cy);ctx.rotate(k*1.6+.3);
+        ctx.fillRect(-L,-w/2,L*2,w);ctx.fillRect(-w/2,-L,w,L*2);ctx.setTransform(dpr,0,0,dpr,0,0)}}}
     ctx.restore()}
   if(top){const s=1.15;ctx.drawImage(sprites[top.t],top.x*cell-cell*(s-1)/2,top.y*cell-cell*(s-1)/2,cell*s,cell*s)}
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;const z=p.s*cell;ctx.fillRect(Math.round(p.x*cell-z/2),Math.round(p.y*cell-z/2),Math.round(z),Math.round(z))}ctx.globalAlpha=1;

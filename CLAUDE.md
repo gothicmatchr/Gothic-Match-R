@@ -54,6 +54,10 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   orbs. Overrides `gemArt`/`gemCanvas` and the `COLORS` used by bursts and dust. `boardTile()` is the carved-stone
   board with gold studs (drawn by `draw()` in game.js when present). `--frame` is a gold 9-slice frame used by CSS
   `border-image` on the stage, board, buckets and satchel slots. V2 UI styles are the `.art2` rules at the end of game.css.
+  Also in board2.js: `pixelDraw()` renders a live vector drawing at art resolution (palette snap + outline, then scaled
+  up crisply); the crossbow and warhammer swing go through it (overridden on DOMContentLoaded, after game.js loads).
+  `pxGlint` is the match-burst sparkle in whole art pixels. `itemArt` draws 20 px palette item icons (shown at 32 px).
+  Buckets are gold chalices (`--chalice`) that fill from the bottom: `renderGauges` sets `--f` (0..1) on each `.g`.
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files

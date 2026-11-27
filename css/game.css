@@ -249,3 +249,18 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 body,.art2{background:#0a080c}
 .art2 body{background:radial-gradient(120% 70% at 50% 0%,#1f1a24 0%,#0a080c 65%)}
 .art2 .box.locked::after{border-radius:0;background:#4a1018;color:#fbe6d2;box-shadow:0 0 0 1px #0a080c,0 0 0 2px #9a2a2e,0 0 0 3px #0a080c,0 2px 8px rgba(0,0,0,.5)}
+/* V2 chalice buckets: the gem icon on the left, a gold chalice (--chalice, 25x24 art px at 1.6x) that fills from the bottom */
+.art2 .g{display:block;position:relative;height:60px;min-height:0;padding:0;
+  background:var(--chalice) no-repeat calc(50% + 13px) 50%/40px 38.4px,linear-gradient(#2c2533,#1f1a24 55%,#141018)}
+.art2 .g.full{background:var(--chalice) no-repeat calc(50% + 13px) 50%/40px 38.4px,linear-gradient(#6e1a22,#4a1018 55%,#2a0a10)}
+.art2 .g img{position:absolute;left:3px;top:50%;width:24px;height:24px;margin-top:-12px}
+.art2 .g .bar{position:absolute;left:calc(50% - 3.8px);top:calc(50% - 14.4px);width:28.8px;height:14.4px;margin:0;background:none;box-shadow:none;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.art2 .g .bar i{position:absolute;left:0;right:0;bottom:0;width:auto!important;height:calc(var(--f,0)*100%);transition:height .25s;
+  background:linear-gradient(90deg,#fff6e0 0 2px,transparent 2px),linear-gradient(var(--liq1) 0 2px,var(--liq2) 2px)}
+.art2 .g:nth-child(1){--liq1:#b0d0f8;--liq2:#3e6ed0}.art2 .g:nth-child(2){--liq1:#fff2c4;--liq2:#c9a24a}
+.art2 .g:nth-child(3){--liq1:#dcc4f8;--liq2:#8048c4}.art2 .g:nth-child(4){--liq1:#fcd0e0;--liq2:#d84a80}
+.art2 .g.full .bar i{background:linear-gradient(90deg,#fff6e0 0 2px,transparent 2px),linear-gradient(#fff6e0 0 2px,var(--liq1) 2px)}
+.art2 .slot{width:44px;height:44px}.art2 .slot img,.art2 .item img,.art2 .over.shopping .item img{width:32px;height:32px;image-rendering:pixelated}
+.art2 .shopbtn{width:40px;height:40px;line-height:38px;font-size:24px;border-radius:0;color:#2a1c0a;text-shadow:0 1px 0 #fff2c4;
+  background:radial-gradient(circle at 50% 50%,#e8d08a 0 9px,transparent 9.5px),linear-gradient(#fff2c4 0 2px,#c9a24a 2px 70%,#a07a32 70%);
+  box-shadow:0 0 0 2px #3a2a10,0 0 0 3px #0a080c,0 3px 0 3px #0a080c}
