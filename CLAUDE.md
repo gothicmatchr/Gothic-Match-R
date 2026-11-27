@@ -60,7 +60,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   soft side shading, solid patches of rosy blush (enemy-only `flush` ramp) under the eyes and on the nose tip,
   heavy-lidded almond eyes with a thick winged upper lash, large green irises with a highlight on the same side in both
   eyes and pink lower lids, a small nose shown by its tip, full mauve lips with a glossy lower lip, locks of hair framing
-  the face along its edges (strands crossing the face read as cracks at this size), and a beauty mark under one eye.
+  the face along its edges (strands crossing the face read as cracks at this size), and a beauty mark under one eye. A parted fringe (Jamil: too much forehead) covers the forehead down to just above the brows in pointed
+  clumps, with a curved blue sheen line and a thin shadow cast on the skin below (end of `base` in FACES.Morwen).
   History: a plain oval read as an egg, a long V as pointed, a big-eyed chibi-anime test was disliked. Her eyes are
   two pixels tall with whites, iris, pupil, lashes and lid crease; nose drawn by its shadow side; proportions follow
   eyes at mid-head, nose tip halfway to the chin, mouth a third below. Jamil found the first version mask-like.

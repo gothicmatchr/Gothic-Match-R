@@ -211,7 +211,14 @@ const FACES={Varro:{o:[74,29],
     // loose strands of hair falling from under the helm across her face
     // locks of hair falling from under the helm along the sides of her face, framing it like a bob (solid, smooth curves)
     for(let y=8;y<=29;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,hb(0));P(e-1,y,hb(1));if(y>=12&&y<=25)P(e-2,y,hb(y%4===0?2:1))}
-    for(let y=8;y<=24;y++){const e=Math.round(16-hw(y)+.6+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%3?hb(1):hb(2))}},
+    for(let y=8;y<=24;y++){const e=Math.round(16-hw(y)+.6+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%3?hb(1):hb(2))}
+    // a fringe over the forehead: parted a little off centre, longer towards the temples, ending in soft pointed clumps
+    // just above the brows, with a cool sheen band across it and a thin shadow cast on the skin below
+    for(let x=3;x<=28;x++){const c=Math.abs(x+.5-14.5),ph=(x+2)%4,tip=[0,1,2,1][ph];
+      let e=Math.round(10.2+Math.min(1.6,c*.22))+tip;if(c<1.2)e=9;if((x>=5&&x<=12)||(x>=19&&x<=26))e=Math.min(e,13);  // parted at 14|15
+      const sh=Math.round(6+c*c*.012);                                                         // the sheen follows the curve of the head
+      for(let y=4;y<=e;y++)P(x,y,y>=e-1&&tip<2?hb(0):ph===0&&y>=e-3?hb(0):y===sh&&c>1.5?hb(2):hb(1));
+      S(x,e+1,k(3))}},
   fn(P){for(const s of[1,-1]){brow(P,s,[[7,16],[8,16],[9,15],[10,15],[11,15],[12,16]]);eye(P,s)}
     for(let x=13;x<=18;x++)P(x,30,f(1));P(15,30,f(0));P(16,30,f(0));                            // upper lip with its dip
     for(let x=12;x<=19;x++)P(x,31,f(0));                                                         // the line between the lips
