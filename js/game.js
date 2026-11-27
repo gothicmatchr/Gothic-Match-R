@@ -86,7 +86,7 @@ function renderFoe(){
 const lastV={};
 function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key]=v;return}const el=$(id),cls=v<lastV[key]?'dmg':'heal';lastV[key]=v;
   el.classList.remove('dmg','heal');void el.offsetWidth;el.classList.add(cls)}
-function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo}$('wardTag').hidden=!ward;
+function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;
   {const pct=hp/MAXHP*100;$('meBar').style.height=pct+'%';$('meGhost').style.height=pct+'%';barPulse('vbMe',hp,'lm')}$('meHp').textContent=hp+' / '+MAXHP;
   const f=hp/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
 }
@@ -971,6 +971,7 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 
 icons=[0,1,2,3,4,5].map(t=>gemCanvas(t,64).toDataURL());
 $('pwIcon').src=icons[RED];
+$('wardTag').style.setProperty('--ico','url('+icons[1]+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
 $('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===STAR&&state==='select'){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}

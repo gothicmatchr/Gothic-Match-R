@@ -82,7 +82,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Buckets are gold chalices (`--chalice`) that fill from the bottom: `renderGauges` sets `--f` (0..1) on each `.g`.
   HUD icons are also drawn in board2.js as CSS vars: `--coin`, `--pip` (HP shields), `--a0`..`--a3` (pauldrons, helm,
   faulds, cuirass) used by the armour row (`.segs i::before`; a broken piece is matched by `b[style="width:0%"]`).
-  The V2 top bar is a flex row that wraps (enemy HP drops to a second line) rather than overlapping on narrow phones.
+  The V2 top bar is one line at a fixed 40 px and never wraps or grows (a wrapping bar pushed the whole layout down when
+  a tag appeared): Ward and Pierce show as gem badges (`--ico` set from `icons[]` in game.js; Pierce's count via
+  `data-n`; the label text stays for screen readers), and it scales down a little under 384 px wide.
   **V2 layout** (end of game.css): `main` is a one-screen grid (100dvh): top bar / stage (takes all the height left) /
   board / chalices + satchel side by side. The enemy header floats over the backdrop in two lines (name + Moves; Summon
   bar + armour icons, weak/resists under them), and `#foe` fills the stage below it, so characters grow with the screen

@@ -388,3 +388,13 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .shopbtn{display:none}  /* the merchant pouch in the top bar does this */
 .art2 .stage>.foehead,.art2 .stage>.pw,.art2 .stage>.armrow{position:absolute!important;z-index:2}
 .art2 .foehead h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* V2 top bar never wraps or grows: Ward and Pierce are compact gem badges (the label text stays for screen readers) */
+.art2 .top{flex-wrap:nowrap;height:40px;overflow:hidden}
+.art2 .hpme{min-width:0}
+.art2 .ward{font-size:0;width:22px;height:22px;padding:0;position:relative;flex:none;image-rendering:pixelated;
+  background:var(--ico) center/16px 16px no-repeat,#1a2a6e}
+.art2 .ward.pierce{background:var(--ico) center/16px 16px no-repeat,#34145e}
+.art2 .ward.pierce::after{content:"×" attr(data-n);position:absolute;right:-3px;bottom:-4px;font-size:10px;line-height:1;color:#fff2c4;text-shadow:0 1px 0 #0a080c,1px 0 0 #0a080c}
+.art2 .hpme b{flex:none}
+@media (max-width:384px){.art2 .top{font-size:12.5px;gap:4px;padding:5px 6px}.art2 .coin b{font-size:15px}.art2 .pips span{width:11px;height:13px}
+  .art2 .merch{width:30px;height:30px;margin-left:5px;background-size:19px 19px,auto}.art2 .ward{width:20px;height:20px;background-size:14px 14px,auto}}
