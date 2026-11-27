@@ -53,6 +53,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   "a little rounder, less chin"), and, with `style:'long'`, two full locks of hair in front of the cloak falling past the
   jaw over the collarbones. Morwen's hair is black (`hair:'#0c0a10'`) with a cool blue `sheen` used for HL/HM highlights
   (her old violet-black hair vanished against her violet cloak); brows and face-framing locks in FACES use the same.
+  `headDy` (FOES; V2 hand-faced enemies only) moves the whole head down in body units — face, hair (ranges recorded in
+  `headAt` in layers()), the helm piece and the FACES origin — without redrawing anything. Morwen uses 6.667 (6 px):
+  her neck was ~22 px chin-to-collar, now ~14 (about a third of the head's height).
   Morwen's face follows Jamil's references (semi-realistic anime / manhwa portraits): a deep shadow under the jaw,
   soft side shading, solid patches of rosy blush (enemy-only `flush` ramp) under the eyes and on the nose tip,
   heavy-lidded almond eyes with a thick winged upper lash, large green irises with a highlight on the same side in both

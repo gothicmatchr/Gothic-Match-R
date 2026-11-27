@@ -270,7 +270,7 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
 {const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.key];
-  if(F){const fig=b.parentNode;paintFace(b,F.base,F.o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],F.o)}}
+  if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
 {const pb=Pose.build;Pose.build=(fig,L)=>{Comp.J=L.rig.J||J0;return pb(fig,L)};

@@ -126,8 +126,9 @@ function layers(e){
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
-  if(e.style==='long')base.push({d:'M80 44Q68 84 64 124Q76 132 88 120Q84 90 86 56Z',f:H},{d:'M120 44Q132 84 136 124Q124 132 112 120Q116 90 114 56Z',f:HD},
-    {d:'M76 66Q72 96 70 120M82 62Q78 92 78 116',s:HM,w:1.2},{d:'M124 66Q128 96 130 120M118 62Q122 92 122 116',s:H,w:1.2},{d:'M78 58Q74 84 72 104',s:HL,w:1});
+  const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
+  headAt.push([base.length]);if(e.style==='long')base.push({d:'M80 44Q68 84 64 124Q76 132 88 120Q84 90 86 56Z',f:H},{d:'M120 44Q132 84 136 124Q124 132 112 120Q116 90 114 56Z',f:HD},
+    {d:'M76 66Q72 96 70 120M82 62Q78 92 78 116',s:HM,w:1.2},{d:'M124 66Q128 96 130 120M118 62Q122 92 122 116',s:H,w:1.2},{d:'M78 58Q74 84 72 104',s:HL,w:1});headAt[headAt.length-1].push(base.length);
   const rarm=[{d:'M140 100Q158 104 163 126L167 170L143 170L139 128Z',f:sk},{d:'M156 110Q163 120 163 130L167 170L158 170Q160 140 156 110Z',f:skS},{d:'M141 128Q143 150 145 170L149 170Q147 148 147 130Z',f:skS},
     {d:'M152 118Q156 132 158 150',s:skD,w:1}];
   if(PET)base.push({d:E(63,110,8,8),f:sk},{d:E(61,108,4,4),f:skL},{d:E(137,110,8,8),f:sk},{d:E(140,112,4,5),f:skS},
@@ -169,11 +170,11 @@ function layers(e){
   // V2 art: an enemy with a hand-pixelled face (pxFace, see FACES in pixel.js) keeps only the face shape here
   const PX=!!(e.pxFace&&typeof ART2!=='undefined'&&ART2);
   if(!e.fem)base.push({d:E(83,57,3.5,5),f:sk},{d:E(117,57,3.5,5),f:skS},{d:E(83,57,1.4,2.5),f:skD},{d:E(117,57,1.4,2.5),f:skD});  // her hair covers her ears
-  base.push({d:face,f:sk});
+  headAt.push([base.length]);base.push({d:face,f:sk});
   // long hair (women): two full locks falling from under the helm past the jaw, over the collarbones, in front of the cloak
   if(e.fem&&e.style==='long')base.push(
     {d:'M87 42Q79 62 81 84Q82 97 76 110Q87 107 91 93Q93 78 90 58Z',f:H},{d:'M113 42Q121 62 119 84Q118 97 124 110Q113 107 109 93Q107 78 110 58Z',f:HD},
-    {d:'M85 52Q81 70 83 88Q83 98 80 104',s:HL,w:1.3},{d:'M88 62Q87 80 88 94',s:HM,w:.9},{d:'M116 54Q119 72 117 90',s:HM,w:1.1},{d:'M112 66Q113 82 112 96',s:H,w:.8});
+    {d:'M85 52Q81 70 83 88Q83 98 80 104',s:HL,w:1.3},{d:'M88 62Q87 80 88 94',s:HM,w:.9},{d:'M116 54Q119 72 117 90',s:HM,w:1.1},{d:'M112 66Q113 82 112 96',s:H,w:.8});headAt[headAt.length-1].push(base.length);
   if(!PX)base.push({d:E(100,84,9,3),f:'rgba(20,0,20,.3)'},
     {d:'M108 35Q117 41 117 52Q117 70 108 79Q112 64 110 50Z',f:skS},{d:'M112 46Q116 58 112 72',s:skD,w:1},{d:'M84 46Q83 58 86 68',s:skL,w:1},
     {d:E(92,52.5,5,2.2),f:skS},{d:E(108,52.5,5,2.2),f:skS},{d:E(92,40,6,3),f:skL},{d:'M86 63Q90 67.5 94 66.5',s:skS,w:1.4},{d:'M106 66.5Q110 67.5 114 63',s:skS,w:1.4},
@@ -190,10 +191,10 @@ function layers(e){
   if(e.style==='short')base.push({d:'M82 50Q80 29 100 26Q120 29 118 50Q117 41 111 37Q105 40 99 37Q92 40 88 38Q84 42 82 50Z',f:H},
     {d:'M100 27Q118 29 118 50Q116 40 110 36Q106 34 100 27Z',f:HD},{d:'M86 38Q92 30 102 30M90 34Q96 29 106 28',s:HL,w:1.1},{d:'M84 46Q85 40 89 37M94 36Q96 33 100 32',s:HM,w:1},
     {d:'M110 30Q118 34 118 46',s:HD,w:1.4},{d:'M88 38L86 44M94 37L93 42M106 37L108 42M112 37L115 43',s:HD,w:1});
-  if(e.style==='long')base.push({d:'M82 54Q78 28 100 25Q122 28 118 54Q114 40 106 35Q98 38 92 37Q86 42 82 54Z',f:H},{d:'M100 26Q122 28 118 54Q114 40 106 35Z',f:HD},
+  headAt.push([base.length]);if(e.style==='long')base.push({d:'M82 54Q78 28 100 25Q122 28 118 54Q114 40 106 35Q98 38 92 37Q86 42 82 54Z',f:H},{d:'M100 26Q122 28 118 54Q114 40 106 35Z',f:HD},
     {d:'M86 40Q92 30 102 29',s:HL,w:1.3},{d:'M88 44Q92 36 98 34M104 30Q112 31 116 40',s:HM,w:1},{d:'M100 26Q96 33 92 37',s:HD,w:1},
     {d:'M86 34Q100 28 114 34',s:mix(Tr,'#ffffff',.2),w:1.3},{d:C(100,30.5,1.5),f:e.gem},
-    {d:C(84,62,1.4),f:Tr},{d:Rc(83.4,63,1.2,3),f:Tr},{d:C(84,66.6,1),f:e.gem});
+    {d:C(84,62,1.4),f:Tr},{d:Rc(83.4,63,1.2,3),f:Tr},{d:C(84,66.6,1),f:e.gem});headAt[headAt.length-1].push(base.length);
   if(e.style==='crop')base.push({d:'M83 46Q82 30 100 29Q118 30 117 46Q113 37 100 36Q87 37 83 46Z',f:H},{d:'M100 29Q118 30 117 46Q113 37 104 36Z',f:HD},{d:'M88 36Q96 31 106 32',s:HL,w:1},{d:'M86 40L87 36M92 36L93 33M98 35L99 31',s:HM,w:.8});
   if(e.style==='mohawk')base.push({d:'M95 16L105 16L106 40L94 40Z',f:H},{d:'M100 16L105 16L106 40L100 40Z',f:HD},{d:'M97.5 18V38',s:HL,w:.8},{d:'M96 20V36',s:HM,w:.8},
     {d:'M83 46Q84 38 92 37M117 46Q116 38 108 37',s:mix(sk,H,.35),w:2.2},{d:Rc(94,26,12,2),f:Tr},{d:Rc(94,33,12,2),f:Tr});
@@ -241,7 +242,10 @@ function layers(e){
     for(const k of['rU','rF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,18,0]}));
     for(const k of['lU','lF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,22,0]}));
     rig.J={rS:[138,108],rE:[143.6,146],lS:[62,108],lE:[56.4,146]}}
-  if(PX)return{base,rarm,weapon,rig,fa:[],fn:[],ff:[],arm:armourParts(),px:1};
+  if(PX){const arm=armourParts();
+    if(e.headDy){const m=[1,0,0,1,0,e.headDy],sh=it=>({...it,m:it.m?[it.m[0],it.m[1],it.m[2],it.m[3],it.m[4],it.m[5]+e.headDy]:m});
+      for(const[a,b]of headAt)for(let i=a;i<b;i++)base[i]=sh(base[i]);arm[1]=arm[1].map(sh)}  // the helm moves with the head
+    return{base,rarm,weapon,rig,fa:[],fn:[],ff:[],arm,px:1}}
   return{base,rarm,weapon,rig,fa,
     fn:e.expr==='weary'?[...tiredEye(92),...tiredEye(108),{d:'M86.6 48.4Q92 47.6 97.2 50.8',s:brow,w:2.1},{d:'M102.8 50.8Q108 47.6 113.4 48.4',s:brow,w:2.1},{d:'M98.6 47.6L99.3 51.2M101.4 47.6L100.7 51.2',s:skS,w:.9},...nose,
       {d:'M94.6 75.6Q97 73.2 100 73.4Q103 73.2 105.4 75.6Q100 74.6 94.6 75.6Z',f:lipD},{d:'M95.8 76Q100 77.4 104.2 76Q100 75.6 95.8 76Z',f:lip},{d:'M94 75.4L93.3 76.6M106 75.4L106.7 76.6',s:skS,w:.9}]:
