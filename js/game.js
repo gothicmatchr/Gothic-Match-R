@@ -550,7 +550,7 @@ function collapse(){
   state='falling';
 }
 // Star bucket power: tap a gem, then up to 5 random gems of that kind shatter at 1.25x value (free action).
-function startSelect(){state='select';$('choose').classList.add('on');Sfx.forge();pop('<span style="color:#ff9ad5">Star power!</span>');}
+function startSelect(){state='select';$('choose').classList.add('on');Sfx.forge();pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power!</span>');}
 function starPick(t,r0,c0){const all=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===t&&!g.pop&&g.dying===undefined)all.push(r*N+c)}
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
   const pick=all.slice(0,5);if(!pick.includes(r0*N+c0)&&pick.length===5&&all.includes(r0*N+c0))pick[4]=r0*N+c0;

@@ -93,9 +93,25 @@ const SHAPES={1:sh([[3,2],[12,1],[21,2],[21.5,11],[18,18],[12,23],[6,18],[2.5,11
   2:sh([[8,1],[16,1],[16,8],[23,8],[23,16],[16,16],[16,23],[8,23],[8,16],[1,16],[1,8],[8,8]]),
   4:sh([[4,1],[20,1],[23,4],[23,20],[20,23],[4,23],[1,20],[1,4]]),
   5:[...Array(10)].map((_,k)=>{const a=-Math.PI/2+Math.PI/5*k,r=k%2?6:13.4;return[14+r*Math.cos(a),14.9+r*Math.sin(a)]})};
+// gem 5 in V2: a garnet glass goblet with dark wine and a thin gold rim (replaces the star, which read poorly).
+// Glass, not gold, so it never looks like the gold chalice buckets; it is still called the Star gem in the code.
+GEMS[5].n='Goblet';GEMS[5].atk='Goblet blast';
+function goblet(){const c=canvas(),x=c.getContext('2d'),Gr=R_.garnet,G=R_.gold,px2=(X,Y,col)=>{x.fillStyle=col;x.fillRect(X,Y,1,1)};
+  // bowl: wide at the rim, rounding in to the stem; lit on the left, deep on the right
+  for(let Y=3;Y<=16;Y++){const t=(Y-3)/13,hw=10.5*Math.sqrt(1-t*t*.82);for(let X=Math.round(13.5-hw);X<=Math.round(13.5+hw);X++){
+    const u=(X-13.5)/(hw||1);let k=u<-.55?4:u<-.15?3:u<.45?2:1;if(Y>=7)k=Math.max(0,k-1);  // wine below the surface line is darker
+    px2(X,Y,Gr[k])}}
+  for(let X=5;X<=22;X++)px2(X,7,X<10?Gr[4]:Gr[3]);                                    // the wine's surface
+  for(let X=4;X<=23;X++){px2(X,3,G[X<9?5:4]);}px2(4,4,G[3]);px2(23,4,G[2]);           // thin gold rim
+  for(let Y=8;Y<=13;Y++)px2(7+Math.round((Y-8)*.4),Y,Gr[5]);px2(8,5,Gr[6]);px2(9,5,Gr[5]);  // glass highlight down the near side
+  // stem with a gold knot, and a round foot
+  for(let Y=17;Y<=21;Y++){px2(13,Y,Gr[3]);px2(14,Y,Gr[1])}px2(12,19,G[4]);px2(13,19,G[5]);px2(14,19,G[3]);px2(15,19,G[2]);
+  for(let X=7;X<=20;X++){px2(X,22,X<12?Gr[3]:Gr[2]);px2(X,23,X<11?Gr[2]:Gr[1])}for(let X=9;X<=18;X++)px2(X,21,Gr[2]);
+  for(let X=6;X<=21;X++)px2(X,24,G[X<10?4:3]);                                        // gilded foot rim
+  finish(c,[...Gr,...G],Gr[0]);return c}
 const cache={};
 gemArt=function(t){if(cache[t])return cache[t];let c;
-  if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else c=jewel(t,SHAPES[t],t===2||t===5?.48:.56);
+  if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);
   return cache[t]=c};
 gemCanvas=function(t,px){const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingEnabled=false;
   const g=Math.round(px*.05);x.drawImage(gemArt(t),g,g,px-2*g,px-2*g);return o};

@@ -73,7 +73,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - `js/board2.js` (only with `ART2`): 28 px faceted gems keeping the six silhouettes, using gem-only jewel ramps
   (`sapphire`, `emerald`, `amethyst`, `garnet`, plus `gold` for the coin; these stay out of `PAL` so enemy art never
   snaps to them); the enemy Diamond is matte obsidian with an oxblood heart; force/slingshot/crush are shaded pixel
-  orbs. Overrides `gemArt`/`gemCanvas` and the `COLORS` used by bursts and dust. `boardTile()` is the carved-stone
+  orbs. Overrides `gemArt`/`gemCanvas` and the `COLORS` used by bursts and dust.
+  Gem 5 (Star in code) is drawn in V2 as a **garnet glass goblet** with dark wine and a thin gold rim (`goblet()`;
+  the star read poorly), and renamed Goblet for display (`GEMS[5].n`/`atk`, "Goblet power!"). Glass rather than gold,
+  so it never reads as one of the gold chalice buckets. `boardTile()` is the carved-stone
   board with gold studs (drawn by `draw()` in game.js when present). `--frame` is a gold 9-slice frame used by CSS
   `border-image` on the stage, board, buckets and satchel slots. V2 UI styles are the `.art2` rules at the end of game.css.
   Also in board2.js: `pixelDraw()` renders a live vector drawing at art resolution (palette snap + outline, then scaled
