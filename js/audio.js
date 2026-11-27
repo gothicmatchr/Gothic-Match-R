@@ -85,7 +85,7 @@ const Sfx=(()=>{
 })();
 
 (()=>{
-  const btn=document.getElementById('musicBtn'),panel=document.getElementById('volPanel');
+  const btn=document.getElementById('musicBtn'),opt=document.getElementById('optBtn'),panel=document.getElementById('volPanel');
   const bgmIn=document.getElementById('volBgm'),sfxIn=document.getElementById('volSfx');
   function show(){if(!btn)return;btn.classList.toggle('off',Vol.bgm<=0&&Vol.sfx<=0);
     if(bgmIn){bgmIn.value=Math.round(Vol.bgm*100);bgmIn.nextElementSibling.textContent=bgmIn.value}
@@ -98,9 +98,9 @@ const Sfx=(()=>{
   EV.forEach(t=>document.addEventListener(t,unlock,true));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){Music.stop();Sfx.suspend()}else{Music.play();Sfx.resume()}});
   window.addEventListener('pagehide',()=>{Music.stop();Sfx.suspend()});
-  const open=o=>{if(!panel)return;panel.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false')};
-  if(btn)btn.addEventListener('click',e=>{e.stopPropagation();unlock();open(panel.hidden)});
-  document.addEventListener('pointerdown',e=>{if(panel&&!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)open(false)});
+  const open=o=>{if(!panel)return;panel.hidden=!o;for(const b of[btn,opt])if(b)b.setAttribute('aria-expanded',o?'true':'false')};
+  for(const b of[btn,opt])if(b)b.addEventListener('click',e=>{e.stopPropagation();unlock();open(panel.hidden)});  // ♪ (V1) and the crimson cloth on the stage's top rim (V2)
+  document.addEventListener('pointerdown',e=>{if(panel&&!panel.hidden&&!panel.contains(e.target)&&e.target!==btn&&e.target!==opt)open(false)});
   const close=document.getElementById('volClose');if(close)close.addEventListener('click',()=>open(false));
   if(bgmIn)bgmIn.addEventListener('input',()=>{Vol.bgm=bgmIn.value/100;Music.apply();Music.play();show()});
   // skip to the next theme (the playlist then carries on cycling from there; stays on the rage version while raging)

@@ -16,12 +16,14 @@
   </div>
   <section class="stage" id="stage">
     <canvas id="bg" aria-hidden="true"></canvas><div id="rageGlow" aria-hidden="true"></div>
+    <button class="cloth" id="optBtn" type="button" aria-label="Options" aria-expanded="false" aria-controls="volPanel"></button>
     <button class="mus" id="musicBtn" type="button" aria-label="Sound settings" aria-expanded="false" aria-controls="volPanel">♪</button>
     <div class="volpanel" id="volPanel" role="dialog" aria-label="Sound" hidden>
-      <div class="vhead">Sound<button type="button" class="vclose" id="volClose" aria-label="Close">✕</button></div>
+      <div class="vhead">Options<button type="button" class="vclose" id="volClose" aria-label="Close">✕</button></div>
       <label class="vrow"><span>Music</span><input type="range" id="volBgm" min="0" max="100" step="1"><b>80</b></label>
       <div class="vrow vtrack"><span>Track</span><b id="trackName"></b><button type="button" class="vnext" id="nextTrack" aria-label="Next track">Next ▸▸</button></div>
       <label class="vrow"><span>Effects</span><input type="range" id="volSfx" min="0" max="100" step="1"><b>80</b></label>
+      <div class="vrow vtrack"><span>Debug</span><b></b><button type="button" class="vnext" id="logBtn">Battle log</button></div>
     </div>
     <div class="foehead"><h2 id="foeName"></h2><div class="turns" id="turns"></div></div>
     <div class="pw"><img id="pwIcon" alt=""><span id="pwLabel">Power</span><div class="bar"><i id="pwBar"></i></div></div>
@@ -45,6 +47,7 @@
   <div class="satchel" id="satchel" aria-label="Satchel"></div>
   <div class="toast" id="toast"></div>
 </main>
+<div id="logView" role="dialog" aria-label="Battle log" hidden><div class="lhead"><span>Battle log</span><button type="button" id="logCopy">Copy</button><button type="button" id="logClose" aria-label="Close">✕</button></div><div id="logList"></div></div>
 <div id="eldritch" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div id="hurtflash" aria-hidden="true"></div>
 <script src="js/config.js?v=dev"></script>
 <script src="js/palette.js?v=dev"></script>

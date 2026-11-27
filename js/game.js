@@ -102,7 +102,22 @@ function hud(){$('money').textContent=money}
 let toastQ=[],toastQT=0;
 function foeToast(s){toastQ.push(s);if(toastQ.length>4)toastQ.splice(0,toastQ.length-4);if(!toastQT)toastPump()}
 function toastPump(){if(!toastQ.length){toastQT=0;return}toast(toastQ.shift());toastQT=setTimeout(toastPump,900)}
-function pop(html,side){side=side||'me';if(side==='foe')foeToast(html.split('<small>')[0].replace(/<[^>]+>/g,''));const fd=$('feed-'+side);while(fd.children.length>=4)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=html;fd.prepend(d)}
+/* ---------- full battle log (Options > Battle log, for debugging) ----------
+   Every log line, toast, turn change and burst of damage, with the time and both HPs and the armour left. Copy puts it
+   on the clipboard so it can be pasted into a bug report. Kept across battles (last 1000 lines). */
+const LOG=[],LOG_T0=performance.now();
+function logIt(side,text){if(!text)return;const L=LOG[LOG.length-1];if(L&&L.x===text&&performance.now()-L.ms<1500)return;
+  LOG.push({s:side,x:text,ms:performance.now(),t:((performance.now()-LOG_T0)/1000).toFixed(1),hp:hp,f:foeHp,a:armDur?armDur.map(v=>Math.max(0,Math.round(v))).join('/'):''});
+  if(LOG.length>1000)LOG.shift();if(!$('logView').hidden)renderLogView()}
+const logLine=e=>e.s==='turn'?e.x:`${e.t}s  ${e.s==='foe'?'ENEMY':e.s==='me'?'YOU  ':'     '}  ${e.x}   [HP ${e.hp} | foe ${e.f} | armour ${e.a}]`;
+function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.createDocumentFragment();
+  for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}L.appendChild(f);L.scrollTop=L.scrollHeight}
+$('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
+$('logClose').addEventListener('click',()=>{$('logView').hidden=true});
+$('logCopy').addEventListener('click',()=>{const t=LOG.map(logLine).join('\n'),b=$('logCopy');
+  const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(e){}});
+function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — ').replace(/<[^>]+>/g,''));if(side==='foe')foeToast(html.split('<small>')[0].replace(/<[^>]+>/g,''));const fd=$('feed-'+side);while(fd.children.length>=4)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=html;fd.prepend(d)}
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
 function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f)})}
@@ -115,7 +130,7 @@ function flyIcon(from,to,src,n,done){const a=from.getBoundingClientRect(),z=22;l
     const an=im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.45}px,${dy*.45+lift}px) scale(1.35)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.7)`}],
       {duration:620,delay:i*70,easing:'cubic-bezier(.4,0,.6,1)',fill:'backwards'});
     an.onfinish=()=>{im.remove();flash(to,'bump');if(--left===0&&done)done()}}}
-function toast(s){$('toast').textContent=s;{const b=cv.parentNode.getBoundingClientRect();$('toast').style.top=(b.top-4)+'px'}  // V2: sits on the board's top edge
+function toast(s){logIt('sys',s);$('toast').textContent=s;{const b=cv.parentNode.getBoundingClientRect();$('toast').style.top=(b.top-4)+'px'}  // V2: sits on the board's top edge
   clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',3500)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 const _ga={};function glowA(h,a){let c=_ga[h];if(!c){const n=parseInt(h.slice(1),16);c=_ga[h]=[n>>16&255,n>>8&255,n&255]}return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
@@ -224,7 +239,7 @@ function afterTurn(){
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
   if(phase==='enemy'&&power>=foe.cap&&!summoned){summoned=true;power-=foe.cap;renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();hurtMe(foe.big,'Power attack!')}
-  if(phase==='enemy'){phase='player';curseNow=false;summoned=false}
+  if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();return enemyMove()}}
   renderFoe();
@@ -232,7 +247,7 @@ function afterTurn(){
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);state='falling'}
 }
-function enemyMove(){wardAtTurn=ward;  // a ward raised when her move began also smothers an eldritch blast
+function enemyMove(){wardAtTurn=ward;logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
@@ -469,7 +484,7 @@ function dropBoard(){const box=cv.parentNode,o=$('over');o.classList.remove('on'
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
 function battle(opt){
   Music.setTrack(FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count));
-  foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;qDmg=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
@@ -779,7 +794,7 @@ function strikeFx(d,p,now){if(!now)qDmg+=d||0;const base=$('foe').querySelector(
   if(!now){quietT=0;if(strikeQ.length===n)holdT=0}}
 // the held blows go off: all at once in a rapid burst, then he reels; armour they broke smashes off after the last one
 function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;
-  if(qDmg>0){const r=$('foe').getBoundingClientRect();dmgNums.push({x:r.left+r.width*(.42+Math.random()*.16),y:r.top+r.height*.28,t:0,s:'-'+Math.round(qDmg),big:qDmg>=40})}qDmg=0;
+  if(qDmg>0){const r=$('foe').getBoundingClientRect();dmgNums.push({x:r.left+r.width*(.42+Math.random()*.16),y:r.top+r.height*.28,t:0,s:'-'+Math.round(qDmg),big:qDmg>=40});logIt('me','Blows land: '+Math.round(qDmg)+' damage')}qDmg=0;
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
   smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1}

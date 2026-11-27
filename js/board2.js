@@ -221,6 +221,14 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
   const lit=(X,Y,cx,cy)=>(cx-X)*.6+(cy-Y)*.8;  // >0 toward the upper-left light
   const set=(k,v)=>document.documentElement.style.setProperty(k,v);
   // merchant: a leather coin pouch tied with gold cord, a coin peeking out
+  // options: a strip of crimson cloth wrapped round the stage's top gold rim, knotted in the middle with two short tails
+  set('--cloth',icon(36,18,(X,Y)=>{const O=R_.oxblood;
+    const tail=(x0,dir)=>{const y=Y-9;if(y<0||y>7)return 0;const l=x0+Math.round(y*.45*dir),w=4-(y>=6?(dir>0?(X-l>=2)!==(y===7)?1:0:0):0);  // forked ends
+      return X>=l&&X<l+4&&!(y===7&&X===l+1)&&!(y===7&&X===l+2)?(X===l?O[2]:X===l+3?O[3]:y%3===0?O[3]:O[4]):0};
+    const t=tail(13,-1)||tail(19,1);if(t)return t;
+    if(X>=15&&X<=20&&Y>=0&&Y<=10){const k=Math.hypot((X-17.5)/3,(Y-5)/5);if(k<=1)return k>.75?O[2]:(X+Y)%4===0?O[3]:X<17&&Y<5?O[6]:O[5]}   // the knot
+    if(X<1||X>34||Y<1||Y>8)return null;if((X===1||X===34)&&(Y===1||Y===8))return null;
+    if(Y===1)return O[5];if(Y===8)return O[2];const w=(X+Y*2)%7;return w===0?O[2]:w===1?O[3]:w===5?O[5]:O[4]}));   // diagonal wraps round the rim
   set('--pouch',icon(14,14,(X,Y)=>{const L=R_.leather;if(Y>=1&&Y<=3&&Math.abs(X-6.5)<=1.5+(Y===1?1:0))return Y===1?G[5]:L[3];
     if(Y===4&&Math.abs(X-6.5)<=3)return G[4];const r=Math.hypot((X-6.5)/5.6,(Y-9)/4.6);if(r>1||Y<5)return(X>=10&&X<=12&&Y>=2&&Y<=4)?(Y===2?G[6]:G[4]):null;
     const l=lit(X,Y,6.5,8);return l>2?L[5]:l>0?L[4]:l>-2.5?L[3]:L[2]}));

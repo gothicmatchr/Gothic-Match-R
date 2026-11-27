@@ -116,7 +116,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `battle_theme3*.ogg` (Sister Morwen's theme, 140 BPM, 96 bars ≈ 2:45, softer and atmospheric).
   A battle starts on the enemy's `theme` (index into `TRACKS` in audio.js; random if none); when a track
   ends the next one plays, cycling through the list, staying on rage versions while raging. `sfx/*.ogg`.
-  The Sound panel (♪) shows the current track and has a Next button (`Music.next`, names in `NAMES` in audio.js).
+  The Options panel (`#volPanel`) shows the current track and has a Next button (`Music.next`, names in `NAMES` in audio.js).
+  In V2 it opens from a **crimson cloth** knotted round the stage's top gold rim (`#optBtn`, `--cloth` drawn in board2.js);
+  the ♪ button is hidden in V2 (V1 still uses it). Options also has **Battle log** (debug): `#logView`, a full-height list of
+  every log line, toast, turn change and burst of damage with time, both HPs and armour left (`LOG`/`logIt` in game.js,
+  last 1000 lines, kept across battles), with Copy to paste it into a bug report.
 - `tools/music/` — MIDI sources and Python generators for all audio (see below).
 - `tools/tests/` — headless Playwright stress bot and performance test (see below).
 
