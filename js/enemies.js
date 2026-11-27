@@ -44,4 +44,17 @@ Object.assign(ENEMY_LINES.Oren,{
 Object.assign(ENEMY_LINES.Dask,{
   triumph:["CRUSHED! HAHA!","Did that rattle thy bones?! AGAIN!","THAT is how Dask fights!"],
   taunt:["Bored! Dask is BORED!","Move, worm, or I'll move thee!","Art thou asleep? WAKE UP AND FIGHT!"]});
+// prelude: shown on parchment before each new fight: who they are, then their summon (or power attack).
+Object.assign(ENEMY_LINES.Varro,{prelude:[
+  "Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road! Turn out thy purse, or turn and run. ...Running is also fine.",
+  "And mark me: should my blade tire, my archer Andressa looses from the shadows. She never misses. Seldom misses. She shoots, at any rate."]});
+Object.assign(ENEMY_LINES.Morwen,{prelude:[
+  "I am Sister Morwen. Once I tended the candles of this chapel. Now the candles tend to me.",
+  "Mind my little shadow, Vesper. When my power swells she comes to sip thy warmth, and brings every drop of it home to me."]});
+Object.assign(ENEMY_LINES.Oren,{prelude:[
+  "Captain Oren of the garrison. I hold this gate by oath, and I have never yet broken an oath.",
+  "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});
+Object.assign(ENEMY_LINES.Dask,{prelude:[
+  "I am DASK! Warlord of the burnt wastes! My horde howls my name from here to the mountains!",
+  "When my blood runs hot I hit like the mountain falls. Let my fury fill, and SEE! HA!"]});
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};

@@ -27,6 +27,9 @@ const CRUSH_SWEEP=.75,CRUSH_ZONE=.14,CRUSH_NEAR=.12;
 // Enemy HP damage shows as strikes on his body and armour: one strike per STRIKE_HP (a basic 3-gem match = 7.5 = one
 // strike; big cascades of 40-70 damage = 5-9 strikes), at most STRIKE_MAX, STRIKE_GAP seconds apart.
 const STRIKE_HP=7.5,STRIKE_MAX=10,STRIKE_GAP=.07;
+// Matching this many different kinds of gem in one move makes it a free move (the enemy's counter doesn't go down).
+// 2 made fights ~30% easier in balance runs; 3 keeps it a rarer reward.
+const FREE_KINDS=3;
 // The enemy's Summon/Power bar pulses as a warning once it is this full.
 const SUMMON_WARN=.75;
 // Force gem charge: hold time to start, full charge seconds, perfect window size, diamonds cleared on a perfect, chain strike limits.

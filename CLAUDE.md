@@ -149,9 +149,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (`Sfx.spill`); a weak slingshot pull makes the band go slack and wobble (`Sfx.snap`); in Star
   power, tapping a special gem wiggles it and clunks. No opening tutorial toast, no tutorial Star prompt (only the short "Choose a gem" label).
 - Multi-strike: matching 2–4 gem types in one move replays effects as separate rounds (up to 4), and that move is
-  **free**: the enemy's move counter doesn't go down and it doesn't count toward `QUIET_MAX` (`freeMove`); the Moves
-  plaque bumps instead. Balance bot (6 battles/enemy): enemy turns per battle ~4–6 (was ~6.5–7.5), damage taken
-  ~114–189 (was ~160–215), all wins.
+  **free** when it matches `FREE_KINDS` (3) or more kinds: the enemy's move counter doesn't go down and it doesn't count
+  toward `QUIET_MAX` (`freeMove`); the Moves plaque bumps instead. Balance bot (6 battles/enemy): with 2+ kinds free the
+  enemy got ~4–6 turns per battle and dealt ~114–189 (too easy); with 3+ it is ~7–9.5 turns, ~200–221 damage, all wins
+  (no free moves at all was ~6.5–7.5 turns, ~160–215).
 - Match chains: each cascade link multiplies damage and bucket fill (x2, x3…) for you; the enemy's
   chains multiply his damage up to x2 (`FOE_CHAIN_MAX`). A live ×N badge (top right of the board,
   red for the enemy) grows with each link. Your links also cut the enemy's Summon/Power bar by 1/5.
@@ -185,6 +186,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - The Summon/Power bar pulses (slow opacity, `.bar.warn`) once it is `SUMMON_WARN` (75%) full, as a warning.
 - Merchant: a button in the top bar (`#merchBtn`, a coin pouch in V2) opens the mid-battle merchant on your turn at
   `EMERGENCY_MULT` prices (same as the satchel's +), because the satchel row sits below the fold on most phones.
+- **Prelude** (before each new fight, not on a retry): the board is hidden (`.box.intro`) and the enemy speaks on
+  parchment in the board's place (`prelude`/`preludePage`/`preludeTap`, lines in `ENEMY_LINES.*.prelude`: who they are,
+  then their summon or power attack; on that page the Summon bar pulses and Andressa/Vesper is shown). Lines type out;
+  a tap finishes the line, the next tap moves on; the last page has "To battle". Then `dropBoard()`: the board canvas
+  falls like a stone slab (`.box.drop`, `slab` keyframes), slams (shake, `Sfx.anvil` + `Sfx.boom`, stone dust, a ring)
+  and the gems, held above until then, rain in. `?noprelude` skips it (perf.js, balance.js and stress.py use it).
+- End screens, the merchant, the speech bubble and the prelude use the V2 parchment texture (`--parch`, board2.js).
 - Battle log: your actions left, enemy's right. Gothic parchment speech bubbles to the right
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).

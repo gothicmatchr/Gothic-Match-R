@@ -13,7 +13,7 @@ const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf
   for(const rate of[1,4,6]){const pg=await b.newPage({viewport:{width:393,height:851},deviceScaleFactor:2.75});
     const cdp=await pg.context().newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate});
     const errs=[];pg.on('pageerror',e=>errs.push(e.message));
-    await pg.goto('file://'+ix+'?art='+(process.env.ART||'v1')+(process.env.LOW?'#low':''));await pg.waitForFunction('window.__ft&&window.__ft.length>5');
+    await pg.goto('file://'+ix+'?noprelude&art='+(process.env.ART||'v1')+(process.env.LOW?'#low':''));await pg.waitForFunction('window.__ft&&window.__ft.length>5');
     await pg.waitForTimeout(2500);await pg.evaluate('window.__ft=[]');await pg.waitForTimeout(3000);const idle=stats(await pg.evaluate('window.__ft'));
     await pg.evaluate('window.__ft=[];__busy(3000)');await pg.waitForTimeout(3000);const busy=stats(await pg.evaluate('window.__ft'));
     const lf=await pg.evaluate("typeof lowFx!=='undefined'?lowFx:'n/a'");

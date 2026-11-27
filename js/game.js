@@ -294,6 +294,7 @@ function lose(){
   overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Score ${score}</p><div class="btns"><button class="btn" data-act="retry">Try again</button></div>`);
 }
 $('over').addEventListener('click',e=>{
+  if(state==='intro'){preludeTap();return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act==='spare'||act==='kill'){
     $('foe').classList.add(act==='spare'?'spared':'killed');
@@ -302,7 +303,7 @@ $('over').addEventListener('click',e=>{
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
-  else if(act==='retry'){score=battleScore;battle()}
+  else if(act==='retry'){score=battleScore;battle({retry:1})}
 });
 
 /* ---------- items: satchel + merchant ---------- */
@@ -374,12 +375,41 @@ function hasMove(){
 function fill(){
   do{grid=[];for(let r=0;r<N;r++){grid.push([]);for(let c=0;c<N;c++){let t;do{t=rnd()}while((c>1&&grid[r][c-1].t===t&&grid[r][c-2].t===t)||(r>1&&grid[r-1][c].t===t&&grid[r-2][c].t===t));grid[r].push(gem(t,c,r-N-1))}}}while(!hasMove()&&Math.random()<.999);
 }
-function battle(){
+/* ---------- prelude ----------
+   Before each new fight (not on a retry) the board is hidden and the enemy speaks on parchment: who they are, then
+   their summon or power attack (its Summon bar pulses, and Andressa or Vesper is shown). Tap to finish a line or go on.
+   Then the board drops in like a slab of stone: it falls, slams down (shake, dust, a deep thud) and the gems rain in. */
+let pre=null;
+function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
+function preludePage(){const L=foe.lines.prelude,i=pre.i,last=i===L.length-1,summon=i===1;
+  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':'';
+  overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
+  $('over').classList.add('prelude-on');
+  if(who){const c=foe.lackey?archerArt():catArt();c.className='pre-art';$('over').querySelector('.art').prepend(c)}
+  $('pwBar').parentNode.classList.toggle('warn',summon);
+  const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
+  pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
+  $('over').classList.remove('typed')}
+function preludeTap(){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
+  if(pre.i<foe.lines.prelude.length-1){pre.i++;preludePage();buzz(8);return}
+  pre=null;dropBoard()}
+function dropBoard(){const box=cv.parentNode,o=$('over');o.classList.remove('on','prelude-on','typed');o.innerHTML='';box.classList.remove('intro');renderFoe();
+  for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
+  state='introDrop';box.classList.add('drop');buzz(20);
+  const land=()=>{cv.removeEventListener('animationend',land);box.classList.remove('drop');
+    const m=$('main');flash(m,'slam');Sfx.anvil();Sfx.boom(4);buzz([90,40,180]);hitStop=.08;
+    const r=box.getBoundingClientRect(),cols=['#3d3445','#2c2533','#544a5c','#a89880','#6a5e4e'];
+    for(let k=0;k<=6;k++){burstFx(r.left+r.width*k/6,r.bottom-4,cols,6,cell*3.5);burstFx(r.left+r.width*k/6,r.top+4,cols,3,cell*2.2)}
+    rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
+  cv.addEventListener('animationend',land)}
+window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
+function battle(opt){
   Music.setTrack(FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count));
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;turns=EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;freeMove=false;aim=null;strikes=[];$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
-  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
+  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
+  if(pre)prelude();
 }
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 function showMult(n,foeSide){const m=$('mult');m.textContent='×'+n;m.className='mult on'+(foeSide?' foe':'')+' l'+Math.min(n,5);flash(m,'kick')}
@@ -401,7 +431,7 @@ function step(){
   hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=firstStep&&kinds>=2;firstStep=false;
   if(dbl){const hits=Math.min(4,kinds);floats.push({s:'MULTI-STRIKE x'+hits+'!',x:N/2,y:N/2,life:1.8});pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
-    replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0};if(phase==='player')freeMove=true}  // matching 2+ kinds of gem in one move is a free move
+    replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0};if(phase==='player'&&hits>=FREE_KINDS)freeMove=true}  // matching FREE_KINDS+ kinds of gem in one move is a free move
   made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Force gem!',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
   if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length))}
@@ -693,8 +723,9 @@ let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
   idleTaunt(now);const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
+  const holdGems=state==='intro'||state==='introDrop';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-    const g=grid[r][c];if(!g)continue;const[tx,ty]=tg[r][c];
+    const g=grid[r][c];if(!g||holdGems)continue;const[tx,ty]=tg[r][c];
     if(drag&&drag.g===g&&drag.axis){g.x=tx;g.y=ty;continue}
     if(state==='falling'&&(ty-g.y>.002||g.vy)){g.vy=Math.min(FALL_MAX,(g.vy||0)+FALL_G*dt);g.y+=g.vy*dt;
       if(g.y>=ty){g.y=ty;const v=g.vy;if(v>2.2){g.vy=-v*FALL_BOUNCE;g.sq=Math.min(.22,v*.018);const b=r+1<N&&grid[r+1][c];if(b){b.jv=(b.jv||0)+v*.06}}else{g.vy=0}}
@@ -723,7 +754,7 @@ function frame(now){
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
-  const busy=boardDirty||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0));requestAnimationFrame(frame);

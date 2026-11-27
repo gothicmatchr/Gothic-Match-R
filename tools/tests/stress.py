@@ -7,7 +7,7 @@ with sync_playwright() as p:
         pg=b.new_page(viewport={'width':393,'height':780})
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.add_init_script(path='/tmp/vclock.js')
-        pg.goto('file:///tmp/gs_stress2/index.html')
+        pg.goto('file:///tmp/gs_stress2/index.html?noprelude')
         seen=set();stats={};same=0;last=None;stuck=[];battles=0;actions=0
         for step in range(2500):
             pg.evaluate("__tick(10)")
