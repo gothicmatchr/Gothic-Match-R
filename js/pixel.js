@@ -178,53 +178,50 @@ const FACES={Varro:{o:[74,29],
       P(X(7),20,sk(2));P(X(8),20,C_('bone',2));P(X(9),20,hr(3));P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1));P(X(12),20,sk(2))}
     P(13,22,sk(3));P(18,22,sk(2));
     for(let x=11;x<=20;x++)P(x,33,C_('oxblood',1));for(let x=12;x<=19;x++)P(x,34,x===14||x===17?C_('bone',1):C_('bone',2));for(let x=13;x<=18;x++)P(x,35,C_('oxblood',0))}}};
-// Sister Morwen: a narrow oval face (art.js gives fem enemies their own face shape), moon-pale skin modelled by the
-// candle on the left (lit cheekbone, the far side rounding into cool violet shadow, a shadow under the jaw), almond eyes
-// two pixels tall (whites, green iris, pupil, lashes, lid crease), a short nose drawn by its shadow side and nostrils,
-// full berry lips. Proportions: eyes at mid-head, nose tip halfway to the chin, mouth a third of the way below it.
-// fn: serene and knowing (one corner lifted), ff: wide-eyed shock, fa: a cold, cruel smile.
-{const k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0);
- const eye=(P,X,o)=>{o=o||{};const top=o.top??19;  // one eye; X mirrors the columns; o: wide / narrow / lookAt
-   if(!o.narrow)for(let x=8;x<=11;x++)P(X(x),top-1,k(4));                      // lid crease
-   for(let x=7;x<=12;x++)P(X(x),top,v(0));P(X(6),top-1,v(0));                    // lashes, with an outer flick
-   const rows=o.wide?[top+1,top+2,top+3]:o.narrow?[top+1]:[top+1,top+2];
-   for(const y of rows){P(X(7),y,y===rows[0]?W(2):k(4));P(X(8),y,W(3));P(X(11),y,W(2));P(X(12),y,k(4))}
-   const ir=o.narrow?[top+1]:o.wide?[top+1,top+2]:rows;
-   P(X(9),ir[0],g(4));P(X(10),ir[0],K);if(ir[1]){P(X(9),ir[1],g(3));P(X(10),ir[1],g(2))}  // iris with pupil and a glint
-   for(let x=8;x<=11;x++)P(X(x),rows[rows.length-1]+1,k(3))};                     // lower lid
- const brow=(P,X,pts)=>pts.forEach(([x,y])=>P(X(x),y,v(1)));
+// Sister Morwen, after Jamil's references (semi-realistic anime / manhwa portraits): a soft V jaw with a deep shadow
+// beneath it, pale skin with a rosy flush under the eyes, across the cheeks and on the nose tip, heavy-lidded almond eyes
+// with a thick winged upper lash line, large green irises, a highlight and pinkish lower lids, a small nose shown by its
+// tip, full mauve lips with a glossy lower lip, loose strands of hair falling across her face, and a beauty mark.
+// fn: calm, heavy-lidded, lips closed; ff: eyes wide, lips parted; fa: narrowed eyes and a slow, dark smile.
+{const k=i=>C_('pale',i),f=i=>C_('flush',i),g=i=>C_('verdigris',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0);
+ // one eye, mirrored for the right; the highlight sits on the same (upper-left) side of both irises
+ const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,L=o.lash??19,rows=o.rows??2;
+   for(let x=7;x<=12;x++)P(X(x),L,K);P(X(6),L,K);P(X(5),L-1,K);P(X(6),L-1,K);P(X(7),L+1,K);   // thick upper lash, winged out
+   P(X(13),L+1,v(1));                                                                            // inner corner
+   for(let j=1;j<=rows;j++){const y=L+j;P(X(8),y,W(j===1?3:2));P(X(12),y,W(2));
+     P(X(9),y,j===rows&&rows>1?g(3):g(2));P(X(10),y,j===1?K:g(2));P(X(11),y,j===1?g(1):g(4))}   // large iris, dark at the top
+   P(s>0?9:20,L+1,W(3));                                                                         // highlight
+   for(let x=8;x<=12;x++)P(X(x),L+rows+1,f(2));P(X(7),L+rows,f(2))};                             // pink lower lid
+ const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,v(1)))};
  FACES.Morwen={o:[74,29],
-  base(P,S){// planes of the face, lit by the candle on the left. hw(y) is the face's half-width at each row (local px,
-    // matching the fem face path in art.js): temples, widest at the cheekbones, jaw corner at y 31, a rounded chin at y 41.
-    const hw=y=>y<17?12.4:y<29?13-Math.abs(y-24)*.08:y<31.3?12.2-(y-29)*.6:y<38.5?10.8-(y-31.3)*.75:5.4*Math.sqrt(Math.max(0,1-((y-38.5)/2.4)**2));
-    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y),u=dx/(h||1);
-      if(Math.abs(dx)>h){if(y>=30)S(x,y,k(y<=46?2:3));continue}                          // neck, in the jaw's shadow
-      let t=5;
-      if(dx<-5&&y>=21&&y<=28&&dx+(y-21)*.55<-4.5)t=6;                                    // near cheekbone: a slanted lit plane
-      if(u>.62)t=4;if(u>.86)t=3;                                                          // far side turns away
-      if(dx>3&&y>=27&&y<=33&&dx<10)t=Math.min(t,4);                                       // hollow under the far cheekbone
-      if(dx<-5&&y>=29&&y<=32)t=Math.min(t,5);
-      if(y>=31&&Math.abs(dx)>h-2.2)t=dx<0?Math.min(t,5):3;                                // jaw edge: lit on the near side, dark on the far
-      if(y>=36&&y<=37&&Math.abs(dx)<2.5)t=4;                                              // shadow under the lower lip
-      if(y>=38)t=Math.min(t,Math.abs(dx)<2?5:4);                                          // the small rounded chin
-      if(y<=8)t=Math.min(t,4);                                                             // the helm's brim shades her brow
+  base(P,S){// half-width of the face per row (matches the fem face path in art.js): cheeks, soft V jaw, small chin
+    const hw=y=>y<23?12.6:y<27.7?12.9-(y-23)*.34:y<39?11.3-(y-27.7)*.6:4.5*Math.sqrt(Math.max(0,1-((y-39)/2.9)**2));
+    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y)||.1,u=dx/h;
+      if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?1:2));continue}                                  // a deep shadow under the jaw
+      let t=5;if(u>.5)t=4;if(u>.82)t=3;if(y<=8)t=4;                                              // soft side shadow
       S(x,y,k(t))}
-    for(const x of[12,13])S(x,18,k(4));for(const x of[18,19])S(x,18,k(3));               // eye sockets beside the bridge
-    for(let x=8;x<=11;x++)S(x,24,k(4));for(let x=20;x<=23;x++)S(x,24,k(3));           // soft shadow beneath the eyes
-    // nose: a light bridge, its shadow side, the tip and nostrils
-    P(14,23,k(6));P(14,24,k(6));P(14,25,k(6));P(17,25,k(4));P(17,26,k(4));P(17,27,k(3));
-    P(15,28,k(6));P(16,28,k(5));P(13,29,k(4));P(14,29,k(3));P(17,29,k(3));P(18,29,k(4));P(15,30,k(4));P(16,30,k(4));
-    P(15,31,k(5))},                                                                      // philtrum
-  fn(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;brow(P,X,[[6,17],[7,16],[8,16],[9,15],[10,15],[11,15],[12,16],[13,16]]);eye(P,X)}
-    P(13,32,r(0));for(let x=14;x<=17;x++)P(x,32,r(1));P(18,32,r(0));                  // upper lip
-    for(let x=12;x<=19;x++)P(x,33,r(0));P(20,32,r(0));                                 // mouth line, one corner lifted
-    for(let x=13;x<=18;x++)P(x,34,r(2));P(14,34,r(3));for(let x=14;x<=17;x++)P(x,35,k(4))},
-  ff(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;brow(P,X,[[6,16],[7,15],[8,15],[9,14],[10,14],[11,13],[12,13],[13,14]]);eye(P,X,{wide:1,top:18})}
-    for(let x=14;x<=17;x++)P(x,32,r(1));for(let x=13;x<=18;x++){P(x,33,C_('oxblood',0));P(x,34,C_('oxblood',0))}
-    for(let x=14;x<=17;x++){P(x,35,r(2));P(x,36,k(4))}},
-  fa(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;brow(P,X,[[6,15],[7,15],[8,15],[9,16],[10,16],[11,17],[12,17],[13,18]]);eye(P,X,{narrow:1,top:19})}
-    P(11,31,r(0));P(20,31,r(0));for(let x=12;x<=19;x++)P(x,32,r(0));                    // a thin smile, corners drawn up
-    for(let x=13;x<=18;x++)P(x,33,x===15||x===16?W(3):W(2));for(let x=13;x<=18;x++)P(x,34,r(1));P(15,34,r(2))}}}
+    // rosy flush: under the eyes and across the cheeks (stronger on the lit side), and the tip of the nose
+    for(let x=5;x<=10;x++){S(x,25,f(x>=7&&x<=9?3:4));if(x>=6&&x<=9)S(x,26,f(4))}                   // soft solid patches of blush
+    for(let x=21;x<=26;x++){S(x,25,f(x>=22&&x<=24?3:4));if(x>=22&&x<=25)S(x,26,f(4))}
+    P(14,25,k(6));P(17,26,k(4));P(17,27,k(4));P(15,28,f(3));P(16,28,f(3));P(14,28,k(4));        // small nose: bridge, side, pink tip
+    P(14,29,f(2));P(17,29,f(2));P(15,29,k(4));P(16,29,k(4));P(15,30,k(6));P(16,30,k(5));          // nostrils, philtrum
+    P(15,38,k(6));                                                                               // a small glint on the chin
+    P(6,23,K);                                                                                   // beauty mark
+    // loose strands of hair falling from under the helm across her face
+    // locks of hair falling from under the helm along the sides of her face, framing it like a bob (solid, smooth curves)
+    for(let y=8;y<=31;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,v(0));P(e-1,y,v(1));if(y>=12&&y<=26)P(e-2,y,v(y%4===0?2:1))}
+    for(let y=8;y<=24;y++){const e=Math.round(16-hw(y)+.6+(y<14?(14-y)*.3:0));P(e,y,v(0));P(e+1,y,v(1))}},
+  fn(P){for(const s of[1,-1]){brow(P,s,[[7,16],[8,16],[9,15],[10,15],[11,15],[12,16]]);eye(P,s)}
+    for(let x=13;x<=18;x++)P(x,31,f(1));P(15,31,f(0));P(16,31,f(0));                            // upper lip with its dip
+    for(let x=12;x<=19;x++)P(x,32,f(0));                                                         // the line between the lips
+    for(let x=13;x<=18;x++)P(x,33,f(2));P(14,33,f(4));P(15,33,f(3));for(let x=14;x<=17;x++)P(x,34,k(4))},  // full, glossy lower lip
+  ff(P){for(const s of[1,-1]){brow(P,s,[[7,15],[8,14],[9,14],[10,14],[11,14],[12,15]]);eye(P,s,{lash:18,rows:3})}
+    for(let x=13;x<=18;x++)P(x,31,f(1));for(let x=13;x<=18;x++)P(x,32,K);P(14,33,K);P(15,33,f(0));P(16,33,f(0));P(17,33,K);
+    for(let x=13;x<=18;x++)P(x,34,f(2));P(14,34,f(4));for(let x=14;x<=17;x++)P(x,35,k(4))},
+  fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
+    for(let x=13;x<=18;x++)P(x,31,f(0));P(19,30,f(0));                                           // a slow, dark smile
+    for(let x=12;x<=19;x++)P(x,32,K);P(20,31,K);
+    for(let x=13;x<=18;x++)P(x,33,f(1));P(14,33,f(3));for(let x=14;x<=17;x++)P(x,34,k(4))}}}
 // Captain Oren: a weathered veteran. Steady grey-blue eyes under heavy grey brows, crow's feet, a once-broken nose,
 // grey stubble on a square jaw, and an old scar cut down through the right brow and cheek.
 // fn: stern and level, ff: alarmed, mouth open mid-shout ("Hold the line!"), fa: teeth gritted, brows driven down.
@@ -266,32 +263,6 @@ FACES.Oren={o:[74,29],
     for(let x=11;x<=20;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,(x%2)?C_('bone',2):C_('bone',1));for(let x=11;x<=20;x++)P(x,35,k(1))}};  // gritted teeth
 // P(x,y,col) paints a pixel; S(x,y,col) paints only over skin already there (for stubble, freckles, scars on the face)
 const SKIN=new Set([...RAMPS.skin,...RAMPS.pale].map(h=>parseInt(h.slice(1),16)));
-// ?face=anime: an anime-style Morwen to compare with (preview only). Big eyes (4 px tall: lash line, irises shading
-// from dark to a glow, pupil, white highlight), thin short brows, a tiny nose, a small mouth, flat two-tone cel shading
-// with hard shadow shapes, a touch of blush.
-if(/face=anime/.test(location.search)){const k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0);
-  const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,top=o.top??18,h=o.h??4;
-    for(let x=6;x<=12;x++)P(X(x),top,v(0));P(X(5),top-1,v(0));P(X(6),top-1,v(0));             // heavy upper lash, outer flick
-    for(let y=top+1;y<=top+h;y++){P(X(7),y,W(3));P(X(12),y,W(2))}
-    const tones=[g(1),g(2),g(3),g(4)];for(let j=0;j<h;j++)for(let x=8;x<=11;x++)P(X(x),top+1+j,tones[Math.min(3,Math.round(j*3/(h-1||1)))]);
-    if(h>=2){P(X(9),top+2,K);P(X(10),top+2,K);if(h>=3){P(X(9),top+3,K);P(X(10),top+3,g(2))}}  // pupil
-    P(s>0?8:20,top+1,W(3));P(s>0?9:21,top+1,W(3));if(h>=4)P(s>0?11:23,top+h,W(3));          // highlights on the same side in both eyes
-    for(let x=8;x<=11;x++)P(X(x),top+h+1,k(3))};                                             // thin lower lash
-  FACES.Morwen={o:[74,29],
-    base(P,S){const hw=y=>y<23?12.5:y<28.6?12.5-(y-23)*.3:y<40.3?10.8-(y-28.6)*.69:Math.max(0,2.7-(y-40.3)*1.6);
-      for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y);
-        if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?3:4));continue}                               // neck: one hard shadow tone
-        let t=5;if(dx>h-3.5&&y>=14)t=4;if(y>=33&&dx>h-4.5)t=4;if(y<=8)t=4;                      // cel shadow down the far side
-        S(x,y,k(t))}
-      P(17,28,k(4));P(16,29,k(3));                                                                // a tiny nose
-      for(const[x,y]of[[5,27],[6,27],[7,26],[24,26],[25,27],[26,27]])S(x,y,r(3))},              // blush
-    fn(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[7,15],[8,14],[9,14],[10,14],[11,15]].forEach(([x,y])=>P(X(x),y,v(1)));eye(P,s)}
-      for(let x=14;x<=17;x++)P(x,33,r(1));P(18,32,r(1));P(15,34,r(3))},                          // small mouth, one corner up
-    ff(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[7,14],[8,13],[9,13],[10,13],[11,14]].forEach(([x,y])=>P(X(x),y,v(1)));eye(P,s,{top:17,h:5})}
-      for(let x=14;x<=17;x++){P(x,32,r(1));P(x,35,r(2))}P(14,33,K);P(14,34,K);for(let x=15;x<=16;x++){P(x,33,C_('oxblood',0));P(x,34,C_('oxblood',1))}P(17,33,K);P(17,34,K)},
-    fa(P){for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17]].forEach(([x,y])=>P(X(x),y,v(1)));eye(P,s,{top:19,h:2})}
-      for(let x=13;x<=18;x++)P(x,33,r(1));P(12,32,r(1));P(19,32,r(1));P(17,34,W(3))}};            // a sly smile with a little fang
-}
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
   const at=(px,py)=>{const X=o[0]+px,Y=o[1]+py;return X<0||Y<0||X>=c.width||Y>=c.height?-1:(Y*c.width+X)*4};
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};

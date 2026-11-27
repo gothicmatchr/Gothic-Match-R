@@ -49,11 +49,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   canvases stay in the DOM but invisible, so hit tests (`pixHit`, `armourSpot`) and `Scars` work unchanged.
   `FACES` holds hand-placed pixel faces (base + `fn`/`ff`/`fa`), used when an enemy has `pxFace:1` (Varro, Morwen, Oren). In a face's
   `base(P,S)`, `S` paints only over skin already there (stubble, scars), so detail never spills onto hair or armour.
-  Fem enemies get their own face path in art.js with real structure: straight-ish temples, widest at the cheekbones,
-  a slight jaw corner at mouth level, jaw lines running in to a small rounded chin ~7 px below the mouth (no ears, the
-  hair covers them). Morwen's shading follows those planes (`hw(y)` in FACES.Morwen = the face's half-width per row):
-  a slanted lit cheekbone on the candle side, the far side turning away, a hollow under the far cheekbone, jaw edges,
-  the neck below the jaw in shadow. (An oval looked like an egg, a long V jaw looked pointed; Jamil flagged both.) Her eyes are
+  Fem enemies get their own face path in art.js: widest at the cheekbones, a soft V jaw to a small rounded chin.
+  Morwen's face follows Jamil's references (semi-realistic anime / manhwa portraits): a deep shadow under the jaw,
+  soft side shading, solid patches of rosy blush (enemy-only `flush` ramp) under the eyes and on the nose tip,
+  heavy-lidded almond eyes with a thick winged upper lash, large green irises with a highlight on the same side in both
+  eyes and pink lower lids, a small nose shown by its tip, full mauve lips with a glossy lower lip, locks of hair framing
+  the face along its edges (strands crossing the face read as cracks at this size), and a beauty mark under one eye.
+  History: a plain oval read as an egg, a long V as pointed, a big-eyed chibi-anime test was disliked. Her eyes are
   two pixels tall with whites, iris, pupil, lashes and lid crease; nose drawn by its shadow side; proportions follow
   eyes at mid-head, nose tip halfway to the chin, mouth a third below. Jamil found the first version mask-like.
   Per-enemy palettes: `FOES[].ramps` limits which ramps that enemy's layers (and its lackey/familiar) snap to; ramps in
