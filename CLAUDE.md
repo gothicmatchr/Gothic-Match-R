@@ -58,6 +58,9 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   up crisply); the crossbow and warhammer swing go through it (overridden on DOMContentLoaded, after game.js loads).
   `pxGlint` is the match-burst sparkle in whole art pixels. `itemArt` draws 20 px palette item icons (shown at 32 px).
   Buckets are gold chalices (`--chalice`) that fill from the bottom: `renderGauges` sets `--f` (0..1) on each `.g`.
+  HUD icons are also drawn in board2.js as CSS vars: `--coin`, `--pip` (HP shields), `--a0`..`--a3` (pauldrons, helm,
+  faulds, cuirass) used by the armour row (`.segs i::before`; a broken piece is matched by `b[style="width:0%"]`).
+  The V2 top bar is a flex row that wraps (enemy HP drops to a second line) rather than overlapping on narrow phones.
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files

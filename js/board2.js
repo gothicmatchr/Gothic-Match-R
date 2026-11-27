@@ -190,4 +190,30 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
   const im=x.getImageData(0,0,W,H),d=im.data,on=new Uint8Array(W*H);for(let i=0;i<W*H;i++)on[i]=d[i*4+3]>0?1:0;
   for(let i=0;i<W*H;i++){if(on[i])continue;const X=i%W;if((X>0&&on[i-1])||(X<W-1&&on[i+1])||(i>=W&&on[i-W])||(i<W*H-W&&on[i+W])){d[i*4]=10;d[i*4+1]=8;d[i*4+2]=12;d[i*4+3]=255}}
   x.putImageData(im,0,0);document.documentElement.style.setProperty('--chalice','url('+c.toDataURL()+')')}
+/* ---------- HUD icons: coin, HP pips, armour pieces (CSS vars, shown at 1.6x) ---------- */
+{const S=R_.silver,G=R_.gold,ink=[10,8,12];
+  // draw by a per-pixel function f(x,y) -> colour or null, then outline in ink
+  const icon=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,on=new Uint8Array(w*h);
+    for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const col=f(X,Y);if(!col)continue;const v=parseInt(col.slice(1),16),i=(Y*w+X)*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255;on[Y*w+X]=1}
+    for(let i=0;i<w*h;i++){if(on[i])continue;const X=i%w;if((X>0&&on[i-1])||(X<w-1&&on[i+1])||(i>=w&&on[i-w])||(i<w*h-w&&on[i+w])){d[i*4]=ink[0];d[i*4+1]=ink[1];d[i*4+2]=ink[2];d[i*4+3]=255}}
+    x.putImageData(im,0,0);return'url('+c.toDataURL()+')'};
+  const lit=(X,Y,cx,cy)=>(cx-X)*.6+(cy-Y)*.8;  // >0 toward the upper-left light
+  const set=(k,v)=>document.documentElement.style.setProperty(k,v);
+  set('--coin',icon(10,10,(X,Y)=>{const r=Math.hypot(X-4.5,Y-4.5);if(r>4.4)return null;const l=lit(X,Y,4.5,4.5);
+    return r>3.3?(l>1?G[5]:l>-1.5?G[3]:G[2]):(l>1.5?G[6]:l>-1?G[4]:G[3])}));
+  // HP pip: a small heater shield
+  set('--pip',icon(9,10,(X,Y)=>{const w=Y<5?4.4:4.4-(Y-4)*.8;if(Math.abs(X-4)>w||Y>8)return null;const l=lit(X,Y,4,4);
+    return X===4?S[6]:l>1?S[5]:l>-1?S[4]:S[3]}));
+  // armour pieces: 0 pauldrons, 1 helm, 2 lower chest (faulds), 3 upper chest (cuirass)
+  const steel=l=>l>2?S[6]:l>.5?S[5]:l>-1.5?S[4]:S[3];
+  set('--a0',icon(13,11,(X,Y)=>{for(const[cx,cy,r]of[[6,10,8],[6,12,7.3]]){}const r1=Math.hypot(X-6,Y-11);
+    if(r1>9||r1<3.5||Y>9)return null;const band=r1>6.8?0:r1>5.4?1:2;if(Math.abs(r1-6.8)<.5||Math.abs(r1-5.4)<.5)return S[2];
+    if(Math.abs(r1-8.6)<.45&&Y<5)return G[4];return steel(lit(X,Y,6,6)+1-band*.6)}));
+  set('--a1',icon(13,11,(X,Y)=>{const dome=Y<6&&Math.hypot((X-6)/5.6,(Y-6)/5.4)<=1,lower=Y>=6&&Y<=10&&Math.abs(X-6)<=5.6-(Y-6)*.3;if(!dome&&!lower)return null;
+    if(Y===6&&Math.abs(X-6)>1)return R_.obsidian[1];if(X===6&&Y>=1&&Y<=8)return Y===1?G[5]:S[6];if(Y===7&&(X===3||X===9))return R_.obsidian[2];return steel(lit(X,Y,6,4))}));
+  set('--a2',icon(13,11,(X,Y)=>{if(Y<1||Y>9)return null;const band=Math.floor((Y-1)/3),w=5.4+band*.4;if(Math.abs(X-6)>w)return null;
+    if((Y-1)%3===2)return S[2];if(X===6)return G[4];return steel(lit(X,Y,6,band*3+1))}));
+  set('--a3',icon(13,11,(X,Y)=>{if(Y>10)return null;const w=Y<6?5.6:5.6-(Y-5)*1.05;if(Math.abs(X-6)>w)return null;
+    if(Y===0&&Math.abs(X-6)<3)return null;if(Y<=1&&Math.abs(X-6)<=3)return G[4];if(X===6)return S[6];return steel(lit(X,Y,6,3)+(X<6?.6:-.6))}));
+}
 })();
