@@ -980,6 +980,9 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 icons=[0,1,2,3,4,5].map(t=>gemCanvas(t,64).toDataURL());
 $('pwIcon').src=icons[RED];
 $('wardTag').style.setProperty('--ico','url('+icons[1]+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
+if(ART2){  // V2 has no top bar: HP lives on the board's side bars; Ward/Pierce sit in the stage's bottom-left, gold + merchant bottom-right
+  const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
+  L.append($('wardTag'),$('ammoTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
 $('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===STAR&&state==='select'){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}

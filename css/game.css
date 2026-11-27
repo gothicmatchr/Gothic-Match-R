@@ -400,3 +400,13 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
   .art2 .merch{width:30px;height:30px;margin-left:5px;background-size:19px 19px,auto}.art2 .ward{width:20px;height:20px;background-size:14px 14px,auto}}
 /* V2 toast: just above the board, centred (toast() sets top from the board's position) */
 .art2 .toast{bottom:auto;transform:translate(-50%,-100%);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+/* V2: no top bar. The side bars already show both HPs; Ward/Pierce badges sit bottom-left of the stage (beside the
+   music button, just above your HP bar) and gold + the merchant pouch bottom-right, so the characters get the height. */
+.art2 main>.top{display:none}
+.art2 main{grid-template-rows:minmax(0,1fr) auto auto;padding-top:max(6px,env(safe-area-inset-top))}
+.art2 .stage>.hudL,.art2 .stage>.hudR{position:absolute!important;bottom:8px;z-index:4;display:flex;align-items:center;gap:6px;pointer-events:none}
+.art2 .stage>.hudL{left:54px}.art2 .stage>.hudR{right:10px}
+.art2 .hudR .score{gap:0;background:rgba(10,8,12,.7);box-shadow:inset 0 0 0 1px #6b4e1e;padding:3px 3px 3px 8px;pointer-events:auto}
+.art2 .hudR .coin b{font-size:16px;text-shadow:0 2px 0 #0a080c;font-variant-numeric:tabular-nums}
+.art2 .hudR .merch{width:30px;height:30px;background-size:19px 19px,auto}
+.art2 .hudL .ward{width:24px;height:24px;background-size:18px 18px,auto}
