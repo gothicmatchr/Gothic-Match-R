@@ -197,3 +197,16 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .choose{position:absolute;left:50%;top:-15px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;font-size:16px;color:#ffd1ea;padding:3px 14px;border-radius:999px;
   background:rgba(42,13,34,.92);box-shadow:inset 0 0 0 1px #ff9ad5;opacity:0;transition:opacity .2s}
 .choose.on{opacity:1;animation:choose 1.2s ease-in-out infinite}@keyframes choose{50%{opacity:.7}}
+/* V2 art (?art=v2): the enemy is drawn into one canvas (.comp); the original layers stay invisible for hit tests.
+   Motion snaps to whole pixels: no scale, skew, rotation or brightness filters on pixel art. */
+.art2 #foe .fig>canvas:not(.comp),.art2 #foe .rig{opacity:0!important;will-change:auto}
+.art2 #foe canvas.comp{inset:auto;left:-10%;top:-23.529%;width:120%;height:194.118%}
+.art2 #foe canvas.target,.art2 #foe canvas.struck{animation:none}
+.art2 .stage.rage #foe:not(.down) .fig{filter:none}
+.art2 #foe.hit .fig{animation:hit2 .35s steps(1,end)}
+@keyframes hit2{0%{transform:translateX(5px)}33%{transform:translateX(-3px)}66%{transform:translateX(2px)}100%{transform:none}}
+.art2 #foe.flinch .fig{animation:flinch2 .9s steps(1,end)}
+@keyframes flinch2{0%{transform:translateX(10px)}15%{transform:translateX(6px)}30%{transform:translateX(8px)}50%{transform:translateX(3px)}75%{transform:translateX(2px)}100%{transform:none}}
+.art2 #foe.attack .fig{animation:lunge2 .55s steps(1,end)}
+@keyframes lunge2{0%{transform:translateY(-3px)}25%{transform:translateY(-5px)}45%{transform:translateY(10px)}70%{transform:translateY(5px)}100%{transform:none}}
+.art2 #bg{object-fit:cover}

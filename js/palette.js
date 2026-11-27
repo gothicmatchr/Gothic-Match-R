@@ -1,0 +1,23 @@
+// Gothic Match R V2 art: master palette and the art switch.
+// ?art=v2 turns the new pixel-art pipeline on, ?art=v1 turns it off; the choice is remembered.
+let ART2=false;
+try{const q=new URLSearchParams(location.search).get('art');if(q==='v1'||q==='v2')localStorage.setItem('gothicmatchr-art',q);
+  ART2=(q||localStorage.getItem('gothicmatchr-art'))==='v2'}catch(e){}
+if(ART2)document.documentElement.classList.add('art2');
+// Ramps run dark -> light. Shadows lean violet/blue, highlights lean warm gold.
+const RAMPS={
+  obsidian:['#0a080c','#141018','#1f1a24','#2c2533','#3d3445','#544a5c'],
+  midnight:['#0e1424','#1a2540','#2c3d63','#4a6290'],
+  moon:['#6f86ab','#8fa6c8','#c4d2e6','#eef2f8'],
+  oxblood:['#1e060a','#2a0a10','#4a1018','#6e1a22','#9a2a2e','#c24a44','#e07a60'],
+  gold:['#2a1c0a','#3a2a10','#6b4e1e','#a07a32','#c9a24a','#e8d08a','#fff2c4'],
+  silver:['#1c1e26','#2e3240','#4a505e','#6e7684','#9aa2ae','#c4cad2','#eceef2'],
+  verdigris:['#12241f','#1e3a36','#2f5e55','#4f8a7a','#8cc0aa'],
+  violet:['#140a20','#1e1030','#3a2058','#5e3a8a','#9a72c4','#cdb4ec'],
+  skin:['#2a1418','#4a2828','#7a4a3c','#a8735a','#cf9e80','#ecc8aa','#fbe6d2'],
+  leather:['#1a100c','#2a1a12','#4a3020','#6e4a30','#9a6a44','#c4945e'],
+  rose:['#4a1430','#8a2450','#c8507a','#f0a0bc'],
+  bone:['#6a5e4e','#a89880','#d8ccb4','#f4ecdc']};
+// flat lookup: PAL[i] = {r,g,b,ramp,idx}
+const PAL=[];const RAMPKEYS=Object.keys(RAMPS);
+for(const k of RAMPKEYS)RAMPS[k].forEach((h,i)=>{const n=parseInt(h.slice(1),16);PAL.push({r:n>>16,g:(n>>8)&255,b:n&255,ramp:k,idx:i})});

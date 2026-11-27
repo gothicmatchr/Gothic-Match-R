@@ -53,6 +53,9 @@ const Pose=(()=>{
     if(threat){b.rU+=Math.sin(t*2.6)*3;b.rF+=Math.sin(t*2.6+1)*4;b.lF+=Math.sin(t*3.1)*3;b.ty+=Math.sin(t*2.2)*1.2}  // menacing sway, blade trembling
     return b}
   function apply(){
+    if(typeof ART2!=='undefined'&&ART2){  // V2 art: the compositor draws the arms; the figure only moves in whole art pixels
+      const ap=1.6,dx=Math.round(cur.lean*1.5)*ap,dy=Math.round((cur.ty+(cur.sc-1)*40)/ap)*ap;
+      el.foe.style.transform=(dx||dy)?`translate(${dx}px,${dy}px)`:'';el.foe.classList.toggle('threat',on||!!strike);return}
     el.rU.style.transform=`rotate(${cur.rU.toFixed(2)}deg)`;el.rF.style.transform=`rotate(${cur.rF.toFixed(2)}deg)`;
     el.lU.style.transform=`rotate(${cur.lU.toFixed(2)}deg)`;el.lF.style.transform=`rotate(${cur.lF.toFixed(2)}deg)`;
     el.foe.style.transform=(cur.lean||cur.ty||cur.sc!==1)?`translateY(${cur.ty.toFixed(2)}px) rotate(${cur.lean.toFixed(2)}deg) scale(${cur.sc.toFixed(3)})`:'';
