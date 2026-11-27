@@ -30,7 +30,11 @@ const ARMOUR_HIT=.4;
 const CRUSH_SWEEP=.75,CRUSH_ZONE=.14,CRUSH_NEAR=.12;
 // Damage to the enemy (HP + armour) shows as strikes on his body and armour: one strike per STRIKE_HP (a basic 3-gem
 // match ~10 = one strike; big cascades ~60-100 = 6-10), at most STRIKE_MAX, STRIKE_GAP seconds apart.
-const STRIKE_HP=10,STRIKE_MAX=10,STRIKE_GAP=.07;
+const STRIKE_HP=10,STRIKE_MAX=10,STRIKE_GAP=.045;
+// Delayed impact: a move's strikes are held while he stands for a beat (small glints mark where each blow will land),
+// then they all go off in a rapid burst. They erupt STRIKE_DELAY s after the last damage of the move (cascades keep
+// adding), but never later than STRIKE_WAIT_MAX s after the first. Armour they break smashes off after the last blow.
+const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.3;
 // Matching this many different kinds of gem in one move makes it a free move (the enemy's counter doesn't go down).
 // 2 made fights ~30% easier in balance runs; 3 keeps it a rarer reward.
 const FREE_KINDS=3;

@@ -187,7 +187,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   slivers (`drawShred`). Varro's short sword is serrated (`serrated:1`) and he holds it up in a guard
   at rest (`rest` pose in FOES, `Pose.setRest`) so it is always in view.
 - Damage to the enemy shows as **strikes** (`strikeFx`): one per `STRIKE_HP` (10) of HP + armour damage (a basic
-  3-gem match = 1, a big cascade = 6–10), max `STRIKE_MAX`, `STRIKE_GAP` apart. When a match hits armour ~80% of the
+  3-gem match = 1, a big cascade = 6–10), max `STRIKE_MAX`, `STRIKE_GAP` apart. **Delayed impact** (Jamil's idea): a
+  move's strikes are held (`strikeQ`) while he stands still and glinting crosses mark where each blow will land
+  (`drawMark`); `STRIKE_DELAY` (0.6 s) after the move's last damage (cascades keep adding, capped by `STRIKE_WAIT_MAX`)
+  they all go off in a rapid burst (`erupt`): his hit reaction, a boom and shake for big ones. Armour those blows break
+  stays on him until the last blow, then smashes off (`pendingSmash`). Crush on skin and bucket body blows land at once. When a match hits armour ~80% of the
   strikes land on that piece (steel sparks + clank), the rest on the body (pale dust + thwack; no blood). Also on
   bucket body blows and crush on skin.
 - The Summon/Power bar pulses (slow opacity, `.bar.warn`) once it is `SUMMON_WARN` (75%) full, as a warning.
