@@ -1,7 +1,7 @@
-"""Match-3 style gem sound effects, synthesised. Satisfying, rounded sounds kept dark and deep
-to match the gothic game: D harmonic minor notes pitched low (gem bells around D4-D5 rather than D6-D8),
-soft bell timbres, a gentle treble roll-off (`air`) and a dark stone-hall reverb,
-organ/choir colour on the bigger effects."""
+"""Match-3 style gem sound effects, synthesised. Solid and earthy rather than plinky (Jamil): the gem set is physical
+impacts, not pitched bells: struck stone (modal resonances), dull coin chinks, wood, grit and gravel, low thuds and
+rumble, a dark hall reverb and a gentle treble roll-off (`air`). The enemy blows, crush, anvil, clunk, snap, hiss and drain
+keep their own recipes. Keep each sound's main energy above ~400 Hz so phone speakers still carry it."""
 import numpy as np, wave, subprocess, os, sys
 
 SR = 48000
@@ -67,7 +67,7 @@ def sparkle(d=.4, n=7, lo='D7', hi='D8'):
     return out[:int(d * SR) + int(.25 * SR)]
 
 def mix(*parts, length=None):
-    L = length or max(len(p) for p, _, _ in parts)
+    L = length or max(int(at * SR) + len(p) for p, at, _ in parts)  # room for parts that start late
     out = np.zeros(L)
     for p, at, g in parts:
         s = int(at * SR); e = min(L, s + len(p)); out[s:e] += p[:e - s] * g
@@ -93,56 +93,35 @@ def finish(name, x, peak=.89, tail=.7, air=None):
                     os.path.join(ROOT, 'audio', 'sfx', f'{name}.ogg')], check=True)
     print(name, round(len(x) / SR, 2), 's')
 
-# MATCH: a soft, dark bell on D5 (an octave below the old D6 ping, its bright partials rolled off) over a warm
-# marimba body on D4. Kept above ~400 Hz so phone speakers still play it. The game steps it up the
-# D harmonic minor scale per gem, at most one octave, so long chains never turn shrill.
-f = hz('D5')
-finish('match', mix((bell(f, .8, 1.1, 2.0), 0, .75), (marimba(f / 2, .45), 0, .55), (bell(f * 2, .25, .4, 3.0), 0, .05)), tail=.7, air=2600)
 
-# POP: glassy bubble pop, a quick rising blip with a tiny click and a bright tick.
-blip = sweep(340, 860, .08) * env(T(.08), .001, .08)
-click = lp(noise(.014), 1400) * env(T(.014), .0005, .014)
-tick = bell(hz('D5'), .16, .9, 2.0)
-finish('pop', mix((blip, 0, .9), (click, 0, .4), (tick, .01, .3)), tail=.4, air=3000)
+# ---------- earthy building blocks (Jamil: "less plinky, more solid and earthy") ----------
+# modal(): a struck object as a few inharmonic, quickly damped resonances (stone, metal, wood), excited by a click.
+STONE = ([1, 1.58, 2.31, 3.12, 4.07], [.09, .06, .045, .03, .02], [1, .6, .45, .3, .2])
+COIN = ([1, 2.76, 5.4], [.09, .05, .025], [1, .5, .25])
+WOOD = ([1, 2.57, 4.3], [.07, .04, .02], [1, .45, .2])
+def modal(f0, kind, d=.4, damp=1.0):
+    t = T(d); ratios, decays, amps = kind
+    return sum(a * np.sin(2 * np.pi * f0 * r * t + rng.uniform(0, 6)) * np.exp(-t / (dc * damp)) for r, dc, a in zip(ratios, decays, amps)) * np.minimum(1, t / .0008)
+def band(x, lo, hi): return hp(lp(x, hi), lo)
+def burst(d, lo, hi): return band(noise(d), lo, hi) * env(T(d), .0005, d)  # a short filtered noise burst
+def grit(d, n, lo=700, hi=2200, fade=True):  # sparse little ticks: crumbling stone, gravel
+    out = np.zeros(int(d * SR) + 400)
+    for i in range(n):
+        st = int(rng.uniform(0, d) * SR); tick = burst(.006, lo, hi) * rng.uniform(.3, 1) * ((1 - st / len(out)) if fade else 1)
+        out[st:st + len(tick)] += tick
+    return out
+def thump(f0, f1, d): return sweep(f0, f1, d) * env(T(d), .002, d)
 
-# FORGE: special gem created. Quick sparkling arpeggio up D harmonic minor, a soft whoosh and shimmer.
-arp = mix(*[(bell(hz(nm), .55, 1.1, 2.0), i * .055, .7) for i, nm in enumerate(['D4', 'F4', 'A4', 'C#5', 'D5', 'F5'])])
-whoosh = bp_sweep(noise(.4), 300, 1800) * env(T(.4), .25, .4)
-choir = sum(np.sin(2 * np.pi * hz(nm) * (1 + dt) * T(.6)) for nm in ['D3', 'A3', 'D4'] for dt in (-.003, .003)) * env(T(.6), .12, .6)
-finish('forge', mix((arp, 0, 1), (lp(whoosh, 4000), 0, .15), (sparkle(.35), .3, .5), (lp(choir, 1500), .05, .18)), tail=1.0, air=3000)
-
-# GOLD: gold gem burst. Soft thump, coin-like double chime, sparkle.
-thump = sweep(130, 40, .2) * env(T(.2), .002, .2)
-coin1 = mix((bell(hz('A4'), .45, 1.6, 2.76), 0, 1), (bell(hz('D5'), .4, 1.3, 2.76), 0, .6))
-finish('gold', mix((thump, 0, .9), (coin1, 0, .55), (coin1, .07, .45), (sparkle(.3), .08, .4)), tail=.9, air=2800)
-
-# GOLD PERFECT: bigger thump, D minor bell chord, rising glissando sparkle.
-chord = mix(*[(bell(hz(nm), 1.2, 1.5, 2.0), 0, .5) for nm in ['D4', 'F4', 'A4', 'D5']])
-gl = mix(*[(bell(hz(nm), .35, .8, 2.0), i * .035, .45) for i, nm in enumerate(['D4', 'E4', 'F4', 'G4', 'A4', 'Bb4', 'C#5', 'D5'])])
-finish('gold_perfect', mix((sweep(150, 35, .35) * env(T(.35), .002, .35), 0, 1), (chord, 0, .7), (gl, .05, .6), (sparkle(.5, 10), .25, .45),
-                          (bell(hz('D5'), .7, 1.6, 2.76), 0, .3)), tail=1.2, air=3000)
 
 # FIZZLE: overshot hold. Soft descending "wah" with a dull plop.
 wah = sweep(700, 180, .45) * env(T(.45), .01, .45)
 finish('fizzle', mix((lp(wah, 1500), 0, .9), (sweep(220, 90, .12) * env(T(.12), .002, .12), .3, .5)), tail=.5)
 
-# SLING: rubber-band twang into a whoosh.
 def pluck(f, d):  # Karplus-Strong
     n = int(SR / f); buf = rng.uniform(-1, 1, n); out = np.zeros(int(d * SR))
     for i in range(len(out)):
         out[i] = buf[i % n]; buf[i % n] = .5 * (buf[i % n] + buf[(i + 1) % n]) * .996
     return out
-tw = pluck(hz('D3'), .35) * sweep(1, 1, .35) ** 0  # plain pluck
-wh = bp_sweep(noise(.45), 500, 1800) * np.sin(np.pi * T(.45) / .45)
-finish('sling', mix((tw, 0, .8), (sweep(150, 450, .12) * env(T(.12), .003, .12), 0, .3), (lp(wh, 1800), .03, .4), (bell(hz('A4'), .25, .8, 2), .02, .25)), tail=.5, air=2600)
-
-# BUCKET: power attack. Impact, swelling D minor organ-choir chord, sparkle burst.
-imp = mix((lp(noise(.12), 2500) * env(T(.12), .001, .12), 0, 1), (sweep(130, 40, .25) * env(T(.25), .002, .25), 0, 1))
-d = .9; tt = T(d)
-pad = sum((np.sign(np.sin(2 * np.pi * hz(nm) * (1 + dt) * tt)) * .3 + np.sin(2 * np.pi * hz(nm) * (1 + dt) * tt))
-          for nm in ['D4', 'F4', 'A4', 'D5'] for dt in (-.004, 0, .004))
-pad = lp(pad, 1800) * env(tt, .04, d)
-finish('bucket', mix((imp, 0, 1), (pad, 0, .26), (bell(hz('D5'), .8, 1.2, 2), 0, .4), (bell(hz('A5'), .7, 1.2, 2), .04, .3), (sparkle(.4, 9), .1, .4)), tail=1.1, air=2800)
 
 # CLUNK: "not yet" (bucket not full, special gem can't be picked, board locked at a lower pitch).
 # A dull, muffled wooden knock on D3 with a short low thud. No reverb sparkle: it should feel inert.
@@ -153,10 +132,6 @@ finish('clunk', mix((knock, 0, .9), (thud, 0, .7), (lp(noise(.02), 1200) * env(T
 # SNAP: a weak slingshot pull. The band slackens: a short low pluck that bends down, no whoosh.
 sn = pluck(hz('A2'), .22) * env(T(.22), .001, .22)
 finish('snap', mix((lp(sn, 1800), 0, .9), (sweep(260, 120, .08) * env(T(.08), .002, .08), 0, .35)), tail=.3)
-
-# SPILL: dust landing in a full bucket sparks over the rim. Tiny, high, quick: two bell ticks and a fizz.
-fz = lp(hp(noise(.08), 900), 2200) * env(T(.08), .001, .08)
-finish('spill', mix((bell(hz('C#5'), .18, .7, 2.0), 0, .5), (bell(hz('D5'), .18, .7, 2.0), .03, .4), (fz, 0, .15)), tail=.35, air=2600)
 
 # HIT: an enemy blow lands. Heavy low thump, a dull crunch and a dark ring on D (A2/D3), short room tail.
 boom = sweep(140, 38, .32) * env(T(.32), .002, .32)
@@ -185,7 +160,44 @@ gl = mix(*[(bell(hz(nm), .6, .8, 2.0), i * .07, .45) for i, nm in enumerate(['D5
 air = lp(bp_sweep(noise(.9), 2500, 600), 3000) * np.sin(np.pi * T(.9) / .9) * .25
 finish('drain', mix((gl, 0, 1), (air, 0, 1)), tail=.9)
 
-# BOOM: big matches and cascades. A deep sub thump with a bright D-minor shimmer on top, for bombast.
-sub = sweep(90, 38, .45) * env(T(.45), .002, .45)
-shim = mix(*[(bell(hz(nm), .6, 1.0, 2.0), 0, g) for nm, g in (('D4', .4), ('A4', .3), ('F4', .25))])
-finish('boom', mix((sub, 0, 1), (lp(noise(.05), 3000) * env(T(.05), .0005, .05), 0, .4), (shim, .01, .5), (sparkle(.3, 6), .03, .3)), tail=.8, air=2600)
+
+# ---------- the earthy gem set ----------
+# MATCH: stone striking stone. A dull clack (struck-stone modes ~520 Hz) on a low thud body, a click of contact and a
+# little crumble after. The game raises it only slightly per gem in a chain (heavier, not a musical scale).
+finish('match', mix((modal(520, STONE, .3), 0, .8), (thump(150, 70, .09), 0, .9), (burst(.012, 900, 2500), 0, .35),
+                    (grit(.12, 5, 700, 1900), .012, .25)), tail=.35, air=3000)
+
+# POP: a gemstone cracking: a short crunch of crackle over a small stone knock and a low knock of weight.
+finish('pop', mix((grit(.06, 18, 1100, 2800, fade=True), 0, .7), (modal(880, STONE, .15, .7), 0, .45), (thump(210, 110, .06), 0, .6)),
+       tail=.25, air=3200)
+
+# FORGE: a special gem forming: stone grinding into place, then setting with a solid thud.
+grind = band(noise(.38), 420, 1300) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 23 * T(.38)))) * np.sin(np.pi * T(.38) / .38)
+finish('forge', mix((grind, 0, .7), (grit(.35, 16, 600, 1800, fade=False), 0, .45), (modal(440, STONE, .5), .36, 1), (modal(300, STONE, .4), .36, .5), (thump(120, 50, .22), .36, .55)),
+       tail=.6, air=2800)
+
+# GOLD: coins chinking down onto stone and leather: dull, damped metal (no ring), a soft pouch thump.
+def coins(n, spread, lo=1050, hi=1450, damp=.8):
+    return mix(*[(modal(rng.uniform(lo, hi), COIN, .2, damp), i * spread + rng.uniform(0, .012), rng.uniform(.5, .9)) for i in range(n)])
+finish('gold', mix((coins(3, .045), 0, .7), (thump(140, 60, .12), 0, .7), (burst(.03, 300, 900), 0, .3)), tail=.4, air=3200)
+
+# GOLD PERFECT: a heavier spill of coins and a deep thump beneath it.
+finish('gold_perfect', mix((coins(7, .035, 950, 1500), 0, .75), (thump(110, 42, .32), 0, 1), (modal(260, STONE, .5), 0, .45),
+                           (grit(.3, 10, 500, 1500), .05, .3)), tail=.7, air=3000)
+
+# SLING: a wooden crossbow: a short creak as it draws, a hard wooden thwack and a low whoosh.
+creak = band(sweep(170, 240, .12) + .5 * sweep(340, 480, .12), 150, 1400) * env(T(.12), .03, .12)
+finish('sling', mix((creak, 0, .3), (modal(420, WOOD, .25), .1, .9), (thump(160, 80, .08), .1, .6), (burst(.28, 400, 1300) * np.sin(np.pi * T(.28) / .28), .12, .35)),
+       tail=.4, air=2600)
+
+# BUCKET: the chalice power: a deep, resonant whomp of stone and earth.
+rumble = lp(noise(.45), 320) * env(T(.45), .01, .45)
+finish('bucket', mix((thump(120, 45, .5), 0, .55), (modal(480, STONE, .6, 1.5), 0, .9), (modal(300, STONE, .7, 1.6), 0, .5), (rumble, 0, .3), (grit(.3, 14, 600, 1700), .02, .6)),
+       tail=.8, air=2600)
+
+# SPILL: dust landing in a full bucket: a short trickle of grit and gravel.
+finish('spill', mix((grit(.22, 14, 600, 1800), 0, .8), (modal(700, STONE, .1, .5), 0, .25)), tail=.25, air=2800)
+
+# BOOM: big matches and cascades: a low rumble, a deep thud and rock debris falling.
+finish('boom', mix((thump(90, 35, .5), 0, .55), (lp(noise(.6), 260) * env(T(.6), .01, .6), 0, .35), (grit(.45, 30, 550, 1700), .03, .9),
+                   (modal(420, STONE, .5), 0, .7), (modal(260, STONE, .5), 0, .4)), tail=.8, air=2400)

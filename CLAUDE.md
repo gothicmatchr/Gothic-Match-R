@@ -296,11 +296,14 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Bbmaj7 | Asus4-A7 | Gm | Dm/F | Em7b5 | A7b9, two bars each) + `make_rage3.py` → `make_breakcore3.py` (soft,
   lowpassed Think/Amen breaks with gentle edits, half-speed heartbeat in the breakdown, vinyl crackle and soft
   rain bed; the rage version is harder). Writes `audio/battle_theme3*.ogg` at 80 kbps.
-- `synth_sfx.py` synthesises the match-3 style effects into `audio/sfx/*.ogg`
-  (`python3 synth_sfx.py name …` renders only those). Gem sounds are kept dark and deep (Jamil's request): bells
-  around D4–D5 (match on D5 over a D4 body, chain climbs at most an octave), soft partials, `air` low-pass
-  ~2.6–3.4 kHz, dark hall reverb. Keep each sound's main energy above ~400 Hz so phone speakers still play it
-  (match ~559 Hz spectral centroid, 0% energy above 3 kHz; the old bright set was ~1.4 kHz).
+- `synth_sfx.py` synthesises the effects into `audio/sfx/*.ogg` (`python3 synth_sfx.py name …` renders only those).
+  Gem sounds are **solid and earthy**, not bells (Jamil found the bell set "plinky", MIDI-like): `modal()` rings damped
+  inharmonic partials like struck stone (`STONE`), wood (`WOOD`) or coin metal (`COIN`) with a click attack; `thump()`
+  gives a short body, `grit()` sparse gravel/crackle ticks, `band()`/`burst()` filtered noise. Match = stone knock +
+  thump + grit; pop = crackle; gold = clinking coins; sling = wooden creak; bucket = heavy stone set down; boom = rubble.
+  In audio.js the match pitch rises only slightly per chain step (×1+0.035·i, small random detune), not along a scale.
+  Keep each sound's main energy above ~400 Hz so phone speakers still play it (match/sling/spill ~80–100%,
+  forge/bucket/boom 60–75% after raising their stone resonances and cutting the sub thumps).
 - Needs: python3, numpy, scipy, mido, fluidsynth, ffmpeg, a GM `.sf2` soundfont
   (`apt-get install fluidsynth fluid-soundfont-gm`; `pip install numpy scipy mido`).
 

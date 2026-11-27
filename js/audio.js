@@ -66,10 +66,10 @@ const Sfx=(()=>{
     s.connect(g);g.connect(master);voices++;s.onended=()=>{voices--;g.disconnect()};s.start()}
   const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12);
   return{init,setVol,play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
-    match:i=>play('match',st(i),1,0),
-    pop:(t,low)=>play('pop',(low?.75:1)*Math.pow(2,[0,3,7,5,10,12][t%6]/12)*(.97+Math.random()*.06),.9,22),
+    match:i=>play('match',(1+Math.min(i,10)*.035)*(.98+Math.random()*.04),1,0),  // each gem in a chain lands a touch heavier, not a scale note
+    pop:(t,low)=>play('pop',(low?.8:1)*[1,.96,1.04,.93,1.07,1][t%6]*(.95+Math.random()*.1),.9,22),
     forge:()=>play('forge'),
-    gold:(perfect,link)=>play(perfect?'gold_perfect':'gold',Math.pow(2,[0,3,5,7,10][Math.min(link||0,4)]/12)),
+    gold:(perfect,link)=>play(perfect?'gold_perfect':'gold',1+Math.min(link||0,4)*.04),
     fizzle:()=>play('fizzle'),
     sling:()=>play('sling'),
     bucket:()=>play('bucket',1,1,120),
