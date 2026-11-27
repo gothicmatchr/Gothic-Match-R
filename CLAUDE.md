@@ -186,11 +186,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   gems), and those update when they land; dust landing in a full bucket sparks over the rim
   (`Sfx.spill`); a weak slingshot pull makes the band go slack and wobble (`Sfx.snap`); in Star
   power, tapping a special gem wiggles it and clunks. No opening tutorial toast, no tutorial Star prompt (only the short "Choose a gem" label).
-- Multi-strike: matching 2–4 gem types in one move replays effects as separate rounds (up to 4), and that move is
-  **free** when it matches `FREE_KINDS` (3) or more kinds: the enemy's move counter doesn't go down and it doesn't count
-  toward `QUIET_MAX` (`freeMove`); the Moves plaque bumps instead. Balance bot (6 battles/enemy): with 2+ kinds free the
-  enemy got ~4–6 turns per battle and dealt ~114–189 (too easy); with 3+ it is ~7–9.5 turns, ~200–221 damage, all wins
-  (no free moves at all was ~6.5–7.5 turns, ~160–215).
+- **Multi-strike (yours)**: every different gem kind matched during your whole move, **cascades included** (`mv` in
+  step(), Jamil's call), counts; 2–4 kinds give 1–3 extra strikes, decided when the cascade settles. Each extra strike
+  replays your **opening match** at an escalating multiplier: 2nd ×2, 3rd ×3, 4th ×4 (`resolve(...,mult=r.n)`, on HP,
+  armour, chalices, gold), lands ~0.3 s after the board settles and bursts on its own (`quietT` nudged). Before, only
+  the slide's own kinds counted and every extra strike was ×1, 2.5 s later. The enemy's multi-strike is unchanged
+  (own move only, ×1) so Morwen's Third-strike spell and enemy balance hold. A move is **free** when your *own slide*
+  matches `FREE_KINDS` (3)+ kinds (cascade kinds don't count for this; counting them made Morwen fights ~8 turns).
+  Balance bot after this (6/enemy): your turns ~12–17 per fight (was ~17–25), enemy turns ~3–6, all wins.
+- Each burst of held blows shows its total damage as a number over the enemy (`dmgNums`, drawn on the fx layer).
 - Match chains: each cascade link multiplies damage and bucket fill (x2, x3…) for you; the enemy's
   chains multiply his damage up to x2 (`FOE_CHAIN_MAX`). A live ×N badge (top right of the board,
   red for the enemy) grows with each link. Your links also cut the enemy's Summon/Power bar by 1/5.
