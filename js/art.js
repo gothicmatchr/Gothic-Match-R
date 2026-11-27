@@ -163,8 +163,9 @@ function layers(e){
     {d:'M95 82L98 98M105 82L102 98',s:skS,w:1},{d:'M94 100Q100 103 106 100',s:skS,w:1.2},
     {d:'M84 100Q92 107 100 106Q108 107 116 100',s:Tr,w:1.3},{d:'M85 101Q92 108 100 107',s:'rgba(255,255,255,.3)',w:.6},
     {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr});
-  // a woman's face is a narrower oval with a softer, rounder chin (Morwen); men keep the broad, square jaw
-  const face=e.fem?'M86 49Q85 66 92 75Q100 82 108 75Q115 66 114 49Q114 34 100 33Q86 34 86 49Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
+  // a woman's face (Morwen): straight-ish temples, widest at the cheekbones, a slight jaw corner, jaw lines running in to a
+  // small chin; men keep the broad, square jaw
+  const face=e.fem?'M86 38L85.6 48Q84.6 56 86 62L88 67L94 75Q100 78.6 106 75L112 67L114 62Q115.4 56 114.4 48L114 38Q100 31 86 38Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
   // V2 art: an enemy with a hand-pixelled face (pxFace, see FACES in pixel.js) keeps only the face shape here
   const PX=!!(e.pxFace&&typeof ART2!=='undefined'&&ART2);
   if(!e.fem)base.push({d:E(83,57,3.5,5),f:sk},{d:E(117,57,3.5,5),f:skS},{d:E(83,57,1.4,2.5),f:skD},{d:E(117,57,1.4,2.5),f:skD});  // her hair covers her ears

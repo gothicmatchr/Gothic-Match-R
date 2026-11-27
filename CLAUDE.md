@@ -49,9 +49,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   canvases stay in the DOM but invisible, so hit tests (`pixHit`, `armourSpot`) and `Scars` work unchanged.
   `FACES` holds hand-placed pixel faces (base + `fn`/`ff`/`fa`), used when an enemy has `pxFace:1` (Varro, Morwen, Oren). In a face's
   `base(P,S)`, `S` paints only over skin already there (stubble, scars), so detail never spills onto hair or armour.
-  Fem enemies get their own narrower oval face path in art.js (softer, rounder chin; no ears, the hair covers them).
-  Morwen's face is lit as an oval (a sphere-like normal per pixel against the candle's direction, quantised to the
-  `pale` ramp) so light and shadow curve round it; skin outside the oval below the jaw is neck in shadow. Her eyes are
+  Fem enemies get their own face path in art.js with real structure: straight-ish temples, widest at the cheekbones,
+  a slight jaw corner at mouth level, jaw lines running in to a small rounded chin ~7 px below the mouth (no ears, the
+  hair covers them). Morwen's shading follows those planes (`hw(y)` in FACES.Morwen = the face's half-width per row):
+  a slanted lit cheekbone on the candle side, the far side turning away, a hollow under the far cheekbone, jaw edges,
+  the neck below the jaw in shadow. (An oval looked like an egg, a long V jaw looked pointed; Jamil flagged both.) Her eyes are
   two pixels tall with whites, iris, pupil, lashes and lid crease; nose drawn by its shadow side; proportions follow
   eyes at mid-head, nose tip halfway to the chin, mouth a third below. Jamil found the first version mask-like.
   Per-enemy palettes: `FOES[].ramps` limits which ramps that enemy's layers (and its lackey/familiar) snap to; ramps in

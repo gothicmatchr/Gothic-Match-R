@@ -194,13 +194,22 @@ const FACES={Varro:{o:[74,29],
    for(let x=8;x<=11;x++)P(X(x),rows[rows.length-1]+1,k(3))};                     // lower lid
  const brow=(P,X,pts)=>pts.forEach(([x,y])=>P(X(x),y,v(1)));
  FACES.Morwen={o:[74,29],
-  base(P,S){// her head lit as an oval by the candle (upper left, from the front): light and shadow curve round the face.
-    // Skin outside the oval below the jaw is her neck, in the jaw's shadow, so the chin stands clear of it.
-    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=(x+.5-16)/12.6,dy=(y+.5-23.5)/21.5,rr=dx*dx+dy*dy;
-      if(rr>1){if(y>=34)S(x,y,k(y<=47?2:3));continue}
-      const nz=Math.sqrt(1-rr),l=-.52*dx-.3*dy+.8*nz;let t=l>.9?6:l>.6?5:l>.34?4:3;
-      if(y<=8)t=Math.min(t,4);                                                          // the helm's brim shades her brow
+  base(P,S){// planes of the face, lit by the candle on the left. hw(y) is the face's half-width at each row (local px,
+    // matching the fem face path in art.js): temples, widest at the cheekbones, jaw corner at y 31, a rounded chin at y 41.
+    const hw=y=>y<17?12.4:y<29?13-Math.abs(y-24)*.08:y<31.3?12.2-(y-29)*.6:y<38.5?10.8-(y-31.3)*.75:5.4*Math.sqrt(Math.max(0,1-((y-38.5)/2.4)**2));
+    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y),u=dx/(h||1);
+      if(Math.abs(dx)>h){if(y>=30)S(x,y,k(y<=46?2:3));continue}                          // neck, in the jaw's shadow
+      let t=5;
+      if(dx<-5&&y>=21&&y<=28&&dx+(y-21)*.55<-4.5)t=6;                                    // near cheekbone: a slanted lit plane
+      if(u>.62)t=4;if(u>.86)t=3;                                                          // far side turns away
+      if(dx>3&&y>=27&&y<=33&&dx<10)t=Math.min(t,4);                                       // hollow under the far cheekbone
+      if(dx<-5&&y>=29&&y<=32)t=Math.min(t,5);
+      if(y>=31&&Math.abs(dx)>h-2.2)t=dx<0?Math.min(t,5):3;                                // jaw edge: lit on the near side, dark on the far
+      if(y>=36&&y<=37&&Math.abs(dx)<2.5)t=4;                                              // shadow under the lower lip
+      if(y>=38)t=Math.min(t,Math.abs(dx)<2?5:4);                                          // the small rounded chin
+      if(y<=8)t=Math.min(t,4);                                                             // the helm's brim shades her brow
       S(x,y,k(t))}
+    for(const x of[12,13])S(x,18,k(4));for(const x of[18,19])S(x,18,k(3));               // eye sockets beside the bridge
     for(let x=8;x<=11;x++)S(x,24,k(4));for(let x=20;x<=23;x++)S(x,24,k(3));           // soft shadow beneath the eyes
     // nose: a light bridge, its shadow side, the tip and nostrils
     P(14,23,k(6));P(14,24,k(6));P(14,25,k(6));P(17,25,k(4));P(17,26,k(4));P(17,27,k(3));
