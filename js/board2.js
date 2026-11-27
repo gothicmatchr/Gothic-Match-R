@@ -139,7 +139,7 @@ function pixelDraw(ctx,x0,y0,w,h,alpha,fn){const u=artPx(),W=Math.max(1,Math.cei
   ctx.drawImage(pxC,0,0,W,H,ox*u,oy*u,W*u,H*u);ctx.globalAlpha=ga;ctx.imageSmoothingEnabled=sm}
 const nearMap=new Map();
 function nearestPal(r,g,b){const k=(r<<16)|(g<<8)|b;let v=nearMap.get(k);if(v!==undefined)return v;let best=0,bd=1e9;
-  for(let i=0;i<PAL.length;i++){const p=PAL[i],dr=r-p.r,dg=g-p.g,db=b-p.b,dd=dr*dr*2+dg*dg*4+db*db*3;if(dd<bd){bd=dd;best=i}}nearMap.set(k,best);return best}
+  for(let i=0;i<PAL.length;i++){const p=PAL[i];if(ENEMY_ONLY[p.ramp])continue;const dr=r-p.r,dg=g-p.g,db=b-p.b,dd=dr*dr*2+dg*dg*4+db*db*3;if(dd<bd){bd=dd;best=i}}nearMap.set(k,best);return best}
 // match-burst sparkle: a four-point star built from whole art pixels (no rotation), shrinking as it fades
 window.pxGlint=function(ctx,cx,cy,L,a,cl){const u=cl/30,n=Math.max(2,Math.round(L/u*.7)),X=Math.round(cx/u)*u,Y=Math.round(cy/u)*u,ga=ctx.globalAlpha;
   ctx.globalAlpha=a;ctx.fillStyle='#fff6e0';ctx.fillRect(X-n*u,Y,(2*n+1)*u,u);ctx.fillRect(X,Y-n*u,u,(2*n+1)*u);

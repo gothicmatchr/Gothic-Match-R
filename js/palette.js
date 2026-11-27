@@ -22,7 +22,11 @@ const RAMPS={
   sapphire:['#0e1438','#1a2a6e','#2a48a8','#3e6ed0','#6a9ae8','#b0d0f8','#eef6ff'],
   emerald:['#0a2418','#124a2c','#1e7442','#34a05a','#6cc884','#b8ecc4','#f0fff4'],
   amethyst:['#1a0a30','#34145e','#5a2894','#8048c4','#ac80e0','#dcc4f8','#fbf4ff'],
-  garnet:['#3a0a1e','#6e1438','#a8245a','#d84a80','#f08ab0','#fcd0e0','#fff4f8']};
+  garnet:['#3a0a1e','#6e1438','#a8245a','#d84a80','#f08ab0','#fcd0e0','#fff4f8'],
+  // enemy-only ramps (ENEMY_ONLY): used only by enemies that list them in FOES[].ramps, so others never snap to them
+  pale:['#2a1826','#4a2a3e','#6e4a5e','#9a7480','#c8a6aa','#e8cfcc','#fbefec'],   // cool, moon-pale skin (Morwen)
+  vsteel:['#22162e','#36264a','#4e3c68','#6a5888','#8a78a8','#b0a2c8','#dcd2ec']}; // violet-blued plate (Morwen)
+const ENEMY_ONLY={pale:1,vsteel:1};
 // flat lookup: PAL[i] = {r,g,b,ramp,idx}
 const JEWELS={sapphire:1,emerald:1,amethyst:1,garnet:1};  // gem-only ramps stay out of PAL, so enemy art never snaps to them
 const PAL=[];const RAMPKEYS=Object.keys(RAMPS).filter(k=>!JEWELS[k]);

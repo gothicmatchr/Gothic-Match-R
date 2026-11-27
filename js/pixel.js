@@ -9,15 +9,16 @@
 // 4. A chapel backdrop drawn at the stage's real aspect, one pixel size with the enemy.
 (()=>{if(!ART2)return;
 /* ---------- palette matching ---------- */
-const near=new Map();
-function nearest(r,g,b){const key=(r<<16)|(g<<8)|b;let v=near.get(key);if(v!==undefined)return v;
-  let best=0,bd=1e9;for(let i=0;i<PAL.length;i++){const p=PAL[i],rm=(r+p.r)/2,dr=r-p.r,dg=g-p.g,db=b-p.b;
+const near=new Map();let rampSet=null,rampKey='';  // rampSet: the ramps the enemy being drawn may use (FOES[].ramps)
+function nearest(r,g,b){const key=rampKey+((r<<16)|(g<<8)|b);let v=near.get(key);if(v!==undefined)return v;
+  let best=0,bd=1e9;for(let i=0;i<PAL.length;i++){const p=PAL[i];if(rampSet?!rampSet[p.ramp]:ENEMY_ONLY[p.ramp])continue;const rm=(r+p.r)/2,dr=r-p.r,dg=g-p.g,db=b-p.b;
     const d=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;if(d<bd){bd=d;best=i}}
   near.set(key,best);return best}
 const rampOf=i=>RAMPS[PAL[i].ramp],palAt=(ramp,idx)=>PAL.find(p=>p.ramp===ramp&&p.idx===idx);
 const lum=p=>.3*p.r+.59*p.g+.11*p.b;
 /* ---------- raster v2 ---------- */
-function rasterV2(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.round(vb.w*PS),PH=Math.round(vb.h*PS);
+function rasterV2(items,shade,vb){const f=typeof foe!=='undefined'&&foe;rampSet=f&&f.ramps?Object.fromEntries(f.ramps.map(k=>[k,1])):null;rampKey=rampSet?f.key+':':'';try{return rasterV2_(items,shade,vb)}finally{rampSet=null;rampKey=''}}
+function rasterV2_(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.round(vb.w*PS),PH=Math.round(vb.h*PS);
   const cnv=document.createElement('canvas');cnv.width=PW;cnv.height=PH;const x=cnv.getContext('2d');
   x.setTransform(PS,0,0,PS,vb.tr?-vb.ox*PS:0,vb.tr?-vb.oy*PS:0);x.lineCap='round';x.lineJoin='round';
   for(const it of items){const p=new Path2D(it.d);if(it.m){x.save();x.transform(...it.m)}if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(it.m)x.restore()}
@@ -32,7 +33,7 @@ function rasterV2(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.r
     for(let y=PH-1;y>=0;y--)for(let X=PW-1;X>=0;X--){const i=y*PW+X;if(!on[i])continue;let v=dist[i];
       if(X<PW-1)v=Math.min(v,dist[i+1]+1);if(y<PH-1)v=Math.min(v,dist[i+PW]+1);if(X<PW-1&&y<PH-1)v=Math.min(v,dist[i+PW+1]+1.4);if(X>0&&y<PH-1)v=Math.min(v,dist[i+PW-1]+1.4);
       if(X===PW-1||y===PH-1)v=Math.min(v,1);dist[i]=v}}
-  const SOFT={oxblood:1,obsidian:1,violet:1,midnight:1},GAIN={silver:1.9,gold:1.35};  // only soft cloth and stone get dithered
+  const SOFT={oxblood:1,obsidian:1,violet:1,midnight:1},GAIN={silver:1.9,vsteel:1.9,gold:1.35};  // only soft cloth and stone get dithered
   const differs=(a,b)=>{if(b<0)return false;const A=PAL[a],B=PAL[b];return A.ramp!==B.ramp||Math.abs(A.idx-B.idx)>=3};
   const out=new Int16Array(N).fill(-1);
   for(let y=0;y<PH;y++)for(let X=0;X<PW;X++){const i=y*PW+X;if(!on[i])continue;const b=base[i],P=PAL[b],R=RAMPS[P.ramp];
@@ -177,6 +178,40 @@ const FACES={Varro:{o:[74,29],
       P(X(7),20,sk(2));P(X(8),20,C_('bone',2));P(X(9),20,hr(3));P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1));P(X(12),20,sk(2))}
     P(13,22,sk(3));P(18,22,sk(2));
     for(let x=11;x<=20;x++)P(x,33,C_('oxblood',1));for(let x=12;x<=19;x++)P(x,34,x===14||x===17?C_('bone',1):C_('bone',2));for(let x=13;x<=18;x++)P(x,35,C_('oxblood',0))}}};
+// Sister Morwen: moon-pale skin with cool violet shadows, thin high-arched brows, green almond eyes with heavy lashes,
+// dark berry lips. fn: serene and knowing (a faint one-sided smile), ff: wide-eyed shock, fa: a cold, cruel smile.
+FACES.Morwen={o:[74,29],
+  base(P){const k=i=>C_('pale',i);
+    for(let x=6;x<=13;x++)P(x,18,k(4));for(let x=18;x<=25;x++)P(x,18,k(3));                 // soft eye sockets
+    for(let x=8;x<=11;x++)P(x,21,k(4));for(let x=20;x<=23;x++)P(x,21,k(3));
+    for(let y=21;y<=26;y++)P(14,y,k(6));for(let y=23;y<=27;y++)P(17,y,k(4));                  // a fine, straight nose
+    P(14,28,k(5));P(15,28,k(5));P(16,28,k(5));P(17,28,k(4));P(14,29,k(3));P(17,29,k(3));P(15,30,k(4));P(16,30,k(4));
+    for(const[x,y]of[[4,22],[5,22],[4,23],[5,23],[6,23],[5,24]])P(x,y,k(6));                 // high cheekbone catching the candle
+    for(let y=24;y<=30;y++)for(let x=24;x<=27;x++)if(x-24<=(y-23)*.7)P(x,y,k(3));               // hollow under the far cheek
+    for(let x=14;x<=17;x++)P(x,40,k(4))},                                                       // soft shadow under the lip
+  fn(P){const v=i=>C_('violet',i),k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,17],[7,16],[8,15],[9,15],[10,15],[11,15],[12,16],[13,16]].forEach(([x,y])=>P(X(x),y,v(1)));   // thin arched brow
+      for(let x=7;x<=13;x++)P(X(x),18,v(0));P(X(6),18,v(0));P(X(5),17,v(0));                         // lash line with an outer flick
+      P(X(7),19,k(4));P(X(8),19,C_('bone',3));P(X(9),19,g(3));P(X(10),19,C_('obsidian',0));P(X(11),19,g(2));P(X(12),19,C_('bone',2));P(X(13),19,k(4));
+      for(let x=9;x<=11;x++)P(X(x),20,k(3));P(X(9),20,g(2))}
+    for(let x=14;x<=17;x++)P(x,33,r(0));P(13,34,r(0));for(let x=14;x<=17;x++)P(x,34,r(1));P(18,34,r(0));P(19,33,r(0));  // berry lips, one corner lifted
+    for(let x=14;x<=17;x++)P(x,35,r(2));P(15,35,r(3))},
+  ff(P){const v=i=>C_('violet',i),k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,14],[9,14],[10,13],[11,13],[12,13],[13,14]].forEach(([x,y])=>P(X(x),y,v(1)));   // brows thrown up, pinched inward
+      for(let x=7;x<=13;x++)P(X(x),17,v(0));P(X(6),17,v(0));
+      for(let x=7;x<=12;x++){P(X(x),18,C_('bone',3));P(X(x),19,C_('bone',3))}P(X(13),18,k(4));P(X(13),19,k(4));
+      P(X(9),18,g(3));P(X(10),18,g(3));P(X(9),19,g(2));P(X(10),19,C_('obsidian',0));for(let x=8;x<=12;x++)P(X(x),20,k(3))}
+    for(let x=14;x<=17;x++)P(x,33,r(1));for(let x=13;x<=18;x++){P(x,34,C_('oxblood',0));P(x,35,C_('oxblood',0))}for(let x=14;x<=17;x++)P(x,36,r(2))},
+  fa(P){const v=i=>C_('violet',i),k=i=>C_('pale',i),r=i=>C_('rose',i),g=i=>C_('verdigris',i);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,14],[7,14],[8,14],[9,15],[10,15],[11,16],[12,16],[13,17]].forEach(([x,y])=>P(X(x),y,v(1)));   // brows sharpened down: a cold glare
+      for(let x=7;x<=13;x++)P(X(x),18,v(0));P(X(6),17,v(0));P(X(5),17,v(0));
+      P(X(8),19,C_('bone',2));P(X(9),19,g(4));P(X(10),19,C_('obsidian',0));P(X(11),19,g(3));P(X(12),19,k(3));P(X(7),19,k(3));
+      for(let x=8;x<=12;x++)P(X(x),20,k(2))}                                                              // narrowed lower lid
+    P(11,32,r(0));P(20,32,r(0));for(let x=12;x<=19;x++)P(x,33,r(0));for(let x=13;x<=18;x++)P(x,34,x===15||x===16?C_('bone',3):C_('bone',2));  // a thin, cruel smile
+    for(let x=13;x<=18;x++)P(x,35,r(1));P(15,35,r(2))}};
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
   fn((px,py,h)=>{const X=o[0]+px,Y=o[1]+py;if(X<0||Y<0||X>=c.width||Y>=c.height)return;const v=parseInt(h.slice(1),16),i=(Y*c.width+X)*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255});
   x.putImageData(id,0,0)}

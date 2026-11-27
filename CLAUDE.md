@@ -40,14 +40,17 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 ## V2 art (graphic redesign, in progress)
 - This repo is the V2 visual redesign. The old art stays the default; `?art=v2` on the URL switches the new art on,
   `?art=v1` back off (remembered in `gothicmatchr-art`). Varro is the quality benchmark; other enemies run through the
-  same pipeline with their old drawings until each is redone.
+  same pipeline with their old drawings until each is redone. Done: Varro, Sister Morwen (face, expressions, palette).
 - `js/palette.js`: the `ART2` switch and the master palette (`RAMPS`, `PAL`). All V2 art uses only these colours.
 - `js/pixel.js` (does nothing unless `ART2`): `rasterV2` replaces `raster` (palette snap, key light upper-left, form
   shading, bevels, dither only on cloth/stone, selective outline, moonlight rim on the right); RotSprite limb rotation
   (Scale2x ×2 then sampled back, cached per angle, rebuilt after scars); `Comp`, one native-resolution canvas per
   enemy redrawn at ≤15 fps (faces, armour pieces with fall-off, target outline, hit flash, rage outline). The old
   canvases stay in the DOM but invisible, so hit tests (`pixHit`, `armourSpot`) and `Scars` work unchanged.
-  `FACES` holds hand-placed pixel faces (base + `fn`/`ff`/`fa`), used when an enemy has `pxFace:1` (Varro).
+  `FACES` holds hand-placed pixel faces (base + `fn`/`ff`/`fa`), used when an enemy has `pxFace:1` (Varro, Morwen).
+  Per-enemy palettes: `FOES[].ramps` limits which ramps that enemy's layers (and its lackey/familiar) snap to; ramps in
+  `ENEMY_ONLY` (palette.js: `pale` cool skin, `vsteel` violet-blued plate) are used only by enemies that list them, so
+  e.g. Varro's steel never drifts purple. Morwen uses `pale` + `vsteel` (her plate used to snap to grey steel).
   `backdropV2`: candlelit chapel at the stage's real aspect, window light from `scene.win`, dust motes.
 - Rules for V2 art: one pixel size everywhere (1 art px ≈ 1.6 CSS px); never rotate, scale or skew pixel art with CSS
   (`.art2` overrides in game.css use whole-pixel translate steps); no CSS filters on the enemy.
