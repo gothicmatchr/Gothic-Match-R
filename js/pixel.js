@@ -33,7 +33,7 @@ function rasterV2_(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.
     for(let y=PH-1;y>=0;y--)for(let X=PW-1;X>=0;X--){const i=y*PW+X;if(!on[i])continue;let v=dist[i];
       if(X<PW-1)v=Math.min(v,dist[i+1]+1);if(y<PH-1)v=Math.min(v,dist[i+PW]+1);if(X<PW-1&&y<PH-1)v=Math.min(v,dist[i+PW+1]+1.4);if(X>0&&y<PH-1)v=Math.min(v,dist[i+PW-1]+1.4);
       if(X===PW-1||y===PH-1)v=Math.min(v,1);dist[i]=v}}
-  const SOFT={oxblood:1,obsidian:1,violet:1,midnight:1},GAIN={silver:1.9,vsteel:1.9,gold:1.35};  // only soft cloth and stone get dithered
+  const SOFT={oxblood:1,obsidian:1,violet:1,midnight:1},GAIN={silver:1.9,vsteel:1.9,osteel:1.9,gold:1.35};  // only soft cloth and stone get dithered
   const differs=(a,b)=>{if(b<0)return false;const A=PAL[a],B=PAL[b];return A.ramp!==B.ramp||Math.abs(A.idx-B.idx)>=3};
   const out=new Int16Array(N).fill(-1);
   for(let y=0;y<PH;y++)for(let X=0;X<PW;X++){const i=y*PW+X;if(!on[i])continue;const b=base[i],P=PAL[b],R=RAMPS[P.ramp];
@@ -212,8 +212,51 @@ FACES.Morwen={o:[74,29],
       for(let x=8;x<=12;x++)P(X(x),20,k(2))}                                                              // narrowed lower lid
     P(11,32,r(0));P(20,32,r(0));for(let x=12;x<=19;x++)P(x,33,r(0));for(let x=13;x<=18;x++)P(x,34,x===15||x===16?C_('bone',3):C_('bone',2));  // a thin, cruel smile
     for(let x=13;x<=18;x++)P(x,35,r(1));P(15,35,r(2))}};
+// Captain Oren: a weathered veteran. Steady grey-blue eyes under heavy grey brows, crow's feet, a once-broken nose,
+// grey stubble on a square jaw, and an old scar cut down through the right brow and cheek.
+// fn: stern and level, ff: alarmed, mouth open mid-shout ("Hold the line!"), fa: teeth gritted, brows driven down.
+FACES.Oren={o:[74,29],
+  base(P,S){const k=i=>C_('skin',i),gr=i=>C_('silver',i);
+    for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));                     // deep-set eyes
+    for(let x=7;x<=12;x++)P(x,21,k(3));for(let x=19;x<=24;x++)P(x,21,k(2));
+    P(5,19,k(3));P(5,20,k(3));P(26,19,k(2));P(26,20,k(2));P(4,20,k(3));P(27,20,k(2));            // crow's feet
+    for(let y=20;y<=27;y++)P(14,y,k(5));P(13,24,k(5));P(13,25,k(4));                              // nose, with the old break
+    for(let y=22;y<=28;y++){P(17,y,k(3));P(18,y,k(2))}
+    for(let x=12;x<=18;x++)P(x,29,x===12||x===18?k(2):k(4));P(13,30,k(2));P(17,30,k(2));for(let x=14;x<=16;x++)P(x,30,k(3));
+    for(let y=25;y<=31;y++){P(25,y,k(2));P(26,y,k(2))}                                            // hard cheek planes
+    for(let y=24;y<=29;y++)P(6,y,k(5));
+    for(let y=30;y<=46;y++)for(let x=3;x<=28;x++){                                                 // grey stubble, only on skin:
+      const edge=x<7||x>24||y>40,dot=edge?(x+y)%3===0:(x+2*y)%6===0;if(y<33&&(x>9&&x<22))continue;   // sparse on the cheeks,
+      if(dot&&!(y>=33&&y<=36&&x>=11&&x<=20))S(x,y,x>20||y>41?C_('bone',0):k(3))}                     // a little denser on the jaw
+    for(let x=11;x<=20;x++)if(x%2)S(x,32,k(3));                                                    // stubbled upper lip
+    // the scar: a pale seam with a dark edge, from the brow down across the cheek
+    for(let y=12;y<=27;y++){const x=Math.round(24+(y-12)*.22);P(x,y,k(6));P(x+1,y,k(2))}},
+  fn(P){const gr=i=>C_('silver',i),k=i=>C_('skin',i),e=C_('midnight',3);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      for(let x=6;x<=13;x++){P(X(x),16,gr(2));if(x>=8)P(X(x),17,gr(1))}                           // heavy, level brows
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));
+      P(X(7),20,k(3));P(X(8),20,C_('bone',2));P(X(9),20,e);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1));P(X(12),20,k(3))}
+    for(let x=12;x<=19;x++)P(x,34,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))},                      // a firm, straight mouth
+  ff(P){const gr=i=>C_('silver',i),k=i=>C_('skin',i),e=C_('midnight',3);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,14],[8,14],[9,14],[10,14],[11,14],[12,15],[13,15]].forEach(([x,y])=>P(X(x),y,gr(2)));
+      for(let x=7;x<=12;x++){P(X(x),18,k(1));P(X(x),19,C_('bone',3));P(X(x),20,C_('bone',2))}
+      P(X(9),19,e);P(X(10),19,e);P(X(9),20,e);P(X(10),20,C_('obsidian',0))}
+    for(let x=13;x<=18;x++)P(x,33,k(1));for(let x=12;x<=19;x++){P(x,34,C_('oxblood',0));P(x,35,C_('oxblood',0))}
+    for(let x=13;x<=18;x++)P(x,36,C_('oxblood',1));for(let x=14;x<=17;x++)P(x,34,C_('bone',2))},  // shouting: mouth open, top teeth
+  fa(P){const gr=i=>C_('silver',i),k=i=>C_('skin',i),e=C_('midnight',3);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18],[13,18],[8,17],[9,17],[10,18],[11,18]].forEach(([x,y])=>P(X(x),y,gr(1)));
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,C_('bone',1));P(X(9),20,e);P(X(10),20,C_('obsidian',0));P(X(11),20,k(2));
+      for(let x=8;x<=11;x++)P(X(x),21,k(2))}
+    P(13,22,k(2));P(18,22,k(2));                                                                    // a furrow at the nose
+    for(let x=11;x<=20;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,(x%2)?C_('bone',2):C_('bone',1));for(let x=11;x<=20;x++)P(x,35,k(1))}};  // gritted teeth
+// P(x,y,col) paints a pixel; S(x,y,col) paints only over skin already there (for stubble, freckles, scars on the face)
+const SKIN=new Set([...RAMPS.skin,...RAMPS.pale].map(h=>parseInt(h.slice(1),16)));
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
-  fn((px,py,h)=>{const X=o[0]+px,Y=o[1]+py;if(X<0||Y<0||X>=c.width||Y>=c.height)return;const v=parseInt(h.slice(1),16),i=(Y*c.width+X)*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255});
+  const at=(px,py)=>{const X=o[0]+px,Y=o[1]+py;return X<0||Y<0||X>=c.width||Y>=c.height?-1:(Y*c.width+X)*4};
+  const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
+  fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
 {const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.key];
   if(F){const fig=b.parentNode;paintFace(b,F.base,F.o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],F.o)}}
