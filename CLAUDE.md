@@ -126,6 +126,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   burst settles it falls from the top of that column and smashes into the second force gem's spot
   (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: hold it (after `HOLD`, like the force gem) and a meter appears across the board with an iron
   marker sweeping back and forth while you hold (`startAim`/`aimTick`/`drawAim`, `CRUSH_SWEEP` s per pass); let go to stop it.
+  The meter is drawn on the fx layer, always just above the held gem (the thumb comes from below), rising over the
+  enemy panel for the top rows.
   A short tap only wiggles it.
   In the gold zone (`CRUSH_ZONE`, random position each time) = perfect, in the bands beside it (`CRUSH_NEAR`) = weak,
   elsewhere = glancing. Then a warhammer swings down onto the current armour piece (`crushAt`, `drawHammer`,

@@ -670,7 +670,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#c8283e':'#3a0c14',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
+  const any=aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -692,6 +692,7 @@ function drawFx(){
   for(const s of strikeQ)drawMark(s);
   for(const s of strikes)drawStrike(s);
   if(debris.length)drawDebris();
+  if(aim)drawAim();
   for(const v of slivers){fctx.save();fctx.globalAlpha=Math.min(1,v.life*3);fctx.translate(v.x,v.y);fctx.rotate(v.r);fctx.fillStyle=v.c;fctx.beginPath();fctx.moveTo(-v.l/2,0);fctx.lineTo(v.l/2,-v.h);fctx.lineTo(v.l/3,v.h);fctx.closePath();fctx.fill();fctx.restore()}
   for(const p of dust){if(p.delay>0)continue;fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1;
   if(arrow){const ang=Math.atan2(arrow.ty-arrow.sy,arrow.tx-arrow.sx);fctx.save();fctx.translate(arrow.x,arrow.y);fctx.rotate(ang);
@@ -712,7 +713,9 @@ function aimTick(dt){const a=aim;if(!a)return;
   if(a.stop>=0){a.t+=dt;if(a.t>=.45){aim=null;if(a.g)a.g.dark=false;crushAt({r:a.r,c:a.c},aimKind(a))}return}
   a.x+=a.dir*dt/CRUSH_SWEEP;if(a.x>=1){a.x=2-a.x;a.dir=-1}else if(a.x<=0){a.x=-a.x;a.dir=1}}
 // the meter: a dark plaque across the board above (or below) the Crush gem, gold zone, weak bands, iron marker
-function drawAim(){const a=aim;if(!a)return;const u=cell/30,W=cell*6,H=cell*.62,x0=(size-W)/2,y0=a.r>=2?(a.r-1.15)*cell:(a.r+1.25)*cell,S=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+// Drawn on the screen-wide fx layer, always just above the held gem (the thumb comes from below, so above is always
+// in view); for the top rows it rises above the board over the enemy panel.
+function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),u=cell/30,W=cell*6,H=cell*.62,x0=br.left+(size-W)/2,y0=br.top+(a.r-1.15)*cell,S=(x,y,w,h,c)=>{fctx.fillStyle=c;fctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
   S(x0-3*u,y0-3*u,W+6*u,H+6*u,'#0a080c');S(x0-2*u,y0-2*u,W+4*u,H+4*u,'#a07a32');S(x0-u,y0-u,W+2*u,H+2*u,'#0a080c');S(x0,y0,W,H,'#1f1a24');
   const bx=x0+4*u,bw=W-8*u,by=y0+H*.3,bh=H*.4,zw=bw*CRUSH_ZONE,nw=bw*CRUSH_NEAR,zx=bx+bw*a.z-zw/2;
   S(bx,by,bw,bh,'#141018');S(zx-nw,by,nw,bh,'#6b4e1e');S(zx+zw,by,nw,bh,'#6b4e1e');S(zx,by,zw,bh,'#c9a24a');S(zx,by,zw,u,'#fff2c4');
@@ -896,7 +899,6 @@ function draw(){
       if(!lowFx&&k<.7){const a=1-k/.7,L=cell*(.95-.5*k)*S,w=Math.max(1.5,cell*.06*a);if(window.pxGlint)pxGlint(ctx,cx,cy,L,a,cell);else{ctx.globalAlpha=a;ctx.fillStyle='#ffffff';ctx.translate(cx,cy);ctx.rotate(k*1.6+.3);
         ctx.fillRect(-L,-w/2,L*2,w);ctx.fillRect(-w/2,-L,w,L*2);ctx.setTransform(dpr,0,0,dpr,0,0)}}}
     ctx.restore()}
-  if(aim)drawAim();
   if(top){const s=1.15;ctx.drawImage(sprites[top.t],top.x*cell-cell*(s-1)/2,top.y*cell-cell*(s-1)/2,cell*s,cell*s)}
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;const z=p.s*cell;ctx.fillRect(Math.round(p.x*cell-z/2),Math.round(p.y*cell-z/2),Math.round(z),Math.round(z))}ctx.globalAlpha=1;
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
