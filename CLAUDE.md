@@ -96,11 +96,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (gold coin), Square (purple), Star (pink).
 - Enemy HP = right board border; player HP = left border. Matches damage enemy HP (`DMG` 2.5 per gem,
   lowered from 3 so armour has time to come off without fights dragging). Armour comes off from **gem matches**
-  (each Shield/Coin/Square/Star gem deals `DMG`×`ARMOUR_HIT` (0.4) × chain to the current piece, ×1.5 if it is the
-  piece's weakness, ×0.5 if resisted; overflow carries to the next piece; coins hit armour though not HP), slingshot
-  hits, perfect force hits and Crush gems (buckets no longer damage the enemy). Balance bot with 0.4: ~3 pieces per
-  fight on average (2.0 Varro … 4.0 Dask), full strip about half the time; 0.8 stripped nearly everything; before
-  matches hit armour it was ~0.5–1.3. Armour comes off in order: shoulders, helmet, lower chest,
+  (each Shield/Coin/Square/Star gem deals `DMG`×`ARMOUR_HIT` (0.6) × chain to the current piece, ×`ARMOUR_WEAK` (3) if it
+  is the piece's weakness, ×`ARMOUR_RESIST` (0.5) if resisted; overflow carries to the next piece; coins hit armour though
+  not HP), slingshot hits (the weak blast ×`SLING_WEAK` 2.2), perfect force hits and Crush gems (buckets no longer damage
+  the enemy). History: 0.4 with weak ×1.5 (a weak 3-match = ~4% of a 110 piece) felt far too tough in Jamil's play even
+  though the greedy bot stripped ~3 pieces per fight; now a weak 3-match is ~12% and two good slingshot hits usually
+  break a piece. The bot now strips nearly everything (it plays weak matches and crushes far better than a person);
+  tune `ARMOUR_HIT` from Jamil's feel, not the bot. Armour comes off in order: shoulders, helmet, lower chest,
   upper chest; each piece has its own weakness/resistance. A piece that breaks is **smashed off** (`smash()` in
   renderFoe, for every source): it bursts into chunks of its own pixels that tumble away (no spin in V2), with steel
   sparks, a ring, `Sfx.crush` and a shake. Goal: strip all armour before the

@@ -21,9 +21,12 @@ const SATCHEL=3,EMERGENCY_MULT=2,DRAUGHT_HP=35;
 // total (perfect release / outside the band / overshoot). Its ring charges at force-chain stage CRUSH_STAGE speed.
 const CRUSH_CUT={perfect:1,weak:.6,fizzle:.25},CRUSH_STAGE=3;  // a perfect Crush knocks the piece clean off
 // Gem matches hit the current armour piece as well as HP: each gem deals DMG x ARMOUR_HIT to it (x chain multiplier),
-// x1.5 if it is the piece's weakness, x0.5 if resisted. Coin gems hit armour too (they still do no HP damage).
+// x ARMOUR_WEAK if it is the piece's weakness, x ARMOUR_RESIST if resisted. Coin gems hit armour too (no HP damage).
 // Overflow carries on to the next piece. Plus (heal) and enemy diamond gems never hit armour.
-const ARMOUR_HIT=.4;
+// A weak 3-gem match takes ~20% of a 110 piece (5 of them break the shoulders; chains do it faster).
+const ARMOUR_HIT=.6,ARMOUR_WEAK=3,ARMOUR_RESIST=.5;
+// Slingshot hits fire the piece's weak blast at this multiple (two good hits usually break a piece).
+const SLING_WEAK=2.2;
 // Crush aim (golf style): hold the Crush gem and a marker sweeps across a meter while you hold; let go to stop it.
 // CRUSH_SWEEP = seconds for one pass, CRUSH_ZONE = width of the gold zone (share of the meter), CRUSH_NEAR = the band
 // either side of it that still counts as a weak blow. Anywhere else is a glancing blow (CRUSH_CUT.fizzle).
