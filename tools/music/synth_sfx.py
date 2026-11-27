@@ -1,6 +1,6 @@
-"""Match-3 style gem sound effects, synthesised. Solid and earthy rather than plinky (Jamil): the gem set is physical
-impacts, not pitched bells: struck stone (modal resonances), dull coin chinks, wood, grit and gravel, low thuds and
-rumble, a dark hall reverb and a gentle treble roll-off (`air`). The enemy blows, crush, anvil, clunk, snap, hiss and drain
+"""Match-3 style gem sound effects, synthesised. The gem set (match, pop, forge, gold, chalice, spill) is a pipe organ in
+D harmonic minor (organ(): principal/flute/full/bright registrations, pipe chiff, celeste, a large dark hall); the
+sling, boom and enemy sounds are physical impacts (struck stone/wood modes, grit, thuds). The enemy blows, crush, anvil, clunk, snap, hiss and drain
 keep their own recipes. Keep each sound's main energy above ~400 Hz so phone speakers still carry it."""
 import numpy as np, wave, subprocess, os, sys
 
@@ -79,10 +79,10 @@ def reverb(x, d=.9, wet=.24, dark=2000):
     out = np.zeros(len(y)); out[:len(x)] += x
     return out * (1 - wet) + y * wet * .5
 
-def finish(name, x, peak=.89, tail=.7, air=None):
+def finish(name, x, peak=.89, tail=.7, air=None, wet=.24):
     if ONLY and name not in ONLY: return
     if air: x = lp(x, air)  # roll off the treble
-    x = reverb(x, tail)
+    x = reverb(x, tail, wet)
     nz = np.nonzero(np.abs(x) > 1e-4)[0]; x = x[:nz[-1] + 1] if len(nz) else x
     f = int(.01 * SR); x[-f:] *= np.linspace(1, 0, f)
     x = x / np.max(np.abs(x)) * peak
@@ -161,42 +161,52 @@ air = lp(bp_sweep(noise(.9), 2500, 600), 3000) * np.sin(np.pi * T(.9) / .9) * .2
 finish('drain', mix((gl, 0, 1), (air, 0, 1)), tail=.9)
 
 
-# ---------- the earthy gem set ----------
-# MATCH: stone striking stone. A dull clack (struck-stone modes ~520 Hz) on a low thud body, a click of contact and a
-# little crumble after. The game raises it only slightly per gem in a chain (heavier, not a musical scale).
-finish('match', mix((modal(520, STONE, .3), 0, .8), (thump(150, 70, .09), 0, .9), (burst(.012, 900, 2500), 0, .35),
-                    (grit(.12, 5, 700, 1900), .012, .25)), tail=.35, air=3000)
+# ---------- the organ gem set (Jamil: the earthy set still sounded like a string instrument; wanted piano or organ) ----------
+# organ(): a synthesised pipe organ note. Ranks are harmonics (8' = 1, 4' = 2, 2 2/3' = 3, 2' = 4, mixture 6 and 8),
+# each pipe speaks with a short breathy "chiff" and a slow swell, a quiet celeste rank a few cents sharp makes it beat
+# gently, and the note releases into a large, dark stone hall. All notes in D harmonic minor.
+PRINCIPAL = {1: 1, 2: .55, 3: .22, 4: .3, 6: .1, 8: .07}
+FLUTE = {1: 1, 2: .3, 3: .06}
+FULL = {.5: .45, 1: 1, 2: .7, 3: .35, 4: .4, 5: .12, 6: .18, 8: .14}
+BRIGHT = {1: .9, 2: .7, 3: .2, 4: .4, 6: .15}
+def organ(f, d, stops=PRINCIPAL, a=.025, r=.1, chiff=.25, celeste=.18):
+    t = T(d + r); n = len(t)
+    e = np.where(t < a, .5 - .5 * np.cos(np.pi * np.minimum(t, a) / a), 1.0)
+    e = e * np.where(t > d, np.exp(-6.9 * (t - d) / r), 1.0)
+    x = sum(g * np.sin(2 * np.pi * f * h * t + rng.uniform(0, 6)) / h ** .3 for h, g in stops.items())
+    if celeste: x = x + celeste * np.sin(2 * np.pi * f * 1.004 * t) + celeste * .4 * np.sin(2 * np.pi * f * 2.008 * t)
+    ch = band(noise(.05), f * 1.5, min(f * 6, 9000)) * env(T(.05), .002, .045)
+    x[:len(ch)] += ch * chiff
+    return x * e + band(noise(d + r), 600, 3000) * e * .012  # a whisper of wind in the pipes
+def chord(notes, d, stops=PRINCIPAL, gap=0, **k):
+    return mix(*[(organ(hz(nm), d - i * gap, stops, **k), i * gap, 1 / len(notes) ** .5) for i, nm in enumerate(notes)])
 
-# POP: a gemstone cracking: a short crunch of crackle over a small stone knock and a low knock of weight.
-finish('pop', mix((grit(.06, 18, 1100, 2800, fade=True), 0, .7), (modal(880, STONE, .15, .7), 0, .45), (thump(210, 110, .06), 0, .6)),
-       tail=.25, air=3200)
+# MATCH: one organ note (D5, principal chorus). The game climbs D harmonic minor with each gem in a chain.
+finish('match', organ(hz('D5'), .2, PRINCIPAL, a=.018, r=.12), tail=1.1, air=4200, wet=.4)
 
-# FORGE: a special gem forming: stone grinding into place, then setting with a solid thud.
-grind = band(noise(.38), 420, 1300) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 23 * T(.38)))) * np.sin(np.pi * T(.38) / .38)
-finish('forge', mix((grind, 0, .7), (grit(.35, 16, 600, 1800, fade=False), 0, .45), (modal(440, STONE, .5), .36, 1), (modal(300, STONE, .4), .36, .5), (thump(120, 50, .22), .36, .55)),
-       tail=.6, air=2800)
+# POP: each gem breaking: a soft, short flute pipe (the game picks chord tones of D minor so a burst of pops agrees).
+finish('pop', organ(hz('D5'), .05, FLUTE, a=.01, r=.05, chiff=.35, celeste=0), tail=.6, air=4000, wet=.35)
 
-# GOLD: coins chinking down onto stone and leather: dull, damped metal (no ring), a soft pouch thump.
-def coins(n, spread, lo=1050, hi=1450, damp=.8):
-    return mix(*[(modal(rng.uniform(lo, hi), COIN, .2, damp), i * spread + rng.uniform(0, .012), rng.uniform(.5, .9)) for i in range(n)])
-finish('gold', mix((coins(3, .045), 0, .7), (thump(140, 60, .12), 0, .7), (burst(.03, 300, 900), 0, .3)), tail=.4, air=3200)
+# FORGE: a special gem forming: a full-organ D minor chord swelling in from the bottom note up.
+finish('forge', chord(['D4', 'A4', 'D5', 'F5', 'A5'], .5, FULL, gap=.05, a=.08, r=.25), tail=1.4, air=4000, wet=.42)
 
-# GOLD PERFECT: a heavier spill of coins and a deep thump beneath it.
-finish('gold_perfect', mix((coins(7, .035, 950, 1500), 0, .75), (thump(110, 42, .32), 0, 1), (modal(260, STONE, .5), 0, .45),
-                           (grit(.3, 10, 500, 1500), .05, .3)), tail=.7, air=3000)
+# GOLD: a quick bright two-pipe figure (A5 to D6), like a flourish on the high stops.
+finish('gold', mix((organ(hz('A5'), .07, BRIGHT, a=.008, r=.05), 0, .8), (organ(hz('D6'), .14, BRIGHT, a=.008, r=.1), .07, 1)), tail=.9, air=3800, wet=.38)
+
+# GOLD PERFECT: a rising arpeggio up the D minor chord on the bright stops, over a held D.
+arp = mix(*[(organ(hz(nm), .09 if i < 4 else .3, BRIGHT, a=.008, r=.08), i * .065, .8) for i, nm in enumerate(['D5', 'F5', 'A5', 'C#6', 'D6'])])
+finish('gold_perfect', mix((arp, 0, 1), (organ(hz('D5'), .55, PRINCIPAL, a=.04, r=.2), 0, .35)), tail=1.3, air=3800, wet=.4)
 
 # SLING: a wooden crossbow: a short creak as it draws, a hard wooden thwack and a low whoosh.
 creak = band(sweep(170, 240, .12) + .5 * sweep(340, 480, .12), 150, 1400) * env(T(.12), .03, .12)
 finish('sling', mix((creak, 0, .3), (modal(420, WOOD, .25), .1, .9), (thump(160, 80, .08), .1, .6), (burst(.28, 400, 1300) * np.sin(np.pi * T(.28) / .28), .12, .35)),
        tail=.4, air=2600)
 
-# BUCKET: the chalice power: a deep, resonant whomp of stone and earth.
-rumble = lp(noise(.45), 320) * env(T(.45), .01, .45)
-finish('bucket', mix((thump(120, 45, .5), 0, .55), (modal(480, STONE, .6, 1.5), 0, .9), (modal(300, STONE, .7, 1.6), 0, .5), (rumble, 0, .3), (grit(.3, 14, 600, 1700), .02, .6)),
-       tail=.8, air=2600)
+# BUCKET: the chalice power: a deep D minor organ chord with a 16' rank under it, struck like a cathedral chord.
+finish('bucket', mix((chord(['D4', 'A4', 'D5', 'F5'], .45, FULL, a=.02, r=.3), 0, 1), (thump(110, 60, .2), 0, .35)), tail=1.5, air=3800, wet=.42)
 
-# SPILL: dust landing in a full bucket: a short trickle of grit and gravel.
-finish('spill', mix((grit(.22, 14, 600, 1800), 0, .8), (modal(700, STONE, .1, .5), 0, .25)), tail=.25, air=2800)
+# SPILL: dust landing in a full chalice: a tiny high flute pipe.
+finish('spill', organ(hz('A5'), .04, FLUTE, a=.008, r=.04, chiff=.4, celeste=0), tail=.5, air=4200, wet=.35)
 
 # BOOM: big matches and cascades: a low rumble, a deep thud and rock debris falling.
 finish('boom', mix((thump(90, 35, .5), 0, .55), (lp(noise(.6), 260) * env(T(.6), .01, .6), 0, .35), (grit(.45, 30, 550, 1700), .03, .9),

@@ -302,13 +302,14 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   lowpassed Think/Amen breaks with gentle edits, half-speed heartbeat in the breakdown, vinyl crackle and soft
   rain bed; the rage version is harder). Writes `audio/battle_theme3*.ogg` at 80 kbps.
 - `synth_sfx.py` synthesises the effects into `audio/sfx/*.ogg` (`python3 synth_sfx.py name …` renders only those).
-  Gem sounds are **solid and earthy**, not bells (Jamil found the bell set "plinky", MIDI-like): `modal()` rings damped
-  inharmonic partials like struck stone (`STONE`), wood (`WOOD`) or coin metal (`COIN`) with a click attack; `thump()`
-  gives a short body, `grit()` sparse gravel/crackle ticks, `band()`/`burst()` filtered noise. Match = stone knock +
-  thump + grit; pop = crackle; gold = clinking coins; sling = wooden creak; bucket = heavy stone set down; boom = rubble.
-  In audio.js the match pitch rises only slightly per chain step (×1+0.035·i, small random detune), not along a scale.
-  Keep each sound's main energy above ~400 Hz so phone speakers still play it (match/sling/spill ~80–100%,
-  forge/bucket/boom 60–75% after raising their stone resonances and cutting the sub thumps).
+  Gem sounds are a **pipe organ** (Jamil: bells were "plinky"/MIDI-like, then the earthy stone set still sounded like a
+  string instrument; he asked for piano or organ): `organ()` adds harmonic ranks (`PRINCIPAL`, `FLUTE`, `FULL`, `BRIGHT`
+  registrations), a breathy pipe chiff, a celeste rank a few cents sharp and a large dark hall (`finish(...,wet=)`).
+  Match = one principal note on D5 (audio.js climbs D harmonic minor per chain gem, `st(i)`); pop = short flute pipe on a
+  D minor chord tone per gem kind; forge = full-organ D minor chord swelling up; gold = A5→D6 flourish (rises a scale step
+  per force link); gold_perfect = arpeggio D–F–A–C#–D; bucket = D minor chord with a 16' rank; spill = tiny flute pipe.
+  Sling (wood) and boom (rubble) stay physical (`modal()`, `grit()`, `thump()`), as do the enemy sounds.
+  Keep each sound's main energy above ~400 Hz so phone speakers still play it (organ set 62–100%).
 - Needs: python3, numpy, scipy, mido, fluidsynth, ffmpeg, a GM `.sf2` soundfont
   (`apt-get install fluidsynth fluid-soundfont-gm`; `pip install numpy scipy mido`).
 
