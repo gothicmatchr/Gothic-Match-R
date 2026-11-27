@@ -136,6 +136,10 @@ function layers(e){
     {d:'M60 100Q100 92 140 100L135 170L65 170Z',f:sk});
   if(PET){const T=e.top,TD=mix(T,'#000000',.4),TL=mix(T,'#ffffff',.18);  // sleeveless gown, plunging neckline, waist belt
     base.push({d:'M70 103Q100 98 130 103L125 148Q122 156 124 170L76 170Q78 156 75 148Z',f:T},{d:'M112 101Q128 101 130 103L125 148Q122 156 124 170L112 170Z',f:'rgba(0,0,0,.25)'},
+      // a modest feminine bust under the gown: two soft curves lit from the upper left, shadowed beneath
+      {d:E(87,119,12.5,10.5),f:typeof ART2!=='undefined'&&ART2?'#3a2058':mix(T,'#ffffff',.1)},{d:E(113,119,12.5,10.5),f:mix(T,'#000000',.05)},{d:E(117,122,7,6),f:'rgba(0,0,0,.2)'},
+      {d:'M75 124Q86 134 98 127',s:TD,w:1.8},{d:'M102 127Q114 134 125 124',s:TD,w:1.8},
+      {d:'M77 114Q83 107 92 108',s:typeof ART2!=='undefined'&&ART2?'#5e3a8a':TL,w:1.3},{d:'M106 109Q112 107 118 110',s:TL,w:.8},
       {d:'M85 101Q93 104 100 133Q107 104 115 101Z',f:sk},{d:'M107 104Q103 112 100 133Q104 112 113 102Z',f:skS},
       {d:'M85 101Q94 105 100 133M115 101Q106 105 100 133',s:TD,w:1.3},{d:'M86 102Q94 106 99.6 130',s:Tr,w:.6},
       {d:'M92 108Q96 116 98.6 125',s:skS,w:.8},{d:'M74 112Q78 104 84 103',s:TL,w:1.2},

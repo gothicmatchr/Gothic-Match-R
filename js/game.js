@@ -77,7 +77,7 @@ function renderFoe(){
   {const pct=foeHp/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',foeHp,'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,foe.cap);$('pwBar').style.width=Math.min(100,power/foe.cap*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=foe.cap);$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
-  const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>EVERY);
+  const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>(foe.every||EVERY));
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
     g.classList.toggle('off',off&&!pendingSmash.has(p))});
@@ -201,6 +201,7 @@ function afterTurn(){
   if(hp<=0){const p=piece();if(p===0)return lose();
     armDur[p-1]=foe.arm[p-1][2];hp=MAXHP;renderMe();renderFoe();shake();buzz(150);say('fall',true);
     pop('<span style="color:#ff4d5e">You fall!</span><small>'+foe.name.split(' ')[0]+' straps the '+PIECES[p-1].toLowerCase()+' armour back on. Your HP is restored.</small>','foe')}
+  if(spellQ){spellQ=false;return eldritch()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
   if(rageQueued){rageQueued=false;return startRage()}
   if(lackeyQ){lackeyQ=false;return runLackey()}
@@ -209,19 +210,21 @@ function afterTurn(){
       const ord=['','','Second','Third','Fourth'][r.n];pop('<span style="color:#ff9ad5">'+ord+' strike!</span>',r.ph==='enemy'?'foe':'me');floats.push({s:ord.toUpperCase()+' STRIKE!',x:N/2,y:N/2,life:1.6});shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,1);
+      if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.delay){delayQ+=r.delay;}
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},700)},900);return}
   if(phase==='enemy'&&power>=foe.cap&&!summoned){summoned=true;power-=foe.cap;renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false}
-  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
-    if(turns<=0||quiet>=QUIET_MAX){turns=EVERY;quiet=0;renderFoe();return enemyMove()}}
+  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();return enemyMove()}}
   renderFoe();
   if(!hasMove()){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);state='falling'}
 }
-function enemyMove(){
+function enemyMove(){wardAtTurn=ward;  // a ward raised when her move began also smothers an eldritch blast
+
   turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();toast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
     if(state!=='enemy')return;
@@ -233,7 +236,7 @@ function enemyMove(){
     else{hurtMe(foe.hit*2,foe.name.split(' ')[0]+' lunges!');state='idle';afterTurn()}
   },900);
 }
-let healMode=false,quiet=0,turnDmg=0,crushQ=null,crushFall=null,hammer=null,freeMove=false,aim=null,strikes=[];
+let spellQ=false,wardAtTurn=0,healMode=false,quiet=0,turnDmg=0,crushQ=null,crushFall=null,hammer=null,freeMove=false,aim=null,strikes=[];
 function bestEnemyMove(){
   healMode=foeHp<foe.hp*HEAL_BELOW&&Math.random()<HEAL_CHANCE;
   const T0=types();let best=null,bs=0;
@@ -257,6 +260,28 @@ function enemyTick(dt){
 const LACKEY={name:'Andressa',radius:2,
   special:["Pretty bauble. Mine now.","That glitter won't save thee!","Shatter, trinket!"],
   none:["No baubles to break? The floor will do, then.","Nothing worth an arrow... this one, then."]};
+/* ---------- Morwen's eldritch blast ----------
+   When one of her moves reaches a Third strike, the screen darkens and she screams the spell: a bolt of violet wisps
+   streams into your HP bar, every Plus (health) gem on the board withers away, and you lose a third of your base HP
+   (not limited by TURN_CAP). A Ward that was up when her move began absorbs the damage (and is spent), even if it already blocked one of her strikes; the gems still go, and she curses it.
+   The empty cells refill in place with gems that make no match, so the spell never hands her a cascade. */
+function sayText(t){const b=$('speech');b.firstChild.textContent=t;sayT=performance.now();b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3000)}
+function eldritch(){state='spell';const dark=$('eldritch');dark.classList.add('on');sayText(foe.lines.spell[0]);Sfx.drain();buzz([60,40,60]);
+  pop('<span style="color:#c89aff">Eldritch blast!</span>','foe');
+  setTimeout(()=>{if(state!=='spell')return;Sfx.boom(4);shake();
+    const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?10:22;
+    for(let i=0;i<n;i++)wisps.push({sx:f.left+f.width*(.4+.2*Math.random()),sy:f.top+f.height*.4,tx:a.left+a.width/2,ty:a.top+a.height*(.25+.5*Math.random()),t:-i*.025,dur:.6,w:(Math.random()-.5)*140});
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===GREEN){g.dying=0;g.spell=1;pixels(c+.5,r+.5,['#c89aff','#5e3a8a','#f4e8ff'],8,.7)}}
+    setTimeout(()=>{if(state!=='spell')return;
+      if(ward||wardAtTurn){ward=0;wardAtTurn=0;renderMe();flash($('vbMe'),'heal');Sfx.clunk();pop('<span style="color:#8fc8ff">Blocked!</span><small>Your ward swallows the blast</small>','foe');
+        setTimeout(()=>{if(state==='spell')sayText(foe.lines.nuisance[0])},500)}
+      else{const d=Math.round(MAXHP/3);hp=Math.max(0,hp-d);renderMe();enemyStrikeFx(d);Sfx.hit(true);hitStop=.1;
+        const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');pop('<span style="color:#c89aff">Eldritch blast -'+d+'</span>','foe')}
+      setTimeout(()=>{if(state!=='spell')return;dark.classList.remove('on');
+        for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.spell)continue;  // refill in place, never making a match
+          const ok=[1,3,4,5,0].sort(()=>Math.random()-.5).find(t=>{grid[r][c]={t};const m=matchesIn(types(),'all').hit.size;return m===0})??1;
+          const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
+        boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
 function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
 function runLackey(){
   state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
@@ -435,8 +460,8 @@ function dropBoard(){const box=cv.parentNode,o=$('over');o.classList.remove('on'
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
 function battle(opt){
   Music.setTrack(FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count));
-  foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;turns=EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  ammo=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   if(pre)prelude();

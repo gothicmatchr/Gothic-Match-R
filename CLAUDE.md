@@ -43,7 +43,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   same pipeline with their old drawings until each is redone. Done: Varro, Sister Morwen, Captain Oren (face, expressions, palette).
 - `js/palette.js`: the `ART2` switch and the master palette (`RAMPS`, `PAL`). All V2 art uses only these colours.
 - `js/pixel.js` (does nothing unless `ART2`): `rasterV2` replaces `raster` (palette snap, key light upper-left, form
-  shading, bevels, dither only on cloth/stone, selective outline, moonlight rim on the right); RotSprite limb rotation
+  shading, bevels, dither only on cloth/stone (oxblood, obsidian, midnight; not violet, which checkered on flat areas), selective outline, moonlight rim on the right); RotSprite limb rotation
   (Scale2x ×2 then sampled back, cached per angle, rebuilt after scars); `Comp`, one native-resolution canvas per
   enemy redrawn at ≤15 fps (faces, armour pieces with fall-off, target outline, hit flash, rage outline). The old
   canvases stay in the DOM but invisible, so hit tests (`pixHit`, `armourSpot`) and `Scars` work unchanged.
@@ -110,7 +110,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - Coins: your coin matches give 1 gold per coin gem, no damage, still fill the Coin bucket.
   Enemy coin matches take half that (rounded) from your gold, no damage.
 - Your green matches never heal the enemy.
-- Enemy acts every 2 of your turns, and always after at most 3 (`QUIET_MAX`) whatever delays are
+- **Fight order** (FOES in enemies.js): Sister Morwen, Varro, Captain Oren, Warlord Dask.
+- Enemy acts every 2 of your turns (Morwen every 3: `every:3` in FOES), and always after at most 3 (`QUIET_MAX`) whatever delays are
   stacked. Making specials no longer delays him; force gem use still does (+1, capped at 2).
   He matches all gems; goes for a heal only below 75% HP and then 35% of the time (`HEAL_BELOW`,
   `HEAL_CHANCE`), else looks for 4 of a kind, then a multi-strike. One enemy turn can take at most
@@ -177,10 +178,18 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `flares` in game.js); big matches (4+, L/T, 5+ gems, cascades) kick the board and play `Sfx.boom`.
 - Star power shows a pulsing "Choose a gem" label on the board's top edge (`#choose`) until a gem is picked.
 - L/T matches blast their dust outward with a shockwave before it gathers into the buckets.
-- Sister Morwen: petite figure (`petite:1`: slimmer cloak, narrower shoulders, arms squeezed via per-item
+- **Morwen's eldritch blast** (`eldritch:1`): when one of her moves reaches a **Third strike**, `spellQ` → `eldritch()`:
+  the screen darkens (`#eldritch`, a static violet vignette faded in by opacity), she cries "Scream! Writhe!!"
+  (`lines.spell`), violet wisps stream into your HP bar, every Plus gem withers, and you lose a third of base HP (33;
+  not limited by `TURN_CAP`). A Ward that was up when her move began (`wardAtTurn`, set in `enemyMove`) smothers the
+  damage even if it already blocked one of her strikes; the ward is spent, the gems still go, and she adds "That bloody
+  nuisance." (`lines.nuisance`). The cells refill in place with gems that form no match (no free cascade for her).
+  Her prelude has a third page hinting at it ("…fall thrice in one breath… keep thy little shield raised").
+- Sister Morwen (first fight, HP 460 vs Varro's 520: less armoured): petite figure (`petite:1`: slimmer cloak, narrower shoulders, arms squeezed via per-item
   transforms, joints from `rig.J`), feminine plate (`femArmour` in art.js: layered pauldrons, open-face helm
   with a widow's peak, sweetheart breastplate with filigree, laced corset-plate), and under it a sleeveless
-  gown with a plunging V neckline showing an amulet. Dagger in reverse grip (`dagger:1`), held point down
+  gown with a plunging V neckline showing an amulet, and a modest feminine bust shape (two softly lit curves with
+  underbust shadows) so she reads as a woman when her breastplate is off. Dagger in reverse grip (`dagger:1`), held point down
   at her shoulder at rest. Her Summon bar fills from every gem she matches (`powerAll`); at full, her cat
   familiar **Vesper** (`runFamiliar`, `catArt`) slides in, hisses, pounces and steals `steal` HP (14) as violet
   wisps that heal Morwen by the same amount. The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen

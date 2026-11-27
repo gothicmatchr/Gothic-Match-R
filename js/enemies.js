@@ -1,10 +1,10 @@
 // Enemy roster: stats, armour [weak gem, resisted gem, durability], looks, backdrop and dialogue.
 // To add an enemy: add an entry to FOES and a matching block in ENEMY_LINES.
 const FOES=[
+ {key:'Morwen',name:'Sister Morwen',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','pale','vsteel','rose','leather','bone'],theme:2,petite:1,dagger:1,familiar:1,powerAll:1,steal:14,rest:{rU:-10,rF:-165},hp:460,every:3,eldritch:1,hit:3,big:24,cap:12,arm:[[5,4,120],[1,3,130],[4,5,140],[3,1,170]],skin:'#f0dcd4',hair:'#1a1024',cape:'#1e1430',lining:'#4a2a6a',gem:'#9a5ae0',style:'long',fem:1,top:'#2e2142',cloth:'#2a1d3c',armour:'#6e5a8a',iris:'#5a8a6a',trim:'#d4c27a',scene:{win:['#0a1028','#2a3e7a','#9ab0e8'],stone:'#201c2a'},eye:'#1c1030',
+  plea:'You broke my wards... Spare me and I\'ll trouble no village again.',spare:'Morwen pulls up her hood and vanishes in a swirl of violet smoke.',kill:'Morwen\'s staff splinters, and the curse on the valley lifts.'},
  {key:'Varro',name:'Varro of Szarronetska',pxFace:1,lackey:1,serrated:1,rest:{rU:-40,rF:-115},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:12,arm:[[3,1,110],[4,5,120],[1,3,130],[5,4,160]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026'},eye:'#2a1a12',
   plea:'Enough! I yield. I only took to the road to feed my crew.',spare:'Varro bows low and slips away into the hills. The road is safe again.',kill:'Varro falls. His crew scatters without a leader.'},
- {key:'Morwen',name:'Sister Morwen',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','pale','vsteel','rose','leather','bone'],theme:2,petite:1,dagger:1,familiar:1,powerAll:1,steal:14,rest:{rU:-10,rF:-165},hp:560,hit:3,big:24,cap:12,arm:[[5,4,120],[1,3,130],[4,5,140],[3,1,170]],skin:'#f0dcd4',hair:'#1a1024',cape:'#1e1430',lining:'#4a2a6a',gem:'#9a5ae0',style:'long',fem:1,top:'#2e2142',cloth:'#2a1d3c',armour:'#6e5a8a',iris:'#5a8a6a',trim:'#d4c27a',scene:{win:['#0a1028','#2a3e7a','#9ab0e8'],stone:'#201c2a'},eye:'#1c1030',
-  plea:'You broke my wards... Spare me and I\'ll trouble no village again.',spare:'Morwen pulls up her hood and vanishes in a swirl of violet smoke.',kill:'Morwen\'s staff splinters, and the curse on the valley lifts.'},
  {key:'Oren',name:'Captain Oren',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','osteel'],hp:600,hit:4,big:28,cap:11,arm:[[1,5,125],[3,4,140],[5,1,150],[4,3,185]],skin:'#cfa88e',hair:'#6a6660',cape:'#14241e',lining:'#2a5a46',gem:'#3ac08a',style:'crop',scar:1,stubble:1,cloth:'#3a3a2a',armour:'#7d8a6a',iris:'#4a5a6a',trim:'#b08a3a',scene:{win:['#1c2234','#56688a','#c8c0b0'],stone:'#24222a'},eye:'#1a1a12',
   plea:'Stand down... I yield. The garrison is yours.',spare:'Oren salutes, gathers his men and marches them home.',kill:'Oren falls, and the garrison gates swing open.'},
  {key:'Dask',name:'Warlord Dask',hp:640,hit:4,big:32,cap:10,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#9a6c54',hair:'#a02a22',cape:'#241a14',lining:'#5a3a22',gem:'#e0a030',fur:'#6a5a4a',style:'mohawk',beard:1,tattoo:1,cloth:'#2a1a14',armour:'#4a4a55',iris:'#7a5a2a',trim:'#a83a2a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
@@ -35,7 +35,7 @@ const ENEMY_LINES={
 Object.assign(ENEMY_LINES.Varro,{
   triumph:["HA! Didst thou see that? Varro the Unbroken!","Feel that? That is LEGEND, whelp!","Ha-HA! I meant that. Every bit of it!"],
   taunt:["Well? Art thou praying, or merely lost?","Take thy time! I'm in no hurry. None at all.","Dost thou fear me? Wise. Very wise."]});
-Object.assign(ENEMY_LINES.Morwen,{
+Object.assign(ENEMY_LINES.Morwen,{spell:['Scream! Writhe!!'],nuisance:['That bloody nuisance.'],
   triumph:["Ahh... I felt thee crack, little moth.","There. Was that not lovely?","The candles flare for thee."],
   taunt:["So still. Like the ones I keep.","Linger, child. The dark is patient.","Shall I count thy heartbeats while thou dither?"]});
 Object.assign(ENEMY_LINES.Oren,{
@@ -50,7 +50,8 @@ Object.assign(ENEMY_LINES.Varro,{prelude:[
   "And mark me: should my blade tire, my archer Andressa looses from the shadows. She never misses. Seldom misses. She shoots, at any rate."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "I am Sister Morwen. Once I tended the candles of this chapel. Now the candles tend to me.",
-  "Mind my little shadow, Vesper. When my power swells she comes to sip thy warmth, and brings every drop of it home to me."]});
+  "Mind my little shadow, Vesper. When my power swells she comes to sip thy warmth, and brings every drop of it home to me.",
+  "And should my blows ever fall thrice in one breath, the dark itself will answer. Keep thy little shield raised, child... if thou canst."]});
 Object.assign(ENEMY_LINES.Oren,{prelude:[
   "Captain Oren of the garrison. I hold this gate by oath, and I have never yet broken an oath.",
   "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});

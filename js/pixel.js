@@ -33,7 +33,7 @@ function rasterV2_(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.
     for(let y=PH-1;y>=0;y--)for(let X=PW-1;X>=0;X--){const i=y*PW+X;if(!on[i])continue;let v=dist[i];
       if(X<PW-1)v=Math.min(v,dist[i+1]+1);if(y<PH-1)v=Math.min(v,dist[i+PW]+1);if(X<PW-1&&y<PH-1)v=Math.min(v,dist[i+PW+1]+1.4);if(X>0&&y<PH-1)v=Math.min(v,dist[i+PW-1]+1.4);
       if(X===PW-1||y===PH-1)v=Math.min(v,1);dist[i]=v}}
-  const SOFT={oxblood:1,obsidian:1,violet:1,midnight:1},GAIN={silver:1.9,vsteel:1.9,osteel:1.9,gold:1.35};  // only soft cloth and stone get dithered
+  const SOFT={oxblood:1,obsidian:1,midnight:1},GAIN={silver:1.9,vsteel:1.9,osteel:1.9,gold:1.35};  // only soft cloth and stone get dithered
   const differs=(a,b)=>{if(b<0)return false;const A=PAL[a],B=PAL[b];return A.ramp!==B.ramp||Math.abs(A.idx-B.idx)>=3};
   const out=new Int16Array(N).fill(-1);
   for(let y=0;y<PH;y++)for(let X=0;X<PW;X++){const i=y*PW+X;if(!on[i])continue;const b=base[i],P=PAL[b],R=RAMPS[P.ramp];
