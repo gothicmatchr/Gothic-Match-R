@@ -1,5 +1,6 @@
-"""Match-3 style gem sound effects, synthesised. Bright, satisfying, rounded sounds,
-kept in the game's gothic palette: D harmonic minor notes, a dark hall reverb,
+"""Match-3 style gem sound effects, synthesised. Satisfying, rounded sounds kept dark and deep
+to match the gothic game: D harmonic minor notes pitched low (gem bells around D4-D5 rather than D6-D8),
+soft bell timbres, a gentle treble roll-off (`air`) and a dark stone-hall reverb,
 organ/choir colour on the bigger effects."""
 import numpy as np, wave, subprocess, os, sys
 
@@ -59,9 +60,9 @@ def bp_sweep(x, f0, f1):  # crude moving band-pass: chunked lp/hp
 
 def sparkle(d=.4, n=7, lo='D7', hi='D8'):
     out = np.zeros(int(d * SR) + SR // 2)
-    notes = [hz(x) for x in ['D7', 'F7', 'A7', 'C#8', 'D8', 'A7', 'F7']]
+    notes = [hz(x) for x in ['D5', 'F5', 'A5', 'C#6', 'D6', 'A5', 'F5']]
     for i in range(n):
-        st = int(rng.uniform(0, d) * SR); s = bell(notes[i % len(notes)], .25, 1.2, 2.0) * rng.uniform(.25, .5)
+        st = int(rng.uniform(0, d) * SR); s = bell(notes[i % len(notes)], .35, .9, 2.0) * rng.uniform(.25, .5)
         out[st:st + len(s)] += s
     return out[:int(d * SR) + int(.25 * SR)]
 
@@ -72,14 +73,15 @@ def mix(*parts, length=None):
         s = int(at * SR); e = min(L, s + len(p)); out[s:e] += p[:e - s] * g
     return out
 
-def reverb(x, d=.9, wet=.18, dark=3500):
+def reverb(x, d=.9, wet=.24, dark=2000):
     ir_t = T(d); ir = noise(d) * np.exp(-6.9 * ir_t / d); ir = lp(ir, dark); ir /= np.sqrt(np.sum(ir ** 2))
     y = np.convolve(x, ir)[:len(x) + int(d * SR)]
     out = np.zeros(len(y)); out[:len(x)] += x
     return out * (1 - wet) + y * wet * .5
 
-def finish(name, x, peak=.89, tail=.7):
+def finish(name, x, peak=.89, tail=.7, air=None):
     if ONLY and name not in ONLY: return
+    if air: x = lp(x, air)  # roll off the treble
     x = reverb(x, tail)
     nz = np.nonzero(np.abs(x) > 1e-4)[0]; x = x[:nz[-1] + 1] if len(nz) else x
     f = int(.01 * SR); x[-f:] *= np.linspace(1, 0, f)
@@ -91,32 +93,34 @@ def finish(name, x, peak=.89, tail=.7):
                     os.path.join(ROOT, 'audio', 'sfx', f'{name}.ogg')], check=True)
     print(name, round(len(x) / SR, 2), 's')
 
-# MATCH: soft bell "pling" on D6. The game steps it up the D harmonic minor scale per gem.
-f = hz('D6')
-finish('match', mix((bell(f, .5, 1.6, 2.0), 0, .8), (marimba(f / 2, .3), 0, .35), (bell(f * 2, .25, .8, 3.0), 0, .18)), tail=.6)
+# MATCH: a soft, dark bell on D5 (an octave below the old D6 ping, its bright partials rolled off) over a warm
+# marimba body on D4. Kept above ~400 Hz so phone speakers still play it. The game steps it up the
+# D harmonic minor scale per gem, at most one octave, so long chains never turn shrill.
+f = hz('D5')
+finish('match', mix((bell(f, .8, 1.1, 2.0), 0, .75), (marimba(f / 2, .45), 0, .55), (bell(f * 2, .25, .4, 3.0), 0, .05)), tail=.7, air=2600)
 
 # POP: glassy bubble pop, a quick rising blip with a tiny click and a bright tick.
-blip = sweep(520, 1500, .07) * env(T(.07), .001, .07)
-click = hp(noise(.012), 3000) * env(T(.012), .0005, .012)
-tick = bell(hz('A6'), .12, .9, 2.0)
-finish('pop', mix((blip, 0, .9), (click, 0, .35), (tick, .01, .3)), tail=.35)
+blip = sweep(340, 860, .08) * env(T(.08), .001, .08)
+click = lp(noise(.014), 1400) * env(T(.014), .0005, .014)
+tick = bell(hz('D5'), .16, .9, 2.0)
+finish('pop', mix((blip, 0, .9), (click, 0, .4), (tick, .01, .3)), tail=.4, air=3000)
 
 # FORGE: special gem created. Quick sparkling arpeggio up D harmonic minor, a soft whoosh and shimmer.
-arp = mix(*[(bell(hz(nm), .45, 1.5, 2.0), i * .055, .7) for i, nm in enumerate(['D5', 'F5', 'A5', 'C#6', 'D6', 'F6'])])
-whoosh = bp_sweep(noise(.4), 600, 5000) * env(T(.4), .25, .4)
-choir = sum(np.sin(2 * np.pi * hz(nm) * (1 + dt) * T(.6)) for nm in ['D4', 'A4', 'D5'] for dt in (-.003, .003)) * env(T(.6), .12, .6)
-finish('forge', mix((arp, 0, 1), (lp(whoosh, 4000), 0, .15), (sparkle(.35), .3, .6), (lp(choir, 2000), .05, .12)), tail=.9)
+arp = mix(*[(bell(hz(nm), .55, 1.1, 2.0), i * .055, .7) for i, nm in enumerate(['D4', 'F4', 'A4', 'C#5', 'D5', 'F5'])])
+whoosh = bp_sweep(noise(.4), 300, 1800) * env(T(.4), .25, .4)
+choir = sum(np.sin(2 * np.pi * hz(nm) * (1 + dt) * T(.6)) for nm in ['D3', 'A3', 'D4'] for dt in (-.003, .003)) * env(T(.6), .12, .6)
+finish('forge', mix((arp, 0, 1), (lp(whoosh, 4000), 0, .15), (sparkle(.35), .3, .5), (lp(choir, 1500), .05, .18)), tail=1.0, air=3000)
 
 # GOLD: gold gem burst. Soft thump, coin-like double chime, sparkle.
-thump = sweep(160, 45, .18) * env(T(.18), .002, .18)
-coin1 = mix((bell(hz('A6'), .35, 2.5, 2.76), 0, 1), (bell(hz('D7'), .3, 2.0, 2.76), 0, .6))
-finish('gold', mix((thump, 0, .9), (coin1, 0, .55), (coin1, .07, .45), (sparkle(.3), .08, .5)), tail=.8)
+thump = sweep(130, 40, .2) * env(T(.2), .002, .2)
+coin1 = mix((bell(hz('A4'), .45, 1.6, 2.76), 0, 1), (bell(hz('D5'), .4, 1.3, 2.76), 0, .6))
+finish('gold', mix((thump, 0, .9), (coin1, 0, .55), (coin1, .07, .45), (sparkle(.3), .08, .4)), tail=.9, air=2800)
 
 # GOLD PERFECT: bigger thump, D minor bell chord, rising glissando sparkle.
-chord = mix(*[(bell(hz(nm), 1.1, 1.8, 2.0), 0, .5) for nm in ['D5', 'F5', 'A5', 'D6']])
-gl = mix(*[(bell(hz(nm), .3, 1.0, 2.0), i * .035, .45) for i, nm in enumerate(['D6', 'E6', 'F6', 'G6', 'A6', 'Bb6', 'C#7', 'D7'])])
-finish('gold_perfect', mix((sweep(180, 40, .3) * env(T(.3), .002, .3), 0, 1), (chord, 0, .7), (gl, .05, .6), (sparkle(.5, 10), .25, .55),
-                          (bell(hz('D7'), .6, 2.5, 2.76), 0, .3)), tail=1.1)
+chord = mix(*[(bell(hz(nm), 1.2, 1.5, 2.0), 0, .5) for nm in ['D4', 'F4', 'A4', 'D5']])
+gl = mix(*[(bell(hz(nm), .35, .8, 2.0), i * .035, .45) for i, nm in enumerate(['D4', 'E4', 'F4', 'G4', 'A4', 'Bb4', 'C#5', 'D5'])])
+finish('gold_perfect', mix((sweep(150, 35, .35) * env(T(.35), .002, .35), 0, 1), (chord, 0, .7), (gl, .05, .6), (sparkle(.5, 10), .25, .45),
+                          (bell(hz('D5'), .7, 1.6, 2.76), 0, .3)), tail=1.2, air=3000)
 
 # FIZZLE: overshot hold. Soft descending "wah" with a dull plop.
 wah = sweep(700, 180, .45) * env(T(.45), .01, .45)
@@ -129,8 +133,8 @@ def pluck(f, d):  # Karplus-Strong
         out[i] = buf[i % n]; buf[i % n] = .5 * (buf[i % n] + buf[(i + 1) % n]) * .996
     return out
 tw = pluck(hz('D3'), .35) * sweep(1, 1, .35) ** 0  # plain pluck
-wh = bp_sweep(noise(.45), 900, 3500) * np.sin(np.pi * T(.45) / .45)
-finish('sling', mix((tw, 0, .8), (sweep(300, 900, .12) * env(T(.12), .003, .12), 0, .3), (lp(wh, 3000), .03, .4), (bell(hz('A6'), .2, 1, 2), .02, .25)), tail=.5)
+wh = bp_sweep(noise(.45), 500, 1800) * np.sin(np.pi * T(.45) / .45)
+finish('sling', mix((tw, 0, .8), (sweep(150, 450, .12) * env(T(.12), .003, .12), 0, .3), (lp(wh, 1800), .03, .4), (bell(hz('A4'), .25, .8, 2), .02, .25)), tail=.5, air=2600)
 
 # BUCKET: power attack. Impact, swelling D minor organ-choir chord, sparkle burst.
 imp = mix((lp(noise(.12), 2500) * env(T(.12), .001, .12), 0, 1), (sweep(130, 40, .25) * env(T(.25), .002, .25), 0, 1))
@@ -138,7 +142,7 @@ d = .9; tt = T(d)
 pad = sum((np.sign(np.sin(2 * np.pi * hz(nm) * (1 + dt) * tt)) * .3 + np.sin(2 * np.pi * hz(nm) * (1 + dt) * tt))
           for nm in ['D4', 'F4', 'A4', 'D5'] for dt in (-.004, 0, .004))
 pad = lp(pad, 1800) * env(tt, .04, d)
-finish('bucket', mix((imp, 0, 1), (pad, 0, .22), (bell(hz('D6'), .6, 2, 2), 0, .4), (bell(hz('A6'), .5, 2, 2), .04, .3), (sparkle(.4, 9), .1, .5)), tail=1.0)
+finish('bucket', mix((imp, 0, 1), (pad, 0, .26), (bell(hz('D5'), .8, 1.2, 2), 0, .4), (bell(hz('A5'), .7, 1.2, 2), .04, .3), (sparkle(.4, 9), .1, .4)), tail=1.1, air=2800)
 
 # CLUNK: "not yet" (bucket not full, special gem can't be picked, board locked at a lower pitch).
 # A dull, muffled wooden knock on D3 with a short low thud. No reverb sparkle: it should feel inert.
@@ -151,8 +155,8 @@ sn = pluck(hz('A2'), .22) * env(T(.22), .001, .22)
 finish('snap', mix((lp(sn, 1800), 0, .9), (sweep(260, 120, .08) * env(T(.08), .002, .08), 0, .35)), tail=.3)
 
 # SPILL: dust landing in a full bucket sparks over the rim. Tiny, high, quick: two bell ticks and a fizz.
-fz = hp(noise(.08), 5000) * env(T(.08), .001, .08)
-finish('spill', mix((bell(hz('C#7'), .12, .8, 2.0), 0, .5), (bell(hz('D7'), .12, .8, 2.0), .03, .4), (fz, 0, .15)), tail=.3)
+fz = lp(hp(noise(.08), 900), 2200) * env(T(.08), .001, .08)
+finish('spill', mix((bell(hz('C#5'), .18, .7, 2.0), 0, .5), (bell(hz('D5'), .18, .7, 2.0), .03, .4), (fz, 0, .15)), tail=.35, air=2600)
 
 # HIT: an enemy blow lands. Heavy low thump, a dull crunch and a dark ring on D (A2/D3), short room tail.
 boom = sweep(140, 38, .32) * env(T(.32), .002, .32)
@@ -177,11 +181,11 @@ growl = lp(np.sign(np.sin(2 * np.pi * 95 * T(.45))) * (1 + .5 * np.sin(2 * np.pi
 finish('hiss', mix((hs, 0, 1), (growl, .02, .6)), tail=.3)
 
 # DRAIN: your life is carried off to Morwen. An eerie falling glissando of soft bells down D harmonic minor over an airy swell.
-gl = mix(*[(bell(hz(nm), .5, .9, 2.0), i * .07, .45) for i, nm in enumerate(['D6', 'C#6', 'Bb5', 'A5', 'G5', 'F5', 'E5', 'D5'])])
+gl = mix(*[(bell(hz(nm), .6, .8, 2.0), i * .07, .45) for i, nm in enumerate(['D5', 'C#5', 'Bb4', 'A4', 'G4', 'F4', 'E4', 'D4'])])
 air = lp(bp_sweep(noise(.9), 2500, 600), 3000) * np.sin(np.pi * T(.9) / .9) * .25
 finish('drain', mix((gl, 0, 1), (air, 0, 1)), tail=.9)
 
 # BOOM: big matches and cascades. A deep sub thump with a bright D-minor shimmer on top, for bombast.
 sub = sweep(90, 38, .45) * env(T(.45), .002, .45)
-shim = mix(*[(bell(hz(nm), .5, 1.4, 2.0), 0, g) for nm, g in (('D6', .4), ('A6', .3), ('F6', .25))])
-finish('boom', mix((sub, 0, 1), (lp(noise(.05), 3000) * env(T(.05), .0005, .05), 0, .4), (shim, .01, .5), (sparkle(.3, 6), .03, .35)), tail=.7)
+shim = mix(*[(bell(hz(nm), .6, 1.0, 2.0), 0, g) for nm, g in (('D4', .4), ('A4', .3), ('F4', .25))])
+finish('boom', mix((sub, 0, 1), (lp(noise(.05), 3000) * env(T(.05), .0005, .05), 0, .4), (shim, .01, .5), (sparkle(.3, 6), .03, .3)), tail=.8, air=2600)

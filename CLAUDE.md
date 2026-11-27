@@ -211,7 +211,10 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   lowpassed Think/Amen breaks with gentle edits, half-speed heartbeat in the breakdown, vinyl crackle and soft
   rain bed; the rage version is harder). Writes `audio/battle_theme3*.ogg` at 80 kbps.
 - `synth_sfx.py` synthesises the match-3 style effects into `audio/sfx/*.ogg`
-  (`python3 synth_sfx.py name …` renders only those).
+  (`python3 synth_sfx.py name …` renders only those). Gem sounds are kept dark and deep (Jamil's request): bells
+  around D4–D5 (match on D5 over a D4 body, chain climbs at most an octave), soft partials, `air` low-pass
+  ~2.6–3.4 kHz, dark hall reverb. Keep each sound's main energy above ~400 Hz so phone speakers still play it
+  (match ~559 Hz spectral centroid, 0% energy above 3 kHz; the old bright set was ~1.4 kHz).
 - Needs: python3, numpy, scipy, mido, fluidsynth, ffmpeg, a GM `.sf2` soundfont
   (`apt-get install fluidsynth fluid-soundfont-gm`; `pip install numpy scipy mido`).
 

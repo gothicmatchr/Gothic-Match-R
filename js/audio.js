@@ -46,9 +46,9 @@ const Music=(()=>{
 })();
 
 const Sfx=(()=>{
-  const FILES={match:.35,pop:.4,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,drain:.6,boom:.55}; // name: volume
-  // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher
-  const SCALE=[0,2,3,5,7,8,11,12,14,15,17,19,20,23,24,26,27];
+  const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,drain:.6,boom:.55}; // name: volume
+  // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to an octave
+  const SCALE=[0,2,3,5,7,8,11,12];
   let ctx=null,master=null;const buf={},last={};let voices=0;
   function load(name){const x=new XMLHttpRequest();x.open('GET','audio/sfx/'+name+'.ogg');x.responseType='arraybuffer';
     x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>buf[name]=b,()=>{})};x.send()}
