@@ -50,8 +50,8 @@ const Music=(()=>{
 
 const Sfx=(()=>{
   const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,drain:.6,boom:.55}; // name: volume
-  // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to an octave
-  const SCALE=[0,2,3,5,7,8,11,12];
+  // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to a fifth
+  const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
   let ctx=null,master=null;const buf={},last={};let voices=0;
   function load(name){const x=new XMLHttpRequest();x.open('GET','audio/sfx/'+name+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
     x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>buf[name]=b,()=>{})};x.send()}
@@ -67,7 +67,7 @@ const Sfx=(()=>{
   const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12);
   return{init,setVol,play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
     match:i=>play('match',st(i),1,0),  // organ note: each gem in a chain one step up D harmonic minor, up to an octave
-    pop:(t,low)=>play('pop',(low?.5:1)*Math.pow(2,[0,3,7,12,7,3][t%6]/12),.9,22),  // flute pipe on a D minor chord tone per gem kind
+    pop:(t,low)=>play('pop',(low?.5:1)*Math.pow(2,[0,3,7,0,7,3][t%6]/12),.9,22),  // flute pipe on a D minor chord tone per gem kind
     forge:()=>play('forge'),
     gold:(perfect,link)=>play(perfect?'gold_perfect':'gold',st(Math.min(link||0,4))),
     fizzle:()=>play('fizzle'),

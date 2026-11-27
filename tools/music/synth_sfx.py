@@ -79,8 +79,9 @@ def reverb(x, d=.9, wet=.24, dark=2000):
     out = np.zeros(len(y)); out[:len(x)] += x
     return out * (1 - wet) + y * wet * .5
 
-def finish(name, x, peak=.89, tail=.7, air=None, wet=.24):
+def finish(name, x, peak=.89, tail=.7, air=None, wet=.24, low=None):
     if ONLY and name not in ONLY: return
+    if low: x = hp(x, low)  # thin out what a phone speaker cannot play anyway
     if air: x = lp(x, air)  # roll off the treble
     x = reverb(x, tail, wet)
     nz = np.nonzero(np.abs(x) > 1e-4)[0]; x = x[:nz[-1] + 1] if len(nz) else x
@@ -165,9 +166,9 @@ finish('drain', mix((gl, 0, 1), (air, 0, 1)), tail=.9)
 # organ(): a synthesised pipe organ note. Ranks are harmonics (8' = 1, 4' = 2, 2 2/3' = 3, 2' = 4, mixture 6 and 8),
 # each pipe speaks with a short breathy "chiff" and a slow swell, a quiet celeste rank a few cents sharp makes it beat
 # gently, and the note releases into a large, dark stone hall. All notes in D harmonic minor.
-PRINCIPAL = {1: 1, 2: .55, 3: .22, 4: .3, 6: .1, 8: .07}
-FLUTE = {1: 1, 2: .3, 3: .06}
-FULL = {.5: .45, 1: 1, 2: .7, 3: .35, 4: .4, 5: .12, 6: .18, 8: .14}
+PRINCIPAL = {1: .55, 2: .8, 3: .4, 4: .45, 5: .12, 6: .2, 8: .1}  # upper ranks carry the low notes on phone speakers
+FLUTE = {1: .6, 2: .65, 3: .25, 4: .15}
+FULL = {.5: .2, 1: .55, 2: .8, 3: .45, 4: .5, 5: .15, 6: .25, 8: .18}
 BRIGHT = {1: .9, 2: .7, 3: .2, 4: .4, 6: .15}
 def organ(f, d, stops=PRINCIPAL, a=.025, r=.1, chiff=.25, celeste=.18):
     t = T(d + r); n = len(t)
@@ -182,20 +183,20 @@ def chord(notes, d, stops=PRINCIPAL, gap=0, **k):
     return mix(*[(organ(hz(nm), d - i * gap, stops, **k), i * gap, 1 / len(notes) ** .5) for i, nm in enumerate(notes)])
 
 # MATCH: one organ note (D5, principal chorus). The game climbs D harmonic minor with each gem in a chain.
-finish('match', organ(hz('D5'), .2, PRINCIPAL, a=.018, r=.12), tail=1.1, air=4200, wet=.4)
+finish('match', organ(hz('D4'), .2, PRINCIPAL, a=.018, r=.12), tail=1.1, air=4200, wet=.4, low=200)
 
 # POP: each gem breaking: a soft, short flute pipe (the game picks chord tones of D minor so a burst of pops agrees).
-finish('pop', organ(hz('D5'), .05, FLUTE, a=.01, r=.05, chiff=.35, celeste=0), tail=.6, air=4000, wet=.35)
+finish('pop', organ(hz('D4'), .05, FLUTE, a=.01, r=.05, chiff=.35, celeste=0), tail=.6, air=4000, wet=.35, low=200)
 
 # FORGE: a special gem forming: a full-organ D minor chord swelling in from the bottom note up.
-finish('forge', chord(['D4', 'A4', 'D5', 'F5', 'A5'], .5, FULL, gap=.05, a=.08, r=.25), tail=1.4, air=4000, wet=.42)
+finish('forge', chord(['D3', 'A3', 'D4', 'F4', 'A4'], .5, FULL, gap=.05, a=.08, r=.25), tail=1.4, air=4000, wet=.42, low=200)
 
 # GOLD: a quick bright two-pipe figure (A5 to D6), like a flourish on the high stops.
-finish('gold', mix((organ(hz('A5'), .07, BRIGHT, a=.008, r=.05), 0, .8), (organ(hz('D6'), .14, BRIGHT, a=.008, r=.1), .07, 1)), tail=.9, air=3800, wet=.38)
+finish('gold', mix((organ(hz('A4'), .07, BRIGHT, a=.008, r=.05), 0, .8), (organ(hz('D5'), .14, BRIGHT, a=.008, r=.1), .07, 1)), tail=.9, air=3800, wet=.38)
 
 # GOLD PERFECT: a rising arpeggio up the D minor chord on the bright stops, over a held D.
-arp = mix(*[(organ(hz(nm), .09 if i < 4 else .3, BRIGHT, a=.008, r=.08), i * .065, .8) for i, nm in enumerate(['D5', 'F5', 'A5', 'C#6', 'D6'])])
-finish('gold_perfect', mix((arp, 0, 1), (organ(hz('D5'), .55, PRINCIPAL, a=.04, r=.2), 0, .35)), tail=1.3, air=3800, wet=.4)
+arp = mix(*[(organ(hz(nm), .09 if i < 4 else .3, BRIGHT, a=.008, r=.08), i * .065, .8) for i, nm in enumerate(['D4', 'F4', 'A4', 'C#5', 'D5'])])
+finish('gold_perfect', mix((arp, 0, 1), (organ(hz('D4'), .55, PRINCIPAL, a=.04, r=.2), 0, .35)), tail=1.3, air=3800, wet=.4)
 
 # SLING: a wooden crossbow: a short creak as it draws, a hard wooden thwack and a low whoosh.
 creak = band(sweep(170, 240, .12) + .5 * sweep(340, 480, .12), 150, 1400) * env(T(.12), .03, .12)
@@ -203,10 +204,10 @@ finish('sling', mix((creak, 0, .3), (modal(420, WOOD, .25), .1, .9), (thump(160,
        tail=.4, air=2600)
 
 # BUCKET: the chalice power: a deep D minor organ chord with a 16' rank under it, struck like a cathedral chord.
-finish('bucket', mix((chord(['D4', 'A4', 'D5', 'F5'], .45, FULL, a=.02, r=.3), 0, 1), (thump(110, 60, .2), 0, .35)), tail=1.5, air=3800, wet=.42)
+finish('bucket', mix((chord(['D3', 'A3', 'D4', 'F4'], .45, FULL, a=.02, r=.3), 0, 1), (thump(110, 60, .2), 0, .35)), tail=1.5, air=3800, wet=.42, low=200)
 
 # SPILL: dust landing in a full chalice: a tiny high flute pipe.
-finish('spill', organ(hz('A5'), .04, FLUTE, a=.008, r=.04, chiff=.4, celeste=0), tail=.5, air=4200, wet=.35)
+finish('spill', organ(hz('A4'), .04, FLUTE, a=.008, r=.04, chiff=.4, celeste=0), tail=.5, air=4200, wet=.35)
 
 # BOOM: big matches and cascades: a low rumble, a deep thud and rock debris falling.
 finish('boom', mix((thump(90, 35, .5), 0, .55), (lp(noise(.6), 260) * env(T(.6), .01, .6), 0, .35), (grit(.45, 30, 550, 1700), .03, .9),
