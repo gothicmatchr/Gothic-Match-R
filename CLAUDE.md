@@ -115,8 +115,14 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - `audio/` — battle themes, each a calm + rage pair of the same length, synced bar for bar:
   `battle_theme*.ogg` (original, 170 BPM, 48 bars), `battle_theme2*.ogg` (Varro's theme, 176 BPM, 48 bars),
   `battle_theme3*.ogg` (Sister Morwen's theme, 140 BPM, 96 bars ≈ 2:45, softer and atmospheric).
-  A battle starts on the enemy's `theme` (index into `TRACKS` in audio.js; random if none); when a track
-  ends the next one plays, cycling through the list, staying on rage versions while raging. `sfx/*.ogg`.
+  `theme_*.ogg` (make_suite.py, 8 more): battle themes with rage pairs `oren` (Garrison Bell, 150 BPM), `dask` (Warlord's Pyre,
+  180), `vesper` (Vesper's Prowl, 165), `andressa` (Andressa's Quarrel, 172); moment themes without rage versions `vigil`
+  (prelude, 84), `pedlar` (merchant, 108), `victory` (Candles Gutter, 128), `defeat` (Ashen Requiem, 66).
+  `TRACKS` in audio.js: 0–6 battle themes (`BATTLE`=7), 7–10 moments. A battle starts on the enemy's `theme` (Morwen 2,
+  Varro 1, Oren 3, Dask 4; random battle theme if none); when a battle track ends the next battle track plays, staying on
+  rage versions while raging; moment tracks loop. game.js plays Vigil during the prelude (`MUS_VIGIL`, the battle theme
+  starts in `dropBoard`), Victory on `win()`, Defeat on `lose()`, the Pedlar in the after-win merchant (`shop(false)`).
+  The Next button cycles through all 11. `sfx/*.ogg`.
   The Options panel (`#volPanel`) shows the current track and has a Next button (`Music.next`, names in `NAMES` in audio.js).
   In V2 it opens from a **crimson cloth** knotted round the stage's top gold rim (`#optBtn`, `--cloth` drawn in board2.js);
   the ♪ button is hidden in V2 (V1 still uses it). Options also has **Battle log** (debug): `#logView`, a full-height list of
@@ -316,6 +322,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   per force link); gold_perfect = arpeggio D4–D5; bucket = D minor chord with a 16' rank; spill = tiny flute pipe.
   Sling (wood) and boom (rubble) stay physical (`modal()`, `grit()`, `thump()`), as do the enemy sounds.
   Keep each sound's main energy above ~400 Hz so phone speakers still play it (the low organ notes lean on their upper ranks and a 200 Hz high-pass, `low=`; organ set ~40–100%).
+- `make_suite.py [key …]`: eight tracks from one composer (chord progression + sections with an energy level 0–4 gating pad /
+  bass / arpeggio / lead / counter-line / bells; melodies from repeated 2-bar motifs on D harmonic minor bent to each chord),
+  rendered with fluidsynth, plus synthesised drums per style (soft, military rudiments, jungle, hard + gabber + war toms,
+  boom-bap, heartbeat, organ) and, for battle tracks, a rage render (distorted lead, brass stabs, timpani, harder drums).
 - Needs: python3, numpy, scipy, mido, fluidsynth, ffmpeg, a GM `.sf2` soundfont
   (`apt-get install fluidsynth fluid-soundfont-gm`; `pip install numpy scipy mido`).
 

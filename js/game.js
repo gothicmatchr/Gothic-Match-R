@@ -363,13 +363,14 @@ function rageTick(dt){
 }
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
-function win(){$('speech').classList.remove('on');
+const MUS_VIGIL=7,MUS_PEDLAR=8,MUS_VICTORY=9,MUS_DEFEAT=10;let battleTrack=0;  // moment themes (audio.js TRACKS)
+function win(){$('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();
   overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (full strip!)':''}</p><p class="q">“${foe.plea}”</p><div class="btns"><button class="btn alt" data-act="spare">Spare</button><button class="btn red" data-act="kill">Kill</button></div>`);
 }
 function lose(){
-  state='over';saveBest();
+  state='over';Music.setTrack(MUS_DEFEAT);saveBest();
   overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Score ${score}</p><div class="btns"><button class="btn" data-act="retry">Try again</button></div>`);
 }
 $('over').addEventListener('click',e=>{
@@ -393,7 +394,7 @@ function renderSatchel(){const el=$('satchel');let h='';
   for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty"></span>'}
   el.innerHTML=h+'<button class="shopbtn" id="shopBtn" aria-label="Buy items">+</button>'}
 // the merchant (between battles, normal price) or the satchel shop (mid-battle, EMERGENCY_MULT x)
-function shop(inBattle){const m=inBattle?EMERGENCY_MULT:1;let rows='';
+function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle?EMERGENCY_MULT:1;let rows='';
   for(const k in ITEMS){const it=ITEMS[k],p=it.p*m,can=money>=p&&satchel.length<SATCHEL;
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':'<button class="btn" data-act="next">Next battle</button>'}</div>`);
@@ -472,7 +473,7 @@ function preludePage(){const L=foe.lines.prelude,i=pre.i,last=i===L.length-1,sum
 function preludeTap(){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
   if(pre.i<foe.lines.prelude.length-1){pre.i++;preludePage();buzz(8);return}
   pre=null;dropBoard()}
-function dropBoard(){const box=cv.parentNode,o=$('over');o.classList.remove('on','prelude-on','typed');o.innerHTML='';box.classList.remove('intro');renderFoe();
+function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('over');o.classList.remove('on','prelude-on','typed');o.innerHTML='';box.classList.remove('intro');renderFoe();
   for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
   state='introDrop';box.classList.add('drop');buzz(20);
   const land=()=>{cv.removeEventListener('animationend',land);box.classList.remove('drop');
@@ -483,12 +484,13 @@ function dropBoard(){const box=cv.parentNode,o=$('over');o.classList.remove('on'
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
 function battle(opt){
-  Music.setTrack(FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count));
+  battleTrack=FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count);
+  if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[fi].lines&&FOES[fi].lines.prelude))Music.setTrack(battleTrack);
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;qDmg=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
-  if(pre)prelude();
+  if(pre){Music.setTrack(MUS_VIGIL);prelude()}
 }
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 function showMult(n,foeSide){const m=$('mult');m.textContent='×'+n;m.className='mult on'+(foeSide?' foe':'')+' l'+Math.min(n,5);flash(m,'kick')}
