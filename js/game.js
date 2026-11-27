@@ -43,6 +43,7 @@ function buildFoe(e){
   const armC=[];for(const i of[2,3,1]){const c=raster(L.arm[i],true);c.dataset.p=i;add(c,'arm');armC[i]=c}
   const rig=Pose.build(fig,L);Pose.setRest(e.rest);fig.appendChild(rig.lU);fig.appendChild(rig.rU);
   {const c=raster(L.arm[0],true);c.dataset.p=0;add(c,'arm');armC[0]=c}
+  if(L.back&&L.back[1]){const c=raster(L.back[1],true);c.dataset.p=1;add(c,'armback')}  // V2 Morwen: her cloth collar goes with the helm
   Scars.attach(baseC,armC,rig);
   const f=$('foe');f.innerHTML='';f.appendChild(fig);
   const bg=$('bg');bgStatic=backdrop(e);bg.width=BW;bg.height=BH;drawBackdrop(0);
@@ -56,7 +57,7 @@ let qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1;const pen
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
 let debris=[];
-function smash(el,p){const r=el.getBoundingClientRect(),W=el.width,H=el.height,sx=r.width/W,sy=r.height/H,d=el.getContext('2d').getImageData(0,0,W,H).data;
+function smash(el,p,also){if(p===1&&!also){const bk=$('foe').querySelector('canvas.armback');if(bk)smash(bk,1,true)}const r=el.getBoundingClientRect(),W=el.width,H=el.height,sx=r.width/W,sy=r.height/H,d=el.getContext('2d').getImageData(0,0,W,H).data;
   let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<x0)return;const cx=r.left+(x0+x1)/2*sx,cy=r.top+(y0+y1)/2*sy,cols=p===0?6:4,rows=p===0?2:3,cw=(x1-x0+1)/cols,ch=(y1-y0+1)/rows;
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const ax=Math.floor(x0+i*cw),ay=Math.floor(y0+j*ch),aw=Math.ceil(cw),ah=Math.ceil(ch);
@@ -74,7 +75,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     fctx.restore()}}
 function renderFoe(){
   $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.lackey||foe.familiar?'Summon':'Power';
-  {const pct=foeHp/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',foeHp,'lf')}
+  {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,foe.cap);$('pwBar').style.width=Math.min(100,power/foe.cap*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=foe.cap);$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>(foe.every||EVERY));
@@ -86,8 +87,10 @@ function renderFoe(){
 const lastV={};
 function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key]=v;return}const el=$(id),cls=v<lastV[key]?'dmg':'heal';lastV[key]=v;
   el.classList.remove('dmg','heal');void el.offsetWidth;el.classList.add(cls)}
+// Heals from green matches fill the HP bar only as their green dust lands in it (pendHeal: amount still on the way)
+const pendHeal={me:0,foe:0};let healWait={me:0,foe:0};
 function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;
-  {const pct=hp/MAXHP*100;$('meBar').style.height=pct+'%';$('meGhost').style.height=pct+'%';barPulse('vbMe',hp,'lm')}$('meHp').textContent=hp+' / '+MAXHP;
+  {const v=Math.max(0,hp-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';$('meGhost').style.height=pct+'%';barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hp+' / '+MAXHP;
   const f=hp/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
 }
 // gauge[] is the bucket's true total (set when a match scores); shown[] is what the bar shows and fills only
@@ -123,6 +126,11 @@ function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').inner
 function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f)})}
 function nudge(el){flash(el,'nope')}
 // icons arc from one element to another (compositor-only transform animation); done() runs when the last one lands
+// The enemy's coin matches steal your gold: the counter jolts red, a "-N" drops off it, coins fly out of your purse
+// into the enemy and a low, sour clink plays.
+function robbed(st){const c=$('money').parentNode,box=c.closest('.score')||c;box.classList.remove('robbed');void box.offsetWidth;box.classList.add('robbed');
+  const m=document.createElement('span');m.className='robnum';m.textContent='-'+st;box.appendChild(m);setTimeout(()=>m.remove(),1300);
+  flyIcon(c,$('foe'),icons[COIN],Math.min(6,Math.max(2,Math.round(st/2))));Sfx.play('gold',.62);setTimeout(()=>Sfx.clunk(true),260);buzz([20,30,20])}
 function flyIcon(from,to,src,n,done){const a=from.getBoundingClientRect(),z=22;let left=n;
   for(let i=0;i<n;i++){const im=document.createElement('img');im.src=src;im.className='flyi';im.alt='';
     const sx=a.left+a.width/2-z/2+(n>1?(i-(n-1)/2)*8:0),sy=a.top+a.height*.3-z/2;im.style.left=sx+'px';im.style.top=sy+'px';document.body.appendChild(im);
@@ -183,10 +191,10 @@ function hurtMe(d,label,backlash){
 }
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
-    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2));if(st>0){addMoney(-st);pop('<span style="color:#d4af37">'+foe.name.split(' ')[0]+' pockets '+st+' gold</span>','foe')}}
-    if(greens){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.name.split(' ')[0]+' heals +'+h+'</span>','foe')}
+    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
+    if(greens){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
-    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.name.split(' ')[0]+' strikes!');if(!foe.powerAll)power+=reds}
+    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.key+' strikes!');if(!foe.powerAll)power+=reds}
     renderFoe();return}
   let pts=bonus,reds=0,greens=0,coins=0;const add=Array(TYPES).fill(0);
   for(const g of gs){const t=g.t;if(t>=SP)continue;
@@ -209,8 +217,8 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
-    if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.name.split(' ')[0]+' recovers +'+h+'</span>','foe')}
-    else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;renderMe()}
+    if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
+    else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe()}
   }
   if(isMatch&&reds){
     hurtMe(reds*foe.hit,'Diamonds burn you',true);power+=reds;
@@ -223,7 +231,7 @@ function afterTurn(){
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0){const p=piece();if(p===0)return lose();
     armDur[p-1]=foe.arm[p-1][2];hp=MAXHP;renderMe();renderFoe();shake();buzz(150);say('fall',true);
-    pop('<span style="color:#ff4d5e">You fall!</span><small>'+foe.name.split(' ')[0]+' straps the '+PIECES[p-1].toLowerCase()+' armour back on. Your HP is restored.</small>','foe')}
+    pop('<span style="color:#ff4d5e">You fall!</span><small>'+foe.key+' straps the '+PIECES[p-1].toLowerCase()+' armour back on. Your HP is restored.</small>','foe')}
   if(spellQ){spellQ=false;return eldritch()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
   if(rageQueued){rageQueued=false;return startRage()}
@@ -254,10 +262,10 @@ function enemyMove(){wardAtTurn=ward;logIt('turn','—— '+foe.name+'\'s turn �
     if(state!=='enemy')return;
     const m=bestEnemyMove();phase='enemy';
     if(m)say(healMode&&m.greens?'heal':'attack',true);
-    if(m)foeToast(foe.name.split(' ')[0]+(healMode&&m.greens?' goes for a heal':m.four?' lines up 4 of a kind':m.dbl?' goes for a double hit':' attacks'));
+    if(m)foeToast(foe.key+(healMode&&m.greens?' goes for a heal':m.four?' lines up 4 of a kind':m.dbl?' goes for a double hit':' attacks'));
     if(m){const[lo,hi]=span(lineOf(grid,m.axis,m.i),m.o,m.axis);
       drag={axis:m.axis,i:m.i,o:m.o,d:0,lo,hi,g:m.axis==='h'?grid[m.i][m.o]:grid[m.o][m.i],enemy:true};em={...m,time:0,done:false};state='enemyAnim'}
-    else{hurtMe(foe.hit*2,foe.name.split(' ')[0]+' lunges!');state='idle';afterTurn()}
+    else{hurtMe(foe.hit*2,foe.key+' lunges!');state='idle';afterTurn()}
   },900);
 }
 let mv=null,spellQ=false,wardAtTurn=0,healMode=false,quiet=0,turnDmg=0,crushQ=null,crushFall=null,hammer=null,freeMove=false,aim=null,strikes=[];
@@ -335,7 +343,7 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
 let wisps=[],famT=null;
 function runFamiliar(){state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='cat'){L.innerHTML='';L.appendChild(catArt());L.dataset.who='cat'}
   L.classList.remove('on','shoot','pounce');void L.offsetWidth;L.classList.add('on');Sfx.hiss();
-  pop('<span style="color:#c89aff">'+foe.name.split(' ')[1]+' summons Vesper!</span>','foe');
+  pop('<span style="color:#c89aff">'+foe.key+' summons Vesper!</span>','foe');
   famT=setTimeout(()=>{if(state!=='lackey')return;sayL(Math.random()<.5?'Mrrrow.':'Hsssss!');flash(L,'pounce');buzz(30);
     famT=setTimeout(()=>{if(state!=='lackey')return;
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s claws find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return endFamiliar(400)}
@@ -487,7 +495,7 @@ function battle(opt){
   battleTrack=FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[fi].lines&&FOES[fi].lines.prelude))Music.setTrack(battleTrack);
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;qDmg=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;qDmg=0;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   if(pre){Music.setTrack(MUS_VIGIL);prelude()}
@@ -542,20 +550,23 @@ let dust=[];
 function burstCell(gx,gy,t,big,noBucket,blast){
   const br=cv.getBoundingClientRect(),sx=br.left+(gx+.5)*cell,sy=br.top+(gy+.5)*cell,col=COLORS[t],n=Math.round((blast?38:big?30:24)*(lowFx?.5:1)),gv=!noBucket&&phase!=='enemy'&&gq[t]&&gq[t].length?gq[t].shift():0;
   let tx,ty,bucket=null;
+  let bar=null;
   if(!noBucket&&phase!=='enemy'&&ATK.includes(t)){bucket=$('gauges').children[ATK.indexOf(t)];const r=bucket.getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height*.55}
+  else if(!noBucket&&t===GREEN){bar=phase==='enemy'?'foe':'me';const r=$(bar==='me'?'vbMe':'vbFoe').getBoundingClientRect();tx=r.left+r.width/2;ty=Math.min(r.bottom-6,sy+cell*1.2)}  // green dust heals: it flows into that side's HP bar
   else{tx=sx;ty=br.bottom-6}
   for(let i=0;i<n;i++){const a=-Math.PI*(.15+.7*Math.random()),v=cell*(2+Math.random()*4);
     if(dust.length>=PCAP())break;dust.push({x:sx+(Math.random()-.5)*cell*.4,y:sy+(Math.random()-.5)*cell*.4,vx:Math.cos(a)*v*(Math.random()<.5?-1:1),vy:Math.sin(a)*v,
-      s:Math.max(2,cell*(.06+Math.random()*.06)),col:i%5===0?'#ffffff':col[Math.floor(Math.random()*3)],tx:tx+(Math.random()-.5)*(bucket?cell*.8:cell*.9),ty,bucket,bt:bucket?t:-1,v:gv/n,
+      s:Math.max(2,cell*(.06+Math.random()*.06)),col:i%5===0?'#ffffff':col[Math.floor(Math.random()*3)],tx:tx+(Math.random()-.5)*(bucket?cell*.8:bar?2:cell*.9),ty,bucket,bar,bt:bucket?t:-1,v:gv/n,
       delay:Math.random()*.12,life:3,settled:false});
     if(blast){const p=dust[dust.length-1],bx=br.left+blast.x*cell,by=br.top+blast.y*cell;let dx=sx-bx,dy=sy-by;const L=Math.hypot(dx,dy)||1;
       const a=Math.atan2(dy/L,dx/L)+(Math.random()-.5)*(L<2?6.28:1.3),v=cell*(7+Math.random()*8);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v-cell*2;p.delay=Math.random()*.04;p.free=.3+Math.random()*.15;p.life=3.4}}
 }
 function dustTick(dt){
-  const g=cell*16,fly=Array(TYPES).fill(0);let gd=false;for(const p of dust)if(p.bucket&&p.life>0)fly[p.bt]++;
+  const g=cell*16,fly=Array(TYPES).fill(0),hfly={me:0,foe:0};let gd=false,hd=false;for(const p of dust){if(p.bucket&&p.life>0)fly[p.bt]++;if(p.bar&&p.life>0)hfly[p.bar]++}
   for(const p of dust){if(p.delay>0){p.delay-=dt;continue}p.life-=dt;if(p.settled){continue}
     if(p.free>0){p.free-=dt;p.vy+=g*.3*dt;const dr=Math.exp(-dt*3);p.vx*=dr;p.vy*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;continue}
     p.vy+=g*dt;p.vx+=((p.tx-p.x)*6-p.vx*2.2)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.y>=p.ty&&p.bar){p.life=0;const k=p.bar;if(pendHeal[k]>0){pendHeal[k]-=pendHeal[k]/Math.max(1,hfly[k]);if(pendHeal[k]<.5)pendHeal[k]=0;hd=true}hfly[k]--;continue}
     if(p.y>=p.ty){if(p.bucket){p.life=0;const t=p.bt;if(shown[t]>=GEMS[t].cap){const bk=p.bucket,nw=performance.now();if(!bk._sp||nw-bk._sp>60){bk._sp=nw;burstFx(p.x,p.ty-cell*.15,['#fff3c4','#ffd166','#ffffff'],lowFx?3:5,cell*3.2);Sfx.spill()}}
       else if(shown[t]<gauge[t]){shown[t]+=p.v||(gauge[t]-shown[t])/Math.max(1,fly[t]);gd=true}fly[t]--;if(!p.bucket._sip||performance.now()-p.bucket._sip>120){p.bucket._sip=performance.now();p.bucket.classList.remove('sip');void p.bucket.offsetWidth;p.bucket.classList.add('sip')}}
       else{p.y=p.ty-Math.random()*cell*.15;p.vy=0;p.vx=0;p.settled=true;p.life=Math.min(p.life,.7)}}}
@@ -563,6 +574,8 @@ function dustTick(dt){
   // safety net: if a bucket's total is ahead of its bar with no dust on the way for 1.5 s, catch up
   for(const t of ATK){if(shown[t]<gauge[t]&&!fly[t]){gaugeWait[t]+=dt;if(gaugeWait[t]>1.5){shown[t]=gauge[t];gd=true}}else gaugeWait[t]=0}
   if(gd)renderGauges();
+  for(const k of['me','foe']){if(pendHeal[k]>0&&!hfly[k]){healWait[k]+=dt;if(healWait[k]>1.5){pendHeal[k]=0;hd=true}}else healWait[k]=0}  // no dust coming: catch up
+  if(hd){const nw=performance.now();if(!dustTick.hr||nw-dustTick.hr>70||(!pendHeal.me&&!pendHeal.foe)){dustTick.hr=nw;renderMe();renderFoe()}}
 }
 function boxTick(dt){for(const p of boxParts){p.life-=dt;if(p.settled)continue;p.vy+=14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(p.x<p.x0+p.s/2){p.x=p.x0+p.s/2;p.vx=-p.vx*.45}if(p.x>p.x1-p.s/2){p.x=p.x1-p.s/2;p.vx=-p.vx*.45}

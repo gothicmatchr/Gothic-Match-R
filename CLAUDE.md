@@ -149,7 +149,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   sparks, a ring, `Sfx.crush` and a shake. Goal: strip all armour before the
   enemy dies (bonus 300 per piece + 1000 for a full strip; less reward with armour left).
 - Coins: your coin matches give 1 gold per coin gem, no damage, still fill the Coin bucket.
-  Enemy coin matches take half that (rounded) from your gold, no damage.
+  Enemy coin matches take half that (rounded) from your gold, no damage, and it is made obvious (`robbed()`): the gold
+  counter jolts and flashes red, a red -N drops off it, coins fly from your purse into the enemy, a sour low clink, and
+  the toast says "<Name> steals N of your gold!" (messages use `foe.key`, e.g. Morwen, not "Sister").
+- Green (Plus) dust flows into the HP bar of whoever matched it (yours or the enemy's) and the bar tops up only as it
+  lands (`pendHeal` in game.js: the heal still on its way; caught up after 1.5 s if no dust arrives).
 - Your green matches never heal the enemy.
 - **Fight order** (FOES in enemies.js): Sister Morwen, Varro, Captain Oren, Warlord Dask.
 - Enemy acts every 2 of your turns (Morwen every 3: `every:3` in FOES), and always after at most 3 (`QUIET_MAX`) whatever delays are
@@ -236,7 +240,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   transforms, joints from `rig.J`), feminine plate (`femArmour` in art.js: layered pauldrons, open-face helm
   with a widow's peak, sweetheart breastplate with filigree, laced corset-plate), and under it a sleeveless
   gown with a plunging V neckline showing an amulet, and a modest feminine bust shape (two softly lit curves with
-  underbust shadows) so she reads as a woman when her breastplate is off. Dagger in reverse grip (`dagger:1`), held point down
+  underbust shadows) so she reads as a woman when her breastplate is off. In V2 the tall cloth collar of her cloak that frames
+  her head belongs to the helm: layers() returns it as `back[1]`, drawn behind the body (`canvas.armback`), and it smashes
+  off with the helm. Dagger in reverse grip (`dagger:1`), held point down
   at her shoulder at rest. Her Summon bar fills from every gem she matches (`powerAll`); at full, her cat
   familiar **Vesper** (`runFamiliar`, `catArt`) slides in, hisses, pounces and steals `steal` HP (14) as violet
   wisps that heal Morwen by the same amount. The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen

@@ -428,3 +428,10 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 #logList{flex:1;overflow-y:auto;padding:6px 2px;font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
 #logList .l{padding:1px 0}#logList .foe{color:#e07a60}#logList .me{color:#8cc0aa}#logList .sys{color:#a89880}
 #logList .turn{color:#e8d08a;padding:5px 0 2px}
+/* gold stolen by an enemy coin match: the counter jolts and flashes red, and a red -N drops off it */
+.score{position:relative}
+.score.robbed{animation:robbed .7s ease-out}
+@keyframes robbed{0%,100%{transform:none}15%{transform:translateX(-4px)}30%{transform:translateX(4px)}45%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
+.score.robbed .coin b{animation:robcol 1.1s ease-out}@keyframes robcol{0%,50%{color:#ff5a4a}}
+.robnum{position:absolute;right:44px;top:-4px;color:#ff5a4a;font-size:18px;font-weight:bold;text-shadow:0 2px 0 #0a080c;pointer-events:none;animation:robnum 1.2s ease-out forwards}
+@keyframes robnum{0%{transform:translateY(0);opacity:1}100%{transform:translateY(26px);opacity:0}}

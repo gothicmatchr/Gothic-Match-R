@@ -245,7 +245,9 @@ function layers(e){
   if(PX){const arm=armourParts();
     if(e.headDy){const m=[1,0,0,1,0,e.headDy],sh=it=>({...it,m:it.m?[it.m[0],it.m[1],it.m[2],it.m[3],it.m[4],it.m[5]+e.headDy]:m});
       for(const[a,b]of headAt)for(let i=a;i<b;i++)base[i]=sh(base[i]);arm[1]=arm[1].map(sh)}  // the helm moves with the head
-    return{base,rarm,weapon,rig,fa:[],fn:[],ff:[],arm,px:1}}
+    // Morwen: the tall cloth collar of her cloak framing her head comes off with her helm (drawn behind the body by Comp)
+    const back=PET?{1:base.splice(capeAt+5,6)}:null;
+    return{base,rarm,weapon,rig,fa:[],fn:[],ff:[],arm,back,px:1}}
   return{base,rarm,weapon,rig,fa,
     fn:e.expr==='weary'?[...tiredEye(92),...tiredEye(108),{d:'M86.6 48.4Q92 47.6 97.2 50.8',s:brow,w:2.1},{d:'M102.8 50.8Q108 47.6 113.4 48.4',s:brow,w:2.1},{d:'M98.6 47.6L99.3 51.2M101.4 47.6L100.7 51.2',s:skS,w:.9},...nose,
       {d:'M94.6 75.6Q97 73.2 100 73.4Q103 73.2 105.4 75.6Q100 74.6 94.6 75.6Z',f:lipD},{d:'M95.8 76Q100 77.4 104.2 76Q100 75.6 95.8 76Z',f:lip},{d:'M94 75.4L93.3 76.6M106 75.4L106.7 76.6',s:skS,w:.9}]:
