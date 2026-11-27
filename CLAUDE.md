@@ -77,6 +77,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   HUD icons are also drawn in board2.js as CSS vars: `--coin`, `--pip` (HP shields), `--a0`..`--a3` (pauldrons, helm,
   faulds, cuirass) used by the armour row (`.segs i::before`; a broken piece is matched by `b[style="width:0%"]`).
   The V2 top bar is a flex row that wraps (enemy HP drops to a second line) rather than overlapping on narrow phones.
+  **V2 layout** (end of game.css): `main` is a one-screen grid (100dvh): top bar / stage (takes all the height left) /
+  board / chalices + satchel side by side. The enemy header floats over the backdrop in two lines (name + Moves; Summon
+  bar + armour icons, weak/resists under them), and `#foe` fills the stage below it, so characters grow with the screen
+  (393×780: ~260 px tall, was 217; 412×870: ~331, was capped at 240). They are drawn at ~1.7–2 CSS px per art pixel,
+  chunkier than gems/backdrop; re-rasterising at a higher PS would need the hand-pixelled faces redrawn. The satchel's
+  + is hidden (merchant pouch in the top bar); the toast is a fixed overlay. Base rule `.stage>*:not(#id)…` has ID
+  specificity, hence `!important` on the floated header's position.
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files
