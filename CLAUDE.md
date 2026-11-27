@@ -254,7 +254,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   falls like a stone slab (`.box.drop`, `slab` keyframes), slams (shake, `Sfx.anvil` + `Sfx.boom`, stone dust, a ring)
   and the gems, held above until then, rain in. `?noprelude` skips it (perf.js, balance.js and stress.py use it).
 - End screens, the merchant, the speech bubble and the prelude use the V2 parchment texture (`--parch`, board2.js).
-- Battle log: your actions left, enemy's right. Gothic parchment speech bubbles to the right
+- Battle log: your actions left, enemy's right. Every enemy log entry (`pop(...,'foe')`) is also shown in the toast through `foeToast`, a queue that holds
+  each message ≥0.9 s (last 4 kept), so moves, summons, spells, heals, gold stolen and rage are always announced. Gothic parchment speech bubbles to the right
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 

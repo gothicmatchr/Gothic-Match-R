@@ -98,7 +98,11 @@ function renderGauges(){for(const t of ATK){if(shown[t]>gauge[t])shown[t]=gauge[
   $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t))})}
 function addMoney(d){money=Math.max(0,money+d);hud();try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}}
 function hud(){$('money').textContent=money}
-function pop(html,side){side=side||'me';const fd=$('feed-'+side);while(fd.children.length>=4)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=html;fd.prepend(d)}
+// Every enemy action also goes to the toast, queued so quick ones (gold stolen + heal + strike) each stay readable.
+let toastQ=[],toastQT=0;
+function foeToast(s){toastQ.push(s);if(toastQ.length>4)toastQ.splice(0,toastQ.length-4);if(!toastQT)toastPump()}
+function toastPump(){if(!toastQ.length){toastQT=0;return}toast(toastQ.shift());toastQT=setTimeout(toastPump,900)}
+function pop(html,side){side=side||'me';if(side==='foe')foeToast(html.split('<small>')[0].replace(/<[^>]+>/g,''));const fd=$('feed-'+side);while(fd.children.length>=4)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=html;fd.prepend(d)}
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
 function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f)})}
@@ -227,12 +231,12 @@ function afterTurn(){
 }
 function enemyMove(){wardAtTurn=ward;  // a ward raised when her move began also smothers an eldritch blast
 
-  turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();toast(foe.name+' makes a move…');shake();buzz(40);
+  turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
     if(state!=='enemy')return;
     const m=bestEnemyMove();phase='enemy';
     if(m)say(healMode&&m.greens?'heal':'attack',true);
-    if(m)toast(foe.name.split(' ')[0]+(healMode&&m.greens?' goes for a heal':m.four?' lines up 4 of a kind':m.dbl?' goes for a double hit':' attacks'));
+    if(m)foeToast(foe.name.split(' ')[0]+(healMode&&m.greens?' goes for a heal':m.four?' lines up 4 of a kind':m.dbl?' goes for a double hit':' attacks'));
     if(m){const[lo,hi]=span(lineOf(grid,m.axis,m.i),m.o,m.axis);
       drag={axis:m.axis,i:m.i,o:m.o,d:0,lo,hi,g:m.axis==='h'?grid[m.i][m.o]:grid[m.o][m.i],enemy:true};em={...m,time:0,done:false};state='enemyAnim'}
     else{hurtMe(foe.hit*2,foe.name.split(' ')[0]+' lunges!');state='idle';afterTurn()}
@@ -288,7 +292,7 @@ function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.rem
 function runLackey(){
   state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
-  pop('<span style="color:#c8a070">'+LACKEY.name+' the archer!</span><small>Varro summons his lackey</small>','foe');
+  pop('<span style="color:#c8a070">Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
   let tgt;
   if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
@@ -313,7 +317,7 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
 let wisps=[],famT=null;
 function runFamiliar(){state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='cat'){L.innerHTML='';L.appendChild(catArt());L.dataset.who='cat'}
   L.classList.remove('on','shoot','pounce');void L.offsetWidth;L.classList.add('on');Sfx.hiss();
-  pop('<span style="color:#c89aff">Vesper the familiar!</span>','foe');
+  pop('<span style="color:#c89aff">'+foe.name.split(' ')[1]+' summons Vesper!</span>','foe');
   famT=setTimeout(()=>{if(state!=='lackey')return;sayL(Math.random()<.5?'Mrrrow.':'Hsssss!');flash(L,'pounce');buzz(30);
     famT=setTimeout(()=>{if(state!=='lackey')return;
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s claws find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return endFamiliar(400)}
