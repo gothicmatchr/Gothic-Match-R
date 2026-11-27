@@ -166,7 +166,7 @@ function layers(e){
     {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr});
   // a woman's face (Morwen): widest at the cheekbones, a soft V jaw to a small rounded chin (manhwa-style references
   // from Jamil); men keep the broad, square jaw
-  const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L93 71Q100 75.6 107 71L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
+  const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L91.6 68.2Q93.4 72.6 100 72.4Q106.6 72.6 108.4 68.2L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
   // V2 art: an enemy with a hand-pixelled face (pxFace, see FACES in pixel.js) keeps only the face shape here
   const PX=!!(e.pxFace&&typeof ART2!=='undefined'&&ART2);
   if(!e.fem)base.push({d:E(83,57,3.5,5),f:sk},{d:E(117,57,3.5,5),f:skS},{d:E(83,57,1.4,2.5),f:skD},{d:E(117,57,1.4,2.5),f:skD});  // her hair covers her ears

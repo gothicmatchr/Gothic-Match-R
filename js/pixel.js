@@ -196,7 +196,7 @@ const FACES={Varro:{o:[74,29],
  const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,hb(1)))};
  FACES.Morwen={o:[74,29],
   base(P,S){// half-width of the face per row (matches the fem face path in art.js): cheeks, soft V jaw, small chin
-    const hw=y=>y<23?12.6:y<25.9?12.9-(y-23)*.41:y<34.9?11.7-(y-25.9)*.6:6.3*Math.sqrt(Math.max(0,1-((y-34.9)/4.05)**2));  // a rounder head, a soft short chin
+    const hw=y=>y<23?12.6:y<25.9?12.9-(y-23)*.41:y<32.4?11.7-(y-25.9)*.65:7.5*Math.sqrt(Math.max(0,1-((y-32.4)/3.6)**2));  // a rounder head, a soft short chin (shortened 3 px: Jamil found her face too tall)
     for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y)||.1,u=dx/h;
       if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?1:2));continue}                                  // a deep shadow under the jaw
       let t=5;if(u>.5)t=4;if(u>.82)t=3;if(y<=8)t=4;                                              // soft side shadow
@@ -206,7 +206,7 @@ const FACES={Varro:{o:[74,29],
     for(let x=21;x<=26;x++){S(x,25,f(x>=22&&x<=24?3:4));if(x>=22&&x<=25)S(x,26,f(4))}
     P(14,24,k(6));P(17,25,k(4));P(17,26,k(4));P(15,27,f(3));P(16,27,f(3));P(14,27,k(4));        // small nose: bridge, side, pink tip
     P(14,28,f(2));P(17,28,f(2));P(15,28,k(4));P(16,28,k(4));P(15,29,k(6));P(16,29,k(5));          // nostrils, philtrum
-    P(15,35,k(6));                                                                               // a small glint on the chin
+    P(15,34,k(6));                                                                               // a small glint on the chin
     P(6,23,K);                                                                                   // beauty mark
     // loose strands of hair falling from under the helm across her face
     // locks of hair falling from under the helm along the sides of her face, framing it like a bob (solid, smooth curves)
