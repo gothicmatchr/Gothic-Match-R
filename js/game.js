@@ -111,7 +111,8 @@ function flyIcon(from,to,src,n,done){const a=from.getBoundingClientRect(),z=22;l
     const an=im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.45}px,${dy*.45+lift}px) scale(1.35)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.7)`}],
       {duration:620,delay:i*70,easing:'cubic-bezier(.4,0,.6,1)',fill:'backwards'});
     an.onfinish=()=>{im.remove();flash(to,'bump');if(--left===0&&done)done()}}}
-function toast(s){$('toast').textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',3500)}
+function toast(s){$('toast').textContent=s;{const b=cv.parentNode.getBoundingClientRect();$('toast').style.top=(b.top-4)+'px'}  // V2: sits on the board's top edge
+  clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',3500)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 const _ga={};function glowA(h,a){let c=_ga[h];if(!c){const n=parseInt(h.slice(1),16);c=_ga[h]=[n>>16&255,n>>8&255,n&255]}return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
 function shake(){const m=$('main');m.classList.remove('hurt');void m.offsetWidth;m.classList.add('hurt')}

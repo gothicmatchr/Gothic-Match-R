@@ -398,3 +398,5 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .hpme b{flex:none}
 @media (max-width:384px){.art2 .top{font-size:12.5px;gap:4px;padding:5px 6px}.art2 .coin b{font-size:15px}.art2 .pips span{width:11px;height:13px}
   .art2 .merch{width:30px;height:30px;margin-left:5px;background-size:19px 19px,auto}.art2 .ward{width:20px;height:20px;background-size:14px 14px,auto}}
+/* V2 toast: just above the board, centred (toast() sets top from the board's position) */
+.art2 .toast{bottom:auto;transform:translate(-50%,-100%);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}

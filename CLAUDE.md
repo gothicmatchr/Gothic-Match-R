@@ -93,7 +93,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   bar + armour icons, weak/resists under them), and `#foe` fills the stage below it, so characters grow with the screen
   (393×780: ~260 px tall, was 217; 412×870: ~331, was capped at 240). They are drawn at ~1.7–2 CSS px per art pixel,
   chunkier than gems/backdrop; re-rasterising at a higher PS would need the hand-pixelled faces redrawn. The satchel's
-  + is hidden (merchant pouch in the top bar); the toast is a fixed overlay. Base rule `.stage>*:not(#id)…` has ID
+  + is hidden (merchant pouch in the top bar); the toast is a fixed overlay sitting centred on the board's top edge
+  (`toast()` sets its top from the board's position each time). Base rule `.stage>*:not(#id)…` has ID
   specificity, hence `!important` on the floated header's position.
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
