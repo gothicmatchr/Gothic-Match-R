@@ -76,12 +76,17 @@ function special(t){let c;const x=()=>c.getContext('2d');
   else if(t===SL){c=orb([R_.verdigris[1],R_.verdigris[2],R_.verdigris[3],R_.verdigris[4],R_.moon[2],R_.moon[3]],R_.verdigris[3]);const k=x();
     for(const oy of[-3,3])for(let i=-5;i<=5;i++){const Y=13+oy+Math.abs(i)-2;px(k,13+i,Y,R_.moon[3]);px(k,13+i,Y+1,R_.moon[3]);px(k,13+i,Y+2,R_.verdigris[1])}
     px(k,8,8,R_.moon[3])}
-  else{c=orb([R_.silver[0],R_.silver[1],R_.silver[2],R_.silver[3],R_.silver[4],R_.silver[5]],R_.oxblood[4]);const k=x();
-    // iron orb, crimson band, warhammer across it
-    for(let a=0;a<64;a++){const t2=a/64*Math.PI*2,X=Math.round(13.5+Math.cos(t2)*10.5),Y=Math.round(13.5+Math.sin(t2)*10.5);px(k,X,Y,R_.oxblood[3])}
-    for(let i=0;i<12;i++){const X=8+i,Y=19-i;px(k,X,Y,R_.leather[3]);px(k,X+1,Y,R_.leather[2])}
-    for(let i=-4;i<=4;i++)for(let j=0;j<4;j++){const X=16+i+j,Y=7+j-i;px(k,X,Y,j===0?R_.silver[6]:j===3?R_.silver[2]:R_.silver[4])}
-    px(k,9,18,R_.gold[4]);px(k,10,17,R_.gold[4])}
+  else{  // Crush: a dark iron roundel with a crimson rim and a big warhammer across it, head up and to the right
+    c=orb([R_.obsidian[1],R_.obsidian[2],R_.obsidian[3],R_.obsidian[4],R_.silver[2],R_.silver[3]],R_.oxblood[4]);const k=x();
+    for(let a=0;a<96;a++){const t2=a/96*Math.PI*2;for(const rr of[10.5,11.4]){const X=Math.round(13.5+Math.cos(t2)*rr),Y=Math.round(13.5+Math.sin(t2)*rr);px(k,X,Y,rr>11?R_.oxblood[2]:R_.oxblood[4])}}
+    // haft: three pixels wide, pale ash wood with a dark edge, gold band near the grip
+    for(let i=0;i<15;i++){const X=5+i,Y=22-i;px(k,X,Y,R_.leather[5]);px(k,X+1,Y,R_.leather[4]);px(k,X,Y+1,R_.leather[4]);px(k,X+1,Y+1,R_.leather[2])}
+    for(const[a,b]of[[8,19],[9,19],[8,20],[9,18],[10,18]])px(k,a,b,R_.gold[5]);
+    // head: a big steel block set across the haft (lit face, dark underside, gold collar), back spike
+    for(let Y=0;Y<GS;Y++)for(let X=0;X<GS;X++){const dx=X+.5-17.5,dy=Y+.5-10.5,u=(dx-dy)/1.414,v=(dx+dy)/1.414;
+      if(Math.abs(u)<=3.6&&Math.abs(v)<=7.6)px(k,X,Y,u<-2.2?R_.silver[6]:u>2.4?R_.silver[2]:v<-5.4?R_.silver[5]:v>5.6?R_.silver[3]:R_.silver[4]);
+      else if(Math.abs(v)<=1.1&&u>3.6&&u<4.8)px(k,X,Y,R_.gold[4])}
+    px(k,17,10,R_.oxblood[5]);px(k,18,11,R_.oxblood[4])}
   return finish(c,[...R_.gold,...R_.verdigris,...R_.moon,...R_.silver,...R_.oxblood,...R_.leather],R_.obsidian[0])}
 const sh=s=>s.map(([a,b])=>[a*GS/24,b*GS/24]);
 const SHAPES={1:sh([[3,2],[12,1],[21,2],[21.5,11],[18,18],[12,23],[6,18],[2.5,11]]),
@@ -199,6 +204,10 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
     x.putImageData(im,0,0);return'url('+c.toDataURL()+')'};
   const lit=(X,Y,cx,cy)=>(cx-X)*.6+(cy-Y)*.8;  // >0 toward the upper-left light
   const set=(k,v)=>document.documentElement.style.setProperty(k,v);
+  // merchant: a leather coin pouch tied with gold cord, a coin peeking out
+  set('--pouch',icon(14,14,(X,Y)=>{const L=R_.leather;if(Y>=1&&Y<=3&&Math.abs(X-6.5)<=1.5+(Y===1?1:0))return Y===1?G[5]:L[3];
+    if(Y===4&&Math.abs(X-6.5)<=3)return G[4];const r=Math.hypot((X-6.5)/5.6,(Y-9)/4.6);if(r>1||Y<5)return(X>=10&&X<=12&&Y>=2&&Y<=4)?(Y===2?G[6]:G[4]):null;
+    const l=lit(X,Y,6.5,8);return l>2?L[5]:l>0?L[4]:l>-2.5?L[3]:L[2]}));
   set('--coin',icon(10,10,(X,Y)=>{const r=Math.hypot(X-4.5,Y-4.5);if(r>4.4)return null;const l=lit(X,Y,4.5,4.5);
     return r>3.3?(l>1?G[5]:l>-1.5?G[3]:G[2]):(l>1.5?G[6]:l>-1?G[4]:G[3])}));
   // HP pip: a small heater shield

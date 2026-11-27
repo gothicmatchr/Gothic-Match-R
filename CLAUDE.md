@@ -110,10 +110,11 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   Drag horizontally only; other gems slide through it on both axes. No gravity.
 - **Crush gem** (`CR`): every 2nd perfect force hit in a row (chain links 2 and 4) earns one. Once that
   burst settles it falls from the top of that column and smashes into the second force gem's spot
-  (`dropCrush`, `Sfx.anvil`). Held like a force gem, but its ring charges at chain-stage 3 speed
-  (`CRUSH_STAGE`). Release: a warhammer swings down onto the current armour piece (`crushAt`,
-  `drawHammer`, `Sfx.crush`) and cuts it by 50% of its total (perfect), 25% (outside the band) or 10%
-  (overshoot) (`CRUSH_CUT`); with no armour left it hits HP. Uses your turn. A short tap only wiggles it.
+  (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: tap it and a meter appears across the board with an iron marker
+  sweeping back and forth (`startAim`/`aimTick`/`drawAim`, `CRUSH_SWEEP` s per pass); tap the board to stop it.
+  In the gold zone (`CRUSH_ZONE`, random position each time) = perfect, in the bands beside it (`CRUSH_NEAR`) = weak,
+  elsewhere = glancing. Then a warhammer swings down onto the current armour piece (`crushAt`, `drawHammer`,
+  `Sfx.crush`) and cuts it by 50% / 25% / 10% of its total (`CRUSH_CUT`); with no armour left it hits HP. Uses your turn.
   Treated as a special: no gravity, slingshots push it aside, Andressa can shoot it.
 - **Slingshot gem** (L/T/cross): pull down and release; free action; pops gems in its path;
   hitting the current armour piece fires that piece's weak bucket ×1.5; no armour = reduced
@@ -143,7 +144,10 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   gems), and those update when they land; dust landing in a full bucket sparks over the rim
   (`Sfx.spill`); a weak slingshot pull makes the band go slack and wobble (`Sfx.snap`); in Star
   power, tapping a special gem wiggles it and clunks. No opening tutorial toast, no tutorial Star prompt (only the short "Choose a gem" label).
-- Multi-strike: matching 2–4 gem types in one move replays effects as separate rounds (up to 4).
+- Multi-strike: matching 2–4 gem types in one move replays effects as separate rounds (up to 4), and that move is
+  **free**: the enemy's move counter doesn't go down and it doesn't count toward `QUIET_MAX` (`freeMove`); the Moves
+  plaque bumps instead. Balance bot (6 battles/enemy): enemy turns per battle ~4–6 (was ~6.5–7.5), damage taken
+  ~114–189 (was ~160–215), all wins.
 - Match chains: each cascade link multiplies damage and bucket fill (x2, x3…) for you; the enemy's
   chains multiply his damage up to x2 (`FOE_CHAIN_MAX`). A live ×N badge (top right of the board,
   red for the enemy) grows with each link. Your links also cut the enemy's Summon/Power bar by 1/5.
@@ -171,6 +175,12 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   Each blow tears the screen: 2–3 parallel jagged rips (dark inside, crimson torn edges) that shed
   slivers (`drawShred`). Varro's short sword is serrated (`serrated:1`) and he holds it up in a guard
   at rest (`rest` pose in FOES, `Pose.setRest`) so it is always in view.
+- Enemy HP damage shows as **strikes** on his body and armour (`strikeFx`): one per `STRIKE_HP` (7.5; a basic
+  3-gem match = 1, a big 40–70 cascade = 5–9), max `STRIKE_MAX`, `STRIKE_GAP` apart; steel sparks + clank on intact
+  armour, pale dust + thwack on the body (no blood). Hooked into every HP loss: matches, bucket body blows, crush on skin.
+- The Summon/Power bar pulses (slow opacity, `.bar.warn`) once it is `SUMMON_WARN` (75%) full, as a warning.
+- Merchant: a button in the top bar (`#merchBtn`, a coin pouch in V2) opens the mid-battle merchant on your turn at
+  `EMERGENCY_MULT` prices (same as the satchel's +), because the satchel row sits below the fold on most phones.
 - Battle log: your actions left, enemy's right. Gothic parchment speech bubbles to the right
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
