@@ -187,15 +187,16 @@ const FACES={Varro:{o:[74,29],
  // one eye, mirrored for the right; the highlight sits on the same (upper-left) side of both irises
  const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,L=o.lash??19,rows=o.rows??2;
    for(let x=7;x<=12;x++)P(X(x),L,K);P(X(6),L,K);P(X(5),L-1,K);P(X(6),L-1,K);P(X(7),L+1,K);   // thick upper lash, winged out
-   P(X(13),L+1,v(1));                                                                            // inner corner
+   P(X(13),L+1,hb(1));                                                                            // inner corner
    for(let j=1;j<=rows;j++){const y=L+j;P(X(8),y,W(j===1?3:2));P(X(12),y,W(2));
      P(X(9),y,j===rows&&rows>1?g(3):g(2));P(X(10),y,j===1?K:g(2));P(X(11),y,j===1?g(1):g(4))}   // large iris, dark at the top
    P(s>0?9:20,L+1,W(3));                                                                         // highlight
    for(let x=8;x<=12;x++)P(X(x),L+rows+1,f(2));P(X(7),L+rows,f(2))};                             // pink lower lid
- const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,v(1)))};
+ const hb=i=>[C_('obsidian',0),C_('obsidian',1),C_('midnight',2)][i];  // black hair with a cool blue sheen
+ const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,hb(1)))};
  FACES.Morwen={o:[74,29],
   base(P,S){// half-width of the face per row (matches the fem face path in art.js): cheeks, soft V jaw, small chin
-    const hw=y=>y<23?12.6:y<27.7?12.9-(y-23)*.34:y<39?11.3-(y-27.7)*.6:4.5*Math.sqrt(Math.max(0,1-((y-39)/2.9)**2));
+    const hw=y=>y<23?12.6:y<25.9?12.9-(y-23)*.41:y<34.9?11.7-(y-25.9)*.6:6.3*Math.sqrt(Math.max(0,1-((y-34.9)/4.05)**2));  // a rounder head, a soft short chin
     for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y)||.1,u=dx/h;
       if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?1:2));continue}                                  // a deep shadow under the jaw
       let t=5;if(u>.5)t=4;if(u>.82)t=3;if(y<=8)t=4;                                              // soft side shadow
@@ -203,25 +204,25 @@ const FACES={Varro:{o:[74,29],
     // rosy flush: under the eyes and across the cheeks (stronger on the lit side), and the tip of the nose
     for(let x=5;x<=10;x++){S(x,25,f(x>=7&&x<=9?3:4));if(x>=6&&x<=9)S(x,26,f(4))}                   // soft solid patches of blush
     for(let x=21;x<=26;x++){S(x,25,f(x>=22&&x<=24?3:4));if(x>=22&&x<=25)S(x,26,f(4))}
-    P(14,25,k(6));P(17,26,k(4));P(17,27,k(4));P(15,28,f(3));P(16,28,f(3));P(14,28,k(4));        // small nose: bridge, side, pink tip
-    P(14,29,f(2));P(17,29,f(2));P(15,29,k(4));P(16,29,k(4));P(15,30,k(6));P(16,30,k(5));          // nostrils, philtrum
-    P(15,38,k(6));                                                                               // a small glint on the chin
+    P(14,24,k(6));P(17,25,k(4));P(17,26,k(4));P(15,27,f(3));P(16,27,f(3));P(14,27,k(4));        // small nose: bridge, side, pink tip
+    P(14,28,f(2));P(17,28,f(2));P(15,28,k(4));P(16,28,k(4));P(15,29,k(6));P(16,29,k(5));          // nostrils, philtrum
+    P(15,35,k(6));                                                                               // a small glint on the chin
     P(6,23,K);                                                                                   // beauty mark
     // loose strands of hair falling from under the helm across her face
     // locks of hair falling from under the helm along the sides of her face, framing it like a bob (solid, smooth curves)
-    for(let y=8;y<=31;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,v(0));P(e-1,y,v(1));if(y>=12&&y<=26)P(e-2,y,v(y%4===0?2:1))}
-    for(let y=8;y<=24;y++){const e=Math.round(16-hw(y)+.6+(y<14?(14-y)*.3:0));P(e,y,v(0));P(e+1,y,v(1))}},
+    for(let y=8;y<=29;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,hb(0));P(e-1,y,hb(1));if(y>=12&&y<=25)P(e-2,y,hb(y%4===0?2:1))}
+    for(let y=8;y<=24;y++){const e=Math.round(16-hw(y)+.6+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%3?hb(1):hb(2))}},
   fn(P){for(const s of[1,-1]){brow(P,s,[[7,16],[8,16],[9,15],[10,15],[11,15],[12,16]]);eye(P,s)}
-    for(let x=13;x<=18;x++)P(x,31,f(1));P(15,31,f(0));P(16,31,f(0));                            // upper lip with its dip
-    for(let x=12;x<=19;x++)P(x,32,f(0));                                                         // the line between the lips
-    for(let x=13;x<=18;x++)P(x,33,f(2));P(14,33,f(4));P(15,33,f(3));for(let x=14;x<=17;x++)P(x,34,k(4))},  // full, glossy lower lip
+    for(let x=13;x<=18;x++)P(x,30,f(1));P(15,30,f(0));P(16,30,f(0));                            // upper lip with its dip
+    for(let x=12;x<=19;x++)P(x,31,f(0));                                                         // the line between the lips
+    for(let x=13;x<=18;x++)P(x,32,f(2));P(14,32,f(4));P(15,32,f(3));for(let x=14;x<=17;x++)P(x,33,k(4))},  // full, glossy lower lip
   ff(P){for(const s of[1,-1]){brow(P,s,[[7,15],[8,14],[9,14],[10,14],[11,14],[12,15]]);eye(P,s,{lash:18,rows:3})}
-    for(let x=13;x<=18;x++)P(x,31,f(1));for(let x=13;x<=18;x++)P(x,32,K);P(14,33,K);P(15,33,f(0));P(16,33,f(0));P(17,33,K);
-    for(let x=13;x<=18;x++)P(x,34,f(2));P(14,34,f(4));for(let x=14;x<=17;x++)P(x,35,k(4))},
+    for(let x=13;x<=18;x++)P(x,30,f(1));for(let x=13;x<=18;x++)P(x,31,K);P(14,32,K);P(15,32,f(0));P(16,32,f(0));P(17,32,K);  // lips parted
+    for(let x=13;x<=18;x++)P(x,33,f(2));P(14,33,f(4));for(let x=14;x<=17;x++)P(x,34,k(4))},
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
-    for(let x=13;x<=18;x++)P(x,31,f(0));P(19,30,f(0));                                           // a slow, dark smile
-    for(let x=12;x<=19;x++)P(x,32,K);P(20,31,K);
-    for(let x=13;x<=18;x++)P(x,33,f(1));P(14,33,f(3));for(let x=14;x<=17;x++)P(x,34,k(4))}}}
+    for(let x=13;x<=18;x++)P(x,30,f(0));P(19,29,f(0));                                           // a slow, dark smile
+    for(let x=12;x<=19;x++)P(x,31,K);P(20,30,K);
+    for(let x=13;x<=18;x++)P(x,32,f(1));P(14,32,f(3));for(let x=14;x<=17;x++)P(x,33,k(4))}}}
 // Captain Oren: a weathered veteran. Steady grey-blue eyes under heavy grey brows, crow's feet, a once-broken nose,
 // grey stubble on a square jaw, and an old scar cut down through the right brow and cheek.
 // fn: stern and level, ff: alarmed, mouth open mid-shout ("Hold the line!"), fa: teeth gritted, brows driven down.

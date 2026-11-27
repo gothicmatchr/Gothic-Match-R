@@ -113,7 +113,7 @@ const E=(x,y,rx,ry)=>`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 
 const Rc=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
 function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
-  const sk=e.skin,skL=mix(sk,'#fff4e0',.25),skS=mix(mix(sk,'#5a3050',.25),'#000000',.12),skD=mix(mix(sk,'#3a1a40',.35),'#000000',.2),HL=mix(H,'#e8d8c8',.3),HD=mix(H,'#000000',.45),HM=mix(H,'#ffffff',.12);
+  const sk=e.skin,skL=mix(sk,'#fff4e0',.25),skS=mix(mix(sk,'#5a3050',.25),'#000000',.12),skD=mix(mix(sk,'#3a1a40',.35),'#000000',.2),HL=e.sheen?mix(H,e.sheen,.75):mix(H,'#e8d8c8',.3),HD=mix(H,'#000000',.45),HM=e.sheen?mix(H,e.sheen,.45):mix(H,'#ffffff',.12);
   const lip=mix(sk,e.fem?'#8a1a30':'#9a4a4a',e.fem?.6:.3),lipD=mix(lip,'#000000',.3),lipL=mix(lip,'#ffffff',.3),brow=mix(H,'#000000',.3);
   const cp=e.cape,cpD=mix(cp,'#000000',.45),cpL=mix(cp,'#8a7aa0',.25),ln=e.lining,lnL=mix(ln,'#ffffff',.2),lnD=mix(ln,'#000000',.35);
   const base=[];
@@ -165,11 +165,15 @@ function layers(e){
     {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr});
   // a woman's face (Morwen): widest at the cheekbones, a soft V jaw to a small rounded chin (manhwa-style references
   // from Jamil); men keep the broad, square jaw
-  const face=e.fem?'M86 38L85.8 49Q85.4 57 87.4 63L95 75.5Q100 78.8 105 75.5L112.6 63Q114.6 57 114.2 49L114 38Q100 31 86 38Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
+  const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L93 71Q100 75.6 107 71L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
   // V2 art: an enemy with a hand-pixelled face (pxFace, see FACES in pixel.js) keeps only the face shape here
   const PX=!!(e.pxFace&&typeof ART2!=='undefined'&&ART2);
   if(!e.fem)base.push({d:E(83,57,3.5,5),f:sk},{d:E(117,57,3.5,5),f:skS},{d:E(83,57,1.4,2.5),f:skD},{d:E(117,57,1.4,2.5),f:skD});  // her hair covers her ears
   base.push({d:face,f:sk});
+  // long hair (women): two full locks falling from under the helm past the jaw, over the collarbones, in front of the cloak
+  if(e.fem&&e.style==='long')base.push(
+    {d:'M87 42Q79 62 81 84Q82 97 76 110Q87 107 91 93Q93 78 90 58Z',f:H},{d:'M113 42Q121 62 119 84Q118 97 124 110Q113 107 109 93Q107 78 110 58Z',f:HD},
+    {d:'M85 52Q81 70 83 88Q83 98 80 104',s:HL,w:1.3},{d:'M88 62Q87 80 88 94',s:HM,w:.9},{d:'M116 54Q119 72 117 90',s:HM,w:1.1},{d:'M112 66Q113 82 112 96',s:H,w:.8});
   if(!PX)base.push({d:E(100,84,9,3),f:'rgba(20,0,20,.3)'},
     {d:'M108 35Q117 41 117 52Q117 70 108 79Q112 64 110 50Z',f:skS},{d:'M112 46Q116 58 112 72',s:skD,w:1},{d:'M84 46Q83 58 86 68',s:skL,w:1},
     {d:E(92,52.5,5,2.2),f:skS},{d:E(108,52.5,5,2.2),f:skS},{d:E(92,40,6,3),f:skL},{d:'M86 63Q90 67.5 94 66.5',s:skS,w:1.4},{d:'M106 66.5Q110 67.5 114 63',s:skS,w:1.4},

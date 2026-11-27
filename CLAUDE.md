@@ -49,7 +49,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   canvases stay in the DOM but invisible, so hit tests (`pixHit`, `armourSpot`) and `Scars` work unchanged.
   `FACES` holds hand-placed pixel faces (base + `fn`/`ff`/`fa`), used when an enemy has `pxFace:1` (Varro, Morwen, Oren). In a face's
   `base(P,S)`, `S` paints only over skin already there (stubble, scars), so detail never spills onto hair or armour.
-  Fem enemies get their own face path in art.js: widest at the cheekbones, a soft V jaw to a small rounded chin.
+  Fem enemies get their own face path in art.js: widest at the cheekbones, a soft V jaw to a short, soft chin (Jamil:
+  "a little rounder, less chin"), and, with `style:'long'`, two full locks of hair in front of the cloak falling past the
+  jaw over the collarbones. Morwen's hair is black (`hair:'#0c0a10'`) with a cool blue `sheen` used for HL/HM highlights
+  (her old violet-black hair vanished against her violet cloak); brows and face-framing locks in FACES use the same.
   Morwen's face follows Jamil's references (semi-realistic anime / manhwa portraits): a deep shadow under the jaw,
   soft side shading, solid patches of rosy blush (enemy-only `flush` ramp) under the eyes and on the nose tip,
   heavy-lidded almond eyes with a thick winged upper lash, large green irises with a highlight on the same side in both
