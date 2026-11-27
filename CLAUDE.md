@@ -31,8 +31,8 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   and suggest better ways to Jamil when you see them.
 - Ask Jamil before guessing on gameplay rules that are ambiguous. He prefers short, factual
   answers, no "Title: description" bullet formatting.
-- `TEST_SLINGS=true` in `js/config.js` places 3 test slingshots at battle start. **Switch off
-  before launch.**
+- `TEST_SLINGS` in `js/config.js` places 3 test slingshots at battle start when true. Now **off** (Jamil asked);
+  keep it off for launch.
 
 ## V2 art (graphic redesign, in progress)
 - This repo is the V2 visual redesign. The old art stays the default; `?art=v2` on the URL switches the new art on,
@@ -233,7 +233,7 @@ to `main`, and tell him the build is live at https://gothicmatchr.github.io/goth
   (`apt-get install fluidsynth fluid-soundfont-gm`; `pip install numpy scipy mido`).
 
 ## Pre-launch checklist (not started)
-Switch off TEST_SLINGS; title screen + settings; lock portrait; test small phone + tablet;
+TEST_SLINGS is off (keep it so); title screen + settings; lock portrait; test small phone + tablet;
 Capacitor Android project (API 36); icon, screenshots, privacy policy page; Play Console
 account + identity verification; closed test with 15–20 testers for 14 days; content rating,
 target audience (teens and adults, to confirm), data safety and ads forms; apply for production.
