@@ -437,9 +437,17 @@ function drawFrozen(){const u=Math.max(1,Math.round(cell/30));for(const row of g
 /* August's finale: he reaches through the screen at the person holding the phone (Jamil). Nothing leaves the phone.
    Motion comes from the device's own sensor (devicemotion: no permission on Android); with no sensor, touches stand in. */
 let motion=0,shakeT=0;
-addEventListener('devicemotion',e=>{const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);
+let gPrev=null,motionSeen=false;
+addEventListener('devicemotion',e=>{  // shake strength: linear acceleration where the phone reports it, else the jolt in gravity-included acceleration
+  const a=e.acceleration,g=e.accelerationIncludingGravity;let m=0;
+  if(a&&a.x!=null)m=Math.hypot(a.x||0,a.y||0,a.z||0);
+  if(g&&g.x!=null){if(gPrev)m=Math.max(m,Math.hypot(g.x-gPrev.x,(g.y||0)-gPrev.y,(g.z||0)-gPrev.z));gPrev={x:g.x,y:g.y||0,z:g.z||0}}
+  if(a&&a.x!=null||g&&g.x!=null)motionSeen=true;
   motion=Math.max(motion*.9,m);if(bind&&m>SHAKE_MS2&&performance.now()-shakeT>200){shakeT=performance.now();bindShake(1)}
-  if(foe&&foe.fourth&&m>SHAKE_MS2&&performance.now()-shakeT>260&&phase==='player'&&state==='idle'){shakeT=performance.now();const g=grid.flat().find(g=>g&&g.chained);if(g)breakChain(g)}});
+  if(foe&&foe.fourth&&m>SHAKE_MS2&&performance.now()-shakeT>260&&phase==='player'&&state==='idle'){shakeT=performance.now();const g2=grid.flat().find(q=>q&&q.chained);if(g2)breakChain(g2)}});
+// no motion sensor reporting (blocked in the browser's site settings, or none): say how to break free by tapping instead
+function noSensorHint(how){setTimeout(()=>{if(!motionSeen)pop('<span style="color:#c4cad2">No motion sensor</span><small>'+how+'</small>','foe')},1200)}
+
 // "Your hands are mine": your swipes are mirrored for one turn; a teal ripple on the board's edges shows it
 let mirrorTurn=false,augRisen=false,fourthN=0;
 function mirrorHands(){mirrorTurn=true;sayText(foe.lines.mirror[Math.floor(Math.random()*foe.lines.mirror.length)]);pop('<span style="color:#7ff5e1">Your hands are mine</span><small>Every swipe goes the other way this turn</small>','foe');Sfx.drain();buzz([30,60,30])}
@@ -448,7 +456,7 @@ function drawMirror(){const k=.5+.5*Math.sin(performance.now()/260),u=Math.max(2
 // Chains: CHAINS gems bound in iron; shake the phone to snap them one by one (each shake buzzes harder), or tap one three times
 function bindChains(){Stat.act('foe','fourth wall: chains');state='lackey';const ks=grid.flat().filter(g=>g&&g.t<TYPES&&!g.chained);
   for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.slice(0,CHAINS).forEach(g=>{g.chained=1;g.taps=0});
-  sayText(foe.lines.chains[Math.floor(Math.random()*foe.lines.chains.length)]);pop('<span style="color:#c4cad2">Chains</span><small>Shake your phone to break them</small>','foe');
+  sayText(foe.lines.chains[Math.floor(Math.random()*foe.lines.chains.length)]);pop('<span style="color:#c4cad2">Chains</span><small>Shake your phone to break them</small>','foe');noSensorHint('Tap a chained gem three times to break it');
   Sfx.anvil();shake('board',true);buzz([60,40,60]);boardDirty=true;setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},1200)}
 let chainsBroken=0;
 function breakChain(g){g.chained=0;chainsBroken++;const br=cv.getBoundingClientRect();burstFx(br.left+(g.x+.5)*cell,br.top+(g.y+.5)*cell,['#c4cad2','#6e7684','#ffffff'],12,cell*3);
@@ -475,7 +483,7 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';S
 // (taps on the board count half, for phones without a motion sensor). Fail and they tighten, then snap off into your HP.
 let bind=null;
 function bindBoard(){bind={t:0,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
-  pop('<span style="color:#c4cad2">Bound</span><small>Shake your phone to break free</small>','foe')}
+  pop('<span style="color:#c4cad2">Bound</span><small>Shake your phone to break free</small>','foe');noSensorHint('Tap the board fast to break free')}
 function bindShake(k){const B=bind;if(!B||B.fail||B.done)return;B.n+=k;Sfx.crush(false);bump(Math.random()*N,Math.random()*N,1.2,3);buzz(Array.from({length:Math.ceil(B.n)},()=>35));
   if(B.n>=BIND_SHAKES){B.done=B.t;const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);Sfx.boom(2);pop('<span style="color:#7ff5e1">Free</span>')}}
 function bindTick(dt){const B=bind;B.t+=dt;const n=Math.ceil(BIND_SECS-B.t);

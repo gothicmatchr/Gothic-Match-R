@@ -428,7 +428,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   August falls on 12 August 18xx**. The Journal is dated (`journalDate`): the briefing 31st July, then one fight a day
   (fight N on N August), the year always "18xx".
 - **August's finale** (`August3`, last fight; Jamil's twist): he reaches through the screen at the person holding the
-  phone (all offline; nothing leaves the phone; motion from `devicemotion`, no Android permission):
+  phone (all offline; nothing leaves the phone; motion from `devicemotion`, no Android permission; linear acceleration or, where a phone only
+  reports gravity-included values, the jolt between readings; `SHAKE_MS2` 10; with no sensor reporting, a hint says to tap):
   *Your hands are mine* (`mirror`, `MIRROR_CHANCE` at your turn start: your swipes are mirrored that turn, teal edges);
   his Summon bar alternates **Chains** (`bindChains`: `CHAINS` gems locked; shake the phone to snap them one by one with
   rising vibration, or tap one three times) and **Don't move** (`holdStill`: a `STILL_SECS` countdown; moving the phone
