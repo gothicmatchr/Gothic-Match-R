@@ -84,3 +84,5 @@ const POISON_TURNS=3,POISON_HIT=.1;
 const SNATCH_CHANCE=.3,SNATCH_GAP=6;
 // August's Cross Slash: chance on each of his turns, and the weight of the shattered gems as his blows
 const CROSS_CHANCE=.6,CROSS_MULT=.5;
+// quick-test: ?reset=1 wipes saved progress (relics, run, satchel, gold) before anything loads
+try{if(new URLSearchParams(location.search).get('reset'))for(const k of['gothicmatchr-progress','gothicmatchr-run','gothicmatchr-satchel','gothicmatchr-gold'])localStorage.removeItem(k)}catch(e){}

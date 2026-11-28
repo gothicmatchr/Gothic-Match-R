@@ -1191,4 +1191,13 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
-const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();Prog.newRun();battle();if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
+// quick-test URL options: ?fight=N starts at fight N (1 = first, skips the opening), ?gold=N sets your gold,
+// ?relics=all owns and fills every slot with relics (actives first), ?hp=N starts you at N HP. Combine with &, e.g.
+// ...?art=v2&fight=4&gold=500&relics=all
+const QS=new URLSearchParams(location.search);
+if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
+  Prog.p.equipped=Object.keys(RELICS).filter(id=>RELICS[id].act).slice(0,3)}
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();Prog.newRun();
+if(QS.get('fight'))fi=Math.max(0,Math.min(FOES.length-1,(+QS.get('fight')||1)-1));
+battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
+if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);

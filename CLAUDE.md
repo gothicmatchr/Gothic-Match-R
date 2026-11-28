@@ -402,7 +402,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   owned relics with Equip buttons and locked ones as ??? with a hint.
 
 ## Testing
-- Phone: GitHub Pages link above.
+- Phone: GitHub Pages link above. Quick-test URL options (combine with &): `fight=N` start at fight N (1 = Jack; skips
+  the opening), `gold=N`, `hp=N`, `relics=all` (owns every relic, 3 slots, actives equipped; saved), `reset=1` (wipes
+  saved relics, run, satchel and gold first), `noprelude` (no preludes or scenes).
 - Balance: `node tools/tests/balance.js [battlesPerEnemy]` plays full battles with a greedy bot
   (`balance_bot.js`) on the virtual clock and prints turns, damage taken, hits, falls and outcome.
   After the difficulty pass (16 battles): 15/16 wins, enemy 4–8 turns per battle, avg hit 12–25,

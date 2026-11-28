@@ -18,10 +18,10 @@
    state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
    L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
    pop('<span style="color:#c8a070">Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer</small>','foe');
-@@ -1192,3 +1192,18 @@
-     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
-     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
- const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();Prog.newRun();battle();if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
+@@ -1201,3 +1201,18 @@
+ if(QS.get('fight'))fi=Math.max(0,Math.min(FOES.length-1,(+QS.get('fight')||1)-1));
+ battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
+ if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
 +
 +window.__api={get s(){return {state,phase,turns,hp,foeHp,fi,locked,piece:piece(),gauge:gauge.slice(),money,ward,power,pt:window.__pt||0,lk:window.__lk||0}},
 + act(){if(state==='select'){const c=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(grid[r][k].t<TYPES)c.push([r,k]);const[r,k]=c[Math.floor(Math.random()*c.length)];starPick(grid[r][k].t,r,k);return 'select'}
