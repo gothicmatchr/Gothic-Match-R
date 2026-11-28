@@ -441,3 +441,11 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 /* the enemy's turn: the board's gold frame dims (opacity only) */
 .box::before{transition:opacity .35s}
 .box.foeturn::before{opacity:.38}
+/* Poor Jack: Mutt and the thrown vial (js/jack.js) fly on fixed canvases; the poison badge and a sickly HP bar */
+#mutt,#vialfly{position:fixed;left:0;top:0;z-index:7;pointer-events:none;image-rendering:pixelated;will-change:transform}
+.pre-art.muttart{image-rendering:pixelated;width:auto!important;height:80px!important;aspect-ratio:34/24}
+.ward.poison{background:#2f5e55;color:#d8f0e0}
+.art2 .ward.poison{background:var(--ico) center/12px 18px no-repeat,#1e3a36}
+.art2 .ward.poison::after{content:"×" attr(data-n);position:absolute;right:-3px;bottom:-4px;font-size:10px;line-height:1;color:#c8f0b0;text-shadow:0 1px 0 #0a080c,1px 0 0 #0a080c}
+.vbar.me.poisoned i:not(.ghost){background:linear-gradient(90deg,#8cc0aa 0 2px,#4f6a3a 2px 8px,#2f4a2a 8px)!important;animation:poisoned 1.6s ease-in-out infinite}
+@keyframes poisoned{50%{opacity:.7}}

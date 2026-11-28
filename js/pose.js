@@ -11,6 +11,7 @@ const Pose=(()=>{
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
   // to brace on the frame below. tk eases 0..1 so it settles in; breath() gives the phase for breath puffs.
   const TIRED={ty:12,lean:-3,lU:32,lF:-18};
+  let limp=false;  // a bad leg (Poor Jack): every few seconds he shifts his weight off it with a lurching dip
 
   function build(fig,L){
     const box=(cls,origin)=>{const d=document.createElement('div');d.className='rig '+cls;d.style.transformOrigin=origin;return d};
@@ -51,10 +52,11 @@ const Pose=(()=>{
     tk+=((tired&&!threat?1:0)-tk)*(1-Math.exp(-dt*2.5));
     const b=live(threat);let moving=false;const a=1-Math.exp(-dt*7);
     for(const q of keys){const d=b[q]-cur[q];if(Math.abs(d)>.02){cur[q]+=d*a;moving=true}else cur[q]=b[q]}
-    if(moving||threat||tk>.01||!settled){apply();settled=!moving&&!threat&&tk<=.01}
+    if(moving||threat||tk>.01||limp||!settled){apply();settled=!moving&&!threat&&tk<=.01&&!limp}
   }
   function live(threat){const b={...base(threat)};
     if(threat){b.rU+=Math.sin(t*2.6)*3;b.rF+=Math.sin(t*2.6+1)*4;b.lF+=Math.sin(t*3.1)*3;b.ty+=Math.sin(t*2.2)*1.2}  // menacing sway, blade trembling
+    if(limp&&!threat){const ph=(t%2.6)/2.6,dip=ph<.18?Math.sin(ph/.18*Math.PI):0;b.ty+=2+dip*4;b.lean+=-1.2+dip*-2.2}  // a hunch, and the lurch
     if(tk>.01){const k=tk,br=Math.sin(t*2*Math.PI*1.3);  // heavy, quick breathing
       b.ty+=k*(TIRED.ty+br*2.4);b.lean+=k*TIRED.lean;b.lU+=k*(TIRED.lU-b.lU);b.lF+=k*(TIRED.lF-b.lF);b.rU*=1-.5*k;b.rF*=1-.4*k}
     return b}
@@ -69,7 +71,8 @@ const Pose=(()=>{
   // per-enemy idle stance (e.g. Varro keeps his sword raised in a guard so it's always in view)
   function setRest(p){REST={...REST0,...(p||{})};cur={...REST};settled=false;if(el.rU)apply()}
   function setTired(v){tired=!!v}
+  function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,tick,strike:doStrike,reset,setRest,setTired,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get cur(){return cur}};
+  return{build,setFace,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get cur(){return cur}};
 })();

@@ -5,6 +5,10 @@ const FOES=[
   plea:'You broke my wards... Spare me and I\'ll trouble no village again.',spare:'Morwen pulls up her hood and vanishes in a swirl of violet smoke.',kill:'Morwen\'s staff splinters, and the curse on the valley lifts.'},
  {key:'Varro',name:'Varro of Szarronetska',pxFace:1,lackey:1,serrated:1,rest:{rU:-40,rF:-115},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:12,arm:[[3,1,110],[4,5,120],[1,3,130],[5,4,160]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12',
   plea:'Enough! I yield. I only took to the road to feed my crew.',spare:'Varro bows low and slips away into the hills. The road is safe again.',kill:'Varro falls. His crew scatters without a leader.'},
+ {key:'Jack',name:'Poor Jack',ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],dagger:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,
+  expr:'weary',stubble:1,hp:540,hit:3,big:22,cap:12,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
+  style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#141a14','#3a4a3a','#8a9a7a'],stone:'#22201c'},eye:'#1a1a10',
+  plea:'Please... I\'ve nothing left. Not even a coin to beg with.',spare:'Jack limps away into the alleys, Mutt at his heel, clutching the coin you tossed him.',kill:'Jack falls. Mutt whimpers beside him and will not leave.'},
  {key:'Oren',theme:3,name:'Captain Oren',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','osteel'],hp:600,hit:4,big:28,cap:11,arm:[[1,5,125],[3,4,140],[5,1,150],[4,3,185]],skin:'#cfa88e',hair:'#6a6660',cape:'#14241e',lining:'#2a5a46',gem:'#3ac08a',style:'crop',scar:1,stubble:1,cloth:'#3a3a2a',armour:'#7d8a6a',iris:'#4a5a6a',trim:'#b08a3a',scene:{win:['#1c2234','#56688a','#c8c0b0'],stone:'#24222a'},eye:'#1a1a12',
   plea:'Stand down... I yield. The garrison is yours.',spare:'Oren salutes, gathers his men and marches them home.',kill:'Oren falls, and the garrison gates swing open.'},
  {key:'Dask',theme:4,name:'Warlord Dask',hp:640,hit:4,big:32,cap:10,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#9a6c54',hair:'#a02a22',cape:'#241a14',lining:'#5a3a22',gem:'#e0a030',fur:'#6a5a4a',style:'mohawk',beard:1,tattoo:1,cloth:'#2a1a14',armour:'#4a4a55',iris:'#7a5a2a',trim:'#a83a2a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
@@ -21,6 +25,12 @@ const ENEMY_LINES={
   rage:["Enough games. Let this hall drink thee whole!","I shall unmake thee, thread by thread!"],low:["The stars... dim. How unexpected.","No... the prophecy spake not of this."],
   lackey:["Vesper, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Vesper."],
   flinch:["What light is this? Away!"],fall:["Rise, if thou canst. I do so love a second act."]},
+ Jack:{intro:["Sorry, friend. Truly. But I need thy purse more than thou dost.","Don't make me do this... Please. Just hand it over."],
+  armour:["That was me mum's coat, that patch!","Easy! I sewed that meself!"],hurt:["Ow... ow. Fair enough.","I've had worse. Most days, I've had worse."],
+  attack:["Nothin' personal!","Sorry! Sorry!"],heal:["Just... a moment. Me leg.","Bread first. Then I'll fight thee proper."],
+  rage:["I've nothin' left to lose! NOTHIN'!","Thou'lt not leave me starvin' in the gutter!"],low:["Please... I've a dog to feed...","Can't... can't stand much longer..."],
+  lackey:["Mutt! Get 'em, boy!","Go on, Mutt! Fetch!","MUTT! Teeth, boy!"],flinch:["Oi! Mind me leg!"],fall:["Sorry... sorry."],
+  vial:["Breathe that in, then!","Gutter water! Drink up!","Smells foul, don't it?"]},
  Oren:{intro:["By oath I hold this gate. By oath I shall cut thee down.","Turn back. I have buried enough of thy kind."],
   armour:["Steel fails. Duty does not.","A fine strike. It changes nothing."],hurt:["I have bled on worse fields than this.","Pain is an old comrade."],
   attack:["For the garrison.","Forgive me. The oath demands it."],heal:["Not yet. The watch is not over.","Stand fast, old bones."],
@@ -52,6 +62,10 @@ Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "I am Sister Morwen. Once I tended the candles of this chapel. Now the candles tend to me.",
   "Mind my little shadow, Vesper. When my power swells she comes to sip thy warmth, and brings every drop of it home to me.",
   "And should my blows ever fall thrice in one breath, the dark itself will answer. Keep thy little shield raised, child... if thou canst."]});
+Object.assign(ENEMY_LINES.Jack,{prelude:[
+  "Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of. Thy purse, friend, and we part as strangers.",
+  "That's Mutt. He's all bones and bad temper, same as me. When me temper's up he'll come for thy ankles, and he bites hard.",
+  "And mind: if I land three in a row, I've a vial of gutter-water for thee. Foul stuff. It'll eat at thee three turns, and no shield keeps it out."]});
 Object.assign(ENEMY_LINES.Oren,{prelude:[
   "Captain Oren of the garrison. I hold this gate by oath, and I have never yet broken an oath.",
   "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});

@@ -112,7 +112,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files
-- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, game
+- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, jack, game
   (classic scripts sharing global scope, no modules).
 - `js/config.js` — constants (board size, gem types, timings), and the one-time move of saved data
   from the old `gemslide-*` localStorage keys to `gothicmatchr-*`.
@@ -165,7 +165,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - Green (Plus) dust flows into the HP bar of whoever matched it (yours or the enemy's) and the bar tops up only as it
   lands (`pendHeal` in game.js: the heal still on its way; caught up after 1.5 s if no dust arrives).
 - Your green matches never heal the enemy.
-- **Fight order** (FOES in enemies.js): Sister Morwen, Varro, Captain Oren, Warlord Dask.
+- **Fight order** (FOES in enemies.js): Sister Morwen, Varro, Poor Jack, Captain Oren, Warlord Dask.
 - Enemy acts every 2 of your turns (Morwen every 3: `every:3` in FOES), and always after at most 3 (`QUIET_MAX`) whatever delays are
   stacked. Making specials no longer delays him; force gem use still does (+1, capped at 2).
   He matches all gems; goes for a heal only below 75% HP and then 35% of the time (`HEAL_BELOW`,
@@ -271,6 +271,19 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `DANGER_STEAL` (1.5×) her usual HP (21 instead of 14; still within `TURN_CAP`). The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen
   from balance runs (8 battles each): her fights match Varro's pace (~21 vs 19.5 turns, lowest HP ~39 vs 35);
   higher values mostly lengthened fights. ~4–5 summons per battle.
+- **Poor Jack** (3rd fight, HP 540; `js/jack.js` for his extras): a lame street cutthroat, desperate and poor rather than
+  evil. Patchwork leather armour (`patch:1`: odd-coloured patches sewn on with pale thread, a patched leather hood instead
+  of a helm, no tall cloak collar, a cord belt), a wooden crutch under his left arm (`crutch:1`), a hunch and a lurching
+  limp every ~2.6 s (`limp:1`, `Pose.setLimp`), a hidden knife (`dagger:1`), weary face with stubble (old drawing, not yet
+  hand-pixelled). Leather pieces are weaker (105–150). Backdrop: the chapel in grimy greens for now.
+  Summon **Mutt** (`mutt:1`, `runMutt`, `Mutt.run`): a scrawny stray runs in along the stage floor, leaps at your HP bar and
+  bites for `bite` (16); a ward blocks it; counts toward `TURN_CAP`; Jack gains nothing. **Vial** (`vial:1`): on his
+  Third strike (`vialQ`, `throwVial`, `Vial.toss`) he throws a vial of gutter-water that tumbles to your HP bar and shatters
+  (glass + murky splash); you are **poisoned** for `POISON_TURNS` (3) of your turns and **no ward stops it** (Jamil). Poison
+  (`poisonTick`, in afterTurn when your turn is used, not on free moves) takes `POISON_HIT` (10%) of max HP each time; a
+  poison badge with the turns left sits in `.hudL` (`#poisonTag`, vial icon) and your HP bar turns sickly and pulses
+  (`.vbar.me.poisoned`). Sounds `bark`, `vial`, `poison` (synth_sfx.py). Lines in `ENEMY_LINES.Jack` incl. `vial` and a
+  3-page prelude. Balance bot (4 fights): all wins, 9–17 turns.
 - Varro of Szarronetska: Summon bar charges from every gem he matches (and your diamond
   matches); at full it waits and the summon happens at the **end of his own turn**, max once
   per turn. His lackey Andressa (female archer, brown sleeveless jerkin) shoots a random

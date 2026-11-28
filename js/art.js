@@ -113,6 +113,16 @@ const E=(x,y,rx,ry)=>`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 
 const Rc=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
 function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
+  // patchwork leather (Poor Jack): odd-coloured patches sewn over each armour piece with pale thread
+  const patchwork=arm=>{if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
+    const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
+    const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
+    arm[0].push(...patch(38,103,13,11,P2),...patch(146,101,12,12,P3),sew(34,120,60,126));
+    arm[1]=[{d:'M77 60Q74 20 100 17Q126 20 123 60L116 62Q117 33 100 31Q83 33 84 62Z',f:A},{d:'M104 18Q125 22 123 60L116 62Q117 36 104 31Z',f:Ad},
+      {d:'M84 62Q83 33 100 31Q117 33 116 62',s:K,w:2},{d:'M82 40Q84 26 96 21',s:Al,w:2},...patch(86,22,10,9,P1),...patch(108,36,8,12,P3),sew(100,17,100,31),sew(80,50,84,62)];  // a patched leather hood
+    arm[2].push(...patch(72,139,16,12,P3),...patch(110,148,15,11,P2));
+    arm[3].push(...patch(67,104,17,14,P1),...patch(107,117,19,13,P2),...patch(86,124,10,9,P3),sew(100,97,100,134),{d:Rc(62,128,76,4),f:mix(A,'#000000',.5)},{d:Rc(96,127,8,6),f:Tr});  // a cord belt
+    return arm};
   const sk=e.skin,skL=mix(sk,'#fff4e0',.25),skS=mix(mix(sk,'#5a3050',.25),'#000000',.12),skD=mix(mix(sk,'#3a1a40',.35),'#000000',.2),HL=e.sheen?mix(H,e.sheen,.75):mix(H,'#e8d8c8',.3),HD=mix(H,'#000000',.45),HM=e.sheen?mix(H,e.sheen,.45):mix(H,'#ffffff',.12);
   const lip=mix(sk,e.fem?'#8a1a30':'#9a4a4a',e.fem?.6:.3),lipD=mix(lip,'#000000',.3),lipL=mix(lip,'#ffffff',.3),brow=mix(H,'#000000',.3);
   const cp=e.cape,cpD=mix(cp,'#000000',.45),cpL=mix(cp,'#8a7aa0',.25),ln=e.lining,lnL=mix(ln,'#ffffff',.2),lnD=mix(ln,'#000000',.35);
@@ -124,6 +134,7 @@ function layers(e){
     {d:'M80 100Q60 78 62 40Q74 62 90 80Q91 90 92 100Z',f:cp},{d:'M120 100Q140 78 138 40Q126 62 110 80Q109 90 108 100Z',f:cpD},
     {d:'M82 98Q67 78 67 50Q77 68 90 82Z',f:ln},{d:'M118 98Q133 78 133 50Q123 68 110 82Z',f:lnD},
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
+  if(e.patch)base.splice(capeAt+5,6);  // a beggar's cloak has no tall collar
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
@@ -186,6 +197,9 @@ function layers(e){
     {d:'M87.5 57.2Q92 59.6 96.5 57.4M103.5 57.4Q108 59.6 112.5 57.2',s:'rgba(60,20,45,.4)',w:1.3},{d:'M88.5 59Q92 60.6 95.5 59.2M104.5 59.2Q108 60.6 111.5 59',s:'rgba(60,20,45,.22)',w:1},
     {d:'M94 66Q91.4 71 93 76.4M106 66Q108.6 71 107 76.4',s:'rgba(60,20,45,.3)',w:1.1});
   if(e.scar&&!PX)base.push({d:'M109 40L113 58',s:mix(sk,'#7a2a2a',.5),w:1.6},{d:'M110.2 40L114.2 58',s:skL,w:.7});
+  // a wooden crutch under the left arm (Poor Jack's bad leg): worn pole, padded top, hand grip
+  if(e.crutch){const W='#a88a60',WL='#d8c49a',WD='#5a4024';base.push({d:'M8 170L13 170L41 116L37 114Z',f:W},{d:'M8 170L10 170L38 115L37 114Z',f:WL},{d:'M11 170L13 170L41 116L40 116Z',f:WD},
+    {d:'M27 112Q39 106 51 111L50 116Q39 111 28 116Z',f:WD},{d:'M28 113Q39 108 50 112',s:'#7a6a58',w:1.8},{d:'M18 147L30 147L30 151L18 151Z',f:WD},{d:'M13 160L17 152',s:WD,w:1.2})}
   if(e.tattoo)base.push({d:'M86 44Q84 52 87 60M86 50L83 52M86 55L83 57',s:mix(sk,'#1a2a4a',.6),w:1.3});
   // hair: layered locks
   if(e.style==='short')base.push({d:'M82 50Q80 29 100 26Q120 29 118 50Q117 41 111 37Q105 40 99 37Q92 40 88 38Q84 42 82 50Z',f:H},
@@ -257,7 +271,7 @@ function layers(e){
       {d:E(100,74.5,4,3.2),f:'#3a0d12'},{d:Rc(97.2,71.6,5.6,1.3),f:'#efe8e0'},{d:'M95.5 74Q100 79 104.5 74',s:lip,w:1.2},
       {d:'M120 38q4 7 0 10q-4 -3 0 -10Z',f:'#9fd8ff'},{d:'M120.6 40.5q.6 2 0 3.5',s:'#ffffff',w:.7}],
     arm:armourParts()};
-  function armourParts(){return PET?femArmour(A,K,Ad,Al,Tr,e):[
+  function armourParts(){return patchwork(PET?femArmour(A,K,Ad,Al,Tr,e):[
      [{d:'M30 118Q32 94 62 96L64 122Q46 126 30 118Z',f:A},{d:'M30 118Q46 128 64 124L63 132Q46 136 32 128Z',f:A},{d:'M34 108Q48 102 62 106',s:K,w:2},{d:'M36 103Q46 98 58 99',s:Al,w:2.5},
       {d:'M30 118Q46 126 64 122',s:Tr,w:2},{d:'M32 128Q46 134 63 131',s:Tr,w:1.5},{d:C(40,112,1.8),f:K},{d:C(54,108,1.8),f:K},{d:'M38 106Q44 102 50 103M40 110L46 106',s:mix(Tr,'#000000',.2),w:.8},
       {d:'M170 118Q168 94 138 96L136 122Q154 126 170 118Z',f:A},{d:'M170 118Q154 128 136 124L137 132Q154 136 168 128Z',f:A},{d:'M150 98Q168 102 170 118Q160 124 150 123Z',f:Ad},{d:'M166 108Q152 102 138 106',s:K,w:2},
@@ -273,7 +287,7 @@ function layers(e){
       {d:'M70 112Q84 120 98 114M102 114Q116 120 130 112',s:K,w:1.5},{d:'M70 106Q84 100 96 101',s:Al,w:2.5},{d:'M72 124Q84 130 96 126',s:Al,w:1.5},
       {d:'M76 108Q80 112 84 108Q88 112 92 108M108 108Q112 112 116 108Q120 112 124 108',s:mix(Tr,'#000000',.15),w:.9},
       {d:'M60 100Q100 90 140 100',s:Tr,w:3},{d:'M64 136H136',s:Tr,w:2},{d:Rc(70,108,3,3),f:K},{d:Rc(127,108,3,3),f:K},{d:Rc(70,128,3,3),f:K},{d:Rc(127,128,3,3),f:K},
-      {d:C(100,118,3),f:Tr},{d:C(100,118,1.8),f:e.gem}]]}
+      {d:C(100,118,3),f:Tr},{d:C(100,118,1.8),f:e.gem}]])}
 }
 // gothic castle wall behind the enemy: stone pattern, arched window, wall sconce
 const BW=160,BH=90,SCX=22,SCY=40;let bgStatic=null,flameT=0;

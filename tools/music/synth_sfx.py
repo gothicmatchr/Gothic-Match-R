@@ -225,3 +225,22 @@ def kraa(f0, d):
     return v * np.minimum(1, t / .012) * np.exp(-2.2 * t / d) * np.minimum(1, (d - t) / .03)
 finish('caw', mix((kraa(430, .24), 0, 1), (kraa(390, .18), .3, .8)), tail=.5, air=4200, wet=.25)
 
+
+# BARK: Mutt, a scrawny stray: a short rough "ruff" (a pitched, growly burst through a mouth formant), twice.
+def ruff(f0, d):
+    t = T(d); f = f0 * (1.25 - .45 * t / d); ph = np.cumsum(f) / SR; src = 2 * (ph % 1) - 1
+    src = src * (1 + .6 * np.sign(np.sin(2 * np.pi * 47 * t))) + .5 * noise(d)
+    v = band(src, 500, 900) + band(src, 1100, 1700) * .7 + band(src, 2200, 2800) * .3
+    return v * np.minimum(1, t / .006) * np.exp(-5 * t / d)
+finish('bark', mix((ruff(330, .13), 0, 1), (ruff(300, .12), .17, .85)), tail=.35, air=4000, wet=.2)
+
+# VIAL: a little glass bottle shattering, then a murky splash.
+glass = sum(np.sin(2 * np.pi * f * T(.25)) * np.exp(-T(.25) * rng.uniform(18, 30)) * rng.uniform(.3, .7) for f in (2350, 2980, 3620, 4400))
+splash = band(noise(.35), 500, 2200) * env(T(.35), .01, .3)
+finish('vial', mix((burst(.02, 1800, 6000), 0, .8), (glass, 0, .5), (grit(.15, 18, 1500, 4500), .005, .5), (splash, .05, .7)), tail=.35, air=6000, wet=.2)
+
+# POISON: the poison biting at the end of your turn: a sick, bubbling gurgle sliding down.
+def blip(f, d=.06): t = T(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + 1.5 * t / d)) / SR) * env(t, .004, d)
+bub = mix(*[(blip(rng.uniform(300, 700)), i * .045 + rng.uniform(0, .02), rng.uniform(.4, .8)) for i in range(7)])
+finish('poison', mix((bub, 0, .9), (band(sweep(520, 260, .4), 300, 1500) * env(T(.4), .03, .4), 0, .45)), tail=.4, air=3000, wet=.25)
+

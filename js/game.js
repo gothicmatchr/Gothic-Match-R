@@ -41,7 +41,7 @@ function buildFoe(e){
   const add=(c,cls)=>{if(cls)c.className=cls;fig.appendChild(c)};
   const baseC=raster(L.base,true);add(baseC,'basec');add(raster(L.fn,false),'fn');add(raster(L.ff,false),'ff');add(raster(L.fa,false),'fa');
   const armC=[];for(const i of[2,3,1]){const c=raster(L.arm[i],true);c.dataset.p=i;add(c,'arm');armC[i]=c}
-  const rig=Pose.build(fig,L);Pose.setRest(e.rest);fig.appendChild(rig.lU);fig.appendChild(rig.rU);
+  const rig=Pose.build(fig,L);Pose.setRest(e.rest);Pose.setLimp(!!e.limp);fig.appendChild(rig.lU);fig.appendChild(rig.rU);
   {const c=raster(L.arm[0],true);c.dataset.p=0;add(c,'arm');armC[0]=c}
   if(L.back&&L.back[1]){const c=raster(L.back[1],true);c.dataset.p=1;add(c,'armback')}  // V2 Morwen: her cloth collar goes with the helm
   Scars.attach(baseC,armC,rig);
@@ -74,7 +74,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
     fctx.restore()}}
 function renderFoe(){
-  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.lackey||foe.familiar?'Summon':'Power';
+  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.lackey||foe.familiar||foe.mutt?'Summon':'Power';
   {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,foe.cap);$('pwBar').style.width=Math.min(100,power/foe.cap*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=foe.cap);$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
@@ -89,7 +89,7 @@ function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key
   el.classList.remove('dmg','heal');void el.offsetWidth;el.classList.add(cls)}
 // Heals from green matches fill the HP bar only as their green dust lands in it (pendHeal: amount still on the way)
 const pendHeal={me:0,foe:0};let healWait={me:0,foe:0};
-function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;
+function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;{const pt=$('poisonTag');pt.hidden=!poison;pt.dataset.n=poison}$('vbMe').classList.toggle('poisoned',poison>0);
   {const v=Math.max(0,hp-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';$('meGhost').style.height=pct+'%';barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hp+' / '+MAXHP;
   const f=hp/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
 }
@@ -237,6 +237,7 @@ function afterTurn(){rageHeal=false;
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
   if(spellQ){spellQ=false;return eldritch()}
+  if(vialQ){vialQ=false;return throwVial()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
   if(rageQueued){rageQueued=false;return startRage()}
   if(lackeyQ){lackeyQ=false;return runLackey()}
@@ -247,12 +248,13 @@ function afterTurn(){rageHeal=false;
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
+      if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.delay){delayQ+=r.delay;}
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
-  if(phase==='enemy'&&power>=foe.cap&&!summoned){summoned=true;power-=foe.cap;renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&power>=foe.cap&&!summoned){summoned=true;power-=foe.cap;renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——')}
-  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();return enemyMove()}}
   renderFoe();
   if(!hasMove()){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
@@ -345,6 +347,28 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
 /* Morwen's familiar: Vesper slides in, hisses, pounces at your HP bar and carries your life back to her as violet wisps.
    Steals foe.steal HP (the ward blocks it; counts toward the per-turn cap) and heals Morwen by what was taken. */
 let wisps=[],famT=null;
+/* ---------- Poor Jack: Mutt, the vial and poison ----------
+   Mutt (his summon) runs in along the bottom of the stage, leaps at your HP bar and bites for foe.bite (16); a ward
+   blocks it; it counts toward TURN_CAP; Jack gains nothing from it. On Jack's Third strike he throws a vial of gutter-water
+   (throwVial): it tumbles to your HP bar and shatters; you are poisoned for POISON_TURNS (3) of your turns, and no ward
+   stops it. Poison (poisonTick) hits for POISON_HIT (10%) of max HP at the end of each of your turns (not free moves). */
+let vialQ=false,poison=0;
+function runMutt(){state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
+  Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
+      if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
+      const d=Math.max(0,Math.min(foe.bite||16,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
+      if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">Mutt bites -'+d+'</span>','foe')}},
+    ()=>{if(state!=='lackey')return;state='idle';afterTurn()})}
+function throwVial(){state='spell';const L=foe.lines.vial;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#9ab060">'+foe.key+' throws a vial!</span>','foe');
+  const f=$('foe').getBoundingClientRect(),hb=$('vbMe').getBoundingClientRect();
+  Vial.toss([f.left+f.width*.3,f.top+f.height*.55],[hb.left+hb.width/2,hb.top+hb.height*.3],()=>{if(state!=='spell')return;
+    const x=hb.left+hb.width/2,y=hb.top+hb.height*.3;Sfx.vial();shake();buzz([40,30,90]);
+    burstFx(x,y,['#eceef2','#c4cad2','#9aa2ae'],lowFx?8:14,cell*5);burstFx(x,y,['#4f8a7a','#2f5e55','#6e4a30','#8cc0aa'],lowFx?14:28,cell*6);  // glass, then the murky splash
+    poison=POISON_TURNS;renderMe();pop('<span style="color:#9ab060">Poisoned!</span><small>'+POISON_TURNS+' turns</small>','foe');
+    setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)})}
+function poisonTick(){const d=Math.min(hp,Math.round(MAXHP*POISON_HIT));hp-=d;poison--;renderMe();flash($('vbMe'),'hurt');Sfx.poison();
+  const hb=$('vbMe').getBoundingClientRect();burstFx(hb.left+hb.width/2,hb.top+hb.height*(.3+.4*Math.random()),['#4f8a7a','#2f5e55','#8cc0aa'],lowFx?6:12,cell*2.5);
+  floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
 function runFamiliar(){state='lackey';say('lackey',true);Sfx.caw();
   pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
   Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
@@ -473,10 +497,10 @@ function fill(){
 let pre=null;
 function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
 function preludePage(){const L=foe.lines.prelude,i=pre.i,last=i===L.length-1,summon=i===1;
-  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':'';
+  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
-  if(who){const c=foe.lackey?archerArt():Crow.frame('caw');c.className='pre-art'+(foe.lackey?'':' crowart');$('over').querySelector('.art').prepend(c);if(!foe.lackey){Crow.fluster();Sfx.caw()}}
+  if(who){const c=foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?'':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster();Sfx.caw()}}
   $('pwBar').parentNode.classList.toggle('warn',summon);
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
@@ -499,7 +523,7 @@ function battle(opt){
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[fi].lines&&FOES[fi].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;qDmg=0;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   if(pre){Music.setTrack(MUS_VIGIL);prelude()}
@@ -862,7 +886,7 @@ function targets(){
 let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
-  idleTaunt(now);Crow.tick(dt);
+  idleTaunt(now);Crow.tick(dt);Mutt.tick(dt);Vial.tick(dt);
   {const tr=!!foe&&foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over';if(tr!==frame.tr){frame.tr=tr;Pose.setTired(tr);$('foe').classList.toggle('tired',tr)}
     if(tr){const b=Pose.breath();if(b<-.6&&frame.bp>=-.6)breathPuff();frame.bp=b}}{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
   const holdGems=state==='intro'||state==='introDrop';
@@ -1031,10 +1055,10 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 
 icons=[0,1,2,3,4,5].map(t=>gemCanvas(t,64).toDataURL());
 $('pwIcon').src=icons[RED];
-$('wardTag').style.setProperty('--ico','url('+icons[1]+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
+$('wardTag').style.setProperty('--ico','url('+icons[1]+')');$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
 if(ART2){  // V2 has no top bar: HP lives on the board's side bars; Ward/Pierce sit in the stage's bottom-left, gold + merchant bottom-right
   const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
-  L.append($('wardTag'),$('ammoTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
+  L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
 $('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===STAR&&state==='select'){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}

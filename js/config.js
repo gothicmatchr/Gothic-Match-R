@@ -75,3 +75,5 @@ const RAGE_HEAL=.1;
 const DANGER=.25;
 // In Morwen's danger state Vesper's eyes burn red and she steals this many times her usual HP
 const DANGER_STEAL=1.5;
+// Poor Jack's vial: poisoned for POISON_TURNS of your turns, each ending with POISON_HIT of max HP lost (no ward stops it)
+const POISON_TURNS=3,POISON_HIT=.1;

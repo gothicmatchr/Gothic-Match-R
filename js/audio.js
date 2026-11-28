@@ -55,7 +55,7 @@ const Music=(()=>{
 })();
 
 const Sfx=(()=>{
-  const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,caw:.55,drain:.6,boom:.55}; // name: volume
+  const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,caw:.55,bark:.6,vial:.6,poison:.6,drain:.6,boom:.55}; // name: volume
   // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to a fifth
   const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
   let ctx=null,master=null;const buf={},last={};let voices=0;
@@ -85,7 +85,7 @@ const Sfx=(()=>{
     crush:perfect=>play('crush',perfect?.92:1.08,perfect?1.1:.8),
     anvil:()=>play('anvil'),
     boom:n=>play('boom',[1,1,.94,.89,.84][n||0],.75+.1*(n||0),90),
-    hiss:()=>play('hiss'),caw:()=>play('caw',.95+Math.random()*.1,1,250),drain:()=>play('drain'),
+    hiss:()=>play('hiss'),caw:()=>play('caw',.95+Math.random()*.1,1,250),bark:()=>play('bark',.95+Math.random()*.1,1,200),vial:()=>play('vial'),poison:()=>play('poison'),drain:()=>play('drain'),
     spill:()=>play('spill',.95+Math.random()*.1,1,70),
     suspend(){if(ctx&&ctx.state==='running')ctx.suspend()},resume(){if(ctx)ctx.resume()}};
 })();
