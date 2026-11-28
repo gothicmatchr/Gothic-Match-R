@@ -12,7 +12,7 @@ const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf
     await pg.addInitScript({path:path.join(__dirname,'vclock.js')});if(process.env.STEAL)await pg.addInitScript(`window.__STEAL=${+process.env.STEAL}`);await pg.goto('file://'+ix+'?noprelude');
     await pg.evaluate(f=>{window.__tick(20);fi=f;if(window.__STEAL!==undefined)FOES.find(f=>f.key==='Morwen').steal=window.__STEAL;battle();Object.assign(__bal,{pt:0,et:0,falls:0,minHp:100,taken:0,foeHeal:0,maxHit:0,hits:[],gold0:money})},fi);
     let res='timeout';for(let s=0;s<6000;s++){await pg.evaluate(()=>{__tick(8);__botAct()});
-      const st=await pg.evaluate(()=>state);if(st==='over'){res=await pg.evaluate(()=>hp<=0?'LOSE':'win '+armDur.filter(d=>d<=0).length+'/4 armour');break}}
+      const st=await pg.evaluate(()=>state);if(st==='over'||st==='finale'){res=await pg.evaluate(()=>hp<=0?'LOSE':'win '+armDur.filter(d=>d<=0).length+'/4 armour');break}}
     const r=await pg.evaluate(()=>({...__bal,gold:money-__bal.gold0,hits:undefined,avgHit:__bal.hits.length?Math.round(__bal.hits.reduce((a,b)=>a+b,0)/__bal.hits.length):0,err:window.__err||''}));
     if(process.env.REPORT)console.log(await pg.evaluate(()=>Stat.report())+'\n');  // REPORT=1: print each battle's report
     rows.push({foe:await pg.evaluate(()=>foe.key),res,...r});await pg.close()}
