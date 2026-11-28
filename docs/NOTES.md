@@ -372,6 +372,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   A second death ends the journey: "Begin anew" (`freshRun`) restarts at Jack with no gold, satchel, relics, allies,
   wins or Pedlar. **Nothing persists** between journeys (also after Dask and on page load; `runScale` is off). Permanent
   buffs: Jamil decides later. Planned: August can cheat death too, a twist in his final fight.
+- **Killing blow** (Jamil): when foeHp hits 0 (`strikeFx` → `killBlow`) time slows (`hitStop` 1.1s), sparks fly off the
+  foe; then `finale()`: the foe says a `beaten` line (`broken` if soundly beaten) and a Continue button (`#finaleBtn`)
+  leads to the scene. After the scene: Merchant / Next battle. **No Spare/Kill** except Morwen (she would rather die).
+- Enemy turn starts `ENEMY_PAUSE` (1.2s) after your move settles (`state='enemyWait'`). Popping plays at most one organ
+  note per frame (blasts used to stack a dozen).
 - **Soundly beaten** (Jamil): only a full armour strip unlocks the full after-win scene (fear lines, secrets, recruits,
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.

@@ -64,6 +64,7 @@ const FOE_CHAIN_MAX=2;
 const TURN_CAP=45;
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
+const ENEMY_PAUSE=1.2;  // seconds between the end of your move and the enemy's turn
 // Idle taunts: seconds of no input on your turn before the enemy may taunt (min, random extra).
 const IDLE_TAUNT=[14,10];
 // Enemy AI: goes for a heal only below this share of its HP, and then only this often.

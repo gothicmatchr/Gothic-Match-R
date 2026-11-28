@@ -510,3 +510,7 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 @media (min-aspect-ratio:11/20){.art2 main>.arena{width:min(100%,calc(45dvh + 32px));justify-self:center}}
 
 #logList .rep{white-space:pre-wrap;color:#d8ccb4;font-size:11px;line-height:1.45}
+
+/* Continue after the killing blow */
+#finaleBtn{position:fixed;left:50%;bottom:24%;transform:translateX(-50%);z-index:60;display:none;min-width:160px}
+#finaleBtn.on{display:block}
