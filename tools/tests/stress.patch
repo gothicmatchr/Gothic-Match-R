@@ -18,13 +18,16 @@
    state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
    L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
    pop('<span style="color:#c8a070">Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer</small>','foe');
-@@ -1183,3 +1183,15 @@
+@@ -1183,3 +1183,18 @@
      const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
      renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
  const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();Prog.newRun();battle();if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
 +
 +window.__api={get s(){return {state,phase,turns,hp,foeHp,fi,locked,piece:piece(),gauge:gauge.slice(),money,ward,power,pt:window.__pt||0,lk:window.__lk||0}},
-+ act(){if(state!=='idle'||locked)return 'wait';const R=Math.random();
++ act(){if(state==='select'){const c=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(grid[r][k].t<TYPES)c.push([r,k]);const[r,k]=c[Math.floor(Math.random()*c.length)];starPick(grid[r][k].t,r,k);return 'select'}
++  if(state!=='idle'||locked)return 'wait';const R=Math.random();
++  if(R<.06){const b=document.querySelector('.relicbtn:not(.spent)');if(b){useRelic(b.dataset.r,b);return 'relic'}}
++  if(R>.97&&satchel.length){useItem(0,document.querySelector('.slot[data-i="0"]')||document.body);return 'item'}
 +  // fire a full gauge sometimes
 +  for(const t of ATK)if(ready(t)&&R<.5){$('gauges').children[ATK.indexOf(t)].click();return 'gauge'}
 +  const sl=[],sp=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(grid[r][c].t===SL)sl.push([r,c]);if(grid[r][c].t===SP)sp.push([r,c])}
