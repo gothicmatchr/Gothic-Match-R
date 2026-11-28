@@ -11,8 +11,8 @@ const FOES=[
   plea:'',spare:'',kill:''},
  {key:'Morwen',name:'Sister Morwen',pxFace:1,headDy:13.333,ramps:['obsidian','midnight','moon','oxblood','gold','violet','pale','vsteel','rose','leather','bone','flush'],theme:2,petite:1,dagger:1,familiar:1,powerAll:1,steal:14,rest:{rU:-10,rF:-165},hp:460,every:3,eldritch:1,hit:3,big:24,cap:12,arm:[[5,4,120],[1,3,130],[4,5,140],[3,1,170]],skin:'#f0dcd4',hair:'#0c0a10',sheen:'#3a4a78',cape:'#1e1430',lining:'#4a2a6a',gem:'#9a5ae0',style:'long',fem:1,top:'#2e2142',cloth:'#2a1d3c',armour:'#6e5a8a',iris:'#5a8a6a',trim:'#d4c27a',scene:{win:['#0a1028','#2a3e7a','#9ab0e8'],stone:'#201c2a',rose:1},eye:'#1c1030',
   plea:'You broke my wards... Spare me and I\'ll trouble no village again.',spare:'Morwen pulls up her hood and vanishes in a swirl of violet smoke.',kill:'Morwen\'s staff splinters, and the curse on the valley lifts.'},
- {key:'Oren',theme:3,name:'Captain Oren',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','osteel'],hp:600,hit:4,big:28,cap:11,arm:[[1,5,125],[3,4,140],[5,1,150],[4,3,185]],skin:'#cfa88e',hair:'#6a6660',cape:'#14241e',lining:'#2a5a46',gem:'#3ac08a',style:'crop',scar:1,stubble:1,cloth:'#3a3a2a',armour:'#7d8a6a',iris:'#4a5a6a',trim:'#b08a3a',scene:{win:['#1c2234','#56688a','#c8c0b0'],stone:'#24222a'},eye:'#1a1a12',
-  plea:'Stand down... I yield. The garrison is yours.',spare:'Oren salutes, gathers his men and marches them home.',kill:'Oren falls, and the garrison gates swing open.'},
+ {key:'Oren',theme:3,name:'Captain Oren',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],cutlass:1,bomb:1,wind:1,rageGem:5,powerAll:1,hp:600,hit:4,big:28,cap:11,arm:[[1,5,125],[3,4,140],[5,1,150],[4,3,185]],skin:'#c49478',hair:'#14100e',cape:'#141a2a',lining:'#6e1a22',gem:'#c9a24a',style:'short',scar:1,beard:1,cloth:'#2a2420',armour:'#4a3020',iris:'#4a5a6a',trim:'#b08a3a',scene:{win:['#0a1424','#1e3a54','#8aa6b8'],stone:'#1c1e22'},eye:'#1a1a12',
+  plea:'',spare:'',kill:''},  // Captain Oren (Jamil): a pirate ship's captain who takes the cargoes for the cult; long black beard, cutlass, black powder bombs, a cold wind; terse and mean
  {key:'Dask',theme:4,name:'Warlord Dask',pxFace:1,hp:640,hit:4,big:32,cap:10,volley:1,volleyDmg:20,mail:1,shamshir:1,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#a8785a',hair:'#14100e',cape:'#1e1a3a',lining:'#8a1e2a',gem:'#2aa0a0',style:'short',beard:1,cloth:'#2a1e3a',armour:'#8a8e96',iris:'#3a2416',trim:'#c9a23a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
   plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his blade and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'},
  {key:'August2',name:'August',pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
@@ -59,11 +59,13 @@ const ENEMY_LINES={
   snatch:["I'll be taking that, kind ser"],
   stash:["Wait— wait! I've a spare, hid it meself!","Not done yet... always keep a spare, me mum said."],
   vial:["Breathe that in, then!","Gutter water! Drink up!","Smells foul, don't it?"]},
- Oren:{intro:["By oath I hold this gate. By oath I shall cut thee down.","Turn back. I have buried enough of thy kind."],
-  armour:["Steel fails. Duty does not.","A fine strike. It changes nothing."],hurt:["I have bled on worse fields than this.","Pain is an old comrade."],
-  attack:["For the garrison.","Forgive me. The oath demands it."],heal:["Not yet. The watch is not over.","Stand fast, old bones."],
-  rage:["Then let this hall be my last stand!","I'll not yield the gate! Not to thee!"],low:["I have seen hell's servants fight. Thou strikest harder.","Whoever made thee... I pray they serve the light."],beaten:["Hold. I yield the gate."],broken:["Not even the siege broke me so. ...I yield."],dread:["I have stood before cavalry charges softer than that.","That is no soldier's training. What art thou?","Steady... steady. It is only a man. Is it?"],
-  flinch:["Hold— hold the line!"],fall:["Stay down. I take no joy in this."]},
+ Oren:{intro:["You. Good. Saves me looking.","Should've stayed in the city."],
+  armour:["Hm.","Leather's cheap."],hurt:["Is that it?","Felt worse at sea."],
+  attack:["Down.","Die.","Over the side with you."],heal:["Rum.","Not done."],
+  rage:["Right. No more games.","I'll gut you myself."],low:["...What are you.","No man hits like that. No man."],
+  beaten:["Enough."],broken:["Keep it. Keep all of it. I'm going."],dread:["Hell's teeth.","That's not right. That's not right at all."],
+  flinch:["Ach!"],fall:["Stay down."],lackey:["Wind's turning.","Feel that? Off the sea.","Blow, damn you."],bomb:["Catch.","Powder's dry.","Duck."],
+  triumph:["That's how it's done.","Told you.","Next one's your head."],taunt:["Move.","Waiting's for the dead.","I've drowned men for less."]},
  Dask:{intro:["Welcome, envoy. Sit, if thou likest. Thou wilt not be leaving.","A guest from the city. How civilised. How brief."],
   armour:["A fine cut. My armourer will weep.","Mail is only rings, envoy. I have more."],hurt:["Mm. Thou hast manners after all.","Pain is a tutor. I was always a good student."],
   attack:["Forgive me. No, I take that back.","I do so hate to rush a guest."],heal:["Patience. The night is young, and so am I.","A moment. Elegance takes effort."],
@@ -80,9 +82,6 @@ Object.assign(ENEMY_LINES.Varro,{
 Object.assign(ENEMY_LINES.Morwen,{spell:['Scream! Writhe!!'],nuisance:['That bloody nuisance.'],
   triumph:["Ahh... I felt thee crack, little moth.","There. Was that not lovely?","The candles flare for thee."],
   taunt:["So still. Like the ones I keep.","Linger, child. The dark is patient.","Shall I count thy heartbeats while thou dither?"]});
-Object.assign(ENEMY_LINES.Oren,{
-  triumph:["That is how the garrison fights.","Yield. I'll not ask twice.","Steady hands. Clean strike."],
-  taunt:["Hesitation gets soldiers killed.","Make thy move. The watch grows long.","I have waited out sieges. I can wait out thee."]});
 Object.assign(ENEMY_LINES.Dask,{
   triumph:["There. Was that so hard to understand?","Elegant, no?","I did warn thee. Politely."],
   taunt:["Take thy time. I so enjoy watching a mind at work.","Thinking? Admirable. Futile, but admirable.","My archers grow bored, envoy. Bored archers are careless with their aim."]});
@@ -109,9 +108,9 @@ ENEMY_LINES.August2={...ENEMY_LINES.August,prelude:[
   "Down there is the drowned chapel, and in it something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. I've been holding back. You'd notice if I stopped."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[
-  "(The garrison above Brackmoor. Wind off the sea, a gate older than the town, and one man standing in it.) Captain Oren. I hold this gate by oath, and I have never yet broken an oath.",
-  "Below the fort the cellars run down to the sea. I was told never to open them, and I have not. At night I hear the chains, and I do my duty anyway.",
-  "Turn back, envoy. I have buried enough honest men this year."]});
+  "(The smugglers' cove below the cliffs. A black-hulled ship rides at anchor, and on the shingle, a man with a beard like tar and a cutlass already drawn.) Captain Oren. The Black Gull. Your Company's silk is in my hold. Was.",
+  "(Behind him, crates with Gilt Anchor seals, stove in and empty. He doesn't look at them. He looks at you.)",
+  "Don't talk. I don't."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
   "Dask, warlord of this coast, at thy service. Well. At the Mother's. I hold the road, the harbour and the men who guard them, and I keep very good accounts.",
   "(Silk hangs on the walls of his hall, and every lamp burns sweet oil the Gilt Anchor once paid for.) Thy Company's cargo, envoy. I do hope it was insured.",

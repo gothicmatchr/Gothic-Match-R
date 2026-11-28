@@ -377,6 +377,12 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ones, is "the real deal"); killing the Cardinal and toppling the Church breaks heaven's hold and frees him. His
   August2 line about "someone means to kill the Cardinal" is misdirection. Can cheat death once too: a twist in the
   final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
+- **Captain Oren** (Jamil's rework): a pirate, captain of the *Black Gull*, who takes the cargoes and crews for the cult
+  and sells them to Dask; terse, mean, not stupid, wants only to kill you and live (soundly beaten he sails off, no join).
+  Smugglers' cove below the cliffs (Varro's route reply is now "the cove"). Long black beard (`FACES.Oren`), dark leather
+  and brass, a cutlass (`cutlass`). **Black powder** (`bomb`, `BOMB_CHANCE` per move): a bomb lands, its fuse fizzes,
+  it blows out the 3×3 around it and hurts you `BOMB_DMG`. **Summon: cold wind** (`wind`): `WIND_N` gems blown off the
+  board sideways, `WIND_DMG` to you. **Rage**: his refill is goblets (`rageGem:5`), rum that heals him as it cascades.
 - **Jack Lorcan** (fight 8, after Dask; Jamil): Poor Jack was an act. A captain of the cult, sent to measure the Envoy;
   now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
   `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).

@@ -214,7 +214,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if(foe.eblade&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'})}if(!foe.powerAll)power+=reds}
     renderFoe();return}
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
-    let g2=0,r2=0,c2=0;for(const g of gs){if(g.t===GREEN)g2++;else if(g.t===RED)r2++;else if(g.t===COIN)c2++}
+    let g2=0,r2=0,c2=0;for(const g of gs){if(g.t===GREEN||(foe.rageGem!==undefined&&g.t===foe.rageGem))g2++;else if(g.t===RED)r2++;else if(g.t===COIN)c2++}
     if(c2&&foe.rageCoins){const gold=c2*RAGE_COIN_GOLD*mult;addMoney(gold);flyIcon(cv,$('money').parentNode,icons[COIN],Math.min(6,c2),hud);pop('<span style="color:#d4af37">'+foe.key+' showers you with gold +'+gold+'</span><small>Take it. Take all of it.</small>','foe')}  // her rage coins are a temptation: they pay you
     if(g2){const h=Math.min(g2*3*mult,foe.hp-foeHp,rageLeft);rageLeft-=h;foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
     if(r2)hurtMe(burnOf(r2),'Diamonds burn you',true);
@@ -276,8 +276,9 @@ function afterTurn(){rageHeal=false;
       if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
+  if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<BOMB_CHANCE)return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
-  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return runJack();if(foe.portal)return runPortal();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return runJack();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;Stat.turn('you');if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state==='enemyWait')enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
@@ -286,7 +287,7 @@ function afterTurn(){rageHeal=false;
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove(frozen))&&tries<400);state='falling'}
 }
-function enemyMove(){wardAtTurn=ward;crossDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
+function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
@@ -492,6 +493,32 @@ function chainLine(x0,y0,dir,len,u){  // dir 1: down-right, -1: down-left
 function drawBind(){const B=bind;if(B.done)return;const u=Math.max(2,Math.round(cell/10)),tight=B.fail?Math.min(1,(B.t-B.fail)/.6):0,o=size*.26*(1-tight*.6);
   for(const off of[-o,o]){chainLine(off,0,1,size-Math.abs(off)*0,u);chainLine(size+off,0,-1,size,u)}  // four chains, two each way, drawn inward as they tighten
   const cracks=Math.floor(B.n);ctx.fillStyle='#eceef2';for(let i=0;i<cracks;i++){const cx=size*(.3+.2*i),cy=size*.5;ctx.fillRect(cx-u,cy-u*3,u*2,u*6)}}
+// Captain Oren's black powder (Jamil): a bomb lands on the board, its fuse fizzes, and it blows out the 3x3 around it and
+// hurts you (BOMB_DMG; a ward stops the hurt, not the blast)
+let bomb=null,bombDone=false;
+function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=foe.lines.bomb;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+  const r=1+Math.floor(Math.random()*(N-2)),c=1+Math.floor(Math.random()*(N-2));bomb={r,c,t:0};pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
+function bombTick(dt){const B=bomb;B.t+=dt;
+  if(!B.boom&&B.t>=BOMB_FALL+BOMB_FUSE){B.boom=true;const br=cv.getBoundingClientRect(),cells=[];
+    for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
+    rings.push({x:br.left+(B.c+.5)*cell,y:br.top+(B.r+.5)*cell,t:0});burstFx(br.left+(B.c+.5)*cell,br.top+(B.r+.5)*cell,['#ffffff','#ffd166','#e8a040','#4a4e58'],50,cell*8);
+    Sfx.boom(4);shake('board',true);bump(B.c+.5,B.r+.5,3,3.5);buzz([80,40,160]);hurtMe(BOMB_DMG,'Black powder')}
+  if(B.boom&&B.t>BOMB_FALL+BOMB_FUSE+.25){bomb=null;popExtra=0;state='popping';popT=0}}
+function drawBomb(){const B=bomb;if(B.boom)return;const u=Math.max(2,Math.round(cell/14)),k=Math.min(1,B.t/BOMB_FALL),cx=(B.c+.5)*cell,cy=(B.r+.5)*cell-(1-k*k)*cell*3,R=Math.round(cell*.4);
+  ctx.fillStyle='#0a080c';ctx.beginPath();ctx.arc(Math.round(cx),Math.round(cy),R+u,0,7);ctx.fill();ctx.fillStyle='#e8d08a';ctx.beginPath();ctx.arc(Math.round(cx),Math.round(cy),R+u*.5,0,7);ctx.fill();ctx.fillStyle='#3d3445';ctx.beginPath();ctx.arc(Math.round(cx),Math.round(cy),R,0,7);ctx.fill();  // a brass band picks it out
+  ctx.fillStyle='#9aa2ae';ctx.fillRect(Math.round(cx-R*.5),Math.round(cy-R*.55),u*3,u*2);ctx.fillStyle='#6b4e1e';ctx.fillRect(Math.round(cx+R*.3),Math.round(cy-R-u*2),u,u*3);  // shine and fuse
+  if(k>=1&&Math.floor(B.t*6)%2===0){ctx.fillStyle='#ffd166';ctx.fillRect(Math.round(cx+R*.3-u),Math.round(cy-R-u*4),u*3,u*2)}}  // the fuse spark (slow blink)
+// Oren's summon, the cold wind off the sea (Jamil): WIND_N random gems are blown off the board sideways, and it hurts you
+let wind=null;
+function runWind(){Stat.act('foe','summon: cold wind');state='lackey';say('lackey',true);Sfx.hiss();buzz([30,30,30,30,60]);
+  pop('<span style="color:#b0d0f8">A cold wind off the sea</span>','foe');const ks=grid.flat().filter(g=>g&&g.t<SP);
+  for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
+  wind={t:0,g:ks.slice(0,WIND_N).map((g,i)=>({g,d:.15+i*.07})),hurt:false}}
+function windTick(dt){const W=wind;W.t+=dt;for(const o of W.g){const k=W.t-o.d;if(k>0&&!o.g.pop){o.g.jx=k*k*14;o.g.jy=-k*1.2;if(o.g.jx>N){o.g.pop=true;o.g.burst=true;o.g.jx=0;o.g.jy=0}}}
+  if(!W.hurt&&W.t>.6){W.hurt=true;hurtMe(foe.windDmg||WIND_DMG,'Cold wind');flash($('vbMe'),'hurt')}
+  if(W.g.every(o=>o.g.pop)&&W.t>1.4){wind=null;popExtra=0;state='popping';popT=0}}
+function drawWind(){const W=wind,u=Math.max(2,Math.round(cell/16));ctx.fillStyle='rgba(220,236,255,.85)';
+  for(let i=0;i<14;i++){const y=((i*37)%N+.3)*cell,x=((W.t*2.4+i*.37)%1.4-.2)*size;ctx.fillRect(Math.round(x),Math.round(y),Math.round(cell*1.2),u)}}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
   Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
@@ -572,7 +599,7 @@ function rageTick(dt){
   let busy=false;
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.dying!==undefined){g.dying+=dt;busy=true;if(g.dying>=.15)grid[r][c]=null}}
   if(rq.i>=rq.list.length&&!busy&&rq.t>rq.list.length*.11+.45){
-    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(foe.rageCoins?COIN:GREEN,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(foe.rageCoins?COIN:foe.rageGem!==undefined?foe.rageGem:GREEN,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
     rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
@@ -732,7 +759,7 @@ function fill(){
    Then the board drops in like a slab of stone: it falls, slams down (shake, dust, a deep thud) and the gems rain in. */
 let pre=null;
 function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
-const EXPECT={Morwen:'the witch in the ruined chapel',Oren:'the Captain at the garrison',Dask:'the warlord',Varro:'the highwayman on the marsh road'};
+const EXPECT={Morwen:'the witch in the ruined chapel',Oren:'the captain in the smugglers\' cove',Dask:'the warlord',Varro:'the highwayman on the marsh road'};
 function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=foe.lines.prelude.map(t=>fourthText(t.replace('{next}',nx&&EXPECT[nx.key]||'someone else'))),i=pre.i,last=i===L.length-1,summon=i===1;
   const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
@@ -760,7 +787,7 @@ function battle(opt){
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -1200,12 +1227,14 @@ function frame(now){
   else if(state==='lackey'&&knives)knivesTick(dt);
   else if(state==='lackey'&&stillT)stillTick(dt);
   else if(state==='bind'&&bind)bindTick(dt);
+  else if(state==='spell'&&bomb)bombTick(dt);
+  else if(state==='lackey'&&wind)windTick(dt);
   else if(state==='sling'&&proj)slingTick(dt);
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
   shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0));requestAnimationFrame(frame);
@@ -1302,7 +1331,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
-  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();if(mirrorTurn)drawMirror();if(bind)drawBind();
+  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();
   for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';

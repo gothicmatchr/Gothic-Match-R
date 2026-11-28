@@ -240,8 +240,8 @@ const FACES={Varro:{o:[74,29],
     for(let x=13;x<=18;x++)P(x,30,f(0));P(19,29,f(0));                                           // a slow, dark smile
     for(let x=12;x<=19;x++)P(x,31,K);P(20,30,K);
     for(let x=13;x<=18;x++)P(x,32,f(1));P(14,32,f(3));for(let x=14;x<=17;x++)P(x,33,k(4))}}}
-// Captain Oren: a weathered veteran. Steady grey-blue eyes under heavy grey brows, crow's feet, a once-broken nose,
-// grey stubble on a square jaw, and an old scar cut down through the right brow and cheek.
+// Captain Oren, pirate of the Black Gull: hard grey-blue eyes, crow's feet, a once-broken nose, a long black beard and
+// heavy moustache, and an old scar cut down through the right brow and cheek.
 // fn: stern and level, ff: alarmed, mouth open mid-shout ("Hold the line!"), fa: teeth gritted, brows driven down.
 FACES.Oren={o:[74,29],
   base(P,S){const k=i=>C_('skin',i),gr=i=>C_('silver',i);
@@ -253,10 +253,9 @@ FACES.Oren={o:[74,29],
     for(let x=12;x<=18;x++)P(x,29,x===12||x===18?k(2):k(4));P(13,30,k(2));P(17,30,k(2));for(let x=14;x<=16;x++)P(x,30,k(3));
     for(let y=25;y<=31;y++){P(25,y,k(2));P(26,y,k(2))}                                            // hard cheek planes
     for(let y=24;y<=29;y++)P(6,y,k(5));
-    for(let y=30;y<=46;y++)for(let x=3;x<=28;x++){                                                 // grey stubble, only on skin:
-      const edge=x<7||x>24||y>40,dot=edge?(x+y)%3===0:(x+2*y)%6===0;if(y<33&&(x>9&&x<22))continue;   // sparse on the cheeks,
-      if(dot&&!(y>=33&&y<=36&&x>=11&&x<=20))S(x,y,x>20||y>41?C_('bone',0):k(3))}                     // a little denser on the jaw
-    for(let x=11;x<=20;x++)if(x%2)S(x,32,k(3));                                                    // stubbled upper lip
+    const bd=i=>C_('obsidian',i);for(let y=29;y<=54;y++){const w=y<38?13:Math.max(3,13-(y-38)*.62);for(let x=0;x<=31;x++){const dx=Math.abs(x+.5-16);  // a long black beard (Jamil), tapering to a point
+      if(dx>w)continue;if(y<33&&dx<6)continue;if(y>=33&&y<=35&&dx<5)continue;S(x,y,(x*3+y*5)%11===0?bd(3):(x+y)%4===0?bd(2):x>18?bd(0):bd(1))}}
+    for(let x=10;x<=21;x++)S(x,32,bd(1));S(9,33,bd(1));S(22,33,bd(1));                                // a heavy moustache
     // the scar: a pale seam with a dark edge, from the brow down across the cheek
     for(let y=12;y<=27;y++){const x=Math.round(24+(y-12)*.22);P(x,y,k(6));P(x+1,y,k(2))}},
   fn(P){const gr=i=>C_('silver',i),k=i=>C_('skin',i),e=C_('midnight',3);
