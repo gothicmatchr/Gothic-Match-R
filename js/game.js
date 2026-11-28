@@ -277,9 +277,9 @@ function afterTurn(){rageHeal=false;
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;Stat.turn('you');if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state==='enemyWait')enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
   renderFoe();
-  if(!hasMove()){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
+  if(!hasMove(frozen)){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
-    let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);state='falling'}
+    let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove(frozen))&&tries<400);state='falling'}
 }
 function enemyMove(){wardAtTurn=ward;crossDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
@@ -421,7 +421,7 @@ function drawKnives(){const K=knives,px=N/2*cell,py=cell*2.3,u=Math.max(2,Math.r
     ctx.fillStyle='#0a080c';ctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*4);ctx.fillStyle='#cdb4ec';ctx.fillRect(Math.round(x-u),Math.round(y-u),u*4,u*2);ctx.fillStyle='#5e3a8a';ctx.fillRect(Math.round(x+u*3),Math.round(y-u),u*2,u*2)}}
 // Aisling's eldritch freeze: "Be still." One gem kind (never diamonds) can't be picked up this turn; frosted violet on the board.
 let frozen=-1;
-function eldritchFreeze(){const kinds=[1,2,3,4,5].filter(t=>grid.some(row=>row.some(g=>g&&g.t===t)));if(!kinds.length)return;frozen=kinds[Math.floor(Math.random()*kinds.length)];
+function eldritchFreeze(){const kinds=[1,2,3,4,5].filter(t=>grid.some(row=>row.some(g=>g&&g.t===t))&&hasMove(t));if(!kinds.length)return;frozen=kinds[Math.floor(Math.random()*kinds.length)];  // never a kind that would leave you no move
   Stat.note('freeze: '+GEMS[frozen].n);sayText(foe.lines.freeze?foe.lines.freeze[Math.floor(Math.random()*foe.lines.freeze.length)]:'Be still.');Sfx.drain();buzz([20,30,20]);
   pop('<span style="color:#c89aff">Be still</span><small>'+GEMS[frozen].n+' gems won\'t move for you this turn</small>','foe');boardDirty=true}
 function drawFrozen(){const u=Math.max(1,Math.round(cell/30));for(const row of grid)for(const g of row){if(!g||g.t!==frozen||g.pop)continue;const X=Math.round(g.x*cell),Y=Math.round(g.y*cell);
@@ -650,10 +650,10 @@ function span(line,o,axis){return[0,N-1]}  // force gems no longer block: other 
 const lineOf=(T,axis,i)=>axis==='h'?T[i]:T.map(r=>r[i]);
 function setLine(T,axis,i,arr){if(axis==='h')T[i]=arr;else arr.forEach((v,r)=>T[r][i]=v)}
 function slide(arr,o,t){const a=arr.slice(),[g]=a.splice(o,1);a.splice(t,0,g);return a}
-function hasMove(){
+function hasMove(skip=-1){  // skip: a gem kind you can't pick up (Aisling's freeze)
   const T0=types();if(T0.some(r=>r.includes(SP)||r.includes(SL)))return true;
   for(const axis of['h','v'])for(let i=0;i<N;i++)for(let o=0;o<N;o++)for(let t=0;t<N;t++){
-    if(t===o)continue;const T=T0.map(r=>r.slice());setLine(T,axis,i,slide(lineOf(T,axis,i),o,t));
+    if(t===o||lineOf(T0,axis,i)[o]===skip)continue;const T=T0.map(r=>r.slice());setLine(T,axis,i,slide(lineOf(T,axis,i),o,t));
     if(matchesIn(T,'p').hit.size)return true;
   }
   return false;
