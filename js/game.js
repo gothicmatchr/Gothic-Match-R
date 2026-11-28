@@ -229,9 +229,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
 function afterTurn(){
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
-  if(hp<=0){const p=piece();if(p===0)return lose();
-    armDur[p-1]=foe.arm[p-1][2];hp=MAXHP;renderMe();renderFoe();shake();buzz(150);say('fall',true);
-    pop('<span style="color:#ff4d5e">You fall!</span><small>'+foe.key+' straps the '+PIECES[p-1].toLowerCase()+' armour back on. Your HP is restored.</small>','foe')}
+  if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
   if(spellQ){spellQ=false;return eldritch()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
   if(rageQueued){rageQueued=false;return startRage()}
@@ -341,18 +339,17 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
 /* Morwen's familiar: Vesper slides in, hisses, pounces at your HP bar and carries your life back to her as violet wisps.
    Steals foe.steal HP (the ward blocks it; counts toward the per-turn cap) and heals Morwen by what was taken. */
 let wisps=[],famT=null;
-function runFamiliar(){state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='cat'){L.innerHTML='';L.appendChild(catArt());L.dataset.who='cat'}
-  L.classList.remove('on','shoot','pounce');void L.offsetWidth;L.classList.add('on');Sfx.hiss();
-  pop('<span style="color:#c89aff">'+foe.key+' summons Vesper!</span>','foe');
-  famT=setTimeout(()=>{if(state!=='lackey')return;sayL(Math.random()<.5?'Mrrrow.':'Hsssss!');flash(L,'pounce');buzz(30);
-    famT=setTimeout(()=>{if(state!=='lackey')return;
-      if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s claws find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return endFamiliar(400)}
-      const d=Math.max(0,Math.min(foe.steal,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);
+function runFamiliar(){state='lackey';say('lackey',true);Sfx.caw();
+  pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
+  Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
+      if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s talons find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
+      const d=Math.max(0,Math.min(foe.steal,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
       const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?8:16;
-      for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120});
-      famT=setTimeout(()=>{if(state!=='lackey')return;const h=Math.min(d,foe.hp-foeHp);foeHp+=h;renderFoe();
-        if(h)pop('<span style="color:#c89aff">Morwen drinks your life +'+h+'</span>','foe');endFamiliar(500)},800)},450)},1300)}
+      for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120})},
+    ()=>{if(state!=='lackey')return;const h=Math.min(famD,foe.hp-foeHp);famD=0;foeHp+=h;renderFoe();
+      if(h)pop('<span style="color:#c89aff">Morwen drinks your life +'+h+'</span>','foe');endFamiliar(300)})}
+let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function startRage(){
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">RAGE!</span><small>'+foe.name+' tears up the board</small>','foe');buzz(150);shake();
@@ -473,7 +470,7 @@ function preludePage(){const L=foe.lines.prelude,i=pre.i,last=i===L.length-1,sum
   const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
-  if(who){const c=foe.lackey?archerArt():catArt();c.className='pre-art';$('over').querySelector('.art').prepend(c)}
+  if(who){const c=foe.lackey?archerArt():Crow.frame('caw');c.className='pre-art'+(foe.lackey?'':' crowart');$('over').querySelector('.art').prepend(c);if(!foe.lackey){Crow.fluster();Sfx.caw()}}
   $('pwBar').parentNode.classList.toggle('warn',summon);
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
@@ -494,6 +491,7 @@ window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);
 function battle(opt){
   battleTrack=FOES[fi].theme!==undefined?FOES[fi].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[fi].lines&&FOES[fi].lines.prelude))Music.setTrack(battleTrack);
+  if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;qDmg=0;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
@@ -669,7 +667,7 @@ function pixels(x,y,cols,n,sp){
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(1.5+Math.random()*5)*sp;
     capPush(parts,{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2*sp,life:.6+Math.random()*.6,s:.07+Math.random()*.09,col:cols[Math.floor(Math.random()*cols.length)]})}
 }
-function flinch(){if(Math.random()<.6)say('flinch');const f=$('foe');if(f.classList.contains('down'))return;f.classList.remove('flinch');void f.offsetWidth;f.classList.add('flinch');clearTimeout(flT);flT=setTimeout(()=>f.classList.remove('flinch'),1300)}
+function flinch(){if(Math.random()<.6)say('flinch');Crow.fluster();const f=$('foe');if(f.classList.contains('down'))return;f.classList.remove('flinch');void f.offsetWidth;f.classList.add('flinch');clearTimeout(flT);flT=setTimeout(()=>f.classList.remove('flinch'),1300)}
 /* ---------- slingshot ---------- */
 const fx=document.getElementById('fx'),fctx=fx.getContext('2d');let proj=null,fxp=[],rings=[],fxDrawn=true;
 function sizeFx(){const d=Math.min(window.devicePixelRatio||1,FX_DPR());fxDrawn=true;fx.width=innerWidth*d;fx.height=innerHeight*d;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';fctx.setTransform(d,0,0,d,0,0)}
@@ -848,7 +846,7 @@ function targets(){
 let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
-  idleTaunt(now);const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
+  idleTaunt(now);Crow.tick(dt);{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
   const holdGems=state==='intro'||state==='introDrop';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const g=grid[r][c];if(!g||holdGems)continue;const[tx,ty]=tg[r][c];

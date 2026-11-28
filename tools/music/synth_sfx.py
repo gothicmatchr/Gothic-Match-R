@@ -212,3 +212,16 @@ finish('spill', organ(hz('A4'), .04, FLUTE, a=.008, r=.04, chiff=.4, celeste=0),
 # BOOM: big matches and cascades: a low rumble, a deep thud and rock debris falling.
 finish('boom', mix((thump(90, 35, .5), 0, .55), (lp(noise(.6), 260) * env(T(.6), .01, .6), 0, .35), (grit(.45, 30, 550, 1700), .03, .9),
                    (modal(420, STONE, .5), 0, .7), (modal(260, STONE, .5), 0, .4)), tail=.8, air=2400)
+
+
+# CAW: Vesper the crow. A rough, nasal "kraa": a buzzy sawtooth sliding down, roughened at ~60 Hz, shaped by three
+# formant bands, with breath noise; two calls, the second lower and shorter.
+def kraa(f0, d):
+    t = T(d); f = f0 * (1 - .18 * t / d) * (1 + .03 * np.sin(2 * np.pi * 7 * t))
+    ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1
+    rough = 1 + .55 * np.sign(np.sin(2 * np.pi * 61 * t))
+    src = saw * rough + .35 * noise(d)
+    v = band(src, 750, 1050) * 1.0 + band(src, 1400, 1800) * .8 + band(src, 2300, 2900) * .45
+    return v * np.minimum(1, t / .012) * np.exp(-2.2 * t / d) * np.minimum(1, (d - t) / .03)
+finish('caw', mix((kraa(430, .24), 0, 1), (kraa(390, .18), .3, .8)), tail=.5, air=4200, wet=.25)
+

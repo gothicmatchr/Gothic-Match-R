@@ -19,7 +19,7 @@ const ENEMY_LINES={
   armour:["My wards crack... how quaint.","Thou breakest silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Thy sting is sweeter than I had hoped."],
   attack:["Bleed for the moon, little moth.","Hush now. Let the dark do its work."],heal:["The night mends what thou tearest.","Blood returns to me, as all things must."],
   rage:["Enough games. Let this hall drink thee whole!","I shall unmake thee, thread by thread!"],low:["The stars... dim. How unexpected.","No... the prophecy spake not of this."],
-  lackey:["Vesper, my sweet... feed.","Go on, kitten. Take a little of their warmth.","Fetch me their heartbeat, Vesper."],
+  lackey:["Vesper, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Vesper."],
   flinch:["What light is this? Away!"],fall:["Rise, if thou canst. I do so love a second act."]},
  Oren:{intro:["By oath I hold this gate. By oath I shall cut thee down.","Turn back. I have buried enough of thy kind."],
   armour:["Steel fails. Duty does not.","A fine strike. It changes nothing."],hurt:["I have bled on worse fields than this.","Pain is an old comrade."],
