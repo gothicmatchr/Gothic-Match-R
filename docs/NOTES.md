@@ -395,7 +395,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Face `FACES.Isolde` (Morwen's head shape, scar, auburn hair). Lorcan went north, came back for her.
 - **Mirelle** (fight 10, last before August's finale; Jamil described her, name is Claude's placeholder): a temptress of the
   occult who tries to win the Envoy to the occult's view (the Church burned her mother; Heaven never asked what the Envoy
-  wanted). Silk and cloth armour only (low durability), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
+  wanted). Flowing white robes, honey-gold hair with a crimson ribbon (Jamil: she looked too like Morwen); silk and cloth armour
+  only (low durability), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up
   that turn, frosted violet (`frozen`, `drawFrozen`). Kept tasteful for the age rating (bare arms, fitted silk, nothing
