@@ -67,6 +67,7 @@ const BIG_HIT=18;
 const ENEMY_PAUSE=1.2;
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const STASH_ARM=.5;
+const JACK_STABS=3,JACK_LINES=['For thee, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times
 const VOLLEY_N=8,VOLLEY_FALL=.32;  // Dask's arrow barrage: arrows onto the board, seconds each takes to fall  // Jack's hidden breastplate comes back at half strength  // seconds between the end of your move and the enemy's turn
 // Idle taunts: seconds of no input on your turn before the enemy may taunt (min, random extra).
 const IDLE_TAUNT=[14,10];

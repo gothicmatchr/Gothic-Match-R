@@ -75,7 +75,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
     fctx.restore()}}
 function renderFoe(){
-  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt?'Summon':'Power';
+  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley?'Summon':'Power';
   {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
@@ -201,7 +201,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
-    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.key+' strikes!');if(!foe.powerAll)power+=reds}
+    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if(foe.eblade&&!w0)hurtMe(dm,'Eldritch edge');if(!foe.powerAll)power+=reds}
     renderFoe();return}
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
     let g2=0,r2=0;for(const g of gs){if(g.t===GREEN)g2++;else if(g.t===RED)r2++}
@@ -266,7 +266,7 @@ function afterTurn(){rageHeal=false;
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
-  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return runJack();if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——');Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;Stat.turn('you');if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state==='enemyWait')enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
@@ -387,6 +387,17 @@ function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=
     ctx.fillStyle='#7a5634';ctx.fillRect(x-u/2,y-L,u,L);                                                // shaft
     ctx.fillStyle='#e8e0d0';ctx.fillRect(x-u*2,y-L,u,u*3);ctx.fillRect(x+u,y-L,u,u*3);                  // fletching
     ctx.fillStyle='#eceef2';ctx.fillRect(x-u,y,u*2,u*2);ctx.fillRect(x-u/2,y+u*2,u,u)}}                 // head
+// Isolde's summon: Jack Lorcan slides in beside her and stabs you, again and again (JACK_STABS blows of foe.stab; a ward stops one)
+function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',true);
+  const L=$('lackey');if(L.dataset.who!=='jack'){L.innerHTML='';L.appendChild(jackArt());L.dataset.who='jack'}
+  L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');
+  pop('<span style="color:#c8a070">'+foe.key+' calls Jack!</span><small>He goes at you with a dagger</small>','foe');
+  setTimeout(()=>{if(state==='lackey')sayL(JACK_LINES[Math.floor(Math.random()*JACK_LINES.length)])},700);
+  let n=0;const stab=()=>{if(state!=='lackey')return;L.classList.remove('pounce');void L.offsetWidth;L.classList.add('pounce');
+    setTimeout(()=>{if(state!=='lackey')return;hurtMe(foe.stab||7,'Jack stabs!');Sfx.hit(n===JACK_STABS-1);shake();buzz([30,20,60]);
+      const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width*(.3+.4*Math.random()),r.top+r.height/2,['#ffffff','#c9d0d8'],10,r.width*.04);
+      if(++n<JACK_STABS)setTimeout(stab,320);else setTimeout(()=>{L.classList.remove('on','pounce');if(state==='lackey'){state='idle';afterTurn()}},650)},230)};
+  setTimeout(stab,1400)}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
   Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
@@ -629,10 +640,10 @@ let pre=null;
 function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
 const EXPECT={Morwen:'the witch in the ruined chapel',Oren:'the Captain at the garrison',Dask:'the warlord',Varro:'the highwayman on the marsh road'};
 function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=foe.lines.prelude.map(t=>t.replace('{next}',nx&&EXPECT[nx.key]||'someone else')),i=pre.i,last=i===L.length-1,summon=i===1;
-  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':'';
+  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
-  if(who){const c=foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?'':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster();Sfx.caw()}}
+  if(who){const c=foe.jackSummon?jackArt():foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?'':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster();Sfx.caw()}}
   $('pwBar').parentNode.classList.toggle('warn',summon);
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);

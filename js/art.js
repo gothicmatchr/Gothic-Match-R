@@ -119,7 +119,7 @@ function layers(e){
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
         {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1}]}
     if(e.mail){let R='';for(let y=14,r=0;y<172;y+=3.6,r++)for(let x=24+(r&1)*2;x<178;x+=4)R+=`M${x} ${y}q2 2.6 4 0`;  // chain mail: rows of interlocked rings over every plate
-      const mc=mix(A,'#000000',.55);arm.forEach((p,i)=>{if(p)arm[i]=p.flatMap(it=>it.f===A||it.f===Ad?[it,{d:R,s:mc,w:1.1,clip:it.d,m:it.m}]:[it])})}
+      const mc=mix(A,'#000000',.55);arm.forEach((p,i)=>{if(p&&(!Array.isArray(e.mail)||e.mail.includes(i)))arm[i]=p.flatMap(it=>it.f===A||it.f===Ad?[it,{d:R,s:mc,w:1.1,clip:it.d,m:it.m}]:[it])})}
     if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
     const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
     const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
@@ -261,7 +261,7 @@ function layers(e){
       {d:'M146 112Q150 120 150 132',s:skL,w:1.2},{d:'M143 128Q145 138 147 147',s:skS,w:1.2},{d:'M150 147Q156 150 162 147',s:skD,w:1}],
     rF:[{d:'M148 144Q157 139 166 145L165 160L150 160Z',f:sk},{d:'M160 144Q166 147 165 160L160 160Z',f:skS},...bracer(148.5),...fist(157.5),
       ...(e.unarmed?[]:e.dagger?dagger:e.shamshir?shamshir:e.pick?pick:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
-      {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:steel},{d:'M157.5 199V231',s:'#7d8792',w:1.4},{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
+      {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:e.eblade?'#b8a8e0':steel},{d:'M157.5 199V231',s:e.eblade?'#7a4ac0':'#7d8792',w:1.4},...(e.eblade?[{d:'M155.5 205L157.5 211L159.5 205M155.5 216L157.5 222L159.5 216',s:'#e8dcff',w:.8}]:[]),{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
     lU:[{d:'M61 101Q42 100 36 122L36 147Q43 153 51 150L55 146L60 126Z',f:sk},{d:'M43 110Q36 120 36 132L36 147L41 148Q39 128 43 110Z',f:skL},
       {d:'M57 128Q55 138 53 147',s:skS,w:1.2},{d:'M50 147Q44 150 38 147',s:skD,w:1}],
     lF:[{d:'M52 144Q43 139 34 145L35 160L50 160Z',f:sk},{d:'M40 144Q34 147 35 160L40 160Z',f:skL},...bracer(34.5),...fist(42.5)]};
@@ -399,5 +399,20 @@ function archerArt(){
     {d:'M98 30Q112 70 98 110',s:bow,w:3},{d:'M98 30Q110 70 98 110',s:mix(bow,'#ffffff',.25),w:1},{d:'M98 30L84 70L98 110',s:str,w:.8},
     {d:'M84 70L110 70',s:'#6a4a2a',w:1.3},{d:'M110 67L116 70L110 73Z',f:'#c9d0d8'},{d:'M84 67L80 66M84 73L80 74',s:'#c84a2a',w:1.5},
     {d:'M38 56L50 74',s:'#3a2414',w:4},{d:'M36 52L40 58M38 50L43 56',s:'#c84a2a',w:1.5}];
+  return raster(it,true,{w:130,h:130,ox:-200,oy:0});
+}
+
+// Jack Lorcan as Isolde's summon: a bust in steel over dark leather, crop hair and stubble, a dagger raised to stab
+function jackArt(){
+  const sk='#c8a088',skS=mix(sk,'#5a3050',.25),hr='#4a3a2a',st='#6a707c',stD=mix(st,'#000000',.4),stL=mix(st,'#ffffff',.25),lt='#2a2420',stb=mix(sk,'#4a3a2a',.45);
+  const it=[{d:'M40 120Q40 96 46 86L74 86Q80 96 80 120Z',f:lt},
+    {d:'M44 64Q40 76 42 92L48 92L50 66Z',f:lt},
+    {d:'M46 60Q60 54 74 60L76 92Q60 98 44 92Z',f:st},{d:'M60 58L60 94',s:stD,w:1.2},{d:'M50 64Q60 60 70 64',s:stL,w:1},{d:'M46 80H76',s:stD,w:2},{d:Rc(57,78,6,4),f:'#8a7a5a'},
+    {d:Rc(54,50,12,10),f:sk},{d:E(60,42,9,11),f:sk},{d:'M64 34Q69 40 69 46Q68 52 64 54Q66 44 64 34Z',f:skS},
+    {d:'M53 46Q60 56 67 46L66 51Q60 57 54 51Z',f:stb},
+    {d:'M51 40Q50 29 60 28Q70 29 69 40Q66 33 60 33Q54 33 51 40Z',f:hr},
+    {d:'M54 38L58 39.4M66 38L62 39.4',s:'#2a1a10',w:1.2},{d:Rc(55,41,3,1.6),f:'#2a1a10'},{d:Rc(62,41,3,1.6),f:'#2a1a10'},{d:'M56 49H64',s:'#6a3a2a',w:1.1},
+    {d:'M72 62L80 60L94 44L88 39Z',f:lt},{d:E(91,39,5,4.5),f:sk},{d:Rc(86.5,33.5,9,2.4),f:'#8a7a5a'},
+    {d:'M89.4 33.5L92.6 33.5L91 15Z',f:'#c9d0d8'},{d:'M91 32V18',s:'#ffffff',w:.7}];
   return raster(it,true,{w:130,h:130,ox:-200,oy:0});
 }

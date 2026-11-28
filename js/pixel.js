@@ -371,6 +371,32 @@ FACES.Dask={o:[74,29],
     for(let x=11;x<=20;x++)P(x,34,k(1))}};
 // Jack Lorcan: Poor Jack's face without the act: no bruise, no hollows or grime, a straight nose, neat stubble, a level
 // confident look and a faint smile. ff: brows down, teeth set; fa: eyes narrowed, mouth a hard line.
+// Isolde: an occult enforcer, Jack's partner. Same soft-jawed head as Morwen's, warmer weathered skin, cool grey-green
+// eyes with a short sharp lash, dark auburn hair swept back with loose strands, and a thin pale scar across the left
+// cheek. fn: cool and level, lips pressed; ff: snarling, teeth bared; fa: eyes narrowed, a fierce half-smile.
+{const k=i=>C_('skin',i),f=i=>C_('flush',i),g=i=>C_('verdigris',i),W=i=>C_('bone',i),K=C_('obsidian',0),hb=i=>[C_('obsidian',1),C_('oxblood',1),C_('oxblood',3)][i];
+ const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,L=o.lash??19,rows=o.rows??2;
+   for(let x=7;x<=12;x++)P(X(x),L,K);P(X(6),L,K);                                                // a short, sharp lash line
+   for(let j=1;j<=rows;j++){const y=L+j;P(X(8),y,W(2));P(X(12),y,W(2));P(X(9),y,g(2));P(X(10),y,j===1?K:g(1));P(X(11),y,g(3))}
+   P(s>0?9:20,L+1,W(3));for(let x=8;x<=12;x++)P(X(x),L+rows+1,k(3))};
+ const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,hb(0)))};
+ FACES.Isolde={o:[74,29],
+  base(P,S){const hw=y=>y<23?12.6:y<25.9?12.9-(y-23)*.41:y<32.4?11.7-(y-25.9)*.65:7.5*Math.sqrt(Math.max(0,1-((y-32.4)/3.6)**2));
+    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y)||.1,u=dx/h;
+      if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?1:2));continue}
+      let t=4;if(u>.5)t=3;if(u>.82)t=2;if(y<=8)t=3;S(x,y,k(t))}
+    for(let x=21;x<=25;x++)S(x,25,k(2));                                                         // a hard cheekbone shadow
+    P(14,24,k(5));for(let y=21;y<=26;y++)P(17,y,k(3));P(14,27,k(3));P(15,27,k(4));P(16,27,k(4));P(14,28,k(2));P(17,28,k(2));P(15,29,k(5));  // a straight nose
+    for(let i=0;i<6;i++)P(5+i,22+Math.round(i*.6),k(5));                                         // a thin pale scar across the left cheek
+    for(let y=8;y<=30;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,hb(0));P(e-1,y,hb(1));if(y>=14&&y<=28&&y%3===0)P(e-2,y,hb(2))}  // loose strands
+    for(let y=8;y<=22;y++){const e=Math.round(16-hw(y)+.6+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%4?hb(1):hb(2))}
+    for(let x=3;x<=28;x++){const c=Math.abs(x+.5-16),e=Math.round(8+c*.16);for(let y=4;y<=e;y++)P(x,y,(x+y)%5===0?hb(2):y===e?hb(0):hb(1));S(x,e+1,k(2))}},  // hair swept back
+  fn(P){for(const s of[1,-1]){brow(P,s,[[7,16],[8,16],[9,16],[10,16],[11,16],[12,17]]);eye(P,s)}
+    for(let x=13;x<=18;x++)P(x,31,f(0));for(let x=13;x<=18;x++)P(x,32,f(2));P(14,32,f(3))},     // lips pressed
+  ff(P){for(const s of[1,-1]){brow(P,s,[[7,15],[8,15],[9,16],[10,16],[11,17],[12,18]]);eye(P,s,{rows:1})}
+    for(let x=12;x<=19;x++)P(x,30,f(0));for(let x=12;x<=19;x++)P(x,31,x%2?W(3):W(2));for(let x=12;x<=19;x++)P(x,32,f(0))},  // a snarl
+  fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
+    for(let x=13;x<=18;x++)P(x,31,K);P(19,30,K);P(20,29,K);for(let x=13;x<=18;x++)P(x,32,f(1))}}}  // a fierce half-smile
 FACES.Lorcan={o:[74,29],
   base(P,S){const k=i=>C_('skin',i),br=i=>C_('leather',i);
     for(let x=6;x<=13;x++)P(x,18,k(2));for(let x=18;x<=25;x++)P(x,18,k(1));                      // eye sockets
