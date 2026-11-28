@@ -5,3 +5,10 @@ _site/
 .DS_Store
 tools/music/sfx_wav/
 tools/music/build/
+node_modules/
+android/
+ios/
+www/
+dist/
+build/
+*.map
