@@ -367,6 +367,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
   old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
   Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
+- **Why the Envoy was sent / the beasts** (Jamil): heaven arranged it; Vane only thinks he chose you (letters of praise no one
+  remembers writing, arriving the morning after his agent went quiet). The twist: you knew August's plan all along and were
+  sent by God to stop him; the finale reveals it (sad ending: August only wanted free will, and you end him gladly). The
+  carters' "beasts" are real hounds of the pit from the salt marsh where the cult prays (Dask tells, Aisling confirms).
 - **The Envoy's secret** (Jamil): the Envoy is a **lieutenant of heaven**, hence the unnatural strength and the one
   revival per journey. Ancient; over the eras has done terrible things to mankind in the Church's name ("the fire": a
   city burned on orders, long ago). **August is a general of heaven** and worse still. Reveal slowly: early foes only
