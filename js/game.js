@@ -567,9 +567,9 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
     setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)},900)}
 /* ---------- active relics (js/progress.js RELICS with act) ----------
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
-   Steward's Bell, Transmuting Salt, Shuffle Stone: once per fight. Free actions. */
+   Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Ironskin Charm halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
+const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, you rise again from death.')+'</small>');return}
       const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
@@ -587,13 +587,14 @@ function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||pha
     hint={...m,life:6};lanternCd=r.act.cd;Sfx.forge();boardDirty=true}
   else{if(!relicUses[id]){nudge(el);Sfx.clunk();return}
     if(id==='steward'){const h=Math.min(25,MAXHP-hp);hp+=h;turns+=1;renderMe();renderFoe();flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);flash($('turns'),'bump');Sfx.bucket();
-      pop('<span style="color:#e8d08a">Your steward arrives</span><small>Binds '+h+' HP of wounds · the enemy waits a turn</small>')}
+      pop('<span style="color:#e8d08a">Medicine chest</span><small>You bind '+h+' HP of wounds · the enemy waits a turn</small>')}
     else if(id==='salt'){const cells=[];for(let r2=0;r2<N;r2++)for(let c=0;c<N;c++)if(grid[r2][c]&&grid[r2][c].t===RED)cells.push([r2,c]);if(!cells.length){nudge(el);Sfx.clunk();return}
       for(const[r2,c]of cells){const ok=[1,2,3,4,5].sort(()=>Math.random()-.5).find(t=>{grid[r2][c].t=t;return!matchesIn(types(),'all').hit.size})??1;grid[r2][c].t=ok;pixels(c+.5,r2+.5,['#eceef2','#c4cad2','#ffffff'],8,.7)}
       boardDirty=true;Sfx.gold(true,2);pop('<span style="color:#c4cad2">Transmuting Salt</span><small>'+cells.length+' diamonds turn to other gems</small>')}
+    else if(id==='salts'){if(!poison&&hp>=MAXHP){nudge(el);Sfx.clunk();return}poison=0;hp=Math.min(MAXHP,hp+30);flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);Sfx.match(4);pop('<span style="color:#f08ab0">Smelling salts</span><small>Your head clears</small>')}
     else if(id==='shuffle'){const slots=[];for(let r2=0;r2<N;r2++)for(let c=0;c<N;c++)if(grid[r2][c].t<SP)slots.push([r2,c]);const pool=slots.map(([r2,c])=>grid[r2][c].t);let tries=0;
       do{pool.sort(()=>Math.random()-.5);slots.forEach(([r2,c],k)=>grid[r2][c].t=pool[k]);if(++tries>60)slots.forEach(([r2,c])=>grid[r2][c].t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);
-      for(const[r2,c]of slots){grid[r2][c].jv=-1.5;pixels(c+.5,r2+.5,['#c24a44','#e07a60'],2,.5)}boardDirty=true;shake();Sfx.boom(1);pop('<span style="color:#e07a60">Shuffle Stone</span><small>The board is shaken up anew</small>')}
+      for(const[r2,c]of slots){grid[r2][c].jv=-1.5;pixels(c+.5,r2+.5,['#c24a44','#e07a60'],2,.5)}boardDirty=true;shake();Sfx.boom(1);pop('<span style="color:#e07a60">Powder Horn</span><small>The board is blasted up anew</small>')}
     relicUses[id]--}
   renderRelics();buzz(20)}
 function runFamiliar(){Stat.act('foe','summon: Vesper');state='lackey';say('lackey',true);Sfx.caw();
@@ -659,7 +660,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
 function win(){
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits and the relic
-    Prog.beat(foe.key);if(sound&&m&&!Prog.p.owned.includes(m))extra.push({fx:{relic:m}});
+    Prog.beat(foe.key);if(sound&&m&&!Prog.p.owned.includes(m)){if(KEEP_LINE[foe.key])extra.push({s:'npc',t:KEEP_LINE[foe.key]});extra.push({fx:{relic:m}})}
     if(fi===FOES.length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
@@ -675,7 +676,7 @@ function win(){
 function lose(){
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();
   if(!Prog.run.revived)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p><p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
-  else overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p><p class="q">Your journey ends. Gold, satchel, relics and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`);
+  else overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p><p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`);
 }
 $('over').addEventListener('click',e=>{
   if(state==='intro'){preludeTap();return}
@@ -710,7 +711,7 @@ function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
 // the Pale Pedlar (unlocked in the story): rarer wares, after a victory only
 function pedlar(){let rows='';if(!Prog.p.owned.includes('salt')){const R=RELICS.salt,can=money>=R.price;
-    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (relic)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="salt" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL;
+    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="salt" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL;
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}
@@ -813,7 +814,9 @@ function battle(opt){summonN=0;
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   Stat.begin(opt&&opt.retry);
-  if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.8));Stat.edge('Rusting Oil: armour 80%')}  // Rusting Oil
+  if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.8));Stat.edge('Vitriol: armour 80%')}
+  if(Prog.on('coif'))ward=1;
+  if(Prog.on('flask')){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap*.25}renderGauges()}
   relicUses={};for(const id of Prog.p.equipped){const a=RELICS[id].act;if(a)relicUses[id]=a.uses||0}lanternCd=0;hint=null;renderRelics();
   if(!(opt&&opt.retry))for(const b of Prog.takeNext()){
     if(b==='ward')ward=1;else if(b==='chalice'){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap*.5}renderGauges()}
@@ -931,7 +934,7 @@ function gobletBlast(){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){cons
 function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const all=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===t&&!g.pop&&g.dying===undefined)all.push(r*N+c)}
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
   const pick=all.slice(0,GOBLET_N);if(!pick.includes(r0*N+c0)&&pick.length===GOBLET_N&&all.includes(r0*N+c0))pick[GOBLET_N-1]=r0*N+c0;
-  let vx=0;if(Prog.ally('Varro')){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c],k=r*N+c;if(g&&g.t===RED&&!g.pop&&g.dying===undefined&&!pick.includes(k))ds.push(k)}  // Varro's pistols: 3 more Diamonds
+  let vx=0;if(Prog.on('pistols')){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c],k=r*N+c;if(g&&g.t===RED&&!g.pop&&g.dying===undefined&&!pick.includes(k))ds.push(k)}  // Varro's pistols: 3 more Diamonds
     for(let i=0;i<3&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
   clearLog();Sfx.bucket();floats.push({s:'×1.25!',x:c0+.5,y:r0-.2,life:1.4});
   pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Pistols shoot '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
@@ -1374,7 +1377,7 @@ function draw(){
     for(let i=0;i<n;i++){const a=-Math.PI/2+i*u/R;ctx.fillRect(Math.round((cx+Math.cos(a)*R)/u)*u-u,Math.round((cy+Math.sin(a)*R)/u)*u-u,u*2,u*2)}ctx.globalAlpha=1}
   if(top){const s=1.15;ctx.drawImage(sprites[top.t],top.x*cell-cell*(s-1)/2,top.y*cell-cell*(s-1)/2,cell*s,cell*s)}
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;const z=p.s*cell;ctx.fillRect(Math.round(p.x*cell-z/2),Math.round(p.y*cell-z/2),Math.round(z),Math.round(z))}ctx.globalAlpha=1;
-  if(hint&&hint.life>0){const H=hint,pl=.5+.5*Math.sin(performance.now()/160),cellAt=k=>H.axis==='h'?[k,H.i]:[H.i,k],[sx,sy]=cellAt(H.o),[tx,ty]=cellAt(H.t);  // Seer's Lantern
+  if(hint&&hint.life>0){const H=hint,pl=.5+.5*Math.sin(performance.now()/160),cellAt=k=>H.axis==='h'?[k,H.i]:[H.i,k],[sx,sy]=cellAt(H.o),[tx,ty]=cellAt(H.t);  // Dark Lantern
     ctx.save();ctx.globalAlpha=.55+.45*pl;ctx.strokeStyle='#fff2c4';ctx.lineWidth=Math.max(2,cell*.07);ctx.strokeRect(sx*cell+3,sy*cell+3,cell-6,cell-6);
     ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
     ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}

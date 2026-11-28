@@ -45,7 +45,7 @@ const STORY={
             {l:"Seen any beasts?",fx:{next:'foeHurt'},then:[{s:'npc',t:"Seen? Heard. Something howls down by the salt marsh. My crew won't ride that stretch after dark. Neither will I. Not that I'm afraid."},{s:'npc',t:"Andressa put an arrow in one of them last week. Whoever you meet next, they'll be limping."}]}]},
       {s:'npc',t:"Afore you go, friend. There's a hooded swordsman on the cliff road, walks like an old soldier. I saw him split a cart in two with a single cross-stroke. He cuts corner to corner. Keep clear of his lines."},{s:'npc',t:"You want answers? Up the cliff road there's a filthy chapel. A woman keeps it now. A witch, they say. She knows things nobody should."},
       {ask:[{l:"I'll find the chapel.",fx:{routeText:'You take the cliff road towards the chapel.'},then:[{s:'npc',t:"Mind the candles. And the crow. Especially the crow."}]},
-            {l:"I'll go to the cove first.",fx:{route:['Oren','Morwen'],routeText:'You climb down to the smugglers\' cove. The chapel can wait.'},then:[{s:'npc',t:"Bold! Foolish, but bold. The Captain there doesn't like visitors. Or anyone."}]}]},{s:'npc',t:"...Here. My pistols, the pair. Andressa says they pull left. Fire them at whatever you can't reach, and never come back for us."},{fx:{ally:'Varro'}}]},
+            {l:"I'll go to the cove first.",fx:{route:['Oren','Morwen'],routeText:'You climb down to the smugglers\' cove. The chapel can wait.'},then:[{s:'npc',t:"Bold! Foolish, but bold. The Captain there doesn't like visitors. Or anyone."}]}]},{s:'npc',t:"...Here. My pistols, the pair. Andressa says they pull left. Fire them at whatever you can't reach, and never come back for us."}]},
     August:{h:'August',t:"On the cliff road above Brackmoor my brother August barred the way. He would not say what brought him to this coast, only that it was his to deal with and that I should go home. Only his pauldrons gave; the rest of his armour would not. When I pressed him he simply withdrew, and something waited behind his eyes.",lines:[
       {s:'npc',t:"Enough. You've grown, pup. I'll give you that."},{s:'npc',t:"You still pull the last blow. Though I will say I enjoyed that overmuch. Glad to see you as well."},
       {ask:[{l:"What are you doing here, August?",fx:{gold:30},then:[{s:'npc',t:"My own business mostly. Business you would not thank me for explaining."},{s:'npc',t:"Here. For the coach home."}]},
@@ -126,7 +126,16 @@ const STORY={
             {l:"No deals.",fx:{next:'ward'},then:[{s:'npc',t:"A pity. Then a warning, free, for professional courtesy: the sea-steps are watched. Keep thy guard up, envoy."}]}]},
       {s:'you',t:"Then that is where I'm going."}]}}};
 // milestone relics: the first time each enemy is soundly beaten (every armour piece stripped)
-const MILESTONE={Morwen:'lantern',Varro:'skin',Jack:'glove',Oren:'steward',Dask:'shuffle'};
+const MILESTONE={Jack:'glove',Harrow:'skin',Varro:'pistols',Morwen:'lantern',Oren:'steward',Dask:'shuffle',Lorcan:'flask',Isolde:'coif',Aisling:'salts'};
+// what each soundly beaten foe says as they hand their keepsake over (Varro's line is in his scene)
+const KEEP_LINE={Jack:"Here. My glove. Two fingers cut off so they work quicker in a pocket. You'll do better with it than I did.",
+  Harrow:"Take the jerkin, then. Boiled leather. Turned a blade or three. Didn't turn you, did it.",
+  Morwen:"Take the lantern. Shutter it and it shows only what you aim it at. It showed me you, coming. I didn't believe it.",
+  Oren:"Take the chest. Surgeon's kit off the Eleanor. Needles, lint, a bottle of rum. Rum's for the patient. Mostly.",
+  Dask:"A gift, between men of quality. My powder horn. One charge of it and the ground forgets its shape.",
+  Lorcan:"Take the flask. Isolde filled it. Only thing she ever gave me I couldn't bring myself to pawn.",
+  Isolde:"My coif. Riveted mail. Wear it under thy hood. It's turned worse than me.",
+  Aisling:"Salts. For the faint-hearted at mass. Thou wilt need them more than any of them, before Sunday's done."};
 
 // the Envoy from behind: a deep hood, a long travel cloak with folds, a satchel strap across the back.
 // Pixel art on a 96x128 grid in palette colours (dark blue cloak, leather, wood), dithered cloth, a moonlit rim on both edges.

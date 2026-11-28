@@ -488,8 +488,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
   Soundly beaten (Jamil): Jack doesn't join but tells more (the weeping-eye sigil, cargo carried into the bay) and gives a
-  Morwen hint; **Nobody joins** (Jamil): soundly beaten foes hand over a **keepsake**, a real period item (no supernatural relics) that
-  carries the boon. Varro gives his brace of flintlock pistols (`fx:{ally}`, `ALLIES`, `Prog.run.allies` per run, Journal > Keepsakes): your Goblet power also
+  Morwen hint; **Nobody joins; relics became keepsakes** (Jamil): every soundly beaten foe hands over a real period item (`MILESTONE` +
+  `KEEP_LINE` in story.js, still `RELICS` in code, equipped in slots, Journal > Keepsakes): Jack glove (+12 gold per break), Harrow
+  leather jerkin (diamond burns halved), Varro flintlock pistols (Goblet +3 diamonds), Morwen dark lantern (best move), Oren ship's
+  medicine chest (25 HP + enemy waits), Dask powder horn (reshuffle), Lorcan hip flask (chalices start 1/4), Isolde mail coif (start
+  with a Ward), Aisling smelling salts (30 HP + cure poison). Replies: Morwen's chapel candle, the flask of vitriol. Varro's pistols: your Goblet power also
   shatters 3 Diamonds (`starPick`); Morwen won't join, prefers death, and tells of August's bargain (a "tenant" lends him
   strength) and the fire. Oren sails off; Dask wants to know how.
 - **The Envoy is frighteningly strong**: foes say `dread` lines when you land a big blow (≥ max(40, 8% HP), twice a fight,
