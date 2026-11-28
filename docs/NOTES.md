@@ -417,6 +417,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Dask names the date. (Vane's and Morwen's twelves were removed, Jamil.) The Mother rises and **the final fight with
   August falls on 12 August 18xx**. The Journal is dated (`journalDate`): the briefing 31st July, then one fight a day
   (fight N on N August), the year always "18xx".
+- **August's finale** (`August3`, last fight; Jamil's twist): he reaches through the screen at the person holding the
+  phone (all offline; nothing leaves the phone; motion from `devicemotion`, no Android permission):
+  *Your hands are mine* (`mirror`, `MIRROR_CHANCE` at your turn start: your swipes are mirrored that turn, teal edges);
+  his Summon bar alternates **Chains** (`bindChains`: `CHAINS` gems locked; shake the phone to snap them one by one with
+  rising vibration, or tap one three times) and **Don't move** (`holdStill`: a `STILL_SECS` countdown; moving the phone
+  or touching the screen = his heavy blow; staying still = he overreaches, `STILL_COUNTER` damage); he speaks to the
+  player with the phone's local hour and session minutes (`{hour}`/`{mins}`, `fourthText`). **He rises once**
+  (`revive`, `augustRises`: back to `RISE_HP` of his HP; "I've died before. It didn't take."). Ending scene is a first
+  draft: the glass broken, the Cardinal safe, the status quo kept.
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2

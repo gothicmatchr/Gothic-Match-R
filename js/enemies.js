@@ -28,7 +28,9 @@ const FOES=[
  {key:'Aisling',name:'Aisling',theme:9,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose','silver'],
   dagger:1,portal:1,freeze:1,rageCoins:1,bust:1,behindBack:1,powerAll:1,hp:800,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:20,rF:70},
   skin:'#ecc8aa',hair:'#a07a32',cape:'#eceef2',lining:'#c4cad2',gem:'#c8507a',style:'long',top:'#f4ecdc',cloth:'#f4ecdc',armour:'#d8ccb4',iris:'#9a72c4',trim:'#c9a24a',
-  scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''}];  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
+  scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''},
+ {key:'August3',name:'August',pxFace:1,fourth:1,mirror:1,revive:1,cross:1,hood:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'short',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1300,hit:5,big:30,cap:11,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
+  plea:'',spare:'',kill:''}];  // August3, the finale (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp. I have gutted better than thee... many times. Probably."],
   armour:["Mere scratch! I have... spare armour. Somewhere.","Thou'lt pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","Mine blood is merely... restless."],
@@ -151,4 +153,15 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
   prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, singer to the Mother.",
     "Thou hast walked a long way through blood that isn't thine, angel. For a Church that burns heretics and calls it mercy. For a Heaven that never once asked thee what thou wanted.",
     "Sit with me. Let me tell thee what the world looks like from down here. Then, if thou still wishest, we'll fight."]};
+// August's finale: he talks to the person holding the phone. {hour}/{mins} are filled from the phone's own clock (nothing leaves it).
+ENEMY_LINES.August3={...ENEMY_LINES.August,intro:["Hello, pup. And hello to you, too. Yes, you. The one holding it.","Twelfth of August. I've counted every day of it."],
+  mirror:["Your hands are mine now.","Left is right. Up is down. How does it feel?","Let me hold it for a while."],
+  chains:["Stay. Both of you.","Iron for the envoy. Iron for the one behind the glass.","Shake, if you like. I'm in no hurry."],
+  still:["Don't move.","Hold very still. I'll know.","Not a breath. Not a twitch."],
+  rise:["Not yet, pup. I've died before. It didn't take."],
+  taunt:["{hour}, and still you hold the envoy up for me.","{mins} minutes you've given me tonight. I'm flattered.","Put it down. Go to sleep. I'll still be here."],
+  low:["We could both be free. Doesn't that tempt you, even a little?","Heaven never asked you either, pup."],
+  prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth.",
+    "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave them the glass. I gave them everything.",
+    "And you. Yes, you, holding the envoy up to the light at {hour}. Don't you want to see what happens when no one is holding the strings?"]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};

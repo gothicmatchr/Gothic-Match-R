@@ -341,7 +341,7 @@ FACES.August={o:[74,29],
       [[6,16],[7,16],[8,16],[9,16],[10,17],[11,17],[12,17]].forEach(([x,y])=>P(X(x),y,h(1)));
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,t(4));P(X(9),20,t(3));P(X(10),20,t(4));P(X(11),20,t(2))}  // eyes lit teal
     for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,32,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))}};
-FACES.August2=FACES.August;
+FACES.August2=FACES.August;FACES.August3=FACES.August;
 // Dask: a clever, handsome warlord. Warm olive-brown skin (one step darker on the skin ramp), high cheekbones, an
 // aquiline nose, kohl-lined dark eyes, a neat black boxed beard and moustache. fn: one brow raised, a knowing smile;
 // ff: brows down, a sneer; fa: cold, eyes narrowed, mouth a thin line.
