@@ -24,7 +24,7 @@ function resize(){
   const r=cv.getBoundingClientRect();if(r.width<2)return;  // the board is hidden (story scene): keep the old size until it returns
   size=r.width;dpr=Math.min(window.devicePixelRatio||1,BOARD_DPR());
   cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);cell=size/N;
-  sprites=[0,1,2,3,4,5,6,7,8].map(t=>gemCanvas(t,Math.round(cell*dpr)));
+  sprites=[0,1,2,3,4,5,6,7,8].map(t=>gemCanvas(t,Math.round(cell*dpr)));sprites[9]=window.CLEAVE_P?gemCanvas(9,Math.round(cell*dpr)):sprites[SP];
   darkSprites=sprites.map(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.filter='brightness(.3) grayscale(.7)';x.drawImage(im,0,0);return c});
   glowSprites={};halos={};boardDirty=true;
 }
@@ -1252,7 +1252,7 @@ function frame(now){
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
   shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||cleaveHint()||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0));requestAnimationFrame(frame);
@@ -1294,6 +1294,12 @@ function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.
   dia(r+1,'#140a10');dia(r,next?(pl>.5?'#fff2c4':'#e8d08a'):'#6b4e1e');dia(Math.max(1,r-2),next?(pl>.5?'#f08ab0':'#d84a80'):'#3a0a1e');
   if(next){ctx.fillStyle='#ffffff';ctx.fillRect(cx-1,cy-Math.max(1,r-2),1,1);boardDirty=true}}  // keep redrawing while it pulses
 // now and then a gem catches the light (never diamonds): a pixel glint on its upper-left facet
+// press hint: every CLEAVE_HINT s one cleave gem on the board (taking turns) sinks its pommel like a pushed button,
+// then a gold charge ring sweeps a third of the way round and fades (signposts tap / hold to charge; slow, never flashing)
+const CLEAVE_HINT=4;
+function cleaveHint(){if(state!=='idle'||phase!=='player'||!grid||drag||charge)return null;const L=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===SP&&!g.pop&&!g.dark)L.push(g)}
+  if(!L.length)return null;const T=performance.now()/1000/CLEAVE_HINT,p=(T%1)*CLEAVE_HINT;return p<1.3?{g:L[Math.floor(T)%L.length],p}:null}
 let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
@@ -1316,7 +1322,7 @@ function draw(){
         ctx.save();m.hit.forEach(k=>{const r=Math.floor(k/N),c=k%N,gd=gold.has(k);ctx.fillStyle=gd?'rgba(255,209,102,.35)':'rgba(255,255,255,.22)';ctx.fillRect(c*cell+1,r*cell+1,cell-2,cell-2);
           glowStroke(ctx,gd?'#ffd166':'#fff',2.5,()=>{ctx.beginPath();ctx.rect(c*cell+3,r*cell+3,cell-6,cell-6)},.18)});ctx.restore()}}}
   for(const p of boxParts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;const z=Math.max(2,Math.round(p.s*cell));ctx.fillRect(Math.round(p.x*cell-z/2),Math.round(p.y*cell-z/2),z,z)}ctx.globalAlpha=1;
-  let top=null;const tug=tugK();
+  let top=null;const tug=tugK(),ch=cleaveHint();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g)continue;if(drag&&drag.g===g&&drag.axis){top=g;continue}if(drag&&drag.sling&&drag.g===g)continue;
     if(g.pop&&state==='popping'&&!g.burst&&lt(g)>=0){const l=lt(g),fl=Math.max(0,1-l/.12),a=.55+.45*fl,cx=(g.x+.5)*cell,cy=(g.y+.5)*cell;ctx.save();
       // soft round halo in the gem's colour, fading to nothing (no hard edges)
@@ -1331,7 +1337,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g)}}
   if(charge){const R1=VR*cell,m=.8*R1+6;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB();
@@ -1359,6 +1365,9 @@ function draw(){
       if(!lowFx&&k<.7){const a=1-k/.7,L=cell*(.95-.5*k)*S,w=Math.max(1.5,cell*.06*a);if(window.pxGlint)pxGlint(ctx,cx,cy,L,a,cell);else{ctx.globalAlpha=a;ctx.fillStyle='#ffffff';ctx.translate(cx,cy);ctx.rotate(k*1.6+.3);
         ctx.fillRect(-L,-w/2,L*2,w);ctx.fillRect(-w/2,-L,w,L*2);ctx.setTransform(dpr,0,0,dpr,0,0)}}}
     ctx.restore()}
+  if(ch&&ch.p>.35){const k=(ch.p-.35)/.95,u=cell/28,R=cell*.46,cx=(ch.g.x+.5)*cell,cy=(ch.g.y+.5)*cell,n=Math.round(Math.min(1,k*1.6)*R*2.1/u);
+    ctx.globalAlpha=Math.min(1,(1-k)*1.6);ctx.fillStyle='#e8d08a';  // charge ring in whole art pixels, from the top, clockwise
+    for(let i=0;i<n;i++){const a=-Math.PI/2+i*u/R;ctx.fillRect(Math.round((cx+Math.cos(a)*R)/u)*u-u,Math.round((cy+Math.sin(a)*R)/u)*u-u,u*2,u*2)}ctx.globalAlpha=1}
   if(top){const s=1.15;ctx.drawImage(sprites[top.t],top.x*cell-cell*(s-1)/2,top.y*cell-cell*(s-1)/2,cell*s,cell*s)}
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;const z=p.s*cell;ctx.fillRect(Math.round(p.x*cell-z/2),Math.round(p.y*cell-z/2),Math.round(z),Math.round(z))}ctx.globalAlpha=1;
   if(hint&&hint.life>0){const H=hint,pl=.5+.5*Math.sin(performance.now()/160),cellAt=k=>H.axis==='h'?[k,H.i]:[H.i,k],[sx,sy]=cellAt(H.o),[tx,ty]=cellAt(H.t);  // Seer's Lantern

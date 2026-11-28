@@ -68,11 +68,20 @@ function orb(ramp,aura){const c=canvas(),x=c.getContext('2d'),n=ramp.length,cx=1
     const dz=Math.sqrt(1-rr),l=dx*L[0]+dy*L[1]+dz*L[2],k=(l*.5+.5)*(n-1)+(((X+Y)&1)?.18:-.18);px(x,X,Y,ramp[Math.max(0,Math.min(n-1,Math.round(k)))])}
   return c}
 function special(t){let c;const x=()=>c.getContext('2d');
-  if(t===SP){c=orb([R_.gold[1],R_.gold[2],R_.gold[3],R_.gold[4],R_.gold[5],R_.gold[6]],R_.gold[4]);const k=x(),D=R_.leather[1],H=R_.gold[6];
-    // double arrow (up/down): the force gem's burst runs along its column
-    for(const s of[-1,1]){const tip=13.5+s*8;for(let i=0;i<4;i++){const Y=Math.round(tip-s*i);for(let X=13-i;X<=14+i;X++)px(k,X,Y,D)}
-      for(let i=4;i<7;i++){const Y=Math.round(tip-s*i);px(k,13,Y,D);px(k,14,Y,D)}}
-    px(k,12,10,H);px(k,12,17,H);px(k,8,8,R_.gold[6]);px(k,9,8,R_.gold[6])}
+  if(t===SP||t===9){  // Cleave: a greatsword hung down a dark steel orb, its garnet pommel a raised button (t 9: the pommel pressed in),
+    // a crack running from the tip and the pommel to the orb's edges: the cleave splits the whole column
+    const P=t===9;c=orb([R_.obsidian[1],R_.obsidian[2],R_.silver[0],R_.silver[1],R_.silver[2],R_.silver[3]],R_.gold[4]);const k=x(),S=R_.silver,G=R_.gold,Gr=R_.garnet;
+    for(const[X,Y]of[[13,1],[14,2],[13,3],[14,24],[13,25],[14,26],[15,25]])px(k,X,Y,R_.moon[3]);
+    for(let Y=12;Y<=23;Y++){const w=Y>=21?(Y===23?0:1):2;for(let X=14-w;X<=13+w;X++)px(k,X,Y,X<13?S[6]:X===13?S[5]:X===14?S[4]:S[2])}  // blade, lit left, dark right
+    for(let Y=13;Y<=20;Y++)px(k,13,Y,S[3]);                                                    // fuller down the middle
+    for(let X=8;X<=19;X++){px(k,X,11,X<12?G[6]:G[4]);px(k,X,12,G[2])}px(k,8,12,G[4]);px(k,19,12,G[1]); // crossguard
+    for(let Y=8;Y<=10;Y++){px(k,13,Y,R_.leather[4]);px(k,14,Y,R_.leather[2])}                    // grip
+    const cy=P?6.5:5.5;  // pommel: up and lit from the top left, or pressed a pixel in, its light turned over
+    for(let Y=2;Y<=9;Y++)for(let X=10;X<=17;X++){const dx=X+.5-14,dy=Y+.5-cy,r=Math.hypot(dx,dy);if(r>3.2)continue;
+      if(r>2.3){px(k,X,Y,(dx+dy<0)!==P?G[5]:G[2]);continue}
+      const l=(-dx-dy)*(P?-1:1);px(k,X,Y,P?(l>1?Gr[3]:l>-1?Gr[2]:Gr[1]):(l>1.2?Gr[5]:l>-.6?Gr[3]:Gr[2]))}
+    if(!P){px(k,12,4,Gr[6]);px(k,13,4,Gr[5])}
+    px(k,8,8,S[6])}
   else if(t===SL){c=orb([R_.verdigris[1],R_.verdigris[2],R_.verdigris[3],R_.verdigris[4],R_.moon[2],R_.moon[3]],R_.verdigris[3]);const k=x();
     for(const oy of[-3,3])for(let i=-5;i<=5;i++){const Y=13+oy+Math.abs(i)-2;px(k,13+i,Y,R_.moon[3]);px(k,13+i,Y+1,R_.moon[3]);px(k,13+i,Y+2,R_.verdigris[1])}
     px(k,8,8,R_.moon[3])}
@@ -87,7 +96,7 @@ function special(t){let c;const x=()=>c.getContext('2d');
       if(Math.abs(u)<=3.6&&Math.abs(v)<=7.6)px(k,X,Y,u<-2.2?R_.silver[6]:u>2.4?R_.silver[2]:v<-5.4?R_.silver[5]:v>5.6?R_.silver[3]:R_.silver[4]);
       else if(Math.abs(v)<=1.1&&u>3.6&&u<4.8)px(k,X,Y,R_.gold[4])}
     px(k,17,10,R_.oxblood[5]);px(k,18,11,R_.oxblood[4])}
-  return finish(c,[...R_.gold,...R_.verdigris,...R_.moon,...R_.silver,...R_.oxblood,...R_.leather],R_.obsidian[0])}
+  return finish(c,[...R_.gold,...R_.verdigris,...R_.moon,...R_.silver,...R_.oxblood,...R_.leather,...R_.garnet],R_.obsidian[0])}
 const sh=s=>s.map(([a,b])=>[a*GS/24,b*GS/24]);
 const SHAPES={1:sh([[3,2],[12,1],[21,2],[21.5,11],[18,18],[12,23],[6,18],[2.5,11]]),
   2:sh([[8,1],[16,1],[16,8],[23,8],[23,16],[16,16],[16,23],[8,23],[8,16],[1,16],[1,8],[8,8]]),
@@ -109,7 +118,7 @@ function goblet(){const c=canvas(),x=c.getContext('2d'),Gr=R_.garnet,G=R_.gold,p
   for(let X=7;X<=20;X++){px2(X,22,X<12?Gr[3]:Gr[2]);px2(X,23,X<11?Gr[2]:Gr[1])}for(let X=9;X<=18;X++)px2(X,21,Gr[2]);
   for(let X=6;X<=21;X++)px2(X,24,G[X<10?4:3]);                                        // gilded foot rim
   finish(c,[...Gr,...G],Gr[0]);return c}
-const cache={};
+const cache={};window.CLEAVE_P=1;  // V2 has a pressed-pommel cleave frame (gemArt(9))
 gemArt=function(t){if(cache[t])return cache[t];let c;
   if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);
   return cache[t]=c};
