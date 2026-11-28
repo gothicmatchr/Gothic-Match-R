@@ -191,7 +191,7 @@ function hurtMe(d,label,backlash){
 }
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
-    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
+    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
     if(greens){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.key+' strikes!');if(!foe.powerAll)power+=reds}
@@ -236,6 +236,7 @@ function afterTurn(){rageHeal=false;
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
+  if(foe.stash&&!stashUsed&&foeHp>0&&foeHp<foe.hp*DANGER&&piece()>=4){stashUsed=true;return stashArmour()}  // Jack: a hidden breastplate
   if(spellQ){spellQ=false;return eldritch()}
   if(vialQ){vialQ=false;return throwVial()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
@@ -369,6 +370,16 @@ function throwVial(){state='spell';const L=foe.lines.vial;if(L)sayText(L[Math.fl
 function poisonTick(){const d=Math.min(hp,Math.round(MAXHP*POISON_HIT));hp-=d;poison--;renderMe();flash($('vbMe'),'hurt');Sfx.poison();
   const hb=$('vbMe').getBoundingClientRect();burstFx(hb.left+hb.width/2,hb.top+hb.height*(.3+.4*Math.random()),['#4f8a7a','#2f5e55','#8cc0aa'],lowFx?6:12,cell*2.5);
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
+// Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
+// sight, a cloud of grime puffs up, and the piece is strapped back on at full strength.
+let stashUsed=false;
+function stashArmour(){state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+  pop('<span style="color:#c8a070">'+foe.key+' digs out a hidden breastplate!</span>','foe');Sfx.clunk(true);
+  const f=$('foe'),fr=f.getBoundingClientRect();burstFx(fr.left+fr.width*.2,fr.bottom-10,['#6e4a30','#4a3020','#a89880','#2a1a12'],lowFx?14:30,cell*5);
+  setTimeout(()=>{if(state!=='spell')return;const p=3;armDur[p]=foe.arm[p][2];lastDur[p]=armDur[p];renderFoe();Sfx.anvil();shake();buzz([40,30,80]);
+    const el=f.querySelector('.arm[data-p="'+p+'"]');if(el)flash(el,'struck');rings.push({x:fr.left+fr.width/2,y:fr.top+fr.height*.6,t:0});
+    burstFx(fr.left+fr.width/2,fr.top+fr.height*.6,['#c4945e','#9a6a44','#e8d08a'],lowFx?10:22,cell*4);
+    setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)},900)}
 function runFamiliar(){state='lackey';say('lackey',true);Sfx.caw();
   pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
   Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
@@ -523,7 +534,7 @@ function battle(opt){
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[fi].lines&&FOES[fi].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;stashUsed=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   if(pre){Music.setTrack(MUS_VIGIL);prelude()}

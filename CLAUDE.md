@@ -259,9 +259,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   transforms, joints from `rig.J`), feminine plate (`femArmour` in art.js: layered pauldrons, open-face helm
   with a widow's peak, sweetheart breastplate with filigree, laced corset-plate), and under it a sleeveless
   gown with a plunging V neckline showing an amulet, and a modest feminine bust shape (two softly lit curves with
-  underbust shadows) so she reads as a woman when her breastplate is off. In V2 the tall cloth collar of her cloak that frames
-  her head belongs to the helm: layers() returns it as `back[1]`, drawn behind the body (`canvas.armback`), and it smashes
-  off with the helm. Dagger in reverse grip (`dagger:1`), held point down
+  underbust shadows) so she reads as a woman when her breastplate is off. Her cloak has no tall collar (Jamil; the `back` / `canvas.armback`
+  mechanism in layers()/Comp that let it come off with the helm is now unused). Dagger in reverse grip (`dagger:1`), held point down
   at her shoulder at rest. Her Summon bar fills from every gem she matches (`powerAll`); at full, her familiar **Vesper, a crow**
   (`js/crow.js`, `Crow`), which perches on her right shoulder all fight (blinks, glances, caws; flaps in a fluster whenever
   Morwen is struck, from `flinch()`), flies down to your HP bar (`Crow.swoop` from `runFamiliar`), rakes it, steals `steal`
@@ -274,8 +273,14 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Poor Jack** (3rd fight, HP 540; `js/jack.js` for his extras): a lame street cutthroat, desperate and poor rather than
   evil. Patchwork leather armour (`patch:1`: odd-coloured patches sewn on with pale thread, a patched leather hood instead
   of a helm, no tall cloak collar, a cord belt), a wooden crutch under his left arm (`crutch:1`), a hunch and a lurching
-  limp every ~2.6 s (`limp:1`, `Pose.setLimp`), a hidden knife (`dagger:1`), weary face with stubble (old drawing, not yet
-  hand-pixelled). Leather pieces are weaker (105–150). Backdrop: the chapel in grimy greens for now.
+  limp every ~2.6 s (`limp:1`, `Pose.setLimp`), a hidden knife (`dagger:1`), a hand-pixelled face (`FACES.Jack`: gaunt, sunken cheeks and temples, dark bags under
+  tired olive eyes, brows lifted in the middle, a long crooked nose, thin down-turned mouth, a faded bruise, grime, patchy
+  brown stubble; ff wince, fa desperate snarl). Leather pieces are weaker (105–150). Steals **3×** the usual gold from coin
+  matches (`greed:3`). **Hidden breastplate** (`stash:1`, `stashArmour`): once per fight, when he is stripped bare and
+  in his danger state, he digs a spare out of hiding (grime puff by the crates, clank) and the upper chest piece comes back
+  at full strength. Backdrop: a **back alley at night** (`scene.alley`, `alleyV2()` in pixel.js): brick walls converging
+  on a far wall with a dark arch, a slit of starry sky, a washing line of patched rags, a candlelit shuttered window, crates
+  and a barrel by the left wall, an iron lantern on a bracket (animated flame), wet cobbles and a puddle catching the lamp.
   Summon **Mutt** (`mutt:1`, `runMutt`, `Mutt.run`): a scrawny stray runs in along the stage floor, leaps at your HP bar and
   bites for `bite` (16); a ward blocks it; counts toward `TURN_CAP`; Jack gains nothing. **Vial** (`vial:1`): on his
   Third strike (`vialQ`, `throwVial`, `Vial.toss`) he throws a vial of gutter-water that tumbles to your HP bar and shatters

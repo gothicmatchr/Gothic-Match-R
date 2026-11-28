@@ -134,7 +134,7 @@ function layers(e){
     {d:'M80 100Q60 78 62 40Q74 62 90 80Q91 90 92 100Z',f:cp},{d:'M120 100Q140 78 138 40Q126 62 110 80Q109 90 108 100Z',f:cpD},
     {d:'M82 98Q67 78 67 50Q77 68 90 82Z',f:ln},{d:'M118 98Q133 78 133 50Q123 68 110 82Z',f:lnD},
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
-  if(e.patch)base.splice(capeAt+5,6);  // a beggar's cloak has no tall collar
+  if(e.patch||e.petite)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
@@ -260,7 +260,7 @@ function layers(e){
     if(e.headDy){const m=[1,0,0,1,0,e.headDy],sh=it=>({...it,m:it.m?[it.m[0],it.m[1],it.m[2],it.m[3],it.m[4],it.m[5]+e.headDy]:m});
       for(const[a,b]of headAt)for(let i=a;i<b;i++)base[i]=sh(base[i]);arm[1]=arm[1].map(sh)}  // the helm moves with the head
     // Morwen: the tall cloth collar of her cloak framing her head comes off with her helm (drawn behind the body by Comp)
-    const back=PET?{1:base.splice(capeAt+5,6)}:null;
+    const back=null;  // (Morwen's collar used to come off with her helm here; she has none now)
     return{base,rarm,weapon,rig,fa:[],fn:[],ff:[],arm,back,px:1}}
   return{base,rarm,weapon,rig,fa,
     fn:e.expr==='weary'?[...tiredEye(92),...tiredEye(108),{d:'M86.6 48.4Q92 47.6 97.2 50.8',s:brow,w:2.1},{d:'M102.8 50.8Q108 47.6 113.4 48.4',s:brow,w:2.1},{d:'M98.6 47.6L99.3 51.2M101.4 47.6L100.7 51.2',s:skS,w:.9},...nose,

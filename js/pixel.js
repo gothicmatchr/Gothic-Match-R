@@ -270,6 +270,39 @@ FACES.Oren={o:[74,29],
       for(let x=8;x<=11;x++)P(X(x),21,k(2))}
     P(13,22,k(2));P(18,22,k(2));                                                                    // a furrow at the nose
     for(let x=11;x<=20;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,(x%2)?C_('bone',2):C_('bone',1));for(let x=11;x<=20;x++)P(x,35,k(1))}};  // gritted teeth
+// Poor Jack: gaunt and worried rather than wicked. Sunken cheeks and temples, dark bags under tired olive eyes, brows
+// lifted in the middle, a long thin nose knocked crooked, a thin down-turned mouth, a faded bruise, grime, brown stubble.
+// fn: worried, fn: wince (eyes squeezed, teeth bared), fa: desperate snarl (brows down, gritted teeth).
+FACES.Jack={o:[74,29],
+  base(P,S){const k=i=>C_('skin',i),br=i=>C_('leather',i);
+    for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));                      // deep sockets
+    for(let x=7;x<=12;x++)P(x,22,k(2));for(let x=19;x<=24;x++)P(x,22,k(1));                      // dark bags under the eyes
+    for(let x=8;x<=11;x++)P(x,23,k(3));for(let x=20;x<=23;x++)P(x,23,k(2));
+    for(let y=12;y<=17;y++){P(4,y,k(3));P(27,y,k(2))}                                              // hollow temples
+    for(let y=24;y<=31;y++){P(6,y,k(3));P(7,y,y>26?k(2):k(3));P(24,y,k(2));P(25,y,k(1))}           // sunken cheeks
+    for(let y=20;y<=27;y++)P(15,y,k(5));P(16,24,k(5));P(16,25,k(4));                               // a long nose, knocked crooked
+    for(let y=21;y<=28;y++)P(17,y,k(2));P(14,28,k(1));P(18,28,k(1));for(let x=15;x<=17;x++)P(x,28,k(3));
+    P(9,24,C_('violet',2));P(10,24,C_('violet',2));P(10,25,C_('violet',1));P(9,25,k(2));          // a faded bruise
+    S(21,27,br(2));S(22,28,br(2));S(23,27,br(3));S(5,33,br(3));                                    // grime
+    for(let y=30;y<=46;y++)for(let x=3;x<=28;x++){if(y<33&&x>9&&x<22)continue;const dot=(x<7||x>24||y>40)?(x+2*y)%5===0:(x*3+y*2)%11===0;
+      if(dot&&!(y>=33&&y<=36&&x>=11&&x<=20))S(x,y,y>41||x>22?br(1):br(2))}                          // patchy brown stubble
+    for(let x=11;x<=20;x++)if(x%2)S(x,32,br(2))},
+  fn(P){const k=i=>C_('skin',i),h=i=>C_('leather',i),g=C_('verdigris',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,17],[7,16],[8,16],[9,15],[10,15],[11,14],[12,14]].forEach(([x,y])=>P(X(x),y,h(1)));      // brows lifted in the middle: worried
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));                                                       // heavy lid
+      P(X(7),20,k(3));P(X(8),20,C_('bone',1));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1));P(X(12),20,k(3))}
+    for(let x=12;x<=19;x++)P(x,34,k(1));P(11,35,k(1));P(20,35,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))},  // thin, turned down
+  ff(P){const k=i=>C_('skin',i),h=i=>C_('leather',i);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,16],[7,15],[8,15],[9,15],[10,15],[11,16],[12,17]].forEach(([x,y])=>P(X(x),y,h(1)));
+      for(let x=7;x<=12;x++)P(X(x),20,k(1));P(X(8),19,k(1));P(X(11),21,k(2))}                     // eyes squeezed shut
+    for(let x=12;x<=19;x++){P(x,33,k(1));P(x,35,k(1))}for(let x=12;x<=19;x++)P(x,34,x%2?C_('bone',2):C_('bone',1))},  // wincing, teeth bared
+  fa(P){const k=i=>C_('skin',i),h=i=>C_('leather',i),g=C_('verdigris',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18],[9,17],[10,18]].forEach(([x,y])=>P(X(x),y,h(1)));  // brows down: desperate
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,C_('bone',2));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1))}
+    for(let x=11;x<=20;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,x%2?C_('bone',2):C_('bone',1));for(let x=11;x<=20;x++)P(x,35,k(1))}};
 // P(x,y,col) paints a pixel; S(x,y,col) paints only over skin already there (for stubble, freckles, scars on the face)
 const SKIN=new Set([...RAMPS.skin,...RAMPS.pale].map(h=>parseInt(h.slice(1),16)));
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
@@ -290,6 +323,7 @@ const BGW=256;
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
   if(e.scene.outdoor)return outdoorV2(e,H);
+  if(e.scene.alley)return alleyV2(e,H);
   const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},O=RAMPS.obsidian,G=RAMPS.gold;
   let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   const floorY=H-20,cx=128;
@@ -442,6 +476,62 @@ function roseBeam(x,w,H,floorY,c){const P=[w.cx-52,floorY+9],dx=P[0]-w.cx,dy=P[1
   for(let Y=floorY+1;Y<H;Y++)for(let X=Math.round(P[0]-44);X<P[0]+44;X++){const e=((X-P[0])/44)**2+((Y-P[1])/9)**2;if(e>1||X<0)continue;   // the pool of light
     const th=(B4[(X&3)+((Y&3)<<2)]+.5)/16;if(th>(1-e)*.6)continue;const k=hex(RAMPS.moon[2]);x.fillStyle=`rgba(${k[0]},${k[1]},${k[2]},.16)`;x.fillRect(X,Y,1,1)}
   c.motes=[P[0]-14,w.cx-w.Rr*.3]}
+/* Poor Jack's stage: a back alley at night, seen down its length. Brick walls close in on both sides towards a far wall
+   with a dark arch; a slit of starry sky above, a washing line of patched rags strung across, a shuttered window with
+   candlelight on the left, crates (his hiding place) at the left wall, an iron lantern on a bracket on the right (its flame
+   animated by drawBackdrop: oneFlame), wet cobbles with a puddle catching the lamp, and a little ground mist. */
+function alleyV2(e,H){
+  const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),O=RAMPS.obsidian,G=RAMPS.gold,Lr=RAMPS.leather,Mn=RAMPS.moon,Ox=RAMPS.oxblood,Bn=RAMPS.bone;
+  let seed=19;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  const R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},P=(X,Y,col)=>R(col,Math.round(X),Math.round(Y),1,1);
+  const inPoly=(X,Y,p)=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)q=!q}return q};
+  const poly=(pts,shade)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[a,b]of pts){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
+    for(let Y=Math.floor(y0);Y<=y1;Y++)for(let X=Math.floor(x0);X<=x1;X++)if(inPoly(X+.5,Y+.5,pts)){const v=shade(X,Y);if(v)R(v,X,Y,1,1)}};
+  const fx0=104,fx1=152,fy0=38,hz=Math.round(H*.56),B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dith=(X,Y,a)=>(B4[(X&3)+((Y&3)<<2)]+.5)/16<a;
+  // the side walls in perspective: u = depth (0 near edge .. 1 far wall), v = height (0 top .. 1 ground)
+  const wl=(u,v)=>[fx0*u,(1-u)*(-6+v*(H+20))+u*(fy0+v*(hz-fy0))],wr=(u,v)=>[BGW-(BGW-fx1)*u,(1-u)*(-6+v*(H+20))+u*(fy0+v*(hz-fy0))];
+  const quad=(f,u0,u1,v0,v1)=>[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];
+  // sky slit with stars and a thin moon
+  const win=e.scene.win.map(hex);R(O[0],0,0,BGW,H);
+  for(let Y=0;Y<fy0+2;Y++)for(let X=0;X<BGW;X++){const t=Y/(fy0+2),a=win[0],b=win[1],m=Math.min(1,t*.9+(dith(X,Y,.5)?.08:0));
+    const pp=PAL[nearest(...[0,1,2].map(j=>Math.round(a[j]+(b[j]-a[j])*m)))];R(`rgb(${pp.r},${pp.g},${pp.b})`,X,Y,1,1)}
+  for(let i=0;i<22;i++)P(fx0-20+rnd()*(fx1-fx0+40),rnd()*(fy0-4),i%4?Bn[1]:Bn[3]);
+  for(let Y=-3;Y<=3;Y++)for(let X=-3;X<=3;X++)if(X*X+Y*Y<=9&&(X-1)**2+(Y+1)**2>6)P(140+X,12+Y,Mn[2]);
+  // the far wall: plaster, a dark arch, one small lit window
+  for(let Y=fy0;Y<=hz;Y++)for(let X=fx0;X<=fx1;X++)R(dith(X,Y,.35)?O[2]:O[1],X,Y,1,1);
+  poly([[120,hz],[120,hz-20],[128,hz-27],[136,hz-20],[136,hz]],()=>O[0]);R(G[3],111,fy0+12,4,5);R(G[5],112,fy0+13,2,3);
+  // side walls: brick courses converging on the far wall, darker with depth
+  const wall=(f,dark)=>{for(let k=0;k<26;k++){const u0=k/26,u1=(k+1)/26;poly(quad(f,u0,u1,0,1),(X,Y)=>{const d=1-u0*.7;return d>.75?(dark?O[2]:O[3]):d>.45?O[2]:O[1]})}
+    for(let r=0;r<30;r++){const v=r/30;for(let k=0;k<60;k++){const[a,b]=f(k/60,v);P(a,b,O[1])}}
+    for(let r=0;r<30;r++)for(let k=(r%2)*2;k<26;k+=4){const u=k/26;for(let t=0;t<4;t++){const[a,b]=f(u,(r+t/4)/30);P(a,b,O[1])}}};
+  wall(wl,false);wall(wr,true);
+  // left: a shuttered window with candlelight, and a door
+  poly(quad(wl,.18,.38,.2,.4),(X,Y)=>((X+Y)&3)===0?G[5]:G[4]);poly(quad(wl,.18,.22,.2,.4),()=>Lr[1]);poly(quad(wl,.34,.38,.2,.4),()=>Lr[1]);
+  for(let k=0;k<20;k++){const[a,b]=wl(.18+.2*k/20,.3);P(a,b,Lr[1])}
+  poly(quad(wl,.5,.64,.62,1),(X,Y)=>X%3?Lr[1]:Lr[0]);
+  // right: a drainpipe and the iron lantern on its bracket
+  for(let v=0;v<1;v+=.004){const[a,b]=wr(.22,v);R(O[3],a,b,2,1);R(O[4],a,b,1,1)}
+  const[lx0,ly0]=wr(.06,.32);const lx=Math.round(lx0-16),ly=Math.round(ly0);R(O[1],lx,ly-14,16,2);R(O[1],lx+14,ly-14,2,8);   // bracket
+  R(O[0],lx-4,ly-12,9,13);R(G[2],lx-3,ly-11,7,11);R(G[4],lx-2,ly-9,5,7);R(G[5],lx-1,ly-8,3,5);R(O[1],lx-4,ly-12,9,2);R(O[1],lx-1,ly-15,3,3);
+  // washing line of patched rags strung across the alley
+  const line=t=>[30+t*196,26+t*8+Math.sin(Math.PI*t)*16];for(let t=0;t<1;t+=.003){const[a,b]=line(t);P(a,b,Bn[0])}
+  for(const[t,w,h,col]of[[.12,9,13,Lr[3]],[.24,7,10,Ox[2]],[.33,11,8,Bn[1]],[.62,8,12,RAMPS.verdigris[1]],[.74,10,9,Lr[2]],[.86,6,11,Ox[3]]]){const[a,b]=line(t);
+    for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++)if(Y<h-1||X%3)R(((X*3+Y)%9===0)?Lr[1]:col,Math.round(a+X-w/2),Math.round(b+Y),1,1);R(Bn[3],Math.round(a-w/2+1),Math.round(b),1,1)}
+  // wet cobbles narrowing to the far end, and a puddle catching the lamp
+  for(let Y=hz+1;Y<H;Y++){const t=(Y-hz)/(H-hz),xl=fx0*(1-t)*(1-t)*.0+wl(1-Math.min(1,t*1.1),1)[0],xr=wr(1-Math.min(1,t*1.1),1)[0];
+    const rowh=Math.max(2,Math.round(2+t*7)),r=Math.floor((Y-hz)/rowh);
+    for(let X=Math.max(0,Math.floor(xl));X<Math.min(BGW,xr);X++){const cw=Math.max(3,Math.round(4+t*12)),edge=(Y-hz)%rowh===0||((X+r*cw/2)%cw)<1;
+      R(edge?O[1]:(((X*13+Y*7)%29===0)?Mn[0]:t>.6?O[3]:O[2]),X,Y,1,1)}}
+  for(let Y=H-34;Y<H-14;Y++)for(let X=lx-34;X<lx+30;X++){const e2=((X-lx+2)/32)**2+((Y-(H-24))/9)**2;if(e2>1)continue;R(dith(X,Y,.5)?O[1]:O[0],X,Y,1,1);
+    if(Math.abs(X-lx)<3&&dith(X,Y,.6))R(G[(Y&1)?3:4],X,Y,1,1);if(e2<.3&&dith(X,Y,.15))R(Mn[1],X,Y,1,1)}
+  // crates and a barrel at the left wall (where Jack keeps things hidden)
+  const crate=(cx,cy,w,h)=>{R(Lr[2],cx,cy,w,h);R(Lr[3],cx,cy,w,2);R(Lr[1],cx,cy+h-2,w,2);for(let i=0;i<w;i+=5)R(Lr[1],cx+i,cy,1,h);R(Lr[1],cx,cy,w,1);R(Lr[1],cx,cy,1,h);R(Lr[1],cx+w-1,cy,1,h)};
+  crate(4,H-46,30,26);crate(10,H-66,22,20);
+  for(let Y=H-40;Y<H-12;Y++){const w=Math.round(9-Math.abs(Y-(H-26))*.12);R(Lr[2],40-w,Y,w*2,1);if((Y-(H-40))%9===0)R(O[1],40-w,Y,w*2,1);R(Lr[3],40-w,Y,2,1)}
+  // a little ground mist
+  for(let Y=hz-4;Y<hz+10;Y++)for(let X=fx0-30;X<fx1+30;X++)if(dith(X,Y,.06*(1-Math.abs(Y-hz-3)/8)))R(Mn[0],X,Y,1,1);
+  c.scx=lx;c.scy=ly+1;c.oneFlame=1;c.motes=[fx0-10,fx1+10];
+  return c}
 backdrop=backdropV2;
 let motes=[],bgT=0,bgA=1;
 drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+=dt;if(bgA<(lowFx?1/8:1/12))return;bgA=0;
