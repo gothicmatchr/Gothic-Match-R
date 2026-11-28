@@ -73,6 +73,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Morwen's chapel (`scene.rose`) has a round stained-glass **rose window** instead of the lancet (`roseWindow()` in pixel.js:
   stone ring, twelve leaded round lobes, twelve petal panes between mullions, a gold quatrefoil on crimson at the centre;
   violet / blue / crimson glass snapped to the palette), set high so it rings her head like a halo.
+  Varro's stage is **outdoors** (`scene.outdoor`, `outdoorV2()` in pixel.js): a dithered dusk sky from `scene.win` with a
+  crescent moon and first stars, a castle on a far hill, pine silhouettes, a rutted road, and his oxblood-and-gilt stagecoach
+  (lit window, roof luggage, lamp whose flame drawBackdrop animates: `oneFlame`) with a pair of black horses, placed small on
+  the left near the horizon because Varro covers the lower stage.
 - Rules for V2 art: one pixel size everywhere (1 art px ≈ 1.6 CSS px); never rotate, scale or skew pixel art with CSS
   (`.art2` overrides in game.css use whole-pixel translate steps); no CSS filters on the enemy.
 - `js/board2.js` (only with `ART2`): 28 px faceted gems keeping the six silhouettes, using gem-only jewel ramps
