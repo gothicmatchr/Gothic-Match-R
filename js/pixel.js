@@ -120,7 +120,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   x.drawImage(this.base,OX,OY);
   const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
-  for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Ruck's shirt is worn over his leather
+  for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Harrow's shirt is worn over his leather
   const limb=(U,F,S,E,aU,aF,noF)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
     const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y);
@@ -444,10 +444,10 @@ FACES.Dask={o:[74,29],
     for(let x=13;x<=18;x++)P(x,30,L(4));for(let x=13;x<=18;x++)P(x,31,K);for(let x=13;x<=18;x++)P(x,32,L(5))},
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,30,L(3));P(19,29,L(3));P(20,28,L(3));for(let x=12;x<=19;x++)P(x,31,L(1));for(let x=13;x<=18;x++)P(x,32,L(4))}}}
-// Ruck Harrow: Brackmoor's street boss. Bald, a heavy brow, small hard eyes, a flattened nose, coarse dark stubble, and
+// Grinnin' Harrow: Brackmoor's street boss. Bald, a heavy brow, small hard eyes, a flattened nose, coarse dark stubble, and
 // a pale scar from the corner of his mouth to his ear (a knife from behind, another gang). fn: a contemptuous sneer;
 // ff: a snarl, teeth bared; fa: a wide nasty grin.
-FACES.Ruck={o:[74,29],
+FACES.Harrow={o:[74,29],
   base(P,S){const k=i=>C_('skin',i),st=i=>C_('obsidian',i);
     for(let x=5;x<=26;x++)P(x,17,k(2));for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));   // a heavy brow
     for(let y=21;y<=27;y++){P(15,y,k(4));P(16,y,k(4))}P(14,26,k(3));P(17,26,k(2));for(let x=13;x<=18;x++)P(x,28,k(2));P(12,27,k(1));P(19,27,k(1));  // a broad, flattened nose

@@ -5,9 +5,9 @@ const FOES=[
   expr:'weary',stubble:1,hp:460,hit:2,big:22,cap:16,healOnce:1,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
   style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c',alley:1},eye:'#1a1a10',
   plea:'Please... I\'ve nothing left. Not even a coin to beg with.',spare:'Jack limps away into the alleys, Mutt at his heel, clutching the coin you tossed him.',kill:'Jack falls. Mutt whimpers beside him and will not leave.'},
- {key:'Ruck',name:'Ruck Harrow',theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
+ {key:'Harrow',name:"Grinnin' Harrow",theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
   hp:520,hit:2,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,90],[5,1,170]],skin:'#cc9a80',hair:'#1c140e',shirt:1,shirtOver:1,pieceNames:[,,'Shirt','Leather'],noCape:1,top:'#e8e0d0',cape:'#2a1a12',lining:'#4a3020',gem:'#8a6a3a',cloth:'#3a2a1c',armour:'#6e4a30',iris:'#6a3a2a',trim:'#4a3020',
-  scene:{win:['#1a0e08','#5a3418','#e8a050'],stone:'#22180f'},eye:'#1a0f0a',plea:'',spare:'',kill:''},  // Ruck Harrow (Jamil): Brackmoor's street-gang boss, fought in a pub; chest leather only; bottle, chair leg, poker, a hidden wrist knife; beer on every multi-strike; rage empties the board and refills it with diamonds, Plus and goblets
+  scene:{win:['#1a0e08','#5a3418','#e8a050'],stone:'#22180f'},eye:'#1a0f0a',plea:'',spare:'',kill:''},  // Grinnin' Harrow (Jamil): Brackmoor's street-gang boss, fought in a pub; chest leather only; bottle, chair leg, poker, a hidden wrist knife; beer on every multi-strike; rage empties the board and refills it with diamonds, Plus and goblets
  {key:'Varro',name:'Varro of Szarronetska',pxFace:1,lackey:1,serrated:1,rest:{rU:-40,rF:-115},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:16,healOnce:1,arm:[[3,1,83],[4,5,90],[1,3,98],[5,4,120]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12',
   plea:'Enough! I yield. I only took to the road to feed my crew.',spare:'Varro bows low and slips away into the hills. The road is safe again.',kill:'Varro falls. His crew scatters without a leader.'},
  {key:'August',name:'August',pieceNames:[,'Gorget'],pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1000,hit:4,big:24,cap:14,arm:[[3,5,150],[4,1,999],[1,3,999],[5,4,999]],
@@ -167,15 +167,18 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth.",
     "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
     "And you. Yes, you, holding the envoy up to the light at {hour}. Don't you want to see what happens when no one is holding the strings?"]};
-// Ruck Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
-ENEMY_LINES.Ruck={intro:["Jack sent you? Jack's a dead man. You first, though.","Nobody walks into my pub and walks out. Nobody."],
-  armour:["My shirt! That was clean on Sunday!","Hah! Didn't think I'd come to a fight soft, did you?","My good leather! You'll pay for that in teeth."],hurt:["That all? Hit harder, I'm bored.","I've been stabbed worse by my own mother."],
-  attack:["Bottle!","Chair leg!","Have the poker, then!","Here, a kiss."],heal:["Hold on. Thirsty.","Ahh. Better."],rage:["RIGHT! Clear the bar!","Everybody out! This one's mine!"],
-  low:["Can't kill me. Nobody can kill me. Ask the Vanes. Ask the Crows.","I've been knifed, drowned and hanged. I'm still here!"],flinch:["Oi!"],
-  triumph:["Ha! That's how we do it in Brackmoor!","Feel that? There's more.","Somebody get the mop."],taunt:["Go on. I'll still be here. I'm always here.","Thinking? Thinking gets you killed in here.","Barkeep! Another! This won't take long."],
-  dread:["What... what was that?","You're not from the city. You're not from anywhere."],lackey:["Surprise.","Always keep one up the sleeve.","Didn't see that, did you?"],
-  beaten:["This ain't over. Nothing kills me."],broken:["...You can't. Nobody can. ...What ARE you?"],
-  prelude:["(The Lantern & Lamprey: low beams, a smoking fire, every table gone quiet. A bald man in a leather jerkin is drinking at the bar, with a scar like a second grin running from his mouth to his ear.) Ruck Harrow. These are my streets. Jack sent you, did he.",
-    "(Nobody in the pub moves. Somebody quietly slides a broken bottle along the bar to him.)",
-    "City-folk asking about carts. Last one who asked about carts is under the floor. Sit down. Or lie down. Your pick."]};
+// Grinnin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
+ENEMY_LINES.Harrow={intro:["You. I hate your face already. Get over here so I can fix it.","Jack sent you? Bloody Jack. I'll skin him after I'm done with you, you city rat."],
+  armour:["My shirt! That was clean on Sunday, you mangy cur!","Hah! Didn't think I'd come to a fight soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
+  hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
+  attack:["Bottle, you git!","Chair leg! Eat it!","Have the poker, then, you filth!","Here, a kiss, you ugly sod."],heal:["Hold on. Thirsty.","Ahh. Better. Still hate you."],
+  rage:["RIGHT! Clear the bar! I'll gut this bloody rat myself!","Everybody out! This one's MINE!"],
+  low:["Can't kill me, you worm. Nobody kills me. Ask the Vanes. Ask the Crows.","Knifed, drowned and hanged, and I'm still here, you sorry bastard!"],flinch:["Argh! Damn you!"],
+  triumph:["Ha! How'd that taste, you rat?","Somebody get the mop. And a sack for this one.","That's Brackmoor, city scum!"],
+  taunt:["Stop gawping and fight, you useless lump.","Can't stand the sight of you. Hurry up and die.","Barkeep! Another! This bloody rat's taking forever."],
+  dread:["What... what the hell are you?","You ain't from the city. You ain't from anywhere decent."],lackey:["Surprise, you prat.","Always keep one up the sleeve, rat.","Didn't see that, did you, you thick sod?"],
+  beaten:["This ain't over, you rat. Nothing kills me."],broken:["...You can't. Nobody can. ...What the hell ARE you?"],
+  prelude:["(The Lantern & Lamprey: low beams, a smoking fire, every table gone quiet. A bald man in a leather jerkin is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so even scowling he seems to grin.) Grinnin' Harrow. These are my streets.",
+    "(Nobody in the pub moves. Somebody quietly slides a broken bottle along the bar to him. He looks you up and down and spits.)",
+    "Look at it. A city rat in my pub, asking about carts. I hate you already. Sit down, or lie down. I don't care which."]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};

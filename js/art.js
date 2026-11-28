@@ -115,7 +115,7 @@ function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
   // patchwork leather (Poor Jack): odd-coloured patches sewn over each armour piece with pale thread
   const patchwork=arm=>{
-    if(e.shirtOver&&arm[2]){const W=e.top||'#e8e0d0',WD=mix(W,'#5a4a3a',.16),WL=mix(W,'#ffffff',.4);  // Ruck: piece 2 is his white shirt, worn over the leather; beat it to shreds to reach the armour
+    if(e.shirtOver&&arm[2]){const W=e.top||'#e8e0d0',WD=mix(W,'#5a4a3a',.16),WL=mix(W,'#ffffff',.4);  // Harrow: piece 2 is his white shirt, worn over the leather; beat it to shreds to reach the armour
       arm[2]=[{d:'M62 100Q100 92 138 100L136 170L64 170Z',f:W},{d:'M112 98Q132 99 138 102L136 170L114 170Z',f:WD},
         {d:'M88 86L100 104L112 86Q100 90 88 86Z',f:sk},{d:'M82 84L90 85L99 101L87 96Z',f:W},{d:'M118 84L110 85L101 101L113 96Z',f:WD},{d:'M82 84L90 85L99 101',s:WD,w:.8},
         {d:'M100 104V170',s:WD,w:1},{d:C(102.5,114,1.1),f:WD},{d:C(102.5,126,1.1),f:WD},{d:C(102.5,138,1.1),f:WD},{d:C(102.5,150,1.1),f:WD},
@@ -150,7 +150,7 @@ function layers(e){
     {d:'M80 100Q60 78 62 40Q74 62 90 80Q91 90 92 100Z',f:cp},{d:'M120 100Q140 78 138 40Q126 62 110 80Q109 90 108 100Z',f:cpD},
     {d:'M82 98Q67 78 67 50Q77 68 90 82Z',f:ln},{d:'M118 98Q133 78 133 50Q123 68 110 82Z',f:lnD},
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
-  if(e.noCape)base.splice(capeAt,base.length-capeAt);  // no cloak at all (Ruck: a street boss in his shirtsleeves)
+  if(e.noCape)base.splice(capeAt,base.length-capeAt);  // no cloak at all (Harrow: a street boss in his shirtsleeves)
   else if(e.patch||e.petite||e.robe||e.noCollar)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
@@ -191,7 +191,7 @@ function layers(e){
     {d:'M86 101Q100 112 114 101L114 104Q100 116 86 104Z',f:mix(e.top,'#000000',.4)},{d:'M100 110V168',s:mix(e.top,'#000000',.3),w:1.2},
     {d:'M70 120Q76 140 72 168M128 120Q124 140 128 168',s:mix(e.top,'#000000',.3),w:1.2}]),{d:'M74 110Q86 105 96 106',s:'rgba(255,255,255,.14)',w:1.6},
     {d:'M88 104L90 108M94 106L95 110M105 106L104 110M111 104L109 108',s:Tr,w:.9});
-  if(e.shirt&&!PET){const W=e.top,WD=mix(W,'#5a4a3a',.35);  // a white button-down shirt open at the top (Ruck): an open collar showing the throat, a button line
+  if(e.shirt&&!PET){const W=e.top,WD=mix(W,'#5a4a3a',.35);  // a white button-down shirt open at the top (Harrow): an open collar showing the throat, a button line
     base.push({d:'M88 86L100 104L112 86Q100 90 88 86Z',f:sk},{d:'M100 104L98 101',s:skS,w:1},
       {d:'M82 84L90 85L99 101L87 96Z',f:W},{d:'M118 84L110 85L101 101L113 96Z',f:WD},{d:'M82 84L90 85L99 101',s:WD,w:.8},
       {d:C(100,116,1),f:WD},{d:C(100,124,1),f:WD});}
@@ -299,7 +299,7 @@ function layers(e){
   // a knife held normally: a short blade out of the bottom of the fist (Jack, Aisling; only Morwen holds hers reverse-grip)
   const knife=[{d:'M150 192Q157.5 190 165 192L165 195Q157.5 193.5 150 195Z',f:Tr},{d:C(157.5,193.6,1.2),f:e.gem},
     {d:'M155 195L160 195L159.6 214L157.5 220L155.4 214Z',f:steel},{d:'M157.5 196V214',s:'#7d8792',w:1},{d:'M155.4 196L155.8 213',s:'#ffffff',w:.8}];
-  // a broken bottle by the neck, jagged end down (Ruck)
+  // a broken bottle by the neck, jagged end down (Harrow)
   const bottle=[{d:Rc(155.2,186,4.6,10),f:'#2f5e55'},{d:Rc(155.6,186,1.2,9),f:'#8cc0aa'},{d:Rc(154.4,184,6.2,2.2),f:'#4f8a7a'},
     {d:'M152 196L163 196L165 206L162 203L160.5 210L158.5 204L156.5 211L155 203L151.5 207Z',f:'#2f5e55'},{d:'M153 197L155 205M161 197L163 204',s:'#8cc0aa',w:.8}];
   const rig={
@@ -316,7 +316,7 @@ function layers(e){
     {d:'M93 63Q91 69 93.6 75.4M107 63Q109 69 106.4 75.4',s:skD,w:1.2},
     {d:E(100,75.6,5.6,2.4),f:'#2a0a0e'},{d:Rc(95.2,74.6,9.6,1.9),f:'#e6dccb'},{d:'M97.6 74.6V76.5M100 74.6V76.5M102.4 74.6V76.5',s:'#9a8e80',w:.6},
     {d:'M94 74.4Q100 72.6 106 74.4',s:lipD,w:1.2},{d:'M94.6 77.4Q100 78.8 105.4 77.4',s:lip,w:1}];
-  if(e.shirt&&e.top){const W=e.top,WD=mix(W,'#5a4a3a',.35);for(const k of['rU','lU'])rig[k]=rig[k].map(it=>it.f===sk?{...it,f:W}:it.f===skS?{...it,f:WD}:it.f===skL?{...it,f:mix(W,'#ffffff',.3)}:it)}  // shirt sleeves rolled to the elbow (Ruck)
+  if(e.shirt&&e.top){const W=e.top,WD=mix(W,'#5a4a3a',.35);for(const k of['rU','lU'])rig[k]=rig[k].map(it=>it.f===sk?{...it,f:W}:it.f===skS?{...it,f:WD}:it.f===skL?{...it,f:mix(W,'#ffffff',.3)}:it)}  // shirt sleeves rolled to the elbow (Harrow)
   if(e.sleeve)for(const k in rig)rig[k]=rig[k].map(it=>it.f===sk?{...it,f:e.sleeve}:it.f===skS?{...it,f:mix(e.sleeve,'#000000',.3)}:it.f===skL?{...it,f:mix(e.sleeve,'#ffffff',.18)}:it);  // sleeves and gloves (story NPCs)
   if(PET){  // slimmer arms on narrower shoulders: squeeze each arm about its own line, and move the joints to match
     for(const k of['rU','rF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,18,0]}));

@@ -54,7 +54,7 @@ function buildFoe(e){
   const bg=$('bg');bgStatic=backdrop(e);bg.width=BW;bg.height=BH;drawBackdrop(0);
 }
 const TH=[.75,.5,.25],PIECES_STD=['Shoulders','Helmet','Lower chest','Upper chest'];
-// piece names can differ per enemy (Ruck: his shirt over his leather; August: a gorget)
+// piece names can differ per enemy (Harrow: his shirt over his leather; August: a gorget)
 const PIECES=new Proxy(PIECES_STD,{get:(t,k)=>typeof foe!=='undefined'&&foe&&foe.pieceNames&&foe.pieceNames[k]!==undefined&&/^\d$/.test(k)?foe.pieceNames[k]:t[k]});
 const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&&i>=1)?4:i};  // August: only his pauldrons can come off; past them his armour is unyielding
 function chips(){const p=piece(),a=foe.arm[p];
@@ -529,7 +529,7 @@ function windTick(dt){const W=wind;W.t+=dt;for(const o of W.g){const k=W.t-o.d;i
   if(W.g.every(o=>o.g.pop)&&W.t>1.4){wind=null;popExtra=0;state='popping';popT=0}}
 function drawWind(){const W=wind,u=Math.max(2,Math.round(cell/16));ctx.fillStyle='rgba(220,236,255,.85)';
   for(let i=0;i<14;i++){const y=((i*37)%N+.3)*cell,x=((W.t*2.4+i*.37)%1.4-.2)*size;ctx.fillRect(Math.round(x),Math.round(y),Math.round(cell*1.2),u)}}
-// Ruck's summon: a knife hidden up his sleeve flicks out and he goes at you with it (WRIST_STABS of WRIST_DMG; a ward stops one)
+// Harrow's summon: a knife hidden up his sleeve flicks out and he goes at you with it (WRIST_STABS of WRIST_DMG; a ward stops one)
 function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#c9d0d8">'+foe.key+' flicks out a hidden wrist knife!</span>','foe');let n=0;
   const stab=()=>{if(state!=='lackey')return;const f=$('foe');f.classList.remove('flinch');Pose.strike&&Pose.strike();hurtMe(WRIST_DMG,'Wrist knife');Sfx.hit(n===WRIST_STABS-1);shake('board');buzz([30,20,60]);
@@ -608,7 +608,7 @@ function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on',
 function startRage(){Stat.act('foe','rage');
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">RAGE!</span><small>'+foe.name+' tears up the board</small>','foe');buzz(150);shake();
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
-  cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:0};  // rageAll: Ruck clears the whole board first
+  cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:0};  // rageAll: Harrow clears the whole board first
 }
 function rageTick(dt){
   rq.t+=dt;
@@ -804,7 +804,7 @@ function battle(opt){
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);  // a durability of 0 = that piece isn't worn (Ruck: chest leather only)rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -847,7 +847,7 @@ function step(){
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:kinds,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv)Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)})}
   firstStep=false;
-  if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Ruck: every multi-strike of his, a swig of beer
+  if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
   if(dbl){const hits=Math.min(4,kinds);strikeBanner('Multi-strike x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
   made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Cleave gem!',x:c+.5,y:r+.1,life:1.6})});

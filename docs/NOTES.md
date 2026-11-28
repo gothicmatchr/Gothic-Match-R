@@ -377,9 +377,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ones, is "the real deal"); killing the Cardinal and toppling the Church breaks heaven's hold and frees him. His
   August2 line about "someone means to kill the Cardinal" is misdirection. Can cheat death once too: a twist in the
   final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
-- **Ruck Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Brackmoor's street-gang boss, fought in
-  the Lantern & Lamprey pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky,
-  thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Ruck`); a white button-down shirt open at the top under
+- **Grinnin' Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Brackmoor's street-gang boss, fought in
+  the Lantern & Lamprey pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky, swears at you
+  constantly and hates the sight of you (mild oaths only: bloody, sod, git, rat; for the age rating), thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Harrow`); a white button-down shirt open at the top under
   the leather (`shirt`, `top`: open collar, sleeves rolled to the elbow, no body showing through); no cloak (`noCape`). **His shirt is worn over his leather** (`shirtOver`, Jamil): piece 2 is the shirt
   (90), drawn over piece 3, the leather (170); beat the shirt to shreds (tatters stay at the hem) to reach the armour.
   Piece names per enemy (`pieceNames`: Shirt, Leather; August's Gorget). Chest only (pieces
@@ -591,7 +591,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Lorcan** has *Two Faces* (sly alley shuffle turning regretful: accordion, nylon guitar, English horn, viola; 160 BPM) and
   **Isolde** *Steel and Shadow* (cold and driving with a devoted violin line: synth bass, harp, sweep pad, Neapolitan Eb;
   176 BPM, hard breaks), both with rage versions, from `make_suite.py lorcan isolde` (TRACKS 7, 8). **Aisling** has a remix of Vigil (`make_suite.py aisling`: same progression and melodic seed, 168 BPM,
-  music box, choir, cello lead, flute, jungle breaks; TRACKS 9). **Ruck** has *Last Orders* (`make_suite.py ruck`: a rowdy drunken pub stomp, 158 BPM, fiddle, accordion,
+  music box, choir, cello lead, flute, jungle breaks; TRACKS 9). **Harrow** has *Last Orders* (`make_suite.py ruck`: a rowdy drunken pub stomp, 158 BPM, fiddle, accordion,
   honky-tonk piano, tuba, hard breaks; TRACKS 10; moment themes now 11–14).
 - `make_suite.py [key …]`: eight tracks from one composer (chord progression + sections with an energy level 0–4 gating pad /
   bass / arpeggio / lead / counter-line / bells; melodies from repeated 2-bar motifs on D harmonic minor bent to each chord),

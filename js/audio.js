@@ -16,13 +16,13 @@ const Music=(()=>{
   // 0: original theme, 1: Varro's theme, 2: Sister Morwen's theme. The Next button cycles through every track (all 11).
   // ?v=<build> makes phones fetch new audio after each deploy instead of reusing cached files
   const AV='?v='+((document.querySelector('meta[name=build]')||{}).content||'dev');
-  // 3-8: battle themes from tools/music/make_suite.py (Oren, Dask, Vesper, Andressa, Lorcan, Isolde, Aisling, Ruck). 11-14: moment themes with no rage
+  // 3-8: battle themes from tools/music/make_suite.py (Oren, Dask, Vesper, Andressa, Lorcan, Isolde, Aisling, Harrow). 11-14: moment themes with no rage
   // version (prelude, merchant, victory, defeat), which loop on their own and are left out of the battle playlist.
   const TRACKS=[['audio/battle_theme.ogg','audio/battle_theme_rage.ogg'],['audio/battle_theme2.ogg','audio/battle_theme2_rage.ogg'],
     ['audio/battle_theme3.ogg','audio/battle_theme3_rage.ogg'],
     ...['oren','dask','vesper','andressa','lorcan','isolde','aisling','ruck'].map(k=>['audio/theme_'+k+'.ogg','audio/theme_'+k+'_rage.ogg']),
     ...['vigil','pedlar','victory','defeat'].map(k=>['audio/theme_'+k+'.ogg','audio/theme_'+k+'.ogg'])].map(p=>p.map(u=>u+AV));
-  const BATTLE=11;  // tracks 0..10 are battle themes (7 Lorcan's Two Faces, 8 Isolde's Steel and Shadow, 9 Aisling's Vigil remix, 10 Ruck's Last Orders)
+  const BATTLE=11;  // tracks 0..10 are battle themes (7 Lorcan's Two Faces, 8 Isolde's Steel and Shadow, 9 Aisling's Vigil remix, 10 Harrow's Last Orders)
   let ti=Math.floor(Math.random()*BATTLE);
   const mk=src=>{const a=new Audio(src);a.preload='auto';a.volume=0;a.addEventListener('ended',()=>{if(a!==cur)return;if(ti>=BATTLE){a.currentTime=0;play()}else setTrack((ti+1)%BATTLE,true)});return a};
   const calm=mk(TRACKS[ti][0]),rageEl=mk(TRACKS[ti][1]);
@@ -48,7 +48,7 @@ const Music=(()=>{
   // switch theme: both versions change together and start from the top. keepRage: stay on the rage version
   function setTrack(i,keepRage){if(i===ti&&!keepRage)return;ti=i;const was=on()&&(!cur.paused||keepRage);clearInterval(fading);fading=null;stop();
     calm.src=TRACKS[i][0];rageEl.src=TRACKS[i][1];if(!keepRage)raging=false;mixT=raging?1:0;cur=raging?rageEl:calm;apply();if(was)play()}
-  const NAMES=['Requiem',"Varro's theme","Morwen's theme",'Garrison Bell (Oren)',"Warlord's Pyre (Dask)","Vesper's Prowl","Andressa's Quarrel",'Two Faces (Lorcan)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Ruck)',
+  const NAMES=['Requiem',"Varro's theme","Morwen's theme",'Garrison Bell (Oren)',"Warlord's Pyre (Dask)","Vesper's Prowl","Andressa's Quarrel",'Two Faces (Lorcan)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Harrow)',
     'Vigil (prelude)',"The Pedlar's Lantern",'Candles Gutter (victory)','Ashen Requiem (defeat)'];
   function next(){setTrack((ti+1)%TRACKS.length,true);document.dispatchEvent(new Event('trackchange'))}
   return{play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
