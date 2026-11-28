@@ -361,7 +361,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   characters say envoy / stranger / city-folk), in the lower left (`Envoy.art()`, a 96×128 design grid at ×1.35, same pixel
   size as the enemies). The character stands on the right facing us (the enemy figure itself, or a story NPC such as
   `VANE` built with the same `layers()`: `unarmed`, `robe` doublet + chain of office, `sleeve` gloves). In a scene
-  (`body.scening`) the board, chalices, satchel and HUD hide and the stage fills the screen; a parchment box along the
+  (`body.scening`) the board, chalices, satchel and HUD hide and the stage fills the screen (the speaker's `.fig` is sized
+  by width so it keeps its 200:170 shape: a fixed height used to squash it; the Envoy's size follows the stage width;
+  no rage outline in scenes); a parchment box along the
   bottom types each line (tap to finish / continue); at reply points the Envoy picks one of 2–3 replies (`{ask:[{l,then}]}`),
   which changes a line or two. Jamil's choices: an **opening** scene (`STORY.opening`, before the first fight of a new game,
   then Morwen's prelude) and a scene **after each win** (`STORY.after[key]`, played from `win()` before Spare/Kill, the

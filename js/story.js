@@ -110,7 +110,7 @@ const Story=(()=>{
     if(!env){const A=Envoy.art();env=document.createElement('canvas');env.id='envoy';env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(Envoy.art(),0,0);env.setAttribute('aria-hidden','true');st.appendChild(env)}
     if(!box){box=document.createElement('div');box.id='sceneBox';box.setAttribute('role','dialog');st.appendChild(box);
       box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return pick(+b.dataset.i);tap()})}}
-  function size(){const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect(),s=r&&r.width?r.width/180:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}
+  function size(){const st=document.getElementById('stage').getBoundingClientRect(),s=st.width?st.width/183:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}  // the Envoy's size follows the screen, not the speaker
   function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?'You':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
     box.classList.toggle('you',you);box.classList.remove('typed');txt=node.t;n=0;const el=box.querySelector('.line');clearInterval(typing);
     typing=setInterval(()=>{n=Math.min(txt.length,n+2);el.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(typing);typing=null;box.classList.add('typed')}},34)}

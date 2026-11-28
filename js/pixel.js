@@ -124,7 +124,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF);
   piece(0);
   if(this.flash>0){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,246,230,.85)';x.fillRect(0,0,RIGW,RIGH);x.globalCompositeOperation='source-over'}
-  if($('stage').classList.contains('rage')&&!f.classList.contains('down')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
+  if($('stage').classList.contains('rage')&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
     x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}};
 window.Comp=Comp;

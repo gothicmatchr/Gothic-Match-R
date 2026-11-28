@@ -456,7 +456,9 @@ body.scening main>.arena,body.scening main>.gauges,body.scening main>.satchel,bo
 body.scening .stage>.foehead,body.scening .stage>.pw,body.scening .stage>.armrow,body.scening .stage>.hudL,body.scening .stage>.hudR,
 body.scening .stage>.feed,body.scening .stage>.speech,body.scening .stage>.mus{display:none!important}
 body.scening main{grid-template-rows:minmax(0,1fr)!important}
-body.scening #foe{left:16%!important;right:-16%!important;top:4%!important;bottom:auto!important;height:72%!important}
+/* the figure keeps its own 200:170 shape: sized by width and stood on the dialogue box (a fixed height stretched it) */
+body.scening #foe{left:-2%!important;right:-30%!important;top:auto!important;bottom:19%!important;height:auto!important;display:flex;justify-content:center}
+body.scening #foe .fig{width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:200/170}
 body.scening #envoy{display:block;position:absolute!important;left:-16%;bottom:16%;z-index:6!important;image-rendering:pixelated;pointer-events:none}
 body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absolute!important;left:10px;right:10px;bottom:10px;z-index:9!important;min-height:21%;
   padding:14px 16px;color:#2a1608;background:var(--parch,linear-gradient(#f4ead0,#e6d5ab)) 0 0/179.2px 179.2px;background-color:#e6d5ab;box-shadow:inset 0 0 0 2px #6b4e1e,0 0 0 2px #0a080c;cursor:pointer;text-align:left}
