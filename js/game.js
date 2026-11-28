@@ -482,11 +482,16 @@ function bindTick(dt){const B=bind;B.t+=dt;const n=Math.ceil(BIND_SECS-B.t);
   if(B.done&&B.t-B.done>.5){bind=null;state='idle'}
   if(B.fail&&B.t-B.fail>.7){const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);
     bind=null;state='idle';hurtMe(BIND_DMG,'The chains snap tight',true);shake('board',true)}}  // they snap off into you
-function drawBind(){const B=bind,u=Math.max(2,Math.round(cell/18)),tight=B.fail?Math.min(1,(B.t-B.fail)/.6):0,cut=B.done?1:0,step=u*6;
-  const link=(x,y,lit)=>{ctx.fillStyle='#0a080c';ctx.fillRect(x-u,y-u,u*6,u*6);ctx.fillStyle=lit?'#c4cad2':'#6e7684';ctx.fillRect(x,y,u*4,u*4);ctx.fillStyle='#1c1e26';ctx.fillRect(x+u*1.5,y+u*1.5,u,u)};
-  if(cut)return;const m=Math.round(tight*cell*.35),L=size-2*m;
-  for(let k=0;k<L;k+=step){link(m+k,m+k,(k/step|0)%2);link(size-m-k-u*4,m+k,(k/step|0)%2);link(m+k,m,(k/step|0)%2);link(m+k,size-m-u*4,(k/step|0)%2);link(m,m+k,(k/step|0)%2);link(size-m-u*4,m+k,(k/step|0)%2)}  // an X and a frame of chain over the board, drawn in as they tighten
-  const cracks=Math.floor(B.n);ctx.fillStyle='#eceef2';for(let i=0;i<cracks;i++){const cx=size*(.25+.25*i),cy=size*.5;ctx.fillRect(cx-u,cy-u*3,u*2,u*6)}}
+// real chain: alternating links along a diagonal, one seen face-on (an oval ring with its hole), the next edge-on (a
+// short thick bar), in whole pixels with a dark drop shadow; four chains criss-cross the board (Jamil)
+const RING=['.##....','#..#...','#...#..','.#...#.','..#...#','...#..#','....##.'],BAR=['##...','.##..','..##.','...##'];
+function chainLine(x0,y0,dir,len,u){  // dir 1: down-right, -1: down-left
+  const put=(pat,x,y,col)=>{for(let r=0;r<pat.length;r++)for(let c=0;c<pat[r].length;c++)if(pat[r][c]==='#'){ctx.fillStyle=col(r,c);ctx.fillRect(Math.round(x+(dir>0?c:-c)*u),Math.round(y+r*u),u,u)}};
+  for(let k=0,t=0;t<len;k++){const x=x0+dir*t,y=y0+t,ring=k%2===0,pat=ring?RING:BAR;
+    put(pat,x+u,y+u,()=>'#0a080c');put(pat,x,y,(r,c)=>r+c<4?'#c4cad2':r+c>8?'#4a505e':'#8a929e');t+=(ring?5:3)*u}}
+function drawBind(){const B=bind;if(B.done)return;const u=Math.max(2,Math.round(cell/10)),tight=B.fail?Math.min(1,(B.t-B.fail)/.6):0,o=size*.26*(1-tight*.6);
+  for(const off of[-o,o]){chainLine(off,0,1,size-Math.abs(off)*0,u);chainLine(size+off,0,-1,size,u)}  // four chains, two each way, drawn inward as they tighten
+  const cracks=Math.floor(B.n);ctx.fillStyle='#eceef2';for(let i=0;i<cracks;i++){const cx=size*(.3+.2*i),cy=size*.5;ctx.fillRect(cx-u,cy-u*3,u*2,u*6)}}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
   Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}

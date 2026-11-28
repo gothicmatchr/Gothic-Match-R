@@ -405,7 +405,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up
   that turn, frosted violet (`frozen`, `drawFrozen`). It also **binds the board in chains** (`bindBoard`): shake the
-  phone `BIND_SHAKES` times within `BIND_SECS` (board taps count half); fail and they tighten and snap off for `BIND_DMG`. She never freezes a kind that would leave you no move
+  phone `BIND_SHAKES` times within `BIND_SECS` (board taps count half); fail and they tighten and snap off for `BIND_DMG`. Drawn as four real chains criss-crossing the board (`chainLine`: alternating
+  face-on rings and edge-on links in whole pixels with a drop shadow), no frame. She never freezes a kind that would leave you no move
   (`hasMove(skip)`), and the no-move shuffle also counts frozen gems as unmovable. Kept tasteful for the age rating (bare arms, fitted silk, nothing
   explicit; `bust`: her armour is the standard fem cuirass; once it's knocked off, a fuller figure in a white silk gown with a
   gold-trimmed neckline and a garnet pendant shows, shredded away from her shoulders, collarbone and midriff; nothing more
