@@ -29,14 +29,14 @@ const STORY={
       {s:'npc',t:"I meddled with small magics. What sleeps under that coast is not small. Something old wants feeding, envoy."},
       {ask:[{l:"Then help me stop it.",fx:{relic:'hush'},then:[{s:'npc',t:"Help? ...Take this candle, then. Light it, and whatever they summon will come slower to their call."}]},
             {l:"You'll answer for your own part.",fx:{gold:40,next:'foeSummon'},then:[{s:'npc',t:"Everyone answers, in the end. Take my purse, and my curse with it. The road ahead will know you are coming."}]}]}]},
-    Varro:{h:'Varro of Szarronetska',t:"Varro, a blustering highwayman, robbed the road but swore he never took whole caravans. Something howls by the salt marsh. He named the town: Brackmoor, a nest of fishermen and smugglers.",lines:[
+    Varro:{h:'Varro of Szarronetska',t:"On the salt-marsh road, Varro, a blustering highwayman, swore he robbed purses, never whole caravans. Something howls by the marsh at night. He pointed me up the cliff road, to a ruined chapel kept by a woman folk call a witch.",lines:[
       {s:'npc',t:"I yield! I yield. Hah... you fight like a tax collector."},
       {ask:[{l:"You rob carts on this road.",fx:{gold:35},then:[{s:'npc',t:"A purse here, a mule there! Not whole caravans. I'm a gentleman of the road, not a... a vanisher of wagons."},{s:'npc',t:"Here, here, take it. Consider it a toll. In reverse."}]},
             {l:"Seen any beasts?",fx:{next:'foeHurt'},then:[{s:'npc',t:"Seen? Heard. Something howls down by the salt marsh. My crew won't ride that stretch after dark. Neither will I. Not that I'm afraid."},{s:'npc',t:"Andressa put an arrow in one of them last week. Whoever you meet next, they'll be limping."}]}]},
-      {s:'npc',t:"There's a town down the coast. Brackmoor. Fishermen, smugglers, nobody friendly."},
-      {ask:[{l:"I'll start in the alleys.",fx:{routeText:'You head for the alleys of Brackmoor.'},then:[{s:'npc',t:"Wise. Somebody in the alleys always knows something. Mind your purse."}]},
-            {l:"I'll go straight to the garrison.",fx:{route:['Oren','Jack'],routeText:'You march straight up the hill to the garrison. The alleys can wait.'},then:[{s:'npc',t:"Bold! Foolish, but bold. The Captain there doesn't like visitors."}]}]}]},
-    August:{h:'August',t:"On the road into Brackmoor my brother August barred the way. He would not say what brought him to this coast, only that it was his to deal with and that I should go home. Only his pauldrons gave; the rest of his armour would not. When I pressed him he simply withdrew, and something waited behind his eyes.",lines:[
+      {s:'npc',t:"You want answers? Up the cliff road there's a ruined chapel. A woman keeps it now. A witch, they say. She knows things nobody should."},
+      {ask:[{l:"I'll find the chapel.",fx:{routeText:'You take the cliff road towards the chapel.'},then:[{s:'npc',t:"Mind the candles. And the crow. Especially the crow."}]},
+            {l:"I'll go to the garrison first.",fx:{route:['Oren','Morwen'],routeText:'You march up the hill to the garrison. The chapel can wait.'},then:[{s:'npc',t:"Bold! Foolish, but bold. The Captain there doesn't like visitors."}]}]}]},
+    August:{h:'August',t:"On the cliff road above Brackmoor my brother August barred the way. He would not say what brought him to this coast, only that it was his to deal with and that I should go home. Only his pauldrons gave; the rest of his armour would not. When I pressed him he simply withdrew, and something waited behind his eyes.",lines:[
       {s:'npc',t:"Enough. You've grown, pup. I'll give you that."},
       {ask:[{l:"What are you doing here, August?",fx:{gold:30},then:[{s:'npc',t:"My own business. Business you would not thank me for explaining."},{s:'npc',t:"Here. For the coach home."}]},
             {l:"Come home with me.",fx:{next:'ward'},then:[{s:'npc',t:"Home? There is nothing there for either of us now."},{s:'npc',t:"Keep your guard up, at least. The alleys bite."}]}]},
@@ -50,14 +50,13 @@ const STORY={
       {s:'npc',t:"Go on, then. Face the warlord. If you live, we'll talk about the Tide-Mother. Properly."},
       {ask:[{l:"Brother...",fx:{next:'ward'},then:[{s:'npc',t:"Don't. Not here. Shield up, pup. Always."}]},
             {l:"I'll come for you after.",fx:{next:'foeQuick'},then:[{s:'npc',t:"I'll be waiting. So, now, will Dask. Voices carry, in a place like this."}]}]}]},
-    Jack:{h:'Poor Jack',t:"In the back alleys of Brackmoor a lame cutthroat called Poor Jack and his dog Mutt tried to rob me. The docks are dead, he said: ships come in and their crews don't come out, and men in grey take crates and anyone walking alone.",lines:[
+    Jack:{h:'Poor Jack',t:"The coast road brought me first to Brackmoor, and in its back alleys a lame cutthroat called Poor Jack and his dog Mutt tried to rob me. The docks are dead, he said: ships come in and their crews don't come out, and men in grey take crates and anyone walking alone. He sent me to the highwayman on the salt-marsh road.",lines:[
       {s:'npc',t:"Don't... don't hurt Mutt. He's done nothin'."},
       {ask:[{l:"Why rob me?",fx:{gold:20},then:[{s:'npc',t:"Why? Look at me. Look at this place. Nobody works the docks no more. The ships come in, and the crews... don't come out."},{s:'npc',t:"Here. Have it back. I'm no good at this anyway."}]},
             {l:"Who buys stolen goods here?",fx:{trader:1},then:[{s:'npc',t:"Buys? Nobody buys. Men in grey come at night and take. Crates, barrels... and anybody walkin' alone."},{s:'npc',t:"There's a pale old pedlar who picks over what they drop. Tell him Jack sent you. He'll find you, after."}]}]},
-      {if:'beat:Oren',then:[{s:'npc',t:"You've been up the hill already? Then you know more'n me. The Captain was a decent sort, once."}],
-        else:[{s:'npc',t:"Folk here don't trust outsiders. The last ones askin' questions went up to see the Captain at the garrison. Never came back down the hill."}]},
-      {ask:[{l:"Keep your head down, Jack.",fx:{next:'ward'},then:[{s:'npc',t:"Always do, kind ser. You keep yours up. They come at you quick, the ones up there. Shield first, questions after."}]},
-            {l:"Here. Buy the dog some bread.",fx:{gold:-20,next:'foeHurt'},then:[{s:'npc',t:"...You're a strange one, city-folk. Here's one for free: the Captain's men drink at dusk. Hit 'em then, and they'll be slow."}]}]}]},
+      {s:'npc',t:"This is Brackmoor, city-folk, and it don't like outsiders. You want carts that vanished? Ask the highwayman on the salt-marsh road. Varro. He sees everythin' that rolls through."},
+      {ask:[{l:"Keep your head down, Jack.",fx:{next:'ward'},then:[{s:'npc',t:"Always do, kind ser. You keep yours up. Varro's lot come at you quick out on the marsh. Shield first, questions after."}]},
+            {l:"Here. Buy the dog some bread.",fx:{gold:-20,next:'foeHurt'},then:[{s:'npc',t:"...You're a strange one, city-folk. Here's one for free: Varro's lot drink at dusk. Hit 'em then, and they'll be slow."}]}]}]},
     Oren:{h:'Captain Oren',t:"Captain Oren held the garrison above Brackmoor by oath. His men guard the warehouses and the sealed cellars that run down to the sea, where chains rattle at night. His orders come sealed from the warlord Dask.",lines:[
       {s:'npc',t:"Hold. I yield the gate. ...You fight for the city?"},
       {ask:[{l:"What does the garrison guard?",fx:{item:'holy'},then:[{s:'npc',t:"We were told: the warehouses below. Locks, ledgers, no questions. I have asked no questions for a year."},{s:'npc',t:"Take this from the chapel stores. You will want it, where you are going."}]},

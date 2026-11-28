@@ -165,7 +165,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - Green (Plus) dust flows into the HP bar of whoever matched it (yours or the enemy's) and the bar tops up only as it
   lands (`pendHeal` in game.js: the heal still on its way; caught up after 1.5 s if no dust arrives).
 - Your green matches never heal the enemy.
-- **Fight order** (FOES in enemies.js): Sister Morwen, Varro, August, Poor Jack, Captain Oren, August (again, key `August2`), Warlord Dask.
+- **Fight order** (FOES in enemies.js, Jamil): Poor Jack, Varro, August, Sister Morwen, Captain Oren, August (again, key `August2`),
+  Warlord Dask. Story: Jack (Brackmoor's alleys) sends you to Varro (salt-marsh road), who points you up the cliff road to
+  Morwen's chapel; his route reply "I'll go to the garrison first." puts Oren before Morwen.
 - Enemy acts every 2 of your turns (Morwen every 3: `every:3` in FOES), and always after at most 3 (`QUIET_MAX`) whatever delays are
   stacked. Making specials no longer delays him; force gem use still does (+1, capped at 2).
   He matches all gems; goes for a heal only below 75% HP and then 35% of the time (`HEAL_BELOW`,
@@ -290,7 +292,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   unyielding helm piece), no tall collar (`noCollar`), blackened steel with silver trim, hand-pixelled face (`FACES.August`:
   high cheekbones, grey eyes with a teal glint, a knowing half-smile, a short full brown beard and moustache, brown hair
   showing under the hood). Calls the Envoy "pup". Theme: Andressa's Quarrel for now. Backdrop: the chapel in blue for now.
-- **Poor Jack** (3rd fight, HP 540; `js/jack.js` for his extras): a lame street cutthroat, desperate and poor rather than
+- **Poor Jack** (now the 1st fight, HP 460 and `hit` 2, softened for opening the game: at 540/3 the bot lost most fights to
+  poison + Mutt + heal-snatching; `js/jack.js` for his extras): a lame street cutthroat, desperate and poor rather than
   evil. Patchwork leather armour (`patch:1`: odd-coloured patches sewn on with pale thread, a patched leather hood instead
   of a helm, no tall cloak collar, a cord belt), a wooden crutch under his left arm (`crutch:1`), a hunch and a lurching
   limp every ~2.6 s (`limp:1`, `Pose.setLimp`), a hidden knife (`dagger:1`), a hand-pixelled face (`FACES.Jack`: gaunt, sunken cheeks and temples, dark bags under
