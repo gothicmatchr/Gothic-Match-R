@@ -641,7 +641,8 @@ function driveOff(){if(state==='over'||state==='scene')return;$('speech').classL
     overlay(`<h3>August withdraws</h3><p>He sheathes his blade and steps back into the dark, untouched where it counts.</p><p class="q">“Go home, pup.”</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
   if(S&&!/noprelude/.test(location.search)){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(S.lines,'August',leave,{key:foe.key,h:S.h,t:S.t})}else leave()}
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
-  Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro'},{key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
+  Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro';if(pre)preludePage()},  // retype the prelude page: it ran unseen behind the scene
+   {key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
 // the killing blow: time slows, sparks fly off the foe, a heavy boom
 function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(3)}
 function sparks(k){const r=$('foe').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;
