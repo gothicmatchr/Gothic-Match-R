@@ -400,7 +400,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up
   that turn, frosted violet (`frozen`, `drawFrozen`). Kept tasteful for the age rating (bare arms, fitted silk, nothing
-  explicit; a fuller bust, `bust`, on the fem cuirass). **Rage**: she refills the board with coins, not Plus gems, a
+  explicit; `bust`: her armour is the standard fem cuirass; once it's knocked off, a fuller figure in a white silk gown with a
+  gold-trimmed neckline and a garnet pendant shows). **Rage**: she refills the board with coins, not Plus gems, a
   temptation: each coin in her rage cascade pays you `RAGE_COIN_GOLD` (`rageCoins`). Soundly beaten: August promised the cult a choice; he has died before and it didn't take.
 - A fresh board holds at most `START_DIAMONDS` (5) diamonds.
 - **Dask's look** (Jamil): a clever, handsome Middle Eastern warlord (`FACES.Dask`: kohl-lined eyes, one brow raised, aquiline nose, knowing smile): black hair, boxed beard, chain mail (`mail`:
