@@ -380,7 +380,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Ruck Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Brackmoor's street-gang boss, fought in
   the Lantern & Lamprey pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky,
   thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Ruck`); a white button-down shirt open at the top under
-  the leather (`shirt`, `top`: open collar, sleeves rolled to the elbow, no body showing through); no cloak (`noCape`); chest leather only (pieces
+  the leather (`shirt`, `top`: open collar, sleeves rolled to the elbow, no body showing through); no cloak (`noCape`). **His shirt is worn over his leather** (`shirtOver`, Jamil): piece 2 is the shirt
+  (90), drawn over piece 3, the leather (170); beat the shirt to shreds (tatters stay at the hem) to reach the armour.
+  Piece names per enemy (`pieceNames`: Shirt, Leather; August's Gorget). Chest only (pieces
   with durability 0 aren't worn: `arm:[[..,0],[..,0],[..,0],[5,1,170]]`). Weapons: a broken bottle (`bottle`), with a chair
   leg and the poker in his lines. Summon: a hidden **wrist knife** (`wristKnife`, `WRIST_STABS`×`WRIST_DMG`). **Beer**:
   every multi-strike of his heals him `beer` HP. **Rage** clears the whole board (`rageAll`) and refills it with diamonds,

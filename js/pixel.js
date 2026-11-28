@@ -120,7 +120,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   x.drawImage(this.base,OX,OY);
   const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
-  for(const p of[2,3,1])piece(p);
+  for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Ruck's shirt is worn over his leather
   const limb=(U,F,S,E,aU,aF,noF)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
     const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y);

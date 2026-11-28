@@ -115,6 +115,11 @@ function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
   // patchwork leather (Poor Jack): odd-coloured patches sewn over each armour piece with pale thread
   const patchwork=arm=>{
+    if(e.shirtOver&&arm[2]){const W=e.top||'#e8e0d0',WD=mix(W,'#5a4a3a',.16),WL=mix(W,'#ffffff',.4);  // Ruck: piece 2 is his white shirt, worn over the leather; beat it to shreds to reach the armour
+      arm[2]=[{d:'M62 100Q100 92 138 100L136 170L64 170Z',f:W},{d:'M112 98Q132 99 138 102L136 170L114 170Z',f:WD},
+        {d:'M88 86L100 104L112 86Q100 90 88 86Z',f:sk},{d:'M82 84L90 85L99 101L87 96Z',f:W},{d:'M118 84L110 85L101 101L113 96Z',f:WD},{d:'M82 84L90 85L99 101',s:WD,w:.8},
+        {d:'M100 104V170',s:WD,w:1},{d:C(102.5,114,1.1),f:WD},{d:C(102.5,126,1.1),f:WD},{d:C(102.5,138,1.1),f:WD},{d:C(102.5,150,1.1),f:WD},
+        {d:'M76 118Q84 126 90 140M124 116Q118 128 116 142',s:mix(W,'#5a4a3a',.2),w:.9},{d:'M70 108Q80 104 92 106',s:WL,w:1.4}]}
     if(e.noHelm&&arm[1]){const Gd=mix(A,'#000000',.35);  // never a helm (August, Jamil): piece 1 is a steel gorget at the throat instead
       arm[1]=[{d:'M82 78Q100 88 118 78L124 97Q100 106 76 97Z',f:A},{d:'M100 86Q112 85 118 78L124 97Q112 103 100 104Z',f:Gd},{d:'M80 87Q100 96 120 87',s:K,w:1.2},
         {d:'M82 78Q100 88 118 78',s:Tr,w:1.6},{d:'M84 82Q92 86 98 87',s:Al,w:1.2},{d:'M76 97Q100 106 124 97',s:Tr,w:1.4},{d:C(100,96,1.8),f:Tr},{d:C(100,96,1.1),f:e.gem}]}
@@ -181,7 +186,8 @@ function layers(e){
       {d:'M86 157L83 170M100 157V170M114 157L117 170',s:TD,w:1},{d:'M92 158L91 170',s:TL,w:.8},
       ...(e.bust?[{d:'M85 101Q94 105 100 133M115 101Q106 105 100 133',s:Tr,w:1.1},{d:'M92 104Q100 110 108 104',s:Tr,w:.7},{d:C(100,112,1.8),f:Tr},{d:C(100,112,1.1),f:'#a8245a'}]:[]))}
   else if(e.top)base.push({d:'M64 102Q100 95 136 102L134 170L66 170Z',f:e.top},{d:'M112 101Q134 101 136 104L134 170L114 170Z',f:'rgba(0,0,0,.25)'},
-    ...(e.shirt?[{d:'M78 142Q86 148 92 158M120 140Q114 150 112 162',s:mix(e.top,'#5a4a3a',.25),w:1}]:[  // a loose shirt shows no body under it, only a crease or two
+    ...(e.shirt?[{d:'M78 142Q86 148 92 158M120 140Q114 150 112 162',s:mix(e.top,'#5a4a3a',.25),w:1},
+      ...(e.shirtOver?[{d:'M66 160L72 150L76 162L82 149L88 163L94 151L100 164L106 150L112 163L118 149L124 162L128 151L134 161L134 170L66 170Z',f:mix(e.top,'#2a1a12',.55)}]:[])]:[  // a loose shirt shows no body under it, only a crease or two
     {d:'M86 101Q100 112 114 101L114 104Q100 116 86 104Z',f:mix(e.top,'#000000',.4)},{d:'M100 110V168',s:mix(e.top,'#000000',.3),w:1.2},
     {d:'M70 120Q76 140 72 168M128 120Q124 140 128 168',s:mix(e.top,'#000000',.3),w:1.2}]),{d:'M74 110Q86 105 96 106',s:'rgba(255,255,255,.14)',w:1.6},
     {d:'M88 104L90 108M94 106L95 110M105 106L104 110M111 104L109 108',s:Tr,w:.9});

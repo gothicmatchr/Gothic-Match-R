@@ -53,7 +53,9 @@ function buildFoe(e){
   const f=$('foe');f.innerHTML='';f.appendChild(fig);
   const bg=$('bg');bgStatic=backdrop(e);bg.width=BW;bg.height=BH;drawBackdrop(0);
 }
-const TH=[.75,.5,.25],PIECES=['Shoulders','Helmet','Lower chest','Upper chest'];
+const TH=[.75,.5,.25],PIECES_STD=['Shoulders','Helmet','Lower chest','Upper chest'];
+// piece names can differ per enemy (Ruck: his shirt over his leather; August: a gorget)
+const PIECES=new Proxy(PIECES_STD,{get:(t,k)=>typeof foe!=='undefined'&&foe&&foe.pieceNames&&foe.pieceNames[k]!==undefined&&/^\d$/.test(k)?foe.pieceNames[k]:t[k]});
 const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&&i>=1)?4:i};  // August: only his pauldrons can come off; past them his armour is unyielding
 function chips(){const p=piece(),a=foe.arm[p];
   $('segs').innerHTML=armDur.map((d,i)=>'<i class="'+(i===p?'cur':'')+'"><b style="width:'+(d/(foe.arm[i][2]||1)*100)+'%"></b></i>').join('');
