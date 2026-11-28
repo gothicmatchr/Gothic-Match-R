@@ -260,6 +260,7 @@ function afterTurn(){rageHeal=false;
       if(r.delay){delayQ+=r.delay;}
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
+  if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
@@ -269,7 +270,7 @@ function afterTurn(){rageHeal=false;
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);state='falling'}
 }
-function enemyMove(){wardAtTurn=ward;logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
+function enemyMove(){wardAtTurn=ward;crossDone=false;logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
@@ -419,6 +420,15 @@ function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicma
 const MUS_VIGIL=7,MUS_PEDLAR=8,MUS_VICTORY=9,MUS_DEFEAT=10;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
 let winTalked=false;
+// August's Cross Slash: two blade-strokes cut an X corner to corner across the board; every ordinary gem on both diagonals
+// shatters and counts as his (strikes on you at half weight, Plus heals him, coins are stolen, his ??? bar fills).
+let crossDone=false,xslash=null;
+function crossSlash(){state='spell';const L=foe.lines.cross;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#8cc0d8">'+foe.name+' cuts a Cross Slash!</span>','foe');
+  xslash={t:0};Sfx.snap();setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60]);
+  setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
+    for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
+    for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
+    phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},420)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
 function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
   const leave=()=>{state='over';$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
@@ -815,7 +825,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);if(debris.length)debrisTick(dt)}
+function fxTick(dt){for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>.9)xslash=null}for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, crimson torn edges, tapered ends)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -831,7 +841,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#c8283e':'#3a0c14',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
+  const any=xslash||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -864,6 +874,11 @@ function drawFx(){
     fctx.fillStyle='#c84a2a';fctx.fillRect(-cell*.9,-4,6,3);fctx.fillRect(-cell*.9,1,6,3);fctx.restore();
     fctx.save();fctx.globalAlpha=.35;fctx.strokeStyle='#ffe8b0';fctx.lineWidth=2;fctx.beginPath();fctx.moveTo(arrow.sx,arrow.sy);fctx.lineTo(arrow.x,arrow.y);fctx.stroke();fctx.restore()}
   for(const r of rings){const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
+  if(xslash){const br=cv.getBoundingClientRect(),t=xslash.t,a=t<.4?1:Math.max(0,1-(t-.4)/.5);
+    for(const[k,x0,y0,x1,y1]of[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom],[Math.min(1,Math.max(0,(t-.12)/.16)),br.right,br.top,br.left,br.bottom]]){if(k<=0)continue;
+      const ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;fctx.globalAlpha=a;fctx.lineCap='square';
+      fctx.strokeStyle='#5e3a8a';fctx.lineWidth=cell*.34;fctx.beginPath();fctx.moveTo(x0,y0);fctx.lineTo(ex,ey);fctx.stroke();
+      fctx.strokeStyle='#8cc0d8';fctx.lineWidth=cell*.18;fctx.stroke();fctx.strokeStyle='#ffffff';fctx.lineWidth=cell*.06;fctx.stroke()}fctx.globalAlpha=1}
   for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
 }
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and

@@ -115,6 +115,9 @@ function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
   // patchwork leather (Poor Jack): odd-coloured patches sewn over each armour piece with pale thread
   const patchwork=arm=>{if(e.noNasal&&arm[1])arm[1]=arm[1].filter(it=>!/^M(98 32|98\.4 33|100\.8 33)h/.test(it.d||''));  // an open helm (August): no nose-guard over his face
+    if(e.hood&&arm[1]){const H0=e.cape,HD0=mix(H0,'#000000',.4),HL0=mix(H0,'#8fa6c8',.35);  // a cloth hood instead of a helm (August)
+      arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
+        {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1}]}
     if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
     const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
     const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
@@ -135,7 +138,7 @@ function layers(e){
     {d:'M80 100Q60 78 62 40Q74 62 90 80Q91 90 92 100Z',f:cp},{d:'M120 100Q140 78 138 40Q126 62 110 80Q109 90 108 100Z',f:cpD},
     {d:'M82 98Q67 78 67 50Q77 68 90 82Z',f:ln},{d:'M118 98Q133 78 133 50Q123 68 110 82Z',f:lnD},
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
-  if(e.patch||e.petite||e.robe)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
+  if(e.patch||e.petite||e.robe||e.noCollar)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy

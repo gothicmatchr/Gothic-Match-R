@@ -277,9 +277,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   **Only his pauldrons break** (`unbreak:1`: `piece()` reports no armour once they're gone, so everything hits HP; the
   rest shows as "Unyielding armour"). **Something extra** (`noSummon:1`): his power bar is labelled "???", fills from his
   matches but caps just short of full and never fires; as it fills, teal and violet motes rise around him and his eyes
-  glint teal (`glint` class → `fa` face). Open helm (`noNasal`), blackened steel with silver trim, a dark-blue cloak like
-  the Envoy's, hand-pixelled face (`FACES.August`: clean-shaven, high cheekbones, grey eyes with a teal glint, a knowing
-  half-smile). Calls the Envoy "pup". Theme: Andressa's Quarrel for now. Backdrop: the chapel in blue for now.
+  glint teal (`glint` class → `fa` face). **Cross Slash** (`cross:1`, `crossSlash`): on `CROSS_CHANCE` (60%) of his turns,
+  after his move, two blade-strokes cut an X corner to corner across the board (drawn on the fx layer) and every ordinary
+  gem on both diagonals shatters as his (`resolve` in the enemy phase at `CROSS_MULT` 0.5: strikes on you, Plus heals him,
+  coins stolen, ??? bar fills); lines `lines.cross`. Look: a dark-blue cloth **hood** in place of a helm (`hood:1`, still the
+  unyielding helm piece), no tall collar (`noCollar`), blackened steel with silver trim, hand-pixelled face (`FACES.August`:
+  high cheekbones, grey eyes with a teal glint, a knowing half-smile, a short full brown beard and moustache, brown hair
+  showing under the hood). Calls the Envoy "pup". Theme: Andressa's Quarrel for now. Backdrop: the chapel in blue for now.
 - **Poor Jack** (3rd fight, HP 540; `js/jack.js` for his extras): a lame street cutthroat, desperate and poor rather than
   evil. Patchwork leather armour (`patch:1`: odd-coloured patches sewn on with pale thread, a patched leather hood instead
   of a helm, no tall cloak collar, a cord belt), a wooden crutch under his left arm (`crutch:1`), a hunch and a lurching

@@ -79,3 +79,5 @@ const DANGER_STEAL=1.5;
 const POISON_TURNS=3,POISON_HIT=.1;
 // Poor Jack sometimes takes the heal from your Plus matches for himself: chance per heal, at most once per SNATCH_GAP seconds
 const SNATCH_CHANCE=.3,SNATCH_GAP=6;
+// August's Cross Slash: chance on each of his turns, and the weight of the shattered gems as his blows
+const CROSS_CHANCE=.6,CROSS_MULT=.5;

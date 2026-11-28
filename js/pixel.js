@@ -311,7 +311,12 @@ FACES.August={o:[74,29],
     for(let y=24;y<=29;y++){P(6,y,k(3));P(25,y,k(2))}for(let x=7;x<=10;x++)P(x,29,k(3));for(let x=21;x<=24;x++)P(x,29,k(2));  // cheekbones
     for(let y=20;y<=27;y++)P(15,y,k(5));for(let y=21;y<=28;y++)P(17,y,k(3));P(14,28,k(2));P(18,28,k(2));for(let x=15;x<=17;x++)P(x,28,k(3));  // straight nose
     for(let y=36;y<=44;y++){P(5,y,k(3));P(26,y,k(2))}for(let x=10;x<=21;x++)P(x,45,k(2));         // a clean, firm jaw
-    P(15,38,k(5));P(16,38,k(4))},                                                                 // chin
+    P(15,38,k(5));P(16,38,k(4));                                                                  // chin
+    const bd=i=>C_('leather',i);                                                                  // a short, full brown beard, trimmed
+    for(let y=29;y<=47;y++)for(let x=2;x<=29;x++){const jaw=x<8||x>23||y>36;if(!jaw&&!(y>=32&&y<=33&&x>=10&&x<=21))continue;if(y>=34&&y<=36&&x>=11&&x<=20)continue;
+      S(x,y,(x*5+y*3)%7===0?bd(3):(x+y)%3===0?bd(1):bd(2))}
+    for(let x=10;x<=21;x++)S(x,32,x===10||x===21?bd(1):bd(2));                                       // moustache
+    for(let x=6;x<=25;x++){const y=5+((x*7)%3);for(let yy=3;yy<=y;yy++)P(x,yy,(x+yy)%3?bd(2):bd(3))}},  // brown hair under the hood
   fn(P){const k=i=>C_('skin',i),h=i=>C_('oxblood',i),g=C_('silver',4);
     for(const s of[1,-1]){const X=x=>s>0?x:31-x;
       [[6,16],[7,15],[8,15],[9,15],[10,15],[11,15],[12,16]].forEach(([x,y])=>P(X(x),y,h(1)));      // level, dark auburn brows
