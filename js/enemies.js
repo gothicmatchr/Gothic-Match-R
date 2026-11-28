@@ -150,7 +150,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for thee.","Stay. Good."],
   low:["Thou couldst stop. No one would know. No one in Heaven is watching.","Why fight for them? They never once asked what thou wanted."],
   flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now thou knowest how we feel.","I told thee I'd be gentle. I lied."],
-  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every city thou'st burned. Worth it?","I can wait. I've waited centuries for thee."],
+  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited centuries for thee."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Oh, thou art beautiful when thou art angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
   prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the face of the Mother's faithful.",
@@ -164,6 +164,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   rise:["Not yet, pup. I've died before. It didn't take."],
   taunt:["{hour}, and still you hold the envoy up for me.","{mins} minutes you've given me tonight. I'm flattered.","Put it down. Go to sleep. I'll still be here."],
   low:["We could both be free. Doesn't that tempt you, even a little?","Heaven never asked you either, pup."],
+  risen:["So it's to be His will. Again. And for eternity.","You, holding it. Did you feel that? He won't even let you lose. Where's your choice now?","Again. His will, and for eternity. I'll keep dying for a freedom you'll never be allowed.","Put it down, if you like. He'll only pick you back up."],
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth.",
     "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
     "And you. Yes, you, holding the envoy up to the light at {hour}. Don't you want to see what happens when no one is holding the strings?"]};

@@ -674,9 +674,10 @@ function win(){
   else overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
+let riseN=0;  // August breaks the fourth wall each time you rise (his `risen` lines, in order)
 function riseAgain(){const el=document.createElement('div');el.id='rise';el.innerHTML='<p>RISE AGAIN MY CHILD</p>';document.body.appendChild(el);
   Music.setTrack(MUS_VIGIL);Sfx.boom(2);buzz([200,120,400]);requestAnimationFrame(()=>el.classList.add('on'));let gone=false;
-  const go=()=>{if(gone)return;gone=true;score=battleScore;battle({retry:1});el.classList.remove('on');setTimeout(()=>el.remove(),900)};
+  const go=()=>{if(gone)return;gone=true;score=battleScore;battle({retry:1});const L=foe.lines.risen;if(L)setTimeout(()=>sayText(L[(riseN++)%L.length]),1300);el.classList.remove('on');setTimeout(()=>el.remove(),900)};
   setTimeout(()=>el.addEventListener('click',go),1800);setTimeout(go,5200)}
 function lose(){
   if(foe.key==='August3'&&Prog.run.revived){state='over';Stat.end('LOSS, risen');riseAgain();return}  // the finale (Jamil): endless lives, never signposted

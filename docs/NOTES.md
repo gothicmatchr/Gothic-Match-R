@@ -370,14 +370,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **The finale declaration and endless lives** (Jamil): the Envoy says almost nothing all game; after August3's prelude a
   scene (`STORY.declare`, `{reveal}` node) shows their true self (hood thrown back, pale-gold hair, halo: `Envoy.art(true)`)
   declaring for God against August. In that fight you cannot lose: once the one cheat of death is spent, dying shows
-  `riseAgain` ("RISE AGAIN MY CHILD", the only all-caps text in the game; never signposted) and the fight restarts.
+  `riseAgain` ("RISE AGAIN MY CHILD", the only all-caps text in the game; never signposted) and the fight restarts, and
+  August breaks the fourth wall (`risen` lines in order: "So it's to be His will. Again. And for eternity.").
   No other all-caps text: dialogue shouts are lower case, labels use small caps.
 - **Why the Envoy was sent / the beasts** (Jamil): heaven arranged it; Vane only thinks he chose you (letters of praise no one
   remembers writing, arriving the morning after his agent went quiet). The twist: you knew August's plan all along and were
   sent by God to stop him; the finale reveals it (sad ending: August only wanted free will, and you end him gladly). The
   carters' "beasts" are real hounds of the pit from the salt marsh where the cult prays (Dask tells, Aisling confirms).
 - **The Envoy's secret** (Jamil): the Envoy is a **lieutenant of heaven**, hence the unnatural strength and the one
-  revival per journey. Ancient; over the eras has done terrible things to mankind in the Church's name ("the fire": a
+  revival per journey. Ancient; over the eras has done terrible things to mankind in the Church's name (Jamil scrapped "the fire" backstory; was: a
   city burned on orders, long ago). **August is a general of heaven** and worse still. Reveal slowly: early foes only
   sense something wrong (`dread`/`low` lines), Morwen senses August is not a man (a chain that runs *up*), and later the
   occultists work out who the Envoy is, are petrified (they see death) and fight for their lives (Dask begs). Finally
@@ -503,9 +504,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   medicine chest (25 HP + enemy waits), Dask powder horn (reshuffle), Lorcan hip flask (chalices start 1/4), Isolde mail coif (start
   with a Ward), Aisling smelling salts (30 HP + cure poison). Replies: Morwen's chapel candle, the flask of vitriol. Varro's pistols: your Goblet power also
   shatters 3 Diamonds (`starPick`); Morwen won't join, prefers death, and tells of August's bargain (a "tenant" lends him
-  strength) and the fire. Oren sails off; Dask wants to know how.
+  strength). Oren sails off; Dask wants to know how.
 - **The Envoy is frighteningly strong**: foes say `dread` lines when you land a big blow (≥ max(40, 8% HP), twice a fight,
-  `strikeFx`) and `low` lines hint at it. Beaten foes react by personality (see Soundly beaten). August knows what the Envoy is (low-key: neither of them is ordinary, "the night of the fire").
+  `strikeFx`) and `low` lines hint at it. Beaten foes react by personality (see Soundly beaten). August knows what the Envoy is (low-key: neither of them is ordinary).
 - **Scenes**: the Envoy is always seen **from behind** (hooded travel cloak, satchel strap; never named or gendered;
   characters say envoy / stranger / city-folk), in the lower left (`Envoy.art()`, a 96×128 design grid at ×1.35, same pixel
   size as the enemies). The character stands on the right facing us (the enemy figure itself, or a story NPC such as
