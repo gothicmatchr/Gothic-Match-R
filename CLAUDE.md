@@ -211,7 +211,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   nock). Idle nudge every 3.2 s on your turn: a small crossbow fades in over the gem, draws it down
   and lets go. No text label. Aiming shows the full crossbow flexing with the pull.
 - Buckets fill from gem dust: the bar rises only as dust lands (`shown[]`; `gauge[]` is the true
-  total, 1.5 s catch-up if no dust arrives); fire once the bar is visibly full; tap to fire; each heals 20% of round max HP.
+  total, 1.5 s catch-up if no dust arrives); fire once the bar is visibly full; tap to fire; each heals `BUCKET_HEAL` (12%, was 20%) of max HP.
+  Caps (`GEMS[].cap`) were raised ~40% (Shield 180, Coin 230, Square 310, Star 385) because they filled too quickly.
   Emptying a bucket does **not** damage the enemy (removed: it stripped armour too fast and unclearly).
   Slingshot hits still fire the piece's weak bucket ×1.5 as armour damage (`fire()`).
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.

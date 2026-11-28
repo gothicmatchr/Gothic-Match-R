@@ -1180,6 +1180,6 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
     if(t===4){ammo++;const a=$('ammoTag'),was=!a.hidden;renderMe();if(!was)a.classList.add('due');flyIcon(b,a,icons[4],1,()=>a.classList.remove('due'))}
     if(t===1){ward=1;const w=$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,icons[1],1,()=>w.classList.remove('due'))}
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
-    const hl=Math.min(Math.round(roundMax*.2),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
+    const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();Prog.newRun();battle();if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
