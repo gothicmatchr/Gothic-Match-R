@@ -211,7 +211,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 @keyframes lunge2{0%{transform:translateY(-3px)}25%{transform:translateY(-5px)}45%{transform:translateY(10px)}70%{transform:translateY(5px)}100%{transform:none}}
 .art2 #bg{object-fit:cover}
 /* V2 board and UI chrome: gold pixel frame (--frame, drawn in board2.js), palette colours, square pixel edges */
-.art2 .box{border-radius:0;background:#0a080c;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.art2 .box{border-radius:0;background:#1f1a24;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .art2 .box::before,.art2 .stage::before{content:"";position:absolute;pointer-events:none;z-index:3;border:9px solid transparent;border-image:var(--frame) 6 / 9px round;image-rendering:pixelated;box-shadow:none;border-radius:0}
 .art2 .box::before{inset:-4px}.art2 .stage::before{inset:0}
 .art2 .stage,.art2 #c{border-radius:0}

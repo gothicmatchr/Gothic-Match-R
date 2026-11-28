@@ -88,8 +88,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   orbs. Overrides `gemArt`/`gemCanvas` and the `COLORS` used by bursts and dust.
   Gem 5 (Star in code) is drawn in V2 as a **garnet glass goblet** with dark wine and a thin gold rim (`goblet()`;
   the star read poorly), and renamed Goblet for display (`GEMS[5].n`/`atk`, "Goblet power!"). Glass rather than gold,
-  so it never reads as one of the gold chalice buckets. `boardTile()` is the carved-stone
-  board with gold studs (drawn by `draw()` in game.js when present). `--frame` is a gold 9-slice frame used by CSS
+  so it never reads as one of the gold chalice buckets. `boardTile()` is one continuous
+  dusk-violet stone surface with an ogee trellis off the cell grid, quatrefoils (some gold) and a dithered rim (Jamil: the
+  black per-cell slabs were hard on the eye and boxed every gem in). `--frame` is a gold 9-slice frame used by CSS
   `border-image` on the stage, board, buckets and satchel slots. V2 UI styles are the `.art2` rules at the end of game.css.
   Also in board2.js: `pixelDraw()` renders a live vector drawing at art resolution (palette snap + outline, then scaled
   up crisply); the crossbow and warhammer swing go through it (overridden on DOMContentLoaded, after game.js loads).
@@ -229,9 +230,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.
   Square: **Granite** (Jamil; first called Masonry; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
   around it turns into that kind and resolves as one big match (not diamonds: the tap clunks); free action; tap the chalice again to cancel.
-  Star: **Star power** instead of an armour attack — tap any non-special gem (diamonds allowed);
-  up to 5 random gems of that kind shatter at 1.25× value; free action; tap the bucket again
-  to cancel.
+  Star/Goblet: **Goblet power** (Jamil: no choosing): up to 5 random diamonds shatter at 1.25× value (`gobletBlast`);
+  free action.
 - **Items** (`ITEMS` in config.js): Healing draught 70g (+35 HP), Hourglass 80g (enemy waits one more
   turn), Holy water 100g (every diamond shatters), Warhammer 150g (a Crush gem drops onto a random cell).
   Bought from the merchant after a win (spare/kill screen → Merchant) or mid-battle from the satchel's
@@ -383,6 +383,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Preludes tell the scene and story only, never the enemy's mechanics** (Jamil: summons and tricks are learnt through
   other dialogue). Hints in soundly-beaten scenes: Jack → Varro's archer and Morwen's crow, Varro → August's cross
   slash, Morwen → Oren's power blow, Oren → Dask's barrage, Dask → Lorcan's dog and vial, Lorcan → Isolde's blade and summon).
+- Jack's hidden breastplate comes once per journey (`Prog.mark('stash')`), so Rise again doesn't hand it back.
 - **Fight build checklist** (every character): battle lines intro/armour/hurt/attack/heal/rage/low/flinch/triumph/taunt/
   dread/beaten/broken (+ lackey if it summons), a 2–3 page prelude, a V2 face with fn/ff/fa, exhaustion (tired pose +
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.

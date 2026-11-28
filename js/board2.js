@@ -115,20 +115,26 @@ gemArt=function(t){if(cache[t])return cache[t];let c;
   return cache[t]=c};
 gemCanvas=function(t,px){const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingEnabled=false;
   const g=Math.round(px*.05);x.drawImage(gemArt(t),g,g,px-2*g,px-2*g);return o};
-/* ---------- carved-stone board ---------- */
+/* ---------- board: one continuous surface, no slab under each gem ----------
+   (Jamil: the black carved slabs were hard on the eye and boxed every gem in.) A muted dusk-violet stone with a gothic
+   ogee trellis that ignores the cell grid, small quatrefoils where its lines cross, a dim gold thread in a few of them,
+   and a dithered darkening toward the rim. Palette colours only. */
 const CT=30;let tile=null;
-window.boardTile=function(){if(tile)return tile;const W=CT*N;tile=document.createElement('canvas');tile.width=tile.height=W;const x=tile.getContext('2d'),O=R_.obsidian,G=R_.gold;
-  let seed=11;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
-  x.fillStyle=O[0];x.fillRect(0,0,W,W);
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const X=c*CT,Y=r*CT,b=(r+c)%2?1:2;
-    x.fillStyle=O[b];x.fillRect(X+1,Y+1,CT-2,CT-2);
-    x.fillStyle=O[b+1];x.fillRect(X+1,Y+1,CT-2,1);x.fillRect(X+1,Y+1,1,CT-2);  // lit top/left bevel
-    x.fillStyle=O[0];x.fillRect(X+1,Y+CT-2,CT-2,1);x.fillRect(X+CT-2,Y+1,1,CT-2);  // shadowed bottom/right
-    // a faint carved quatrefoil sunk into each slab
-    x.fillStyle=O[Math.max(0,b-1)];for(const[a,bb]of[[0,-4],[0,4],[-4,0],[4,0]])for(let i=-1;i<=1;i++){x.fillRect(X+14+a+i,Y+14+bb-1,1,1);x.fillRect(X+14+a+i,Y+14+bb+1,1,1);x.fillRect(X+14+a-1,Y+14+bb+i,1,1);x.fillRect(X+14+a+1,Y+14+bb+i,1,1)}
-    for(let k=0;k<3;k++){x.fillStyle=rnd()<.5?O[0]:O[b+1];x.fillRect(X+3+Math.floor(rnd()*(CT-6)),Y+3+Math.floor(rnd()*(CT-6)),1,1)}}
-  // antique gold studs where the slabs meet
-  for(let r=1;r<N;r++)for(let c=1;c<N;c++){const X=c*CT,Y=r*CT;x.fillStyle=G[1];x.fillRect(X-2,Y-2,4,4);x.fillStyle=G[3];x.fillRect(X-1,Y-1,2,2);x.fillStyle=G[5];x.fillRect(X-1,Y-1,1,1)}
+window.boardTile=function(){if(tile)return tile;const W=CT*N;tile=document.createElement('canvas');tile.width=tile.height=W;const x=tile.getContext('2d'),O=R_.obsidian,V=R_.violet,G=R_.gold;
+  const px=(X,Y,c)=>{if(X>=0&&Y>=0&&X<W&&Y<W){x.fillStyle=c;x.fillRect(X,Y,1,1)}};
+  x.fillStyle=O[3];x.fillRect(0,0,W,W);
+  const B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];  // 4x4 ordered dither
+  // a soft lighter bloom in the middle and a darker rim, by ordered dither between neighbouring stone tones
+  for(let Y=0;Y<W;Y++)for(let X=0;X<W;X++){const d=Math.hypot(X-W/2,Y-W/2)/(W*.71),t=B[Y&3][X&3]/16;
+    if(d<.42&&t<(.42-d)*1.6)px(X,Y,O[4]);else if(d>.62&&t<(d-.62)*2.4)px(X,Y,d>.86&&t<(d-.86)*3?O[1]:O[2])}
+  // ogee trellis: two families of gently waving diagonals, spaced 2.5 cells so they never outline a cell
+  const S=CT*2.5,wave=u=>Math.round(Math.sin(u/S*Math.PI*2)*4);
+  for(let k=-W;k<2*W;k+=S)for(let t=0;t<W;t++){px(Math.round(k+t)+wave(t),t,O[2]);px(Math.round(k-t+W)-wave(t),t,O[2]);
+    px(Math.round(k+t)+wave(t)+1,t,O[4]);px(Math.round(k-t+W)-wave(t)-1,t,O[4])}  // a lit edge on each line
+  // quatrefoils where the trellis crosses (every other one threaded with dim gold)
+  let n=0;for(let a=-W;a<2*W;a+=S)for(let b=-W;b<2*W;b+=S){const cx=Math.round((a+b)/2+W/2),cy=Math.round((a-b)/2+W/2);if(cx<-8||cy<-8||cx>W+8||cy>W+8)continue;
+    const gold=(n++)%2===0;for(const[ox,oy]of[[0,-4],[0,4],[-4,0],[4,0]])for(let q=0;q<16;q++){const an=q/16*Math.PI*2;px(cx+ox+Math.round(Math.cos(an)*2.6),cy+oy+Math.round(Math.sin(an)*2.6),gold?G[1]:V[2])}
+    px(cx,cy,gold?G[3]:V[3]);px(cx-1,cy,O[2]);px(cx+1,cy,O[2])}
   return tile};
 /* ---------- gold 9-slice frame ---------- */
 {const F=18,c=document.createElement('canvas');c.width=c.height=F;const x=c.getContext('2d'),G=R_.gold,O=R_.obsidian,f=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
