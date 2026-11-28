@@ -230,7 +230,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.
   Square: **Granite** (Jamil; first called Masonry; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
   around it turns into that kind and resolves as one big match (not diamonds: the tap clunks); free action; tap the chalice again to cancel.
-  Star/Goblet: **Goblet power** (Jamil: no choosing): up to `GOBLET_N` (3) random diamonds shatter at 1.25× value (`gobletBlast`; Varro as an ally adds 3, so he matters);
+  Star/Goblet: **Goblet power** (Jamil: no choosing): up to `GOBLET_N` (3) random diamonds shatter one by one in random order (`GOBLET_GAP`) at 1.25× value (`gobletBlast`; Varro as an ally adds 3, so he matters);
   free action.
 - **Items** (`ITEMS` in config.js): Healing draught 70g (+35 HP), Hourglass 80g (enemy waits one more
   turn), Holy water 100g (every diamond shatters), Warhammer 150g (a Crush gem drops onto a random cell).
@@ -395,7 +395,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Face `FACES.Isolde` (Morwen's head shape, scar, auburn hair). Lorcan went north, came back for her.
 - **Mirelle** (fight 10, last before August's finale; Jamil described her, name is Claude's placeholder): a temptress of the
   occult who tries to win the Envoy to the occult's view (the Church burned her mother; Heaven never asked what the Envoy
-  wanted). Flowing white robes, honey-gold hair with a crimson ribbon (Jamil: she looked too like Morwen); silk and cloth armour
+  wanted). Flowing white robes, honey-gold hair with a long flat crimson ribbon down the side (Jamil: she looked too like Morwen); silk and cloth armour
   only (low durability), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up

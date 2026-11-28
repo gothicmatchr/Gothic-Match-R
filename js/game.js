@@ -820,7 +820,8 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
     for(let i=0;i<3&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
   clearLog();Sfx.bucket();floats.push({s:'×1.25!',x:c0+.5,y:r0-.2,life:1.4});
   pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Andressa shoots '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
-  state='idle';$('choose').classList.remove('on');finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25)}
+  state='idle';$('choose').classList.remove('on');const gs=finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25);
+  if(t===RED){for(let i=gs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gs[i],gs[j]]=[gs[j],gs[i]]}gs.forEach((g,i)=>g.bAt=i*GOBLET_GAP);popExtra=0}}  // the Goblet's diamonds go one by one, in random order, so you can watch
 function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult){
   const gs=[];cells.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];if(keepSL&&g.t===SL)return;g.pop=true;gs.push(g)});
   combo=1;resolve(gs,bonus,x,y,false,mult||1,healGreens);combo=0;

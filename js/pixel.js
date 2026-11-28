@@ -398,7 +398,7 @@ FACES.Dask={o:[74,29],
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,31,K);P(19,30,K);P(20,29,K);for(let x=13;x<=18;x++)P(x,32,f(1))}}}  // a fierce half-smile
 // Mirelle: a temptress of the occult in flowing white. Pale warm skin, heavy-lidded violet eyes with a long winged lash,
-// dark red lips, a beauty mark, honey-gold hair swept to one side and tied with a crimson ribbon. fn: a knowing, inviting smile; ff: lips parted, eyes
+// dark red lips, a beauty mark, honey-gold hair swept to one side, a long flat crimson ribbon trailing down the far side. fn: a knowing, inviting smile; ff: lips parted, eyes
 // wide; fa: eyes narrowed, a slow red smile.
 {const k=i=>C_('skin',i),L=i=>C_('oxblood',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0),hb=i=>[C_('gold',2),C_('gold',3),C_('gold',5)][i];
  const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,Y=o.lash??19,rows=o.rows??2;
@@ -417,9 +417,9 @@ FACES.Dask={o:[74,29],
     for(let y=6;y<=34;y++){const e=Math.round(16-hw(y)+.4+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%3?hb(1):hb(2));if(y<30)P(e+2,y,hb(1))}  // hair falling over one side
     for(let y=8;y<=20;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,hb(0))}
     for(let x=3;x<=28;x++){const e=Math.round(7+(x-3)*.18);for(let y=4;y<=e;y++)P(x,y,(x+y)%6===0?hb(2):y===e?hb(0):hb(1));S(x,e+1,k(3))}  // swept to one side
-    const rb=i=>C_('oxblood',i),bow=[  // a crimson ribbon bow in her hair: two loops, a knot, two tails
-      '..aaa.....aaa..','.abbba...abbba.','abcccbaaabcccba','abccbbadabbccba','.abbba.d.abbba.','..aaa.bdb.aaa..','.....ab.ba.....','....ab...ba....','...ab.....b....'];
-    bow.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')P(2+x,2+y,rb({a:2,b:4,c:5,d:3}[ch]))}))},
+    const rb=i=>C_('oxblood',i);  // a long, flat crimson ribbon tied round her hair, trailing back down the far side of her head
+    for(let x=19;x<=29;x++){const y=Math.round(5+(x-19)*.25);P(x,y,rb(x<23?5:4));P(x,y+1,rb(3))}             // tied back, high on the far side
+    for(let y=8;y<=42;y++){const x=Math.min(31,Math.round(29.6+(y-8)*.03+Math.sin(y*.35)*.5));P(x,y,rb(y%7<2?5:4));if(x<31)P(x+1,y,rb(2))}},  // the tail, flat, falling behind her hair  // the tail, flat and falling
   fn(P){for(const s of[1,-1]){brow(P,s,[[7,16],[8,15],[9,15],[10,15],[11,15],[12,16]]);eye(P,s)}
     for(let x=13;x<=18;x++)P(x,30,L(4));P(19,29,L(3));for(let x=12;x<=19;x++)P(x,31,L(2));P(20,30,L(2));for(let x=13;x<=18;x++)P(x,32,L(5));P(14,32,L(6))},  // an inviting smile
   ff(P){for(const s of[1,-1]){brow(P,s,[[7,15],[8,14],[9,14],[10,14],[11,14],[12,15]]);eye(P,s,{lash:18,rows:3})}
