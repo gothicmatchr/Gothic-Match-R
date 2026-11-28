@@ -393,14 +393,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   faulds (`mail:[1,2]`), an eldritch short sword (`eblade`): every blow lands twice, steel then eldritch for the same
   amount (a ward stops both); so her base `hit` is 2 (4 of a kind = 8 + 8; at 3 she dealt 24 a move, Jamil's report). Summon: Jack (`jackSummon`, `runJack`, `jackArt`) stabs `JACK_STABS` times for `stab`.
   Face `FACES.Isolde` (Morwen's head shape, scar, auburn hair). Lorcan went north, came back for her.
-- **Mirelle** (fight 10, last before August's finale; Jamil described her, name is Claude's placeholder): a temptress of the
+- **Aisling** (fight 10, last before August's finale; named Aisling by Jamil, first drafted as Mirelle): a temptress of the
   occult who tries to win the Envoy to the occult's view (the Church burned her mother; Heaven never asked what the Envoy
   wanted). Flowing white robes, honey-gold hair with a long flat crimson ribbon down the side (Jamil: she looked too like Morwen); silk and cloth armour
   only (low durability), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up
   that turn, frosted violet (`frozen`, `drawFrozen`). Kept tasteful for the age rating (bare arms, fitted silk, nothing
-  explicit). Soundly beaten: August promised the cult a choice; he has died before and it didn't take.
+  explicit; a fuller bust, `bust`, on the fem cuirass). **Rage**: she refills the board with coins, not Plus gems, a
+  temptation: each coin in her rage cascade pays you `RAGE_COIN_GOLD` (`rageCoins`). Soundly beaten: August promised the cult a choice; he has died before and it didn't take.
 - A fresh board holds at most `START_DIAMONDS` (5) diamonds.
 - **Dask's look** (Jamil): a clever, handsome Middle Eastern warlord (`FACES.Dask`: kohl-lined eyes, one brow raised, aquiline nose, knowing smile): black hair, boxed beard, chain mail (`mail`:
   ring rows clipped to each plate, `clip` on raster items), a shamshir (`shamshir`). Summon: an **arrow barrage**

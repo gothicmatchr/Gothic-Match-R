@@ -27,10 +27,10 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - `money` gold · `satchel[3]` items (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
-- Fight order: Jack, Varro, August, Morwen, Oren, August2, Dask, Lorcan (Jack unmasked), Isolde, Mirelle. ~12 planned, August last.
+- Fight order: Jack, Varro, August, Morwen, Oren, August2, Dask, Lorcan (Jack unmasked), Isolde, Aisling. ~12 planned, August last.
 
 ## Current milestone
-V2 graphic redesign + story/relics systems done for all 7 fights; Varro/Morwen/Oren/Jack/August/Dask/Lorcan/Isolde/Mirelle have V2 faces.
+V2 graphic redesign + story/relics systems done for all 7 fights; Varro/Morwen/Oren/Jack/August/Dask/Lorcan/Isolde/Aisling have V2 faces.
 Next: balance pass from Jamil's battle reports (Options > Battle log > Copy), then the pre-launch checklist
 (title screen, portrait lock, Capacitor API 36, store assets, privacy policy, closed test).
 

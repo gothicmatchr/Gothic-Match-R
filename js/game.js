@@ -210,7 +210,8 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if(foe.eblade&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'})}if(!foe.powerAll)power+=reds}
     renderFoe();return}
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
-    let g2=0,r2=0;for(const g of gs){if(g.t===GREEN)g2++;else if(g.t===RED)r2++}
+    let g2=0,r2=0,c2=0;for(const g of gs){if(g.t===GREEN)g2++;else if(g.t===RED)r2++;else if(g.t===COIN)c2++}
+    if(c2&&foe.rageCoins){const gold=c2*RAGE_COIN_GOLD*mult;addMoney(gold);flyIcon(cv,$('money').parentNode,icons[COIN],Math.min(6,c2),hud);pop('<span style="color:#d4af37">'+foe.key+' showers you with gold +'+gold+'</span><small>Take it. Take all of it.</small>','foe')}  // her rage coins are a temptation: they pay you
     if(g2){const h=Math.min(g2*3*mult,foe.hp-foeHp,rageLeft);rageLeft-=h;foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
     if(r2)hurtMe(burnOf(r2),'Diamonds burn you',true);
     renderFoe();return}
@@ -403,7 +404,7 @@ function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',tr
       const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width*(.3+.4*Math.random()),r.top+r.height/2,['#ffffff','#c9d0d8'],10,r.width*.04);
       if(++n<JACK_STABS)setTimeout(stab,320);else setTimeout(()=>{L.classList.remove('on','pounce');if(state==='lackey'){state='idle';afterTurn()}},650)},230)};
   setTimeout(stab,1400)}
-// Mirelle's summon: a hellish portal tears open over your board and KNIVES eldritch knives fly from it at your HP bar
+// Aisling's summon: a hellish portal tears open over your board and KNIVES eldritch knives fly from it at your HP bar
 // (KNIFE_DMG each; a ward stops one).
 let knives=null;
 function runPortal(){Stat.act('foe','summon: eldritch knives');state='lackey';say('lackey',true);buzz(40);
@@ -418,7 +419,7 @@ function drawKnives(){const K=knives,px=N/2*cell,py=cell*2.3,u=Math.max(2,Math.r
       for(let i=0;i<40;i++){const an=i/40*Math.PI*2+K.t*(k%2?2:-2);ctx.fillRect(Math.round(px+Math.cos(an)*rr-u),Math.round(py+Math.sin(an)*rr*.45-u),u*2,u*2)}}}
   for(const a of K.a){if(a.hit||a.t<0)continue;const k=a.t/.42,x=px+(a.dx*cell)*(1-k)+(-cell*1.2-px)*k*k,y=py+(N*cell*.55-py)*k;  // curving off the board's left edge, to your HP bar
     ctx.fillStyle='#0a080c';ctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*4);ctx.fillStyle='#cdb4ec';ctx.fillRect(Math.round(x-u),Math.round(y-u),u*4,u*2);ctx.fillStyle='#5e3a8a';ctx.fillRect(Math.round(x+u*3),Math.round(y-u),u*2,u*2)}}
-// Mirelle's eldritch freeze: "Be still." One gem kind (never diamonds) can't be picked up this turn; frosted violet on the board.
+// Aisling's eldritch freeze: "Be still." One gem kind (never diamonds) can't be picked up this turn; frosted violet on the board.
 let frozen=-1;
 function eldritchFreeze(){const kinds=[1,2,3,4,5].filter(t=>grid.some(row=>row.some(g=>g&&g.t===t)));if(!kinds.length)return;frozen=kinds[Math.floor(Math.random()*kinds.length)];
   Stat.note('freeze: '+GEMS[frozen].n);sayText(foe.lines.freeze?foe.lines.freeze[Math.floor(Math.random()*foe.lines.freeze.length)]:'Be still.');Sfx.drain();buzz([20,30,20]);
@@ -506,7 +507,7 @@ function rageTick(dt){
   let busy=false;
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.dying!==undefined){g.dying+=dt;busy=true;if(g.dying>=.15)grid[r][c]=null}}
   if(rq.i>=rq.list.length&&!busy&&rq.t>rq.list.length*.11+.45){
-    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(GREEN,c,r);g.grow=0;grid[r][c]=g}
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(foe.rageCoins?COIN:GREEN,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
     rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
@@ -1260,7 +1261,7 @@ cv.addEventListener('pointerdown',e=>{
   if(locked){Sfx.clunk(true);nudge(cv.parentNode);buzz(20);return}
   if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}if(selMode===4){if(g.t===RED){g.wig=0;Sfx.clunk();buzz(15);return}masonPick(r,c)}else starPick(g.t,r,c);return}  // Granite won't build a block of diamonds (they would burn you)
   if(state!=='idle'||drag)return;const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;
-  if(grid[r][c]&&grid[r][c].t===frozen){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}  // Mirelle's freeze: that kind won't come up
+  if(grid[r][c]&&grid[r][c].t===frozen){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}  // Aisling's freeze: that kind won't come up
   drag={r,c,sx:x,sy:y,axis:null,d:0,g:grid[r][c],id:e.pointerId,special:grid[r][c].t===SP||grid[r][c].t===CR,crush:grid[r][c].t===CR,sling:grid[r][c].t===SL,px:0,py:0};if(drag.sling)setTarget(true);cv.setPointerCapture(e.pointerId);buzz(8);
 });
 cv.addEventListener('pointermove',e=>{

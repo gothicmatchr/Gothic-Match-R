@@ -397,7 +397,7 @@ FACES.Dask={o:[74,29],
     for(let x=12;x<=19;x++)P(x,30,f(0));for(let x=12;x<=19;x++)P(x,31,x%2?W(3):W(2));for(let x=12;x<=19;x++)P(x,32,f(0))},  // a snarl
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,31,K);P(19,30,K);P(20,29,K);for(let x=13;x<=18;x++)P(x,32,f(1))}}}  // a fierce half-smile
-// Mirelle: a temptress of the occult in flowing white. Pale warm skin, heavy-lidded violet eyes with a long winged lash,
+// Aisling: a temptress of the occult in flowing white. Pale warm skin, heavy-lidded violet eyes with a long winged lash,
 // dark red lips, a beauty mark, honey-gold hair swept to one side, a long flat crimson ribbon trailing down the far side. fn: a knowing, inviting smile; ff: lips parted, eyes
 // wide; fa: eyes narrowed, a slow red smile.
 {const k=i=>C_('skin',i),L=i=>C_('oxblood',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0),hb=i=>[C_('gold',2),C_('gold',3),C_('gold',5)][i];
@@ -407,7 +407,7 @@ FACES.Dask={o:[74,29],
    for(let j=1;j<=rows;j++){const y=Y+j;P(X(8),y,W(2));P(X(12),y,W(2));P(X(9),y,v(3));P(X(10),y,j===1?K:v(2));P(X(11),y,v(4))}
    P(s>0?9:20,Y+1,W(3))};
  const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,hb(1)))};
- FACES.Mirelle={o:[74,29],
+ FACES.Aisling={o:[74,29],
   base(P,S){const hw=y=>y<23?12.6:y<25.9?12.9-(y-23)*.41:y<32.4?11.7-(y-25.9)*.65:7.5*Math.sqrt(Math.max(0,1-((y-32.4)/3.6)**2));
     for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y)||.1,u=dx/h;
       if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?2:3));continue}
