@@ -530,7 +530,10 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 #title canvas{position:absolute;inset:0;width:100%;height:100%}
 #title .tbox{position:absolute;inset:9vh 0 7vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
 #title .tbox #beginBtn{margin-top:auto}
-#title h1{margin:0;font:400 clamp(34px,11vw,56px)/1.05 Marcellus,serif;letter-spacing:.06em;color:#e8d08a;text-shadow:0 3px 0 #2a1c0a,0 -1px 0 #fff2c4}
+#title h1{margin:0;white-space:nowrap;font:400 clamp(28px,9.5vw,56px)/1.05 Marcellus,serif;letter-spacing:.06em;color:#e8d08a;background:linear-gradient(#fff2c4 10%,#e8d08a 45%,#a07a32 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px #2a1c0a;paint-order:stroke fill}
+#title .orn{display:flex;align-items:center;gap:8px;margin:6px 0}#title .orn i{width:70px;height:2px;background:linear-gradient(90deg,transparent,#c9a24a)}#title .orn i:last-child{transform:scaleX(-1)}
+#title .orn b{width:10px;height:10px;background:#a8245a;transform:rotate(45deg);box-shadow:0 0 0 2px #c9a24a}
 #title .sub{margin:.5em 0 0;font:italic 15px Marcellus,serif;color:#c4d2e6;letter-spacing:.08em;text-shadow:0 2px 0 #0a080c}
 #title #beginBtn{min-width:180px;font-size:20px}
 #title .tap{margin-top:1.2em;font:13px Marcellus,serif;color:#8fa6c8;opacity:.8}
