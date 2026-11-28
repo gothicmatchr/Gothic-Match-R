@@ -50,11 +50,15 @@ const ENEMY_LINES={
   attack:["For the garrison.","Forgive me. The oath demands it."],heal:["Not yet. The watch is not over.","Stand fast, old bones."],
   rage:["Then let this hall be my last stand!","I'll not yield the gate! Not to thee!"],low:["I have seen hell's servants fight. Thou strikest harder.","Whoever made thee... I pray they serve the light."],beaten:["Hold. I yield the gate."],broken:["Not even the siege broke me so. ...I yield."],dread:["I have stood before cavalry charges softer than that.","That is no soldier's training. What art thou?","Steady... steady. It is only a man. Is it?"],
   flinch:["Hold— hold the line!"],fall:["Stay down. I take no joy in this."]},
- Dask:{intro:["Fresh meat walks into Dask's hall! HA!","I'll drink from thy skull ere the moon sets!"],
-  armour:["Rip it off! I fight better bare!","HA! NOW 'tis a real fight!"],hurt:["MORE! Strike harder, worm!","That tickles! Again!"],
-  attack:["Blood for the horde!","CRUSH! BREAK! FEAST!"],heal:["Dask feeds upon thy fear!","Wounds close. Hunger grows."],
-  rage:["Now thou seest the beast! RAAAH!","I'll paint these walls with thee!"],low:["The pale one... the Mother warned of thee! DEATH walks!","Mercy! Dask will serve thee! Dask will serve!"],beaten:["Dask... kneels? NO!"],broken:["Death... in a traveller's cloak. The Mother was right to fear thee."],dread:["STRONG! Stronger than the Mother's gift?!","What is IN thee? Dask smells no fear!","That blow... the Mother sang of that blow!"],
-  flinch:["What trickery is THAT?!"],fall:["HAHA! Get up! I'm not done chewing!"]}};
+ Dask:{intro:["Welcome, envoy. Sit, if thou likest. Thou wilt not be leaving.","A guest from the city. How civilised. How brief."],
+  armour:["A fine cut. My armourer will weep.","Mail is only rings, envoy. I have more."],hurt:["Mm. Thou hast manners after all.","Pain is a tutor. I was always a good student."],
+  attack:["Forgive me. No, I take that back.","I do so hate to rush a guest."],heal:["Patience. The night is young, and so am I.","A moment. Elegance takes effort."],
+  rage:["Enough charm. Now I show thee what I am.","I have burned kinder men than thee for less."],
+  lackey:["Archers. Be generous.","Loose. Every last one.","Let the sky fall on our guest."],
+  low:["Ah. So the songs were true. Thou art the pale one.","Let us be reasonable, thou and I. I can be very useful."],
+  beaten:["A draw, shall we say? No? ...No."],broken:["Death in a traveller's cloak. I should have read the omens, not the ledgers."],
+  dread:["That was not a man's blow. I would know.","How remarkable. How very... alarming.","The Mother warned of a blow like that."],
+  flinch:["Crude. Effective, but crude."],fall:["Stay down, there's a dear. I'll make it quick."]}};
 // triumph: shouted after a big blow lands. taunt: now and then when the player sits idle on their turn.
 Object.assign(ENEMY_LINES.Varro,{
   triumph:["HA! Didst thou see that? Varro the Unbroken!","Feel that? That is LEGEND, whelp!","Ha-HA! I meant that. Every bit of it!"],
@@ -66,8 +70,8 @@ Object.assign(ENEMY_LINES.Oren,{
   triumph:["That is how the garrison fights.","Yield. I'll not ask twice.","Steady hands. Clean strike."],
   taunt:["Hesitation gets soldiers killed.","Make thy move. The watch grows long.","I have waited out sieges. I can wait out thee."]});
 Object.assign(ENEMY_LINES.Dask,{
-  triumph:["CRUSHED! HAHA!","Did that rattle thy bones?! AGAIN!","THAT is how Dask fights!"],
-  taunt:["Bored! Dask is BORED!","Move, worm, or I'll move thee!","Art thou asleep? WAKE UP AND FIGHT!"]});
+  triumph:["There. Was that so hard to understand?","Elegant, no?","I did warn thee. Politely."],
+  taunt:["Take thy time. I so enjoy watching a mind at work.","Thinking? Admirable. Futile, but admirable.","My archers grow bored, envoy. Bored archers are careless with their aim."]});
 // prelude: shown on parchment before each new fight: who they are, then their summon (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
   "Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road! Turn out thy purse, or turn and run. ...Running is also fine.",
@@ -93,8 +97,8 @@ Object.assign(ENEMY_LINES.Oren,{prelude:[
   "Captain Oren of the garrison. I hold this gate by oath, and I have never yet broken an oath.",
   "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
-  "I am DASK! Warlord of the burnt wastes! My horde howls my name from here to the mountains!",
-  "When my fury fills, my archers darken the sky. Their arrows smash thy precious gems and find thee besides. HA!"]});
+  "Dask, warlord of this coast, at thy service. Well. At the Mother's. I hold the road, the harbour and the men who guard them, and I keep very good accounts.",
+  "When my patience runs out, my archers darken the sky. Their arrows break thy precious gems, and the last of them find thee. I do hope thou art insured."]});
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure thee. I measured. I'd hoped never to see thee again."],
   armour:["Real steel this time. Doesn't help much, does it?","That's cult silver, that. Bought with stolen cargo."],hurt:["Should've stayed Poor Jack.","Easy... easy. I know what thou art."],
