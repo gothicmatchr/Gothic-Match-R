@@ -10,7 +10,7 @@ function say(kind,force){const L=foe.lines;if(!L||!L[kind])return;const now=perf
 const cv=document.getElementById('c'),ctx=cv.getContext('2d',{willReadFrequently:false}),$=id=>document.getElementById(id);
 let size=300,cell=size/N,dpr=1,sprites=[],icons=[];
 let grid,score=0,best=0,battleScore=0,state='idle',combo=0,popT=0,drag=null,floats=[],lastMoved=null;
-let ammo=0,summoned=false,ward=0,lackeyQ=false,roundMax=MAXHP,money=0,replay=null,firstStep=false,chainN=0,chainBase=0,locked=false,preview=null,charge=null,fz=0,parts=[],flT,em=null,noGauge=false,fi=0,foe,foeHp,hp,turns,cursed,curseNow,gauge,power,pendingTurn,phase,rage,rageQueued,armDur,toastT,hl=null,rq=null;
+let ammo=0,summoned=false,summonN=0,ward=0,lackeyQ=false,roundMax=MAXHP,money=0,replay=null,firstStep=false,chainN=0,chainBase=0,locked=false,preview=null,charge=null,fz=0,parts=[],flT,em=null,noGauge=false,fi=0,foe,foeHp,hp,turns,cursed,curseNow,gauge,power,pendingTurn,phase,rage,rageQueued,armDur,toastT,hl=null,rq=null;
 try{best=+localStorage.getItem('gothicmatchr-best')||0}catch(e){}
 try{money=+localStorage.getItem('gothicmatchr-gold')||0}catch(e){}
 
@@ -280,7 +280,7 @@ function afterTurn(){rageHeal=false;
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<BOMB_CHANCE)return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
-  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state==='enemyWait')enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
@@ -326,7 +326,10 @@ function enemyTick(dt){
 // Varro's lackey, Andressa: targets a special gem (bursting a radius-2 area around it); with none on the board she shoots a bottom-row gem.
 const LACKEY={name:'Andressa',radius:2,
   special:["Pretty bauble. Mine now.","That glitter won't save thee!","Shatter, trinket!"],
-  none:["No baubles to break? This'll do, then.","Nothing worth, but mine arrow is notched."]};
+  none:["No baubles to break? This'll do, then.","Nothing worth, but mine arrow is notched."],
+  // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
+  cult:{special:["Forgive me. They have Varro.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
+    none:["Don't make me do this twice.","Varro would laugh at the pair of us."]}};
 /* ---------- Morwen's eldritch blast ----------
    When one of her moves reaches a Third strike, the screen darkens and she screams the spell: a bolt of violet wisps
    streams into your HP bar, every Plus (health) gem on the board withers away, and you lose a third of your base HP
@@ -350,15 +353,15 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
           const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
         boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
 function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
-function runLackey(){Stat.act('foe','summon: Andressa');
-  state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
+function runLackey(){Stat.act('foe','summon: Andressa');const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
+  state='lackey';say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
-  pop('<span style="color:#c8a070">Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer</small>','foe');
+  pop('<span style="color:#c8a070">'+(cult?foe.name+' calls '+LACKEY.name+'!</span><small>Varro\'s archer, shooting for his life':'Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
   let tgt;
   if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
   else{const row=[];for(let c=0;c<N;c++){const t=grid[N-1][c].t;if(t<SP)row.push(c)}tgt={r:N-1,c:row.length?row[Math.floor(Math.random()*row.length)]:0,special:false}}
-  setTimeout(()=>{if(state!=='lackey')return;sayL(tgt.special?LACKEY.special[Math.floor(Math.random()*3)]:LACKEY.none[Math.floor(Math.random()*2)])},900);
+  setTimeout(()=>{if(state!=='lackey')return;sayL(tgt.special?LL.special[Math.floor(Math.random()*LL.special.length)]:LL.none[Math.floor(Math.random()*LL.none.length)])},900);
   setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');
     const a=L.getBoundingClientRect(),br=cv.getBoundingClientRect(),sx=a.left+a.width*.85,sy=a.top+a.height*.54,tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
     arrow={x:sx,y:sy,sx,sy,tx,ty,t:0,dur:.6,tgt}},1900);
@@ -800,7 +803,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){
+function battle(opt){summonN=0;
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights

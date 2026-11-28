@@ -419,7 +419,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.
 - **Isolde** (fight 9; Jamil): occult fighter and enforcer, Jack Lorcan's partner. Light leather with a mail coif and
   faulds (`mail:[1,2]`), an eldritch short sword (`eblade`): every blow lands twice, steel then eldritch for the same
-  amount (a ward stops both); so her base `hit` is 2 (4 of a kind = 8 + 8; at 3 she dealt 24 a move, Jamil's report). Summon: Jack (`jackSummon`, `runJack`, `jackArt`) stabs `JACK_STABS` times for `stab`.
+  amount (a ward stops both); so her base `hit` is 2 (4 of a kind = 8 + 8; at 3 she dealt 24 a move, Jamil's report). Summon alternates (Jamil): Jack first, then Andressa (`andressa`, `summonN`; `runLackey` with `LACKEY.cult` lines: the cult holds Varro in the chapel cellar and she shoots for his life). Jack: (`jackSummon`, `runJack`, `jackArt`) stabs `JACK_STABS` times for `stab`.
   Face `FACES.Isolde` (Morwen's head shape, scar, auburn hair). Lorcan went north, came back for her.
 - **Aisling** (fight 10, last before August's finale; named Aisling by Jamil, first drafted as Mirelle): a temptress of the
   occult who tries to win the Envoy to the occult's view (the Church burned her mother; Heaven never asked what the Envoy

@@ -24,7 +24,7 @@ const FOES=[
   hp:660,hit:3,big:30,cap:13,arm:[[5,1,160],[3,4,170],[4,5,185],[1,3,215]],skin:'#c8a088',hair:'#4a3a2a',cape:'#1a1a14',lining:'#3a4a2a',gem:'#7a8a4a',
   style:'crop',stubble:1,cloth:'#24201c',armour:'#6a707c',iris:'#6a6a4a',trim:'#8a7a5a',scene:{win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18',alley:1},eye:'#1a1a10',
   plea:'',spare:'',kill:''},  // Poor Jack was an act: an occult captain sent to measure the Envoy, now in real armour with a war pick (Mutt is real)
- {key:'Isolde',name:'Isolde',theme:8,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris'],
+ {key:'Isolde',andressa:1,name:'Isolde',theme:8,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris'],
   eblade:1,mail:[1,2],jackSummon:1,stab:7,powerAll:1,hp:820,hit:2,big:28,cap:13,arm:[[3,5,150],[4,1,165],[1,3,175],[5,4,200]],rest:{rU:-10,rF:-150},
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#2a1e24',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''},
@@ -134,7 +134,7 @@ ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel
 ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I won't be.","The Mother's enforcer. Thou art the thing she warned of. Good. I like a clear target."],
   armour:["Leather mends. Thou won't.","Cut all thou likest. I was never one for armour."],hurt:["Noted.","Again, and I'll stop being polite."],
   attack:["Steel first.","And the dark after.","Hold still. It's kinder."],heal:["Breathe. Then finish it."],rage:["Thou shouldst have let him go. Now I'll not let thee."],
-  lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
+  lackey2:["Andressa. Loose, or Varro hangs.","Shoot, archer. Remember the cellar.","Thy captain's breathing because thou art shooting. Shoot."],lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
   low:["I know what thou art. I'm still not running.","Jack... take Mutt. Go. Don't look back."],flinch:["Tch. Holy light. Of course."],
   triumph:["Steel and shadow. Feel both?","That's the edge they gave me. Like it?","I don't miss twice."],
   taunt:["Thinking about it won't make it hurt less.","Jack talks. I don't. Move.","The Mother's waiting. So am I."],
