@@ -1255,7 +1255,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 // ?relics=all owns and fills every slot with relics (actives first), ?hp=N starts you at N HP. Combine with &, e.g.
 // ...?art=v2&fight=4&gold=500&relics=all
 freshRun();const QS=new URLSearchParams(location.search);
-if(QS.has('test')){const b=document.createElement('button');b.id='testKill';b.type='button';b.textContent='Foe → 1 HP';document.body.appendChild(b);  // ?test: a button that drops the enemy to 1 HP (armour stays) for testing later fights
+if(QS.has('test')){const b=document.createElement('button');b.id='testKill';b.type='button';b.textContent='1 HP';document.body.appendChild(b);  // ?test: a button that drops the enemy to 1 HP (armour stays) for testing later fights
   b.addEventListener('click',()=>{if(!foe||foeHp<=1||state==='over'||state==='scene')return;foeHp=1;renderFoe();Stat.note('test: foe to 1 HP')})}
 if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
   Prog.p.equipped=Object.keys(RELICS).filter(id=>RELICS[id].act).slice(0,3)}
