@@ -747,8 +747,9 @@ function burstAt(r0,c0,rad,ok,perfect){
     for(const g of gs)if(g.t<TYPES)pixels(g.x+.5,g.y+.5,COLORS[g.t],4,.6);
     if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave!':'Cleave!')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();
     if(perfect){reds.forEach(k=>pixels(k%N+.5,Math.floor(k/N)+.5,COLORS[RED],10,.8));
-      chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+2*(chainN-1);
-      let tot=0;const broke=[];armDur.forEach((d,i)=>{if(d<=0||(foe.unbreak&&i>=1))return;Scars.armour(i,false);const hit=Math.round(foe.arm[i][2]*pct/100);armDur[i]=Math.max(0,d-hit);tot+=Math.min(d,hit);if(armDur[i]<=0)broke.push(PIECES[i])});
+      chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+4*(chainN-1);
+      let tot=0;const broke=[],ap=piece();if(ap<4){let left=Math.round(foe.arm[ap][2]*pct/100),i=ap;Scars.armour(ap,false);  // only the current piece is cut (Jamil); what's left over carries to the next
+        while(left>0&&i<4&&!(foe.unbreak&&i>=1)){const d=Math.min(left,armDur[i]);armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);i++}else break}}
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // MAX CHAIN: the current armour piece is torn clean off, a gold jackpot, and a free turn
         const p=piece();if(p<4){armDur[p]=0;Scars.armour(p,true);if(!broke.includes(PIECES[p]))broke.push(PIECES[p]);say('armour',true)}
         freeMove=true;addMoney(MAXCHAIN_GOLD);flyIcon(cv,$('money').parentNode,icons[COIN],8,hud);
@@ -758,7 +759,7 @@ function burstAt(r0,c0,rad,ok,perfect){
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
       boardDirty=true;
       const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe();
-      pop('<span style="color:#ffd166">'+(maxed?'MAX CHAIN!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+reds.length+' diamonds destroyed · all armour -'+Math.round(pct)+'% ('+tot+')'+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
+      pop('<span style="color:#ffd166">'+(maxed?'MAX CHAIN!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+reds.length+' diamonds destroyed · '+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
   }else floats.push({s:'Fizzle…',x:c0+.5,y:r0-.3,life:1.2});
 }
 function pixels(x,y,cols,n,sp){
