@@ -177,9 +177,10 @@ const Story=(()=>{
     if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'&&Prog.beaten(v);q=[...(ok?node.then:node.else||[]),...q];return step()}
     if(node.fx){const t=Prog.apply(node.fx);if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
     if(node.ask)ask(node);else show(node)}
-  function end(){clearInterval(typing);typing=null;document.body.classList.remove('scening','fx');box.innerHTML='';const d=done;done=null;
+  // the scene stays up until the next foe is built in the same task, so the old speaker never shows in their place
+  function end(){clearInterval(typing);typing=null;box.innerHTML='';const d=done;done=null;
     if(meta)Prog.log({key:meta.key,h:meta.h,t:meta.t,c:picks,d:journalDate(meta.key)});meta=null;
-    setTimeout(()=>{try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()},30)}
+    setTimeout(()=>{document.body.classList.remove('scening','fx');try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()},30)}
   // play a script: lines = nodes, name = who the Envoy is talking to (already on stage), then()
   function play(lines,name,then,m){ensure();q=lines.slice();npcName=name;done=then;meta=m||null;picks=[];document.body.classList.add('scening');
     requestAnimationFrame(()=>{size();try{bgStatic=backdrop(foe);drawBackdrop(1)}catch(e){}step()})}
