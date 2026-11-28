@@ -102,7 +102,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files
-- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, game
+- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, game
   (classic scripts sharing global scope, no modules).
 - `js/config.js` — constants (board size, gem types, timings), and the one-time move of saved data
   from the old `gemslide-*` localStorage keys to `gothicmatchr-*`.
@@ -163,7 +163,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   45 HP (`TURN_CAP`). Blows of 18+ (`BIG_HIT`) get a heavy slam, hit-stop and a triumphant shout
   (once per turn). Every blow plays `Sfx.hit` and shows a red damage number by your HP bar.
 - Idle taunts: after 14–24 s without input on your turn, 70% chance the enemy taunts (`IDLE_TAUNT`).
-- If your HP hits 0 the enemy regains its last broken armour piece and your HP refills.
+- If your HP hits 0 you lose the fight (Try again restarts it). The enemy no longer straps a broken armour piece back on
+  (Jamil). Gold resets to 0 at the start of a new game (battle() at fight 0, not a retry) and carries between fights;
+  the satchel still carries over.
+- On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
 - Rage at one armour piece left: enemy destroys ~30% of gems, refilled with Plus gems;
   music crossfades to the rage version.
 - **Force gem** (4+ in a line): tap clears 1 above/below; hold to charge a ring, release in the
@@ -243,9 +246,12 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   underbust shadows) so she reads as a woman when her breastplate is off. In V2 the tall cloth collar of her cloak that frames
   her head belongs to the helm: layers() returns it as `back[1]`, drawn behind the body (`canvas.armback`), and it smashes
   off with the helm. Dagger in reverse grip (`dagger:1`), held point down
-  at her shoulder at rest. Her Summon bar fills from every gem she matches (`powerAll`); at full, her cat
-  familiar **Vesper** (`runFamiliar`, `catArt`) slides in, hisses, pounces and steals `steal` HP (14) as violet
-  wisps that heal Morwen by the same amount. The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen
+  at her shoulder at rest. Her Summon bar fills from every gem she matches (`powerAll`); at full, her familiar **Vesper, a crow**
+  (`js/crow.js`, `Crow`), which perches on her right shoulder all fight (blinks, glances, caws; flaps in a fluster whenever
+  Morwen is struck, from `flinch()`), flies down to your HP bar (`Crow.swoop` from `runFamiliar`), rakes it, steals `steal`
+  HP (14) as violet wisps and flies back to her shoulder, healing Morwen by the same amount. Drawn on a 24×20 design grid
+  scaled ×1.5 into 36×30 art px (about head-sized), on a fixed canvas `#crow` that tracks her shoulder in whole art-pixel
+  steps; mirrored frames are drawn on the canvas (no CSS flips). `Sfx.caw` (synth_sfx.py `kraa`). The cat (`catArt`) is unused. The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen
   from balance runs (8 battles each): her fights match Varro's pace (~21 vs 19.5 turns, lowest HP ~39 vs 35);
   higher values mostly lengthened fights. ~4–5 summons per battle.
 - Varro of Szarronetska: Summon bar charges from every gem he matches (and your diamond
