@@ -91,3 +91,20 @@ const Journal=(()=>{let el=null,tab='story';
   function open(t){ensure();if(t)tab=t;render();el.hidden=false}
   return{open};
 })();
+
+// ---------- the journal page: each entry is written out on screen as its scene ends (Jamil: read it in the flow, not
+// only in the menu). A parchment leaf over the darkened scene; the words ink in one after another (a slow fade, no
+// flashing); a tap finishes the writing, the button closes the book and the game carries on.
+const JPage=(()=>{
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function show(e,then){const el=document.createElement('div');el.id='jpage';el.setAttribute('role','dialog');el.setAttribute('aria-label','Journal entry');
+    let i=0;const words=esc(e.t).split(/\s+/).map(w=>`<span style="animation-delay:${(i++*55)}ms">${w}</span>`).join(' ');
+    el.innerHTML=`<div class="leaf"><div class="jtop"><span>Journal</span>${e.d?`<span class="jd">${esc(e.d)}</span>`:''}</div><h3>${esc(e.h)}</h3><p class="jt">${words}</p>`+
+      `<p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><button type="button" class="btn">Close the journal</button></div>`;
+    document.body.appendChild(el);const btn=el.querySelector('.btn');let done=false,gone=false;
+    const finish=()=>{if(done)return;done=true;el.classList.add('done')};setTimeout(finish,i*55+500);
+    const close=()=>{if(gone)return;gone=true;el.classList.add('out');then&&then();setTimeout(()=>el.remove(),380)};
+    el.addEventListener('click',ev=>{if(ev.target===btn){if(done)close();else finish();return}finish()});
+    requestAnimationFrame(()=>el.classList.add('on'))}
+  return{show};
+})();

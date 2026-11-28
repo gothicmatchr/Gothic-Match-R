@@ -537,3 +537,22 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 #title .sub{margin:.5em 0 0;font:italic 15px Marcellus,serif;color:#c4d2e6;letter-spacing:.08em;text-shadow:0 2px 0 #0a080c}
 #title #beginBtn{min-width:180px;font-size:20px}
 #title .tap{margin-top:1.2em;font:13px Marcellus,serif;color:#8fa6c8;opacity:.8}
+
+/* journal page (JPage, progress.js): an entry written out on parchment as its scene ends */
+#jpage{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,8,12,.82);opacity:0;transition:opacity .35s}
+#jpage.on{opacity:1}#jpage.out{opacity:0;pointer-events:none}
+#jpage .leaf{width:100%;max-width:420px;max-height:100%;overflow:auto;box-sizing:border-box;padding:18px 20px 16px;color:#2a1608;text-align:left;
+  background:var(--parch,linear-gradient(#f4ead0,#e6d5ab)) 0 0/179.2px 179.2px;background-color:#e6d5ab;image-rendering:pixelated;
+  box-shadow:inset 0 0 26px rgba(110,74,48,.55),inset 0 0 0 2px #6b4e1e,0 0 0 2px #0a080c;transform:translateY(10px);transition:transform .35s}
+#jpage.on .leaf{transform:none}
+#jpage .jtop{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6e1a22;border-bottom:1px solid rgba(74,48,32,.45);padding-bottom:6px}
+#jpage .jd{font-style:italic;text-transform:none;letter-spacing:.04em;font-size:14px;color:#4a3020}
+#jpage h3{margin:12px 0 8px;font:400 22px/1.2 Marcellus,serif;color:#3a1a10}
+#jpage .jt{margin:0;font-size:17px;line-height:1.5;font-style:italic}
+#jpage .jt::first-letter{font-size:2.9em;line-height:.85;color:#6e1a22;font-style:normal;float:left;margin:.06em .1em 0 0}
+body:has(#jpage) #sceneBox{visibility:hidden}
+#jpage .jt span{opacity:0;animation:ink .5s ease-out forwards}
+#jpage.done .jt span{animation:none;opacity:1}
+@keyframes ink{to{opacity:1}}
+#jpage .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 12px}#jpage .orn i{width:60px;height:1px;background:#6b4e1e}#jpage .orn b{width:7px;height:7px;background:#6e1a22;transform:rotate(45deg)}
+#jpage .btn{display:block;margin:0 auto;opacity:.35;transition:opacity .3s}#jpage.done .btn{opacity:1}

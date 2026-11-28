@@ -178,9 +178,11 @@ const Story=(()=>{
     if(node.fx){const t=Prog.apply(node.fx);if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
     if(node.ask)ask(node);else show(node)}
   // the scene stays up until the next foe is built in the same task, so the old speaker never shows in their place
-  function end(){clearInterval(typing);typing=null;box.innerHTML='';const d=done;done=null;
-    if(meta)Prog.log({key:meta.key,h:meta.h,t:meta.t,c:picks,d:journalDate(meta.key)});meta=null;
-    setTimeout(()=>{document.body.classList.remove('scening','fx');try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()},30)}
+  // a scene that writes a journal entry shows it as a page first (JPage, progress.js), then the game carries on
+  function end(){clearInterval(typing);typing=null;box.innerHTML='';const d=done;done=null;let entry=null;
+    if(meta){entry={key:meta.key,h:meta.h,t:meta.t,c:picks,d:journalDate(meta.key)};Prog.log(entry)}meta=null;
+    const fin=()=>{document.body.classList.remove('scening','fx');try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()};
+    setTimeout(()=>{if(entry&&entry.t&&typeof JPage!=='undefined')JPage.show(entry,fin);else fin()},30)}
   // play a script: lines = nodes, name = who the Envoy is talking to (already on stage), then()
   function play(lines,name,then,m){ensure();q=lines.slice();npcName=name;done=then;meta=m||null;picks=[];document.body.classList.add('scening');
     requestAnimationFrame(()=>{size();try{bgStatic=backdrop(foe);drawBackdrop(1)}catch(e){}step()})}

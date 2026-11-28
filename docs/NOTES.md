@@ -527,6 +527,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Pale Pedlar (Transmuting Salt, 400 gold); new relics auto-equip into a free slot. Every finished run (Dask beaten,
   `Prog.finishedRun`) makes enemies `RUN_SCALE` (10%) tougher in HP, up to +50% (`runScale()`), since relics persist.
   (The first relic set, cup/fletch/herb/medal/hearth/whet/candle/penny/token, was replaced; old saves are filtered.)
+- **Journal page** (`JPage`, progress.js; Jamil: read entries in the flow): every scene that logs an entry (the Gilt Anchor
+  briefing, each after-battle scene, August withdrawing) ends on a parchment page over the darkened scene: date, heading,
+  the entry inking in word by word (tap finishes it), then "Close the journal" carries on (prelude, win screen, ...).
 - **Journal** (Options > Journal, `Journal.open`): Story tab recaps each scene (`h`/`t` in STORY, plus the replies you
   chose and what they earned; per run, `gothicmatchr-run`, reset by `Prog.newRun()` at every new game); Relics tab lists
   owned relics with Equip buttons and locked ones as ??? with a hint.
