@@ -916,9 +916,15 @@ function crossbow(c,ox,oy,ang,pull,nx,ny,sc,alpha){const fx=Math.cos(ang),fy=Mat
 // idle nudge: every few seconds a small crossbow fades in over the slingshot gem, draws it down and lets go
 function slingBow(g,k){if(k===0)return;const cx=(g.x+.5)*cell,y0=(g.y+(g.jy||0))*cell,a=Math.min(1,Math.abs(k)*2.2),p=Math.max(0,k);
   crossbow(ctx,cx,y0+cell*.14,-Math.PI/2,p,cx,y0+cell*(.5+.09*k),.8,a)}
-// force-chain progress: 5 notches along the bottom of each force gem, lit for each perfect link in a row
-function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.1,gap=cell*.045,tot=5*w+4*gap,sx=x0+(cell-tot)/2;
-  for(let i=0;i<5;i++){ctx.fillStyle=i<chainN?'#ffd166':'rgba(20,10,18,.75)';ctx.fillRect(Math.round(sx+i*(w+gap)),Math.round(y),Math.round(w),Math.max(2,Math.round(cell*.05)))}}
+// cleave-chain progress: 4 notches and then a jewel along the bottom of each cleave gem, lit for each perfect link in a
+// row. The 5th is the MAX CHAIN reward: a garnet jewel set in gold, dark until reached; when the next perfect release
+// would max the chain (4 lit) it pulses gold to show what's coming.
+function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.09,gap=cell*.04,j=cell*.15,tot=4*w+3*gap+gap*1.4+j,sx=x0+(cell-tot)/2,hgt=Math.max(2,Math.round(cell*.05));
+  for(let i=0;i<4;i++){ctx.fillStyle=i<chainN?'#ffd166':'rgba(20,10,18,.75)';ctx.fillRect(Math.round(sx+i*(w+gap)),Math.round(y),Math.round(w),hgt)}
+  const cx=Math.round(sx+4*(w+gap)+gap*.4+j/2),cy=Math.round(y+hgt/2),r=Math.round(j/2),next=chainN===CHAIN_MAX-1,pl=next?.5+.5*Math.sin(performance.now()/140):0;
+  const dia=(rr,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(cx,cy-rr);ctx.lineTo(cx+rr,cy);ctx.lineTo(cx,cy+rr);ctx.lineTo(cx-rr,cy);ctx.closePath();ctx.fill()};
+  dia(r+1,'#140a10');dia(r,next?(pl>.5?'#fff2c4':'#e8d08a'):'#6b4e1e');dia(Math.max(1,r-2),next?(pl>.5?'#f08ab0':'#d84a80'):'#3a0a1e');
+  if(next){ctx.fillStyle='#ffffff';ctx.fillRect(cx-1,cy-Math.max(1,r-2),1,1);boardDirty=true}}  // keep redrawing while it pulses
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
   if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}

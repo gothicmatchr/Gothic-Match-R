@@ -239,7 +239,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - Match chains: each cascade link multiplies damage and bucket fill (x2, x3…) for you; the enemy's
   chains multiply his damage up to x2 (`FOE_CHAIN_MAX`). A live ×N badge (top right of the board,
   red for the enemy) grows with each link. Your links also cut the enemy's Summon/Power bar by 1/5.
-- Force chain: 5 notches under each force gem light up per perfect link in a row; the perfect
+- Cleave chain: 4 notches and then a garnet jewel set in gold (the MAX CHAIN reward, `chainPips`) under each cleave gem
+  light up per perfect link in a row; the jewel pulses gold while the next perfect release would max the chain; the perfect
   release chime rises in pitch with each link. No text explains it.
 - Match bursts: each gem flares (white-hot core, expanding halo in its colour, spinning four-point glint,
   `flares` in game.js); big matches (4+, L/T, 5+ gems, cascades) kick the board and play `Sfx.boom`.
