@@ -299,8 +299,10 @@ function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(15
       const edge=Math.max(0,Math.hypot((mx-cx)/BGW*1.6,(my-H*.5)/H*1.3)-.55)*3,k=Math.max(0,Math.min(3,Math.round(.8+light*2.4-edge+(rnd()-.5)*.8)));R(O[k],xx+1,y+1,w-1,ch-1);
       R(O[Math.min(5,k+1)],xx+1,y+1,w-1,1);R(O[Math.max(0,k-1)],xx+1,y+ch-1,w-1,1);if(rnd()<.2)R(O[Math.max(0,k-1)],xx+2+Math.floor(rnd()*(w-4)),y+2+Math.floor(rnd()*(ch-4)),2,1);xx+=w}
     y+=ch}
-  // tall lancet window behind the enemy, glowing with the scene's sky
-  const ww=56,wx=cx-ww/2,wy=10,wh=floorY-52,ap=Math.round(ww*.55),win=e.scene.win.map(hex);
+  // the window behind the enemy: a round stained-glass rose window (scene.rose, Morwen's chapel) or a tall lancet
+  let ww=56,wx=cx-ww/2,wy=10,wh=floorY-52;const win=e.scene.win.map(hex);
+  if(e.scene.rose)({ww,wx,wy,wh}=roseWindow(x,R,O,G,cx,H,floorY,win,rnd));else{
+  const ap=Math.round(ww*.55);
   const arch=(x0,y0,w,h,fn)=>{for(let Y=y0;Y<y0+h;Y++)for(let X=0;X<w;X++){const ay=Y-y0;let ok;if(ay>=ap)ok=true;else{const r=w*.86,dx1=X-(w-r),dx2=X-(r-1),dy=ap-ay;ok=dx1*dx1+dy*dy<=r*r&&dx2*dx2+dy*dy<=r*r}if(ok)fn(x0+X,Y,X,ay)}};
   arch(wx-5,wy-5,ww+10,wh+8,(X,Y)=>R(O[1],X,Y,1,1));  // deep reveal
   arch(wx-3,wy-3,ww+6,wh+4,(X,Y,lx,ly)=>R(((lx+ly)&3)===0?O[3]:O[2],X,Y,1,1));  // moulding
@@ -313,6 +315,7 @@ function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(15
   for(let i=0;i<14;i++){const gx=wx+3+Math.floor(rnd()*(ww-6)),gy=wy+ap+Math.floor(rnd()*(wh-ap-4));R(T,gx,gy,1,1)}  // leaded panes
   for(let Y=wy+ap;Y<wy+wh;Y+=9)for(let X=wx+2;X<wx+ww-2;X+=2)if(((X>>1)+(Y/9|0))%2)R('rgba(10,8,12,.35)',X,Y,1,1);
   R(O[3],wx-6,wy+wh+2,ww+12,3);R(O[4],wx-6,wy+wh+2,ww+12,1);  // sill
+  }
   // light falling from the window across the floor (dithered, no alpha blending)
   const glow=PAL[nearest(...win[2])];
   for(let Y=wy+wh+5;Y<H;Y++){const t=(Y-wy-wh)/(H-wy-wh),hw=ww/2+t*40;for(let X=Math.round(cx-hw);X<cx+hw;X++){if(((X+Y)&1)||(Y&1)&&t>.5)continue;if(X<0||X>=BGW)continue;
@@ -331,6 +334,36 @@ function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(15
   c.scx=sx;c.scy=sy;
   // vignette by ordered dither into black (keeps edges dark without blur)
   return c}
+// A rose window: a stone ring, an outer crown of twelve round lobes, twelve petal panes between radial mullions, an inner
+// ring and a gold-and-crimson centre with a quatrefoil, all glass snapped to the palette in violet, blue and crimson,
+// brighter toward the centre (lit from behind), with leading. It sits high, ringing the enemy's head like a halo.
+function roseWindow(x,R,O,G,cx,H,floorY,win,rnd){
+  const Rr=Math.max(30,Math.min(52,Math.round(H*.29))),cy=Math.round(H*.38),N=12,TAU=Math.PI*2;
+  const glass=[[RAMPS.violet,3],[RAMPS.midnight,2],[RAMPS.oxblood,4],[RAMPS.violet,4],[RAMPS.midnight,3],[RAMPS.oxblood,3]];
+  const snap=(rgb)=>{const p=PAL[nearest(...rgb.map(Math.round))];return`rgb(${p.r},${p.g},${p.b})`};
+  const BAY=[0,.5,.75,.25];
+  for(let Y=cy-Rr-6;Y<=cy+Rr+6;Y++)for(let X=cx-Rr-6;X<=cx+Rr+6;X++){const dx=X+.5-cx,dy=Y+.5-cy,r=Math.hypot(dx,dy);if(r>Rr+5)continue;
+    if(r>Rr+2){R(O[1],X,Y,1,1);continue}                                                   // deep reveal
+    if(r>Rr-1){R(((X+Y)&3)===0?O[4]:O[3],X,Y,1,1);continue}                               // moulded stone ring
+    let th=Math.atan2(dy,dx)+Math.PI/2;th=((th%TAU)+TAU)%TAU;const sec=Math.floor(th/TAU*N),mid=(sec+.5)*TAU/N,off=Math.abs(th-mid)*r;
+    const u=r/Rr,lit=1-u*.55+(BAY[(X&1)+((Y&1)<<1)]-.375)*.25;
+    let col=null;
+    if(u>.66){  // outer crown: a round lobe of glass in each sector, stone between
+      const lx=Math.sin(mid)*Rr*.82,ly=-Math.cos(mid)*Rr*.82,lr=Math.hypot(dx-lx,dy-ly);
+      if(lr<Rr*.15){const g=glass[(sec+3)%glass.length],ll=lit+.35*(1-lr/(Rr*.15))-.15*((dx-lx)+(dy-ly))/(Rr*.15);col=g[0][Math.max(0,Math.min(g[0].length-1,Math.round(g[1]-1+ll*2)))];
+        if(lr>Rr*.13||Math.abs((dx-lx)*Math.cos(mid)+(dy-ly)*Math.sin(mid))<.6)col=O[0]}  // each lobe lit from its centre, with a lead bar
+      else col=lr<Rr*.19?O[1]:O[2]}
+    else if(u>.61)col=O[1];                                                                  // inner stone ring
+    else if(u>.24){col=off<1.1?O[1]:null;                                                    // petals between radial mullions
+      if(!col){const g=glass[sec%glass.length],k=Math.max(0,Math.min(g[0].length-1,Math.round(g[1]-1+lit*2.4)));col=g[0][k];
+        if(Math.abs(u-.43)<.025)col=O[0]}}                                                     // a lead line across each petal
+    else if(u>.2)col=G[2];                                                                   // gilded rim of the centre
+    else{const q=Math.min(...[0,1,2,3].map(a=>Math.hypot(dx-Math.cos(a*Math.PI/2)*Rr*.08,dy-Math.sin(a*Math.PI/2)*Rr*.08)));
+      col=q<Rr*.075?(lit>.9?G[5]:G[4]):RAMPS.oxblood[lit>.95?5:4]}                           // a gold quatrefoil on crimson
+    R(col,X,Y,1,1)}
+  for(let i=0;i<40;i++){const a=rnd()*TAU,rr=Rr*(.27+rnd()*.32);R(O[0],Math.round(cx+Math.sin(a)*rr),Math.round(cy-Math.cos(a)*rr),1,1)}  // leading
+  R(O[3],cx-Rr-4,cy+Rr+5,Rr*2+8,2);R(O[4],cx-Rr-4,cy+Rr+5,Rr*2+8,1);                      // a ledge under it
+  return{ww:Rr*2,wx:cx-Rr,wy:cy-Rr,wh:Rr*2}}
 backdrop=backdropV2;
 let motes=[],bgT=0,bgA=1;
 drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+=dt;if(bgA<(lowFx?1/8:1/12))return;bgA=0;

@@ -70,6 +70,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `ENEMY_ONLY` (palette.js: `pale` cool skin, `vsteel` violet-blued plate, `osteel` Oren's olive-blackened plate) are used only by enemies that list them, so
   e.g. Varro's steel never drifts purple. Morwen uses `pale` + `vsteel` (her plate used to snap to grey steel).
   `backdropV2`: candlelit chapel at the stage's real aspect, window light from `scene.win`, dust motes.
+  Morwen's chapel (`scene.rose`) has a round stained-glass **rose window** instead of the lancet (`roseWindow()` in pixel.js:
+  stone ring, twelve leaded round lobes, twelve petal panes between mullions, a gold quatrefoil on crimson at the centre;
+  violet / blue / crimson glass snapped to the palette), set high so it rings her head like a halo.
 - Rules for V2 art: one pixel size everywhere (1 art px ≈ 1.6 CSS px); never rotate, scale or skew pixel art with CSS
   (`.art2` overrides in game.css use whole-pixel translate steps); no CSS filters on the enemy.
 - `js/board2.js` (only with `ART2`): 28 px faceted gems keeping the six silhouettes, using gem-only jewel ramps
