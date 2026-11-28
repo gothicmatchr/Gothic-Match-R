@@ -380,6 +380,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Jack Lorcan** (fight 8, after Dask; Jamil): Poor Jack was an act. A captain of the cult, sent to measure the Envoy;
   now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
   `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).
+- Move names on the board (Multi-strike, Second strike, Granite!, Brutal blow!, Staggered!) are sentence case at a modest
+  size (`title` floats, cell×.44; Jamil: no all caps, the big size was too much).
 - **Preludes tell the scene and story only, never the enemy's mechanics** (Jamil: summons and tricks are learnt through
   other dialogue). Hints in soundly-beaten scenes: Jack → Varro's archer and Morwen's crow, Varro → August's cross
   slash, Morwen → Oren's power blow, Oren → Dask's barrage, Dask → Lorcan's dog and vial, Lorcan → Isolde's blade and summon).

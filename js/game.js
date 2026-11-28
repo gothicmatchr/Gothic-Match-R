@@ -263,7 +263,7 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     setTimeout(()=>{if(state!=='replay')return;const prev=phase;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n],xm=mine?' x'+r.n:'';pop('<span style="color:#ff9ad5">'+ord+' strike'+xm+'!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord.toUpperCase()+' STRIKE'+xm+'!',1.6);shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n],xm=mine?' x'+r.n:'';pop('<span style="color:#ff9ad5">'+ord+' strike'+xm+'!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord+' strike'+xm+'!',1.6);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
@@ -711,14 +711,14 @@ function battle(opt){
 }
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
-function strikeBanner(s,life){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,big:true})}
+function strikeBanner(s,life){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,title:true})}
 function showMult(n,foeSide){Stat.chain(n);const m=$('mult');m.textContent='×'+n;m.className='mult on'+(foeSide?' foe':'')+' l'+Math.min(n,5);flash(m,'kick')}
 function hideMult(){$('mult').classList.remove('on')}
 function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
   if(!hit.size){hideMult();combo=0;noGauge=false;firstStep=false;state='idle';
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
-      strikeBanner('MULTI-STRIKE x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
+      strikeBanner('Multi-strike x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
@@ -737,7 +737,7 @@ function step(){
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:kinds,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv)Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)})}
   firstStep=false;
-  if(dbl){const hits=Math.min(4,kinds);strikeBanner('MULTI-STRIKE x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
+  if(dbl){const hits=Math.min(4,kinds);strikeBanner('Multi-strike x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
   made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Cleave gem!',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
@@ -807,7 +807,7 @@ function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.t
 function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS[k].n+')');$('choose').classList.remove('on');
   for(let r=Math.max(0,r0-1);r<=Math.min(N-1,r0+1);r++)for(let c=Math.max(0,c0-1);c<=Math.min(N-1,c0+1);c++){const g=grid[r][c];if(!g||g.t>=SP)continue;
     g.t=k;g.sq=.22;pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
-  bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'GRANITE!',x:c0+.5,y:r0-.4,life:1.4,big:true,col:'#d8d0e8'});
+  bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'Granite!',x:c0+.5,y:r0-.4,life:1.4,title:true,col:'#d8d0e8'});
   clearLog();phase='player';firstStep=false;boardDirty=true;state='falling'}
 // Goblet power (Jamil): no choosing now; up to GOBLET_N random diamonds shatter at 1.25x (Varro, as an ally, adds 3 more)
 function gobletBlast(){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)ds.push([r,c])}
@@ -889,7 +889,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
       let tot=0;const broke=[],ap=piece();if(ap<4){let left=Math.round(foe.arm[ap][2]*pct/100),i=ap;Scars.armour(ap,false);  // only the current piece is cut (Jamil); what's left over carries to the next
         while(left>0&&i<4&&!(foe.unbreak&&i>=1)){const d=Math.min(left,armDur[i]);armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);i++}else break}}
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // BRUTAL BLOW (the 5th perfect cleave in a row): a show, not a reward (Jamil): no extra armour or gold
-        floats.push({s:'BRUTAL BLOW!',x:N/2,y:N*.3,life:2.4,big:true,col:'#ffd166'});say('flinch',true);sparks(4);
+        floats.push({s:'Brutal blow!',x:N/2,y:N*.3,life:2.4,title:true,col:'#ffd166'});say('flinch',true);sparks(4);
         hitStop=.22;shake('foe',true);bump(N/2,N/2,1.4,4);Sfx.boom(4);Sfx.anvil();L8('#ffd166',.5,.5,1.1,1.1,.6);buzz([80,40,80,40,200]);
         const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});setTimeout(()=>rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0}),140);
         burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
@@ -933,7 +933,7 @@ function fireSling(D){Stat.act('you','slingshot');
 function endSling(hit){
   const p=proj;proj=null;
   if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later
-    pop('<span style="color:#7ff5e1">Staggered!</span><small>'+foe.key+' reels: power drained, turn delayed</small>');floats.push({s:'STAGGERED!',x:N/2,y:N*.3,life:1.8,big:true,col:'#7ff5e1'});
+    pop('<span style="color:#7ff5e1">Staggered!</span><small>'+foe.key+' reels: power drained, turn delayed</small>');floats.push({s:'Staggered!',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit!</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit!</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}
@@ -1250,7 +1250,7 @@ function draw(){
     ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
     ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
-  for(const f of floats){if(f.big)ctx.font='400 '+Math.round(cell*.62)+'px Marcellus,system-ui,sans-serif';const y=Math.max(cell*.4,(f.y-(1-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
+  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?.44:.62))+'px Marcellus,system-ui,sans-serif';const y=Math.max(cell*.4,(f.y-(1-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
 }
 
 /* ---------- input ---------- */
