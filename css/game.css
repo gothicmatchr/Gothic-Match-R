@@ -514,3 +514,6 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 /* Continue after the killing blow */
 #finaleBtn{position:fixed;left:50%;bottom:24%;transform:translateX(-50%);z-index:60;display:none;min-width:160px}
 #finaleBtn.on{display:block}
+
+/* ?test: drop the enemy to 1 HP */
+#testKill{position:fixed;right:6px;top:50%;z-index:70;font:12px sans-serif;padding:6px 8px;background:#5a1a22;color:#fff;border:1px solid #c9a24a;border-radius:4px;opacity:.85}
