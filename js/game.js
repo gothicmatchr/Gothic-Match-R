@@ -786,13 +786,13 @@ function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS
     g.t=k;g.sq=.22;pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
   bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'GRANITE!',x:c0+.5,y:r0-.4,life:1.4,big:true,col:'#d8d0e8'});
   clearLog();phase='player';firstStep=false;boardDirty=true;state='falling'}
-// Goblet power (Jamil): no choosing now; up to 5 random diamonds shatter at 1.25x (Varro, as an ally, adds 3 more)
+// Goblet power (Jamil): no choosing now; up to GOBLET_N random diamonds shatter at 1.25x (Varro, as an ally, adds 3 more)
 function gobletBlast(){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)ds.push([r,c])}
   if(!ds.length){pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>No diamonds to shatter</small>');Sfx.bucket();return}
   const[r,c]=ds[Math.floor(Math.random()*ds.length)];starPick(RED,r,c)}
 function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const all=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===t&&!g.pop&&g.dying===undefined)all.push(r*N+c)}
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
-  const pick=all.slice(0,5);if(!pick.includes(r0*N+c0)&&pick.length===5&&all.includes(r0*N+c0))pick[4]=r0*N+c0;
+  const pick=all.slice(0,GOBLET_N);if(!pick.includes(r0*N+c0)&&pick.length===GOBLET_N&&all.includes(r0*N+c0))pick[GOBLET_N-1]=r0*N+c0;
   let vx=0;if(Prog.ally('Varro')){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c],k=r*N+c;if(g&&g.t===RED&&!g.pop&&g.dying===undefined&&!pick.includes(k))ds.push(k)}  // ally Varro: Andressa shoots 3 more Diamonds
     for(let i=0;i<3&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
   clearLog();Sfx.bucket();floats.push({s:'×1.25!',x:c0+.5,y:r0-.2,life:1.4});

@@ -230,7 +230,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.
   Square: **Granite** (Jamil; first called Masonry; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
   around it turns into that kind and resolves as one big match (not diamonds: the tap clunks); free action; tap the chalice again to cancel.
-  Star/Goblet: **Goblet power** (Jamil: no choosing): up to 5 random diamonds shatter at 1.25× value (`gobletBlast`);
+  Star/Goblet: **Goblet power** (Jamil: no choosing): up to `GOBLET_N` (3) random diamonds shatter at 1.25× value (`gobletBlast`; Varro as an ally adds 3, so he matters);
   free action.
 - **Items** (`ITEMS` in config.js): Healing draught 70g (+35 HP), Hourglass 80g (enemy waits one more
   turn), Holy water 100g (every diamond shatters), Warhammer 150g (a Crush gem drops onto a random cell).
