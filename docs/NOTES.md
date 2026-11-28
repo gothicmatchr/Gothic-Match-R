@@ -589,7 +589,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Lorcan** has *Two Faces* (sly alley shuffle turning regretful: accordion, nylon guitar, English horn, viola; 160 BPM) and
   **Isolde** *Steel and Shadow* (cold and driving with a devoted violin line: synth bass, harp, sweep pad, Neapolitan Eb;
   176 BPM, hard breaks), both with rage versions, from `make_suite.py lorcan isolde` (TRACKS 7, 8). **Aisling** has a remix of Vigil (`make_suite.py aisling`: same progression and melodic seed, 168 BPM,
-  music box, choir, cello lead, flute, jungle breaks; TRACKS 9; moment themes now 10–13).
+  music box, choir, cello lead, flute, jungle breaks; TRACKS 9). **Ruck** has *Last Orders* (`make_suite.py ruck`: a rowdy drunken pub stomp, 158 BPM, fiddle, accordion,
+  honky-tonk piano, tuba, hard breaks; TRACKS 10; moment themes now 11–14).
 - `make_suite.py [key …]`: eight tracks from one composer (chord progression + sections with an energy level 0–4 gating pad /
   bass / arpeggio / lead / counter-line / bells; melodies from repeated 2-bar motifs on D harmonic minor bent to each chord),
   rendered with fluidsynth, plus synthesised drums per style (soft, military rudiments, jungle, hard + gabber + war toms,

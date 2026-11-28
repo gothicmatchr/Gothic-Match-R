@@ -17,6 +17,7 @@ brass stabs on top), the same length so the game can crossfade bar for bar. Ever
   defeat   Ashen Requiem      defeat: mournful, 66 BPM, cello, piano, strings, a slow heartbeat.
   lorcan   Two Faces          Jack Lorcan: sly alley shuffle turning regretful, 160 BPM, accordion, nylon guitar, English horn, viola.
   aisling  Vigil (Aisling remix) Aisling: the prelude theme doubled to 168 BPM, music box, choir, sultry cello, flute, jungle breaks.
+  ruck     Last Orders        Ruck Harrow: a rowdy, drunken pub stomp, 158 BPM, fiddle, accordion, honky-tonk piano, tuba.
   isolde   Steel and Shadow   Isolde: cold, driving, devoted, 176 BPM, synth bass, harp, sweep pad, violin, trombone, hard breaks.
 """
 import os, sys, wave, subprocess
@@ -361,6 +362,13 @@ SUITE = [
          sections=[(8, 1), (16, 2), (8, 3), (16, 4), (16, 2)],
          inst=dict(pad=52, bass=33, arp=10, lead=42, counter=73, bell=14), bass='walk', arp_step=2, arp_lo='D5', arp_hi='D6',
          lead_range=(nn('D3'), nn('D5')), lead_start='A3', warm=7000, tex=(.04, .5), stabs=(0, 6, 12)),
+    # Ruck Harrow: a pub brawl. A rowdy, drunken tavern stomp in D minor (fiddle lead, accordion, honky-tonk piano,
+    # oom-pah tuba), swung hard, with stomping breaks; the rage version adds the distorted lead and brass.
+    dict(key='ruck', file='theme_ruck', title='Last Orders', bpm=158, bars=64, seed=158, rage=True, rhy='brute', drums='hard', swing=.14,
+         prog=[('D', 'm', 1), ('A', '7', 1), ('D', 'm', 1), ('G', 'm', 1), ('Bb', 'M', 1), ('A', '7', 1), ('D', 'm', 1), ('A', '7', 1)],
+         sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
+         inst=dict(pad=21, bass=58, arp=3, lead=110, counter=72), bass='march', arp_step=2, arp_lo='D4', arp_hi='D5',
+         lead_range=(nn('D4'), nn('D6')), lead_start='A4', stabs=(0, 4, 8, 12), warm=8000, drum_gain=.3, tex=(.0, .5)),
     dict(key='vigil', file='theme_vigil', title='Vigil', bpm=84, bars=32, seed=84, rage=False, rhy='slow', drums='soft', swing=.14,
          prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm', 2), ('A', 'sus4', 1), ('A', '7', 1)],
          sections=[(8, 0), (8, 1), (8, 2), (8, 1)],
