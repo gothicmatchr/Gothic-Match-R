@@ -379,7 +379,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
 - **Ruck Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Brackmoor's street-gang boss, fought in
   the Lantern & Lamprey pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky,
-  thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Ruck`); chest leather only (pieces
+  thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Ruck`); a white button-down shirt open at the top under
+  the leather (`shirt`, `top`: open collar, sleeves rolled to the elbow); chest leather only (pieces
   with durability 0 aren't worn: `arm:[[..,0],[..,0],[..,0],[5,1,170]]`). Weapons: a broken bottle (`bottle`), with a chair
   leg and the poker in his lines. Summon: a hidden **wrist knife** (`wristKnife`, `WRIST_STABS`×`WRIST_DMG`). **Beer**:
   every multi-strike of his heals him `beer` HP. **Rage** clears the whole board (`rageAll`) and refills it with diamonds,

@@ -183,6 +183,10 @@ function layers(e){
     {d:'M86 101Q100 112 114 101L114 104Q100 116 86 104Z',f:mix(e.top,'#000000',.4)},{d:'M100 110V168',s:mix(e.top,'#000000',.3),w:1.2},
     {d:'M70 120Q76 140 72 168M128 120Q124 140 128 168',s:mix(e.top,'#000000',.3),w:1.2},{d:'M74 110Q86 105 96 106',s:'rgba(255,255,255,.14)',w:1.6},
     {d:'M88 104L90 108M94 106L95 110M105 106L104 110M111 104L109 108',s:Tr,w:.9});
+  if(e.shirt&&!PET){const W=e.top,WD=mix(W,'#5a4a3a',.35);  // a white button-down shirt open at the top (Ruck): an open collar showing the throat, a button line
+    base.push({d:'M88 86L100 104L112 86Q100 90 88 86Z',f:sk},{d:'M100 104L98 101',s:skS,w:1},
+      {d:'M82 84L90 85L99 101L87 96Z',f:W},{d:'M118 84L110 85L101 101L113 96Z',f:WD},{d:'M82 84L90 85L99 101',s:WD,w:.8},
+      {d:C(100,116,1),f:WD},{d:C(100,124,1),f:WD});}
   else base.push({d:'M71 110Q86 126 99 115L99 121Q86 131 71 117Z',f:skS},{d:'M101 115Q114 126 129 110L129 117Q114 131 101 121Z',f:skS},
     {d:'M100 121V152',s:skS,w:1.6},{d:'M89 134H98M102 134H111M90 144H98M102 144H110',s:skS,w:1.4},{d:C(100,154,1.4),f:skD},
     {d:'M76 103Q87 106 96 104M104 104Q113 106 124 103',s:skS,w:1.6},{d:'M128 103Q141 102 139 110L135 170L124 170Q130 140 128 103Z',f:'rgba(30,10,40,.22)'},
@@ -304,6 +308,7 @@ function layers(e){
     {d:'M93 63Q91 69 93.6 75.4M107 63Q109 69 106.4 75.4',s:skD,w:1.2},
     {d:E(100,75.6,5.6,2.4),f:'#2a0a0e'},{d:Rc(95.2,74.6,9.6,1.9),f:'#e6dccb'},{d:'M97.6 74.6V76.5M100 74.6V76.5M102.4 74.6V76.5',s:'#9a8e80',w:.6},
     {d:'M94 74.4Q100 72.6 106 74.4',s:lipD,w:1.2},{d:'M94.6 77.4Q100 78.8 105.4 77.4',s:lip,w:1}];
+  if(e.shirt&&e.top){const W=e.top,WD=mix(W,'#5a4a3a',.35);for(const k of['rU','lU'])rig[k]=rig[k].map(it=>it.f===sk?{...it,f:W}:it.f===skS?{...it,f:WD}:it.f===skL?{...it,f:mix(W,'#ffffff',.3)}:it)}  // shirt sleeves rolled to the elbow (Ruck)
   if(e.sleeve)for(const k in rig)rig[k]=rig[k].map(it=>it.f===sk?{...it,f:e.sleeve}:it.f===skS?{...it,f:mix(e.sleeve,'#000000',.3)}:it.f===skL?{...it,f:mix(e.sleeve,'#ffffff',.18)}:it);  // sleeves and gloves (story NPCs)
   if(PET){  // slimmer arms on narrower shoulders: squeeze each arm about its own line, and move the joints to match
     for(const k of['rU','rF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,18,0]}));
