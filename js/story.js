@@ -8,48 +8,57 @@
 const VANE={key:'Vane',name:'Factor Hollis Vane',unarmed:1,robe:1,sleeve:'#3a2a1c',hp:1,arm:[[1,1,1],[1,1,1],[1,1,1],[1,1,1]],
   skin:'#d8b49a',hair:'#8a847a',cape:'#2a1418',lining:'#6a4a2a',gem:'#c9a24a',style:'short',beard:1,cloth:'#4a1a22',armour:'#4a1a22',iris:'#4a3a2a',
   trim:'#c9a24a',expr:'weary',scene:{win:['#3a2a1a','#a0703a','#f0c890'],stone:'#2a2422'},eye:'#2a1a12'};
+// Every reply may carry fx (applied by Prog.apply and shown after the answer, never on the button): gold, item, next
+// (a one-fight edge from BOONS, for you or the enemy), route ([a,b]: fight a before b), trader (unlock the Pale Pedlar),
+// relic (a permanent buff). {if:'beat:Key',then:[...],else:[...]} branches on who you have already beaten this run.
+// recap: the Journal's summary of the scene (the replies you chose are added under it).
 const STORY={
-  opening:{npc:VANE,place:'The Gilt Anchor counting-house, in the city',lines:[
+  opening:{npc:VANE,h:'The Gilt Anchor',t:"Factor Hollis Vane of the Gilt Anchor sent me to the coast: three cargoes lost on the coast road, carters blaming beasts, and his last agent silent. Which town, he could not say.",lines:[
     {s:'npc',t:"Ah. The envoy. Sit, sit. Forgive the hour: the Company keeps its own clock."},
     {s:'npc',t:"Three cargoes lost on the coast road this season. Silk, salt, iron. Gone somewhere between the harbour and our warehouses."},
-    {ask:[{l:"Bandits, surely.",then:[{s:'npc',t:"So the magistrate says. The carters say beasts. Wild things that tear a wagon open and leave nothing of the drivers but their boots."}]},
-          {l:"Why send me?",then:[{s:'npc',t:"Because you are discreet. And because the last man I sent has not written back."}]}]},
+    {ask:[{l:"Bandits, surely.",fx:{gold:30},then:[{s:'npc',t:"So the magistrate says. The carters say beasts. Wild things that tear a wagon open and leave nothing of the drivers but their boots."},{s:'npc',t:"Take this for the road. Bribes are cheaper than graves."}]},
+          {l:"Why send me?",fx:{item:'draught'},then:[{s:'npc',t:"Because you are discreet. And because the last man I sent has not written back."},{s:'npc',t:"Take this. He did not think he would need one either."}]}]},
     {s:'npc',t:"It is one of the coast towns. Which one, I cannot say. Find where my goods are going, and who is taking them."},
     {s:'npc',t:"Travel plain. Outsiders are not loved out there."},
     {s:'you',t:"I'll find your cargo."}]},
   after:{
-    Morwen:[
+    Morwen:{h:'Sister Morwen',t:"In a ruined chapel on the coast road, Sister Morwen tried to drain me with her crow. Beaten, she spoke of a cult that wears a sigil under the sleeve and meets below the tide-line, taking goods and unwilling captives for something old beneath the coast.",lines:[
       {s:'npc',t:"Enough... enough. You are not one of them. I can smell it on you: city soot, not grave-dirt."},
-      {ask:[{l:"One of whom?",then:[{s:'npc',t:"The ones who wear a sigil under their sleeves. They meet below the tide-line. They are gathering."}]},
-            {l:"Where are the cargoes?",then:[{s:'npc',t:"Goods are only half of what they take. They take people too. Unwilling hands, to haul and dig and kneel for them."}]}]},
+      {ask:[{l:"One of whom?",fx:{next:'ward'},then:[{s:'npc',t:"The ones who wear a sigil under their sleeves. They meet below the tide-line. They are gathering."},{s:'npc',t:"Here. A word against the dark. Say it before your next fight, and keep your shield up."}]},
+            {l:"Where are the cargoes?",fx:{gold:25},then:[{s:'npc',t:"Goods are only half of what they take. They take people too. Unwilling hands, to haul and dig and kneel for them."},{s:'npc',t:"Take the offering box. The saints will not miss it."}]}]},
       {s:'npc',t:"I meddled with small magics. What sleeps under that coast is not small. Something old wants feeding, envoy."},
-      {ask:[{l:"Then help me stop it.",then:[{s:'npc',t:"Help? Ask me again when you have lived through the road."}]},
-            {l:"You'll answer for your own part.",then:[{s:'npc',t:"Everyone answers, in the end. I would rather answer to you than to them."}]}]}],
-    Varro:[
+      {ask:[{l:"Then help me stop it.",fx:{relic:'candle'},then:[{s:'npc',t:"Help? ...Take this candle, then. Light it, and whatever they summon will come slower to your call."}]},
+            {l:"You'll answer for your own part.",fx:{gold:40,next:'foeSummon'},then:[{s:'npc',t:"Everyone answers, in the end. Take my purse, and my curse with it. The road ahead will know you are coming."}]}]}]},
+    Varro:{h:'Varro of Szarronetska',t:"Varro, a blustering highwayman, robbed the road but swore he never took whole caravans. Something howls by the salt marsh. He named the town: Brackmoor, a nest of fishermen and smugglers.",lines:[
       {s:'npc',t:"I yield! I yield. Hah... you fight like a tax collector."},
-      {ask:[{l:"You rob carts on this road.",then:[{s:'npc',t:"A purse here, a mule there! Not whole caravans. I'm a gentleman of the road, not a... a vanisher of wagons."}]},
-            {l:"Seen any beasts?",then:[{s:'npc',t:"Seen? Heard. Something howls down by the salt marsh. My crew won't ride that stretch after dark. Neither will I. Not that I'm afraid."}]}]},
-      {s:'npc',t:"There's a town down the coast. Brackmoor. Fishermen, smugglers, nobody friendly. Start in the alleys. Somebody there always knows."},
-      {s:'you',t:"Brackmoor, then."}],
-    Jack:[
+      {ask:[{l:"You rob carts on this road.",fx:{gold:35},then:[{s:'npc',t:"A purse here, a mule there! Not whole caravans. I'm a gentleman of the road, not a... a vanisher of wagons."},{s:'npc',t:"Here, here, take it. Consider it a toll. In reverse."}]},
+            {l:"Seen any beasts?",fx:{next:'foeHurt'},then:[{s:'npc',t:"Seen? Heard. Something howls down by the salt marsh. My crew won't ride that stretch after dark. Neither will I. Not that I'm afraid."},{s:'npc',t:"Andressa put an arrow in one of them last week. Whoever you meet next, they'll be limping."}]}]},
+      {s:'npc',t:"There's a town down the coast. Brackmoor. Fishermen, smugglers, nobody friendly."},
+      {ask:[{l:"I'll start in the alleys.",fx:{routeText:'You head for the alleys of Brackmoor.'},then:[{s:'npc',t:"Wise. Somebody in the alleys always knows something. Mind your purse."}]},
+            {l:"I'll go straight to the garrison.",fx:{route:['Oren','Jack'],routeText:'You march straight up the hill to the garrison. The alleys can wait.'},then:[{s:'npc',t:"Bold! Foolish, but bold. The Captain there doesn't like visitors."}]}]}]},
+    Jack:{h:'Poor Jack',t:"In the back alleys of Brackmoor a lame cutthroat called Poor Jack and his dog Mutt tried to rob me. The docks are dead, he said: ships come in and their crews don't come out, and men in grey take crates and anyone walking alone.",lines:[
       {s:'npc',t:"Don't... don't hurt Mutt. He's done nothin'."},
-      {ask:[{l:"Why rob me?",then:[{s:'npc',t:"Why? Look at me. Look at this place. Nobody works the docks no more. The ships come in, and the crews... don't come out."}]},
-            {l:"Who buys stolen goods here?",then:[{s:'npc',t:"Buys? Nobody buys. Men in grey come at night and take. Crates, barrels... and anybody walkin' alone."}]}]},
-      {s:'npc',t:"Folk here don't trust outsiders. The last ones askin' questions went up to see the Captain at the garrison. Never came back down the hill."},
-      {ask:[{l:"Then I'll go up the hill.",then:[{s:'npc',t:"Your funeral, kind ser. ...Thanks for not finishin' me."}]},
-            {l:"Here. Buy the dog some bread.",then:[{s:'npc',t:"...You're a strange one, city-folk. Mind yourself up there."}]}]}],
-    Oren:[
+      {ask:[{l:"Why rob me?",fx:{gold:20},then:[{s:'npc',t:"Why? Look at me. Look at this place. Nobody works the docks no more. The ships come in, and the crews... don't come out."},{s:'npc',t:"Here. Have it back. I'm no good at this anyway."}]},
+            {l:"Who buys stolen goods here?",fx:{trader:1},then:[{s:'npc',t:"Buys? Nobody buys. Men in grey come at night and take. Crates, barrels... and anybody walkin' alone."},{s:'npc',t:"There's a pale old pedlar who picks over what they drop. Tell him Jack sent you. He'll find you, after."}]}]},
+      {if:'beat:Oren',then:[{s:'npc',t:"You've been up the hill already? Then you know more'n me. The Captain was a decent sort, once."}],
+        else:[{s:'npc',t:"Folk here don't trust outsiders. The last ones askin' questions went up to see the Captain at the garrison. Never came back down the hill."}]},
+      {ask:[{l:"Keep your head down, Jack.",fx:{next:'ward'},then:[{s:'npc',t:"Always do, kind ser. You keep yours up. They come at you quick, the ones up there. Shield first, questions after."}]},
+            {l:"Here. Buy the dog some bread.",fx:{gold:-20,relic:'penny'},then:[{s:'npc',t:"...You're a strange one, city-folk. Here. Me lucky penny. Never did me much good, but maybe it likes you better."}]}]}]},
+    Oren:{h:'Captain Oren',t:"Captain Oren held the garrison above Brackmoor by oath. His men guard the warehouses and the sealed cellars that run down to the sea, where chains rattle at night. His orders come sealed from the warlord Dask.",lines:[
       {s:'npc',t:"Hold. I yield the gate. ...You fight for the city?"},
-      {ask:[{l:"What does the garrison guard?",then:[{s:'npc',t:"We were told: the warehouses below. Locks, ledgers, no questions. I have asked no questions for a year."}]},
-            {l:"Where are the missing people?",then:[{s:'npc',t:"Below the fort, cellars run down to the sea. I was ordered never to open them. At night I hear the chains."}]}]},
+      {ask:[{l:"What does the garrison guard?",fx:{item:'holy'},then:[{s:'npc',t:"We were told: the warehouses below. Locks, ledgers, no questions. I have asked no questions for a year."},{s:'npc',t:"Take this from the chapel stores. You will want it, where you are going."}]},
+            {l:"Where are the missing people?",fx:{next:'chalice'},then:[{s:'npc',t:"Below the fort, cellars run down to the sea. I was ordered never to open them. At night I hear the chains."},{s:'npc',t:"Take what supplies you need. Fill your cups. You'll need everything."}]}]},
       {s:'npc',t:"The orders come sealed, from the warlord who holds this coast. Dask. And Dask answers to someone I have never seen."},
-      {s:'you',t:"Then I'll ask Dask."}],
-    Dask:[
+      {ask:[{l:"Open the cellars. Now.",fx:{relic:'token',next:'foeQuick'},then:[{s:'npc',t:"...Aye. It is past time."},{s:'npc',t:"(Thin, frightened faces blink in the torchlight. One presses a carved token into your hand.) Dask will hear of this before dawn."}]},
+            {l:"Pay me, and I'll keep quiet.",fx:{gold:60},then:[{s:'npc',t:"So the city is no better than the coast. Take the pay chest, then. And go."}]}]}]},
+    Dask:{h:'Warlord Dask',t:"Warlord Dask serves the Tide-Mother, who gives strength and asks for hands, many hands. Every cargo and every captive goes down to a drowned chapel under the bay. She is waking.",lines:[
       {s:'npc',t:"HA... you... hit... strong."},
-      {ask:[{l:"Who do you serve?",then:[{s:'npc',t:"Dask serves no man! ...Dask serves the Tide-Mother. She gives strength. She asks for hands. Many hands."}]},
-            {l:"Where do the cargoes go?",then:[{s:'npc',t:"Down. Down to the drowned chapel under the bay. All of it. All of them."}]}]},
+      {ask:[{l:"Who do you serve?",fx:{gold:50},then:[{s:'npc',t:"Dask serves no man! ...Dask serves the Tide-Mother. She gives strength. She asks for hands. Many hands."}]},
+            {l:"Where do the cargoes go?",fx:{item:'hammer'},then:[{s:'npc',t:"Down. Down to the drowned chapel under the bay. All of it. All of them."}]}]},
       {s:'npc',t:"You think you won? She is waking. Soon you will hear her sing."},
-      {s:'you',t:"Then that is where I'm going."}]}};
+      {s:'you',t:"Then that is where I'm going."}]}}};
+// milestone relics: a first win over each enemy, and a first full armour strip
+const MILESTONE={Morwen:'cup',Varro:'fletch',Jack:'herb',Oren:'medal',Dask:'hearth'};
 
 // the Envoy from behind: a deep hood, a long travel cloak with folds, a satchel strap across the back.
 // Pixel art on a 96x128 grid in palette colours (dark blue cloak, leather, wood), dithered cloth, a moonlit rim on both edges.
@@ -83,24 +92,28 @@ const Envoy=(()=>{let cache=null;
 })();
 
 const Story=(()=>{
-  let q=[],npcName='',done=null,typing=null,txt='',n=0,box=null,env=null;
+  let q=[],npcName='',done=null,typing=null,txt='',n=0,box=null,env=null,meta=null,picks=[];
   function ensure(){const st=document.getElementById('stage');
     if(!env){const A=Envoy.art();env=document.createElement('canvas');env.id='envoy';env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(Envoy.art(),0,0);env.setAttribute('aria-hidden','true');st.appendChild(env)}
     if(!box){box=document.createElement('div');box.id='sceneBox';box.setAttribute('role','dialog');st.appendChild(box);
       box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return pick(+b.dataset.i);tap()})}}
   function size(){const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect(),s=r&&r.width?r.width/180:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}
-  function show(node){const you=node.s==='you';box.innerHTML=`<div class="who">${you?'You':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
+  function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?'You':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
     box.classList.toggle('you',you);box.classList.remove('typed');txt=node.t;n=0;const el=box.querySelector('.line');clearInterval(typing);
     typing=setInterval(()=>{n=Math.min(txt.length,n+2);el.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(typing);typing=null;box.classList.add('typed')}},34)}
   function ask(node){clearInterval(typing);typing=null;box.classList.remove('you','typed');
     box.innerHTML=`<div class="who">You</div><div class="replies">${node.ask.map((o,i)=>`<button type="button" class="btn reply" data-i="${i}">${o.l}</button>`).join('')}</div>`;box._ask=node}
-  function pick(i){const node=box._ask;if(!node)return;box._ask=null;const o=node.ask[i];q=[{s:'you',t:o.l},...o.then,...q];step()}
+  function pick(i){const node=box._ask;if(!node)return;box._ask=null;const o=node.ask[i];picks.push('You: “'+o.l+'”');q=[{s:'you',t:o.l},...o.then,...(o.fx?[{fx:o.fx}]:[]),...q];step()}
   function tap(){if(box._ask)return;if(typing){clearInterval(typing);typing=null;box.querySelector('.line').textContent=txt;box.classList.add('typed');return}step()}
-  function step(){const node=q.shift();if(!node)return end();if(node.ask)ask(node);else show(node)}
-  function end(){clearInterval(typing);typing=null;document.body.classList.remove('scening');box.innerHTML='';const d=done;done=null;
+  function step(){const node=q.shift();if(!node)return end();
+    if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'&&Prog.beaten(v);q=[...(ok?node.then:node.else||[]),...q];return step()}
+    if(node.fx){const t=Prog.apply(node.fx);if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
+    if(node.ask)ask(node);else show(node)}
+  function end(){clearInterval(typing);typing=null;document.body.classList.remove('scening','fx');box.innerHTML='';const d=done;done=null;
+    if(meta)Prog.log({key:meta.key,h:meta.h,t:meta.t,c:picks});meta=null;
     setTimeout(()=>{try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()},30)}
   // play a script: lines = nodes, name = who the Envoy is talking to (already on stage), then()
-  function play(lines,name,then){ensure();q=lines.slice();npcName=name;done=then;document.body.classList.add('scening');
+  function play(lines,name,then,m){ensure();q=lines.slice();npcName=name;done=then;meta=m||null;picks=[];document.body.classList.add('scening');
     requestAnimationFrame(()=>{size();try{bgStatic=backdrop(foe);drawBackdrop(1)}catch(e){}step()})}
   return{play,get on(){return document.body.classList.contains('scening')}};
 })();

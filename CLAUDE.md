@@ -112,7 +112,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files
-- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, jack, story, game
+- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, jack, story, progress, game
   (classic scripts sharing global scope, no modules).
 - `js/config.js` — constants (board size, gem types, timings), and the one-time move of saved data
   from the old `gemslide-*` localStorage keys to `gothicmatchr-*`.
@@ -344,6 +344,25 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   then Morwen's prelude) and a scene **after each win** (`STORY.after[key]`, played from `win()` before Spare/Kill, the
   beaten foe panting); the parchment preludes stay. Dialogue is Claude's first draft for Jamil to edit. `?noprelude`
   skips the scenes. Music: Vigil during scenes.
+
+## Choices, relics and the Journal (`js/progress.js`)
+- **Replies have effects** (Jamil: most replies; hidden on the buttons, revealed after the answer as a gold line in the
+  scene box): `fx` = gold (+/-), an item (sold for half if the satchel is full), a one-fight edge for the next fight
+  (`BOONS`: yours `ward`, `chalice` half-full chalices, `foeHurt` enemy starts at 90%; the enemy's `foeSummon` half-full
+  Summon, `foeQuick` acts first), a route change (`route:[a,b]`: Varro's "straight to the garrison" puts Oren before
+  Jack; `Prog.order()`, battle() uses `FOES[ORD()]`), unlocking the **Pale Pedlar** (Jack, "Who buys stolen goods?";
+  a button beside the after-win merchant selling Tide salt, Saint's bell, Black candle: `PEDLAR_ITEMS`, `special`), or a
+  relic. Scripts can branch on who you've beaten this run (`{if:'beat:Oren',then,else}`).
+- **Relics** (`RELICS`): permanent buffs kept in localStorage (`gothicmatchr-progress`) after a defeat or a new game.
+  Earned from feats (`MILESTONE`: first win over each enemy; a first full armour strip gives the Whetstone) and some
+  replies (Morwen's candle, Jack's lucky penny, the captive's token). Own any number, **equip up to 3** (`RELIC_SLOTS`;
+  new ones auto-equip into a free slot). Hooks in game.js via `Prog.on(id)`: cup (chalices +25%), fletch (slingshot
+  armour hits ×1.3), herb (poison -1 turn, half damage), medal (Ward at fight start), hearth (Plus heals ×1.5), whet
+  (perfect Cleave band ×1.5: `PB()`), candle (Summon/Power bars need 25% more: `capOf()`), penny (+1 gold per coin gem,
+  thefts halved), token (enemy's first move a turn later).
+- **Journal** (Options > Journal, `Journal.open`): Story tab recaps each scene (`h`/`t` in STORY, plus the replies you
+  chose and what they earned; per run, `gothicmatchr-run`, reset by `Prog.newRun()` at every new game); Relics tab lists
+  owned relics with Equip buttons and locked ones as ??? with a hint.
 
 ## Testing
 - Phone: GitHub Pages link above.

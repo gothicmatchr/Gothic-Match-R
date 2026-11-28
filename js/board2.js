@@ -193,6 +193,15 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
     for(let Y=0;Y<IS;Y++)for(let X=0;X<IS;X++){const dx=X+.5-14.5,dy=Y+.5-5.5,u=(dx-dy)/1.414,v=(dx+dy)/1.414;if(Math.abs(u)>2.3||Math.abs(v)>5.2)continue;
       R(u<-1.2?S[6]:u>1.2?S[2]:v<-3.5?S[5]:S[4],X,Y,1,1)}
     R(R_.oxblood[4],14,5,2,2);R(R_.oxblood[6],14,5,1,1)}
+  else if(k==='salt'){  // a small stoneware jar of tide salt, white crystals heaped on top
+    for(let Y=7;Y<18;Y++){const w=Y<9?4:6;for(let X=10-w;X<10+w;X++)R(X<8?B[3]:X>13?B[1]:B[2],X,Y,1,1)}R(R_.midnight[2],4,12,12,2);
+    for(let i=0;i<9;i++)R(i%3?R_.moon[3]:R_.moon[2],6+i,5+(i%2),1,2);R(R_.moon[3],9,3,2,2)}
+  else if(k==='bell'){  // a gilt hand-bell with a wooden handle
+    R(L[3],9,1,2,5);R(L[4],9,1,1,5);for(let Y=6;Y<16;Y++){const w=Math.round(2+(Y-6)*.55);for(let X=10-w;X<10+w;X++)R(X<9?G[5]:X>11?G[3]:G[4],X,Y,1,1)}
+    R(G[2],3,16,14,2);R(G[4],3,16,14,1);R(G[3],9,18,2,2)}
+  else if(k==='bcandle'){  // a black candle with a violet flame
+    for(let Y=7;Y<18;Y++)for(let X=7;X<13;X++)R(X<9?R_.obsidian[4]:X>11?R_.obsidian[1]:R_.obsidian[2],X,Y,1,1);R(R_.obsidian[3],6,17,8,2);
+    R(R_.violet[3],9,2,2,4);R(R_.violet[5],9,3,1,2);R(R_.violet[2],10,1,1,2);R(B[1],9,6,1,1)}
   else{  // hourglass: gold caps and posts, pale sand running down
     R(G[4],3,1,14,2);R(G[5],3,1,14,1);R(G[4],3,17,14,2);R(G[2],3,18,14,1);R(G[3],4,3,2,14);R(G[3],14,3,2,14);R(G[5],4,3,1,14);
     for(let Y=3;Y<17;Y++){const w=Math.max(1,Math.round(Math.abs(Y-10)*.75));for(let X=10-w;X<10+w;X++)R(R_.moon[0],X,Y,1,1)}

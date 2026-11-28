@@ -468,3 +468,25 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 #sceneBox .more{font-size:16px;color:#6e1a22;opacity:0}#sceneBox.typed .more{animation:more 1.1s ease-in-out infinite}
 #sceneBox .replies{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 #sceneBox .reply{text-align:left;font-size:16px;min-height:44px;padding:8px 12px}
+/* the Journal (js/progress.js): story so far and relics to equip */
+#journal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#0a080c;color:#d8ccb4;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}
+#journal[hidden]{display:none}
+#journal .jhead{display:flex;align-items:center;gap:8px;padding-bottom:8px;box-shadow:0 2px 0 #6b4e1e}
+#journal .jhead span{flex:1;color:#e8d08a;font-size:18px;letter-spacing:.06em}
+#journal .jhead button{font:inherit;font-size:14px;color:#e8d08a;background:#1f1a24;border:0;box-shadow:inset 0 0 0 1px #6b4e1e;min-width:44px;height:38px;padding:0 10px;cursor:pointer}
+#journal .jhead button.on{background:#6b4e1e;color:#fff2c4}
+#journal .jbody{flex:1;overflow-y:auto;padding:12px 4px 20px}
+#journal section{margin:0 0 16px;padding:12px 14px;color:#2a1608;background:var(--parch,#e6d5ab) 0 0/179.2px 179.2px;background-color:#e6d5ab;box-shadow:inset 0 0 0 1px #6b4e1e}
+#journal h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6e1a22}
+#journal section p{margin:0 0 6px;font-size:16px;line-height:1.4}
+#journal section p.c{font-size:14px;font-style:italic;color:#4a3020;margin:0 0 2px}
+#journal .empty,#journal .slots{color:#a89880;font-size:14px}
+#journal .relic{display:flex;align-items:center;gap:10px;padding:10px;margin:0 0 8px;background:#141018;box-shadow:inset 0 0 0 1px #2c2533}
+#journal .relic.eq{box-shadow:inset 0 0 0 2px #c9a24a}
+#journal .relic i{flex:none;width:28px;height:28px;background:var(--c,#2c2533);box-shadow:inset 0 0 0 2px rgba(0,0,0,.45),inset 2px 2px 0 rgba(255,255,255,.25);transform:rotate(45deg);margin:0 6px}
+#journal .relic.locked{opacity:.55}#journal .relic.locked i{background:#1f1a24}
+#journal .relic div{flex:1}#journal .relic b{display:block;color:#e8d08a;font-weight:normal}#journal .relic small{display:block;color:#a89880;font-size:13px;line-height:1.35}
+#journal .relic .btn{flex:none;min-width:84px}
+#journal .relic .btn.nope{animation:nudge .3s}
+#sceneBox.fx .line{color:#6b4e1e;font-style:normal;font-weight:bold}
+#sceneBox.fx .who{display:none}
