@@ -130,7 +130,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   180), `vesper` (Vesper's Prowl, 165), `andressa` (Andressa's Quarrel, 172); moment themes without rage versions `vigil`
   (prelude, 84), `pedlar` (merchant, 108), `victory` (Candles Gutter, 128), `defeat` (Ashen Requiem, 66).
   `TRACKS` in audio.js: 0–6 battle themes (`BATTLE`=7), 7–10 moments. A battle starts on the enemy's `theme` (Morwen 2,
-  Varro 1, Oren 3, Dask 4, Jack 0; random battle theme if none); when a battle track ends the next battle track plays, staying on
+  Varro 1, Oren 3, Dask 4, Jack and Lorcan 7 (Two Faces), August/August2 11 (The General's Oath), August3 12 (Oath Unbroken); random battle theme if none); when a battle track ends the next battle track plays, staying on
   rage versions while raging; moment tracks loop. game.js plays Vigil during the prelude (`MUS_VIGIL`, the battle theme
   starts in `dropBoard`), Victory on `win()`, Defeat on `lose()`, the Pedlar in the after-win merchant (`shop(false)`).
   The Next button cycles through all 11. `sfx/*.ogg`.
@@ -301,7 +301,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   coins stolen, ??? bar fills); lines `lines.cross`. Look: a dark-blue cloth **hood** in place of a helm (`hood:1`, still the
   unyielding helm piece), no tall collar (`noCollar`), blackened steel with silver trim, hand-pixelled face (`FACES.August`:
   high cheekbones, grey eyes with a teal glint, a knowing half-smile, a short full brown beard and moustache, brown hair
-  showing under the hood). Calls the Envoy "pup". Theme: Andressa's Quarrel for now. Backdrop: the chapel in blue for now.
+  showing under the hood). Calls the Envoy "pup". Theme: The General's Oath (finale: Oath Unbroken, same melody made holy and apocalyptic). Backdrop: the chapel in blue for now.
 - **Poor Jack** (now the 1st fight, HP 460 and `hit` 2, softened for opening the game: at 540/3 the bot lost most fights to
   poison + Mutt + heal-snatching; `js/jack.js` for his extras): a lame street cutthroat, desperate and poor rather than
   evil. Patchwork leather armour (`patch:1`: odd-coloured patches sewn on with pale thread, a patched leather hood instead

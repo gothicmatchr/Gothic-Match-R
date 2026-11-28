@@ -19,6 +19,8 @@ brass stabs on top), the same length so the game can crossfade bar for bar. Ever
   aisling  Vigil (Aisling remix) Aisling: the prelude theme doubled to 168 BPM, music box, choir, sultry cello, flute, jungle breaks.
   ruck     Last Orders        Grinnin' Harrow: a rowdy, drunken pub stomp, 158 BPM, fiddle, accordion, honky-tonk piano, tuba.
   isolde   Steel and Shadow   Isolde: cold, driving, devoted, 176 BPM, synth bass, harp, sweep pad, violin, trombone, hard breaks.
+  august   The General's Oath August: stately, tragic, martial, 164 BPM, French horn, strings, harp, cello, snare rudiments.
+  august3  Oath Unbroken      August risen (finale): the same oath, holy and apocalyptic, 176 BPM, choir, organ, trumpet, bells.
 """
 import os, sys, wave, subprocess
 import numpy as np
@@ -369,6 +371,20 @@ SUITE = [
          sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
          inst=dict(pad=21, bass=58, arp=3, lead=110, counter=72), bass='march', arp_step=2, arp_lo='D4', arp_hi='D5',
          lead_range=(nn('D4'), nn('D6')), lead_start='A4', stabs=(0, 4, 8, 12), warm=8000, drum_gain=.3, tex=(.0, .5)),
+    # August: the general. A stately, tragic martial theme (French horn lead over strings, harp and cello, snare rudiments),
+    # a Neapolitan Eb for the free will he would tear the world open for. Same seed, progression and rhythm as the finale.
+    dict(key='august', file='theme_august', title="The General's Oath", bpm=164, bars=64, seed=164, rage=True, rhy='march', drums='military', swing=.04,
+         prog=[('D', 'm', 1), ('Bb', 'M', 1), ('G', 'm', 1), ('A', '7', 1), ('D', 'm', 1), ('F', 'M', 1), ('Eb', 'M', 1), ('A', '7b9', 1)],
+         sections=[(8, 1), (16, 3), (8, 2), (16, 4), (16, 2)],
+         inst=dict(pad=48, bass=43, arp=46, lead=60, counter=42, bell=14), bass='march', arp_step=4, arp_lo='D4', arp_hi='D5',
+         lead_range=(nn('A3'), nn('D5')), lead_start='D4', bell_every=4, stabs=(0, 4, 8, 12), warm=7500, drum_gain=.3, tex=(.02, .3)),
+    # August, risen (the finale): the same oath made apocalyptic and holy. Choir and church organ, trumpet lead with the
+    # horn answering, tubular bells every bar, hard breaks, faster.
+    dict(key='august3', file='theme_august3', title='Oath Unbroken', bpm=176, bars=64, seed=164, rage=True, rhy='march', drums='hard', swing=.02,
+         prog=[('D', 'm', 1), ('Bb', 'M', 1), ('G', 'm', 1), ('A', '7', 1), ('D', 'm', 1), ('F', 'M', 1), ('Eb', 'M', 1), ('A', '7b9', 1)],
+         sections=[(8, 2), (16, 3), (8, 2), (16, 4), (16, 4)],
+         inst=dict(pad=52, bass=34, arp=19, lead=56, counter=60, bell=14), bass='sync', arp_step=2, arp_lo='D4', arp_hi='D5',
+         lead_range=(nn('D4'), nn('A5')), lead_start='A4', bell_every=1, stabs=(0, 4, 8, 12), warm=9000, drum_gain=.3),
     dict(key='vigil', file='theme_vigil', title='Vigil', bpm=84, bars=32, seed=84, rage=False, rhy='slow', drums='soft', swing=.14,
          prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm', 2), ('A', 'sus4', 1), ('A', '7', 1)],
          sections=[(8, 0), (8, 1), (8, 2), (8, 1)],
