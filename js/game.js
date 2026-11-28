@@ -1,5 +1,5 @@
 // Battle rules, board, effects, input and UI.
-let sayT=0,sayHide,lowSaid=false;
+let sayT=0,sayHide,lowSaid=false,dreadN=0;
 function say(kind,force){const L=foe.lines;if(!L||!L[kind])return;const now=performance.now();
   if(!force&&now-sayT<2600)return;sayT=now;const b=$('speech');b.firstChild.textContent=L[kind][Math.floor(Math.random()*L[kind].length)];
   b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3400)}
@@ -619,7 +619,7 @@ function battle(opt){
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;stashUsed=false;snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
-  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
+  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   Stat.begin(opt&&opt.retry);
@@ -950,7 +950,8 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
   S(mx-u,y0-u,2*u,H+2*u,'#0a080c');S(mx-u*.5,y0,u,H,done&&k==='perfect'?'#fff2c4':'#c4cad2');S(mx-4*u,y0-3*u,8*u,3*u,'#0a080c');S(mx-3*u,y0-2.5*u,6*u,2*u,'#9aa2ae');S(mx-3*u,y0-2.5*u,6*u,u*.7,'#eceef2')}
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
-function strikeFx(d,p,now){if(!now)qDmg+=d||0;const base=$('foe').querySelector('.basec');if(!base||!d)return;const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
+function strikeFx(d,p,now){if(!now)qDmg+=d||0;if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
+const base=$('foe').querySelector('.basec');if(!base||!d)return;const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
   const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
   for(let i=0;i<n;i++){let x=0,y=0;const onArm=tp&&!tp.classList.contains('off')&&Math.random()<.8,el=onArm?tp:base,R=onArm?tp.getBoundingClientRect():r;
     for(let k=0;k<40;k++){x=R.left+R.width*(onArm?Math.random():.15+Math.random()*.7);y=R.top+R.height*(onArm?Math.random():.1+Math.random()*.75);if(pixHit(el,x,y))break}

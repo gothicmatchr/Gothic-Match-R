@@ -363,6 +363,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
   old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
   Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
+- **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
+  of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
+  attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2
+  says it matters more than the cargo, Dask the full plan.
+- **The Envoy is frighteningly strong**: foes say `dread` lines when you land a big blow (≥ max(40, 8% HP), twice a fight,
+  `strikeFx`) and `low` lines hint at it. Beaten foes react by personality: Varro flees, Jack and Oren join, Morwen and
+  Dask want to know how. August knows what the Envoy is (low-key: neither of them is ordinary, "the night of the fire").
 - **Scenes**: the Envoy is always seen **from behind** (hooded travel cloak, satchel strap; never named or gendered;
   characters say envoy / stranger / city-folk), in the lower left (`Envoy.art()`, a 96×128 design grid at ×1.35, same pixel
   size as the enemies). The character stands on the right facing us (the enemy figure itself, or a story NPC such as
