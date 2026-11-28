@@ -402,7 +402,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   only (low durability), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up
-  that turn, frosted violet (`frozen`, `drawFrozen`). She never freezes a kind that would leave you no move
+  that turn, frosted violet (`frozen`, `drawFrozen`). It also **binds the board in chains** (`bindBoard`): shake the
+  phone `BIND_SHAKES` times within `BIND_SECS` (board taps count half); fail and they tighten and snap off for `BIND_DMG`. She never freezes a kind that would leave you no move
   (`hasMove(skip)`), and the no-move shuffle also counts frozen gems as unmovable. Kept tasteful for the age rating (bare arms, fitted silk, nothing
   explicit; `bust`: her armour is the standard fem cuirass; once it's knocked off, a fuller figure in a white silk gown with a
   gold-trimmed neckline and a garnet pendant shows, shredded away from her shoulders, collarbone and midriff; nothing more
@@ -425,7 +426,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   or touching the screen = his heavy blow; staying still = he overreaches, `STILL_COUNTER` damage); he speaks to the
   player with the phone's local hour and session minutes (`{hour}`/`{mins}`, `fourthText`). **He rises once**
   (`revive`, `augustRises`: back to `RISE_HP` of his HP; "I've died before. It didn't take."). Ending scene is a first
-  draft: the glass broken, the Cardinal safe, the status quo kept.
+  draft: the glass broken, the Cardinal safe, the status quo kept. **Risen form** (Jamil: biblical angel vibes, still a man):
+  three pairs of pale feathered wings and a gold halo ring set with watching eyes behind him (`angelArt` in pixel.js).
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2

@@ -428,7 +428,8 @@ function drawKnives(){const K=knives,px=N/2*cell,py=cell*2.3,u=Math.max(2,Math.r
 let frozen=-1;
 function eldritchFreeze(){const kinds=[1,2,3,4,5].filter(t=>grid.some(row=>row.some(g=>g&&g.t===t))&&hasMove(t));if(!kinds.length)return;frozen=kinds[Math.floor(Math.random()*kinds.length)];  // never a kind that would leave you no move
   Stat.note('freeze: '+GEMS[frozen].n);sayText(foe.lines.freeze?foe.lines.freeze[Math.floor(Math.random()*foe.lines.freeze.length)]:'Be still.');Sfx.drain();buzz([20,30,20]);
-  pop('<span style="color:#c89aff">Be still</span><small>'+GEMS[frozen].n+' gems won\'t move for you this turn</small>','foe');boardDirty=true}
+  pop('<span style="color:#c89aff">Be still</span><small>'+GEMS[frozen].n+' gems won\'t move for you this turn</small>','foe');boardDirty=true;
+  setTimeout(()=>{if(state==='idle'&&phase==='player')bindBoard()},500)}
 function drawFrozen(){const u=Math.max(1,Math.round(cell/30));for(const row of grid)for(const g of row){if(!g||g.t!==frozen||g.pop)continue;const X=Math.round(g.x*cell),Y=Math.round(g.y*cell);
   ctx.fillStyle='rgba(154,114,196,.32)';ctx.fillRect(X+u*3,Y+u*3,cell-u*6,cell-u*6);ctx.fillStyle='#cdb4ec';  // frost: a violet veil and rime at the corners
   for(const[a,b]of[[3,3],[cell/u-5,3],[3,cell/u-5],[cell/u-5,cell/u-5]]){ctx.fillRect(X+a*u,Y+b*u,u*2,u);ctx.fillRect(X+a*u,Y+b*u,u,u*2)}}}
@@ -436,7 +437,8 @@ function drawFrozen(){const u=Math.max(1,Math.round(cell/30));for(const row of g
    Motion comes from the device's own sensor (devicemotion: no permission on Android); with no sensor, touches stand in. */
 let motion=0,shakeT=0;
 addEventListener('devicemotion',e=>{const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);
-  motion=Math.max(motion*.9,m);if(foe&&foe.fourth&&m>SHAKE_MS2&&performance.now()-shakeT>260&&phase==='player'&&state==='idle'){shakeT=performance.now();const g=grid.flat().find(g=>g&&g.chained);if(g)breakChain(g)}});
+  motion=Math.max(motion*.9,m);if(bind&&m>SHAKE_MS2&&performance.now()-shakeT>200){shakeT=performance.now();bindShake(1)}
+  if(foe&&foe.fourth&&m>SHAKE_MS2&&performance.now()-shakeT>260&&phase==='player'&&state==='idle'){shakeT=performance.now();const g=grid.flat().find(g=>g&&g.chained);if(g)breakChain(g)}});
 // "Your hands are mine": your swipes are mirrored for one turn; a teal ripple on the board's edges shows it
 let mirrorTurn=false,augRisen=false,fourthN=0;
 function mirrorHands(){mirrorTurn=true;sayText(foe.lines.mirror[Math.floor(Math.random()*foe.lines.mirror.length)]);pop('<span style="color:#7ff5e1">Your hands are mine</span><small>Every swipe goes the other way this turn</small>','foe');Sfx.drain();buzz([30,60,30])}
@@ -468,6 +470,23 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';S
   sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">August rises</span><small>He has died before. It didn\'t take.</small>','foe');
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
+// Aisling's "Be still" also wraps the whole board in chains (Jamil): shake the phone BIND_SHAKES times within BIND_SECS
+// (taps on the board count half, for phones without a motion sensor). Fail and they tighten, then snap off into your HP.
+let bind=null;
+function bindBoard(){bind={t:0,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
+  pop('<span style="color:#c4cad2">Bound</span><small>Shake your phone to break free</small>','foe')}
+function bindShake(k){const B=bind;if(!B||B.fail||B.done)return;B.n+=k;Sfx.crush(false);bump(Math.random()*N,Math.random()*N,1.2,3);buzz(Array.from({length:Math.ceil(B.n)},()=>35));
+  if(B.n>=BIND_SHAKES){B.done=B.t;const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);Sfx.boom(2);pop('<span style="color:#7ff5e1">Free</span>')}}
+function bindTick(dt){const B=bind;B.t+=dt;const n=Math.ceil(BIND_SECS-B.t);
+  if(!B.done&&!B.fail){if(n!==B.c&&n>0){B.c=n;strikeBanner(String(n),.9);Sfx.clunk(true)}if(B.t>=BIND_SECS){B.fail=B.t;Sfx.anvil();shake('board',true);buzz([60,30,60,30,200])}}  // they tighten
+  if(B.done&&B.t-B.done>.5){bind=null;state='idle'}
+  if(B.fail&&B.t-B.fail>.7){const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);
+    bind=null;state='idle';hurtMe(BIND_DMG,'The chains snap tight',true);shake('board',true)}}  // they snap off into you
+function drawBind(){const B=bind,u=Math.max(2,Math.round(cell/18)),tight=B.fail?Math.min(1,(B.t-B.fail)/.6):0,cut=B.done?1:0,step=u*6;
+  const link=(x,y,lit)=>{ctx.fillStyle='#0a080c';ctx.fillRect(x-u,y-u,u*6,u*6);ctx.fillStyle=lit?'#c4cad2':'#6e7684';ctx.fillRect(x,y,u*4,u*4);ctx.fillStyle='#1c1e26';ctx.fillRect(x+u*1.5,y+u*1.5,u,u)};
+  if(cut)return;const m=Math.round(tight*cell*.35),L=size-2*m;
+  for(let k=0;k<L;k+=step){link(m+k,m+k,(k/step|0)%2);link(size-m-k-u*4,m+k,(k/step|0)%2);link(m+k,m,(k/step|0)%2);link(m+k,size-m-u*4,(k/step|0)%2);link(m,m+k,(k/step|0)%2);link(size-m-u*4,m+k,(k/step|0)%2)}  // an X and a frame of chain over the board, drawn in as they tighten
+  const cracks=Math.floor(B.n);ctx.fillStyle='#eceef2';for(let i=0;i<cracks;i++){const cx=size*(.25+.25*i),cy=size*.5;ctx.fillRect(cx-u,cy-u*3,u*2,u*6)}}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
   Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
@@ -736,7 +755,7 @@ function battle(opt){
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;frozen=-1;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -1175,12 +1194,13 @@ function frame(now){
   else if(state==='lackey'&&volley)volleyTick(dt);
   else if(state==='lackey'&&knives)knivesTick(dt);
   else if(state==='lackey'&&stillT)stillTick(dt);
+  else if(state==='bind'&&bind)bindTick(dt);
   else if(state==='sling'&&proj)slingTick(dt);
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
   shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0));requestAnimationFrame(frame);
@@ -1277,7 +1297,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
-  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();if(mirrorTurn)drawMirror();
+  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();if(mirrorTurn)drawMirror();if(bind)drawBind();
   for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';
@@ -1300,6 +1320,7 @@ function draw(){
 /* ---------- input ---------- */
 function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
 cv.addEventListener('pointerdown',e=>{
+  if(state==='bind'){bindShake(.5);return}
   if(locked){Sfx.clunk(true);nudge(cv.parentNode);buzz(20);return}
   if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}if(selMode===4){if(g.t===RED){g.wig=0;Sfx.clunk();buzz(15);return}masonPick(r,c)}else starPick(g.t,r,c);return}  // Granite won't build a block of diamonds (they would burn you)
   if(state!=='idle'||drag)return;const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;

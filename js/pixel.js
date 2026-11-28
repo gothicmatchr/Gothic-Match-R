@@ -106,12 +106,13 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cur=Pose.cur;
-  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0].join(',');
+  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const anim=falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}};
+  if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY);  // August's final form: wings and a halo of eyes behind him
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
   if(typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy){const s0=rp(J.rS),e0=rp(J.rE),qU=Q(cur.rU),qF=Q(cur.rU+cur.rF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,a=rotated(this.rU,qU,s0[0],s0[1]),b=rotated(this.rF,qF,e0[0],e0[1]);
@@ -342,6 +343,21 @@ FACES.August={o:[74,29],
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,t(4));P(X(9),20,t(3));P(X(10),20,t(4));P(X(11),20,t(2))}  // eyes lit teal
     for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,32,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))}};
 FACES.August2=FACES.August;FACES.August3=FACES.August;
+// August risen (Jamil: biblical angel vibes, still a man): three pairs of pale feathered wings fanned behind him, a few
+// watching eyes set in the upper feathers, and a gold halo ring set with eyes above his head. Drawn behind the body.
+let angelC=null;
+function angelArt(){if(angelC)return angelC;const W='#f4ecdc',Wd='#d8ccb4',Wl='#eef2f8',G='#c9a24a',Gl='#e8d08a',I='#9a72c4',K='#2c2533',it=[];
+  // one feather: a long leaf from its root to its tip
+  const feather=(bx,by,ang,len,w,f)=>{const r=ang*Math.PI/180,tx=bx+Math.cos(r)*len,ty=by+Math.sin(r)*len,mx=(bx+tx)/2,my=(by+ty)/2,px=-Math.sin(r)*w,py=Math.cos(r)*w;
+    it.push({d:`M${bx} ${by}Q${mx+px} ${my+py} ${tx} ${ty}Q${mx-px} ${my-py} ${bx} ${by}Z`,f},{d:`M${bx} ${by}L${(bx+tx*2)/3} ${(by+ty*2)/3}`,s:Wd,w:.7})};
+  for(const sx of[1,-1]){const X=v=>sx>0?v:200-v,A=a=>sx>0?a:180-a;
+    for(let k=0;k<6;k++)feather(X(90),116,A(140+k*7),46+k*3,8,k%2?Wd:W);     // the lower pair, sweeping down
+    for(let k=0;k<6;k++)feather(X(88),106,A(170+k*6),62+k*4,9,k%2?W:Wd);     // the middle pair, spread wide
+    for(let k=0;k<7;k++)feather(X(90),98,A(200+k*8),70+k*5,9.5,k%2?Wd:W);    // the upper pair, raised high
+    for(const[x,y]of[[42,58],[30,104]]){const ex=X(x);it.push({d:`M${ex-4} ${y}Q${ex} ${y-3} ${ex+4} ${y}Q${ex} ${y+3} ${ex-4} ${y}Z`,f:Wl},{d:`M${ex-1.4} ${y}a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z`,f:I},{d:`M${ex-4} ${y}Q${ex} ${y-3} ${ex+4} ${y}`,s:K,w:.7})}}  // watching eyes among the feathers
+  it.push({d:'M68 44a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z',s:G,w:3.4},{d:'M68 44a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z',s:Gl,w:1.1});  // a halo ring behind his head
+  for(let k=0;k<10;k++){const an=k/10*Math.PI*2-Math.PI/2,x=100+Math.cos(an)*32,y=44+Math.sin(an)*32;it.push({d:`M${x-3} ${y}Q${x} ${y-2.2} ${x+3} ${y}Q${x} ${y+2.2} ${x-3} ${y}Z`,f:Wl},{d:`M${x-1} ${y}a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z`,f:I})}  // eyes set in the ring
+  return angelC=raster(it,true)}
 // Dask: a clever, handsome warlord. Warm olive-brown skin (one step darker on the skin ramp), high cheekbones, an
 // aquiline nose, kohl-lined dark eyes, a neat black boxed beard and moustache. fn: one brow raised, a knowing smile;
 // ff: brows down, a sneer; fa: cold, eyes narrowed, mouth a thin line.
