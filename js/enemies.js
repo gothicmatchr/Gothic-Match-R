@@ -17,11 +17,11 @@ const FOES=[
   plea:'',spare:'',kill:''},
  {key:'Dask',theme:4,name:'Warlord Dask',pxFace:1,hp:640,hit:4,big:32,cap:10,volley:1,volleyDmg:20,mail:1,shamshir:1,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#a8785a',hair:'#14100e',cape:'#1e1a3a',lining:'#8a1e2a',gem:'#2aa0a0',style:'short',beard:1,cloth:'#2a1e3a',armour:'#8a8e96',iris:'#3a2416',trim:'#c9a23a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
   plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his blade and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'},
- {key:'Lorcan',name:'Jack Lorcan',face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],pick:1,mutt:1,vial:1,powerAll:1,
+ {key:'Lorcan',name:'Jack Lorcan',theme:7,face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],pick:1,mutt:1,vial:1,powerAll:1,
   hp:720,hit:4,big:30,cap:13,arm:[[5,1,160],[3,4,170],[4,5,185],[1,3,215]],skin:'#c8a088',hair:'#4a3a2a',cape:'#1a1a14',lining:'#3a4a2a',gem:'#7a8a4a',
   style:'crop',stubble:1,cloth:'#24201c',armour:'#6a707c',iris:'#6a6a4a',trim:'#8a7a5a',scene:{win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18',alley:1},eye:'#1a1a10',
   plea:'',spare:'',kill:''},  // Poor Jack was an act: an occult captain sent to measure the Envoy, now in real armour with a war pick (Mutt is real)
- {key:'Isolde',name:'Isolde',pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris'],
+ {key:'Isolde',name:'Isolde',theme:8,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris'],
   eblade:1,mail:[1,2],jackSummon:1,stab:7,powerAll:1,hp:760,hit:2,big:28,cap:13,arm:[[3,5,150],[4,1,165],[1,3,175],[5,4,200]],rest:{rU:-10,rF:-150},
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#2a1e24',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''}];  // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword

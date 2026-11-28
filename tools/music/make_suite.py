@@ -15,6 +15,8 @@ brass stabs on top), the same length so the game can crossfade bar for bar. Ever
   pedlar   The Pedlar's Lantern  merchant: warm, a little mischievous, 108 BPM swung boom-bap, harpsichord, accordion.
   victory  Candles Gutter     victory: triumphant but gothic, 128 BPM, church organ, choir, bells, D major at the close.
   defeat   Ashen Requiem      defeat: mournful, 66 BPM, cello, piano, strings, a slow heartbeat.
+  lorcan   Two Faces          Jack Lorcan: sly alley shuffle turning regretful, 160 BPM, accordion, nylon guitar, English horn, viola.
+  isolde   Steel and Shadow   Isolde: cold, driving, devoted, 176 BPM, synth bass, harp, sweep pad, violin, trombone, hard breaks.
 """
 import os, sys, wave, subprocess
 import numpy as np
@@ -336,6 +338,21 @@ SUITE = [
          sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
          inst=dict(pad=48, bass=32, arp=6, lead=73, counter=24), bass='pulse', arp_step=2, arp_lo='D4', arp_hi='D6',
          lead_range=(nn('D5'), nn('D6')), lead_start='A5', stabs=(0, 6, 12), warm=9000),
+    # Jack Lorcan: the con man unmasked. Starts as a sly back-alley shuffle (nylon guitar, accordion), turns earnest and
+    # regretful (English horn lead, viola counter-line over Bbmaj7 and a Gm6 that won't resolve), jungle breaks with a limp
+    # in the swing that straightens out at the peak.
+    dict(key='lorcan', file='theme_lorcan', title='Two Faces', bpm=160, bars=64, seed=160, rage=True, rhy='sly', drums='jungle', swing=.1,
+         prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm6', 2), ('A', '7b9', 2)],
+         sections=[(8, 1), (16, 2), (8, 3), (16, 4), (16, 2)],
+         inst=dict(pad=21, bass=33, arp=24, lead=69, counter=41, bell=14), bass='walk', arp_step=2, arp_sparse=True, arp_lo='D4', arp_hi='D5',
+         lead_range=(nn('A3'), nn('A5')), lead_start='D4', stabs=(0, 6, 10), warm=7500, tex=(.03, .45)),
+    # Isolde: the enforcer. Cold and precise (driving synth bass, harp ostinato, a sweeping eldritch pad), with a violin
+    # line that is pure devotion to Jack; a Neapolitan Eb for the shadow in her blade; hard breaks.
+    dict(key='isolde', file='theme_isolde', title='Steel and Shadow', bpm=176, bars=64, seed=176, rage=True, rhy='drive', drums='hard', swing=.03,
+         prog=[('D', 'm', 1), ('F', 'M', 1), ('Bb', 'maj7', 1), ('A', '7', 1), ('G', 'm', 1), ('Eb', 'M', 1), ('E', 'm7b5', 1), ('A', '7b9', 1)],
+         sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
+         inst=dict(pad=95, bass=38, arp=46, lead=40, counter=57, bell=9), bass='sync', arp_step=2, arp_lo='D4', arp_hi='D6', arp_shape='up',
+         lead_range=(nn('D4'), nn('D6')), lead_start='A4', bell_every=4, stabs=(0, 4, 8, 12), warm=8500, drum_gain=.28),
     dict(key='vigil', file='theme_vigil', title='Vigil', bpm=84, bars=32, seed=84, rage=False, rhy='slow', drums='soft', swing=.14,
          prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm', 2), ('A', 'sus4', 1), ('A', '7', 1)],
          sections=[(8, 0), (8, 1), (8, 2), (8, 1)],

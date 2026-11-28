@@ -522,6 +522,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   per force link); gold_perfect = arpeggio D4–D5; bucket = D minor chord with a 16' rank; spill = tiny flute pipe.
   Sling (wood) and boom (rubble) stay physical (`modal()`, `grit()`, `thump()`), as do the enemy sounds.
   Keep each sound's main energy above ~400 Hz so phone speakers still play it (the low organ notes lean on their upper ranks and a 200 Hz high-pass, `low=`; organ set ~40–100%).
+- **Lorcan** has *Two Faces* (sly alley shuffle turning regretful: accordion, nylon guitar, English horn, viola; 160 BPM) and
+  **Isolde** *Steel and Shadow* (cold and driving with a devoted violin line: synth bass, harp, sweep pad, Neapolitan Eb;
+  176 BPM, hard breaks), both with rage versions, from `make_suite.py lorcan isolde` (TRACKS 7, 8; moment themes now 9–12).
 - `make_suite.py [key …]`: eight tracks from one composer (chord progression + sections with an energy level 0–4 gating pad /
   bass / arpeggio / lead / counter-line / bells; melodies from repeated 2-bar motifs on D harmonic minor bent to each chord),
   rendered with fluidsynth, plus synthesised drums per style (soft, military rudiments, jungle, hard + gabber + war toms,
