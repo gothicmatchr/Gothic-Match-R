@@ -373,6 +373,12 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ones, is "the real deal"); killing the Cardinal and toppling the Church breaks heaven's hold and frees him. His
   August2 line about "someone means to kill the Cardinal" is misdirection. Can cheat death once too: a twist in the
   final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
+- **Jack Lorcan** (fight 8, after Dask; Jamil): Poor Jack was an act. A captain of the cult, sent to measure the Envoy;
+  now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
+  `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).
+- **Dask's look** (Jamil): a clever, handsome Middle Eastern warlord: black hair, trimmed beard, chain mail (`mail`:
+  ring rows clipped to each plate, `clip` on raster items), a shamshir (`shamshir`). Summon: an **arrow barrage**
+  (`volley`, `runVolley`): `VOLLEY_N` arrows smash gems, then `volleyDmg` (20) to your HP; a ward blocks it.
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2

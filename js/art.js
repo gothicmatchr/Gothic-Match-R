@@ -118,6 +118,8 @@ function layers(e){
     if(e.hood&&arm[1]){const H0=e.cape,HD0=mix(H0,'#000000',.4),HL0=mix(H0,'#8fa6c8',.35);  // a cloth hood instead of a helm (August)
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
         {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1}]}
+    if(e.mail){let R='';for(let y=14,r=0;y<172;y+=3.6,r++)for(let x=24+(r&1)*2;x<178;x+=4)R+=`M${x} ${y}q2 2.6 4 0`;  // chain mail: rows of interlocked rings over every plate
+      const mc=mix(A,'#000000',.55);arm.forEach((p,i)=>{if(p)arm[i]=p.flatMap(it=>it.f===A||it.f===Ad?[it,{d:R,s:mc,w:1.1,clip:it.d,m:it.m}]:[it])})}
     if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
     const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
     const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
@@ -246,11 +248,19 @@ function layers(e){
   const dagger=[{d:Rc(168.6,176,4.6,15),f:'#3a2418'},{d:'M169.2 179H172.6M169.2 183H172.6M169.2 187H172.6',s:'#6a4a2a',w:.8},{d:C(170.9,193,2.4),f:Tr},
     {d:Rc(164.4,173,13,2.8),f:Tr},{d:'M167.8 173.2L174 173.2L173.2 141L170.9 132L168.6 141Z',f:steel},
     {d:'M170.9 171V140',s:'#7d8792',w:.9},{d:'M168.4 172L169.2 141',s:'#ffffff',w:.8},{d:C(170.9,174.4,1),f:e.gem}];
+  // shamshir: a deeply curved blade sweeping out from a brass guard (Dask)
+  const shamshir=[{d:'M147 194Q157.5 191 168 194L168 197.5Q157.5 195 147 197.5Z',f:Tr},{d:C(147.5,195.8,1.6),f:Tr},{d:C(167.5,195.8,1.6),f:Tr},
+    {d:'M154.5 197.5L160.8 197.5Q163 220 170.5 238Q173 244 171.5 249Q166 238 160.5 228Q155.5 216 154.5 197.5Z',f:steel},
+    {d:'M157.2 200Q158.6 218 165 234',s:'#7d8792',w:1.1},{d:'M160.3 199Q162.4 221 170.2 243',s:'#ffffff',w:.9}];
+  // war pick: an ash haft through the fist, a steel spike and a hammer face at the far end (Lorcan)
+  const pick=[{d:Rc(155.6,172,3.8,66),f:'#4a3020'},{d:Rc(156.2,174,1.1,62),f:'#7a5634'},{d:Rc(155,170,5,4),f:'#5a6470'},{d:Rc(155,197,5,2.4),f:Tr},
+    {d:Rc(153.5,233,8.5,9),f:'#5a6470'},{d:'M162 234.5L184 240L162 242Z',f:steel},{d:'M162 235.2L183 239.8',s:'#ffffff',w:.8},
+    {d:Rc(146.5,234.5,7,7),f:steel},{d:Rc(146.5,234.5,1.4,7),f:'#ffffff'},{d:C(157.7,237.5,1.2),f:e.gem}];
   const rig={
     rU:[{d:'M139 101Q158 100 164 122L164 147Q157 153 149 150L145 146L140 126Z',f:sk},{d:'M157 110Q164 120 164 132L164 147L158 149Q161 128 157 110Z',f:skS},
       {d:'M146 112Q150 120 150 132',s:skL,w:1.2},{d:'M143 128Q145 138 147 147',s:skS,w:1.2},{d:'M150 147Q156 150 162 147',s:skD,w:1}],
     rF:[{d:'M148 144Q157 139 166 145L165 160L150 160Z',f:sk},{d:'M160 144Q166 147 165 160L160 160Z',f:skS},...bracer(148.5),...fist(157.5),
-      ...(e.unarmed?[]:e.dagger?dagger:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
+      ...(e.unarmed?[]:e.dagger?dagger:e.shamshir?shamshir:e.pick?pick:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
       {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:steel},{d:'M157.5 199V231',s:'#7d8792',w:1.4},{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
     lU:[{d:'M61 101Q42 100 36 122L36 147Q43 153 51 150L55 146L60 126Z',f:sk},{d:'M43 110Q36 120 36 132L36 147L41 148Q39 128 43 110Z',f:skL},
       {d:'M57 128Q55 138 53 147',s:skS,w:1.2},{d:'M50 147Q44 150 38 147',s:skD,w:1}],
@@ -344,7 +354,7 @@ const PS=.9,PW=180,PH=153;
 function raster(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.round(vb.w*PS),PH=Math.round(vb.h*PS);
   const cnv=document.createElement('canvas');cnv.width=PW;cnv.height=PH;const x=cnv.getContext('2d');
   x.setTransform(PS,0,0,PS,vb.tr?-vb.ox*PS:0,vb.tr?-vb.oy*PS:0);x.lineCap='round';x.lineJoin='round';
-  for(const it of items){const p=new Path2D(it.d);if(it.m){x.save();x.transform(...it.m)}if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(it.m)x.restore()}
+  for(const it of items){const p=new Path2D(it.d),sv=it.m||it.clip;if(sv)x.save();if(it.m)x.transform(...it.m);if(it.clip)x.clip(new Path2D(it.clip));if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(sv)x.restore()}
   const im=x.getImageData(0,0,PW,PH),d=im.data,on=new Uint8Array(PW*PH);
   for(let i=0;i<PW*PH;i++){on[i]=d[i*4+3]>=110?1:0;d[i*4+3]=on[i]?255:0}
   if(shade){

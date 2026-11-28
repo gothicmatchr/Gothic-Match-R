@@ -21,7 +21,7 @@ function rasterV2(items,shade,vb){const f=typeof foe!=='undefined'&&foe;rampSet=
 function rasterV2_(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.round(vb.w*PS),PH=Math.round(vb.h*PS);
   const cnv=document.createElement('canvas');cnv.width=PW;cnv.height=PH;const x=cnv.getContext('2d');
   x.setTransform(PS,0,0,PS,vb.tr?-vb.ox*PS:0,vb.tr?-vb.oy*PS:0);x.lineCap='round';x.lineJoin='round';
-  for(const it of items){const p=new Path2D(it.d);if(it.m){x.save();x.transform(...it.m)}if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(it.m)x.restore()}
+  for(const it of items){const p=new Path2D(it.d),sv=it.m||it.clip;if(sv)x.save();if(it.m)x.transform(...it.m);if(it.clip)x.clip(new Path2D(it.clip));if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(sv)x.restore()}  // clip: chain mail rings stay on their plate
   const im=x.getImageData(0,0,PW,PH),d=im.data,N=PW*PH,on=new Uint8Array(N),base=new Int16Array(N).fill(-1);
   for(let i=0;i<N;i++)if(d[i*4+3]>=110){on[i]=1;base[i]=nearest(d[i*4],d[i*4+1],d[i*4+2])}
   // distance to the silhouette edge (chamfer), for rounded form shading
@@ -338,6 +338,30 @@ FACES.August={o:[74,29],
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,t(4));P(X(9),20,t(3));P(X(10),20,t(4));P(X(11),20,t(2))}  // eyes lit teal
     for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,32,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))}};
 FACES.August2=FACES.August;
+// Jack Lorcan: Poor Jack's face without the act: no bruise, no hollows or grime, a straight nose, neat stubble, a level
+// confident look and a faint smile. ff: brows down, teeth set; fa: eyes narrowed, mouth a hard line.
+FACES.Lorcan={o:[74,29],
+  base(P,S){const k=i=>C_('skin',i),br=i=>C_('leather',i);
+    for(let x=6;x<=13;x++)P(x,18,k(2));for(let x=18;x<=25;x++)P(x,18,k(1));                      // eye sockets
+    for(let y=24;y<=28;y++){P(6,y,k(2));P(25,y,k(1))}                                              // cheekbones
+    for(let y=20;y<=27;y++)P(15,y,k(5));for(let y=21;y<=28;y++)P(17,y,k(2));P(14,28,k(1));P(18,28,k(1));for(let x=15;x<=17;x++)P(x,28,k(3));  // a straight nose
+    for(let y=36;y<=46;y++)for(let x=4;x<=27;x++)if((x*3+y*2)%7===0&&!(y<=38&&x>=11&&x<=20))S(x,y,br(2))},  // neat stubble along the jaw
+  fn(P){const k=i=>C_('skin',i),h=i=>C_('leather',i),g=C_('verdigris',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,16],[7,16],[8,16],[9,16],[10,16],[11,17],[12,17]].forEach(([x,y])=>P(X(x),y,h(1)));      // level brows
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));
+      P(X(7),20,k(3));P(X(8),20,C_('bone',1));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1));P(X(12),20,k(3))}
+    for(let x=12;x<=19;x++)P(x,34,k(1));P(20,33,k(1));P(21,33,k(1))},                              // a faint, one-sided smile
+  ff(P){const k=i=>C_('skin',i),h=i=>C_('leather',i);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]].forEach(([x,y])=>P(X(x),y,h(1)));
+      for(let x=7;x<=12;x++)P(X(x),20,k(1));P(X(8),19,k(1));P(X(11),21,k(2))}
+    for(let x=12;x<=19;x++){P(x,33,k(1));P(x,35,k(1))}for(let x=12;x<=19;x++)P(x,34,x%2?C_('bone',2):C_('bone',1))},
+  fa(P){const k=i=>C_('skin',i),h=i=>C_('leather',i),g=C_('verdigris',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]].forEach(([x,y])=>P(X(x),y,h(1)));
+      for(let x=7;x<=12;x++){P(X(x),19,k(1));P(X(x),21,k(1))}P(X(8),20,C_('bone',1));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1))}
+    for(let x=11;x<=20;x++)P(x,34,k(1))}};
 // P(x,y,col) paints a pixel; S(x,y,col) paints only over skin already there (for stubble, freckles, scars on the face)
 const SKIN=new Set([...RAMPS.skin,...RAMPS.pale].map(h=>parseInt(h.slice(1),16)));
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
@@ -345,7 +369,7 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
-{const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.key];
+{const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.face||foe.key];
   if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick

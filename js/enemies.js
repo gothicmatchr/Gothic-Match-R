@@ -15,8 +15,12 @@ const FOES=[
   plea:'Stand down... I yield. The garrison is yours.',spare:'Oren salutes, gathers his men and marches them home.',kill:'Oren falls, and the garrison gates swing open.'},
  {key:'August2',name:'August',pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,hood:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'short',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
   plea:'',spare:'',kill:''},
- {key:'Dask',theme:4,name:'Warlord Dask',hp:640,hit:4,big:32,cap:10,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#9a6c54',hair:'#a02a22',cape:'#241a14',lining:'#5a3a22',gem:'#e0a030',fur:'#6a5a4a',style:'mohawk',beard:1,tattoo:1,cloth:'#2a1a14',armour:'#4a4a55',iris:'#7a5a2a',trim:'#a83a2a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
-  plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his axe and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'}];
+ {key:'Dask',theme:4,name:'Warlord Dask',hp:640,hit:4,big:32,cap:10,volley:1,volleyDmg:20,mail:1,shamshir:1,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#a8785a',hair:'#14100e',cape:'#1e1a3a',lining:'#8a1e2a',gem:'#2aa0a0',style:'short',beard:1,cloth:'#2a1e3a',armour:'#8a8e96',iris:'#3a2416',trim:'#c9a23a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
+  plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his blade and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'},
+ {key:'Lorcan',name:'Jack Lorcan',face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],pick:1,mutt:1,vial:1,powerAll:1,
+  hp:720,hit:4,big:30,cap:13,arm:[[5,1,160],[3,4,170],[4,5,185],[1,3,215]],skin:'#c8a088',hair:'#4a3a2a',cape:'#1a1a14',lining:'#3a4a2a',gem:'#7a8a4a',
+  style:'crop',stubble:1,cloth:'#24201c',armour:'#6a707c',iris:'#6a6a4a',trim:'#8a7a5a',scene:{win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18',alley:1},eye:'#1a1a10',
+  plea:'',spare:'',kill:''}];  // Poor Jack was an act: an occult captain sent to measure the Envoy, now in real armour with a war pick (Mutt is real)
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp. I have gutted better than thee... many times. Probably."],
   armour:["Mere scratch! I have... spare armour. Somewhere.","Thou'lt pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","Mine blood is merely... restless."],
@@ -90,5 +94,16 @@ Object.assign(ENEMY_LINES.Oren,{prelude:[
   "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
   "I am DASK! Warlord of the burnt wastes! My horde howls my name from here to the mountains!",
-  "When my blood runs hot I hit like the mountain falls. Let my fury fill, and SEE! HA!"]});
+  "When my fury fills, my archers darken the sky. Their arrows smash thy precious gems and find thee besides. HA!"]});
+// Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
+ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure thee. I measured. I'd hoped never to see thee again."],
+  armour:["Real steel this time. Doesn't help much, does it?","That's cult silver, that. Bought with stolen cargo."],hurt:["Should've stayed Poor Jack.","Easy... easy. I know what thou art."],
+  attack:["Nothin' personal. Truly, this time.","For the Mother. Gods help me."],heal:["Breathe, Jack. Breathe."],rage:["I won't go quiet! Not for thee, not for them!"],
+  low:["They promised me thou'd be weary by now. They lied.","I measured thee wrong. I measured thee so wrong."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
+  flinch:["Gah! That light!"],triumph:["Hah! Didn't see that comin', did thee?","Poor Jack never hit like that."],taunt:["Waitin' won't save either of us.","Go on. I've seen thee think."],
+  dread:["That's the blow I saw in the alley. Only now thou meanest it.","Gods. They sent me against THAT?"],beaten:["Enough... I'm done. Truly done."],broken:["I should never have taken the job. Never."],
+  vial:["Cult brew this time. Worse than gutter water.","Breathe deep, city-folk!"],
+  prelude:["(On the road down to the bay a familiar figure waits. Poor Jack. Only he stands straight now, no crutch, no limp, in real armour.) Surprised? The limp was for thee. I was sent to measure thee, and I did.",
+    "Jack Lorcan, captain of the Mother's faithful. Mutt's real, though. When my blood's up he'll come for thee, same as before.",
+    "And this pick's no kitchen knife. Land three on me in a row and I've a vial of cult brew for thee. Shall we?"]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
