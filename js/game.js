@@ -257,12 +257,11 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     setTimeout(()=>{if(state!=='replay')return;const prev=phase;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n],xm=mine?' x'+r.n:'';pop('<span style="color:#ff9ad5">'+ord+' strike'+xm+'!</span>',r.ph==='enemy'?'foe':'me');floats.push({s:ord.toUpperCase()+' STRIKE'+xm+'!',x:N/2,y:N/2,life:1.6});shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n],xm=mine?' x'+r.n:'';pop('<span style="color:#ff9ad5">'+ord+' strike'+xm+'!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord.toUpperCase()+' STRIKE'+xm+'!',1.6);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
-      if(r.delay){delayQ+=r.delay;}
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
@@ -682,13 +681,15 @@ function battle(opt){
   if(pre){Music.setTrack(MUS_VIGIL);prelude()}
 }
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
+// the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
+function strikeBanner(s,life){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,big:true})}
 function showMult(n,foeSide){Stat.chain(n);const m=$('mult');m.textContent='×'+n;m.className='mult on'+(foeSide?' foe':'')+' l'+Math.min(n,5);flash(m,'kick')}
 function hideMult(){$('mult').classList.remove('on')}
 function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
   if(!hit.size){hideMult();combo=0;noGauge=false;firstStep=false;state='idle';
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
-      floats.push({s:'MULTI-STRIKE x'+hits+'!',x:N/2,y:N/2,life:1.8});pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
+      strikeBanner('MULTI-STRIKE x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
@@ -707,7 +708,7 @@ function step(){
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:kinds,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv)Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)})}
   firstStep=false;
-  if(dbl){const hits=Math.min(4,kinds);floats.push({s:'MULTI-STRIKE x'+hits+'!',x:N/2,y:N/2,life:1.8});pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
+  if(dbl){const hits=Math.min(4,kinds);strikeBanner('MULTI-STRIKE x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
   made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Cleave gem!',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);

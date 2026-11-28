@@ -251,6 +251,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (own move only, ×1) so Morwen's Third-strike spell and enemy balance hold. A move is **free** when your *own slide*
   matches `FREE_KINDS` (3)+ kinds (cascade kinds don't count for this; counting them made Morwen fights ~8 turns).
   Balance bot after this (6/enemy): your turns ~12–17 per fight (was ~17–25), enemy turns ~3–6, all wins.
+- Multi-strike banners (`strikeBanner`) share one spot mid-board; each replaces the last (they used to pile up).
 - Each burst of held blows shows its total damage as a number over the enemy (`dmgNums`, drawn on the fx layer).
 - Match chains: each cascade link multiplies damage and bucket fill (x2, x3…) for you; the enemy's
   chains multiply his damage up to x2 (`FOE_CHAIN_MAX`). A live ×N badge (top right of the board,
