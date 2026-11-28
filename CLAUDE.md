@@ -182,7 +182,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   flies to her bar), up to `RAGE_HEAL` (10%) of her max HP; its diamonds still burn you; nothing else lands and it starts no
   multi-strike (Jamil: healing the player from her rage felt unfair to her).
 - **Cleave gem** (shown as "Cleave" since Jamil renamed it; still "force"/`SP` in code) (4+ in a line): tap clears 1 above/below; hold to charge a ring, release in the
-  perfect band (fizzles if overshot). Perfect: up to 5 diamonds destroyed, and the **current armour piece only** loses 24–32%
+  perfect band (fizzles if overshot). The cleave shatters every ordinary gem in its own column within reach (specials skipped; a perfect release
+  reaches the whole column). **Diamonds it shatters burn you** like matching them (Jamil: the tradeoff). Perfect releases no
+  longer snipe random diamonds elsewhere (`PERFECT_REDS` unused; those scattered holes caused big free cascades). Perfect: the
+  **current armour piece only** loses 24–32%
   of its strength (`FORCE_CUT`; excess carries to the next piece), +4% per chain link up to 5. (It used to cut 12–16% off
   all four pieces at once; with the cascades from the refilled diamond holes, which count as your chain at ×2/×3 and feed
   multi-strike, cleave turns stripped armour and HP far too fast in Jamil's play.) Gives 8–12 gold, delays the enemy.
