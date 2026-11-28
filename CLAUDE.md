@@ -72,7 +72,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `backdropV2`: candlelit chapel at the stage's real aspect, window light from `scene.win`, dust motes.
   Morwen's chapel (`scene.rose`) has a round stained-glass **rose window** instead of the lancet (`roseWindow()` in pixel.js:
   stone ring, twelve leaded round lobes, twelve petal panes between mullions, a gold quatrefoil on crimson at the centre;
-  violet / blue / crimson glass snapped to the palette), set high so it rings her head like a halo.
+  violet / blue / crimson glass snapped to the palette), big and off to the right (Jamil: not a halo behind her head; the
+  right-hand pillar is dropped), with a shaft of light (`roseBeam()`) slanting down to a pool on the floor to her right: an
+  ordered dither of faint pixels tinted in the glass colours, fading with distance (no blur, no full-screen blending); the
+  dust motes drift in it (`bgStatic.motes`).
   Varro's stage is **outdoors** (`scene.outdoor`, `outdoorV2()` in pixel.js): a dithered dusk sky from `scene.win` with a
   crescent moon and first stars, a castle on a far hill, pine silhouettes, a rutted road, and his oxblood-and-gilt stagecoach
   (lit window, roof luggage, lamp whose flame drawBackdrop animates: `oneFlame`) with a pair of black horses, placed small on

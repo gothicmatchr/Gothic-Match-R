@@ -302,7 +302,7 @@ function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(15
     y+=ch}
   // the window behind the enemy: a round stained-glass rose window (scene.rose, Morwen's chapel) or a tall lancet
   let ww=56,wx=cx-ww/2,wy=10,wh=floorY-52;const win=e.scene.win.map(hex);
-  if(e.scene.rose)({ww,wx,wy,wh}=roseWindow(x,R,O,G,cx,H,floorY,win,rnd));else{
+  let rose=null;if(e.scene.rose){rose=roseWindow(x,R,O,G,cx,H,floorY,win,rnd);({ww,wx,wy,wh}=rose)}else{
   const ap=Math.round(ww*.55);
   const arch=(x0,y0,w,h,fn)=>{for(let Y=y0;Y<y0+h;Y++)for(let X=0;X<w;X++){const ay=Y-y0;let ok;if(ay>=ap)ok=true;else{const r=w*.86,dx1=X-(w-r),dx2=X-(r-1),dy=ap-ay;ok=dx1*dx1+dy*dy<=r*r&&dx2*dx2+dy*dy<=r*r}if(ok)fn(x0+X,Y,X,ay)}};
   arch(wx-5,wy-5,ww+10,wh+8,(X,Y)=>R(O[1],X,Y,1,1));  // deep reveal
@@ -319,16 +319,17 @@ function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(15
   }
   // light falling from the window across the floor (dithered, no alpha blending)
   const glow=PAL[nearest(...win[2])];
-  for(let Y=wy+wh+5;Y<H;Y++){const t=(Y-wy-wh)/(H-wy-wh),hw=ww/2+t*40;for(let X=Math.round(cx-hw);X<cx+hw;X++){if(((X+Y)&1)||(Y&1)&&t>.5)continue;if(X<0||X>=BGW)continue;
+  if(!rose)for(let Y=wy+wh+5;Y<H;Y++){const t=(Y-wy-wh)/(H-wy-wh),hw=ww/2+t*40;for(let X=Math.round(cx-hw);X<cx+hw;X++){if(((X+Y)&1)||(Y&1)&&t>.5)continue;if(X<0||X>=BGW)continue;
     x.fillStyle=`rgba(${glow.r},${glow.g},${glow.b},.10)`;x.fillRect(X,Y,1,1)}}
   // pillars framing the hall
   const pillar=(px,w)=>{for(let X=0;X<w;X++){const k=X<2?1:X<w*.4?4:X<w*.75?3:2;R(O[k],px+X,0,1,floorY)}R(O[1],px-1,0,1,floorY);R(O[1],px+w,0,1,floorY);
     for(let Y=8;Y<floorY;Y+=22)R(O[1],px,Y,w,1);R(O[4],px-3,floorY-8,w+6,3);R(O[2],px-3,floorY-5,w+6,5)};
-  pillar(6,16);pillar(BGW-22,16);
+  pillar(6,16);if(!rose)pillar(BGW-22,16);  // the rose window takes the right-hand wall
   // floor: worn flagstones receding
   for(let y=floorY;y<H;y++){const t=(y-floorY)/(H-floorY);R(O[t<.3?3:2],0,y,BGW,1)}
   R(O[4],0,floorY,BGW,1);for(let y=floorY+4,s=26;y<H;y+=5,s+=6)for(let X=(y*3)%s;X<BGW;X+=s)R(O[1],X,y,1,5);
   for(let y=floorY+4;y<H;y+=5)R(O[1],0,y,BGW,1);
+  if(rose)roseBeam(x,rose,H,floorY,c);
   // candle sconce on the left wall (flames animate in drawBackdrop)
   const sx=42,sy=Math.round(H*.42);R(O[1],sx-1,sy,3,14);R(G[1],sx-7,sy+12,15,2);R(G[3],sx-7,sy+12,15,1);R(G[2],sx-6,sy-1,13,2);R(G[4],sx-6,sy-1,13,1);
   for(const dx of[-5,0,5]){const ch=dx?6:9;R(RAMPS.bone[2],sx+dx-1,sy-1-ch,3,ch);R(RAMPS.bone[3],sx+dx-1,sy-1-ch,1,ch);R(RAMPS.bone[1],sx+dx+1,sy-1-ch,1,ch)}
@@ -339,7 +340,7 @@ function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(15
 // ring and a gold-and-crimson centre with a quatrefoil, all glass snapped to the palette in violet, blue and crimson,
 // brighter toward the centre (lit from behind), with leading. It sits high, ringing the enemy's head like a halo.
 function roseWindow(x,R,O,G,cx,H,floorY,win,rnd){
-  const Rr=Math.max(30,Math.min(52,Math.round(H*.29))),cy=Math.round(H*.38),N=12,TAU=Math.PI*2;
+  const Rr=Math.max(40,Math.min(64,Math.round(H*.32))),cy=Math.round(H*.33),N=12,TAU=Math.PI*2;cx=Math.round(BGW*.8);  // big, off to the right (not a halo)
   const glass=[[RAMPS.violet,3],[RAMPS.midnight,2],[RAMPS.oxblood,4],[RAMPS.violet,4],[RAMPS.midnight,3],[RAMPS.oxblood,3]];
   const snap=(rgb)=>{const p=PAL[nearest(...rgb.map(Math.round))];return`rgb(${p.r},${p.g},${p.b})`};
   const BAY=[0,.5,.75,.25];
@@ -364,7 +365,7 @@ function roseWindow(x,R,O,G,cx,H,floorY,win,rnd){
     R(col,X,Y,1,1)}
   for(let i=0;i<40;i++){const a=rnd()*TAU,rr=Rr*(.27+rnd()*.32);R(O[0],Math.round(cx+Math.sin(a)*rr),Math.round(cy-Math.cos(a)*rr),1,1)}  // leading
   R(O[3],cx-Rr-4,cy+Rr+5,Rr*2+8,2);R(O[4],cx-Rr-4,cy+Rr+5,Rr*2+8,1);                      // a ledge under it
-  return{ww:Rr*2,wx:cx-Rr,wy:cy-Rr,wh:Rr*2}}
+  return{ww:Rr*2,wx:cx-Rr,wy:cy-Rr,wh:Rr*2,cx,cy,Rr}}
 /* Varro's stage: a road outside at dusk. A dithered sunset sky (scene.win), a castle on a far hill, pine silhouettes,
    a rutted dirt road, and his black stagecoach standing behind him (right) with its lamp lit, the two black horses
    harnessed in front of it (left; the traces run behind Varro). Shapes are filled pixel by pixel in palette colours,
@@ -430,6 +431,17 @@ function outdoorV2(e,H){
   for(const[k,v]of px){if(!v)continue;x.fillStyle=v;x.fillRect(k%BGW,(k/BGW)|0,1,1)}
   c.scx=lampX;c.scy=lampY+10;c.oneFlame=1;   // drawBackdrop's flame sits on the lamp
   return c}
+// Light through the rose window: a broad shaft slanting down to the left onto the floor, split into the colours of the
+// glass, laid down as an ordered dither of faint tinted pixels (no blur, no full-screen blending), ending in a soft pool.
+function roseBeam(x,w,H,floorY,c){const P=[w.cx-52,floorY+9],dx=P[0]-w.cx,dy=P[1]-w.cy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],cols=[RAMPS.violet[5],RAMPS.moon[2],RAMPS.oxblood[6],RAMPS.violet[4],RAMPS.moon[3]].map(hex);
+  for(let Y=0;Y<H;Y++)for(let X=0;X<BGW;X++){const rx=X+.5-w.cx,ry=Y+.5-w.cy,s=rx*ux+ry*uy;if(s<w.Rr*.85||s>L+6)continue;
+    const q=rx*nx+ry*ny,hw=w.Rr*.7+(s/L)*w.Rr*.55,f=q/hw;if(Math.abs(f)>1)continue;
+    const fall=(1-.55*s/L)*(1-f**4)*(Y>floorY?.75:1),dens=fall*.55,th=(B4[(X&3)+((Y&3)<<2)]+.5)/16;if(th>dens)continue;
+    const k=cols[Math.min(4,Math.floor((f+1)/2*5))];x.fillStyle=`rgba(${k[0]},${k[1]},${k[2]},${(.14+.2*fall).toFixed(3)})`;x.fillRect(X,Y,1,1)}
+  for(let Y=floorY+1;Y<H;Y++)for(let X=Math.round(P[0]-44);X<P[0]+44;X++){const e=((X-P[0])/44)**2+((Y-P[1])/9)**2;if(e>1||X<0)continue;   // the pool of light
+    const th=(B4[(X&3)+((Y&3)<<2)]+.5)/16;if(th>(1-e)*.6)continue;const k=hex(RAMPS.moon[2]);x.fillStyle=`rgba(${k[0]},${k[1]},${k[2]},.16)`;x.fillRect(X,Y,1,1)}
+  c.motes=[P[0]-14,w.cx-w.Rr*.3]}
 backdrop=backdropV2;
 let motes=[],bgT=0,bgA=1;
 drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+=dt;if(bgA<(lowFx?1/8:1/12))return;bgA=0;
@@ -440,7 +452,7 @@ drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+
   for(const[i,dx]of(bgStatic.oneFlame?[[1,0]]:[[0,-5],[1,0],[2,5]])){const top=sy-1-(dx?6:9),h=2+((Math.sin(bgT*9+i*2)>0)?1:0),sw=Math.sin(bgT*6+i)>.6?1:0;
     x.fillStyle='#c24a44';x.fillRect(dx+sx+sw,top-h-1,1,h+1);x.fillStyle='#fff2c4';x.fillRect(dx+sx,top-h,1,h)}
   // dust motes drifting in the window light
-  const n=lowFx?0:12;while(motes.length<n)motes.push({x:100+Math.random()*56,y:Math.random()*bg.height,v:2+Math.random()*3});
+  const n=lowFx?0:12;while(motes.length<n)motes.push({x:(bgStatic.motes?bgStatic.motes[0]+Math.random()*(bgStatic.motes[1]-bgStatic.motes[0]):100+Math.random()*56),y:Math.random()*bg.height,v:2+Math.random()*3});
   x.fillStyle='rgba(244,236,220,.5)';for(const m of motes){m.y+=m.v*1/12;m.x+=Math.sin(bgT+m.v)*.15;if(m.y>bg.height)m.y=0;x.fillRect(Math.round(m.x),Math.round(m.y),1,1)}};
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(typeof foe!=='undefined'&&foe){bgStatic=backdropV2(foe);drawBackdrop(1)}},200)});
 })();
