@@ -27,7 +27,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - `money` gold · `satchel[3]` items (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
-- Fight order: Jack, Varro, August, Morwen, Oren, Dask, August2, Lorcan (Jack unmasked), Isolde, Aisling, August3 (finale). 12 planned: one more character before the finale.
+- Fight order: Jack, Ruck (street boss, pub), Varro, August, Morwen, Oren, Dask, August2, Lorcan (Jack unmasked), Isolde, Aisling, August3 (finale): 12 fights, the finale on 12 August.
 
 ## Current milestone
 V2 graphic redesign + story/relics systems done for all 7 fights; Varro/Morwen/Oren/Jack/August/Dask/Lorcan/Isolde/Aisling have V2 faces.

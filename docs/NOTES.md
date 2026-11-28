@@ -377,6 +377,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ones, is "the real deal"); killing the Cardinal and toppling the Church breaks heaven's hold and frees him. His
   August2 line about "someone means to kill the Cardinal" is misdirection. Can cheat death once too: a twist in the
   final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
+- **Ruck Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Brackmoor's street-gang boss, fought in
+  the Lantern & Lamprey pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky,
+  thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Ruck`); chest leather only (pieces
+  with durability 0 aren't worn: `arm:[[..,0],[..,0],[..,0],[5,1,170]]`). Weapons: a broken bottle (`bottle`), with a chair
+  leg and the poker in his lines. Summon: a hidden **wrist knife** (`wristKnife`, `WRIST_STABS`×`WRIST_DMG`). **Beer**:
+  every multi-strike of his heals him `beer` HP. **Rage** clears the whole board (`rageAll`) and refills it with diamonds,
+  Plus and goblets (`rageMix`). A little tougher than Jack (520 HP, hit 2).
 - **Captain Oren** (Jamil's rework): a pirate, captain of the *Black Gull*, who takes the cargoes and crews for the cult
   and sells them to Dask; terse, mean, not stupid, wants only to kill you and live (soundly beaten he sails off, no join).
   Smugglers' cove below the cliffs (Varro's route reply is now "the cove"). Long black beard (`FACES.Oren`), dark leather

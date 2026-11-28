@@ -444,6 +444,27 @@ FACES.Dask={o:[74,29],
     for(let x=13;x<=18;x++)P(x,30,L(4));for(let x=13;x<=18;x++)P(x,31,K);for(let x=13;x<=18;x++)P(x,32,L(5))},
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,30,L(3));P(19,29,L(3));P(20,28,L(3));for(let x=12;x<=19;x++)P(x,31,L(1));for(let x=13;x<=18;x++)P(x,32,L(4))}}}
+// Ruck Harrow: Brackmoor's street boss. Bald, a heavy brow, small hard eyes, a flattened nose, coarse dark stubble, and
+// a pale scar from the corner of his mouth to his ear (a knife from behind, another gang). fn: a contemptuous sneer;
+// ff: a snarl, teeth bared; fa: a wide nasty grin.
+FACES.Ruck={o:[74,29],
+  base(P,S){const k=i=>C_('skin',i),st=i=>C_('obsidian',i);
+    for(let x=5;x<=26;x++)P(x,17,k(2));for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));   // a heavy brow
+    for(let y=21;y<=27;y++){P(15,y,k(4));P(16,y,k(4))}P(14,26,k(3));P(17,26,k(2));for(let x=13;x<=18;x++)P(x,28,k(2));P(12,27,k(1));P(19,27,k(1));  // a broad, flattened nose
+    for(let y=24;y<=31;y++){P(5,y,k(3));P(26,y,k(2))}
+    for(let y=29;y<=46;y++)for(let x=3;x<=28;x++){if(y<33&&x>9&&x<22)continue;if(y>=33&&y<=36&&x>=11&&x<=20)continue;if((x*3+y*2)%4===0||(x+y)%3===0)S(x,y,y>41||x>23?st(1):st(2))}  // coarse dark stubble
+    for(let x=11;x<=20;x++)if(x%2)S(x,32,st(2));
+    for(let i=0;i<=10;i++){const x=21+i,y=Math.round(34-i*1.1);P(x,y,k(6));P(x,y+1,k(2))}},  // the scar, mouth corner to ear
+  fn(P){const k=i=>C_('skin',i),h=C_('obsidian',1),e=C_('oxblood',1);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[6,17],[7,17],[8,18],[9,18],[10,18],[11,19],[12,19]].forEach(([x,y])=>P(X(x),y,h));  // brows driven down
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,C_('bone',1));P(X(9),20,e);P(X(10),20,C_('obsidian',0));P(X(11),20,k(2))}
+    for(let x=12;x<=19;x++)P(x,34,k(1));P(20,33,k(1));P(21,32,k(1));for(let x=13;x<=17;x++)P(x,35,k(3))},  // a one-sided sneer
+  ff(P){const k=i=>C_('skin',i),h=C_('obsidian',1);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[6,16],[7,16],[8,17],[9,17],[10,18],[11,18],[12,19]].forEach(([x,y])=>P(X(x),y,h));for(let x=7;x<=12;x++)P(X(x),20,k(1))}
+    for(let x=11;x<=20;x++){P(x,33,k(1));P(x,35,k(1))}for(let x=11;x<=20;x++)P(x,34,x%2?C_('bone',2):C_('bone',0))},  // teeth bared, a few missing
+  fa(P){const k=i=>C_('skin',i),h=C_('obsidian',1),e=C_('oxblood',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[6,17],[7,17],[8,18],[9,18],[10,18],[11,19],[12,19]].forEach(([x,y])=>P(X(x),y,h));for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(9),20,e);P(X(10),20,C_('obsidian',0))}
+    for(let x=10;x<=21;x++)P(x,33,k(1));for(let x=11;x<=20;x++)P(x,34,x%3?C_('bone',2):C_('bone',1));for(let x=12;x<=19;x++)P(x,35,k(1))}};  // a wide, nasty grin
 FACES.Lorcan={o:[74,29],
   base(P,S){const k=i=>C_('skin',i),br=i=>C_('leather',i);
     for(let x=6;x<=13;x++)P(x,18,k(2));for(let x=18;x<=25;x++)P(x,18,k(1));                      // eye sockets
