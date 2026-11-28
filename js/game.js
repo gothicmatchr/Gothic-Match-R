@@ -400,8 +400,9 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
 let relicUses={},lanternCd=0,hint=null;
 const burnOf=n=>Math.round(n*foe.hit*(Prog.on('skin')?.5:1));  // Ironskin Charm halves diamond burns
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
-    bar.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
-  bar.innerHTML=Prog.p.equipped.filter(id=>RELICS[id].act).map(id=>{const r=RELICS[id],left=r.act.cd?(lanternCd?lanternCd:''):relicUses[id],spent=r.act.cd?lanternCd>0:!relicUses[id];
+    bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, you rise again from death.')+'</small>');return}
+      const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
+  bar.innerHTML=`<button type="button" class="relicbtn undying${Prog.run.revived?' spent':''}" data-u="1" aria-label="Undying: once each journey you may cheat death"></button>`+Prog.p.equipped.filter(id=>RELICS[id].act).map(id=>{const r=RELICS[id],left=r.act.cd?(lanternCd?lanternCd:''):relicUses[id],spent=r.act.cd?lanternCd>0:!relicUses[id];
     return`<button type="button" class="relicbtn${spent?' spent':''}" data-r="${id}" style="--c:${r.col}" aria-label="${r.n}" data-n="${left||''}"></button>`}).join('')}
 function bestPlayerMove(){const T0=types();let best=null,bs=0;
   for(const axis of['h','v'])for(let i=0;i<N;i++){const L0=lineOf(T0,axis,i);for(let o=0;o<N;o++){if(L0[o]>=SP)continue;
@@ -489,7 +490,8 @@ function win(){
 }
 function lose(){
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();
-  overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Score ${score}</p><div class="btns"><button class="btn" data-act="retry">Try again</button></div>`);
+  if(!Prog.run.revived)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p><p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
+  else overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p><p class="q">Your journey ends. Gold, satchel, relics and allies are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`);
 }
 $('over').addEventListener('click',e=>{
   if(state==='intro'){preludeTap();return}
@@ -497,18 +499,21 @@ $('over').addEventListener('click',e=>{
   if(act==='spare'||act==='kill'){
     $('foe').classList.add(act==='spare'?'spared':'killed');
     overlay(`<h3>${act==='spare'?'Spared':'Slain'}</h3><p>${act==='spare'?foe.spare:foe.kill}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
-  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%FOES.length;if(fi===0)Prog.newRun();battle()}
+  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%FOES.length;if(fi===0)freshRun();battle()}
   else if(act==='pedlar')pedlar();
   else if(act==='buyrelic'){const R=RELICS[a.dataset.k];if(money<R.price){nudge(a);Sfx.clunk();return}addMoney(-R.price);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
-  else if(act==='retry'){score=battleScore;battle({retry:1})}
+  else if(act==='retry'){Prog.revive();score=battleScore;battle({retry:1})}  // the one cheat of death (the HUD token dims)
+  else if(act==='anew'){freshRun();score=0;fi=0;battle();if(!/noprelude/.test(location.search))opening()}
 });
 
 /* ---------- items: satchel + merchant ---------- */
 let satchel=[];try{satchel=JSON.parse(localStorage.getItem('gothicmatchr-satchel')||'[]').filter(k=>ITEMS[k]).slice(0,SATCHEL)}catch(e){}
 const itemIcons={};for(const k in ITEMS)itemIcons[k]=itemArt(k).toDataURL();
+// a new journey: nothing carries over (a page load, a game over, or after Dask)
+function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}
 function renderSatchel(){const el=$('satchel');let h='';
   for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty"></span>'}
@@ -1197,10 +1202,10 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 // quick-test URL options: ?fight=N starts at fight N (1 = first, skips the opening), ?gold=N sets your gold,
 // ?relics=all owns and fills every slot with relics (actives first), ?hp=N starts you at N HP. Combine with &, e.g.
 // ...?art=v2&fight=4&gold=500&relics=all
-const QS=new URLSearchParams(location.search);
+freshRun();const QS=new URLSearchParams(location.search);
 if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
   Prog.p.equipped=Object.keys(RELICS).filter(id=>RELICS[id].act).slice(0,3)}
-const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();Prog.newRun();
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
 if(QS.get('fight'))fi=Math.max(0,Math.min(FOES.length-1,(+QS.get('fight')||1)-1));
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
 if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);

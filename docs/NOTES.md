@@ -367,6 +367,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2
   says it matters more than the cargo, Dask the full plan.
+- **Undying** (Jamil): part of the Envoy's hidden power. Once per journey you rise again after a defeat ("Rise again",
+  `Prog.revive`, `run.revived`); the HUD shows a pale spark at the left of `#relicBar` (tap: what it is), dimmed once spent.
+  A second death ends the journey: "Begin anew" (`freshRun`) restarts at Jack with no gold, satchel, relics, allies,
+  wins or Pedlar. **Nothing persists** between journeys (also after Dask and on page load; `runScale` is off). Permanent
+  buffs: Jamil decides later. Planned: August can cheat death too, a twist in his final fight.
 - **Soundly beaten** (Jamil): only a full armour strip unlocks the full after-win scene (fear lines, secrets, recruits,
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
