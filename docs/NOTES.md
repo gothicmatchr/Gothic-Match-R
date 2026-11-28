@@ -227,7 +227,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Emptying a bucket does **not** damage the enemy (removed: it stripped armour too fast and unclearly).
   Slingshot hits still fire the piece's weak bucket ×1.5 as armour damage (`fire()`).
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.
-  Square: **Masonry** (Jamil; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
+  Square: **Granite** (Jamil; first called Masonry; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
   around it turns into that kind and resolves as one big match (not diamonds: the tap clunks); free action; tap the chalice again to cancel.
   Star: **Star power** instead of an armour attack — tap any non-special gem (diamonds allowed);
   up to 5 random gems of that kind shatter at 1.25× value; free action; tap the bucket again
@@ -380,6 +380,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Jack Lorcan** (fight 8, after Dask; Jamil): Poor Jack was an act. A captain of the cult, sent to measure the Envoy;
   now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
   `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).
+- **Preludes tell the scene and story only, never the enemy's mechanics** (Jamil: summons and tricks are learnt through
+  other dialogue, e.g. Jack's hint about Morwen's crow).
 - **Fight build checklist** (every character): battle lines intro/armour/hurt/attack/heal/rage/low/flinch/triumph/taunt/
   dread/beaten/broken (+ lackey if it summons), a 2–3 page prelude, a V2 face with fn/ff/fa, exhaustion (tired pose +
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.

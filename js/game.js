@@ -776,15 +776,15 @@ function collapse(){
   state='falling';
 }
 // Star bucket power: tap a gem, then up to 5 random gems of that kind shatter at 1.25x value (free action).
-let selMode=STAR;  // which chalice power is choosing a gem: STAR (Goblet) or 4 (Square: Masonry)
+let selMode=STAR;  // which chalice power is choosing a gem: STAR (Goblet) or 4 (Square: Granite)
 function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.textContent=selMode===4?'Choose a block':'Choose a gem';ch.classList.add('on');Sfx.forge();
-  pop(selMode===4?'<span style="color:#c8c0d8">Masonry!</span><small>Tap a gem: the block around it becomes that kind</small>':'<span style="color:#ff9ad5">'+GEMS[STAR].n+' power!</span>')}
-// Square power, Masonry (Jamil): the 3x3 block around the tapped gem is re-cut into that gem's kind and crashes into one big
+  pop(selMode===4?'<span style="color:#c8c0d8">Granite!</span><small>Tap a gem: the block around it becomes that kind</small>':'<span style="color:#ff9ad5">'+GEMS[STAR].n+' power!</span>')}
+// Square power, Granite (Jamil): the 3x3 block around the tapped gem is re-cut into that gem's kind and crashes into one big
 // match (free action; specials in the block stay as they are)
-function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Masonry ('+GEMS[k].n+')');$('choose').classList.remove('on');
+function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS[k].n+')');$('choose').classList.remove('on');
   for(let r=Math.max(0,r0-1);r<=Math.min(N-1,r0+1);r++)for(let c=Math.max(0,c0-1);c<=Math.min(N-1,c0+1);c++){const g=grid[r][c];if(!g||g.t>=SP)continue;
     g.t=k;g.sq=.22;pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
-  bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'MASONRY!',x:c0+.5,y:r0-.4,life:1.4,big:true,col:'#d8d0e8'});
+  bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'GRANITE!',x:c0+.5,y:r0-.4,life:1.4,big:true,col:'#d8d0e8'});
   clearLog();phase='player';firstStep=false;boardDirty=true;state='falling'}
 function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const all=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===t&&!g.pop&&g.dying===undefined)all.push(r*N+c)}
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
@@ -1229,7 +1229,7 @@ function draw(){
 function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
 cv.addEventListener('pointerdown',e=>{
   if(locked){Sfx.clunk(true);nudge(cv.parentNode);buzz(20);return}
-  if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}if(selMode===4){if(g.t===RED){g.wig=0;Sfx.clunk();buzz(15);return}masonPick(r,c)}else starPick(g.t,r,c);return}  // Masonry won't build a block of diamonds (they would burn you)
+  if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}if(selMode===4){if(g.t===RED){g.wig=0;Sfx.clunk();buzz(15);return}masonPick(r,c)}else starPick(g.t,r,c);return}  // Granite won't build a block of diamonds (they would burn you)
   if(state!=='idle'||drag)return;const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;
   drag={r,c,sx:x,sy:y,axis:null,d:0,g:grid[r][c],id:e.pointerId,special:grid[r][c].t===SP||grid[r][c].t===CR,crush:grid[r][c].t===CR,sling:grid[r][c].t===SL,px:0,py:0};if(drag.sling)setTarget(true);cv.setPointerCapture(e.pointerId);buzz(8);
 });

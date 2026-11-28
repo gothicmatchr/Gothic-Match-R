@@ -80,18 +80,19 @@ Object.assign(ENEMY_LINES.Oren,{
 Object.assign(ENEMY_LINES.Dask,{
   triumph:["There. Was that so hard to understand?","Elegant, no?","I did warn thee. Politely."],
   taunt:["Take thy time. I so enjoy watching a mind at work.","Thinking? Admirable. Futile, but admirable.","My archers grow bored, envoy. Bored archers are careless with their aim."]});
-// prelude: shown on parchment before each new fight: who they are, then their summon (or power attack).
+// prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
-  "Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road! Turn out thy purse, or turn and run. ...Running is also fine.",
-  "And mark me: should my blade tire, my archer Andressa looses from the shadows. She never misses. Seldom misses. She shoots, at any rate."]});
+  "(The salt-marsh road at dusk. A painted coach lies on its side in the reeds, and a man in a plumed hat stands on it as if it were a stage.) Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road!",
+  "(Half-hidden in the reeds, a young woman with a bow watches you with tired eyes. Andressa. She does not look as if she chose this road either.)",
+  "Turn out thy purse, or turn and run. ...Running is also fine. Varro is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
-  "I am Sister Morwen. Once I tended the candles of this chapel. Now the candles tend to me.",
-  "Mind my little shadow, Vesper. When my power swells she comes to sip thy warmth, and brings every drop of it home to me.",
-  "And should my blows ever fall thrice in one breath, the dark itself will answer. Keep thy little shield raised, child... if thou canst."]});
+  "(A ruined chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
+  "(A crow watches from the broken altar. Vesper. She has been waiting for you longer than Morwen has.)",
+  "Thou smellest of city soot and someone else's errands. Come closer, child. Let us see what the candles make of thee."]});
 Object.assign(ENEMY_LINES.Jack,{prelude:[
-  "Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of. Thy purse, friend, and we part as strangers.",
-  "That's Mutt. He's all bones and bad temper, same as me. When me temper's up he'll come for thy ankles, and he bites hard.",
-  "And mind: if I land three in a row, I've a vial of gutter-water for thee. Foul stuff. It'll eat at thee three turns, and no shield keeps it out."]});
+  "(Brackmoor's back alleys: washing lines, shuttered windows, the smell of the dead docks.) Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of.",
+  "(At his heel, a dog that is mostly ribs and bad temper. Mutt. The only one in Brackmoor who still trusts him.)",
+  "Thy purse, friend, and we part as strangers. Nobody here'll miss a city-folk anyway."]});
 Object.assign(ENEMY_LINES.August,{prelude:[
   "(Halfway up the cliff road, a hooded figure steps out of the dark. Not the one you came looking for.) Of all the roads in the realm, you take this one. Hello, pup.",
   "You were climbing to {next}, weren't you? They'll keep. I made sure you'd meet me first. Varro isn't the only one who watches this road.",
@@ -102,11 +103,13 @@ ENEMY_LINES.August2={...ENEMY_LINES.August,prelude:[
   "Beyond that gate is the warlord, and beyond him something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. I've been holding back. You'd notice if I stopped."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[
-  "Captain Oren of the garrison. I hold this gate by oath, and I have never yet broken an oath.",
-  "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});
+  "(The garrison above Brackmoor. Wind off the sea, a gate older than the town, and one man standing in it.) Captain Oren. I hold this gate by oath, and I have never yet broken an oath.",
+  "Below the fort the cellars run down to the sea. I was told never to open them, and I have not. At night I hear the chains, and I do my duty anyway.",
+  "Turn back, envoy. I have buried enough honest men this year."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
   "Dask, warlord of this coast, at thy service. Well. At the Mother's. I hold the road, the harbour and the men who guard them, and I keep very good accounts.",
-  "When my patience runs out, my archers darken the sky. Their arrows break thy precious gems, and the last of them find thee. I do hope thou art insured."]});
+  "(Silk hangs on the walls of his hall, and every lamp burns sweet oil the Gilt Anchor once paid for.) Thy Company's cargo, envoy. I do hope it was insured.",
+  "Thou hast come a long way to die in a warlord's parlour. Let us at least be civil about it."]});
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure thee. I measured. I'd hoped never to see thee again."],
   armour:["Real steel this time. Doesn't help much, does it?","That's cult silver, that. Bought with stolen cargo."],hurt:["Should've stayed Poor Jack.","Easy... easy. I know what thou art."],
@@ -116,8 +119,8 @@ ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel
   dread:["That's the blow I saw in the alley. Only now thou meanest it.","Gods. They sent me against THAT?"],beaten:["Enough... I'm done. Truly done."],broken:["I should never have taken the job. Never."],
   vial:["Cult brew this time. Worse than gutter water.","Breathe deep, city-folk!"],
   prelude:["(On the road down to the bay a familiar figure waits. Poor Jack. Only he stands straight now, no crutch, no limp, in real armour.) Surprised? The limp was for thee. I was sent to measure thee, and I did.",
-    "Jack Lorcan, captain of the Mother's faithful. Mutt's real, though. When my blood's up he'll come for thee, same as before.",
-    "And this pick's no kitchen knife. Land three on me in a row and I've a vial of cult brew for thee. Shall we?"]};
+    "Jack Lorcan, captain of the Mother's faithful. The hunger was real, though. And Mutt. Mutt's always been real.",
+    "I told them what thou art. They sent me anyway. So here we are, city-folk. Let's not pretend either of us wants this."]};
 // Isolde: the cult's enforcer, Jack Lorcan's partner. Cold, precise, protective of Jack; she knows what the Envoy is and fights anyway.
 ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I won't be.","The Mother's enforcer. Thou art the thing she warned of. Good. I like a clear target."],
   armour:["Leather mends. Thou won't.","Cut all thou likest. I was never one for armour."],hurt:["Noted.","Again, and I'll stop being polite."],
@@ -129,6 +132,6 @@ ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I 
   dread:["That... was not a mortal's arm.","So that's what Jack saw in the alley.","Every rumour was true. Wonderful."],
   beaten:["Fine. Enough. ...Is he safe?"],broken:["Death in a cloak. And I still fought thee. Tell Jack I was brave."],
   prelude:["(At the foot of the sea-steps a woman in dark leather and a mail coif stands between you and the drowned chapel.) Isolde. The Mother's enforcer. And Jack's, which matters more tonight.",
-    "My blade drinks from the dark. Every cut lands twice: once in steel, once in shadow. Keep thy shield up and thou'lt take neither.",
-    "And when my temper fills, Jack comes. He's sorry, he says. He'll stab thee anyway."]};
+    "Jack told me about the alley. How thou walked off Mutt's teeth like they were nothing. He doesn't scare easy. He was scared.",
+    "Turn back and I'll let thee live. Take one more step toward my Jack and I'll find out what thou art the hard way."]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
