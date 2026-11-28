@@ -113,6 +113,10 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}};
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
+  if(typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy){const s0=rp(J.rS),e0=rp(J.rE),qU=Q(cur.rU),qF=Q(cur.rU+cur.rF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
+      ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,a=rotated(this.rU,qU,s0[0],s0[1]),b=rotated(this.rF,qF,e0[0],e0[1]);
+    x.drawImage(a.c,a.x,a.y);x.drawImage(b.c,Math.round(b.x+ex-e0[0]),Math.round(b.y+ey-e0[1]))}  // her knife arm, drawn behind the body
+  const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   x.drawImage(this.base,OX,OY);
   const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
   for(const p of[2,3,1])piece(p);
@@ -121,7 +125,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y);
     // the forearm is drawn in its own rest frame, rotated about its elbow, then moved to where the elbow now sits
     const b=rotated(F,qF,e[0],e[1]);x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
-  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF);
+  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);if(!hid)limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF);
   piece(0);
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
     for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
