@@ -517,3 +517,6 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 
 /* ?test: drop the enemy to 1 HP */
 #testKill{position:fixed;left:50%;top:30px;transform:translateX(-50%);z-index:70;font:11px sans-serif;padding:3px 6px;background:#5a1a22;color:#fff;border:1px solid #c9a24a;border-radius:4px;opacity:.85}
+
+/* local shakes: the enemy stage and your board shake separately (shake() in game.js) */
+.shk{animation:hurt .4s}.shk2{animation:slam .5s}

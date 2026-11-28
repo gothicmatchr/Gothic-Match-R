@@ -198,6 +198,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   all four pieces at once; with the cascades from the refilled diamond holes, which count as your chain at ×2/×3 and feed
   multi-strike, cleave turns stripped armour and HP far too fast in Jamil's play.) Gives 8–12 gold. **Never costs a turn** (Jamil: it used to delay the enemy by one, but the forced-move cap made some cleaves seem to keep the turn and others not); the turn counter bumps to show it.
   Drag horizontally only; other gems slide through it on both axes. No gravity.
+- **Local shakes and gem physics** (Jamil): `shake(where,heavy)` shakes the enemy stage (`#stage`) or your board (`.box`)
+  separately; with no target it follows the phase (your blows shake the enemy, theirs your board). `bump(x,y,f,rad)` pushes
+  nearby gems outward on springs (`jx/jvx`, `jy/jv`): cleaves, crush landings, arrows, blasts and every popping gem.
 - **BRUTAL BLOW** (was MAX CHAIN; Jamil): the 5th perfect Cleave in a row (`CHAIN_MAX`) is a show, not a reward: a big
   "BRUTAL BLOW!" banner, long hit-stop, slam, double ring, sparks off the foe, boom + anvil, the foe flinches. No extra
   armour or gold (the escalating cuts already did the work). The chain then resets to 0.

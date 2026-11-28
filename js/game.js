@@ -149,7 +149,13 @@ function toast(s){logIt('sys',s);$('toast').textContent=s;{const b=cv.parentNode
   clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',3500)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 const _ga={};function glowA(h,a){let c=_ga[h];if(!c){const n=parseInt(h.slice(1),16);c=_ga[h]=[n>>16&255,n>>8&255,n&255]}return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
-function shake(){const m=$('main');m.classList.remove('hurt');void m.offsetWidth;m.classList.add('hurt')}
+// Local shakes: the enemy's stage and your board shake separately, so a hit is felt where it lands. shake() with no
+// target follows the phase: your blows shake the enemy's stage, theirs shake your board. heavy = the bigger slam.
+function shake(where,heavy){const el=where==='board'||(!where&&phase==='enemy')?$('c').parentNode:where==='all'?$('main'):$('stage');
+  el.classList.remove('shk','shk2');void el.offsetWidth;el.classList.add(heavy?'shk2':'shk')}
+// gem physics: an impulse at (x,y) in board cells pushes nearby gems outward on springs (jx/jy), fading with distance
+function bump(x,y,f,rad){rad=rad||2.2;for(const row of grid)for(const g of row){if(!g||g.pop)continue;const dx=g.x+.5-x,dy=g.y+.5-y,d=Math.hypot(dx,dy);if(d>rad)continue;
+  const k=f*(1-d/rad),u=d>.01?dx/d:0,v=d>.01?dy/d:-1;g.jvx=(g.jvx||0)+u*k;g.jv=(g.jv||0)+v*k}boardDirty=true}
 
 /* ---------- combat ---------- */
 function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
@@ -185,7 +191,7 @@ function idleTaunt(now){if(state!=='idle'||locked||phase==='enemy'){lastAct=now;
   if(now-lastAct>tauntAt*1000){lastAct=now;tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];if(Math.random()<.7)say('taunt',true)}}
 function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
   if(d>0)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#ff5a6a',big});
-  if(big){hitStop=.09;const m=$('main');m.classList.remove('hurt');flash(m,'slam');buzz([90,40,180]);if(!triumphSaid){triumphSaid=true;say('triumph',true)}}else shake();
+  if(big){hitStop=.09;shake('board',true);bump(N/2,N/2,1.2,5);buzz([90,40,180]);if(!triumphSaid){triumphSaid=true;say('triumph',true)}}else shake();
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
   const br=cv.getBoundingClientRect();const n=big?5:3;
@@ -193,7 +199,7 @@ function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.
 }
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+label+' stopped by your ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
-  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();if(backlash){buzz(90);shake();const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
+  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
 }
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(isMatch&&!onArmour)Stat.kinds(gs);
@@ -353,7 +359,7 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
   if(k<1)return;
   arrow=null;$('lackey').classList.remove('on','shoot');const T=A.tgt,cells=[[T.r,T.c]];
   if(T.special){for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(r===T.r&&c===T.c)continue;const t=grid[r][c].t;if(t>=SP)continue;if((r-T.r)**2+(c-T.c)**2<=LACKEY.radius*LACKEY.radius+.01)cells.push([r,c])}
-    rings.push({x:A.tx,y:A.ty,t:0});burstFx(A.tx,A.ty,['#ffffff','#ffd166','#c84a2a','#7a5a3a'],50,cell*8);shake();buzz([40,30,100]);
+    rings.push({x:A.tx,y:A.ty,t:0});burstFx(A.tx,A.ty,['#ffffff','#ffd166','#c84a2a','#7a5a3a'],50,cell*8);shake('board');bump(T.c+.5,T.r+.5,2.6,2.8);buzz([40,30,100]);
     pop('<span style="color:#c8a070">'+LACKEY.name+' shatters your '+(grid[T.r][T.c].t===SP?'cleave':grid[T.r][T.c].t===CR?'crush':'slingshot')+' gem!</span>','foe')}
   else{burstFx(A.tx,A.ty,['#ffffff','#c84a2a'],16,cell*4);buzz(40);pop('<span style="color:#c8a070">'+LACKEY.name+'\'s arrow</span><small>No special gems, so she hit the bottom row</small>','foe')}
   for(const[r,c]of cells){const g=grid[r][c];g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true)}
@@ -377,7 +383,7 @@ function runVolley(){Stat.act('foe','summon: arrow barrage');state='lackey';say(
   volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-.25-i*.09,hit:false}))}}
 function volleyTick(dt){const V=volley;V.t+=dt;let one=0;
   for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true);
-    burstFx(br.left+(a.c+.5)*cell,br.top+(a.r+.5)*cell,['#ffffff','#c8a070','#7a5a3a'],8,cell*3);if(!one++)Sfx.hit(false);buzz(10)}}
+    burstFx(br.left+(a.c+.5)*cell,br.top+(a.r+.5)*cell,['#ffffff','#c8a070','#7a5a3a'],8,cell*3);bump(a.c+.5,a.r+.5,1.2,1.8);if(!one++)Sfx.hit(false);buzz(10)}}
   if(!V.hurt&&V.a.every(a=>a.hit)){V.hurt=true;hurtMe(foe.volleyDmg||20,'Arrow barrage');flash($('vbMe'),'hurt');shake();
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#ffffff','#c8a070'],14,r.width*.04)}
   if(V.hurt&&V.t>V.a.length*.09+VOLLEY_FALL+.6){volley=null;popExtra=0;state='popping';popT=0}}
@@ -504,7 +510,7 @@ function driveOff(){if(state==='over'||state==='scene')return;$('speech').classL
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
   Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro'},{key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
 // the killing blow: time slows, sparks fly off the foe, a heavy boom
-function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);flash($('main'),'slam');sparks(3)}
+function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(3)}
 function sparks(k){const r=$('foe').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;
   for(let i=0;i<k;i++)setTimeout(()=>burstFx(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,['#ffffff','#ffd166','#e8a040','#c84a2a'],22,r.width*.05),i*160)}
 // beaten: the foe reacts (a different line if soundly beaten), and the player taps Continue for the scene
@@ -654,7 +660,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
   for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
   state='introDrop';box.classList.add('drop');buzz(20);
   const land=()=>{cv.removeEventListener('animationend',land);box.classList.remove('drop');
-    const m=$('main');flash(m,'slam');Sfx.anvil();Sfx.boom(4);buzz([90,40,180]);hitStop=.08;
+    shake('board',true);bump(N/2,0,1.6,7);Sfx.anvil();Sfx.boom(4);buzz([90,40,180]);hitStop=.08;
     const r=box.getBoundingClientRect(),cols=['#3d3445','#2c2533','#544a5c','#a89880','#6a5e4e'];
     for(let k=0;k<=6;k++){burstFx(r.left+r.width*k/6,r.bottom-4,cols,6,cell*3.5);burstFx(r.left+r.width*k/6,r.top+4,cols,3,cell*2.2)}
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
@@ -793,7 +799,7 @@ function startCharge(){charge={r:drag.r,c:drag.c,g:drag.g,f:0,T:.7+Math.random()
 function dropCrush(q){state='crushDrop';crushFall={c:q.c,r:q.r,y:-1.4,vy:0};buzz(20)}
 function crushDropTick(dt){const f=crushFall;f.vy=Math.min(26,f.vy+60*dt);f.y+=f.vy*dt;
   if(f.y>=f.r){const old=grid[f.r][f.c];if(old&&old.t<TYPES)burstCell(f.c,f.r,old.t,false,true);
-    grid[f.r][f.c]=gem(CR,f.c,f.r);grid[f.r][f.c].sq=.25;crushFall=null;Sfx.anvil();buzz([60,30,120]);const m=$('main');flash(m,'slam');
+    grid[f.r][f.c]=gem(CR,f.c,f.r);grid[f.r][f.c].sq=.25;crushFall=null;Sfx.anvil();buzz([60,30,120]);shake('board',true);bump(f.c+.5,f.r+.5,2.4,2.6);
     pixels(f.c+.5,f.r+.9,['#9aa0aa','#4a4e58','#c8283e','#ffffff'],24,.9);boardDirty=true;state='idle';afterTurn()}}
 // where an armour piece actually is on screen: the centre of its opaque pixels (left pauldron for the shoulders)
 function armourSpot(el){const r=el.getBoundingClientRect();if(!el._a)el._a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
@@ -804,7 +810,7 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
   const sp=tgt?armourSpot(tgt):(()=>{const r=$('foe').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*.5}})();
   hammer={x:sp.x,y:sp.y,t:0,hit:false,kind,cut,ch};state='hammer';buzz(30)}
 function hammerTick(dt){const h=hammer;h.t+=dt;
-  if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;const m=$('main');flash(m,'slam');buzz([90,40,200]);
+  if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
     burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#c8283e'],h.kind==='perfect'?50:24,cell*8);rings.push({x:h.x,y:h.y,t:0});
     if(p>=4){const d=Math.round(foe.arm[3][2]*h.cut);foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
     else{const d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));armDur[p]-=d;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
@@ -841,14 +847,14 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   else if(ok){
     pixels(c0+.5,r0+.5,['#fff6d5','#ffd166','#f5a623','#c47f00'],46,1);
     for(const g of gs)if(g.t<TYPES)pixels(g.x+.5,g.y+.5,COLORS[g.t],4,.6);
-    if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave!':'Cleave!')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();
+    if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave!':'Cleave!')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();bump(c0+.5,r0+.5,perfect?2.2:1.4,2.6);
     if(perfect){
       chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+4*(chainN-1);
       let tot=0;const broke=[],ap=piece();if(ap<4){let left=Math.round(foe.arm[ap][2]*pct/100),i=ap;Scars.armour(ap,false);  // only the current piece is cut (Jamil); what's left over carries to the next
         while(left>0&&i<4&&!(foe.unbreak&&i>=1)){const d=Math.min(left,armDur[i]);armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);i++}else break}}
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // BRUTAL BLOW (the 5th perfect cleave in a row): a show, not a reward (Jamil): no extra armour or gold
         floats.push({s:'BRUTAL BLOW!',x:N/2,y:N*.3,life:2.4,big:true,col:'#ffd166'});say('flinch',true);sparks(4);
-        hitStop=.22;flash($('main'),'slam');shake();Sfx.boom(4);Sfx.anvil();L8('#ffd166',.5,.5,1.1,1.1,.6);buzz([80,40,80,40,200]);
+        hitStop=.22;shake('foe',true);bump(N/2,N/2,1.4,4);Sfx.boom(4);Sfx.anvil();L8('#ffd166',.5,.5,1.1,1.1,.6);buzz([80,40,80,40,200]);
         const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});setTimeout(()=>rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0}),140);
         burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
@@ -1066,6 +1072,7 @@ function frame(now){
       settled=false}
     else if(state!=='falling'||g.y>ty)g.y+=(ty-g.y)*kk;
     if(g.jv||g.jy){g.jv=(g.jv||0)+(-220*(g.jy||0)-14*g.jv)*dt;g.jy=(g.jy||0)+g.jv*dt;if(Math.abs(g.jy)<.003&&Math.abs(g.jv)<.05){g.jy=0;g.jv=0}else settled=false}
+    if(g.jvx||g.jx){g.jvx=(g.jvx||0)+(-220*(g.jx||0)-14*g.jvx)*dt;g.jx=(g.jx||0)+g.jvx*dt;if(Math.abs(g.jx)<.003&&Math.abs(g.jvx)<.05){g.jx=0;g.jvx=0}else settled=false}  // sideways spring from bump()
     if(g.sq){g.sq=Math.max(0,g.sq-dt*1.6);if(g.sq)settled=false}
     g.x+=(tx-g.x)*kk;if(Math.abs(tx-g.x)>.01||Math.abs(ty-g.y)>.01)settled=false;else{g.x=tx;g.y=ty}
     if(g.wig!==undefined){g.wig+=dt;settled=false;if(g.wig>.35)delete g.wig}
@@ -1078,7 +1085,7 @@ function frame(now){
   chargeTick(dt);Pose.tick(dt,(locked||state==='rage'||state==='enemy'||state==='enemyAnim')&&state!=='over');
   const lk=state==='enemy'||state==='enemyAnim'||state==='lackey'||(phase==='enemy'&&state!=='over');if(lk!==locked){locked=lk;cv.parentNode.classList.toggle('locked',lk)}
   if(state==='popping'){let one=0;for(const row of grid)for(const g of row)if(g&&g.pop&&!g._lit&&g.dying===undefined&&popT>=(g.bAt||0)){g._lit=1;if(!one++)Sfx.match(sfxN);sfxN++}}  // one note per frame: a blast lighting many gems at once was deafening
-  if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake();buzz([30,20,60])}burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
+  if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
   for(const f of flares)f.t+=dt;flares=flares.filter(f=>f.t<FLARE);
   boxTick(dt);dustTick(dt);for(const f of forges)f.t+=dt;forges=forges.filter(f=>f.t<.95);
   if(state==='crushDrop')crushDropTick(dt);else if(state==='crushAim')aimTick(dt);else if(state==='rage')rageTick(dt);
@@ -1169,7 +1176,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[g.t],g.x*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g)}}
   if(charge){const R1=VR*cell,m=.8*R1+6;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB();
