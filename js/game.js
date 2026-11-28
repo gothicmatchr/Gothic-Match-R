@@ -634,7 +634,7 @@ function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.li
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
     for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
-    phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},420)}
+    phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},420)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
 function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
   const leave=()=>{state='over';Stat.end('DRIVEN OFF');$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
