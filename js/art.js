@@ -145,7 +145,8 @@ function layers(e){
     {d:'M80 100Q60 78 62 40Q74 62 90 80Q91 90 92 100Z',f:cp},{d:'M120 100Q140 78 138 40Q126 62 110 80Q109 90 108 100Z',f:cpD},
     {d:'M82 98Q67 78 67 50Q77 68 90 82Z',f:ln},{d:'M118 98Q133 78 133 50Q123 68 110 82Z',f:lnD},
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
-  if(e.patch||e.petite||e.robe||e.noCollar)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
+  if(e.noCape)base.splice(capeAt,base.length-capeAt);  // no cloak at all (Ruck: a street boss in his shirtsleeves)
+  else if(e.patch||e.petite||e.robe||e.noCollar)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
@@ -180,8 +181,9 @@ function layers(e){
       {d:'M86 157L83 170M100 157V170M114 157L117 170',s:TD,w:1},{d:'M92 158L91 170',s:TL,w:.8},
       ...(e.bust?[{d:'M85 101Q94 105 100 133M115 101Q106 105 100 133',s:Tr,w:1.1},{d:'M92 104Q100 110 108 104',s:Tr,w:.7},{d:C(100,112,1.8),f:Tr},{d:C(100,112,1.1),f:'#a8245a'}]:[]))}
   else if(e.top)base.push({d:'M64 102Q100 95 136 102L134 170L66 170Z',f:e.top},{d:'M112 101Q134 101 136 104L134 170L114 170Z',f:'rgba(0,0,0,.25)'},
+    ...(e.shirt?[{d:'M78 142Q86 148 92 158M120 140Q114 150 112 162',s:mix(e.top,'#5a4a3a',.25),w:1}]:[  // a loose shirt shows no body under it, only a crease or two
     {d:'M86 101Q100 112 114 101L114 104Q100 116 86 104Z',f:mix(e.top,'#000000',.4)},{d:'M100 110V168',s:mix(e.top,'#000000',.3),w:1.2},
-    {d:'M70 120Q76 140 72 168M128 120Q124 140 128 168',s:mix(e.top,'#000000',.3),w:1.2},{d:'M74 110Q86 105 96 106',s:'rgba(255,255,255,.14)',w:1.6},
+    {d:'M70 120Q76 140 72 168M128 120Q124 140 128 168',s:mix(e.top,'#000000',.3),w:1.2}]),{d:'M74 110Q86 105 96 106',s:'rgba(255,255,255,.14)',w:1.6},
     {d:'M88 104L90 108M94 106L95 110M105 106L104 110M111 104L109 108',s:Tr,w:.9});
   if(e.shirt&&!PET){const W=e.top,WD=mix(W,'#5a4a3a',.35);  // a white button-down shirt open at the top (Ruck): an open collar showing the throat, a button line
     base.push({d:'M88 86L100 104L112 86Q100 90 88 86Z',f:sk},{d:'M100 104L98 101',s:skS,w:1},
