@@ -363,6 +363,12 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
   old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
   Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
+- **The Envoy's secret** (Jamil): the Envoy is a **lieutenant of heaven**, hence the unnatural strength and the one
+  revival per journey. Ancient; over the eras has done terrible things to mankind in the Church's name ("the fire": a
+  city burned on orders, long ago). **August is a general of heaven** and worse still. Reveal slowly: early foes only
+  sense something wrong (`dread`/`low` lines), Morwen senses August is not a man (a chain that runs *up*), and later the
+  occultists work out who the Envoy is, are petrified (they see death) and fight for their lives (Dask begs). Finally
+  **August is the final boss**: his aim is to break free of heaven and gain free will. The Envoy wants the status quo.
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2

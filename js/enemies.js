@@ -49,7 +49,7 @@ const ENEMY_LINES={
  Dask:{intro:["Fresh meat walks into Dask's hall! HA!","I'll drink from thy skull ere the moon sets!"],
   armour:["Rip it off! I fight better bare!","HA! NOW 'tis a real fight!"],hurt:["MORE! Strike harder, worm!","That tickles! Again!"],
   attack:["Blood for the horde!","CRUSH! BREAK! FEAST!"],heal:["Dask feeds upon thy fear!","Wounds close. Hunger grows."],
-  rage:["Now thou seest the beast! RAAAH!","I'll paint these walls with thee!"],low:["The Mother swore no man could stand... thou art no man.","Dask has fed her a hundred souls. None struck like thee."],beaten:["Dask... kneels? NO!"],broken:["What... made... thee?"],dread:["STRONG! Stronger than the Mother's gift?!","What is IN thee? Dask smells no fear!","Thou hittest like... like HER!"],
+  rage:["Now thou seest the beast! RAAAH!","I'll paint these walls with thee!"],low:["The pale one... the Mother warned of thee! DEATH walks!","Mercy! Dask will serve thee! Dask will serve!"],beaten:["Dask... kneels? NO!"],broken:["Death... in a traveller's cloak. The Mother was right to fear thee."],dread:["STRONG! Stronger than the Mother's gift?!","What is IN thee? Dask smells no fear!","That blow... the Mother sang of that blow!"],
   flinch:["What trickery is THAT?!"],fall:["HAHA! Get up! I'm not done chewing!"]}};
 // triumph: shouted after a big blow lands. taunt: now and then when the player sits idle on their turn.
 Object.assign(ENEMY_LINES.Varro,{
