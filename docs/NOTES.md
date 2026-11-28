@@ -367,6 +367,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
   old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
   Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
+- **The finale declaration and endless lives** (Jamil): the Envoy says almost nothing all game; after August3's prelude a
+  scene (`STORY.declare`, `{reveal}` node) shows their true self (hood thrown back, pale-gold hair, halo: `Envoy.art(true)`)
+  declaring for God against August. In that fight you cannot lose: once the one cheat of death is spent, dying shows
+  `riseAgain` ("RISE AGAIN MY CHILD", the only all-caps text in the game; never signposted) and the fight restarts.
+  No other all-caps text: dialogue shouts are lower case, labels use small caps.
 - **Why the Envoy was sent / the beasts** (Jamil): heaven arranged it; Vane only thinks he chose you (letters of praise no one
   remembers writing, arriving the morning after his agent went quiet). The twist: you knew August's plan all along and were
   sent by God to stop him; the finale reveals it (sad ending: August only wanted free will, and you end him gladly). The

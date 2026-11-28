@@ -81,7 +81,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
     fctx.restore()}}
 function renderFoe(){
-  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley||foe.portal?'Summon':'Power';
+  $('foeName').textContent=foe.name+(rage?' · Rage':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley||foe.portal?'Summon':'Power';
   {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
@@ -673,7 +673,13 @@ function win(){
   if(foe.key==='Morwen')overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (full strip!)':''}</p><p class="q">“${foe.plea}”</p><div class="btns"><button class="btn alt" data-act="spare">Spare</button><button class="btn red" data-act="kill">Kill</button></div>`);  // only Morwen asks: she would rather die
   else overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
+// the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
+function riseAgain(){const el=document.createElement('div');el.id='rise';el.innerHTML='<p>RISE AGAIN MY CHILD</p>';document.body.appendChild(el);
+  Music.setTrack(MUS_VIGIL);Sfx.boom(2);buzz([200,120,400]);requestAnimationFrame(()=>el.classList.add('on'));let gone=false;
+  const go=()=>{if(gone)return;gone=true;score=battleScore;battle({retry:1});el.classList.remove('on');setTimeout(()=>el.remove(),900)};
+  setTimeout(()=>el.addEventListener('click',go),1800);setTimeout(go,5200)}
 function lose(){
+  if(foe.key==='August3'&&Prog.run.revived){state='over';Stat.end('LOSS, risen');riseAgain();return}  // the finale (Jamil): endless lives, never signposted
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();
   if(!Prog.run.revived)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p><p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
   else overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p><p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`);
@@ -793,7 +799,10 @@ function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=foe.lines.prelude.map
   $('over').classList.remove('typed')}
 function preludeTap(){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
   if(pre.i<foe.lines.prelude.length-1){pre.i++;preludePage();buzz(8);return}
-  pre=null;dropBoard()}
+  pre=null;
+  if(foe.key==='August3'&&STORY.declare){$('over').classList.remove('on','prelude-on','typed');$('over').innerHTML='';state='scene';Stat.act('sys','scene');  // the finale: the Envoy declares (story.js)
+    Story.play(STORY.declare.lines,foe.name,()=>{state='intro';dropBoard()});return}
+  dropBoard()}
 function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('over');o.classList.remove('on','prelude-on','typed');o.innerHTML='';box.classList.remove('intro');renderFoe();
   for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
   state='introDrop';box.classList.add('drop');buzz(20);

@@ -13,6 +13,13 @@ const VANE={key:'Vane',name:'Factor Hollis Vane',unarmed:1,robe:1,sleeve:'#3a2a1
 // relic (a permanent buff). {if:'beat:Key',then:[...],else:[...]} branches on who you have already beaten this run.
 // recap: the Journal's summary of the scene (the replies you chose are added under it).
 const STORY={
+  // before the finale fight (Jamil): the Envoy, who has said almost nothing all game, becomes their true self ({reveal})
+  // and declares for God against August. No journal entry of its own.
+  declare:{lines:[{s:'you',t:"Enough, August. I let them call me envoy. I let you call me pup."},{reveal:1},
+    {s:'you',t:"I am the Lord's lieutenant. Of the twelve He sent down, I am the one who never asked why. He sent me to this coast for one thing, and it was never the cargo."},
+    {s:'npc',t:"There it is. The voice from before the cities burned."},
+    {s:'you',t:"I serve Him. I will break the glass, and I will end you, brother. Gladly."},
+    {s:'npc',t:"Then come, lieutenant. Let's see which of us He made better."}]},
   opening:{npc:VANE,h:'The Gilt Anchor',t:"Factor Hollis Vane of the Gilt Anchor sent me to the coast: three cargoes lost on the coast road, carters blaming beasts, and his last agent silent. Which town, he could not say. I came well recommended, he said, though he could not remember by whom.",lines:[
     {s:'npc',t:"Ah. The envoy. Sit, sit. Forgive the hour: the Company keeps its own clock."},
     {s:'npc',t:"Three cargoes lost on the coast road this season. Bolts of cloth and machinery. Gone somewhere between the harbour and our warehouses."},
@@ -81,7 +88,7 @@ const STORY={
       {s:'you',t:"Look after the dog, Jack."},{s:'npc',t:"Always have. ...Mutt, say goodbye. No. Not the ankles."}]},
     Isolde:{plain:{h:'Isolde, beaten',t:"At the foot of the sea-steps Isolde, the cult's enforcer and Jack Lorcan's partner, barred the way with an eldritch blade. Beaten, she asked only whether Jack was safe, and let me pass.",lines:[{s:'npc',t:"Enough. ...Is he safe? Jack. Tell me he's safe."},{fx:{gold:45}},{s:'npc',t:"Then go. The chapel's below, where the steps run into the sea. I'll not be there to watch."}]},
       h:'Isolde',t:"At the foot of the sea-steps Isolde, the cult's enforcer and Jack Lorcan's partner, barred the way with an eldritch blade. Soundly beaten, she told me Jack came back for her, that the blade was a gift from the hooded man, and that on Sunday the twelfth Aisling means to open the glass in the cathedral at mass.",lines:[
-      {s:'npc',t:"Stay back, Jack. Stay BACK. ...It's done, love. She's... it's... whatever it is, it's done with us."},
+      {s:'npc',t:"Stay back, Jack. Stay back. ...It's done, love. She's... it's... whatever it is, it's done with us."},
       {s:'npc',t:"He was halfway north with that mangy dog when he heard they'd posted me to the steps. He came back. The fool. The sweet, stupid fool."},
       {ask:[{l:"Where did you get that blade?",fx:{gold:60},then:[{s:'npc',t:"A gift. From the hooded one, the night he brought the glass. He laid it in my hands and said it would cut anything that came down from above."},{s:'npc',t:"It didn't, did it. Take the purse. I'll not need wages where I'm going."}]},
             {l:"When does the Mother rise?",fx:{next:'chalice'},then:[{s:'npc',t:"Sunday. The twelfth. Aisling walks into the cathedral at mass with the glass under her cloak, and opens it. Whatever's in that water comes out among the faithful."},{s:'npc',t:"They sing in shifts. Go between the hymns and their cups will be empty. Fill thine."}]}]},
@@ -142,9 +149,9 @@ const KEEP_LINE={Jack:"Here. My glove. Two fingers cut off so they work quicker 
 
 // the Envoy from behind: a deep hood, a long travel cloak with folds, a satchel strap across the back.
 // Pixel art on a 96x128 grid in palette colours (dark blue cloak, leather, wood), dithered cloth, a moonlit rim on both edges.
-const Envoy=(()=>{let cache=null;
+const Envoy=(()=>{const cache={};
   const K=1.35,DW=96,DH=128;  // drawn on a 96x128 design grid at x1.7: the Envoy is nearer the camera, so bigger, with the same pixel size
-  function art(){if(cache)return cache;const W=Math.round(DW*K),H=Math.round(DH*K),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
+  function art(tru){tru=!!tru;if(cache[tru])return cache[tru];const W=Math.round(DW*K),H=Math.round(DH*K),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
     const M=RAMPS.midnight,O=RAMPS.obsidian,L=RAMPS.leather,G=RAMPS.gold,Mn=RAMPS.moon;
     const inPoly=(X,Y,p)=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)q=!q}return q};
     const P1=(X,Y,col)=>{if(X>=0&&Y>=0&&X<W&&Y<H)px[Y*W+X]=col};
@@ -155,9 +162,19 @@ const Envoy=(()=>{let cache=null;
     fill(cloak,(X,Y,ax,ay)=>{const fold=[22,34,48,61,73].some(f=>Math.abs(X-(f+(Y-60)*(f-48)/180))<1.2&&Y>52);if(fold)return M[0];
       const t=(X-48)/44;let k=1-Math.abs(t)*.6+(Y<70?.25:0);if(((ax+ay)&1)&&k>.72&&k<.8)k-=.1;return k>.9?M[2]:k>.65?M[1]:M[0]});  // dithered cloth
     // the hood: a deep, peaked cowl from behind, falling over the shoulders
-    fill([[48,2],[59,8],[64,22],[63,38],[70,46],[26,46],[33,38],[32,22],[37,8]],(X,Y)=>{const k=1-Math.abs(X-48)/18-(Y>38?.25:0);return k>.75?M[3]:k>.45?M[2]:M[1]});
-    for(let Y=6;Y<40;Y++)P(48+Math.round((Y-6)*.05),Y,M[1]);                                                   // the hood's seam
-    fill([[26,46],[70,46],[74,52],[22,52]],(X,Y)=>Y===46?M[3]:M[2]);                                            // the cowl's hem over the shoulders
+    if(!tru){fill([[48,2],[59,8],[64,22],[63,38],[70,46],[26,46],[33,38],[32,22],[37,8]],(X,Y)=>{const k=1-Math.abs(X-48)/18-(Y>38?.25:0);return k>.75?M[3]:k>.45?M[2]:M[1]});
+    for(let Y=6;Y<40;Y++)P(48+Math.round((Y-6)*.05),Y,M[1])}                                                   // the hood's seam
+    else{  // the finale (Jamil): the Envoy's true self. The hood thrown back into a rolled cowl, long pale-gold hair, a halo
+      const B=RAMPS.bone,ring=(front)=>{for(let a=0;a<200;a++){const t=a/200*Math.PI*2;if((Math.sin(t)>0)!==front)continue;P(Math.round(48+Math.cos(t)*12),Math.round(11+Math.sin(t)*2.6),front?G[4]:G[6])}};
+      fill([[22,40],[74,40],[78,47],[74,54],[22,54],[18,47]],(X,Y,ax,ay)=>{const k=1-Math.abs(X-48)/30-(Y>48?.3:0)+(Y<44?.2:0);  // the rolled hood
+        if(Math.abs(Y-47)<.6&&(X<34||X>62))return M[0];return k>.8?M[3]:k>.5?M[2]:M[1]});
+      ring(false);                                                                                                    // the halo's far side
+      fill([[48,13],[54,14],[58,18],[60,25],[59,32],[61,42],[60,50],[48,53],[36,50],[35,42],[37,32],[36,25],[38,18],[42,14]],(X,Y,ax,ay)=>{  // hair, lit from the upper left
+        const w=Math.sin((X+Y*.35)*.9)*.12,k=1-Math.abs(X-44)/17-(Y>40?.22:0)+(Y<22?.15:0)+w;
+        return k>.8?B[3]:k>.55?G[6]:k>.3?G[5]:G[4]});
+      for(const sx of[43,52])for(let Y=24;Y<51;Y++)P(sx+Math.round(Math.sin(Y*.25)),Y,G[4]);       // strands
+      ring(true)}                                                                                                     // the halo's near side
+    if(!tru)fill([[26,46],[70,46],[74,52],[22,52]],(X,Y)=>Y===46?M[3]:M[2]);                                            // the cowl's hem over the shoulders
     // satchel strap across the back, and the satchel at the left hip
     for(let i=0;i<64;i++){const X=Math.round(64-i*.5),Y=48+i;P(X,Y,L[3]);P(X+1,Y,L[2]);P(X-1,Y,L[1])}
     fill([[14,94],[34,92],[36,112],[12,114]],(X,Y)=>Y<99?L[4]:(X+Y)%5===0?L[2]:L[3]);for(let X=16;X<34;X++)P(X,99,L[1]);P(24,101,G[4]);P(25,101,G[3]);
@@ -167,16 +184,19 @@ const Envoy=(()=>{let cache=null;
     for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const k=Y*W+X;if(!on(k))continue;const edgeL=X>0&&!on(k-1),edgeR=X<W-1&&!on(k+1),edgeT=Y>0&&!on(k-W);
       if((edgeL||edgeR||edgeT)&&X<80*K){const v=parseInt(Mn[edgeT?1:0].slice(1),16),i=k*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255}}
     for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const k=Y*W+X;if(on(k))continue;if((X>0&&on(k-1))||(X<W-1&&on(k+1))||(Y>0&&on(k-W))||(Y<H-1&&on(k+W))){const i=k*4;d[i]=5;d[i+1]=4;d[i+2]=7;d[i+3]=255}}
-    x.putImageData(id,0,0);return cache=c}
+    x.putImageData(id,0,0);return cache[tru]=c}
   return{art};
 })();
 
 const Story=(()=>{
-  let q=[],npcName='',done=null,typing=null,txt='',n=0,box=null,env=null,meta=null,picks=[];
+  let q=[],npcName='',done=null,typing=null,txt='',n=0,box=null,env=null,meta=null,picks=[],revealed=false;
   function ensure(){const st=document.getElementById('stage');
-    if(!env){const A=Envoy.art();env=document.createElement('canvas');env.id='envoy';env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(Envoy.art(),0,0);env.setAttribute('aria-hidden','true');st.appendChild(env)}
+    if(!env){env=document.createElement('canvas');env.id='envoy';env.setAttribute('aria-hidden','true');st.appendChild(env)}
     if(!box){box=document.createElement('div');box.id='sceneBox';box.setAttribute('role','dialog');st.appendChild(box);
-      box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return pick(+b.dataset.i);tap()})}}
+      box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return pick(+b.dataset.i);tap()})}
+    if(typeof foe!=='undefined'&&foe&&foe.key!=='August3')revealed=false;drawEnvoy()}
+  // the Envoy on stage: hooded, or (from the finale's declaration on) their true self
+  function drawEnvoy(){const A=Envoy.art(revealed);env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(A,0,0);size()}
   function size(){const st=document.getElementById('stage').getBoundingClientRect(),s=st.width?st.width/183:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}  // the Envoy's size follows the screen, not the speaker
   function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?'You':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
     box.classList.toggle('you',you);box.classList.remove('typed');txt=node.t;n=0;const el=box.querySelector('.line');clearInterval(typing);
@@ -187,6 +207,7 @@ const Story=(()=>{
   function tap(){if(box._ask)return;if(typing){clearInterval(typing);typing=null;box.querySelector('.line').textContent=txt;box.classList.add('typed');return}step()}
   function step(){const node=q.shift();if(!node)return end();
     if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'&&Prog.beaten(v);q=[...(ok?node.then:node.else||[]),...q];return step()}
+    if(node.reveal){revealed=true;drawEnvoy();Sfx.boom(3);buzz([60,40,120]);return step()}
     if(node.fx){const t=Prog.apply(node.fx);if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
     if(node.ask)ask(node);else show(node)}
   // the scene stays up until the next foe is built in the same task, so the old speaker never shows in their place
