@@ -418,7 +418,7 @@ FACES.Dask={o:[74,29],
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,31,K);P(19,30,K);P(20,29,K);for(let x=13;x<=18;x++)P(x,32,f(1))}}}  // a fierce half-smile
 // Aisling: a temptress of the occult in flowing white. Pale warm skin, heavy-lidded violet eyes with a long winged lash,
-// dark red lips, a beauty mark, honey-gold hair swept to one side, a long flat crimson ribbon trailing down the far side. fn: a knowing, inviting smile; ff: lips parted, eyes
+// dark red lips, honey-gold hair swept to one side, a long flat crimson ribbon trailing down the far side. fn: a knowing, inviting smile; ff: lips parted, eyes
 // wide; fa: eyes narrowed, a slow red smile.
 {const k=i=>C_('skin',i),L=i=>C_('oxblood',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0),hb=i=>[C_('gold',2),C_('gold',3),C_('gold',5)][i];
  const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,Y=o.lash??19,rows=o.rows??2;
@@ -433,7 +433,6 @@ FACES.Dask={o:[74,29],
       if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?2:3));continue}
       let t=5;if(u>.5)t=4;if(u>.82)t=3;if(y<=8)t=4;S(x,y,k(t))}
     P(14,24,k(6));for(let y=22;y<=26;y++)P(17,y,k(4));P(15,27,k(4));P(16,27,k(4));P(14,28,k(3));P(17,28,k(3));  // a fine nose
-    P(24,29,K);                                                                                  // beauty mark
     for(let y=6;y<=34;y++){const e=Math.round(16-hw(y)+.4+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%3?hb(1):hb(2));if(y<30)P(e+2,y,hb(1))}  // hair falling over one side
     for(let y=8;y<=20;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,hb(0))}
     for(let x=3;x<=28;x++){const e=Math.round(7+(x-3)*.18);for(let y=4;y<=e;y++)P(x,y,(x+y)%6===0?hb(2):y===e?hb(0):hb(1));S(x,e+1,k(3))}  // swept to one side
