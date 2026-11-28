@@ -35,4 +35,4 @@ Next: balance pass from Jamil's battle reports (Options > Battle log > Copy), th
 (title screen, portrait lock, Capacitor API 36, store assets, privacy policy, closed test).
 
 ## Quick test URL params
-`fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `test` (1 HP button: foe to 1 HP).
+`fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `test` (1 HP button: foe to 1 HP) · `notitle`.

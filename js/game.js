@@ -1426,4 +1426,4 @@ if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.V
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
 if(QS.get('fight'))fi=Math.max(0,Math.min(FOES.length-1,(+QS.get('fight')||1)-1));
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
-if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
+if(fi===0&&!/noprelude/.test(location.search)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen

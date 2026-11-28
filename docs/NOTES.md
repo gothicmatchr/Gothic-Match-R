@@ -531,6 +531,12 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   chose and what they earned; per run, `gothicmatchr-run`, reset by `Prog.newRun()` at every new game); Relics tab lists
   owned relics with Equip buttons and locked ones as ??? with a hint.
 
+## Title screen
+- `js/title.js` (`Title.show`): a fresh load opens on it (not with `?fight=` or `?notitle`). A moonlit bay painted in whole
+  art pixels (palette only): stars, the moon and its path on the water, the cathedral of the twelfth across the bay with its
+  rose window lit, the Envoy from behind on a rocky ledge; "Gothic Match R", "The Twelfth of August, 18xx", a Begin
+  button (Vigil plays once the first tap unlocks audio). Begin fades it out and starts the Gilt Anchor opening.
+
 ## Testing
 - Phone: GitHub Pages link above. Quick-test URL options (combine with &): `fight=N` start at fight N (1 = Jack; skips
   the opening), `gold=N`, `hp=N`, `relics=all` (owns every relic, 3 slots, actives equipped; saved), `reset=1` (wipes
