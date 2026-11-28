@@ -289,6 +289,7 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
 const BGW=256;
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
+  if(e.scene.outdoor)return outdoorV2(e,H);
   const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},O=RAMPS.obsidian,G=RAMPS.gold;
   let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   const floorY=H-20,cx=128;
@@ -364,6 +365,71 @@ function roseWindow(x,R,O,G,cx,H,floorY,win,rnd){
   for(let i=0;i<40;i++){const a=rnd()*TAU,rr=Rr*(.27+rnd()*.32);R(O[0],Math.round(cx+Math.sin(a)*rr),Math.round(cy-Math.cos(a)*rr),1,1)}  // leading
   R(O[3],cx-Rr-4,cy+Rr+5,Rr*2+8,2);R(O[4],cx-Rr-4,cy+Rr+5,Rr*2+8,1);                      // a ledge under it
   return{ww:Rr*2,wx:cx-Rr,wy:cy-Rr,wh:Rr*2}}
+/* Varro's stage: a road outside at dusk. A dithered sunset sky (scene.win), a castle on a far hill, pine silhouettes,
+   a rutted dirt road, and his black stagecoach standing behind him (right) with its lamp lit, the two black horses
+   harnessed in front of it (left; the traces run behind Varro). Shapes are filled pixel by pixel in palette colours,
+   with a dark outline and a warm rim from the sunset on the left. The lamp flame is animated by drawBackdrop. */
+function outdoorV2(e,H){
+  const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),O=RAMPS.obsidian,G=RAMPS.gold,Lr=RAMPS.leather,Mn=RAMPS.moon,Ox=RAMPS.oxblood;
+  let seed=11;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  const px=new Map(),P=(X,Y,col)=>{X=Math.round(X);Y=Math.round(Y);if(X>=0&&Y>=0&&X<BGW&&Y<H)px.set(Y*BGW+X,col)};
+  const win=e.scene.win.map(hex),BAY=[0,.5,.75,.25],hz=Math.round(H*.5),gy=Math.round(H*.9);
+  const snap=rgb=>{const p=PAL[nearest(...rgb.map(Math.round))];return`rgb(${p.r},${p.g},${p.b})`};
+  // sky: dusk gradient top -> horizon, ordered-dithered between palette colours
+  for(let Y=0;Y<hz;Y++){const t=Y/hz;for(let X=0;X<BGW;X++){const k=t<.55?[0,1,t/.55]:[1,2,(t-.55)/.45],d=(BAY[(X&1)+((Y&1)<<1)]-.375)*.3,m=Math.max(0,Math.min(1,k[2]+d)),
+    a=win[k[0]],b=win[k[1]];P(X,Y,snap([0,1,2].map(j=>a[j]+(b[j]-a[j])*m*(t<.55?1:.85))))}}
+  for(let i=0;i<26;i++){const sx=Math.floor(rnd()*BGW),sy=Math.floor(rnd()*hz*.35);P(sx,sy,i%5?RAMPS.bone[1]:RAMPS.bone[3])}   // first stars
+  for(let Y=-6;Y<=6;Y++)for(let X=-6;X<=6;X++)if(X*X+Y*Y<=30&&!((X-2)**2+(Y+1)**2<=22))P(46+X,20+Y,Mn[2]);                   // a thin crescent moon
+  // far hills with a castle on the right hill
+  const hill=X=>hz-6-Math.round(5*Math.sin(X/23)+4*Math.sin(X/9+1)+(X>150&&X<215?10*Math.sin((X-150)/65*Math.PI):0));
+  for(let X=0;X<BGW;X++)for(let Y=hill(X);Y<hz;Y++)P(X,Y,O[2]);
+  const ck=182,cb=hill(ck);for(const[tx,tw,th]of[[ck-10,5,16],[ck-3,8,12],[ck+6,5,19],[ck+12,4,10]]){for(let Y=cb-th;Y<cb;Y++)for(let X=tx;X<tx+tw;X++)P(X,Y,O[1]);
+    for(let X=tx;X<tx+tw;X+=2)P(X,cb-th-1,O[1]);P(tx+Math.floor(tw/2),cb-th+4,G[4])}                                          // towers, a lit window each
+  // pines along the horizon
+  for(let X=-4;X<BGW+4;X+=5+Math.floor(rnd()*4)){const h=8+Math.floor(rnd()*10),base=hz+1;for(let Y=0;Y<h;Y++){const w=Math.floor(Y*.45);for(let dx=-w;dx<=w;dx++)P(X+dx,base-h+Y,O[1])}}
+  // ground: dark grass, then a rutted road widening toward us
+  for(let Y=hz;Y<H;Y++){const t=(Y-hz)/(H-hz),rw=10+t*150,cx=128-t*20;for(let X=0;X<BGW;X++){const onRoad=Math.abs(X-cx)<rw/2;
+    let col=onRoad?(t<.25?Lr[1]:Lr[2]):(((X*7+Y*13)%23)===0?RAMPS.verdigris[1]:O[1]);if(onRoad&&Math.abs(Math.abs(X-cx)-rw*.2)<1+t*1.5)col=Lr[1];    // wheel ruts
+    if(onRoad&&((X+Y)&1)&&Y<hz+3)col=Lr[2];P(X,Y,col)}}
+  for(let i=0;i<60;i++){const X=Math.floor(rnd()*BGW),Y=hz+4+Math.floor(rnd()*(H-hz-4));P(X,Y,Lr[3])}                     // pebbles
+  // --- shapes
+  const inPoly=(X,Y,p)=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)q=!q}return q};
+  const ell=(X,Y,cx,cy,rx,ry)=>((X-cx)/rx)**2+((Y-cy)/ry)**2<=1;
+  const shape=new Set();
+  // the stagecoach and its horses stand off the road on the left, in the clear space beside Varro (facing left)
+  const fill2=(x0,y0,x1,y1,test,shade)=>{for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++)if(test(X+.5,Y+.5)){const v=shade(X,Y);if(v){shape.add(Y*BGW+X);P(X,Y,v)}}};
+  const wb=Math.round(H*.58),cx0=44,cw=32;  // up near the horizon: Varro fills the lower stage
+  fill2(cx0,wb-30,cx0+cw,wb-10,(X,Y)=>inPoly(X,Y,[[cx0+2,wb-30],[cx0+cw-2,wb-30],[cx0+cw,wb-26],[cx0+cw-1,wb-11],[cx0+1,wb-11],[cx0,wb-26]]),
+    (X,Y)=>Y<wb-29?G[3]:X<cx0+2?Ox[3]:X>cx0+cw-3?Ox[0]:Y>wb-14?Ox[1]:Ox[2]);                                                 // lacquered oxblood body
+  for(let X=cx0+1;X<cx0+cw;X++){P(X,wb-26,G[3]);P(X,wb-12,G[2])}                                                           // gilt mouldings
+  const dx0=cx0+Math.round(cw/2);for(let Y=wb-25;Y<wb-13;Y++){P(dx0-6,Y,G[2]);P(dx0+6,Y,G[2])}                              // door
+  fill2(dx0-4,wb-24,dx0+4,wb-19,()=>true,(X,Y)=>X===dx0?O[1]:((X+Y)%4===0)?G[5]:G[4]);                                     // a warm lit window
+  fill2(cx0+4,wb-34,cx0+cw-5,wb-31,()=>true,(X,Y)=>Y===wb-34?Lr[4]:(X+Y)%3?Lr[3]:Lr[2]);                                   // luggage on the roof
+  fill2(cx0-9,wb-19,cx0,wb-17,()=>true,()=>Lr[2]);fill2(cx0-10,wb-25,cx0-8,wb-17,()=>true,()=>Lr[1]);                       // driver's box
+  const wheel=(wx,r)=>fill2(wx-r,wb-2*r,wx+r,wb,(X,Y)=>ell(X,Y,wx,wb-r,r,r),(X,Y)=>{const d=Math.hypot(X+.5-wx,Y+.5-(wb-r));if(d>r-1.3)return Lr[3];if(d<1.6)return G[3];
+      const a=Math.atan2(Y+.5-(wb-r),X+.5-wx);return Math.abs(Math.sin(a*4))<.35?Lr[2]:null});                                // spokes; gaps show the road
+  wheel(cx0+cw-7,7);wheel(cx0+6,5);
+  const lampX=cx0-1,lampY=wb-31;fill2(lampX-1,lampY,lampX+1,lampY+4,()=>true,(X,Y)=>Y===lampY?G[3]:X===lampX?G[5]:G[2]);   // the lamp (flame animated)
+  for(let X=cx0-14;X<cx0-9;X++)P(X,wb-15,Lr[1]);                                                                            // the pole to the horses
+  // a pair of black horses, the far one darker and set back
+  const horse=(hx,y,dark)=>{const B=dark?[O[1],O[2],O[3]]:[O[2],O[3],O[5]];
+    fill2(hx-16,y-24,hx+13,y,(X,Y)=>{
+        if(ell(X,Y,hx,y-13,10,5))return true;                                                                                 // barrel
+        if(inPoly(X,Y,[[hx-6,y-17],[hx-11,y-23],[hx-16,y-22],[hx-17,y-19],[hx-13,y-18],[hx-10,y-15],[hx-5,y-11]]))return true; // neck and head
+        for(const lx of[hx-8,hx-5,hx+5,hx+8])if(X>=lx&&X<lx+2&&Y>y-10&&Y<=y)return true;                                      // legs
+        if(inPoly(X,Y,[[hx+9,y-16],[hx+13,y-12],[hx+12,y-5],[hx+10,y-8]]))return true;                                         // tail
+        return false},
+      (X,Y)=>{const l=(hx-X)*.06+(y-13-Y)*.18;return l>1?B[2]:l>-.5?B[1]:B[0]});
+    for(let i=0;i<5;i++)P(hx-10+i,y-22+i,O[0]);P(hx-14,y-21,dark?O[3]:Mn[1]);                                               // mane, an eye glint
+    for(let X=hx-8;X<hx+6;X++)P(X,y-15,G[2]);
+    for(let X=hx-9;X<hx+9;X++){const top=[...Array(14).keys()].map(k=>y-19+k).find(Y=>ell(X+.5,Y+.5,hx,y-13,10,5));if(top!==undefined)P(X,top-1,Mn[0])}};  // moonlit back                                                                              // harness strap
+  horse(29,wb-2,true);horse(24,wb,false);
+  // dark outline round the coach and horses, with a faint warm rim where the sunset catches their tops
+  for(const k of shape){const X=k%BGW,Y=(k/BGW)|0;for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]]){const q=(Y+dy)*BGW+X+dx;if(X+dx<0||X+dx>=BGW||Y+dy<0||Y+dy>=H||shape.has(q))continue;
+      px.set(q,dy===-1?Ox[3]:'#0a080c')}}
+  for(const[k,v]of px){if(!v)continue;x.fillStyle=v;x.fillRect(k%BGW,(k/BGW)|0,1,1)}
+  c.scx=lampX;c.scy=lampY+10;c.oneFlame=1;   // drawBackdrop's flame sits on the lamp
+  return c}
 backdrop=backdropV2;
 let motes=[],bgT=0,bgA=1;
 drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+=dt;if(bgA<(lowFx?1/8:1/12))return;bgA=0;
@@ -371,7 +437,7 @@ drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+
   const x=bg.getContext('2d'),sx=bgStatic.scx,sy=bgStatic.scy;x.imageSmoothingEnabled=false;x.drawImage(bgStatic,0,0);
   const fl=.85+.15*Math.sin(bgT*11)+.08*Math.sin(bgT*23.7),gr=x.createRadialGradient(sx,sy-12,1,sx,sy-12,40*fl);
   gr.addColorStop(0,'rgba(255,170,80,.35)');gr.addColorStop(1,'rgba(255,120,40,0)');x.globalCompositeOperation='lighter';x.fillStyle=gr;x.fillRect(sx-45,sy-57,90,90);x.globalCompositeOperation='source-over';
-  for(const[i,dx]of[[0,-5],[1,0],[2,5]]){const top=sy-1-(dx?6:9),h=2+((Math.sin(bgT*9+i*2)>0)?1:0),sw=Math.sin(bgT*6+i)>.6?1:0;
+  for(const[i,dx]of(bgStatic.oneFlame?[[1,0]]:[[0,-5],[1,0],[2,5]])){const top=sy-1-(dx?6:9),h=2+((Math.sin(bgT*9+i*2)>0)?1:0),sw=Math.sin(bgT*6+i)>.6?1:0;
     x.fillStyle='#c24a44';x.fillRect(dx+sx+sw,top-h-1,1,h+1);x.fillStyle='#fff2c4';x.fillRect(dx+sx,top-h,1,h)}
   // dust motes drifting in the window light
   const n=lowFx?0:12;while(motes.length<n)motes.push({x:100+Math.random()*56,y:Math.random()*bg.height,v:2+Math.random()*3});
