@@ -196,12 +196,17 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.key+' strikes!');if(!foe.powerAll)power+=reds}
     renderFoe();return}
+  if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
+    let g2=0,r2=0;for(const g of gs){if(g.t===GREEN)g2++;else if(g.t===RED)r2++}
+    if(g2){const h=Math.min(g2*3*mult,foe.hp-foeHp,rageLeft);rageLeft-=h;foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
+    if(r2)hurtMe(r2*foe.hit,'Diamonds burn you',true);
+    renderFoe();return}
   let pts=bonus,reds=0,greens=0,coins=0;const add=Array(TYPES).fill(0);
   for(const g of gs){const t=g.t;if(t>=SP)continue;
     if(t===RED){reds++;if(!isMatch)pts+=GEMS[RED].pts;continue}
     pts+=GEMS[t].pts;if(t===GREEN)greens++;else add[t]+=GEMS[t].pts;if(t===COIN)coins++}
   pts*=Math.max(1,combo)*mult;
-  const healer=false;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
+  const healer=rageHeal;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
   if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
   let ad=0,spill=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x1.5, resisted x0.5)
@@ -217,7 +222,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
-    if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
+    if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
     else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe()}
   }
   if(isMatch&&reds){
@@ -226,7 +231,8 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(!noGauge){for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm)}
   renderGauges();renderFoe();hud();
 }
-function afterTurn(){
+let rageHeal=false,rageLeft=0;  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
+function afterTurn(){rageHeal=false;
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
@@ -363,7 +369,7 @@ function rageTick(dt){
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.dying!==undefined){g.dying+=dt;busy=true;if(g.dying>=.15)grid[r][c]=null}}
   if(rq.i>=rq.list.length&&!busy&&rq.t>rq.list.length*.11+.45){
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(GREEN,c,r);g.grow=0;grid[r][c]=g}
-    rq=null;phase="player";curseNow=false;noGauge=true;state="falling";
+    rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
@@ -550,7 +556,7 @@ function burstCell(gx,gy,t,big,noBucket,blast){
   let tx,ty,bucket=null;
   let bar=null;
   if(!noBucket&&phase!=='enemy'&&ATK.includes(t)){bucket=$('gauges').children[ATK.indexOf(t)];const r=bucket.getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height*.55}
-  else if(!noBucket&&t===GREEN){bar=phase==='enemy'?'foe':'me';const r=$(bar==='me'?'vbMe':'vbFoe').getBoundingClientRect();tx=r.left+r.width/2;ty=Math.min(r.bottom-6,sy+cell*1.2)}  // green dust heals: it flows into that side's HP bar
+  else if(!noBucket&&t===GREEN){bar=phase==='enemy'||rageHeal?'foe':'me';const r=$(bar==='me'?'vbMe':'vbFoe').getBoundingClientRect();tx=r.left+r.width/2;ty=Math.min(r.bottom-6,sy+cell*1.2)}  // green dust heals: it flows into that side's HP bar
   else{tx=sx;ty=br.bottom-6}
   for(let i=0;i<n;i++){const a=-Math.PI*(.15+.7*Math.random()),v=cell*(2+Math.random()*4);
     if(dust.length>=PCAP())break;dust.push({x:sx+(Math.random()-.5)*cell*.4,y:sy+(Math.random()-.5)*cell*.4,vx:Math.cos(a)*v*(Math.random()<.5?-1:1),vy:Math.sin(a)*v,

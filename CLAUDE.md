@@ -178,7 +178,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   the satchel still carries over.
 - On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
 - Rage at one armour piece left: enemy destroys ~30% of gems, refilled with Plus gems;
-  music crossfades to the rage version.
+  music crossfades to the rage version. The cascade that follows is hers (`rageHeal`): its Plus matches heal **her** (green dust
+  flies to her bar), up to `RAGE_HEAL` (10%) of her max HP; its diamonds still burn you; nothing else lands and it starts no
+  multi-strike (Jamil: healing the player from her rage felt unfair to her).
 - **Cleave gem** (shown as "Cleave" since Jamil renamed it; still "force"/`SP` in code) (4+ in a line): tap clears 1 above/below; hold to charge a ring, release in the
   perfect band (fizzles if overshot). Perfect: up to 5 diamonds destroyed, all armour −12–16% (`FORCE_CUT`),
   chain strikes on consecutive turns +2% each up to 5. Gives 8–12 gold, delays the enemy.

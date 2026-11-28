@@ -69,3 +69,5 @@ const HEAL_BELOW=.75,HEAL_CHANCE=.35;
 const SLING_MIN_PULL=.3,SLING_MIN_DOWN=.12;
 // Match pop timing (seconds): pause after the last gem lights, swell before each burst, settle after the last burst.
 const LIGHT_HOLD=.1,SWELL=.14,POST=.22;
+// After her rage tears up the board, the Plus gems she conjures heal the enemy as they cascade, up to this share of max HP
+const RAGE_HEAL=.1;
