@@ -114,7 +114,8 @@ const Rc=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
 function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
   // patchwork leather (Poor Jack): odd-coloured patches sewn over each armour piece with pale thread
-  const patchwork=arm=>{if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
+  const patchwork=arm=>{if(e.noNasal&&arm[1])arm[1]=arm[1].filter(it=>!/^M(98 32|98\.4 33|100\.8 33)h/.test(it.d||''));  // an open helm (August): no nose-guard over his face
+    if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
     const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
     const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
     arm[0].push(...patch(38,103,13,11,P2),...patch(146,101,12,12,P3),sew(34,120,60,126));

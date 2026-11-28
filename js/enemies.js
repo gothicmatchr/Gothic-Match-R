@@ -5,12 +5,16 @@ const FOES=[
   plea:'You broke my wards... Spare me and I\'ll trouble no village again.',spare:'Morwen pulls up her hood and vanishes in a swirl of violet smoke.',kill:'Morwen\'s staff splinters, and the curse on the valley lifts.'},
  {key:'Varro',name:'Varro of Szarronetska',pxFace:1,lackey:1,serrated:1,rest:{rU:-40,rF:-115},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:12,arm:[[3,1,110],[4,5,120],[1,3,130],[5,4,160]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12',
   plea:'Enough! I yield. I only took to the road to feed my crew.',spare:'Varro bows low and slips away into the hills. The road is safe again.',kill:'Varro falls. His crew scatters without a leader.'},
+ {key:'August',name:'August',pxFace:1,flees:1,unbreak:1,noSummon:1,noNasal:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#9a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'short',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1000,hit:4,big:24,cap:14,arm:[[3,5,150],[4,1,999],[1,3,999],[5,4,999]],
+  plea:'',spare:'',kill:''},
  {key:'Jack',name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],dagger:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,stash:1,snatch:1,
   expr:'weary',stubble:1,hp:540,hit:3,big:22,cap:12,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
   style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c',alley:1},eye:'#1a1a10',
   plea:'Please... I\'ve nothing left. Not even a coin to beg with.',spare:'Jack limps away into the alleys, Mutt at his heel, clutching the coin you tossed him.',kill:'Jack falls. Mutt whimpers beside him and will not leave.'},
  {key:'Oren',theme:3,name:'Captain Oren',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','osteel'],hp:600,hit:4,big:28,cap:11,arm:[[1,5,125],[3,4,140],[5,1,150],[4,3,185]],skin:'#cfa88e',hair:'#6a6660',cape:'#14241e',lining:'#2a5a46',gem:'#3ac08a',style:'crop',scar:1,stubble:1,cloth:'#3a3a2a',armour:'#7d8a6a',iris:'#4a5a6a',trim:'#b08a3a',scene:{win:['#1c2234','#56688a','#c8c0b0'],stone:'#24222a'},eye:'#1a1a12',
   plea:'Stand down... I yield. The garrison is yours.',spare:'Oren salutes, gathers his men and marches them home.',kill:'Oren falls, and the garrison gates swing open.'},
+ {key:'August2',name:'August',pxFace:1,flees:1,unbreak:1,noSummon:1,noNasal:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#9a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'short',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
+  plea:'',spare:'',kill:''},
  {key:'Dask',theme:4,name:'Warlord Dask',hp:640,hit:4,big:32,cap:10,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#9a6c54',hair:'#a02a22',cape:'#241a14',lining:'#5a3a22',gem:'#e0a030',fur:'#6a5a4a',style:'mohawk',beard:1,tattoo:1,cloth:'#2a1a14',armour:'#4a4a55',iris:'#7a5a2a',trim:'#a83a2a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
   plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his axe and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'}];
 const ENEMY_LINES={
@@ -25,6 +29,10 @@ const ENEMY_LINES={
   rage:["Enough games. Let this hall drink thee whole!","I shall unmake thee, thread by thread!"],low:["The stars... dim. How unexpected.","No... the prophecy spake not of this."],
   lackey:["Vesper, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Vesper."],
   flinch:["What light is this? Away!"],fall:["Rise, if thou canst. I do so love a second act."]},
+ August:{intro:["Hello, pup. You should not be here.","Draw, then. Let's get this over with, gently."],
+  armour:["Mm. You always did aim for the shoulders.","That one was for show. The rest is not."],hurt:["Better. Again.","You've been practising. Good."],
+  attack:["Go home.","Forgive me.","Stay down, pup."],heal:["Breathe. I've time."],rage:["Don't make me."],low:["...That's enough."],
+  flinch:["Careful."],fall:["Stay down."]},
  Jack:{intro:["Sorry, friend. Truly. But I need thy purse more than thou dost.","Don't make me do this... Please. Just hand it over."],
   armour:["That was me mum's coat, that patch!","Easy! I sewed that meself!"],hurt:["Ow... ow. Fair enough.","I've had worse. Most days, I've had worse."],
   attack:["Nothin' personal!","Sorry! Sorry!"],heal:["Just... a moment. Me leg.","Bread first. Then I'll fight thee proper."],
@@ -68,6 +76,14 @@ Object.assign(ENEMY_LINES.Jack,{prelude:[
   "Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of. Thy purse, friend, and we part as strangers.",
   "That's Mutt. He's all bones and bad temper, same as me. When me temper's up he'll come for thy ankles, and he bites hard.",
   "And mind: if I land three in a row, I've a vial of gutter-water for thee. Foul stuff. It'll eat at thee three turns, and no shield keeps it out."]});
+Object.assign(ENEMY_LINES.August,{prelude:[
+  "Of all the roads in the realm, you take this one. Hello, pup.",
+  "Go home. Tell the Gilt Anchor their cargo sank. It's kinder than the truth.",
+  "And don't make me show you what I've become. I'd rather you remembered me as I was."]});
+ENEMY_LINES.August2={...ENEMY_LINES.August,prelude:[
+  "Still here. Of course you are. You never could leave a door unopened.",
+  "Beyond that gate is the warlord, and beyond him something you can't fight. I can. Let me.",
+  "Don't make me stop you, pup. I've been holding back. You'd notice if I stopped."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[
   "Captain Oren of the garrison. I hold this gate by oath, and I have never yet broken an oath.",
   "When the watch is roused I strike with the whole garrison's weight behind the blow. Watch my power gather, and brace thyself."]});

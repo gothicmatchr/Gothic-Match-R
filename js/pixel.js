@@ -106,7 +106,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cur=Pose.cur;
-  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0].join(',');
+  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0].join(',');
   const anim=falling||tg||this.flash>0;if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
@@ -114,7 +114,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}};
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
   x.drawImage(this.base,OX,OY);
-  const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
+  const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
   for(const p of[2,3,1])piece(p);
   const limb=(U,F,S,E,aU,aF)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
@@ -303,6 +303,32 @@ FACES.Jack={o:[74,29],
       [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18],[9,17],[10,18]].forEach(([x,y])=>P(X(x),y,h(1)));  // brows down: desperate
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,C_('bone',2));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('bone',1))}
     for(let x=11;x<=20;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,x%2?C_('bone',2):C_('bone',1));for(let x=11;x<=20;x++)P(x,35,k(1))}};
+// August, the Envoy's elder brother: sharp and handsome, clean-shaven, high cheekbones, a straight nose, cold grey eyes
+// with a teal glint (whatever he can call on), and a knowing half-smile. ff: annoyed, teeth set; fa: eyes lit teal, still smiling.
+FACES.August={o:[74,29],
+  base(P,S){const k=i=>C_('skin',i);
+    for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));                      // brow shadow
+    for(let y=24;y<=29;y++){P(6,y,k(3));P(25,y,k(2))}for(let x=7;x<=10;x++)P(x,29,k(3));for(let x=21;x<=24;x++)P(x,29,k(2));  // cheekbones
+    for(let y=20;y<=27;y++)P(15,y,k(5));for(let y=21;y<=28;y++)P(17,y,k(3));P(14,28,k(2));P(18,28,k(2));for(let x=15;x<=17;x++)P(x,28,k(3));  // straight nose
+    for(let y=36;y<=44;y++){P(5,y,k(3));P(26,y,k(2))}for(let x=10;x<=21;x++)P(x,45,k(2));         // a clean, firm jaw
+    P(15,38,k(5));P(16,38,k(4))},                                                                 // chin
+  fn(P){const k=i=>C_('skin',i),h=i=>C_('oxblood',i),g=C_('silver',4);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,16],[7,15],[8,15],[9,15],[10,15],[11,15],[12,16]].forEach(([x,y])=>P(X(x),y,h(1)));      // level, dark auburn brows
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));
+      P(X(7),20,k(3));P(X(8),20,C_('bone',2));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,C_('verdigris',3));P(X(12),20,k(3))}  // grey eyes, a teal glint
+    for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,33,k(2));for(let x=13;x<=18;x++)P(x,35,k(3))},  // a half-smile
+  ff(P){const k=i=>C_('skin',i),h=i=>C_('oxblood',i),g=C_('silver',4);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,17]].forEach(([x,y])=>P(X(x),y,h(1)));
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,C_('bone',1));P(X(9),20,g);P(X(10),20,C_('obsidian',0));P(X(11),20,k(2))}
+    for(let x=12;x<=19;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,x%2?C_('bone',2):C_('bone',1));for(let x=12;x<=19;x++)P(x,35,k(1))},
+  fa(P){const k=i=>C_('skin',i),h=i=>C_('oxblood',i),t=i=>C_('verdigris',i);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,16],[7,16],[8,16],[9,16],[10,17],[11,17],[12,17]].forEach(([x,y])=>P(X(x),y,h(1)));
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,t(4));P(X(9),20,t(3));P(X(10),20,t(4));P(X(11),20,t(2))}  // eyes lit teal
+    for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,32,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))}};
+FACES.August2=FACES.August;
 // P(x,y,col) paints a pixel; S(x,y,col) paints only over skin already there (for stubble, freckles, scars on the face)
 const SKIN=new Set([...RAMPS.skin,...RAMPS.pale].map(h=>parseInt(h.slice(1),16)));
 function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;

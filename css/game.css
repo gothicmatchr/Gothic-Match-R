@@ -490,3 +490,7 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 #journal .relic .btn.nope{animation:nudge .3s}
 #sceneBox.fx .line{color:#6b4e1e;font-style:normal;font-weight:bold}
 #sceneBox.fx .who{display:none}
+
+/* August withdraws: he fades back into the dark */
+#foe.leaving .fig{opacity:0;transition:opacity 1.4s ease-in}
+#foe.leaving{transition:none}

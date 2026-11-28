@@ -50,10 +50,10 @@ function buildFoe(e){
   const bg=$('bg');bgStatic=backdrop(e);bg.width=BW;bg.height=BH;drawBackdrop(0);
 }
 const TH=[.75,.5,.25],PIECES=['Shoulders','Helmet','Lower chest','Upper chest'];
-const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0?4:i};
+const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&&i>=1)?4:i};  // August: only his pauldrons can come off; past them his armour is unyielding
 function chips(){const p=piece(),a=foe.arm[p];
   $('segs').innerHTML=armDur.map((d,i)=>'<i class="'+(i===p?'cur':'')+'"><b style="width:'+(d/foe.arm[i][2]*100)+'%"></b></i>').join('');
-  $('chips').innerHTML=a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
+  $('chips').innerHTML=foe.unbreak&&p>=4&&armDur.some(d=>d>0)?'Unyielding armour':a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
 let qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
@@ -75,10 +75,10 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
     fctx.restore()}}
 function renderFoe(){
-  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.lackey||foe.familiar||foe.mutt?'Summon':'Power';
+  $('foeName').textContent=foe.name+(rage?' · RAGE':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt?'Summon':'Power';
   {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
-  power=Math.min(power,capOf());$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
+  power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>(foe.every||EVERY));
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
@@ -239,6 +239,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
 }
 let rageHeal=false,rageLeft=0,snatchT=-1e9;const snatched=new Set();  // snatched: green cells whose heal Jack took  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
 function afterTurn(){rageHeal=false;
+  if(foe.flees&&foeHp<foe.hp*DANGER)return driveOff();  // August withdraws rather than fall
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
@@ -259,7 +260,7 @@ function afterTurn(){rageHeal=false;
       if(r.delay){delayQ+=r.delay;}
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
-  if(phase==='enemy'&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();return enemyMove()}}
@@ -418,6 +419,11 @@ function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicma
 const MUS_VIGIL=7,MUS_PEDLAR=8,MUS_VICTORY=9,MUS_DEFEAT=10;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
 let winTalked=false;
+// August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
+function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
+  const leave=()=>{state='over';$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
+    overlay(`<h3>August withdraws</h3><p>He sheathes his blade and steps back into the dark, untouched where it counts.</p><p class="q">“Go home, pup.”</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
+  if(S&&!/noprelude/.test(location.search)){state='scene';Music.setTrack(MUS_VIGIL);Story.play(S.lines,'August',leave,{key:foe.key,h:S.h,t:S.t})}else leave()}
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
   Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro'},{key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
 function win(){
@@ -732,7 +738,7 @@ function burstAt(r0,c0,rad,ok,perfect){
     if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave!':'Cleave!')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();
     if(perfect){reds.forEach(k=>pixels(k%N+.5,Math.floor(k/N)+.5,COLORS[RED],10,.8));
       chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+2*(chainN-1);
-      let tot=0;const broke=[];armDur.forEach((d,i)=>{if(d<=0)return;Scars.armour(i,false);const hit=Math.round(foe.arm[i][2]*pct/100);armDur[i]=Math.max(0,d-hit);tot+=Math.min(d,hit);if(armDur[i]<=0)broke.push(PIECES[i])});
+      let tot=0;const broke=[];armDur.forEach((d,i)=>{if(d<=0||(foe.unbreak&&i>=1))return;Scars.armour(i,false);const hit=Math.round(foe.arm[i][2]*pct/100);armDur[i]=Math.max(0,d-hit);tot+=Math.min(d,hit);if(armDur[i]<=0)broke.push(PIECES[i])});
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // MAX CHAIN: the current armour piece is torn clean off, a gold jackpot, and a free turn
         const p=piece();if(p<4){armDur[p]=0;Scars.armour(p,true);if(!broke.includes(PIECES[p]))broke.push(PIECES[p]);say('armour',true)}
         freeMove=true;addMoney(MAXCHAIN_GOLD);flyIcon(cv,$('money').parentNode,icons[COIN],8,hud);
@@ -932,8 +938,12 @@ function targets(){
 let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
-  idleTaunt(now);Crow.tick(dt);Mutt.tick(dt);Vial.tick(dt);
-  {const tr=!!foe&&(foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over'||state==='scene'&&foeHp<=0);  // beaten foes pant through their scene
+  idleTaunt(now);Crow.tick(dt);
+  if(foe&&foe.noSummon&&state!=='over'&&!Story.on){const k=power/capOf();frame.au=(frame.au||0)+dt;
+    if(k>.2&&!lowFx&&frame.au>.35-.2*k){frame.au=0;const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect();
+      if(r&&fxp.length<PCAP())fxp.push({x:r.left+r.width*(.25+.5*Math.random()),y:r.top+r.height*(.45+.4*Math.random()),vx:(Math.random()-.5)*8,vy:-14-20*k,life:.9+.6*k,s:2+Math.round(2*k),col:Math.random()<.5?'rgba(58,192,176,.7)':'rgba(154,114,196,.6)',puff:1})}
+    if(k>.5&&Math.random()<dt*.4*k){const fo=$('foe');fo.classList.add('glint');clearTimeout(frame.gt);frame.gt=setTimeout(()=>fo.classList.remove('glint'),450)}}Mutt.tick(dt);Vial.tick(dt);
+  {const tr=!!foe&&!foe.flees&&(foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over'||state==='scene'&&foeHp<=0);  // beaten foes pant through their scene
    if(tr!==frame.tr){frame.tr=tr;Pose.setTired(tr);$('foe').classList.toggle('tired',tr)}
     if(tr){const b=Pose.breath();if(b<-.6&&frame.bp>=-.6)breathPuff();frame.bp=b}}{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
   const holdGems=state==='intro'||state==='introDrop';

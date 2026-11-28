@@ -36,6 +36,20 @@ const STORY={
       {s:'npc',t:"There's a town down the coast. Brackmoor. Fishermen, smugglers, nobody friendly."},
       {ask:[{l:"I'll start in the alleys.",fx:{routeText:'You head for the alleys of Brackmoor.'},then:[{s:'npc',t:"Wise. Somebody in the alleys always knows something. Mind your purse."}]},
             {l:"I'll go straight to the garrison.",fx:{route:['Oren','Jack'],routeText:'You march straight up the hill to the garrison. The alleys can wait.'},then:[{s:'npc',t:"Bold! Foolish, but bold. The Captain there doesn't like visitors."}]}]}]},
+    August:{h:'August',t:"On the road into Brackmoor my brother August barred the way. He would not say what brought him to this coast, only that it was his to deal with and that I should go home. Only his pauldrons gave; the rest of his armour would not. When I pressed him he simply withdrew, and something waited behind his eyes.",lines:[
+      {s:'npc',t:"Enough. You've grown, pup. I'll give you that."},
+      {ask:[{l:"What are you doing here, August?",fx:{gold:30},then:[{s:'npc',t:"My own business. Business you would not thank me for explaining."},{s:'npc',t:"Here. For the coach home."}]},
+            {l:"Come home with me.",fx:{next:'ward'},then:[{s:'npc',t:"Home? There is nothing there for either of us now."},{s:'npc',t:"Keep your guard up, at least. The alleys bite."}]}]},
+      {s:'npc',t:"This coast is mine to deal with. Go home, before something worse than me finds you."},
+      {ask:[{l:"I'm not leaving.",fx:{next:'foeSummon'},then:[{s:'npc',t:"Then I'll make sure they know you're coming. Perhaps fear will do what I can't."}]},
+            {l:"...Fine. I'll go.",fx:{item:'draught'},then:[{s:'npc',t:"You always were a poor liar. Take this, then. For the road you won't take."}]}]}]},
+    August2:{h:'August, again',t:"At the warlord's gate August stood in my way a second time, stronger, and still holding something back. He spoke of a price he had paid for what answers his call. He would not stop me, he said, but he would not help me either. Not yet.",lines:[
+      {s:'npc',t:"...You're stronger than I let myself believe."},
+      {ask:[{l:"What are you calling on, August?",fx:{next:'foeHurt'},then:[{s:'npc',t:"Something that answered when I called. It asks a price. I've paid it."},{s:'npc',t:"I've softened the warlord for you. Don't thank me."}]},
+            {l:"Help me end this.",fx:{gold:60},then:[{s:'npc',t:"Not yet. But take this. That pedlar's prices are robbery."}]}]},
+      {s:'npc',t:"Go on, then. Face the warlord. If you live, we'll talk about the Tide-Mother. Properly."},
+      {ask:[{l:"Brother...",fx:{next:'ward'},then:[{s:'npc',t:"Don't. Not here. Shield up, pup. Always."}]},
+            {l:"I'll come for you after.",fx:{next:'foeQuick'},then:[{s:'npc',t:"I'll be waiting. So, now, will Dask. Voices carry, in a place like this."}]}]}]},
     Jack:{h:'Poor Jack',t:"In the back alleys of Brackmoor a lame cutthroat called Poor Jack and his dog Mutt tried to rob me. The docks are dead, he said: ships come in and their crews don't come out, and men in grey take crates and anyone walking alone.",lines:[
       {s:'npc',t:"Don't... don't hurt Mutt. He's done nothin'."},
       {ask:[{l:"Why rob me?",fx:{gold:20},then:[{s:'npc',t:"Why? Look at me. Look at this place. Nobody works the docks no more. The ships come in, and the crews... don't come out."},{s:'npc',t:"Here. Have it back. I'm no good at this anyway."}]},
