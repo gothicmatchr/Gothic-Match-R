@@ -199,7 +199,7 @@ function hurtMe(d,label,backlash){
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(isMatch&&!onArmour)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
-    if(greens){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
+    if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.key+' strikes!');if(!foe.powerAll)power+=reds}
     renderFoe();return}
@@ -277,7 +277,7 @@ function afterTurn(){rageHeal=false;
 }
 function enemyMove(){wardAtTurn=ward;crossDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
-  turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
+  turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
     if(state!=='enemy')return;
     const m=bestEnemyMove();phase='enemy';
@@ -386,11 +386,11 @@ function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,Math.rou
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
 // Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
 // sight, a cloud of grime puffs up, and the piece is strapped back on at full strength.
-let stashUsed=false;
+let stashUsed=false,foeHealed=false;
 function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   pop('<span style="color:#c8a070">'+foe.key+' digs out a hidden breastplate!</span>','foe');Sfx.clunk(true);
   const f=$('foe'),fr=f.getBoundingClientRect();burstFx(fr.left+fr.width*.2,fr.bottom-10,['#6e4a30','#4a3020','#a89880','#2a1a12'],lowFx?14:30,cell*5);
-  setTimeout(()=>{if(state!=='spell')return;const p=3;armDur[p]=foe.arm[p][2];lastDur[p]=armDur[p];renderFoe();Sfx.anvil();shake();buzz([40,30,80]);
+  setTimeout(()=>{if(state!=='spell')return;const p=3;armDur[p]=Math.round(foe.arm[p][2]*STASH_ARM);lastDur[p]=armDur[p];renderFoe();Sfx.anvil();shake();buzz([40,30,80]);
     const el=f.querySelector('.arm[data-p="'+p+'"]');if(el)flash(el,'struck');rings.push({x:fr.left+fr.width/2,y:fr.top+fr.height*.6,t:0});
     burstFx(fr.left+fr.width/2,fr.top+fr.height*.6,['#c4945e','#9a6a44','#e8d08a'],lowFx?10:22,cell*4);
     setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)},900)}
