@@ -409,8 +409,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ring rows clipped to each plate, `clip` on raster items), a shamshir (`shamshir`). Summon: an **arrow barrage**
   (`volley`, `runVolley`): `VOLLEY_N` arrows smash gems, then `volleyDmg` (20) to your HP; a ward blocks it.
 - **Twelve** (Jamil): the number runs through the story, after the twelve disciples. Twelve fights in a journey; Heaven
-  sent twelve lieutenants (the Envoy and August among them; August says "count how many are left"); the cult sings in
-  twelves (twelve voices, nights, gifts; Morwen); twelve cargoes lost (Vane). The Mother rises and **the final fight with
+  sent twelve lieutenants (the Envoy and August among them; August says "count how many are left"; Aisling repeats it);
+  Dask names the date. (Vane's and Morwen's twelves were removed, Jamil.) The Mother rises and **the final fight with
   August falls on 12 August 18xx**. The Journal is dated (`journalDate`): the briefing 31st July, then one fight a day
   (fight N on N August), the year always "18xx".
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
