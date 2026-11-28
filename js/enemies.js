@@ -150,7 +150,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
   taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every city thou'st burned. Worth it?","I can wait. I've waited centuries for thee."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Oh, thou art beautiful when thou art angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
-  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, singer to the Mother.",
+  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the face of the Mother's faithful.",
     "Thou hast walked a long way through blood that isn't thine, angel. For a Church that burns heretics and calls it mercy. For a Heaven that never once asked thee what thou wanted.",
     "Sit with me. Let me tell thee what the world looks like from down here. Then, if thou still wishest, we'll fight."]};
 // August's finale: he talks to the person holding the phone. {hour}/{mins} are filled from the phone's own clock (nothing leaves it).
@@ -162,6 +162,6 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   taunt:["{hour}, and still you hold the envoy up for me.","{mins} minutes you've given me tonight. I'm flattered.","Put it down. Go to sleep. I'll still be here."],
   low:["We could both be free. Doesn't that tempt you, even a little?","Heaven never asked you either, pup."],
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth.",
-    "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave them the glass. I gave them everything.",
+    "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
     "And you. Yes, you, holding the envoy up to the light at {hour}. Don't you want to see what happens when no one is holding the strings?"]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};

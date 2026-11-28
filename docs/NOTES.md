@@ -438,6 +438,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (`revive`, `augustRises`: back to `RISE_HP` of his HP; "I've died before. It didn't take."). Ending scene is a first
   draft: the glass broken, the Cardinal safe, the status quo kept. **Risen form** (Jamil: biblical angel vibes, still a man):
   three pairs of pale feathered wings and a gold halo ring set with watching eyes behind him (`angelArt` in pixel.js).
+- **The plan, settled** (Jamil): **Aisling** holds the relic and is the face who leads the cult; she has never told
+  anyone why: an angel, August, asked her to. On **Sunday 12 August** she means to walk into the cathedral during mass
+  and release the relic (the hell's lieutenant she summons; the Cardinal dies). **No Cardinal's barge**: he isn't coming
+  to a backwater village (Oren, Dask, Isolde and August's lines were rewritten to match).
 - **Jamil's script edits** (Google Doc "Gothic Match R: Script", edited through August's second meeting, applied):
   the cargoes are bolts of cloth and machinery; the cult's mark is a **burn** under the sleeve; Oren's ship is the
   *Eleanor* and he has a lass to get home to; the **Tide-Mother is a servant of the pit**, not the lieutenant: she means
