@@ -324,7 +324,7 @@ function enemyTick(dt){
 // Varro's lackey, Andressa: targets a special gem (bursting a radius-2 area around it); with none on the board she shoots a bottom-row gem.
 const LACKEY={name:'Andressa',radius:2,
   special:["Pretty bauble. Mine now.","That glitter won't save thee!","Shatter, trinket!"],
-  none:["No baubles to break? The floor will do, then.","Nothing worth an arrow... this one, then."]};
+  none:["No baubles to break? This'll do, then.","Nothing worth, but mine arrow is notched."]};
 /* ---------- Morwen's eldritch blast ----------
    When one of her moves reaches a Third strike, the screen darkens and she screams the spell: a bolt of violet wisps
    streams into your HP bar, every Plus (health) gem on the board withers away, and you lose a third of your base HP
