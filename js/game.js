@@ -544,7 +544,7 @@ $('over').addEventListener('click',e=>{
 let satchel=[];try{satchel=JSON.parse(localStorage.getItem('gothicmatchr-satchel')||'[]').filter(k=>ITEMS[k]).slice(0,SATCHEL)}catch(e){}
 const itemIcons={};for(const k in ITEMS)itemIcons[k]=itemArt(k).toDataURL();
 // a new journey: nothing carries over (a page load, a game over, or after Dask)
-function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
+function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}
 function renderSatchel(){const el=$('satchel');let h='';
   for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty"></span>'}
