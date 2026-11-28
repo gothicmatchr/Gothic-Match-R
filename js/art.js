@@ -114,7 +114,12 @@ const Rc=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
 function layers(e){
   const A=e.armour,K=mix(A,'#000000',.7),Ad='rgba(0,0,0,.24)',Al='rgba(255,255,255,.38)',Tr=e.trim,H=e.hair;
   // patchwork leather (Poor Jack): odd-coloured patches sewn over each armour piece with pale thread
-  const patchwork=arm=>{if(e.noNasal&&arm[1])arm[1]=arm[1].filter(it=>!/^M(98 32|98\.4 33|100\.8 33)h/.test(it.d||''));  // an open helm (August): no nose-guard over his face
+  const patchwork=arm=>{
+    if(e.noHelm&&arm[1]){const Gd=mix(A,'#000000',.35);  // never a helm (August, Jamil): piece 1 is a steel gorget at the throat instead
+      arm[1]=[{d:'M82 78Q100 88 118 78L124 97Q100 106 76 97Z',f:A},{d:'M100 86Q112 85 118 78L124 97Q112 103 100 104Z',f:Gd},{d:'M80 87Q100 96 120 87',s:K,w:1.2},
+        {d:'M82 78Q100 88 118 78',s:Tr,w:1.6},{d:'M84 82Q92 86 98 87',s:Al,w:1.2},{d:'M76 97Q100 106 124 97',s:Tr,w:1.4},{d:C(100,96,1.8),f:Tr},{d:C(100,96,1.1),f:e.gem}]}
+    if(e.circlet&&arm[1])arm[1]=[{d:'M82 41Q100 34 118 41L118 44.5Q100 37.5 82 44.5Z',f:A},{d:'M82 41Q100 34 118 41',s:Al,w:.9},{d:'M82 44.5Q100 37.5 118 44.5',s:K,w:.8},  // just a metal headband (Aisling, Jamil)
+      {d:'M97.5 36.5L100 33L102.5 36.5L100 40Z',f:Tr},{d:C(100,36.6,1.1),f:e.gem}];if(e.noNasal&&arm[1])arm[1]=arm[1].filter(it=>!/^M(98 32|98\.4 33|100\.8 33)h/.test(it.d||''));  // an open helm (August): no nose-guard over his face
     if(e.hood&&arm[1]){const H0=e.cape,HD0=mix(H0,'#000000',.4),HL0=mix(H0,'#8fa6c8',.35);  // a cloth hood instead of a helm (August)
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
         {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1}]}
