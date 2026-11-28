@@ -12,7 +12,8 @@ const Crow=(()=>{
   // polygon / ellipse helpers on a small pixel grid
   const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
   const inEll=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
-  function frame(pose){if(cache[pose])return cache[pose];
+  let red=false;  // Morwen in her danger state: Vesper's eyes burn red
+  function frame(pose){const ck=pose+(red?'_r':'');if(cache[ck])return cache[ck];
     const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
     const P1=(X,Y,col)=>{if(X<0||Y<0||X>=W||Y>=H)return;px[Y*W+X]=col};
     const P=(x,y,col)=>{for(let Y=Math.floor(y*K);Y<Math.ceil((y+1)*K);Y++)for(let X=Math.floor(x*K);X<Math.ceil((x+1)*K);X++)P1(X,Y,col)};  // one design pixel
@@ -39,7 +40,7 @@ const Crow=(()=>{
     P(hx,hy-1,BEAK[2]);P(hx-1,hy-1,BEAK[2]);P(hx-1,hy,BEAK[1]);P(hx-2,hy,BEAK[1]);P(hx,hy,BEAK[1]);P(hx-3,hy,BEAK[0]);
     if(pose==='caw'){P(hx-1,hy+1,BEAK[0]);P(hx-2,hy+1,BEAK[0]);P(hx,hy+1,BEAK[1])}
     const ex=Math.round(head[0])-1,ey=Math.round(head[1])-1;
-    const EX=Math.floor(ex*K),EY=Math.floor(ey*K);if(pose==='blink'){P1(EX,EY+1,O[0]);P1(EX+1,EY+1,O[0])}else{P1(EX,EY,'#f4e8ff');P1(EX+1,EY,EYE);P1(EX,EY+1,EYE);P1(EX+1,EY+1,O[0])}
+    const EX=Math.floor(ex*K),EY=Math.floor(ey*K);if(pose==='blink'){P1(EX,EY+1,O[0]);P1(EX+1,EY+1,O[0])}else{const ec=red?'#e0403a':EYE;P1(EX,EY,red?'#ffd0b0':'#f4e8ff');P1(EX+1,EY,ec);P1(EX,EY+1,ec);P1(EX+1,EY+1,O[0])}
     P(Math.round(head[0])+1,Math.round(head[1])-head[2]+1,M[2]);   // sheen on the crown
     // write pixels, then a dark outline and a moonlit rim on the right
     const on=k=>px[k]!==undefined;
@@ -47,7 +48,7 @@ const Crow=(()=>{
     for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const k=Y*W+X;if(on(k))continue;
       const nb=(X>0&&on(k-1))||(X<W-1&&on(k+1))||(Y>0&&on(k-W))||(Y<H-1&&on(k+W));
       if(nb){const rim=X>0&&on(k-1)&&!(X<W-1&&on(k+1));const v=parseInt((rim?M[3]:INK).slice(1),16),i=k*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=rim?200:255}}
-    x.putImageData(id,0,0);return cache[pose]=c}
+    x.putImageData(id,0,0);return cache[ck]=c}
 
   let el=null,mode='hidden',pose='perch',t=0,poseT=0,flT=0,idleT=2,path=null,pos=null,scale=2,cb=null;
   function ensure(){if(el)return;el=document.createElement('canvas');el.id='crow';el.width=W;el.height=H;el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
@@ -57,12 +58,12 @@ const Crow=(()=>{
   function place(x,y){if(!el)return;const s=scale,X=Math.round((x-FEET[0]*s)/s)*s,Y=Math.round((y-FEET[1]*s)/s)*s;  // whole art-pixel steps
     el.style.width=W*s+'px';el.style.height=H*s+'px';el.style.transform=`translate(${X}px,${Y}px)`;el.style.left='0';el.style.top='0'}
   let flip=false;  // facing right (flying home): a mirrored copy drawn on the canvas, never a CSS flip
-  function draw(p){const key=p+(flip?'_m':'');pose=p;if(!el||el._p===key)return;el._p=key;const x=el.getContext('2d');x.clearRect(0,0,W,H);
+  function draw(p){const key=p+(flip?'_m':'')+(red?'_r':'');pose=p;if(!el||el._p===key)return;el._p=key;const x=el.getContext('2d');x.clearRect(0,0,W,H);
     if(flip){x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(frame(p),0,0);x.restore()}else x.drawImage(frame(p),0,0)}
   const active=()=>typeof foe!=='undefined'&&foe&&foe.familiar;
   function tick(dt){
     if(!active()){if(el)el.style.display='none';mode='hidden';return}
-    ensure();el.style.display='';t+=dt;
+    ensure();el.style.display='';t+=dt;red=foeHp>0&&foeHp<foe.hp*DANGER;
     const down=document.getElementById('foe').classList.contains('down');
     if(down&&mode!=='gone'&&mode!=='fly'){mode='gone';const s=shoulder()||[innerWidth/2,0];path={from:s,to:[s[0]-60,-80],ctl:[s[0]-20,s[1]-120],t:0,dur:1.1,after:null}}
     if(!down&&mode==='gone')mode='perch';

@@ -349,7 +349,7 @@ function runFamiliar(){state='lackey';say('lackey',true);Sfx.caw();
   pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
   Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s talons find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
-      const d=Math.max(0,Math.min(foe.steal,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);
+      const d=Math.max(0,Math.min(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1)),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;  // her danger state: Vesper takes morerenderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
       const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?8:16;
       for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120})},

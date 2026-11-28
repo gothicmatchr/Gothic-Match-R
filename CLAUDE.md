@@ -267,7 +267,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Morwen is struck, from `flinch()`), flies down to your HP bar (`Crow.swoop` from `runFamiliar`), rakes it, steals `steal`
   HP (14) as violet wisps and flies back to her shoulder, healing Morwen by the same amount. Drawn on a 24×20 design grid
   scaled ×1.5 into 36×30 art px (about head-sized), on a fixed canvas `#crow` that tracks her shoulder in whole art-pixel
-  steps; mirrored frames are drawn on the canvas (no CSS flips). `Sfx.caw` (synth_sfx.py `kraa`). The cat (`catArt`) is unused. The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen
+  steps; mirrored frames are drawn on the canvas (no CSS flips). `Sfx.caw` (synth_sfx.py `kraa`). The cat (`catArt`) is unused. In Morwen's danger state Vesper's eyes burn red and she steals
+  `DANGER_STEAL` (1.5×) her usual HP (21 instead of 14; still within `TURN_CAP`). The ward blocks it; it counts toward `TURN_CAP`. 14 was chosen
   from balance runs (8 battles each): her fights match Varro's pace (~21 vs 19.5 turns, lowest HP ~39 vs 35);
   higher values mostly lengthened fights. ~4–5 summons per battle.
 - Varro of Szarronetska: Summon bar charges from every gem he matches (and your diamond
