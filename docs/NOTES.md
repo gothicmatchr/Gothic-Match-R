@@ -369,6 +369,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   sense something wrong (`dread`/`low` lines), Morwen senses August is not a man (a chain that runs *up*), and later the
   occultists work out who the Envoy is, are petrified (they see death) and fight for their lives (Dask begs). Finally
   **August is the final boss**: his aim is to break free of heaven and gain free will. The Envoy wants the status quo.
+  **August is behind the cult** (Jamil): he gave them the real relic (why this attempt, unlike the Church-foiled
+  ones, is "the real deal"); killing the Cardinal and toppling the Church breaks heaven's hold and frees him. His
+  August2 line about "someone means to kill the Cardinal" is misdirection. Can cheat death once too: a twist in the
+  final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2
