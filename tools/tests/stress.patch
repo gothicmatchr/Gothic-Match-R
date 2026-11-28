@@ -1,6 +1,6 @@
 --- game.bak.js
 +++ gs_stress/js/game.js
-@@ -262,7 +262,7 @@
+@@ -266,7 +266,7 @@
      const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
      let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);state='falling'}
  }
@@ -9,7 +9,7 @@
  
    turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
    setTimeout(()=>{
-@@ -322,7 +322,7 @@
+@@ -326,7 +326,7 @@
            const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
          boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
  function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
@@ -18,7 +18,7 @@
    state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
    L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
    pop('<span style="color:#c8a070">Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer</small>','foe');
-@@ -1082,3 +1082,15 @@
+@@ -1086,3 +1086,15 @@
      const hl=Math.min(Math.round(roundMax*.2),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
      renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
  const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();battle();requestAnimationFrame(frame);

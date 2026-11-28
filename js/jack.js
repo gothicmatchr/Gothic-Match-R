@@ -7,15 +7,17 @@ const JackArt=(()=>{
   const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
   const inEll=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
   // draw a W x H sprite from a painter fn(P1,fill) and outline it; returns a canvas
-  function sprite(W,H,paint){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
-    const P=(X,Y,col)=>{if(X<0||Y<0||X>=W||Y>=H)return;px[Y*W+X]=col};
-    const fill=(test,shade)=>{for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++)if(test(X+.5,Y+.5)){const v=shade(X,Y);if(v)P(X,Y,v)}};
+  // K: design-grid scale (Mutt is drawn on his 34x24 design grid at x1.5 so he is bigger but keeps Jack's pixel size)
+  function sprite(DW,DH,paint,K=1){const W=Math.round(DW*K),H=Math.round(DH*K),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
+    const P1=(X,Y,col)=>{if(X<0||Y<0||X>=W||Y>=H)return;px[Y*W+X]=col};
+    const P=(X,Y,col)=>{for(let y=Math.floor(Y*K);y<Math.ceil((Y+1)*K);y++)for(let x2=Math.floor(X*K);x2<Math.ceil((X+1)*K);x2++)P1(x2,y,col)};
+    const fill=(test,shade)=>{for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const u=(X+.5)/K,v=(Y+.5)/K;if(test(u,v)){const col=shade(Math.floor(u),Math.floor(v));if(col)P1(X,Y,col)}}};
     paint(P,fill);const on=k=>px[k]!==undefined;
     for(const k in px){const v=parseInt(px[k].slice(1),16),i=k*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255}
     for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const k=Y*W+X;if(on(k))continue;if((X>0&&on(k-1))||(X<W-1&&on(k+1))||(Y>0&&on(k-W))||(Y<H-1&&on(k+W))){const i=k*4;d[i]=5;d[i+1]=4;d[i+2]=7;d[i+3]=255}}
     x.putImageData(id,0,0);return c}
   // Mutt: a scruffy, rib-thin mongrel facing left. Poses: stand, run1, run2, leap, bite
-  const dogCache={};
+  const dogCache={},MK=1.5;
   function dog(pose){if(dogCache[pose])return dogCache[pose];
     const air=pose==='leap'||pose==='bite',oy=air?-3:0;
     return dogCache[pose]=sprite(34,24,(P,fill)=>{
@@ -38,7 +40,7 @@ const JackArt=(()=>{
       P(7,6+oy,'#f4e8c8');P(6,6+oy,O[0]);                                                                        // eye
       fill((X,Y)=>inPoly(X,Y,[[8,4+oy],[10,0+oy],[11,4+oy]]),()=>L[2]);                                           // the ear that stands
       fill((X,Y)=>inPoly(X,Y,[[9,4+oy],[13,5+oy],[12,8+oy]]),()=>L[1]);                                           // the ear that flops
-    })}
+    },MK)}
   // the vial of gutter-water: cork, glass neck, a bulb of murky green-brown liquid
   const vialCache={};
   function vial(flip){const k=flip?1:0;if(vialCache[k])return vialCache[k];
@@ -51,7 +53,7 @@ const JackArt=(()=>{
 })();
 
 const Mutt=(()=>{
-  const W=34,H=24,FEET=[16,22];let el=null,path=null,scale=2,flip=false,t=0,mode='off',cb=null;
+  const W=51,H=36,FEET=[24,33];let el=null,path=null,scale=2,flip=false,t=0,mode='off',cb=null;  // 34x24 design grid at x1.5
   function ensure(){if(el)return;el=document.createElement('canvas');el.id='mutt';el.width=W;el.height=H;el.setAttribute('aria-hidden','true');el.style.display='none';document.body.appendChild(el)}
   function sc(){const f=document.querySelector('#foe .fig');const r=f&&f.getBoundingClientRect();scale=r&&r.width?r.width/180:2}
   function place(x,y){const s=scale,X=Math.round((x-FEET[0]*s)/s)*s,Y=Math.round((y-FEET[1]*s)/s)*s;el.style.width=W*s+'px';el.style.height=H*s+'px';el.style.transform=`translate(${X}px,${Y}px)`}

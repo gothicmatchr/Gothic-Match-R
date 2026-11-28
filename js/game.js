@@ -223,6 +223,10 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
+    else if(foe.snatch&&isMatch&&foeHp<foe.hp&&performance.now()-snatchT>SNATCH_GAP*1000&&Math.random()<SNATCH_CHANCE){  // Poor Jack grabs your heal
+      snatchT=performance.now();const h=Math.min(Math.round(greens*2*mult),foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;
+      for(const g of gs)if(g.t===GREEN)snatched.add(Math.round(g.y)*N+Math.round(g.x));  // their dust flies to his bar
+      sayText(foe.lines.snatch[0]);Sfx.play('gold',.8);pop('<span style="color:#5fdc7a">'+foe.key+' snatches your heal +'+h+'</span>','foe')}
     else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe()}
   }
   if(isMatch&&reds){
@@ -231,7 +235,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(!noGauge){for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm)}
   renderGauges();renderFoe();hud();
 }
-let rageHeal=false,rageLeft=0;  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
+let rageHeal=false,rageLeft=0,snatchT=-1e9;const snatched=new Set();  // snatched: green cells whose heal Jack took  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
 function afterTurn(){rageHeal=false;
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
@@ -534,7 +538,7 @@ function battle(opt){
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[fi].lines&&FOES[fi].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   foe=FOES[fi];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;stashUsed=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;stashUsed=false;snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   if(pre){Music.setTrack(MUS_VIGIL);prelude()}
@@ -591,7 +595,7 @@ function burstCell(gx,gy,t,big,noBucket,blast){
   let tx,ty,bucket=null;
   let bar=null;
   if(!noBucket&&phase!=='enemy'&&ATK.includes(t)){bucket=$('gauges').children[ATK.indexOf(t)];const r=bucket.getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height*.55}
-  else if(!noBucket&&t===GREEN){bar=phase==='enemy'||rageHeal?'foe':'me';const r=$(bar==='me'?'vbMe':'vbFoe').getBoundingClientRect();tx=r.left+r.width/2;ty=Math.min(r.bottom-6,sy+cell*1.2)}  // green dust heals: it flows into that side's HP bar
+  else if(!noBucket&&t===GREEN){const sk=Math.round(gy)*N+Math.round(gx);bar=phase==='enemy'||rageHeal||snatched.has(sk)?'foe':'me';snatched.delete(sk);const r=$(bar==='me'?'vbMe':'vbFoe').getBoundingClientRect();tx=r.left+r.width/2;ty=Math.min(r.bottom-6,sy+cell*1.2)}  // green dust heals: it flows into that side's HP bar
   else{tx=sx;ty=br.bottom-6}
   for(let i=0;i<n;i++){const a=-Math.PI*(.15+.7*Math.random()),v=cell*(2+Math.random()*4);
     if(dust.length>=PCAP())break;dust.push({x:sx+(Math.random()-.5)*cell*.4,y:sy+(Math.random()-.5)*cell*.4,vx:Math.cos(a)*v*(Math.random()<.5?-1:1),vy:Math.sin(a)*v,

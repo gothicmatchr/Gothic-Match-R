@@ -281,7 +281,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   at full strength. Backdrop: a **back alley at night** (`scene.alley`, `alleyV2()` in pixel.js): brick walls converging
   on a far wall with a dark arch, a slit of starry sky, a washing line of patched rags, a candlelit shuttered window, crates
   and a barrel by the left wall, an iron lantern on a bracket (animated flame), wet cobbles and a puddle catching the lamp.
-  Summon **Mutt** (`mutt:1`, `runMutt`, `Mutt.run`): a scrawny stray runs in along the stage floor, leaps at your HP bar and
+  **Snatches heals** (`snatch:1`): when your Plus match would heal you, `SNATCH_CHANCE` (30%, at most once per `SNATCH_GAP`
+  6 s) Jack takes it for himself ("I'll be taking that, kind ser"); the green dust flies to his bar (`snatched` cells).
+  Summon **Mutt** (`mutt:1`, `runMutt`, `Mutt.run`; drawn on a 34×24 design grid at ×1.5, like the crow): a scrawny stray runs in along the stage floor, leaps at your HP bar and
   bites for `bite` (16); a ward blocks it; counts toward `TURN_CAP`; Jack gains nothing. **Vial** (`vial:1`): on his
   Third strike (`vialQ`, `throwVial`, `Vial.toss`) he throws a vial of gutter-water that tumbles to your HP bar and shatters
   (glass + murky splash); you are **poisoned** for `POISON_TURNS` (3) of your turns and **no ward stops it** (Jamil). Poison
