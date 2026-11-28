@@ -367,6 +367,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2
   says it matters more than the cargo, Dask the full plan.
+- **Soundly beaten** (Jamil): only a full armour strip unlocks the full after-win scene (fear lines, secrets, recruits,
+  reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
+  grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
 - **The Envoy is frighteningly strong**: foes say `dread` lines when you land a big blow (≥ max(40, 8% HP), twice a fight,
   `strikeFx`) and `low` lines hint at it. Beaten foes react by personality: Varro flees, Jack and Oren join, Morwen and
   Dask want to know how. August knows what the Envoy is (low-key: neither of them is ordinary, "the night of the fire").

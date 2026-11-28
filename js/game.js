@@ -474,10 +474,10 @@ function driveOff(){if(state==='over'||state==='scene')return;$('speech').classL
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
   Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro'},{key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
 function win(){
-  if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key];
-    if(Prog.beat(foe.key)&&m&&!Prog.p.owned.includes(m))extra.push({fx:{relic:m}});
+  if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits and the relic
+    Prog.beat(foe.key);if(sound&&m&&!Prog.p.owned.includes(m))extra.push({fx:{relic:m}});
     if(foe.key==='Dask')Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
-    const S=STORY.after[foe.key];
+    const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
       Stat.act('sys','after-battle scene');Music.setTrack(MUS_VIGIL);Story.play([...S.lines,...extra],foe.name,()=>win(),{key:foe.key,h:S.h,t:S.t});return}
     for(const e of extra)Prog.apply(e.fx)}
