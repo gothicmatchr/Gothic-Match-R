@@ -381,7 +381,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.
 - **Isolde** (fight 9; Jamil): occult fighter and enforcer, Jack Lorcan's partner. Light leather with a mail coif and
   faulds (`mail:[1,2]`), an eldritch short sword (`eblade`): every blow lands twice, steel then eldritch for the same
-  amount (a ward stops both). Summon: Jack (`jackSummon`, `runJack`, `jackArt`) stabs `JACK_STABS` times for `stab`.
+  amount (a ward stops both); so her base `hit` is 2 (4 of a kind = 8 + 8; at 3 she dealt 24 a move, Jamil's report). Summon: Jack (`jackSummon`, `runJack`, `jackArt`) stabs `JACK_STABS` times for `stab`.
   Face `FACES.Isolde` (Morwen's head shape, scar, auburn hair). Lorcan went north, came back for her.
 - **Dask's look** (Jamil): a clever, handsome Middle Eastern warlord (`FACES.Dask`: kohl-lined eyes, one brow raised, aquiline nose, knowing smile): black hair, boxed beard, chain mail (`mail`:
   ring rows clipped to each plate, `clip` on raster items), a shamshir (`shamshir`). Summon: an **arrow barrage**
