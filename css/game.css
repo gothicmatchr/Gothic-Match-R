@@ -520,3 +520,6 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 
 /* local shakes: the enemy stage and your board shake separately (shake() in game.js) */
 .shk{animation:hurt .4s}.shk2{animation:slam .5s}
+
+/* journal entry date */
+#journal .date{margin:0 0 2px;font-size:12px;font-style:italic;color:#6b4e1e;letter-spacing:.04em}

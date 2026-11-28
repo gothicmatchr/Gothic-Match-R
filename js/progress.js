@@ -66,6 +66,8 @@ const Prog=(()=>{
   return{on,revive,mark,marked,grant,toggle,finishedRun,newRun,order,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
 const ORD=()=>Prog.order()[fi];
+// Journal dates (Jamil): the Gilt Anchor briefing on 31 July, then one fight a day, so the twelfth falls on 12 August 18xx
+const journalDate=k=>{if(k==='Vane')return '31st July, 18xx';const d=fi+1;return d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th')+' August, 18xx'};
 // relic numbers used by game.js
 const capOf=()=>foe.cap*(Prog.on('hush')?1.3:1);
 const PB=()=>PERFECT;
@@ -81,7 +83,7 @@ const Journal=(()=>{let el=null,tab='story';
       if(t.dataset.t){tab=t.dataset.t;render();return}if(t.dataset.r){if(Prog.toggle(t.dataset.r)===false){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');Sfx.clunk()}else Sfx.clunk(true);render()}})}
   function render(){const b=el.querySelector('.jbody');el.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
     if(tab==='story'){const J=Prog.run.journal||[];
-      b.innerHTML=J.length?J.map(e=>`<section><h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
+      b.innerHTML=J.length?J.map(e=>`<section>${e.d?`<p class="date">${e.d}</p>`:''}<h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
     else if(tab==='allies'){const A=Prog.run.allies||[];b.innerHTML=A.length?A.map(k=>`<div class="relic eq"><i style="--c:#c9a24a"></i><div><b>${ALLIES[k].n}</b><small>${ALLIES[k].d}</small></div></div>`).join(''):'<p class="empty">No one rides with you yet. Beat a foe soundly, every piece of armour off, and they may.</p>'}
     else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. More slots open as you overcome stronger foes. Relics last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
       return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
