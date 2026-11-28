@@ -107,7 +107,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cur=Pose.cur;
   const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0].join(',');
-  const anim=falling||tg||this.flash>0;if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
+  const anim=falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
@@ -123,6 +123,10 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     const b=rotated(F,qF,e[0],e[1]);x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF);
   piece(0);
+  if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
+    for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
+      const g=x.createLinearGradient(0,L.y<.5?0:RIGH,0,L.y<.5?RIGH:0);g.addColorStop(0,`rgba(${c},${a.toFixed(3)})`);g.addColorStop(.55,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,RIGW,RIGH)}
+    x.globalCompositeOperation='source-over'}
   if(this.flash>0){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,246,230,.85)';x.fillRect(0,0,RIGW,RIGH);x.globalCompositeOperation='source-over'}
   if($('stage').classList.contains('rage')&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
@@ -565,7 +569,14 @@ function alleyV2(e,H){
   return c}
 backdrop=backdropV2;
 let motes=[],bgT=0,bgA=1;
-drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+=dt;if(bgA<(lowFx?1/8:1/12))return;bgA=0;
+// Lighting on the backdrop (small canvas, upscaled): flares of coloured light behind the enemy when blows land, big
+// matches pop, a chalice fires, and for spells; a slow red pulse from below while the enemy rages. Drawn with additive
+// radial gradients on the 256-px-wide backdrop only, so it stays cheap; while a light is live the backdrop redraws every
+// frame, otherwise at 12 fps. game.js calls it through L8() (a no-op without V2 art).
+let lights=[];
+window.bgLight=(col,x,y,r,dur,a)=>{if(lights.length<8)lights.push({col,x,y,r,dur,a,t:0})};
+drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+=dt;for(const L of lights)L.t+=dt;lights=lights.filter(L=>L.t<L.dur);
+  const raging=$('stage').classList.contains('rage');if(!lights.length&&!raging&&bgA<(lowFx?1/8:1/12))return;if(raging&&!lights.length&&bgA<1/24)return;bgA=0;
   if(bg.width!==bgStatic.width||bg.height!==bgStatic.height){bg.width=bgStatic.width;bg.height=bgStatic.height}
   const x=bg.getContext('2d'),sx=bgStatic.scx,sy=bgStatic.scy;x.imageSmoothingEnabled=false;x.drawImage(bgStatic,0,0);
   const fl=.85+.15*Math.sin(bgT*11)+.08*Math.sin(bgT*23.7),gr=x.createRadialGradient(sx,sy-12,1,sx,sy-12,40*fl);
@@ -574,6 +585,18 @@ drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+
     x.fillStyle='#c24a44';x.fillRect(dx+sx+sw,top-h-1,1,h+1);x.fillStyle='#fff2c4';x.fillRect(dx+sx,top-h,1,h)}
   // dust motes drifting in the window light
   const n=lowFx?0:12;while(motes.length<n)motes.push({x:(bgStatic.motes?bgStatic.motes[0]+Math.random()*(bgStatic.motes[1]-bgStatic.motes[0]):100+Math.random()*56),y:Math.random()*bg.height,v:2+Math.random()*3});
-  x.fillStyle='rgba(244,236,220,.5)';for(const m of motes){m.y+=m.v*1/12;m.x+=Math.sin(bgT+m.v)*.15;if(m.y>bg.height)m.y=0;x.fillRect(Math.round(m.x),Math.round(m.y),1,1)}};
+  x.fillStyle='rgba(244,236,220,.5)';for(const m of motes){m.y+=m.v*1/12;m.x+=Math.sin(bgT+m.v)*.15;if(m.y>bg.height)m.y=0;x.fillRect(Math.round(m.x),Math.round(m.y),1,1)}
+  // August's '???' aura: teal and violet motes rising around him, more as his bar fills (here at 12 fps, not on the fx layer)
+  const ak=typeof auraK!=='undefined'?auraK:0,na=lowFx||ak<.2?0:Math.round(6+16*ak);if(aura.length>na)aura.length=na;
+  while(aura.length<na)aura.push({x:BGW/2+(Math.random()-.5)*110,y:bg.height*(.45+.55*Math.random()),v:3+Math.random()*5,c:Math.random()<.55});
+  for(const m of aura){m.y-=m.v*(1+ak)/12;m.x+=Math.sin(bgT*1.7+m.v)*.2;if(m.y<bg.height*.2){m.y=bg.height;m.x=BGW/2+(Math.random()-.5)*110}
+    x.fillStyle=m.c?'rgba(58,192,176,.75)':'rgba(154,114,196,.7)';x.fillRect(Math.round(m.x),Math.round(m.y),1,1+(ak>.6&&m.v>6?1:0))}
+  if(lights.length||raging){const W=bg.width,H=bg.height;x.globalCompositeOperation='lighter';
+    const glow=(col,cx,cy,r,a)=>{const v=parseInt(col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`,g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      g.addColorStop(0,`rgba(${c},${a.toFixed(3)})`);g.addColorStop(.45,`rgba(${c},${(a*.45).toFixed(3)})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)};
+    if(raging)glow('#c24a44',W/2,H*1.08,W*.75,.16+.08*Math.sin(bgT*2.4));
+    for(const L of lights){const k=L.t/L.dur,a=L.a*(k<.12?k/.12:1-(k-.12)/.88)**1.4;glow(L.col,L.x*W,L.y*H,L.r*W*(1+.15*k),a)}
+    x.globalCompositeOperation='source-over'}};
+let aura=[];
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(typeof foe!=='undefined'&&foe){bgStatic=backdropV2(foe);drawBackdrop(1)}},200)});
 })();

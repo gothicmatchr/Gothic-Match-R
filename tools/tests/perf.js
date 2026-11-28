@@ -14,6 +14,7 @@ const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf
     const cdp=await pg.context().newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate});
     const errs=[];pg.on('pageerror',e=>errs.push(e.message));
     await pg.goto('file://'+ix+'?noprelude&art='+(process.env.ART||'v1')+(process.env.LOW?'#low':''));await pg.waitForFunction('window.__ft&&window.__ft.length>5');
+    if(process.env.FOE){await pg.evaluate(`fi=${+process.env.FOE};battle()`);await pg.waitForTimeout(1500)}  // FOE=3: Morwen (crow, rose window); FOE=2: August (aura)
     await pg.waitForTimeout(2500);await pg.evaluate('window.__ft=[]');await pg.waitForTimeout(3000);const idle=stats(await pg.evaluate('window.__ft'));
     await pg.evaluate('window.__ft=[];__busy(3000)');await pg.waitForTimeout(3000);const busy=stats(await pg.evaluate('window.__ft'));
     const lf=await pg.evaluate("typeof lowFx!=='undefined'?lowFx:'n/a'");

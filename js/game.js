@@ -34,7 +34,7 @@ function halo(col){let c=halos[col];if(c)return c;const z=Math.max(8,Math.round(
 // glowing stroke without shadowBlur: wide faint passes under a sharp one
 function glowStroke(c,col,w,path,a){c.strokeStyle=col;const ga=c.globalAlpha;if(!lowFx){c.globalAlpha=ga*(a||.25);c.lineWidth=w*3.2;path();c.stroke();c.globalAlpha=ga*(a||.25)*1.6;c.lineWidth=w*2;path();c.stroke()}c.globalAlpha=ga;c.lineWidth=w;path();c.stroke()}
 function setLowFx(){if(lowFx)return;lowFx=true;document.body.classList.add('lowfx');resize();sizeFx();dust.length=Math.min(dust.length,PCAP())}
-function perfWatch(dt,busy){if(lowFx||!busy||dt>.2)return;slowT+=dt;slowN++;if(slowN>=60){if(slowT/slowN>.03)setLowFx();slowT=0;slowN=0}}
+function perfWatch(dt,busy){if(lowFx||!busy||dt>.2)return;slowT+=dt;slowN++;if(slowN>=30){if(slowT/slowN>.032)setLowFx();slowT=0;slowN=0}}  // 30 busy frames averaging over 32 ms → low effects
 function capPush(a,o){if(a.length<PCAP())a.push(o)}
 
 function buildFoe(e){
@@ -148,7 +148,7 @@ const _ga={};function glowA(h,a){let c=_ga[h];if(!c){const n=parseInt(h.slice(1)
 function shake(){const m=$('main');m.classList.remove('hurt');void m.offsetWidth;m.classList.add('hurt')}
 
 /* ---------- combat ---------- */
-function fire(t,src,only){Sfx.bucket();
+function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   let p=piece();
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak! ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
@@ -179,7 +179,7 @@ let lastAct=performance.now(),tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];
 addEventListener('pointerdown',()=>{lastAct=performance.now()},true);
 function idleTaunt(now){if(state!=='idle'||locked||phase==='enemy'){lastAct=now;return}
   if(now-lastAct>tauntAt*1000){lastAct=now;tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];if(Math.random()<.7)say('taunt',true)}}
-function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);
+function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
   if(d>0)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#ff5a6a',big});
   if(big){hitStop=.09;const m=$('main');m.classList.remove('hurt');flash(m,'slam');buzz([90,40,180]);if(!triumphSaid){triumphSaid=true;say('triumph',true)}}else shake();
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -314,7 +314,7 @@ const LACKEY={name:'Andressa',radius:2,
    (not limited by TURN_CAP). A Ward that was up when her move began absorbs the damage (and is spent), even if it already blocked one of her strikes; the gems still go, and she curses it.
    The empty cells refill in place with gems that make no match, so the spell never hands her a cascade. */
 function sayText(t){const b=$('speech');b.firstChild.textContent=t;sayT=performance.now();b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3000)}
-function eldritch(){state='spell';const dark=$('eldritch');dark.classList.add('on');sayText(foe.lines.spell[0]);Sfx.drain();buzz([60,40,60]);
+function eldritch(){state='spell';L8('#9a72c4',.5,.4,1,1.6,.45);const dark=$('eldritch');dark.classList.add('on');sayText(foe.lines.spell[0]);Sfx.drain();buzz([60,40,60]);
   pop('<span style="color:#c89aff">Eldritch blast!</span>','foe');
   setTimeout(()=>{if(state!=='spell')return;Sfx.boom(4);shake();
     const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?10:22;
@@ -449,12 +449,13 @@ function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
 const MUS_VIGIL=7,MUS_PEDLAR=8,MUS_VICTORY=9,MUS_DEFEAT=10;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
-let winTalked=false;
+let winTalked=false,auraK=0;
+const L8=(col,x,y,r,dur,a)=>{if(window.bgLight&&!lowFx)window.bgLight(col,x,y,r,dur,a)};  // a flare of light on the backdrop (pixel.js)
 // August's Cross Slash: two blade-strokes cut an X corner to corner across the board; every ordinary gem on both diagonals
 // shatters and counts as his (strikes on you at half weight, Plus heals him, coins are stolen, his ??? bar fills).
 let crossDone=false,xslash=null;
 function crossSlash(){state='spell';const L=foe.lines.cross;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#8cc0d8">'+foe.name+' cuts a Cross Slash!</span>','foe');
-  xslash={t:0};Sfx.snap();setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60]);
+  xslash={t:0};Sfx.snap();L8('#8cc0d8',.5,.55,.9,.6,.45);setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60]);
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
     for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
@@ -653,7 +654,7 @@ function step(){
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
   made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Cleave gem!',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
-  if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length))}
+  if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length));const k0=[...hit][0],t0=grid[Math.floor(k0/N)][k0%N];L8(t0&&COLORS[t0.t]?COLORS[t0.t][0]:'#e8d08a',.5,1.02,.75,.6,.35+.1*Math.min(4,combo))}
   if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);
   state='popping';popT=0;
 }
@@ -789,7 +790,7 @@ function burstAt(r0,c0,rad,ok,perfect){
         const p=piece();if(p<4){armDur[p]=0;Scars.armour(p,true);if(!broke.includes(PIECES[p]))broke.push(PIECES[p]);say('armour',true)}
         freeMove=true;addMoney(MAXCHAIN_GOLD);flyIcon(cv,$('money').parentNode,icons[COIN],8,hud);
         floats.push({s:'MAX CHAIN!',x:N/2,y:N*.3,life:2.2,big:true,col:'#ffd166'});floats.push({s:'+'+MAXCHAIN_GOLD+' gold · free turn',x:N/2,y:N*.3+.9,life:2.2,col:'#fff2c4'});
-        hitStop=.14;flash($('main'),'slam');Sfx.boom(4);Sfx.play('gold_perfect',1.12);buzz([80,40,80,40,200]);
+        hitStop=.14;flash($('main'),'slam');Sfx.boom(4);L8('#ffd166',.5,.5,1.1,1.1,.6);Sfx.play('gold_perfect',1.12);buzz([80,40,80,40,200]);
         const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
       boardDirty=true;
@@ -952,6 +953,7 @@ function strikeFx(d,p,now){if(!now)qDmg+=d||0;const base=$('foe').querySelector(
 function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;
   if(qDmg>0){const r=$('foe').getBoundingClientRect();dmgNums.push({x:r.left+r.width*(.42+Math.random()*.16),y:r.top+r.height*.28,t:0,s:'-'+Math.round(qDmg),big:qDmg>=40});logIt('me','Blows land: '+Math.round(qDmg)+' damage')}qDmg=0;
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
+  L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6));
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
   smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1}
 function strikeTick(dt){
@@ -990,10 +992,8 @@ let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
   idleTaunt(now);Crow.tick(dt);if(hint){hint.life-=dt;if(hint.life<=0||drag||state!=='idle')hint=null}
-  if(foe&&foe.noSummon&&state!=='over'&&!Story.on){const k=power/capOf();frame.au=(frame.au||0)+dt;
-    if(k>.2&&!lowFx&&frame.au>.35-.2*k){frame.au=0;const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect();
-      if(r&&fxp.length<PCAP())fxp.push({x:r.left+r.width*(.25+.5*Math.random()),y:r.top+r.height*(.45+.4*Math.random()),vx:(Math.random()-.5)*8,vy:-14-20*k,life:.9+.6*k,s:2+Math.round(2*k),col:Math.random()<.5?'rgba(58,192,176,.7)':'rgba(154,114,196,.6)',puff:1})}
-    if(k>.5&&Math.random()<dt*.4*k){const fo=$('foe');fo.classList.add('glint');clearTimeout(frame.gt);frame.gt=setTimeout(()=>fo.classList.remove('glint'),450)}}Mutt.tick(dt);Vial.tick(dt);
+  auraK=foe&&foe.noSummon&&state!=='over'&&!Story.on?power/capOf():0;  // August's aura motes are drawn by drawBackdrop (12 fps), not the fx layer
+  if(auraK>.5&&Math.random()<dt*.4*auraK){const fo=$('foe');fo.classList.add('glint');clearTimeout(frame.gt);frame.gt=setTimeout(()=>fo.classList.remove('glint'),450)}Mutt.tick(dt);Vial.tick(dt);
   {const tr=!!foe&&!foe.flees&&(foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over'||state==='scene'&&foeHp<=0);  // beaten foes pant through their scene
    if(tr!==frame.tr){frame.tr=tr;Pose.setTired(tr);$('foe').classList.toggle('tired',tr)}
     if(tr){const b=Pose.breath();if(b<-.6&&frame.bp>=-.6)breathPuff();frame.bp=b}}{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;

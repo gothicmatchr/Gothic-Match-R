@@ -52,11 +52,12 @@ const Crow=(()=>{
 
   let el=null,mode='hidden',pose='perch',t=0,poseT=0,flT=0,idleT=2,path=null,pos=null,scale=2,cb=null;
   function ensure(){if(el)return;el=document.createElement('canvas');el.id='crow';el.width=W;el.height=H;el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
-  function shoulder(){const f=document.querySelector('#foe .fig');if(!f)return null;const r=f.getBoundingClientRect();if(!r.width)return null;
+  let rc=null,rcT=-1e9;  // the figure's rect, re-measured a few times a second (not every frame: that forced a layout each frame)
+  function shoulder(){const now=performance.now();if(!rc||now-rcT>250||mode==='fly'){const f=document.querySelector('#foe .fig');if(!f)return null;rc=f.getBoundingClientRect();rcT=now}const r=rc;if(!r.width)return null;
     scale=r.width/180;  // one art pixel of the enemy
     return[r.left+r.width*SHOULDER[0]/200,r.top+r.height*SHOULDER[1]/170]}
   function place(x,y){if(!el)return;const s=scale,X=Math.round((x-FEET[0]*s)/s)*s,Y=Math.round((y-FEET[1]*s)/s)*s;  // whole art-pixel steps
-    el.style.width=W*s+'px';el.style.height=H*s+'px';el.style.transform=`translate(${X}px,${Y}px)`;el.style.left='0';el.style.top='0'}
+    if(el._s!==s){el._s=s;el.style.width=W*s+'px';el.style.height=H*s+'px'}const tf=`translate(${X}px,${Y}px)`;if(el._tf!==tf){el._tf=tf;el.style.transform=tf}}  // write only on change
   let flip=false;  // facing right (flying home): a mirrored copy drawn on the canvas, never a CSS flip
   function draw(p){const key=p+(flip?'_m':'')+(red?'_r':'');pose=p;if(!el||el._p===key)return;el._p=key;const x=el.getContext('2d');x.clearRect(0,0,W,H);
     if(flip){x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(frame(p),0,0);x.restore()}else x.drawImage(frame(p),0,0)}

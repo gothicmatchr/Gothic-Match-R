@@ -417,7 +417,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   fx overlay DPR ≤1.5 (1), glows are pre-rendered sprites/halos (no live shadowBlur or ctx.filter),
   the board redraws only while something moves (plus a 2 fps fallback), particles are capped,
   the backdrop torch redraws at 12 fps, CSS glow pulses animate opacity only.
-  `lowFx` switches on by itself after ~60 busy frames averaging over 30 ms (halved particles,
+  **Lighting** (pixel.js `bgLight`, game.js `L8`): coloured flares on the backdrop canvas (additive radial gradients on the
+  small 256-px backdrop) when blows land (warm white), big matches pop (the gem's colour, from below), a chalice fires,
+  the enemy hits you (red, from above), MAX CHAIN (gold), Cross Slash (teal), eldritch (violet), plus a slow red pulse from
+  below while raging; the same light washes over the enemy figure from its side (`source-atop` on the Comp canvas, no CSS
+  filter). While a light is live the backdrop redraws every frame (else 12 fps). Off in low effects. August's aura motes
+  are drawn by drawBackdrop too (`auraK`), not on the full-screen fx layer (which kept it redrawing every frame).
+  The crow and Mutt re-measure the enemy figure only every 250 ms and write their transform only when it changes (they used
+  to force a layout every frame). `perf.js` takes `FOE=n` (e.g. 3 Morwen, 2 August) to measure a given fight.
+  `lowFx` switches on by itself after 30 busy frames averaging over 32 ms (was 60 / 30) (halved particles,
   no glow rims, `body.lowfx` CSS). Keep new effects within these rules.
 
 ## Audio tools (`tools/music`)

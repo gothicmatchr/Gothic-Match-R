@@ -56,7 +56,7 @@ const Mutt=(()=>{
   const W=51,H=36,FEET=[24,33];let el=null,path=null,scale=2,flip=false,t=0,mode='off',cb=null;  // 34x24 design grid at x1.5
   function ensure(){if(el)return;el=document.createElement('canvas');el.id='mutt';el.width=W;el.height=H;el.setAttribute('aria-hidden','true');el.style.display='none';document.body.appendChild(el)}
   function sc(){const f=document.querySelector('#foe .fig');const r=f&&f.getBoundingClientRect();scale=r&&r.width?r.width/180:2}
-  function place(x,y){const s=scale,X=Math.round((x-FEET[0]*s)/s)*s,Y=Math.round((y-FEET[1]*s)/s)*s;el.style.width=W*s+'px';el.style.height=H*s+'px';el.style.transform=`translate(${X}px,${Y}px)`}
+  function place(x,y){const s=scale,X=Math.round((x-FEET[0]*s)/s)*s,Y=Math.round((y-FEET[1]*s)/s)*s;if(el._s!==s){el._s=s;el.style.width=W*s+'px';el.style.height=H*s+'px'}const tf=`translate(${X}px,${Y}px)`;if(el._tf!==tf){el._tf=tf;el.style.transform=tf}}
   function draw(p){const key=p+(flip?'m':'');if(el._p===key)return;el._p=key;const x=el.getContext('2d');x.clearRect(0,0,W,H);
     if(flip){x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(JackArt.dog(p),0,0);x.restore()}else x.drawImage(JackArt.dog(p),0,0)}
   // legs: list of {to:[x,y], dur, pose:'run'|'leap'|'bite'|'stand', hop}
