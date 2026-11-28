@@ -157,7 +157,14 @@ function layers(e){
       // a modest feminine bust under the gown: two soft curves lit from the upper left, shadowed beneath
       ...(e.bust?[  // bust (Aisling): fuller curves under a white silk gown, a gold-trimmed neckline and a garnet pendant; only seen once her armour is off
         {d:E(86,120,15,12.5),f:mix(T,'#ffffff',.12)},{d:E(114,120,15,12.5),f:mix(T,'#000000',.06)},{d:E(119,124,8,7),f:'rgba(0,0,0,.2)'},
-        {d:'M72 126Q85 138 98 129',s:TD,w:1.8},{d:'M102 129Q115 138 128 126',s:TD,w:1.8}]:[
+        {d:'M72 126Q85 138 98 129',s:TD,w:1.8},{d:'M102 129Q115 138 128 126',s:TD,w:1.8},
+        // shredded (Jamil): the gown is torn away from her shoulders, collarbone and midriff; skin shows only there
+        {d:'M70 103Q100 98 130 103L130 107L127 110L124 106L121 111L118 107L114 110L110 106L90 106L86 110L82 107L79 111L76 106L73 110L70 107Z',f:sk},
+        {d:'M110 106L114 110L118 107L121 111L124 106L127 110L130 107L130 103Q122 101 112 101Z',f:skS},
+        {d:'M80 104Q90 103 96 106M104 106Q110 103 120 104',s:skS,w:.9},                                                  // collarbones
+        {d:'M76 133L80 129L83 134L87 128L91 133L95 129L99 134L103 129L107 133L111 128L115 134L119 129L124 133L125 146L75 146Z',f:sk},  // a bare midriff under the torn bodice
+        {d:'M112 131L115 134L119 129L124 133L125 146L112 146Z',f:skS},{d:E(100,140,.9,1.3),f:skS},{d:'M86 136Q92 140 98 139',s:skS,w:.7},
+        {d:'M76 133L80 129L83 134L87 128L91 133L95 129L99 134L103 129L107 133L111 128L115 134L119 129L124 133',s:TD,w:.9}]:[
       {d:E(87,119,12.5,10.5),f:typeof ART2!=='undefined'&&ART2&&!e.bust?'#3a2058':mix(T,'#ffffff',.1)},{d:E(113,119,12.5,10.5),f:mix(T,'#000000',.05)},{d:E(117,122,7,6),f:'rgba(0,0,0,.2)'},
       {d:'M75 124Q86 134 98 127',s:TD,w:1.8},{d:'M102 127Q114 134 125 124',s:TD,w:1.8}]),
       {d:'M77 114Q83 107 92 108',s:typeof ART2!=='undefined'&&ART2?'#5e3a8a':TL,w:1.3},{d:'M106 109Q112 107 118 110',s:TL,w:.8},

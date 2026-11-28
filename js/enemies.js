@@ -13,10 +13,10 @@ const FOES=[
   plea:'You broke my wards... Spare me and I\'ll trouble no village again.',spare:'Morwen pulls up her hood and vanishes in a swirl of violet smoke.',kill:'Morwen\'s staff splinters, and the curse on the valley lifts.'},
  {key:'Oren',theme:3,name:'Captain Oren',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','osteel'],hp:600,hit:4,big:28,cap:11,arm:[[1,5,125],[3,4,140],[5,1,150],[4,3,185]],skin:'#cfa88e',hair:'#6a6660',cape:'#14241e',lining:'#2a5a46',gem:'#3ac08a',style:'crop',scar:1,stubble:1,cloth:'#3a3a2a',armour:'#7d8a6a',iris:'#4a5a6a',trim:'#b08a3a',scene:{win:['#1c2234','#56688a','#c8c0b0'],stone:'#24222a'},eye:'#1a1a12',
   plea:'Stand down... I yield. The garrison is yours.',spare:'Oren salutes, gathers his men and marches them home.',kill:'Oren falls, and the garrison gates swing open.'},
- {key:'August2',name:'August',pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,hood:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'short',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
-  plea:'',spare:'',kill:''},
  {key:'Dask',theme:4,name:'Warlord Dask',pxFace:1,hp:640,hit:4,big:32,cap:10,volley:1,volleyDmg:20,mail:1,shamshir:1,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#a8785a',hair:'#14100e',cape:'#1e1a3a',lining:'#8a1e2a',gem:'#2aa0a0',style:'short',beard:1,cloth:'#2a1e3a',armour:'#8a8e96',iris:'#3a2416',trim:'#c9a23a',scene:{win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
   plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his blade and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'},
+ {key:'August2',name:'August',pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,hood:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'short',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
+  plea:'',spare:'',kill:''},
  {key:'Lorcan',name:'Jack Lorcan',theme:7,face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],pick:1,mutt:1,vial:1,powerAll:1,
   hp:720,hit:4,big:30,cap:13,arm:[[5,1,160],[3,4,170],[4,5,185],[1,3,215]],skin:'#c8a088',hair:'#4a3a2a',cape:'#1a1a14',lining:'#3a4a2a',gem:'#7a8a4a',
   style:'crop',stubble:1,cloth:'#24201c',armour:'#6a707c',iris:'#6a6a4a',trim:'#8a7a5a',scene:{win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18',alley:1},eye:'#1a1a10',
@@ -103,8 +103,8 @@ Object.assign(ENEMY_LINES.August,{prelude:[
   "Go home. Tell the Gilt Anchor their cargo sank. It's kinder than the truth.",
   "And don't make me show you what I've become. I'd rather you remembered me as I was."]});
 ENEMY_LINES.August2={...ENEMY_LINES.August,prelude:[
-  "(The warlord's gate stands open. But it is your brother waiting in it, not {next}.) Still here. Of course you are. You never could leave a door unopened.",
-  "Beyond that gate is the warlord, and beyond him something you can't fight. I can. Let me.",
+  "(Dask's hall is behind you and the road runs down to the bay. Halfway down, your brother waits in the dark.) Still here. Of course you are. You never could leave a door unopened.",
+  "Down there is the drowned chapel, and in it something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. I've been holding back. You'd notice if I stopped."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[
   "(The garrison above Brackmoor. Wind off the sea, a gate older than the town, and one man standing in it.) Captain Oren. I hold this gate by oath, and I have never yet broken an oath.",
