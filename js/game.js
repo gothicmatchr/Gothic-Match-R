@@ -846,16 +846,15 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
       chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+4*(chainN-1);
       let tot=0;const broke=[],ap=piece();if(ap<4){let left=Math.round(foe.arm[ap][2]*pct/100),i=ap;Scars.armour(ap,false);  // only the current piece is cut (Jamil); what's left over carries to the next
         while(left>0&&i<4&&!(foe.unbreak&&i>=1)){const d=Math.min(left,armDur[i]);armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);i++}else break}}
-      let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // MAX CHAIN: the current armour piece is torn clean off, a gold jackpot, and a free turn
-        const p=piece();if(p<4){armDur[p]=0;Scars.armour(p,true);if(!broke.includes(PIECES[p]))broke.push(PIECES[p]);say('armour',true)}
-        freeMove=true;addMoney(MAXCHAIN_GOLD);flyIcon(cv,$('money').parentNode,icons[COIN],8,hud);
-        floats.push({s:'MAX CHAIN!',x:N/2,y:N*.3,life:2.2,big:true,col:'#ffd166'});floats.push({s:'+'+MAXCHAIN_GOLD+' gold',x:N/2,y:N*.3+.9,life:2.2,col:'#fff2c4'});
-        hitStop=.14;flash($('main'),'slam');Sfx.boom(4);L8('#ffd166',.5,.5,1.1,1.1,.6);Sfx.play('gold_perfect',1.12);buzz([80,40,80,40,200]);
-        const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
+      let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // BRUTAL BLOW (the 5th perfect cleave in a row): a show, not a reward (Jamil): no extra armour or gold
+        floats.push({s:'BRUTAL BLOW!',x:N/2,y:N*.3,life:2.4,big:true,col:'#ffd166'});say('flinch',true);sparks(4);
+        hitStop=.22;flash($('main'),'slam');shake();Sfx.boom(4);Sfx.anvil();L8('#ffd166',.5,.5,1.1,1.1,.6);buzz([80,40,80,40,200]);
+        const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});setTimeout(()=>rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0}),140);
+        burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
       boardDirty=true;
       const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe();
-      pop('<span style="color:#ffd166">'+(maxed?'MAX CHAIN!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
+      pop('<span style="color:#ffd166">'+(maxed?'Brutal blow!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
   }else floats.push({s:'Fizzle…',x:c0+.5,y:r0-.3,life:1.2});
 }
 function pixels(x,y,cols,n,sp){
@@ -1124,7 +1123,7 @@ function crossbow(c,ox,oy,ang,pull,nx,ny,sc,alpha){const fx=Math.cos(ang),fy=Mat
 function slingBow(g,k){if(k===0)return;const cx=(g.x+.5)*cell,y0=(g.y+(g.jy||0))*cell,a=Math.min(1,Math.abs(k)*2.2),p=Math.max(0,k);
   crossbow(ctx,cx,y0+cell*.14,-Math.PI/2,p,cx,y0+cell*(.5+.09*k),.8,a)}
 // cleave-chain progress: 4 notches and then a jewel along the bottom of each cleave gem, lit for each perfect link in a
-// row. The 5th is the MAX CHAIN reward: a garnet jewel set in gold, dark until reached; when the next perfect release
+// row. The 5th is the BRUTAL BLOW: a garnet jewel set in gold, dark until reached; when the next perfect release
 // would max the chain (4 lit) it pulses gold to show what's coming.
 function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.09,gap=cell*.04,j=cell*.15,tot=4*w+3*gap+gap*1.4+j,sx=x0+(cell-tot)/2,hgt=Math.max(2,Math.round(cell*.05));
   for(let i=0;i<4;i++){ctx.fillStyle=i<chainN?'#ffd166':'rgba(20,10,18,.75)';ctx.fillRect(Math.round(sx+i*(w+gap)),Math.round(y),Math.round(w),hgt)}

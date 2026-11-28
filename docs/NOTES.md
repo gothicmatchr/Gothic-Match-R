@@ -198,9 +198,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   all four pieces at once; with the cascades from the refilled diamond holes, which count as your chain at ×2/×3 and feed
   multi-strike, cleave turns stripped armour and HP far too fast in Jamil's play.) Gives 8–12 gold. **Never costs a turn** (Jamil: it used to delay the enemy by one, but the forced-move cap made some cleaves seem to keep the turn and others not); the turn counter bumps to show it.
   Drag horizontally only; other gems slide through it on both axes. No gravity.
-- **MAX CHAIN**: the 5th perfect Cleave in a row (`CHAIN_MAX`) also tears the current armour piece clean off, pays
-  `MAXCHAIN_GOLD` (60) with coins flying to the purse (every cleave is already free), with a big "MAX CHAIN!"
-  moment (hit-stop, slam, ring, gold burst, `Sfx.boom` + `gold_perfect`). The chain then resets to 0 (Jamil's choice).
+- **BRUTAL BLOW** (was MAX CHAIN; Jamil): the 5th perfect Cleave in a row (`CHAIN_MAX`) is a show, not a reward: a big
+  "BRUTAL BLOW!" banner, long hit-stop, slam, double ring, sparks off the foe, boom + anvil, the foe flinches. No extra
+  armour or gold (the escalating cuts already did the work). The chain then resets to 0.
 - **Crush gem** (`CR`): every 2nd perfect force hit in a row (chain links 2 and 4) earns one. Once that
   burst settles it falls from the top of that column and smashes into the second force gem's spot
   (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: hold it (after `HOLD`, like the force gem) and a meter appears across the board with an iron

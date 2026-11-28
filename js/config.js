@@ -49,8 +49,7 @@ const SUMMON_WARN=.75;
 // Perfect cleave: the current armour piece loses FORCE_CUT[0]..FORCE_CUT[1] % of its strength (+4% per chain link);
 // any excess carries to the next piece. (Was 12-16% off every piece at once: too strong with cascades.)
 const FORCE_CUT=[24,32];
-// MAX CHAIN (the CHAIN_MAX-th perfect Cleave in a row): the current armour piece torn off, MAXCHAIN_GOLD gold and a free turn; the chain then resets
-const MAXCHAIN_GOLD=60;
+// BRUTAL BLOW (the CHAIN_MAX-th perfect Cleave in a row): a big visual moment only (was MAX CHAIN: armour torn off + gold); the chain then resets
 const CHAIN_MAX=5,CHAIN_SPEEDUP=.06,HOLD=.28,CHARGE=1.6,VR=3.4,PERFECT=.08,PERFECT_REDS=5;
 // Falling gems: gravity (cells/s^2), top speed (cells/s), bounce kept on landing (0-1).
 const FALL_G=30,FALL_MAX=13,FALL_BOUNCE=.28;
