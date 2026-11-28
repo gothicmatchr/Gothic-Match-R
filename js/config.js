@@ -66,7 +66,7 @@ const BIG_HIT=18;
 const ENEMY_PAUSE=1.2;
 const START_DIAMONDS=5;
 const WRIST_STABS=2,WRIST_DMG=9;  // Harrow's hidden wrist knife (his summon)
-const BOMB_CHANCE=.3,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14;  // Captain Oren: black powder (per move), the cold wind (his summon)
+const BOMB_CHANCE=.2,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14;  // Captain Oren: black powder (per move), the cold wind (his summon)
 // August's finale: phone mechanics (motion in m/s² from devicemotion)
 const BIND_SHAKES=3,BIND_SECS=3,BIND_DMG=15;  // Aisling's Be still: shakes to break the board's chains, seconds you have, the hit if you don't
 const SHAKE_MS2=10,STILL_MS2=2.2,STILL_SECS=3,STILL_COUNTER=60,CHAINS=5,MIRROR_CHANCE=.3,RISE_HP=.5;  // a fresh board holds at most this many diamonds

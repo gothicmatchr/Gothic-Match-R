@@ -409,6 +409,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Fists** (`fist(x,side)` in art.js; Jamil: the old ellipse read as a meat lump): one solid block, a lit knuckle band,
   three creases for four fingers, a dark fingertip underside and an outlined thumb wrapped toward the body; lines use
   skin-ramp tones (skD/skL snapped to grey) or the glove colour (`sleeve`).
+- **Balance pass, 12 fights** (bot, 2 battles each, `node tools/tests/balance.js 2`): Oren and Lorcan were spikes (both lost
+  twice, harder than Dask and Isolde after them). Oren hit 4→3, `BOMB_CHANCE` .3→.2, wind 14→10; Lorcan hit 4→3, HP 720→660;
+  Isolde HP 760→820; Harrow HP 520→560. The finale beats the bot (fresh HP, no relics/items/allies); left hard on purpose.
 - **Fight build checklist** (every character): battle lines intro/armour/hurt/attack/heal/rage/low/flinch/triumph/taunt/
   dread/beaten/broken (+ lackey if it summons), a 2–3 page prelude, a V2 face with fn/ff/fa, exhaustion (tired pose +
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.
