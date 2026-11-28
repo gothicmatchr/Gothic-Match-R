@@ -196,10 +196,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   **current armour piece only** loses 24–32%
   of its strength (`FORCE_CUT`; excess carries to the next piece), +4% per chain link up to 5. (It used to cut 12–16% off
   all four pieces at once; with the cascades from the refilled diamond holes, which count as your chain at ×2/×3 and feed
-  multi-strike, cleave turns stripped armour and HP far too fast in Jamil's play.) Gives 8–12 gold, delays the enemy.
+  multi-strike, cleave turns stripped armour and HP far too fast in Jamil's play.) Gives 8–12 gold. **Never costs a turn** (Jamil: it used to delay the enemy by one, but the forced-move cap made some cleaves seem to keep the turn and others not); the turn counter bumps to show it.
   Drag horizontally only; other gems slide through it on both axes. No gravity.
 - **MAX CHAIN**: the 5th perfect Cleave in a row (`CHAIN_MAX`) also tears the current armour piece clean off, pays
-  `MAXCHAIN_GOLD` (60) with coins flying to the purse, and makes the move a free turn (`freeMove`), with a big "MAX CHAIN!"
+  `MAXCHAIN_GOLD` (60) with coins flying to the purse (every cleave is already free), with a big "MAX CHAIN!"
   moment (hit-stop, slam, ring, gold burst, `Sfx.boom` + `gold_perfect`). The chain then resets to 0 (Jamil's choice).
 - **Crush gem** (`CR`): every 2nd perfect force hit in a row (chain links 2 and 4) earns one. Once that
   burst settles it falls from the top of that column and smashes into the second force gem's spot

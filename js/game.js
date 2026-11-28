@@ -829,7 +829,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   if(!perfect)chainN=0;
   const cells=new Set([r0*N+c0]);
   for(let r=Math.max(0,r0-rad);r<=Math.min(N-1,r0+rad);r++){const t=grid[r][c0].t;if(r!==r0&&(t>=SP))continue;cells.add(r*N+c0)}
-  const n=1;delayQ+=n;let earned=0;for(let i=0;i<n;i++)earned+=8+Math.floor(Math.random()*5);money+=earned;hud();floats.push({s:'+'+earned+' gold',x:c0+.5,y:r0+.9,life:1.6});
+  const n=1;freeMove=true;let earned=0;for(let i=0;i<n;i++)earned+=8+Math.floor(Math.random()*5);money+=earned;hud();floats.push({s:'+'+earned+' gold',x:c0+.5,y:r0+.9,life:1.6});
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}
   // the cleave shatters every ordinary gem in its own column within reach (specials are skipped). Diamonds it shatters
   // burn you, as matching them does: the tradeoff (Jamil). (Perfect releases no longer snipe random diamonds elsewhere.)
@@ -848,7 +848,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // MAX CHAIN: the current armour piece is torn clean off, a gold jackpot, and a free turn
         const p=piece();if(p<4){armDur[p]=0;Scars.armour(p,true);if(!broke.includes(PIECES[p]))broke.push(PIECES[p]);say('armour',true)}
         freeMove=true;addMoney(MAXCHAIN_GOLD);flyIcon(cv,$('money').parentNode,icons[COIN],8,hud);
-        floats.push({s:'MAX CHAIN!',x:N/2,y:N*.3,life:2.2,big:true,col:'#ffd166'});floats.push({s:'+'+MAXCHAIN_GOLD+' gold · free turn',x:N/2,y:N*.3+.9,life:2.2,col:'#fff2c4'});
+        floats.push({s:'MAX CHAIN!',x:N/2,y:N*.3,life:2.2,big:true,col:'#ffd166'});floats.push({s:'+'+MAXCHAIN_GOLD+' gold',x:N/2,y:N*.3+.9,life:2.2,col:'#fff2c4'});
         hitStop=.14;flash($('main'),'slam');Sfx.boom(4);L8('#ffd166',.5,.5,1.1,1.1,.6);Sfx.play('gold_perfect',1.12);buzz([80,40,80,40,200]);
         const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
