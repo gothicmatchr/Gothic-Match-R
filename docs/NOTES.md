@@ -381,7 +381,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
   `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).
 - **Preludes tell the scene and story only, never the enemy's mechanics** (Jamil: summons and tricks are learnt through
-  other dialogue, e.g. Jack's hint about Morwen's crow).
+  other dialogue). Hints in soundly-beaten scenes: Jack → Varro's archer and Morwen's crow, Varro → August's cross
+  slash, Morwen → Oren's power blow, Oren → Dask's barrage, Dask → Lorcan's dog and vial, Lorcan → Isolde's blade and summon).
 - **Fight build checklist** (every character): battle lines intro/armour/hurt/attack/heal/rage/low/flinch/triumph/taunt/
   dread/beaten/broken (+ lackey if it summons), a 2–3 page prelude, a V2 face with fn/ff/fa, exhaustion (tired pose +
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.
