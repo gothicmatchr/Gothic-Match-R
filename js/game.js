@@ -725,8 +725,10 @@ function startSelect(){state='select';$('choose').classList.add('on');Sfx.forge(
 function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const all=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===t&&!g.pop&&g.dying===undefined)all.push(r*N+c)}
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
   const pick=all.slice(0,5);if(!pick.includes(r0*N+c0)&&pick.length===5&&all.includes(r0*N+c0))pick[4]=r0*N+c0;
+  let vx=0;if(Prog.ally('Varro')){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c],k=r*N+c;if(g&&g.t===RED&&!g.pop&&g.dying===undefined&&!pick.includes(k))ds.push(k)}  // ally Varro: Andressa shoots 3 more Diamonds
+    for(let i=0;i<3&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
   clearLog();Sfx.bucket();floats.push({s:'×1.25!',x:c0+.5,y:r0-.2,life:1.4});
-  pop('<span style="color:#ff9ad5">'+pick.length+' '+GEMS[t].n+(pick.length===1?'':'s')+' shattered</span><small>Worth 1.25x</small>');
+  pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Andressa shoots '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
   state='idle';$('choose').classList.remove('on');finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25)}
 function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult){
   const gs=[];cells.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];if(keepSL&&g.t===SL)return;g.pop=true;gs.push(g)});

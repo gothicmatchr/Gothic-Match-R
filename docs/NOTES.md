@@ -370,9 +370,12 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Soundly beaten** (Jamil): only a full armour strip unlocks the full after-win scene (fear lines, secrets, recruits,
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
+  Soundly beaten (Jamil): Jack doesn't join but tells more (the weeping-eye sigil, cargo carried into the bay) and gives a
+  Morwen hint; **Varro joins** (`fx:{ally}`, `ALLIES`, `Prog.run.allies` per run, Journal > Allies): your Goblet power also
+  shatters 3 Diamonds (`starPick`); Morwen won't join, prefers death, and tells of August's bargain (a "tenant" lends him
+  strength) and the fire. Oren joins (story only so far); Dask wants to know how.
 - **The Envoy is frighteningly strong**: foes say `dread` lines when you land a big blow (≥ max(40, 8% HP), twice a fight,
-  `strikeFx`) and `low` lines hint at it. Beaten foes react by personality: Varro flees, Jack and Oren join, Morwen and
-  Dask want to know how. August knows what the Envoy is (low-key: neither of them is ordinary, "the night of the fire").
+  `strikeFx`) and `low` lines hint at it. Beaten foes react by personality (see Soundly beaten). August knows what the Envoy is (low-key: neither of them is ordinary, "the night of the fire").
 - **Scenes**: the Envoy is always seen **from behind** (hooded travel cloak, satchel strap; never named or gendered;
   characters say envoy / stranger / city-folk), in the lower left (`Envoy.art()`, a 96×128 design grid at ×1.35, same pixel
   size as the enemies). The character stands on the right facing us (the enemy figure itself, or a story NPC such as
