@@ -452,9 +452,10 @@ FACES.Ruck={o:[74,29],
     for(let x=5;x<=26;x++)P(x,17,k(2));for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));   // a heavy brow
     for(let y=21;y<=27;y++){P(15,y,k(4));P(16,y,k(4))}P(14,26,k(3));P(17,26,k(2));for(let x=13;x<=18;x++)P(x,28,k(2));P(12,27,k(1));P(19,27,k(1));  // a broad, flattened nose
     for(let y=24;y<=31;y++){P(5,y,k(3));P(26,y,k(2))}
-    for(let y=29;y<=46;y++)for(let x=3;x<=28;x++){if(y<33&&x>9&&x<22)continue;if(y>=33&&y<=36&&x>=11&&x<=20)continue;if((x*3+y*2)%4===0||(x+y)%3===0)S(x,y,y>41||x>23?st(1):st(2))}  // coarse dark stubble
-    for(let x=11;x<=20;x++)if(x%2)S(x,32,st(2));
-    for(let i=0;i<=10;i++){const x=21+i,y=Math.round(34-i*1.1);P(x,y,k(6));P(x,y+1,k(2))}},  // the scar, mouth corner to ear
+    for(let y=29;y<=46;y++)for(let x=3;x<=28;x++){if(y<33&&x>9&&x<22)continue;if(y>=33&&y<=36&&x>=11&&x<=20)continue;  // stubble: a solid blue-grey shadow over the jaw,
+      S(x,y,(x*7+y*3)%13===0?k(1):x>23||y>41?k(1):k(2))}                                                          // flecked darker here and there (not a checkerboard)
+    for(let x=11;x<=20;x++)S(x,32,k(2));
+    for(let i=0;i<=9;i++){const x=21+i,y=Math.round(35-i*1.2);P(x,y,k(6));P(x,y-1,k(5))}},  // the scar: a clean pale seam from the corner of his mouth up to his ear
   fn(P){const k=i=>C_('skin',i),h=C_('obsidian',1),e=C_('oxblood',1);
     for(const s of[1,-1]){const X=x=>s>0?x:31-x;[[6,17],[7,17],[8,18],[9,18],[10,18],[11,19],[12,19]].forEach(([x,y])=>P(X(x),y,h));  // brows driven down
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,C_('bone',1));P(X(9),20,e);P(X(10),20,C_('obsidian',0));P(X(11),20,k(2))}
