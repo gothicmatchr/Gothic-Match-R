@@ -71,3 +71,5 @@ const SLING_MIN_PULL=.3,SLING_MIN_DOWN=.12;
 const LIGHT_HOLD=.1,SWELL=.14,POST=.22;
 // After her rage tears up the board, the Plus gems she conjures heal the enemy as they cascade, up to this share of max HP
 const RAGE_HEAL=.1;
+// Danger state: below this share of max HP the enemy sags, pants and braces a hand on the frame (Pose.setTired)
+const DANGER=.25;

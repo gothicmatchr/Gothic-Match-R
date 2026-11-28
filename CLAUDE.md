@@ -288,6 +288,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   strikes land on that piece (steel sparks + clank), the rest on the body (pale dust + thwack; no blood). Also on
   bucket body blows and crush on skin.
 - The Summon/Power bar pulses (slow opacity, `.bar.warn`) once it is `SUMMON_WARN` (75%) full, as a warning.
+- **Danger state** (enemy below `DANGER`, 25% HP): the enemy sags (`Pose.setTired`, `TIRED` in pose.js: lower, leaning),
+  heaves for breath (quick heavy breathing bob), the weapon arm droops and the free (left) hand reaches down to brace on
+  the frame below; the face switches to the open-mouthed `ff` (panting), and pale breath puffs leave the mouth on each
+  exhale (`breathPuff`, fx layer, off in low effects). Eases in; the threat pose on its turn overrides it.
 - Merchant: a button in the top bar (`#merchBtn`, a coin pouch in V2) opens the mid-battle merchant on your turn at
   `EMERGENCY_MULT` prices (same as the satchel's +), because the satchel row sits below the fold on most phones.
 - **Prelude** (before each new fight, not on a retry): the board is hidden (`.box.intro`) and the enemy speaks on
