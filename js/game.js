@@ -332,7 +332,7 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
   arrow=null;$('lackey').classList.remove('on','shoot');const T=A.tgt,cells=[[T.r,T.c]];
   if(T.special){for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(r===T.r&&c===T.c)continue;const t=grid[r][c].t;if(t>=SP)continue;if((r-T.r)**2+(c-T.c)**2<=LACKEY.radius*LACKEY.radius+.01)cells.push([r,c])}
     rings.push({x:A.tx,y:A.ty,t:0});burstFx(A.tx,A.ty,['#ffffff','#ffd166','#c84a2a','#7a5a3a'],50,cell*8);shake();buzz([40,30,100]);
-    pop('<span style="color:#c8a070">'+LACKEY.name+' shatters your '+(grid[T.r][T.c].t===SP?'force':grid[T.r][T.c].t===CR?'crush':'slingshot')+' gem!</span>','foe')}
+    pop('<span style="color:#c8a070">'+LACKEY.name+' shatters your '+(grid[T.r][T.c].t===SP?'cleave':grid[T.r][T.c].t===CR?'crush':'slingshot')+' gem!</span>','foe')}
   else{burstFx(A.tx,A.ty,['#ffffff','#c84a2a'],16,cell*4);buzz(40);pop('<span style="color:#c8a070">'+LACKEY.name+'\'s arrow</span><small>No special gems, so she hit the bottom row</small>','foe')}
   for(const[r,c]of cells){const g=grid[r][c];g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true)}
   popExtra=0;state='popping';popT=0}
@@ -526,7 +526,7 @@ function step(){
   firstStep=false;
   if(dbl){const hits=Math.min(4,kinds);floats.push({s:'MULTI-STRIKE x'+hits+'!',x:N/2,y:N/2,life:1.8});pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
-  made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Force gem!',x:c+.5,y:r+.1,life:1.6})});
+  made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot!':'Cleave gem!',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
   if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length))}
   if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);
@@ -653,14 +653,20 @@ function burstAt(r0,c0,rad,ok,perfect){
   else if(ok){
     pixels(c0+.5,r0+.5,['#fff6d5','#ffd166','#f5a623','#c47f00'],46,1);
     for(const g of gs)if(g.t<TYPES)pixels(g.x+.5,g.y+.5,COLORS[g.t],4,.6);
-    floats.push({s:(perfect?'PERFECT! ':'')+'Burst '+rad+'!'+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();
+    if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave!':'Cleave!')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();
     if(perfect){reds.forEach(k=>pixels(k%N+.5,Math.floor(k/N)+.5,COLORS[RED],10,.8));
       chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+2*(chainN-1);
       let tot=0;const broke=[];armDur.forEach((d,i)=>{if(d<=0)return;Scars.armour(i,false);const hit=Math.round(foe.arm[i][2]*pct/100);armDur[i]=Math.max(0,d-hit);tot+=Math.min(d,hit);if(armDur[i]<=0)broke.push(PIECES[i])});
+      let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // MAX CHAIN: the current armour piece is torn clean off, a gold jackpot, and a free turn
+        const p=piece();if(p<4){armDur[p]=0;Scars.armour(p,true);if(!broke.includes(PIECES[p]))broke.push(PIECES[p]);say('armour',true)}
+        freeMove=true;addMoney(MAXCHAIN_GOLD);flyIcon(cv,$('money').parentNode,icons[COIN],8,hud);
+        floats.push({s:'MAX CHAIN!',x:N/2,y:N*.3,life:2.2,big:true,col:'#ffd166'});floats.push({s:'+'+MAXCHAIN_GOLD+' gold · free turn',x:N/2,y:N*.3+.9,life:2.2,col:'#fff2c4'});
+        hitStop=.14;flash($('main'),'slam');Sfx.boom(4);Sfx.play('gold_perfect',1.12);buzz([80,40,80,40,200]);
+        const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
       boardDirty=true;
       const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe();
-      pop('<span style="color:#ffd166">'+(chainN>1?'Chain strike x'+chainN+'!':'Perfect release!')+'</span><small>'+reds.length+' diamonds destroyed · all armour -'+Math.round(pct)+'% ('+tot+')'+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
+      pop('<span style="color:#ffd166">'+(maxed?'MAX CHAIN!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+reds.length+' diamonds destroyed · all armour -'+Math.round(pct)+'% ('+tot+')'+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
   }else floats.push({s:'Fizzle…',x:c0+.5,y:r0-.3,life:1.2});
 }
 function pixels(x,y,cols,n,sp){

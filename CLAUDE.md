@@ -179,10 +179,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
 - Rage at one armour piece left: enemy destroys ~30% of gems, refilled with Plus gems;
   music crossfades to the rage version.
-- **Force gem** (4+ in a line): tap clears 1 above/below; hold to charge a ring, release in the
+- **Cleave gem** (shown as "Cleave" since Jamil renamed it; still "force"/`SP` in code) (4+ in a line): tap clears 1 above/below; hold to charge a ring, release in the
   perfect band (fizzles if overshot). Perfect: up to 5 diamonds destroyed, all armour −12–16% (`FORCE_CUT`),
   chain strikes on consecutive turns +2% each up to 5. Gives 8–12 gold, delays the enemy.
   Drag horizontally only; other gems slide through it on both axes. No gravity.
+- **MAX CHAIN**: the 5th perfect Cleave in a row (`CHAIN_MAX`) also tears the current armour piece clean off, pays
+  `MAXCHAIN_GOLD` (60) with coins flying to the purse, and makes the move a free turn (`freeMove`), with a big "MAX CHAIN!"
+  moment (hit-stop, slam, ring, gold burst, `Sfx.boom` + `gold_perfect`). The chain then resets to 0 (Jamil's choice).
 - **Crush gem** (`CR`): every 2nd perfect force hit in a row (chain links 2 and 4) earns one. Once that
   burst settles it falls from the top of that column and smashes into the second force gem's spot
   (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: hold it (after `HOLD`, like the force gem) and a meter appears across the board with an iron
