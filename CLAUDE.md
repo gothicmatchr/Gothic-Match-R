@@ -135,9 +135,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   The Next button cycles through all 11. `sfx/*.ogg`.
   The Options panel (`#volPanel`) shows the current track and has a Next button (`Music.next`, names in `NAMES` in audio.js).
   In V2 it opens from a **crimson cloth** knotted round the stage's top gold rim (`#optBtn`, `--cloth` drawn in board2.js);
-  the ♪ button is hidden in V2 (V1 still uses it). Options also has **Battle log** (debug): `#logView`, a full-height list of
-  every log line, toast, turn change and burst of damage with time, both HPs and armour left (`LOG`/`logIt` in game.js,
-  last 1000 lines, kept across battles), with Copy to paste it into a bug report.
+  the ♪ button is hidden in V2 (V1 still uses it). Options also has **Battle log** (debug, `#logView`). It opens on the
+  **Battle report** (`js/stats.js`, `Stat`): each action is labelled as it starts (`Stat.act`: slide, cleave with its link,
+  crush and its zone, slingshot, chalice, Goblet pick, item, relic; enemy move, summon, spell, vial, cross slash, rage,
+  hidden breastplate, poison tick) and `Stat.tick()` (every frame) charges whatever changed to the live action: enemy HP,
+  each armour piece, your HP, gold; hooks add the chain, multi-strike count, gem kinds matched and notes (ward blocks,
+  gold stolen, heals snatched, breaks). The report has a header (enemy, HP, every, armour, relics, edges), one line per
+  action grouped by turn, and totals: dealt / taken / healed / gold by source, your actions, best chain, biggest action,
+  and when each piece broke. Copy copies all battles this session (last 8) plus the live one; "Raw" switches to the old
+  line-by-line log (`LOG`/`logIt`). `REPORT=1 node tools/tests/balance.js` prints each bot battle's report.
 - `tools/music/` — MIDI sources and Python generators for all audio (see below).
 - `tools/tests/` — headless Playwright stress bot and performance test (see below).
 

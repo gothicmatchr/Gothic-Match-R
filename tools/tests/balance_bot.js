@@ -20,5 +20,5 @@ window.__botAct=function(){
       let v=0;m.hit.forEach(k=>{const g=T[Math.floor(k/N)][k%N];v+=g===RED?-4:g===GREEN?(hp<70?3:.5):g===COIN?1:3});
       v+=m.big.length*7+Math.random();if(v>bv){bv=v;best=[axis,i,o,t]}}}
   if(!best)return 'nomove';const[axis,i,o,t]=best;__bal.pt++;
-  setLine(grid,axis,i,slide(lineOf(grid,axis,i),o,t));clearLog();chainN=0;firstStep=true;lastMoved=grid[axis==='h'?i:t][axis==='h'?t:i];pendingTurn=true;phase='player';combo=0;state='falling';return 'move'};
+  Stat.act("you","slide");setLine(grid,axis,i,slide(lineOf(grid,axis,i),o,t));clearLog();chainN=0;firstStep=true;lastMoved=grid[axis==='h'?i:t][axis==='h'?t:i];pendingTurn=true;phase='player';combo=0;state='falling';return 'move'};
 function charge0(){return 1-PERFECT/2} // centre of the perfect band (band sits at the end of the ring)

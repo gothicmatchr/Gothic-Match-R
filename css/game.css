@@ -507,3 +507,5 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 /* short phones (e.g. 320x568, 360x640): the square board would take most of the height and squeeze the enemy panel until
    its header sat on the enemy's face, so the board is capped at about half the screen height and centred */
 @media (min-aspect-ratio:11/20){.art2 main>.arena{width:min(100%,calc(45dvh + 32px));justify-self:center}}
+
+#logList .rep{white-space:pre-wrap;color:#d8ccb4;font-size:11px;line-height:1.45}

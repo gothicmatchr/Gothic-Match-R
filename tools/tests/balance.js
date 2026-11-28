@@ -14,6 +14,7 @@ const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf
     let res='timeout';for(let s=0;s<6000;s++){await pg.evaluate(()=>{__tick(8);__botAct()});
       const st=await pg.evaluate(()=>state);if(st==='over'){res=await pg.evaluate(()=>hp<=0?'LOSE':'win '+armDur.filter(d=>d<=0).length+'/4 armour');break}}
     const r=await pg.evaluate(()=>({...__bal,gold:money-__bal.gold0,hits:undefined,avgHit:__bal.hits.length?Math.round(__bal.hits.reduce((a,b)=>a+b,0)/__bal.hits.length):0,err:window.__err||''}));
+    if(process.env.REPORT)console.log(await pg.evaluate(()=>Stat.report())+'\n');  // REPORT=1: print each battle's report
     rows.push({foe:['Jack','Varro','August','Morwen','Oren','August2','Dask'][fi],res,...r});await pg.close()}
   await b.close();fs.rmSync(dst,{recursive:true,force:true});
   for(const r of rows)console.log(`${r.foe.padEnd(7)} ${r.res.padEnd(16)} myTurns ${String(r.pt).padStart(3)} foeTurns ${String(r.et).padStart(3)} dmgTaken ${String(r.taken).padStart(4)} avgHit ${String(r.avgHit).padStart(3)} maxHit ${String(r.maxHit).padStart(3)} falls ${r.falls} minHp ${r.minHp} foeHealed ${r.foeHeal} crush ${r.crush||0} gold ${r.gold} familiar ${r.fam||0}${r.err?' ERR '+r.err.slice(0,200):''}`)})();
