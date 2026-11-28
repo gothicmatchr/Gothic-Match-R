@@ -27,7 +27,7 @@ const STORY={
       {ask:[{l:"One of whom?",fx:{next:'ward'},then:[{s:'npc',t:"The ones who wear a sigil under their sleeves. They meet below the tide-line. They are gathering."},{s:'npc',t:"Here. A word against the dark. Say it before your next fight, and keep your shield up."}]},
             {l:"Where are the cargoes?",fx:{gold:25},then:[{s:'npc',t:"Goods are only half of what they take. They take people too. Unwilling hands, to haul and dig and kneel for them."},{s:'npc',t:"Take the offering box. The saints will not miss it."}]}]},
       {s:'npc',t:"I meddled with small magics. What sleeps under that coast is not small. Something old wants feeding, envoy."},
-      {ask:[{l:"Then help me stop it.",fx:{relic:'candle'},then:[{s:'npc',t:"Help? ...Take this candle, then. Light it, and whatever they summon will come slower to your call."}]},
+      {ask:[{l:"Then help me stop it.",fx:{relic:'hush'},then:[{s:'npc',t:"Help? ...Take this candle, then. Light it, and whatever they summon will come slower to their call."}]},
             {l:"You'll answer for your own part.",fx:{gold:40,next:'foeSummon'},then:[{s:'npc',t:"Everyone answers, in the end. Take my purse, and my curse with it. The road ahead will know you are coming."}]}]}]},
     Varro:{h:'Varro of Szarronetska',t:"Varro, a blustering highwayman, robbed the road but swore he never took whole caravans. Something howls by the salt marsh. He named the town: Brackmoor, a nest of fishermen and smugglers.",lines:[
       {s:'npc',t:"I yield! I yield. Hah... you fight like a tax collector."},
@@ -57,13 +57,13 @@ const STORY={
       {if:'beat:Oren',then:[{s:'npc',t:"You've been up the hill already? Then you know more'n me. The Captain was a decent sort, once."}],
         else:[{s:'npc',t:"Folk here don't trust outsiders. The last ones askin' questions went up to see the Captain at the garrison. Never came back down the hill."}]},
       {ask:[{l:"Keep your head down, Jack.",fx:{next:'ward'},then:[{s:'npc',t:"Always do, kind ser. You keep yours up. They come at you quick, the ones up there. Shield first, questions after."}]},
-            {l:"Here. Buy the dog some bread.",fx:{gold:-20,relic:'penny'},then:[{s:'npc',t:"...You're a strange one, city-folk. Here. Me lucky penny. Never did me much good, but maybe it likes you better."}]}]}]},
+            {l:"Here. Buy the dog some bread.",fx:{gold:-20,next:'foeHurt'},then:[{s:'npc',t:"...You're a strange one, city-folk. Here's one for free: the Captain's men drink at dusk. Hit 'em then, and they'll be slow."}]}]}]},
     Oren:{h:'Captain Oren',t:"Captain Oren held the garrison above Brackmoor by oath. His men guard the warehouses and the sealed cellars that run down to the sea, where chains rattle at night. His orders come sealed from the warlord Dask.",lines:[
       {s:'npc',t:"Hold. I yield the gate. ...You fight for the city?"},
       {ask:[{l:"What does the garrison guard?",fx:{item:'holy'},then:[{s:'npc',t:"We were told: the warehouses below. Locks, ledgers, no questions. I have asked no questions for a year."},{s:'npc',t:"Take this from the chapel stores. You will want it, where you are going."}]},
             {l:"Where are the missing people?",fx:{next:'chalice'},then:[{s:'npc',t:"Below the fort, cellars run down to the sea. I was ordered never to open them. At night I hear the chains."},{s:'npc',t:"Take what supplies you need. Fill your cups. You'll need everything."}]}]},
       {s:'npc',t:"The orders come sealed, from the warlord who holds this coast. Dask. And Dask answers to someone I have never seen."},
-      {ask:[{l:"Open the cellars. Now.",fx:{relic:'token',next:'foeQuick'},then:[{s:'npc',t:"...Aye. It is past time."},{s:'npc',t:"(Thin, frightened faces blink in the torchlight. One presses a carved token into your hand.) Dask will hear of this before dawn."}]},
+      {ask:[{l:"Open the cellars. Now.",fx:{relic:'oil',next:'foeQuick'},then:[{s:'npc',t:"...Aye. It is past time."},{s:'npc',t:"(Thin, frightened faces blink in the torchlight. One presses a flask of rust-black oil into your hand: for the warlord's steel.) Dask will hear of this before dawn."}]},
             {l:"Pay me, and I'll keep quiet.",fx:{gold:60},then:[{s:'npc',t:"So the city is no better than the coast. Take the pay chest, then. And go."}]}]}]},
     Dask:{h:'Warlord Dask',t:"Warlord Dask serves the Tide-Mother, who gives strength and asks for hands, many hands. Every cargo and every captive goes down to a drowned chapel under the bay. She is waking.",lines:[
       {s:'npc',t:"HA... you... hit... strong."},
@@ -72,7 +72,7 @@ const STORY={
       {s:'npc',t:"You think you won? She is waking. Soon you will hear her sing."},
       {s:'you',t:"Then that is where I'm going."}]}}};
 // milestone relics: a first win over each enemy, and a first full armour strip
-const MILESTONE={Morwen:'cup',Varro:'fletch',Jack:'herb',Oren:'medal',Dask:'hearth'};
+const MILESTONE={Morwen:'lantern',Varro:'skin',Jack:'glove',Oren:'steward',Dask:'shuffle'};
 
 // the Envoy from behind: a deep hood, a long travel cloak with folds, a satchel strap across the back.
 // Pixel art on a 96x128 grid in palette colours (dark blue cloak, leather, wood), dithered cloth, a moonlit rim on both edges.

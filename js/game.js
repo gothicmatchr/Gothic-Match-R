@@ -81,6 +81,7 @@ function renderFoe(){
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>(foe.every||EVERY));
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
+    if(off&&!g.classList.contains('off')&&lastDur[p]>0&&Prog.on('glove')){addMoney(12);floats.push({s:'+12 gold',x:N/2,y:1,life:1.5,col:'#e8d08a'})}  // Cutpurse Glove
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
     g.classList.toggle('off',off&&!pendingSmash.has(p))});
   lastDur=armDur.slice();chips();
@@ -149,7 +150,7 @@ function shake(){const m=$('main');m.classList.remove('hurt');void m.offsetWidth
 /* ---------- combat ---------- */
 function fire(t,src,only){Sfx.bucket();
   let p=piece();
-  if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK*(Prog.on('fletch')?1.3:1):pc[1]===t?.5:1,dmg=Math.round(G.dmg*m),d=Math.min(dmg,armDur[only]-1);
+  if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak! ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');buzz(25);renderFoe();return true}
   if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4);foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);Scars.skin(2);
@@ -157,7 +158,7 @@ function fire(t,src,only){Sfx.bucket();
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
     buzz(25);renderFoe();return true}
-  const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK*(Prog.on('fletch')?1.3:1):pc[1]===t?.5:1;
+  const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1;
   let dmg=Math.round(G.dmg*m),left=dmg;const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);
   while(left>0&&p<4){const d=Math.min(left,armDur[p]);armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);p++}}
   pop(G.atk+' '+dmg+(t===3?' (3 hits)':'')+'<small>'+(m>1?'Weak! ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken!':'')+'</small>');
@@ -193,7 +194,7 @@ function hurtMe(d,label,backlash){
 }
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
-    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2*(foe.greed||1)*(Prog.on('penny')?.5:1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
+    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
     if(greens){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){hurtMe(hits*foe.hit*mult*cm,foe.key+' strikes!');if(!foe.powerAll)power+=reds}
@@ -201,7 +202,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
     let g2=0,r2=0;for(const g of gs){if(g.t===GREEN)g2++;else if(g.t===RED)r2++}
     if(g2){const h=Math.min(g2*3*mult,foe.hp-foeHp,rageLeft);rageLeft-=h;foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
-    if(r2)hurtMe(r2*foe.hit,'Diamonds burn you',true);
+    if(r2)hurtMe(burnOf(r2),'Diamonds burn you',true);
     renderFoe();return}
   let pts=bonus,reds=0,greens=0,coins=0;const add=Array(TYPES).fill(0);
   for(const g of gs){const t=g.t;if(t>=SP)continue;
@@ -209,7 +210,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
     pts+=GEMS[t].pts;if(t===GREEN)greens++;else add[t]+=GEMS[t].pts;if(t===COIN)coins++}
   pts*=Math.max(1,combo)*mult;
   const healer=rageHeal;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
-  if(coins){const gg=Math.round(coins*(COIN_GOLD+(Prog.on('penny')?1:0))*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
+  if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
   let ad=0,spill=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x1.5, resisted x0.5)
     for(const g of gs){if(!ATK.includes(g.t))continue;const pc=foe.arm[ap],m=pc[0]===g.t?ARMOUR_WEAK:pc[1]===g.t?ARMOUR_RESIST:1;ad+=DMG*ARMOUR_HIT*mult*cm*m}
@@ -226,15 +227,15 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
     else if(foe.snatch&&isMatch&&foeHp<foe.hp&&performance.now()-snatchT>SNATCH_GAP*1000&&Math.random()<SNATCH_CHANCE){  // Poor Jack grabs your heal
-      snatchT=performance.now();const h=Math.min(Math.round(greens*2*mult*(Prog.on('hearth')?1.5:1)),foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;
+      snatchT=performance.now();const h=Math.min(Math.round(greens*2*mult),foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;
       for(const g of gs)if(g.t===GREEN)snatched.add(Math.round(g.y)*N+Math.round(g.x));  // their dust flies to his bar
       sayText(foe.lines.snatch[0]);Sfx.play('gold',.8);pop('<span style="color:#5fdc7a">'+foe.key+' snatches your heal +'+h+'</span>','foe')}
-    else{const h=Math.min(Math.round(greens*2*mult*(Prog.on('hearth')?1.5:1)),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe()}
+    else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe()}
   }
   if(isMatch&&reds){
-    hurtMe(reds*foe.hit,'Diamonds burn you',true);power+=reds;
+    hurtMe(burnOf(reds),'Diamonds burn you',true);power+=reds;
   }
-  if(!noGauge){const ck=Prog.on('cup')?1.25:1;for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
+  if(!noGauge){const ck=1;for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
   renderGauges();renderFoe();hud();
 }
 let rageHeal=false,rageLeft=0,snatchT=-1e9;const snatched=new Set();  // snatched: green cells whose heal Jack took  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
@@ -263,7 +264,7 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——')}
-  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();return enemyMove()}}
   renderFoe();
   if(!hasMove()){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
@@ -388,6 +389,35 @@ function stashArmour(){state='spell';const L=foe.lines.stash;if(L)sayText(L[Math
     const el=f.querySelector('.arm[data-p="'+p+'"]');if(el)flash(el,'struck');rings.push({x:fr.left+fr.width/2,y:fr.top+fr.height*.6,t:0});
     burstFx(fr.left+fr.width/2,fr.top+fr.height*.6,['#c4945e','#9a6a44','#e8d08a'],lowFx?10:22,cell*4);
     setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)},900)}
+/* ---------- active relics (js/progress.js RELICS with act) ----------
+   Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
+   Steward's Bell, Transmuting Salt, Shuffle Stone: once per fight. Free actions. */
+let relicUses={},lanternCd=0,hint=null;
+const burnOf=n=>Math.round(n*foe.hit*(Prog.on('skin')?.5:1));  // Ironskin Charm halves diamond burns
+function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
+    bar.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
+  bar.innerHTML=Prog.p.equipped.filter(id=>RELICS[id].act).map(id=>{const r=RELICS[id],left=r.act.cd?(lanternCd?lanternCd:''):relicUses[id],spent=r.act.cd?lanternCd>0:!relicUses[id];
+    return`<button type="button" class="relicbtn${spent?' spent':''}" data-r="${id}" style="--c:${r.col}" aria-label="${r.n}" data-n="${left||''}"></button>`}).join('')}
+function bestPlayerMove(){const T0=types();let best=null,bs=0;
+  for(const axis of['h','v'])for(let i=0;i<N;i++){const L0=lineOf(T0,axis,i);for(let o=0;o<N;o++){if(L0[o]>=SP)continue;
+    for(let t=0;t<N;t++){if(t===o)continue;const T=T0.map(r=>r.slice());setLine(T,axis,i,slide(L0,o,t));const m=matchesIn(T,'p');if(!m.hit.size)continue;
+      const kinds=new Set();let n=0,reds=0;m.hit.forEach(k=>{const v=T[Math.floor(k/N)][k%N];kinds.add(v);n++;if(v===RED)reds++});
+      const sc=n-reds*1.5+kinds.size*3+(m.big&&m.big.length?4:0)+Math.random()*.3;if(sc>bs){bs=sc;best={axis,i,o,t}}}}}
+  return best}
+function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||phase!=='player'){nudge(el);Sfx.clunk(locked);return}
+  if(r.act.cd){if(lanternCd>0){nudge(el);Sfx.clunk();return}const m=bestPlayerMove();if(!m){nudge(el);Sfx.clunk();return}
+    hint={...m,life:6};lanternCd=r.act.cd;Sfx.forge();boardDirty=true}
+  else{if(!relicUses[id]){nudge(el);Sfx.clunk();return}
+    if(id==='steward'){const h=Math.min(25,MAXHP-hp);hp+=h;turns+=1;renderMe();renderFoe();flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);flash($('turns'),'bump');Sfx.bucket();
+      pop('<span style="color:#e8d08a">Your steward arrives</span><small>Binds '+h+' HP of wounds · the enemy waits a turn</small>')}
+    else if(id==='salt'){const cells=[];for(let r2=0;r2<N;r2++)for(let c=0;c<N;c++)if(grid[r2][c]&&grid[r2][c].t===RED)cells.push([r2,c]);if(!cells.length){nudge(el);Sfx.clunk();return}
+      for(const[r2,c]of cells){const ok=[1,2,3,4,5].sort(()=>Math.random()-.5).find(t=>{grid[r2][c].t=t;return!matchesIn(types(),'all').hit.size})??1;grid[r2][c].t=ok;pixels(c+.5,r2+.5,['#eceef2','#c4cad2','#ffffff'],8,.7)}
+      boardDirty=true;Sfx.gold(true,2);pop('<span style="color:#c4cad2">Transmuting Salt</span><small>'+cells.length+' diamonds turn to other gems</small>')}
+    else if(id==='shuffle'){const slots=[];for(let r2=0;r2<N;r2++)for(let c=0;c<N;c++)if(grid[r2][c].t<SP)slots.push([r2,c]);const pool=slots.map(([r2,c])=>grid[r2][c].t);let tries=0;
+      do{pool.sort(()=>Math.random()-.5);slots.forEach(([r2,c],k)=>grid[r2][c].t=pool[k]);if(++tries>60)slots.forEach(([r2,c])=>grid[r2][c].t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);
+      for(const[r2,c]of slots){grid[r2][c].jv=-1.5;pixels(c+.5,r2+.5,['#c24a44','#e07a60'],2,.5)}boardDirty=true;shake();Sfx.boom(1);pop('<span style="color:#e07a60">Shuffle Stone</span><small>The board is shaken up anew</small>')}
+    relicUses[id]--}
+  renderRelics();buzz(20)}
 function runFamiliar(){state='lackey';say('lackey',true);Sfx.caw();
   pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
   Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
@@ -439,7 +469,7 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
 function win(){
   if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key];
     if(Prog.beat(foe.key)&&m&&!Prog.p.owned.includes(m))extra.push({fx:{relic:m}});
-    if(armDur.every(d=>d<=0)&&Prog.stripped())extra.push({fx:{relic:'whet'}});
+    if(foe.key==='Dask')Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const S=STORY.after[foe.key];
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
       Music.setTrack(MUS_VIGIL);Story.play([...S.lines,...extra],foe.name,()=>win(),{key:foe.key,h:S.h,t:S.t});return}
@@ -462,6 +492,7 @@ $('over').addEventListener('click',e=>{
     overlay(`<h3>${act==='spare'?'Spared':'Slain'}</h3><p>${act==='spare'?foe.spare:foe.kill}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%FOES.length;if(fi===0)Prog.newRun();battle()}
   else if(act==='pedlar')pedlar();
+  else if(act==='buyrelic'){const R=RELICS[a.dataset.k];if(money<R.price){nudge(a);Sfx.clunk();return}addMoney(-R.price);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
@@ -482,7 +513,8 @@ function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle
   overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(Prog.p.trader?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
 // the Pale Pedlar (unlocked in the story): rarer wares, after a victory only
-function pedlar(){let rows='';for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL;
+function pedlar(){let rows='';if(!Prog.p.owned.includes('salt')){const R=RELICS.salt,can=money>=R.price;
+    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (relic)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="salt" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL;
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}
@@ -577,12 +609,13 @@ function battle(opt){
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
-  foe=FOES[ORD()];foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;qDmg=0;poison=0;vialQ=false;stashUsed=false;snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;armDur=foe.arm.map(a=>a[2]);rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;  // ?noprelude: test toolsif(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
-  if(Prog.on('medal'))ward=1;if(Prog.on('token'))turns+=1;
+  if(Prog.on('oil'))armDur=armDur.map(d=>Math.round(d*.8));  // Rusting Oil
+  relicUses={};for(const id of Prog.p.equipped){const a=RELICS[id].act;if(a)relicUses[id]=a.uses||0}lanternCd=0;hint=null;renderRelics();
   if(!(opt&&opt.retry))for(const b of Prog.takeNext()){
     if(b==='ward')ward=1;else if(b==='chalice'){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap*.5}renderGauges()}
     else if(b==='foeHurt')foeHp=Math.round(foe.hp*.9);else if(b==='foeSummon')power=capOf()*.5;else if(b==='foeQuick')turns=1;
@@ -742,7 +775,7 @@ function burstAt(r0,c0,rad,ok,perfect){
   // burn you, as matching them does: the tradeoff (Jamil). (Perfect releases no longer snipe random diamonds elsewhere.)
   const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
-  if(burnt)hurtMe(burnt*foe.hit,'Diamonds burn you',true);
+  if(burnt)hurtMe(burnOf(burnt),'Diamonds burn you',true);
   if(ok==='tap'){pixels(c0+.5,r0+.5,['#ffd166','#f5a623'],14,.6);buzz(40)}
   else if(ok){
     pixels(c0+.5,r0+.5,['#fff6d5','#ffd166','#f5a623','#c47f00'],46,1);
@@ -956,7 +989,7 @@ function targets(){
 let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
-  idleTaunt(now);Crow.tick(dt);
+  idleTaunt(now);Crow.tick(dt);if(hint){hint.life-=dt;if(hint.life<=0||drag||state!=='idle')hint=null}
   if(foe&&foe.noSummon&&state!=='over'&&!Story.on){const k=power/capOf();frame.au=(frame.au||0)+dt;
     if(k>.2&&!lowFx&&frame.au>.35-.2*k){frame.au=0;const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect();
       if(r&&fxp.length<PCAP())fxp.push({x:r.left+r.width*(.25+.5*Math.random()),y:r.top+r.height*(.45+.4*Math.random()),vx:(Math.random()-.5)*8,vy:-14-20*k,life:.9+.6*k,s:2+Math.round(2*k),col:Math.random()<.5?'rgba(58,192,176,.7)':'rgba(154,114,196,.6)',puff:1})}
@@ -1097,6 +1130,10 @@ function draw(){
     ctx.restore()}
   if(top){const s=1.15;ctx.drawImage(sprites[top.t],top.x*cell-cell*(s-1)/2,top.y*cell-cell*(s-1)/2,cell*s,cell*s)}
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;const z=p.s*cell;ctx.fillRect(Math.round(p.x*cell-z/2),Math.round(p.y*cell-z/2),Math.round(z),Math.round(z))}ctx.globalAlpha=1;
+  if(hint&&hint.life>0){const H=hint,pl=.5+.5*Math.sin(performance.now()/160),cellAt=k=>H.axis==='h'?[k,H.i]:[H.i,k],[sx,sy]=cellAt(H.o),[tx,ty]=cellAt(H.t);  // Seer's Lantern
+    ctx.save();ctx.globalAlpha=.55+.45*pl;ctx.strokeStyle='#fff2c4';ctx.lineWidth=Math.max(2,cell*.07);ctx.strokeRect(sx*cell+3,sy*cell+3,cell-6,cell-6);
+    ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
   for(const f of floats){if(f.big)ctx.font='400 '+Math.round(cell*.62)+'px Marcellus,system-ui,sans-serif';const y=Math.max(cell*.4,(f.y-(1-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
 }

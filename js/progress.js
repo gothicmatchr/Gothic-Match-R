@@ -1,20 +1,22 @@
 // Progress: permanent relics (kept after game over), the current run (route, next-fight edges, journal), story effects,
 // the Pale Pedlar (a special trader you can unlock) and the Journal screen (story recap + relics to equip).
 //
-// Relics are permanent stat buffs. Earned from some dialogue replies and from feats (first win over each enemy, a first
-// full armour strip). You own any number; up to RELIC_SLOTS (3) are equipped at a time (Journal > Relics). game.js asks
-// Prog.on(id) where each one bites.
-const RELIC_SLOTS=3;
+// Relics: permanent, kept after a defeat and across new games. The drip-feed (Jamil: manageable, never too easy too soon):
+//  - slots grow slowly: 1 at the start, a 2nd after your first win over Varro, a 3rd after your first win over Dask;
+//  - each relic comes from exactly one place: a first win over an enemy, one dialogue reply, or one costly Pedlar purchase;
+//  - actives have limited uses (once per fight, or a cooldown in your turns), passives are modest;
+//  - relics persist, so every completed run (Dask beaten) makes enemies RUN_SCALE tougher (HP), up to RUN_SCALE_MAX.
+const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
 const RELICS={
-  cup:{n:"Pilgrim's Cup",d:'Chalices fill a quarter faster.',how:'Defeat Sister Morwen.',col:'#c9a24a'},
-  fletch:{n:"Andressa's Fletching",d:'Slingshot hits on armour strike 30% harder.',how:'Defeat Varro.',col:'#9a6a44'},
-  herb:{n:'Bitter Herb',d:'Poison lasts one turn less and stings half as much.',how:'Defeat Poor Jack.',col:'#4f8a7a'},
-  medal:{n:"Iron Saint's Medal",d:'Begin every fight with a Ward raised.',how:'Defeat Captain Oren.',col:'#9aa2ae'},
-  hearth:{n:'Hearthstone',d:'Your Plus matches heal half as much again.',how:'Defeat Warlord Dask.',col:'#c24a44'},
-  whet:{n:'Whetstone',d:'The perfect band on a Cleave is half again as wide.',how:'Strip an enemy of all four armour pieces.',col:'#6e7684'},
-  candle:{n:"Morwen's Black Candle",d:"Enemy Summon and Power bars fill a fifth slower.",how:'Something Morwen might give, if asked kindly.',col:'#5e3a8a'},
-  penny:{n:"Jack's Lucky Penny",d:'+1 gold for every coin gem you match; thieves take half as much.',how:'A kindness in the alleys.',col:'#e8d08a'},
-  token:{n:"Captive's Token",d:"The enemy's first move in every fight comes a turn later.",how:'Someone below the fort needs you.',col:'#8fa6c8'}};
+  lantern:{n:"Seer's Lantern",d:'Tap to light your best move on the board. Every 3 of your turns.',how:'Defeat Sister Morwen.',col:'#e8d08a',act:{cd:3}},
+  skin:{n:'Ironskin Charm',d:'Diamonds burn you for half as much.',how:'Defeat Varro.',col:'#9aa2ae'},
+  hush:{n:'Hush Candle',d:"The enemy's Summon or Power bar fills 30% slower.",how:'Something Morwen might give, if asked kindly.',col:'#5e3a8a'},
+  glove:{n:'Cutpurse Glove',d:'Every armour piece you break drops 12 gold.',how:'Defeat Poor Jack.',col:'#9a6a44'},
+  oil:{n:'Rusting Oil',d:"Enemies start each fight with their armour a fifth weaker.",how:'Someone below the fort needs you.',col:'#4f8a7a'},
+  steward:{n:"Steward's Bell",d:'Once a fight: your steward arrives, binds 25 HP of wounds and makes the enemy wait a turn.',how:'Defeat Captain Oren.',col:'#c9a24a',act:{uses:1}},
+  salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400},
+  shuffle:{n:'Shuffle Stone',d:'Once a fight: the board is shaken up anew.',how:'Defeat Warlord Dask.',col:'#c24a44',act:{uses:1}}};
+const relicSlots=()=>1+(Prog.p.wins.Varro?1:0)+(Prog.p.wins.Dask?1:0);
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
 const BOONS={
   ward:{n:'You start the next fight with a Ward raised.',good:1},
@@ -31,11 +33,13 @@ const Prog=(()=>{
   const KEY='gothicmatchr-progress',RKEY='gothicmatchr-run';
   let p={owned:[],equipped:[],wins:{},strip:false,trader:false},run={order:null,next:[],journal:[]};
   try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  p.owned=p.owned.filter(id=>RELICS[id]);p.equipped=p.equipped.filter(id=>RELICS[id]);p.runs=p.runs||0;  // the first relic set was replaced
   try{Object.assign(run,JSON.parse(localStorage.getItem(RKEY)||'{}'))}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p));localStorage.setItem(RKEY,JSON.stringify(run))}catch(e){}};
   const on=id=>p.equipped.includes(id);
-  function grant(id){if(!RELICS[id]||p.owned.includes(id))return false;p.owned.push(id);if(p.equipped.length<RELIC_SLOTS)p.equipped.push(id);save();return true}
-  function toggle(id){if(!p.owned.includes(id))return;const i=p.equipped.indexOf(id);if(i>=0)p.equipped.splice(i,1);else if(p.equipped.length<RELIC_SLOTS)p.equipped.push(id);else return false;save();return true}
+  function grant(id){if(!RELICS[id]||p.owned.includes(id))return false;p.owned.push(id);if(p.equipped.length<relicSlots())p.equipped.push(id);save();return true}
+  function toggle(id){if(!p.owned.includes(id))return;const i=p.equipped.indexOf(id);if(i>=0)p.equipped.splice(i,1);else if(p.equipped.length<relicSlots())p.equipped.push(id);else return false;save();return true}
+  function finishedRun(){p.runs=(p.runs||0)+1;save()}
   function newRun(){run={order:FOES.map((_,i)=>i),next:[],journal:[]};save()}
   function order(){if(!run.order||run.order.length!==FOES.length)run.order=FOES.map((_,i)=>i);return run.order}
   // apply a story effect; returns the text shown to the player
@@ -53,13 +57,14 @@ const Prog=(()=>{
   function beat(key){const first=!p.wins[key];p.wins[key]=(p.wins[key]||0)+1;save();return first}
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
   function log(entry){run.journal.push(entry);save()}
-  return{on,grant,toggle,newRun,order,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
+  return{on,grant,toggle,finishedRun,newRun,order,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
 const ORD=()=>Prog.order()[fi];
 // relic numbers used by game.js
-const capOf=()=>foe.cap*(Prog.on('candle')?1.25:1);
-const PB=()=>PERFECT*(Prog.on('whet')?1.5:1);
-const poisonTurns=()=>POISON_TURNS-(Prog.on('herb')?1:0),poisonHit=()=>POISON_HIT*(Prog.on('herb')?.5:1);
+const capOf=()=>foe.cap*(Prog.on('hush')?1.3:1);
+const PB=()=>PERFECT;
+const poisonTurns=()=>POISON_TURNS,poisonHit=()=>POISON_HIT;
+const runScale=()=>1+Math.min(RUN_SCALE_MAX,RUN_SCALE*(Prog.p.runs||0));
 
 // ---------- the Journal: story so far + relics ----------
 const Journal=(()=>{let el=null,tab='story';
@@ -71,8 +76,8 @@ const Journal=(()=>{let el=null,tab='story';
   function render(){const b=el.querySelector('.jbody');el.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
     if(tab==='story'){const J=Prog.run.journal||[];
       b.innerHTML=J.length?J.map(e=>`<section><h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
-    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${RELIC_SLOTS}. Relics stay with you after a defeat.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
-      return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
+    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. More slots open as you overcome stronger foes. Relics stay with you after a defeat.${P.runs?' Your foes remember you: they are '+Math.round((runScale()-1)*100)+'% tougher.':''}</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
+      return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
         :`<div class="relic locked"><i></i><div><b>???</b><small>${r.how}</small></div></div>`}).join('')}}
   function open(t){ensure();if(t)tab=t;render();el.hidden=false}
   return{open};

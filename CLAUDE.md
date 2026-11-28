@@ -372,13 +372,19 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Jack; `Prog.order()`, battle() uses `FOES[ORD()]`), unlocking the **Pale Pedlar** (Jack, "Who buys stolen goods?";
   a button beside the after-win merchant selling Tide salt, Saint's bell, Black candle: `PEDLAR_ITEMS`, `special`), or a
   relic. Scripts can branch on who you've beaten this run (`{if:'beat:Oren',then,else}`).
-- **Relics** (`RELICS`): permanent buffs kept in localStorage (`gothicmatchr-progress`) after a defeat or a new game.
-  Earned from feats (`MILESTONE`: first win over each enemy; a first full armour strip gives the Whetstone) and some
-  replies (Morwen's candle, Jack's lucky penny, the captive's token). Own any number, **equip up to 3** (`RELIC_SLOTS`;
-  new ones auto-equip into a free slot). Hooks in game.js via `Prog.on(id)`: cup (chalices +25%), fletch (slingshot
-  armour hits ×1.3), herb (poison -1 turn, half damage), medal (Ward at fight start), hearth (Plus heals ×1.5), whet
-  (perfect Cleave band ×1.5: `PB()`), candle (Summon/Power bars need 25% more: `capOf()`), penny (+1 gold per coin gem,
-  thefts halved), token (enemy's first move a turn later).
+- **Relics** (`RELICS`, Jamil's set): permanent, kept in localStorage (`gothicmatchr-progress`) after a defeat or a new game.
+  Passives: Ironskin Charm `skin` (diamond burns halved: `burnOf`), Hush Candle `hush` (enemy Summon/Power bar needs 30% more:
+  `capOf`), Cutpurse Glove `glove` (+12 gold per armour piece you break), Rusting Oil `oil` (enemy armour starts at 80%).
+  Actives (buttons in `#relicBar` beside the Ward/Pierce badges, free actions on your turn, `useRelic`): Seer's Lantern
+  `lantern` (lights your best move on the board, `bestPlayerMove` + `hint`; every 3 of your turns), Steward's Bell `steward`
+  (+25 HP and the enemy waits a turn), Transmuting Salt `salt` (every diamond turns into another gem, placed so no match
+  forms), Shuffle Stone `shuffle` (board reshuffled with no matches): each once per fight (`relicUses`).
+  **Drip-feed** (keeps difficulty manageable): slots grow slowly (`relicSlots()`: 1, +1 after first beating Varro, +1 after
+  first beating Dask); each relic comes from one place: first wins (`MILESTONE`: Morwen lantern, Varro skin, Jack glove,
+  Oren steward, Dask shuffle), one reply each (Morwen "Then help me stop it." → hush; Oren "Open the cellars." → oil), or the
+  Pale Pedlar (Transmuting Salt, 400 gold); new relics auto-equip into a free slot. Every finished run (Dask beaten,
+  `Prog.finishedRun`) makes enemies `RUN_SCALE` (10%) tougher in HP, up to +50% (`runScale()`), since relics persist.
+  (The first relic set, cup/fletch/herb/medal/hearth/whet/candle/penny/token, was replaced; old saves are filtered.)
 - **Journal** (Options > Journal, `Journal.open`): Story tab recaps each scene (`h`/`t` in STORY, plus the replies you
   chose and what they earned; per run, `gothicmatchr-run`, reset by `Prog.newRun()` at every new game); Relics tab lists
   owned relics with Equip buttons and locked ones as ??? with a hint.
