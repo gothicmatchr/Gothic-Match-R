@@ -386,6 +386,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   other dialogue). Hints in soundly-beaten scenes: Jack → Varro's archer and Morwen's crow, Varro → August's cross
   slash, Morwen → Oren's power blow, Oren → Dask's barrage, Dask → Lorcan's dog and vial, Lorcan → Isolde's blade and summon).
 - Jack's hidden breastplate comes once per journey (`Prog.mark('stash')`), so Rise again doesn't hand it back.
+- **Fists** (`fist(x,side)` in art.js; Jamil: the old ellipse read as a meat lump): one solid block, a lit knuckle band,
+  three creases for four fingers, a dark fingertip underside and an outlined thumb wrapped toward the body; lines use
+  skin-ramp tones (skD/skL snapped to grey) or the glove colour (`sleeve`).
 - **Fight build checklist** (every character): battle lines intro/armour/hurt/attack/heal/rage/low/flinch/triumph/taunt/
   dread/beaten/broken (+ lackey if it summons), a 2–3 page prelude, a V2 face with fn/ff/fa, exhaustion (tired pose +
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.

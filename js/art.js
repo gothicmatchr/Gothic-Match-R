@@ -251,8 +251,17 @@ function layers(e){
   const lth=mix(e.cloth,'#5a3a24',.5),lthL=mix(lth,'#ffffff',.25),KK=mix(A,'#000000',.7);
   const bracer=x=>[{d:Rc(x,158,17,20),f:lth},{d:`M${x} 158H${x+17}`,s:Tr,w:2},{d:`M${x} 178H${x+17}`,s:Tr,w:2},{d:Rc(x+2,160,3,16),f:'rgba(255,255,255,.22)'},
     {d:`M${x+1} 166H${x+16}M${x+1} 171H${x+16}`,s:mix(lth,'#000000',.35),w:.9},{d:C(x+4,168.5,1),f:Tr},{d:C(x+13,168.5,1),f:Tr}];
-  const fist=x=>[{d:Rc(x-6,176,12,6),f:sk},{d:E(x,186,8,6.5),f:sk},{d:E(x+2,188,6,4),f:skS},{d:Rc(x-5,182,10,1.2),f:skL},
-    {d:`M${x-7} 184.5H${x+7}M${x-7} 188H${x+7}`,s:skS,w:1.1},{d:`M${x-4} 191.5H${x+5}`,s:skD,w:1}];
+  // a clenched fist (Jamil: the old ellipse read as a lump): back of the hand, four knuckles in a row with lit tops and
+  // dark creases between the fingers, curled fingertips underneath, and the thumb wrapped across toward the body (s: side)
+  const fist=(x,s=1)=>{const X=dx=>x+dx*s,F=[],hs=e.sleeve||sk,fd=mix(hs,'#4a2828',.55),fl=mix(hs,'#fbe6d2',.5);  // skin-ramp lines (skD/skL snapped to grey)
+    F.push({d:`M${x-7.5} 176H${x+7.5}V188Q${x+7.5} 192 ${x+4} 192H${x-4}Q${x-7.5} 192 ${x-7.5} 188Z`,f:sk},  // one solid block: back of the hand over the curled fingers
+      {d:`M${X(4.6)} 176V190.5Q${X(6.5)} 190 ${X(7.5)} 187.5V176Z`,f:mix(hs,'#7a4a3c',.45)},                                          // the outer side in shadow
+      {d:`M${x-7} 182.6H${x+7}`,s:fl,w:1.3},                                                                          // a lit knuckle band
+      {d:`M${x-3.75} 183.8V191.6M${x} 183.8V191.8M${x+3.75} 183.8V191.6`,s:fd,w:1.1},                               // three creases: four fingers
+      {d:`M${x-7} 191.6Q${x} 193.4 ${x+7} 191.6`,s:fd,w:1.2},                                                         // the fingertips' dark underside
+      {d:`M${X(-8.6)} 179.5L${X(-8.6)} 186Q${X(-6)} 188.4 ${X(.8)} 187.6L${X(1.4)} 184.6Q${X(-3)} 184.6 ${X(-5.5)} 179.5Z`,f:sk},  // the thumb, wrapped across
+      {d:`M${X(-8.6)} 186Q${X(-6)} 188.4 ${X(.8)} 187.6L${X(1.4)} 184.6`,s:fd,w:1.1},{d:`M${X(-5.2)} 180.2Q${X(-3)} 184.4 ${X(1)} 184.8`,s:fl,w:.9});  // outlined below, lit along the top
+    return F};
   // serrated short sword: small teeth along the back edge (Varro)
   const serr=()=>{let d='M154 197L161 197L161 200';for(let y=200;y<228;y+=4.5)d+=`L162.8 ${y+1.5}L161 ${y+3}`;return d+'L160.4 232L157.5 240L154.6 232Z'};
   // reverse-grip dagger: the blade runs back along the forearm, so it points down when she raises it to strike
@@ -275,7 +284,7 @@ function layers(e){
       {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:e.eblade?'#b8a8e0':steel},{d:'M157.5 199V231',s:e.eblade?'#7a4ac0':'#7d8792',w:1.4},...(e.eblade?[{d:'M155.5 205L157.5 211L159.5 205M155.5 216L157.5 222L159.5 216',s:'#e8dcff',w:.8}]:[]),{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
     lU:[{d:'M61 101Q42 100 36 122L36 147Q43 153 51 150L55 146L60 126Z',f:sk},{d:'M43 110Q36 120 36 132L36 147L41 148Q39 128 43 110Z',f:skL},
       {d:'M57 128Q55 138 53 147',s:skS,w:1.2},{d:'M50 147Q44 150 38 147',s:skD,w:1}],
-    lF:[{d:'M52 144Q43 139 34 145L35 160L50 160Z',f:sk},{d:'M40 144Q34 147 35 160L40 160Z',f:skL},...bracer(34.5),...fist(42.5)]};
+    lF:[{d:'M52 144Q43 139 34 145L35 160L50 160Z',f:sk},{d:'M40 144Q34 147 35 160L40 160Z',f:skL},...bracer(34.5),...fist(42.5,-1)]};
   const fa=[...eye(92,false),...eye(108,false),{d:E(92,51.6,5.4,1.6),f:mix(sk,'#5a3050',.2)},{d:E(108,51.6,5.4,1.6),f:mix(sk,'#5a3050',.2)},
     {d:'M86.4 47.2Q92 48.2 97.8 51.8',s:brow,w:2.4},{d:'M102.2 51.8Q108 48.2 113.6 47.2',s:brow,w:2.4},{d:'M98.4 46.6L99.4 51.4M101.6 46.6L100.6 51.4',s:skD,w:1},...nose,
     {d:'M93 63Q91 69 93.6 75.4M107 63Q109 69 106.4 75.4',s:skD,w:1.2},
