@@ -1,7 +1,7 @@
 // Enemy roster: stats, armour [weak gem, resisted gem, durability], looks, backdrop and dialogue.
 // To add an enemy: add an entry to FOES and a matching block in ENEMY_LINES.
 const FOES=[
- {key:'Jack',name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],dagger:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,stash:1,snatch:1,
+ {key:'Jack',name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],knife:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,stash:1,snatch:1,
   expr:'weary',stubble:1,hp:460,hit:2,big:22,cap:16,healOnce:1,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
   style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c',alley:1},eye:'#1a1a10',
   plea:'Please... I\'ve nothing left. Not even a coin to beg with.',spare:'Jack limps away into the alleys, Mutt at his heel, clutching the coin you tossed him.',kill:'Jack falls. Mutt whimpers beside him and will not leave.'},
@@ -26,7 +26,7 @@ const FOES=[
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#2a1e24',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''},
  {key:'Aisling',name:'Aisling',theme:9,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose','silver'],
-  dagger:1,circlet:1,portal:1,freeze:1,rageCoins:1,bust:1,behindBack:1,powerAll:1,hp:800,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:-4,rF:75},
+  knife:1,circlet:1,portal:1,freeze:1,rageCoins:1,bust:1,behindBack:1,powerAll:1,hp:800,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:-4,rF:75},
   skin:'#ecc8aa',hair:'#a07a32',cape:'#eceef2',lining:'#c4cad2',gem:'#c8507a',style:'long',top:'#f4ecdc',cloth:'#f4ecdc',armour:'#d8ccb4',iris:'#9a72c4',trim:'#c9a24a',
   scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''},
  {key:'August3',name:'August',pxFace:1,fourth:1,mirror:1,revive:1,angelRamps:1,cross:1,noHelm:1,noCollar:1,beard:1,powerAll:1,theme:6,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather','gold'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1300,hit:5,big:30,cap:11,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
@@ -43,12 +43,12 @@ const ENEMY_LINES={
   rage:["Enough games. Let this hall drink thee whole!","I shall unmake thee, thread by thread!"],low:["I read thy cards this morning. Every one was blank.","What made thee? Tell me, before I fall."],beaten:["Mm. The candles lied after all."],broken:["Stripped bare... by THAT? What art thou?"],dread:["That was no mortal strength. What walks in thy skin, child?","The candles gutter when thou strikest. They never gutter.","Ahh. So the cards were right to stay blank."],
   lackey:["Vesper, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Vesper."],
   flinch:["What light is this? Away!"],fall:["Rise, if thou canst. I do so love a second act."]},
- August:{triumph:["Still slow on the left, pup.","Again? I can do this all night.","Mind the edges. I taught you that."],
+ August:{triumph:["Still slow on the left, pup.","Again? I can do this all night.","Corner to corner. I taught you that."],
   taunt:["Take your time. I've had plenty.","Thinking won't make you faster, pup.","Go home. The offer stands."],
   intro:["Well, pup. You should not be here.","Draw, then. Let's get this over with, gently."],
   armour:["Ha. You always did aim for my shoulders.","That one was for show. The rest is not."],hurt:["Better. Again.","You've been practising. Good."],
   attack:["Go home.","Forgive me.","Stay down, pup."],heal:["Breathe. I've time."],rage:["Don't make me."],low:["Still the same. Neither of us ever was ordinary.","...You never did know your own strength."],dread:["There it is. Don't let them see that, pup.","Careful. You know what that costs.","Easy. People will start asking."],
-  flinch:["Careful."],fall:["Stay down."],cross:["Cross.","Mind the edges, pup.","Hold still."]},
+  flinch:["Careful."],fall:["Stay down."],cross:["Cross.","Mind the corners, pup.","Hold still."]},
  Jack:{triumph:["Ha! Sorry! Didn't mean it! ...Did a bit.","Mutt, didst see that?","Lucky. Me mum always said I was lucky."],
   taunt:["Go on, then. Me leg's gettin' cold.","Thinkin' costs nothin'. Lucky for me.","Hurry, friend. Mutt's hungry."],
   intro:["Sorry, friend. Truly. But I need thy purse more than thou dost.","Don't make me do this... Please. Just hand it over."],

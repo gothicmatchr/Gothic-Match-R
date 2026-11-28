@@ -284,11 +284,14 @@ function layers(e){
   // cutlass: a broad, gently curved blade under a brass basket guard (Captain Oren)
   const cutlass=[{d:'M146 190Q157.5 184 169 190L168 198Q157.5 194 147 198Z',f:Tr},{d:'M146 190Q157.5 184 169 190',s:'rgba(255,255,255,.45)',w:.9},{d:'M168 192Q172 186 166 182',s:Tr,w:1.6},
     {d:'M153.5 198L162 198Q164.5 220 168 236Q169 244 164.5 248Q160.5 236 157 226Q153.5 214 153.5 198Z',f:steel},{d:'M155.5 200Q157 220 162 236',s:'#7d8792',w:1.1},{d:'M161.4 199Q163.6 220 167 240',s:'#ffffff',w:.9}];
+  // a knife held normally: a short blade out of the bottom of the fist (Jack, Aisling; only Morwen holds hers reverse-grip)
+  const knife=[{d:'M150 192Q157.5 190 165 192L165 195Q157.5 193.5 150 195Z',f:Tr},{d:C(157.5,193.6,1.2),f:e.gem},
+    {d:'M155 195L160 195L159.6 214L157.5 220L155.4 214Z',f:steel},{d:'M157.5 196V214',s:'#7d8792',w:1},{d:'M155.4 196L155.8 213',s:'#ffffff',w:.8}];
   const rig={
     rU:[{d:'M139 101Q158 100 164 122L164 147Q157 153 149 150L145 146L140 126Z',f:sk},{d:'M157 110Q164 120 164 132L164 147L158 149Q161 128 157 110Z',f:skS},
       {d:'M146 112Q150 120 150 132',s:skL,w:1.2},{d:'M143 128Q145 138 147 147',s:skS,w:1.2},{d:'M150 147Q156 150 162 147',s:skD,w:1}],
     rF:[{d:'M148 144Q157 139 166 145L165 160L150 160Z',f:sk},{d:'M160 144Q166 147 165 160L160 160Z',f:skS},...bracer(148.5),...fist(157.5),
-      ...(e.unarmed?[]:e.dagger?dagger:e.shamshir?shamshir:e.pick?pick:e.cutlass?cutlass:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
+      ...(e.unarmed?[]:e.dagger?dagger:e.knife?knife:e.shamshir?shamshir:e.pick?pick:e.cutlass?cutlass:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
       {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:e.eblade?'#b8a8e0':steel},{d:'M157.5 199V231',s:e.eblade?'#7a4ac0':'#7d8792',w:1.4},...(e.eblade?[{d:'M155.5 205L157.5 211L159.5 205M155.5 216L157.5 222L159.5 216',s:'#e8dcff',w:.8}]:[]),{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
     lU:[{d:'M61 101Q42 100 36 122L36 147Q43 153 51 150L55 146L60 126Z',f:sk},{d:'M43 110Q36 120 36 132L36 147L41 148Q39 128 43 110Z',f:skL},
       {d:'M57 128Q55 138 53 147',s:skS,w:1.2},{d:'M50 147Q44 150 38 147',s:skD,w:1}],

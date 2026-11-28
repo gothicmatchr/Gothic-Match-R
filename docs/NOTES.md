@@ -394,6 +394,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - Jack's hidden breastplate comes once per journey (`Prog.mark('stash')`), so Rise again doesn't hand it back.
 - **August never wears head armour** (Jamil): long flowing hair (`style:'long'`), his piece 1 is a steel gorget (`noHelm`).
   **Aisling's** piece 1 is just a metal headband (`circlet`).
+- Only **Morwen** holds her dagger reverse-grip (`dagger`); Jack and Aisling hold a knife normally (`knife`), Jamil.
+- August's Cross Slash hints say "corners" (it cuts the two diagonals), not "edges" (Jamil found that confusing).
 - **Fists** (`fist(x,side)` in art.js; Jamil: the old ellipse read as a meat lump): one solid block, a lit knuckle band,
   three creases for four fingers, a dark fingertip underside and an outlined thumb wrapped toward the body; lines use
   skin-ramp tones (skD/skL snapped to grey) or the glove colour (`sleeve`).
