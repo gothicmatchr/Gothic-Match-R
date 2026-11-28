@@ -112,7 +112,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - `tools/tests/perf.js` takes `ART=v2`. First V2 pass: ×4 busy mean 23.2 ms vs 25.1 (p95 33 vs 50); enemy build ~250 ms at ×4.
 
 ## Files
-- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, jack, game
+- `index.html` — markup only. Scripts load in order: config, palette, audio, enemies, art, pose, scars, pixel, board2, crow, jack, story, game
   (classic scripts sharing global scope, no modules).
 - `js/config.js` — constants (board size, gem types, timings), and the one-time move of saved data
   from the old `gemslide-*` localStorage keys to `gothicmatchr-*`.
@@ -326,6 +326,24 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   each message ≥0.9 s (last 4 kept), so moves, summons, spells, heals, gold stolen and rage are always announced. Gothic parchment speech bubbles to the right
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
+
+## Story (Jamil's outline; scenes in `js/story.js`)
+- The player is **the Envoy**: sent from the city by a trading company (the Gilt Anchor, Factor Hollis Vane) to find out
+  why trade imports are going missing on the coast road. The town isn't known at first (it turns out to be Brackmoor, near
+  the coast). Reports speak of wild murderous beasts, or something worse. Morwen knows the occult is behind it: a cult
+  (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
+  old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
+  Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
+- **Scenes**: the Envoy is always seen **from behind** (hooded travel cloak, satchel strap; never named or gendered;
+  characters say envoy / stranger / city-folk), in the lower left (`Envoy.art()`, a 96×128 design grid at ×1.35, same pixel
+  size as the enemies). The character stands on the right facing us (the enemy figure itself, or a story NPC such as
+  `VANE` built with the same `layers()`: `unarmed`, `robe` doublet + chain of office, `sleeve` gloves). In a scene
+  (`body.scening`) the board, chalices, satchel and HUD hide and the stage fills the screen; a parchment box along the
+  bottom types each line (tap to finish / continue); at reply points the Envoy picks one of 2–3 replies (`{ask:[{l,then}]}`),
+  which changes a line or two. Jamil's choices: an **opening** scene (`STORY.opening`, before the first fight of a new game,
+  then Morwen's prelude) and a scene **after each win** (`STORY.after[key]`, played from `win()` before Spare/Kill, the
+  beaten foe panting); the parchment preludes stay. Dialogue is Claude's first draft for Jamil to edit. `?noprelude`
+  skips the scenes. Music: Vigil during scenes.
 
 ## Testing
 - Phone: GitHub Pages link above.

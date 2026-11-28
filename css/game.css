@@ -449,3 +449,22 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .ward.poison::after{content:"×" attr(data-n);position:absolute;right:-3px;bottom:-4px;font-size:10px;line-height:1;color:#c8f0b0;text-shadow:0 1px 0 #0a080c,1px 0 0 #0a080c}
 .vbar.me.poisoned i:not(.ghost){background:linear-gradient(90deg,#8cc0aa 0 2px,#4f6a3a 2px 8px,#2f4a2a 8px)!important;animation:poisoned 1.6s ease-in-out infinite}
 @keyframes poisoned{50%{opacity:.7}}
+/* story scenes (js/story.js): the stage takes the whole screen; the Envoy (from behind) stands lower left, the speaker
+   stands right of centre, and a parchment dialogue box runs along the bottom with the Envoy's replies */
+#envoy,#sceneBox{display:none}
+body.scening main>.arena,body.scening main>.gauges,body.scening main>.satchel,body.scening .toast{display:none!important}
+body.scening .stage>.foehead,body.scening .stage>.pw,body.scening .stage>.armrow,body.scening .stage>.hudL,body.scening .stage>.hudR,
+body.scening .stage>.feed,body.scening .stage>.speech,body.scening .stage>.mus{display:none!important}
+body.scening main{grid-template-rows:minmax(0,1fr)!important}
+body.scening #foe{left:16%!important;right:-16%!important;top:4%!important;bottom:auto!important;height:72%!important}
+body.scening #envoy{display:block;position:absolute!important;left:-16%;bottom:16%;z-index:6!important;image-rendering:pixelated;pointer-events:none}
+body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absolute!important;left:10px;right:10px;bottom:10px;z-index:9!important;min-height:21%;
+  padding:14px 16px;color:#2a1608;background:var(--parch,linear-gradient(#f4ead0,#e6d5ab)) 0 0/179.2px 179.2px;background-color:#e6d5ab;box-shadow:inset 0 0 0 2px #6b4e1e,0 0 0 2px #0a080c;cursor:pointer;text-align:left}
+#sceneBox .who{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6e1a22;border-bottom:1px solid rgba(74,48,32,.45);padding-bottom:6px}
+#sceneBox.you .who{color:#1a2a6e}
+#sceneBox .line{margin:0;font-size:18px;line-height:1.38;font-style:italic}
+#sceneBox.you .line{font-style:normal}
+#sceneBox .next{display:flex;justify-content:flex-end;margin-top:auto;min-height:24px}
+#sceneBox .more{font-size:16px;color:#6e1a22;opacity:0}#sceneBox.typed .more{animation:more 1.1s ease-in-out infinite}
+#sceneBox .replies{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+#sceneBox .reply{text-align:left;font-size:16px;min-height:44px;padding:8px 12px}

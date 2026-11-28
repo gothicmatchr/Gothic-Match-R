@@ -17,7 +17,8 @@ try{money=+localStorage.getItem('gothicmatchr-gold')||0}catch(e){}
 let lowFx=false,boardDirty=true,lastFull=0,slowT=0,slowN=0,darkSprites=[],glowSprites={},halos={};
 const BOARD_DPR=()=>lowFx?1.5:2,FX_DPR=()=>lowFx?1:1.5,PCAP=()=>lowFx?160:420;
 function resize(){
-  const r=cv.getBoundingClientRect();size=r.width;dpr=Math.min(window.devicePixelRatio||1,BOARD_DPR());
+  const r=cv.getBoundingClientRect();if(r.width<2)return;  // the board is hidden (story scene): keep the old size until it returns
+  size=r.width;dpr=Math.min(window.devicePixelRatio||1,BOARD_DPR());
   cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);cell=size/N;
   sprites=[0,1,2,3,4,5,6,7,8].map(t=>gemCanvas(t,Math.round(cell*dpr)));
   darkSprites=sprites.map(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.filter='brightness(.3) grayscale(.7)';x.drawImage(im,0,0);return c});
@@ -414,7 +415,15 @@ function rageTick(dt){
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
 const MUS_VIGIL=7,MUS_PEDLAR=8,MUS_VICTORY=9,MUS_DEFEAT=10;let battleTrack=0;  // moment themes (audio.js TRACKS)
-function win(){$('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
+// story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
+let winTalked=false;
+function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
+  Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro'})}
+function win(){
+  if(!winTalked&&STORY.after[foe.key]&&!/noprelude/.test(location.search)){winTalked=true;state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
+    Music.setTrack(MUS_VIGIL);Story.play(STORY.after[foe.key],foe.name,()=>win());return}
+  winTalked=false;
+  $('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();
   overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (full strip!)':''}</p><p class="q">“${foe.plea}”</p><div class="btns"><button class="btn alt" data-act="spare">Spare</button><button class="btn red" data-act="kill">Kill</button></div>`);
@@ -902,7 +911,8 @@ let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
   idleTaunt(now);Crow.tick(dt);Mutt.tick(dt);Vial.tick(dt);
-  {const tr=!!foe&&foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over';if(tr!==frame.tr){frame.tr=tr;Pose.setTired(tr);$('foe').classList.toggle('tired',tr)}
+  {const tr=!!foe&&(foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over'||state==='scene'&&foeHp<=0);  // beaten foes pant through their scene
+   if(tr!==frame.tr){frame.tr=tr;Pose.setTired(tr);$('foe').classList.toggle('tired',tr)}
     if(tr){const b=Pose.breath();if(b<-.6&&frame.bp>=-.6)breathPuff();frame.bp=b}}{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
   const holdGems=state==='intro'||state==='introDrop';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
@@ -1085,4 +1095,4 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*.2),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
-const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();battle();requestAnimationFrame(frame);
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();battle();if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
