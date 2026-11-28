@@ -173,7 +173,7 @@ ENEMY_LINES.Harrow={intro:["You. I hate your face already. Get over here so I ca
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
   attack:["Bottle, you git!","Chair leg! Eat it!","Have the poker, then, you filth!","Here, a kiss, you ugly sod."],heal:["Hold on. Thirsty.","Ahh. Better. Still hate you."],
   rage:["RIGHT! Clear the bar! I'll gut this bloody rat myself!","Everybody out! This one's MINE!"],
-  low:["Can't kill me, you worm. Nobody kills me. Ask the Vanes. Ask the Crows.","Knifed, drowned and hanged, and I'm still here, you sorry bastard!"],flinch:["Argh! Damn you!"],
+  low:["Ain't been hurt this bad since the Crows cut me this grin, you rat!","Can't kill me, you worm. Nobody kills me. Ask the Vanes. Ask the Crows.","Knifed, drowned and hanged, and I'm still here, you sorry bastard!"],flinch:["Argh! Damn you!"],
   triumph:["Ha! How'd that taste, you rat?","Somebody get the mop. And a sack for this one.","That's Brackmoor, city scum!"],
   taunt:["Stop gawping and fight, you useless lump.","Can't stand the sight of you. Hurry up and die.","Barkeep! Another! This bloody rat's taking forever."],
   dread:["What... what the hell are you?","You ain't from the city. You ain't from anywhere decent."],lackey:["Surprise, you prat.","Always keep one up the sleeve, rat.","Didn't see that, did you, you thick sod?"],
