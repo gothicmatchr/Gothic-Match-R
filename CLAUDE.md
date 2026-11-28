@@ -10,7 +10,7 @@ Full design history and rules per mechanic: `docs/NOTES.md` (read only the secti
 - Play compliance: original IP only, offline, no personal data, **no blood** (bruises/cuts/dents), no rapid flashing.
 - Weak phones (Mali-G57 class): no live shadowBlur, no CSS/canvas filters, capped particles, music streamed via `<audio>`.
 - Art: gothic SotN-inspired pixel art, palette-only (`js/palette.js`), one pixel size, never CSS-scale/rotate pixel art.
-- Audio: gothic lofi breakcore, D harmonic minor; gem sounds are pipe organ (`tools/music/synth_sfx.py`).
+- Audio: gothic lofi breakcore, D harmonic minor; sound effects are recorded foley (Kenney CC0, `tools/music/foley_sfx.py`); caw/bark/hiss/poison/drain still synth.
 - Visual signposting over text tutorials. `TEST_SLINGS` stays off.
 
 ## File map (classic scripts, load order = index.html)

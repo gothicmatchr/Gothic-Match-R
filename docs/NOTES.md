@@ -465,6 +465,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   no glow rims, `body.lowfx` CSS). Keep new effects within these rules.
 
 ## Audio tools (`tools/music`)
+- **Sound effects are recorded foley** (Jamil: the synth set sounded like a MIDI keyboard). `foley_sfx.py` layers Kenney
+  CC0 recordings (Impact Sounds, RPG Audio; sources and licences in `foley_src/`, fetched from the LFS mirror in
+  series-ai/jam-ready-assets) into `audio/sfx/*.ogg`, peak -1 dB. Gems: struck glass; hits: punches and plate; coins: real
+  coins. caw, bark, hiss, poison, drain are still from `synth_sfx.py`. Credit Kenney in the store listing (optional).
 - `make_gothic.py` → base MIDI (melody/harmony); `make_rage.py` → rage layer MIDI.
 - `make_breakcore.py` renders the melody stems with fluidsynth (GM soundfont), synthesises a
   sliced/chopped breakcore drum stem, and writes `audio/battle_theme*.ogg` (seamless 48-bar loops).
