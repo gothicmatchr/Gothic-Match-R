@@ -608,7 +608,8 @@ function fill(){
    Then the board drops in like a slab of stone: it falls, slams down (shake, dust, a deep thud) and the gems rain in. */
 let pre=null;
 function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
-function preludePage(){const L=foe.lines.prelude,i=pre.i,last=i===L.length-1,summon=i===1;
+const EXPECT={Morwen:'the witch in the ruined chapel',Oren:'the Captain at the garrison',Dask:'the warlord',Varro:'the highwayman on the marsh road'};
+function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=foe.lines.prelude.map(t=>t.replace('{next}',nx&&EXPECT[nx.key]||'someone else')),i=pre.i,last=i===L.length-1,summon=i===1;
   const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
@@ -1057,7 +1058,8 @@ function frame(now){
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
-  const busy=state==='intro'?false:boardDirty||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  shineTick(dt);
+  const busy=state==='intro'?false:boardDirty||shines.length||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0));requestAnimationFrame(frame);
@@ -1098,6 +1100,11 @@ function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.
   const dia=(rr,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(cx,cy-rr);ctx.lineTo(cx+rr,cy);ctx.lineTo(cx,cy+rr);ctx.lineTo(cx-rr,cy);ctx.closePath();ctx.fill()};
   dia(r+1,'#140a10');dia(r,next?(pl>.5?'#fff2c4':'#e8d08a'):'#6b4e1e');dia(Math.max(1,r-2),next?(pl>.5?'#f08ab0':'#d84a80'):'#3a0a1e');
   if(next){ctx.fillStyle='#ffffff';ctx.fillRect(cx-1,cy-Math.max(1,r-2),1,1);boardDirty=true}}  // keep redrawing while it pulses
+// now and then a gem catches the light (never diamonds): a pixel glint on its upper-left facet
+let shines=[];const SHINE_T=.6,SHINE_RATE=1.1;  // glints per second across the board
+function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
+  if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
+    if(g&&g.t!==RED&&g.t<TYPES&&!g.pop&&g.dying===undefined&&!shines.some(s=>s.g===g))shines.push({g,t:0})}}
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
   if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}
@@ -1149,6 +1156,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
+  for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';
     for(const f of flares){const k=f.t/FLARE,cx=f.x*cell,cy=f.y*cell,S=f.big?1.35:1;

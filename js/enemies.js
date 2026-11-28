@@ -77,11 +77,12 @@ Object.assign(ENEMY_LINES.Jack,{prelude:[
   "That's Mutt. He's all bones and bad temper, same as me. When me temper's up he'll come for thy ankles, and he bites hard.",
   "And mind: if I land three in a row, I've a vial of gutter-water for thee. Foul stuff. It'll eat at thee three turns, and no shield keeps it out."]});
 Object.assign(ENEMY_LINES.August,{prelude:[
-  "Of all the roads in the realm, you take this one. Hello, pup.",
+  "(Halfway up the cliff road, a hooded figure steps out of the dark. Not the one you came looking for.) Of all the roads in the realm, you take this one. Hello, pup.",
+  "You were climbing to {next}, weren't you? They'll keep. I made sure you'd meet me first. Varro isn't the only one who watches this road.",
   "Go home. Tell the Gilt Anchor their cargo sank. It's kinder than the truth.",
   "And don't make me show you what I've become. I'd rather you remembered me as I was."]});
 ENEMY_LINES.August2={...ENEMY_LINES.August,prelude:[
-  "Still here. Of course you are. You never could leave a door unopened.",
+  "(The warlord's gate stands open. But it is your brother waiting in it, not {next}.) Still here. Of course you are. You never could leave a door unopened.",
   "Beyond that gate is the warlord, and beyond him something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. I've been holding back. You'd notice if I stopped."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[

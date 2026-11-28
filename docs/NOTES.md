@@ -377,6 +377,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   leads to the scene. After the scene: Merchant / Next battle. **No Spare/Kill** except Morwen (she would rather die).
 - Enemy turn starts `ENEMY_PAUSE` (1.2s) after your move settles (`state='enemyWait'`). Popping plays at most one organ
   note per frame (blasts used to stack a dozen).
+- **Gem shine**: now and then a gem (never a diamond) glints (`shines`, `shineTick`, `pxGlint`; ~1/s across the board).
+- **August's interruptions** are signposted in his preludes: `{next}` names who you were heading for (`EXPECT`, the next
+  foe in `Prog.order()`), e.g. "You were climbing to the witch in the ruined chapel, weren't you?".
 - **Soundly beaten** (Jamil): only a full armour strip unlocks the full after-win scene (fear lines, secrets, recruits,
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
