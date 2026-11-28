@@ -71,7 +71,7 @@ const BOMB_CHANCE=.2,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14
 const BIND_SHAKES=3,BIND_SECS=3,BIND_DMG=15;  // Aisling's Be still: shakes to break the board's chains, seconds you have, the hit if you don't
 const SHAKE_MS2=10,STILL_MS2=2.2,STILL_SECS=3,STILL_COUNTER=60,CHAINS=5,MIRROR_CHANCE=.3,RISE_HP=.5;  // a fresh board holds at most this many diamonds
 const KNIVES=5,KNIFE_DMG=4,FREEZE_CHANCE=.35,RAGE_COIN_GOLD=3;  // RAGE_COIN_GOLD: gold per coin in Aisling's rage cascade (her bribe)  // Aisling: eldritch knives through her portal; her freeze, at the start of your turn
-const GOBLET_N=3,GOBLET_GAP=.32;  // GOBLET_GAP: seconds between each diamond shattering  // diamonds the Goblet power shatters (a board holds ~8; Varro as an ally adds 3)
+const GOBLET_N=3,GOBLET_GAP=.32;  // GOBLET_GAP: seconds between each diamond shattering  // diamonds the Goblet power shatters (a board holds ~8; Varro's pistols add 3)
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const STASH_ARM=.5;
 const JACK_STABS=3,JACK_LINES=['For thee, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times

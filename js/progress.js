@@ -29,8 +29,9 @@ const PEDLAR_ITEMS={salt:{n:'Tide salt',p:90,d:'Cures poison and restores 20 HP'
   bcandle:{n:'Black candle',p:110,d:"Snuffs out the enemy's Summon bar"}};
 Object.assign(ITEMS,Object.fromEntries(Object.entries(PEDLAR_ITEMS).map(([k,v])=>[k,{...v,special:1}])));
 
-// allies: soundly beaten foes who join you for the rest of the run (Prog.run.allies; listed in the Journal)
-const ALLIES={Varro:{n:'Varro of Szarronetska',d:'With Andressa, he rides with you: your Goblet power also shatters 3 Diamonds.'}};
+// keepsakes (Jamil: nobody joins you): a soundly beaten foe hands over a real, period item that carries the boon, kept for
+// the rest of the run (still Prog.run.allies / fx:{ally} in code; Journal > Keepsakes). No supernatural relics here.
+const ALLIES={Varro:{n:"Varro's flintlock pistols",d:'A highwayman\'s brace, primed and loaded: your Goblet power also shatters 3 more Diamonds.'}};
 
 const Prog=(()=>{
   const KEY='gothicmatchr-progress',RKEY='gothicmatchr-run';
@@ -55,7 +56,7 @@ const Prog=(()=>{
       if(a>fi&&b>fi&&a>b){[o[a],o[b]]=[o[b],o[a]]}out.push(fx.routeText||'Your road changes.')}
     else if(fx.routeText)out.push(fx.routeText);
     if(fx.trader){if(!p.trader){p.trader=true;out.push('The Pale Pedlar will now trade with you after a victory.')}}
-    if(fx.ally){run.allies=run.allies||[];if(!run.allies.includes(fx.ally)){run.allies.push(fx.ally);out.push(ALLIES[fx.ally].n+' joins you. '+ALLIES[fx.ally].d)}}
+    if(fx.ally){run.allies=run.allies||[];if(!run.allies.includes(fx.ally)){run.allies.push(fx.ally);out.push('Received: '+ALLIES[fx.ally].n+'. '+ALLIES[fx.ally].d)}}
     if(fx.relic){if(grant(fx.relic))out.push('Relic: '+RELICS[fx.relic].n+'. '+RELICS[fx.relic].d)}
     save();return out.join(' · ')}
   function takeNext(){const n=run.next;run.next=[];save();return n}
@@ -77,14 +78,14 @@ const runScale=()=>1;  // was: tougher foes per finished run while relics persis
 // ---------- the Journal: story so far + relics ----------
 const Journal=(()=>{let el=null,tab='story';
   function ensure(){if(el)return;el=document.createElement('div');el.id='journal';el.setAttribute('role','dialog');el.setAttribute('aria-label','Journal');el.hidden=true;
-    el.innerHTML='<div class="jhead"><span>Journal</span><button type="button" data-t="story">Story</button><button type="button" data-t="allies">Allies</button><button type="button" data-t="relics">Relics</button><button type="button" class="jclose" aria-label="Close">✕</button></div><div class="jbody"></div>';
+    el.innerHTML='<div class="jhead"><span>Journal</span><button type="button" data-t="story">Story</button><button type="button" data-t="allies">Keepsakes</button><button type="button" data-t="relics">Relics</button><button type="button" class="jclose" aria-label="Close">✕</button></div><div class="jbody"></div>';
     document.body.appendChild(el);
     el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('jclose')){el.hidden=true;return}
       if(t.dataset.t){tab=t.dataset.t;render();return}if(t.dataset.r){if(Prog.toggle(t.dataset.r)===false){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');Sfx.clunk()}else Sfx.clunk(true);render()}})}
   function render(){const b=el.querySelector('.jbody');el.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
     if(tab==='story'){const J=Prog.run.journal||[];
       b.innerHTML=J.length?J.map(e=>`<section>${e.d?`<p class="date">${e.d}</p>`:''}<h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
-    else if(tab==='allies'){const A=Prog.run.allies||[];b.innerHTML=A.length?A.map(k=>`<div class="relic eq"><i style="--c:#c9a24a"></i><div><b>${ALLIES[k].n}</b><small>${ALLIES[k].d}</small></div></div>`).join(''):'<p class="empty">No one rides with you yet. Beat a foe soundly, every piece of armour off, and they may.</p>'}
+    else if(tab==='allies'){const A=Prog.run.allies||[];b.innerHTML=A.length?A.map(k=>`<div class="relic eq"><i style="--c:#c9a24a"></i><div><b>${ALLIES[k].n}</b><small>${ALLIES[k].d}</small></div></div>`).join(''):'<p class="empty">No keepsakes yet. Beat a foe soundly, every piece of armour off, and they may hand you something worth carrying.</p>'}
     else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. More slots open as you overcome stronger foes. Relics last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
       return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
         :`<div class="relic locked"><i></i><div><b>???</b><small>${r.how}</small></div></div>`}).join('')}}

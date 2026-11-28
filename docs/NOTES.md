@@ -230,7 +230,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.
   Square: **Granite** (Jamil; first called Masonry; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
   around it turns into that kind and resolves as one big match (not diamonds: the tap clunks); free action; tap the chalice again to cancel.
-  Star/Goblet: **Goblet power** (Jamil: no choosing): up to `GOBLET_N` (3) random diamonds shatter one by one in random order (`GOBLET_GAP`) at 1.25× value (`gobletBlast`; Varro as an ally adds 3, so he matters);
+  Star/Goblet: **Goblet power** (Jamil: no choosing): up to `GOBLET_N` (3) random diamonds shatter one by one in random order (`GOBLET_GAP`) at 1.25× value (`gobletBlast`; Varro's pistols, a keepsake, add 3);
   free action.
 - **Items** (`ITEMS` in config.js): Healing draught 70g (+35 HP), Hourglass 80g (enemy waits one more
   turn), Holy water 100g (every diamond shatters), Warhammer 150g (a Crush gem drops onto a random cell).
@@ -488,9 +488,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
   Soundly beaten (Jamil): Jack doesn't join but tells more (the weeping-eye sigil, cargo carried into the bay) and gives a
-  Morwen hint; **Varro joins** (`fx:{ally}`, `ALLIES`, `Prog.run.allies` per run, Journal > Allies): your Goblet power also
+  Morwen hint; **Nobody joins** (Jamil): soundly beaten foes hand over a **keepsake**, a real period item (no supernatural relics) that
+  carries the boon. Varro gives his brace of flintlock pistols (`fx:{ally}`, `ALLIES`, `Prog.run.allies` per run, Journal > Keepsakes): your Goblet power also
   shatters 3 Diamonds (`starPick`); Morwen won't join, prefers death, and tells of August's bargain (a "tenant" lends him
-  strength) and the fire. Oren joins (story only so far); Dask wants to know how.
+  strength) and the fire. Oren sails off; Dask wants to know how.
 - **The Envoy is frighteningly strong**: foes say `dread` lines when you land a big blow (≥ max(40, 8% HP), twice a fight,
   `strikeFx`) and `low` lines hint at it. Beaten foes react by personality (see Soundly beaten). August knows what the Envoy is (low-key: neither of them is ordinary, "the night of the fire").
 - **Scenes**: the Envoy is always seen **from behind** (hooded travel cloak, satchel strap; never named or gendered;
