@@ -413,6 +413,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   twice, harder than Dask and Isolde after them). Oren hit 4→3, `BOMB_CHANCE` .3→.2, wind 14→10; Lorcan hit 4→3, HP 720→660;
   Isolde HP 760→820; Harrow HP 520→560. The finale beats the bot (fresh HP, no relics/items/allies); left hard on purpose.
   Second pass: August's first fight hit 4→3 and Cross Slash at `crossMult` .35 (was `CROSS_MULT` .5; 0/2 then); Aisling HP 800→860.
+  Third pass: August's first fight HP 1000→750 (his unbreakable plates soak damage, so the fight dragged); finale hit 5→4.
 - **Fight build checklist** (every character): battle lines intro/armour/hurt/attack/heal/rage/low/flinch/triumph/taunt/
   dread/beaten/broken (+ lackey if it summons), a 2–3 page prelude, a V2 face with fn/ff/fa, exhaustion (tired pose +
   ff face below `DANGER`, automatic unless `flees`), an after-win scene with 2 reply points (fx) plus a `plain` version.
