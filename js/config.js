@@ -64,6 +64,8 @@ const TURN_CAP=45;
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
 const ENEMY_PAUSE=1.2;
+const START_DIAMONDS=5;  // a fresh board holds at most this many diamonds
+const KNIVES=5,KNIFE_DMG=4,FREEZE_CHANCE=.35;  // Mirelle: eldritch knives through her portal; her freeze, at the start of your turn
 const GOBLET_N=3;  // diamonds the Goblet power shatters (a board holds ~8; Varro as an ally adds 3)
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const STASH_ARM=.5;

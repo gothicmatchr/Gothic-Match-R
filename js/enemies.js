@@ -24,7 +24,11 @@ const FOES=[
  {key:'Isolde',name:'Isolde',theme:8,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris'],
   eblade:1,mail:[1,2],jackSummon:1,stab:7,powerAll:1,hp:760,hit:2,big:28,cap:13,arm:[[3,5,150],[4,1,165],[1,3,175],[5,4,200]],rest:{rU:-10,rF:-150},
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#2a1e24',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
-  scene:{win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''}];  // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
+  scene:{win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''},
+ {key:'Mirelle',name:'Mirelle',pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose'],
+  dagger:1,portal:1,freeze:1,powerAll:1,hp:800,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:-10,rF:-165},
+  skin:'#ecc8aa',hair:'#0c0a10',cape:'#1e0a14',lining:'#6a1a3a',gem:'#9a5ae0',style:'long',top:'#4a1028',cloth:'#3a0c1e',armour:'#7a1a3a',iris:'#9a72c4',trim:'#c9a24a',
+  scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''}];  // Mirelle: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp. I have gutted better than thee... many times. Probably."],
   armour:["Mere scratch! I have... spare armour. Somewhere.","Thou'lt pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","Mine blood is merely... restless."],
@@ -134,4 +138,17 @@ ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I 
   prelude:["(At the foot of the sea-steps a woman in dark leather and a mail coif stands between you and the drowned chapel.) Isolde. The Mother's enforcer. And Jack's, which matters more tonight.",
     "Jack told me about the alley. How thou walked off Mutt's teeth like they were nothing. He doesn't scare easy. He was scared.",
     "Turn back and I'll let thee live. Take one more step toward my Jack and I'll find out what thou art the hard way."]};
+// Mirelle: a temptress who would rather convert than kill. Silk-voiced, reasonable, cruel underneath.
+ENEMY_LINES.Mirelle={intro:["There thou art. Heaven's hound, off the leash at last.","Sit with me a while. I only want to talk. The knives are for later."],
+  armour:["Silk tears. So do vows.","Careful. I bruise prettily, and I never forget."],hurt:["Mm. Is that how they taught thee to touch?","Ah. There's the Church's mercy."],
+  attack:["Come here.","A little closer.","Hush. It's only steel."],heal:["The Mother keeps me lovely."],rage:["Enough sweetness. Let me show thee the door I came through."],
+  lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for thee.","Stay. Good."],
+  low:["Thou couldst stop. No one would know. No one in Heaven is watching.","Why fight for them? They never once asked what thou wanted."],
+  flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now thou knowest how we feel.","I told thee I'd be gentle. I lied."],
+  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every city thou'st burned. Worth it?","I can wait. I've waited centuries for thee."],
+  dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Oh, thou art beautiful when thou art angry."],
+  beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
+  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Mirelle. Keeper of the glass, singer to the Mother.",
+    "Thou hast walked a long way through blood that isn't thine, angel. For a Church that burns heretics and calls it mercy. For a Heaven that never once asked thee what thou wanted.",
+    "Sit with me. Let me tell thee what the world looks like from down here. Then, if thou still wishest, we'll fight."]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};

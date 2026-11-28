@@ -397,6 +397,32 @@ FACES.Dask={o:[74,29],
     for(let x=12;x<=19;x++)P(x,30,f(0));for(let x=12;x<=19;x++)P(x,31,x%2?W(3):W(2));for(let x=12;x<=19;x++)P(x,32,f(0))},  // a snarl
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,31,K);P(19,30,K);P(20,29,K);for(let x=13;x<=18;x++)P(x,32,f(1))}}}  // a fierce half-smile
+// Mirelle: a temptress of the occult. Pale warm skin, heavy-lidded violet eyes with a long winged lash, dark red lips,
+// a beauty mark, black hair with a violet sheen swept to one side. fn: a knowing, inviting smile; ff: lips parted, eyes
+// wide; fa: eyes narrowed, a slow red smile.
+{const k=i=>C_('skin',i),L=i=>C_('oxblood',i),v=i=>C_('violet',i),W=i=>C_('bone',i),K=C_('obsidian',0),hb=i=>[C_('obsidian',0),C_('obsidian',1),C_('violet',2)][i];
+ const eye=(P,s,o)=>{o=o||{};const X=x=>s>0?x:31-x,Y=o.lash??19,rows=o.rows??2;
+   for(let x=7;x<=12;x++)P(X(x),Y,K);P(X(6),Y,K);P(X(5),Y-1,K);P(X(4),Y-2,K);P(X(6),Y-1,K);   // a long winged lash
+   for(let x=8;x<=12;x++)P(X(x),Y-1,k(3));                                                      // a heavy lid
+   for(let j=1;j<=rows;j++){const y=Y+j;P(X(8),y,W(2));P(X(12),y,W(2));P(X(9),y,v(3));P(X(10),y,j===1?K:v(2));P(X(11),y,v(4))}
+   P(s>0?9:20,Y+1,W(3))};
+ const brow=(P,s,pts)=>{const X=x=>s>0?x:31-x;pts.forEach(([x,y])=>P(X(x),y,hb(1)))};
+ FACES.Mirelle={o:[74,29],
+  base(P,S){const hw=y=>y<23?12.6:y<25.9?12.9-(y-23)*.41:y<32.4?11.7-(y-25.9)*.65:7.5*Math.sqrt(Math.max(0,1-((y-32.4)/3.6)**2));
+    for(let y=4;y<=52;y++)for(let x=0;x<=31;x++){const dx=x+.5-16,h=hw(y)||.1,u=dx/h;
+      if(Math.abs(dx)>h){if(y>=28)S(x,y,k(y<=44?2:3));continue}
+      let t=5;if(u>.5)t=4;if(u>.82)t=3;if(y<=8)t=4;S(x,y,k(t))}
+    P(14,24,k(6));for(let y=22;y<=26;y++)P(17,y,k(4));P(15,27,k(4));P(16,27,k(4));P(14,28,k(3));P(17,28,k(3));  // a fine nose
+    P(24,29,K);                                                                                  // beauty mark
+    for(let y=6;y<=34;y++){const e=Math.round(16-hw(y)+.4+(y<14?(14-y)*.3:0));P(e,y,hb(0));P(e+1,y,y%3?hb(1):hb(2));if(y<30)P(e+2,y,hb(1))}  // hair falling over one side
+    for(let y=8;y<=20;y++){const e=Math.round(16+hw(y)-1.2-(y<14?(14-y)*.35:0));P(e,y,hb(0))}
+    for(let x=3;x<=28;x++){const e=Math.round(7+(x-3)*.18);for(let y=4;y<=e;y++)P(x,y,(x+y)%6===0?hb(2):y===e?hb(0):hb(1));S(x,e+1,k(3))}},  // swept to one side
+  fn(P){for(const s of[1,-1]){brow(P,s,[[7,16],[8,15],[9,15],[10,15],[11,15],[12,16]]);eye(P,s)}
+    for(let x=13;x<=18;x++)P(x,30,L(4));P(19,29,L(3));for(let x=12;x<=19;x++)P(x,31,L(2));P(20,30,L(2));for(let x=13;x<=18;x++)P(x,32,L(5));P(14,32,L(6))},  // an inviting smile
+  ff(P){for(const s of[1,-1]){brow(P,s,[[7,15],[8,14],[9,14],[10,14],[11,14],[12,15]]);eye(P,s,{lash:18,rows:3})}
+    for(let x=13;x<=18;x++)P(x,30,L(4));for(let x=13;x<=18;x++)P(x,31,K);for(let x=13;x<=18;x++)P(x,32,L(5))},
+  fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
+    for(let x=13;x<=18;x++)P(x,30,L(3));P(19,29,L(3));P(20,28,L(3));for(let x=12;x<=19;x++)P(x,31,L(1));for(let x=13;x<=18;x++)P(x,32,L(4))}}}
 FACES.Lorcan={o:[74,29],
   base(P,S){const k=i=>C_('skin',i),br=i=>C_('leather',i);
     for(let x=6;x<=13;x++)P(x,18,k(2));for(let x=18;x<=25;x++)P(x,18,k(1));                      // eye sockets
