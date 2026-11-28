@@ -338,6 +338,37 @@ FACES.August={o:[74,29],
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,t(4));P(X(9),20,t(3));P(X(10),20,t(4));P(X(11),20,t(2))}  // eyes lit teal
     for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,32,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))}};
 FACES.August2=FACES.August;
+// Dask: a clever, handsome warlord. Warm olive-brown skin (one step darker on the skin ramp), high cheekbones, an
+// aquiline nose, kohl-lined dark eyes, a neat black boxed beard and moustache. fn: one brow raised, a knowing smile;
+// ff: brows down, a sneer; fa: cold, eyes narrowed, mouth a thin line.
+FACES.Dask={o:[74,29],
+  base(P,S){const k=i=>C_('skin',i),ob=i=>C_('obsidian',i);
+    for(let x=6;x<=13;x++)P(x,18,k(2));for(let x=18;x<=25;x++)P(x,18,k(1));                      // deep-set eyes
+    for(const[x,y]of[[4,22],[5,22],[5,23],[6,23],[5,24]])P(x,y,k(4));for(let y=24;y<=29;y++){P(25,y,k(1));P(26,y,k(1))}  // high cheekbones
+    for(let y=20;y<=27;y++)P(15,y,k(4));P(14,23,k(4));P(14,24,k(4));for(let y=21;y<=28;y++)P(17,y,k(1));   // an aquiline nose
+    for(let x=15;x<=17;x++)P(x,28,k(2));P(14,28,k(1));P(18,28,k(1));
+    for(let y=30;y<=45;y++)for(let x=3;x<=28;x++){const jaw=x<8||x>23||y>37;if(!jaw)continue;if(y<33&&(x>5&&x<26))continue;  // a neat black boxed beard
+      S(x,y,x>23?ob(0):(x*5+y*3)%9===0?ob(2):ob(1))}
+    for(let x=11;x<=20;x++)S(x,32,ob(1));S(10,31,ob(1));S(21,31,ob(1));S(9,30,ob(1));S(22,30,ob(1));  // a thin moustache, ends turned up
+    for(let y=37;y<=38;y++)for(let x=13;x<=18;x++)S(x,y,ob(1));for(let y=44;y<=47;y++)for(let x=12+(y-44);x<=19-(y-44);x++)S(x,y,ob(1));  // beard under the lip, a point at the chin
+    for(let x=6;x<=25;x++){const y=5+((x*5)%2);for(let yy=3;yy<=y;yy++)P(x,yy,(x+yy)%4?ob(1):ob(2))}},  // black hair under the coif
+  fn(P){const k=i=>C_('skin',i),ob=i=>C_('obsidian',i),ir=C_('leather',2);
+    [[6,16],[7,15],[8,14],[9,14],[10,14],[11,15],[12,16]].forEach(([x,y])=>P(x,y,ob(1)));        // one brow raised: amused
+    [[6,16],[7,15],[8,15],[9,15],[10,15],[11,16],[12,16]].forEach(([x,y])=>P(31-x,y,ob(1)));
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(7),20,ob(0));P(X(8),20,C_('bone',1));P(X(9),20,ir);P(X(10),20,ob(0));P(X(11),20,C_('bone',1));P(X(12),20,ob(0));  // kohl-lined eyes
+      for(let x=8;x<=11;x++)P(X(x),21,k(1))}
+    for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,33,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))},  // a knowing smile
+  ff(P){const k=i=>C_('skin',i),ob=i=>C_('obsidian',i),ir=C_('leather',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]].forEach(([x,y])=>P(X(x),y,ob(1)));
+      for(let x=7;x<=12;x++){P(X(x),19,k(1));P(X(x),21,k(1))}P(X(8),20,C_('bone',1));P(X(9),20,ir);P(X(10),20,ob(0));P(X(11),20,ob(0))}
+    for(let x=12;x<=19;x++)P(x,33,k(1));for(let x=12;x<=19;x++)P(x,34,x%2?C_('bone',2):C_('bone',1));for(let x=13;x<=19;x++)P(x,35,k(1));P(20,33,k(1))},  // a sneer
+  fa(P){const k=i=>C_('skin',i),ob=i=>C_('obsidian',i),ir=C_('leather',2);
+    for(const s of[1,-1]){const X=x=>s>0?x:31-x;
+      [[6,16],[7,16],[8,16],[9,16],[10,16],[11,17],[12,17]].forEach(([x,y])=>P(X(x),y,ob(1)));
+      for(let x=7;x<=12;x++){P(X(x),19,k(1));P(X(x),21,k(2))}P(X(8),20,ir);P(X(9),20,ob(0));P(X(10),20,ir);P(X(11),20,k(2))}  // cold, narrowed
+    for(let x=11;x<=20;x++)P(x,34,k(1))}};
 // Jack Lorcan: Poor Jack's face without the act: no bruise, no hollows or grime, a straight nose, neat stubble, a level
 // confident look and a faint smile. ff: brows down, teeth set; fa: eyes narrowed, mouth a hard line.
 FACES.Lorcan={o:[74,29],

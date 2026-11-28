@@ -376,7 +376,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **Jack Lorcan** (fight 8, after Dask; Jamil): Poor Jack was an act. A captain of the cult, sent to measure the Envoy;
   now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
   `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).
-- **Dask's look** (Jamil): a clever, handsome Middle Eastern warlord: black hair, trimmed beard, chain mail (`mail`:
+- **Dask's look** (Jamil): a clever, handsome Middle Eastern warlord (`FACES.Dask`: kohl-lined eyes, one brow raised, aquiline nose, knowing smile): black hair, boxed beard, chain mail (`mail`:
   ring rows clipped to each plate, `clip` on raster items), a shamshir (`shamshir`). Summon: an **arrow barrage**
   (`volley`, `runVolley`): `VOLLEY_N` arrows smash gems, then `volleyDmg` (20) to your HP; a ward blocks it.
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
