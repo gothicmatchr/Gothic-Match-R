@@ -905,7 +905,9 @@ function fireSling(D){Stat.act('you','slingshot');
 }
 function endSling(hit){
   const p=proj;proj=null;
-  if(hit&&piece()>=4){fire(5,'Body blow');flinch();shake();buzz([40,30,90])}
+  if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later
+    pop('<span style="color:#7ff5e1">Staggered!</span><small>'+foe.key+' reels: power drained, turn delayed</small>');floats.push({s:'STAGGERED!',x:N/2,y:N*.3,life:1.8,big:true,col:'#7ff5e1'});
+    Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit!</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit!</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}
   else floats.push({s:'Miss',x:N/2,y:.6,life:1.2});

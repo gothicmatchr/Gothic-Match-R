@@ -216,8 +216,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   `Sfx.crush`) and cuts it by 100% (a perfect Crush knocks the piece clean off) / 60% / 25% of its total (`CRUSH_CUT`); with no armour left it hits HP. Uses your turn.
   Treated as a special: no gravity, slingshots push it aside, Andressa can shoot it.
 - **Slingshot gem** (L/T/cross): pull down and release; free action; pops gems in its path;
-  hitting the current armour piece fires that piece's weak bucket ×1.5; no armour = reduced
-  body blow. Pushes force gems aside. No gravity. Specials can't destroy each other.
+  hitting the current armour piece fires that piece's weak bucket ×1.5; no armour = **Stagger**
+  (Jamil; was a 16-HP body blow): the enemy's Summon/Power bar empties and their turn comes one later. Pushes force gems aside. No gravity. Specials can't destroy each other.
   Drawn as a crossbow (`crossbow()` in game.js: recurve limbs, stock with steel rail, string to the
   nock). Idle nudge every 3.2 s on your turn: a small crossbow fades in over the gem, draws it down
   and lets go. No text label. Aiming shows the full crossbow flexing with the pull.
