@@ -25,7 +25,7 @@ const FOES=[
   eblade:1,mail:[1,2],jackSummon:1,stab:7,powerAll:1,hp:760,hit:2,big:28,cap:13,arm:[[3,5,150],[4,1,165],[1,3,175],[5,4,200]],rest:{rU:-10,rF:-150},
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#2a1e24',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''},
- {key:'Aisling',name:'Aisling',pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose','silver'],
+ {key:'Aisling',name:'Aisling',theme:9,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose','silver'],
   dagger:1,portal:1,freeze:1,rageCoins:1,bust:1,powerAll:1,hp:800,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:-10,rF:-165},
   skin:'#ecc8aa',hair:'#a07a32',cape:'#eceef2',lining:'#c4cad2',gem:'#c8507a',style:'long',top:'#f4ecdc',cloth:'#f4ecdc',armour:'#d8ccb4',iris:'#9a72c4',trim:'#c9a24a',
   scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''}];  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword

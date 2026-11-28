@@ -16,6 +16,7 @@ brass stabs on top), the same length so the game can crossfade bar for bar. Ever
   victory  Candles Gutter     victory: triumphant but gothic, 128 BPM, church organ, choir, bells, D major at the close.
   defeat   Ashen Requiem      defeat: mournful, 66 BPM, cello, piano, strings, a slow heartbeat.
   lorcan   Two Faces          Jack Lorcan: sly alley shuffle turning regretful, 160 BPM, accordion, nylon guitar, English horn, viola.
+  aisling  Vigil (Aisling remix) Aisling: the prelude theme doubled to 168 BPM, music box, choir, sultry cello, flute, jungle breaks.
   isolde   Steel and Shadow   Isolde: cold, driving, devoted, 176 BPM, synth bass, harp, sweep pad, violin, trombone, hard breaks.
 """
 import os, sys, wave, subprocess
@@ -353,6 +354,13 @@ SUITE = [
          sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
          inst=dict(pad=95, bass=38, arp=46, lead=40, counter=57, bell=9), bass='sync', arp_step=2, arp_lo='D4', arp_hi='D6', arp_shape='up',
          lead_range=(nn('D4'), nn('D6')), lead_start='A4', bell_every=4, stabs=(0, 4, 8, 12), warm=8500, drum_gain=.28),
+    # Aisling: a remix of Vigil (Jamil). Same progression and melodic seed (84) as the prelude theme, its music box and
+    # choir kept, doubled to 168 BPM over sly jungle breaks, a cello lead turned sultry, flute answering; rage hardens it.
+    dict(key='aisling', file='theme_aisling', title='Vigil (Aisling remix)', bpm=168, bars=64, seed=84, rage=True, rhy='lyric', drums='jungle', swing=.1,
+         prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm', 2), ('A', 'sus4', 1), ('A', '7', 1)],
+         sections=[(8, 1), (16, 2), (8, 3), (16, 4), (16, 2)],
+         inst=dict(pad=52, bass=33, arp=10, lead=42, counter=73, bell=14), bass='walk', arp_step=2, arp_lo='D5', arp_hi='D6',
+         lead_range=(nn('D3'), nn('D5')), lead_start='A3', warm=7000, tex=(.04, .5), stabs=(0, 6, 12)),
     dict(key='vigil', file='theme_vigil', title='Vigil', bpm=84, bars=32, seed=84, rage=False, rhy='slow', drums='soft', swing=.14,
          prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm', 2), ('A', 'sus4', 1), ('A', '7', 1)],
          sections=[(8, 0), (8, 1), (8, 2), (8, 1)],

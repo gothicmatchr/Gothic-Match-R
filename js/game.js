@@ -513,7 +513,7 @@ function rageTick(dt){
 }
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
-const MUS_VIGIL=9,MUS_PEDLAR=10,MUS_VICTORY=11,MUS_DEFEAT=12;let battleTrack=0;  // moment themes (audio.js TRACKS)
+const MUS_VIGIL=10,MUS_PEDLAR=11,MUS_VICTORY=12,MUS_DEFEAT=13;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
 let winTalked=false,auraK=0;
 const L8=(col,x,y,r,dur,a)=>{if(window.bgLight&&!lowFx)window.bgLight(col,x,y,r,dur,a)};  // a flare of light on the backdrop (pixel.js)
