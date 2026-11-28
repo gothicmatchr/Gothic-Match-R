@@ -237,7 +237,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe()}
   }
   if(isMatch&&reds){
-    hurtMe(burnOf(reds),'Diamonds burn you',true);power+=reds;
+    hurtMe(burnOf(reds,1),'Diamonds burn you',true);power+=reds;
   }
   if(!noGauge){const ck=1;for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
   renderGauges();renderFoe();hud();
@@ -398,7 +398,7 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
    Steward's Bell, Transmuting Salt, Shuffle Stone: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-const burnOf=n=>Math.round(n*foe.hit*(Prog.on('skin')?.5:1));  // Ironskin Charm halves diamond burns
+const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Ironskin Charm halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, you rise again from death.')+'</small>');return}
       const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
@@ -805,7 +805,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   // burn you, as matching them does: the tradeoff (Jamil). (Perfect releases no longer snipe random diamonds elsewhere.)
   const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
-  if(burnt)hurtMe(burnOf(burnt),'Diamonds burn you',true);
+  if(burnt)hurtMe(burnOf(burnt,1),'Diamonds burn you',true);
   if(ok==='tap'){pixels(c0+.5,r0+.5,['#ffd166','#f5a623'],14,.6);buzz(40)}
   else if(ok){
     pixels(c0+.5,r0+.5,['#fff6d5','#ffd166','#f5a623','#c47f00'],46,1);
@@ -1101,7 +1101,7 @@ function chainPips(g){const x0=g.x*cell,y=(g.y+(g.jy||0))*cell+cell*.86,w=cell*.
   dia(r+1,'#140a10');dia(r,next?(pl>.5?'#fff2c4':'#e8d08a'):'#6b4e1e');dia(Math.max(1,r-2),next?(pl>.5?'#f08ab0':'#d84a80'):'#3a0a1e');
   if(next){ctx.fillStyle='#ffffff';ctx.fillRect(cx-1,cy-Math.max(1,r-2),1,1);boardDirty=true}}  // keep redrawing while it pulses
 // now and then a gem catches the light (never diamonds): a pixel glint on its upper-left facet
-let shines=[];const SHINE_T=.6,SHINE_RATE=1.1;  // glints per second across the board
+let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
     if(g&&g.t!==RED&&g.t<TYPES&&!g.pop&&g.dying===undefined&&!shines.some(s=>s.g===g))shines.push({g,t:0})}}

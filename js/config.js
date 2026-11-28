@@ -65,6 +65,7 @@ const TURN_CAP=45;
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
 const ENEMY_PAUSE=1.2;
+const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const STASH_ARM=.5;  // Jack's hidden breastplate comes back at half strength  // seconds between the end of your move and the enemy's turn
 // Idle taunts: seconds of no input on your turn before the enemy may taunt (min, random extra).
 const IDLE_TAUNT=[14,10];
