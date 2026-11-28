@@ -130,7 +130,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   180), `vesper` (Vesper's Prowl, 165), `andressa` (Andressa's Quarrel, 172); moment themes without rage versions `vigil`
   (prelude, 84), `pedlar` (merchant, 108), `victory` (Candles Gutter, 128), `defeat` (Ashen Requiem, 66).
   `TRACKS` in audio.js: 0–6 battle themes (`BATTLE`=7), 7–10 moments. A battle starts on the enemy's `theme` (Morwen 2,
-  Varro 1, Oren 3, Dask 4; random battle theme if none); when a battle track ends the next battle track plays, staying on
+  Varro 1, Oren 3, Dask 4, Jack 0; random battle theme if none); when a battle track ends the next battle track plays, staying on
   rage versions while raging; moment tracks loop. game.js plays Vigil during the prelude (`MUS_VIGIL`, the battle theme
   starts in `dropBoard`), Victory on `win()`, Defeat on `lose()`, the Pedlar in the after-win merchant (`shop(false)`).
   The Next button cycles through all 11. `sfx/*.ogg`.
