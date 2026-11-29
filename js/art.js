@@ -411,7 +411,8 @@ function layers(e){
     for(const k of['rU','rF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,18,0]}));
     for(const k of['lU','lF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,22,0]}));
     rig.J={rS:[138,108],rE:[143.6,146],lS:[62,108],lE:[56.4,146]}}
-  if(e.armS){const k=e.armS,J=rig.J||{rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]},sc=(it,[cx,cy])=>{const m=it.m||[1,0,0,1,0,0];
+  // every figure's arms are grown about the shoulder (Jamil: hands and arms looked comically small); Oren's own armS 1.3
+  if(e.armS||ARM_S!==1){const k=e.armS||ARM_S,J=rig.J||{rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]},sc=(it,[cx,cy])=>{const m=it.m||[1,0,0,1,0,0];
       return{...it,m:[m[0]*k,m[1]*k,m[2]*k,m[3]*k,m[4]*k+(1-k)*cx,m[5]*k+(1-k)*cy]}};  // bigger arms (Oren, Jamil): each arm grown about its shoulder
     for(const k2 of['rU','rF'])rig[k2]=rig[k2].map(it=>sc(it,J.rS));for(const k2 of['lU','lF'])rig[k2]=rig[k2].map(it=>sc(it,J.lS));
     const el=(s,e2)=>[s[0]+(e2[0]-s[0])*k,s[1]+(e2[1]-s[1])*k];rig.J={rS:J.rS,rE:el(J.rS,J.rE),lS:J.lS,lE:el(J.lS,J.lE)}}

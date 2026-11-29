@@ -113,3 +113,4 @@ const SNATCH_CHANCE=.3,SNATCH_GAP=6;
 const CROSS_CHANCE=.6,CROSS_MULT=.5;
 // quick-test: ?reset=1 wipes saved progress (relics, run, satchel, gold) before anything loads
 try{if(new URLSearchParams(location.search).get('reset'))for(const k of['gothicmatchr-progress','gothicmatchr-run','gothicmatchr-satchel','gothicmatchr-gold'])localStorage.removeItem(k)}catch(e){}
+const ARM_S=1.25;  // arm size for every figure (enemies may set their own armS); imported arm sheets are scaled to match
