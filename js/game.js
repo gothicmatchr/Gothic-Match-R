@@ -207,6 +207,7 @@ function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.
 }
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+label+' stopped by your ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
+  if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);
   if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
 }
@@ -284,13 +285,42 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
-  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
-    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state==='enemyWait')enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
+  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove(frozen))&&tries<400);state='falling'}
 }
+/* ---------- cleave gems: cracking, and each enemy's counter (Jamil: chains are the fun, counters the challenge) ----------
+   savedCleaves(): unused cleave gems on the board. crackCleaves(): after each of your turns, any older than CLEAVE_LIFE cracks.
+   breakCleave(g,msg): a cleave gem turns into an ordinary gem with a puff of shards. iceCleave(g): it can't be used until
+   after your next turn. foe.counter picks the enemy's counter (run at the start of its turn, or inside its own attack). */
+const savedCleaves=()=>{const L=[];if(grid)for(const row of grid)for(const g of row)if(g&&g.t===SP&&!g.pop&&g.dying===undefined)L.push(g);return L};
+function breakCleave(g,quiet){g.t=1+Math.floor(Math.random()*5);g.born=undefined;g.iced=-1;g.wig=0;boardDirty=true;
+  pixels(g.x+.5,g.y+.5,['#eceef2','#9aa2ae','#c9a24a'],lowFx?6:12,1.2);bump(g.x+.5,g.y+.5,.5,1.4);if(!quiet){Sfx.clunk(true);buzz(30)}}
+function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){breakCleave(g,true);n++}}
+  if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems crack':'A cleave gem cracks')+'</span><small>Left unused too long</small>');Stat.note(n+' cleave gem(s) cracked')}}
+const iceCleave=g=>{g.iced=myTurnN+1;boardDirty=true};
+// the enemy's counter at the start of its turn: certain with 3+ cleaves saved, likelier the more you hoard
+const COUNTER_TXT={smash:'smashes a bottle on your cleave gem',snatch:'Vesper snatches a cleave gem',dig:'Mutt digs up a cleave gem',
+  cut:'cuts a cleave gem in two',still:'forbids your cleave gems',freeze:'freezes your cleave gems'};
+function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TXT[C]||!L.length)return false;
+  if(C==='cut'&&!rage)return false;if(Math.random()>(L.length>=3?1:L.length===2?.5:.2))return false;
+  const g=L[Math.floor(Math.random()*L.length)];Stat.act('foe','counter: '+C);
+  if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.drain()}else breakCleave(g);
+  if(C==='snatch'&&typeof Crow!=='undefined'&&Crow.fluster)Crow.fluster();if(C==='dig')Sfx.bark&&Sfx.bark();shake('board');
+  const lines=foe.lines.counter;if(lines)sayText(lines[Math.floor(Math.random()*lines.length)]);
+  pop('<span style="color:#c4cad2">'+foe.name+' '+COUNTER_TXT[C].replace(/^Vesper|^Mutt/,m=>m)+'!</span><small>'+(C==='still'||C==='freeze'?'They can\'t be used until after your next turn':'It turns ordinary')+'</small>','foe');return true}
+// taunts as the fight gets intense: once a fight when you hoard 3+ cleave gems, and at each cleave chain of 3 or more
+let hoardSaid=false;
+function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
+// a cleave gem's wear: hairline cracks on its last turn before it cracks, frost while a counter has it frozen (whole art pixels)
+function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
+  if(g.iced>=myTurnN){ctx.fillStyle='rgba(154,114,196,.38)';ctx.fillRect(X+u*4,Y+u*4,cell-u*8,cell-u*8);ctx.fillStyle='#cdb4ec';
+    for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
+  if(g.born!==undefined&&myTurnN-g.born>=CLEAVE_LIFE-1){const C=[[7,5],[8,6],[8,7],[9,8],[9,9],[10,10],[11,11],[10,12],[10,13],[20,15],[19,16],[19,17],[18,18],[17,19],[17,20],[16,21],[16,22],[19,7],[20,8],[21,9],[22,10]];
+    ctx.fillStyle='#0e0a12';for(const[a,b]of C)ctx.fillRect(X+(a+1)*u,Y+b*u,u,u);ctx.fillStyle='#eceef2';for(const[a,b]of C)ctx.fillRect(X+a*u,Y+b*u,u,u)}}
 function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
@@ -392,8 +422,9 @@ let vialQ=false,poison=0;
 let volley=null;
 function runVolley(){Stat.act('foe','summon: arrow barrage');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#e0a030">'+foe.key+' calls down an arrow barrage!</span>','foe');
-  const ks=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t<TYPES)ks.push(r*N+c);
-  for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
+  const first=savedCleaves().slice(0,2).map(g=>{breakCleave(g,true);return g.y*N+g.x});  // the first arrows find saved cleave gems
+  const ks=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t<TYPES&&!first.includes(r*N+c))ks.push(r*N+c);
+  for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.unshift(...first);
   volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-.25-i*.09,hit:false}))}}
 function volleyTick(dt){const V=volley;V.t+=dt;let one=0;
   for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true);
@@ -512,10 +543,11 @@ function drawBind(){const B=bind;if(B.done)return;const u=Math.max(2,Math.round(
 // hurts you (BOMB_DMG; a ward stops the hurt, not the blast)
 let bomb=null,bombDone=false;
 function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=foe.lines.bomb;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
-  const r=1+Math.floor(Math.random()*(N-2)),c=1+Math.floor(Math.random()*(N-2));bomb={r,c,t:0};pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
+  const S=savedCleaves(),tg=S.length?S[Math.floor(Math.random()*S.length)]:null,cl=v=>Math.max(1,Math.min(N-2,v));  // aims at a saved cleave gem
+  const r=tg?cl(tg.y):1+Math.floor(Math.random()*(N-2)),c=tg?cl(tg.x):1+Math.floor(Math.random()*(N-2));bomb={r,c,t:0};pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
 function bombTick(dt){const B=bomb;B.t+=dt;
   if(!B.boom&&B.t>=BOMB_FALL+BOMB_FUSE){B.boom=true;const br=cv.getBoundingClientRect(),cells=[];
-    for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
+    for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(g&&g.t===SP)breakCleave(g,true);if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
     rings.push({x:br.left+(B.c+.5)*cell,y:br.top+(B.r+.5)*cell,t:0});burstFx(br.left+(B.c+.5)*cell,br.top+(B.r+.5)*cell,['#ffffff','#ffd166','#e8a040','#4a4e58'],50,cell*8);
     Sfx.boom(4);shake('board',true);bump(B.c+.5,B.r+.5,3,3.5);buzz([80,40,160]);hurtMe(BOMB_DMG,'Black powder')}
   if(B.boom&&B.t>BOMB_FALL+BOMB_FUSE+.25){bomb=null;popExtra=0;state='popping';popT=0}}
@@ -612,7 +644,7 @@ function runFamiliar(){Stat.act('foe','summon: Vesper');state='lackey';say('lack
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function startRage(){Stat.act('foe','rage');
-  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">RAGE!</span><small>'+foe.name+' tears up the board</small>','foe');buzz(150);shake();
+  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage!</span><small>'+foe.name+' tears up the board</small>','foe');buzz(150);shake();
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
   cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:0};  // rageAll: Harrow clears the whole board first
 }
@@ -638,7 +670,7 @@ let crossDone=false,xslash=null;
 function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.lines.cross;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#8cc0d8">'+foe.name+' cuts a Cross Slash!</span>','foe');
   xslash={t:0};Sfx.snap();L8('#8cc0d8',.5,.55,.9,.6,.45);setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60]);
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
-    for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
+    for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t===SP){breakCleave(g,true);Stat.note('cross slash cut a cleave gem')}if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
     phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},420)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
@@ -816,7 +848,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){summonN=0;myTurnN=0;fullAt={};
+function battle(opt){summonN=0;hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
@@ -861,7 +893,7 @@ function step(){
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
-  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:kinds,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv)Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)})}
@@ -1027,7 +1059,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
       if(!rage&&piece()===3){rage=true;rageQueued=true;$('stage').classList.add('rage')}
       boardDirty=true;
       const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe();
-      pop('<span style="color:#ffd166">'+(maxed?'Brutal blow!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
+      if(chainN>=3&&foe.lines.chain)sayText(foe.lines.chain[Math.floor(Math.random()*foe.lines.chain.length)]);pop('<span style="color:#ffd166">'+(maxed?'Brutal blow!':chainN>1?'Cleave chain x'+chainN+'!':'Perfect cleave!')+'</span><small>'+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken!':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
   }else floats.push({s:'Fizzle…',x:c0+.5,y:r0-.3,life:1.2});
 }
 function pixels(x,y,cols,n,sp){
@@ -1356,7 +1388,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g)}}
   if(charge){const R1=VR*cell,m=.8*R1+6;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB();
@@ -1404,6 +1436,7 @@ cv.addEventListener('pointerdown',e=>{
   if(locked){Sfx.clunk(true);nudge(cv.parentNode);buzz(20);return}
   if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}if(selMode===4){if(g.t===RED){g.wig=0;Sfx.clunk();buzz(15);return}masonPick(r,c)}else starPick(g.t,r,c);return}  // Granite won't build a block of diamonds (they would burn you)
   if(state!=='idle'||drag)return;const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;
+  if(grid[r][c]&&grid[r][c].t===SP&&grid[r][c].iced>=myTurnN){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}  // frozen by a counter
   if(grid[r][c]&&grid[r][c].t===frozen){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}
   if(grid[r][c]&&grid[r][c].chained){const g=grid[r][c];g.wig=0;g.taps=(g.taps||0)+1;if(g.taps>=3)breakChain(g);else{Sfx.clunk();buzz(15)}return}  // August's chains: shake the phone (or tap thrice)  // Aisling's freeze: that kind won't come up
   drag={r,c,sx:x,sy:y,axis:null,d:0,g:grid[r][c],id:e.pointerId,special:grid[r][c].t===SP||grid[r][c].t===CR,crush:grid[r][c].t===CR,sling:grid[r][c].t===SL,px:0,py:0};if(drag.sling)setTarget(true);cv.setPointerCapture(e.pointerId);buzz(8);

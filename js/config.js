@@ -3,7 +3,7 @@
 try{for(const k of['gold','best','vol','music']){const o=localStorage.getItem('gemslide-'+k);if(o!==null){if(localStorage.getItem('gothicmatchr-'+k)===null)localStorage.setItem('gothicmatchr-'+k,o);localStorage.removeItem('gemslide-'+k)}}}catch(e){}
 // Board: N x N grid. Gem types: 0 Diamond (enemy), 1 Shield, 2 Plus (heal), 3 Coin, 4 Square, 5 Star. SP = force gem, SL = slingshot gem.
 const TEST_SLINGS=false;// testing: start each battle with 3 slingshot gems
-const N=7,TYPES=6,SP=6,SL=7,CR=8,POP=0.5,MAXHP=100,EVERY=2,DMG=2.5,RED=0,GREEN=2,COIN=3,STAR=5,COIN_GOLD=1,ATK=[1,3,4,5];
+const N=7,TYPES=6,SP=6,SL=7,CR=8,POP=0.5,MAXHP=100,EVERY=3,DMG=2.5,RED=0,GREEN=2,COIN=3,STAR=5,COIN_GOLD=1,ATK=[1,3,4,5];
 const COLORS=[['#7a6090','#4e3862','#2a1a38'],['#8fd3ff','#1f7ae0','#0e3f86'],['#9df2a8','#21b34a','#0d6428'],['#ffe58a','#f5a623','#9a5b06'],['#d9a8ff','#8b3ee0','#4b1586'],['#ffb3d9','#ff4fa0','#a0105a']];
 // chalice caps were raised ~40% (Jamil: they filled too quickly); each chalice heals BUCKET_HEAL of max HP when fired
 const BUCKET_HEAL=.12;
@@ -56,11 +56,14 @@ const FALL_G=30,FALL_MAX=13,FALL_BOUNCE=.28;
 // Most moves the enemy's counter can be delayed to. Raise later to allow stacking delays.
 const MAX_TURNS=EVERY;
 // The enemy always acts after at most this many of your turns, whatever delays you stack.
-const QUIET_MAX=3;
+const QUIET_MAX=4;
 // Cascade chains multiply damage (x2, x3...). The enemy's chain multiplier stops at this.
 const FOE_CHAIN_MAX=2;
 // Most HP one enemy turn can take (multi-strikes and chains included), so no turn ends a battle out of nowhere.
 const TURN_CAP=45;
+// 3-turn rhythm (Jamil: room to set up cleave chains). Enemy blows scale by FOE_DMG to keep the old difficulty (tuned by sim).
+// A cleave gem left unused for CLEAVE_LIFE of your turns cracks into an ordinary gem (hairline cracks on its last turn).
+const FOE_DMG=1.3,CLEAVE_LIFE=4;
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
 const ENEMY_PAUSE=1.2;
