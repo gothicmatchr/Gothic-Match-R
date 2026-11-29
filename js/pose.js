@@ -6,7 +6,7 @@ const Pose=(()=>{
   const J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]}; // joints (an enemy's rig may override with rig.J)
   const pct=(x,y)=>((x-RIG.ox)/RIG.w*100)+'% '+((y-RIG.oy)/RIG.h*100)+'%';
   const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1};let REST={...REST0};
-  const THREAT={rU:-96,rF:-62,lU:58,lF:118,lean:-2,ty:-2,sc:1.03};
+  const THREAT={rU:-30,rF:-150,lU:30,lF:150,lean:-2,ty:-2,sc:1.03};
   let el={},cur={...REST},strike=null,queue=[],t=0,face=null,on=false,settled=false,tired=false,tk=0;
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
   // to brace on the frame below. tk eases 0..1 so it settles in; breath() gives the phase for breath puffs.
