@@ -509,9 +509,9 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
   const AM=foe&&artOf(foe.key);
   // every imported sheet loads first, then all are painted in the same frame; the figure stays hidden till then (Jamil: Oren
   // popped in section by section over the code-drawn look). A slow or missing sheet stops holding it back after 2.5 s.
-  const fig=b.parentNode,key=foe&&foe.key,ok=()=>fig.isConnected&&foe.key===key;let wait=0,shown=false;const ready=[];
-  const show=()=>{if(shown)return;shown=true;if(!ok())return;ready.forEach(f=>f());ready.length=0;fig.style.visibility=''};
-  const load=(src,fn)=>{wait++;const im=new Image();im.onload=()=>{if(shown){if(ok())fn(im)}else{ready.push(()=>fn(im));if(!--wait)show()}};im.onerror=()=>{if(!shown&&!--wait)show()};im.src=src};
+  const fig=b.parentNode,key=foe&&foe.key,ok=()=>fig.isConnected&&foe.key===key;let wait=0,shown=false;const ready=[];  // painted in call order, so the face can be clipped to the body
+  const show=()=>{if(shown)return;shown=true;if(!ok())return;ready.forEach(f=>f&&f());ready.length=0;fig.style.visibility=''};
+  const load=(src,fn)=>{const slot=wait++;const im=new Image();im.onload=()=>{if(shown){if(ok())fn(im)}else{ready[slot]=()=>fn(im);if(!--wait)show()}};im.onerror=()=>{if(!shown&&!--wait)show()};im.src=src};
   if(AM&&AM.body){const ak=artKey(key);
     load('img/bodies/'+ak+'.png?v=dev',img=>{for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
@@ -520,7 +520,8 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
         if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);c._rot={};c._up=null});
       scarVer++;Comp.sig=''})}
-  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*W,0,W,H,X,Y,W,H)});Comp.sig=''});
+  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);
+    if(AM.body){x.globalCompositeOperation='destination-in';x.drawImage(b,0,0);x.globalCompositeOperation='source-over'}}});Comp.sig=''});  // imported body: the face is clipped to its outline (Oren's stray collar bits)
   if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
