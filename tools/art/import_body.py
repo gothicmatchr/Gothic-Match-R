@@ -3,7 +3,9 @@ pieces as img/bodies/<key>.png (4 panels of 180x153 side by side: pauldrons, hel
 game's own shape (the alpha of <key>_pieces_ref.png), so pieces still break off one by one; only the colours are new.
 The generated image is mapped onto the reference by its size (Gemini returns it slightly scaled, same framing).
 
-Usage: python3 tools/art/import_body.py art/raw/oren_body_armoured.jpg ramps.json Oren
+Usage: python3 tools/art/import_body.py art/raw/oren_body_armoured.jpg ramps.json Oren [art/raw/oren_body_bare.jpg]
+  With the bare body too, img/bodies/<key>_base.png repaints the body under the armour (the base canvas's own shape,
+  art/raw/<key>_base_ref.png).
 """
 import sys, json, os
 import numpy as np
@@ -32,3 +34,19 @@ for p in range(4):
 os.makedirs('img/bodies', exist_ok=True)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{key}.png', optimize=True)
 print(f'img/bodies/{key}.png', out.shape)
+
+if len(sys.argv) > 4:  # the body under the armour
+    base = np.asarray(Image.open(f'art/raw/{low}_base_ref.png').convert('RGBA'))[..., 3] > 0
+    im = np.asarray(Image.open(sys.argv[4]).convert('RGB'), float)
+    s = im.shape[1] / (GW * REF_S)
+    ob = np.zeros((GH, GW, 4), np.uint8)
+    for ay, ax in zip(*np.where(base)):
+        cx, cy = (ax + .5) * REF_S * s, (ay + .5) * REF_S * s
+        h = REF_S * s * .35
+        blk = im[max(0, int(cy - h)):int(cy + h) + 1, max(0, int(cx - h)):int(cx + h) + 1].reshape(-1, 3)
+        if not len(blk): continue
+        col = np.median(blk, 0)
+        if col[0] > 180 and col[2] > 180 and col[1] < 110: continue  # magenta where the new art leaves a gap
+        ob[ay, ax] = [*P[((P - col) ** 2).sum(1).argmin()].astype(int), 255]
+    Image.fromarray(ob, 'RGBA').save(f'img/bodies/{key}_base.png', optimize=True)
+    print(f'img/bodies/{key}_base.png')

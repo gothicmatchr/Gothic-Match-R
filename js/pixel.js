@@ -510,6 +510,8 @@ const IMPORTED_BODIES=['Oren'];
   if(/[?&]bodies=img/.test(location.search)&&foe&&IMPORTED_BODIES.includes(foe.key)){const fig=b.parentNode,key=foe.key,img=new Image();
     img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}};
+    const bi=new Image();bi.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig=''};
+    bi.src='img/bodies/'+key+'_base.png?v=dev';  // the body under the armour
     img.src='img/bodies/'+key+'.png?v=dev'}
   if(F&&/[?&]faces=img/.test(location.search)&&IMPORTED_FACES.includes(foe.key)){const fig=b.parentNode,dy=Math.round((foe.headDy||0)*PS),key=foe.key,img=new Image();
     img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*48,0,48,56,66,14+dy,48,56)});Comp.sig=''};

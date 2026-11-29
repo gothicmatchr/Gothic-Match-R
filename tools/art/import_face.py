@@ -19,7 +19,7 @@ P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in pal], float)
 
 # the face mask, from the game's own head: skin (and teeth/eye whites) anywhere below the cap, the beard's darks below
 ref = np.asarray(Image.open(refp).convert('RGB'), float)[5::10, 5:480:10][:GH, :GW]
-SK = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramps['skin'] + ramps['bone']], float)
+SK = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramps['skin'][3:] + ramps['bone'][2:]], float)  # light tones only (dark skin tones look like hair)
 dsk = np.sqrt(((ref[..., None, :] - SK[None, None]) ** 2).sum(-1)).min(-1)
 dark = ref.max(-1) < 70
 red = (ref[..., 0] > ref[..., 2] + 40) & (ref[..., 0] > 80) & (ref[..., 1] < 70)  # the collar (skin is warm too, but bright)
@@ -29,6 +29,8 @@ MASK[36:, :] |= (dark & ~red)[36:, :]
 from scipy import ndimage
 MASK = ndimage.binary_closing(MASK, iterations=2) & ~red
 MASK[:16] = False
+cols = np.where(MASK[16:36].any(0))[0]  # the upper face: no wider than its skin
+if len(cols): MASK[:36, :cols.min()] = False; MASK[:36, cols.max() + 1:] = False
 im = np.asarray(Image.open(src).convert('RGB'), float)
 H, W, _ = im.shape
 r, g, b = im[..., 0], im[..., 1], im[..., 2]
@@ -58,6 +60,7 @@ for p in range(3):
             k = ((P - col) ** 2).sum(1).argmin()
             fam = pal[k][0]
             if not MASK[ay, ax]: continue  # the face only (the game keeps its hair, helm and collar)
+            if fam in ('leather', 'gold') and dsk[ay, ax] >= 30: continue  # hair strands where the game's head has no skin
             if fam in ('moon', 'midnight', 'silver') and abs(ax + .5 - REF_GX) < 2.5 and ay < 37: continue  # the nose guard
             out[ay, p * GW + ax] = [*P[k].astype(int), 255]
 os.makedirs('img/faces', exist_ok=True)
