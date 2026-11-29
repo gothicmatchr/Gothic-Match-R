@@ -134,7 +134,7 @@ function layers(e){
     if(e.hood&&arm[1]){const H0=e.cape,HD0=mix(H0,'#000000',.4),HL0=mix(H0,'#8fa6c8',.35);  // a cloth hood instead of a helm (August)
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
         {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1},
-        ...(e.faceless?[{d:'M83 66Q82 32 100 30Q118 32 117 66Q108 78 100 80Q92 78 83 66Z',f:'#0e0a12'},{d:'M90 50h5M105 50h5',s:'#4a4e58',w:1}]:[])]}  // the grey men: the hood hides the face, two dull glints
+        ...(e.faceless?[{d:'M83 50Q82 32 100 30Q118 32 117 50Q110 45 100 45Q90 45 83 50Z',f:mix(e.skin,'#120c18',.72)},{d:'M83 50Q90 45 100 45Q110 45 117 50L117 52Q110 48 100 48Q90 48 83 52Z',f:mix(e.skin,'#120c18',.5)},{d:'M110 48Q117 50 117 66Q113 73 108 76Q112 62 110 48Z',f:mix(e.skin,'#120c18',.45)}]:[])]}  // the grey men (Jamil): the face shows, only darkened by the cowl's shadow (deepest at the brow and the far side)
     if(e.noBuckle&&arm[2])arm[2]=arm[2].filter(it=>!/^M9(5 148h10|7\.5 150h5)/.test(it.d));  // Dask (Jamil): a plain midriff, no buckle
     if(e.tabard){  // August (Jamil): clean plate, no rivets or buckles, and a light tabard hung over the breastplate (falls with it)
       arm[3]=arm[3].filter(it=>!/^M(70|127) (108|128)h3/.test(it.d)&&!/^M76 108Q80/.test(it.d));
@@ -143,6 +143,36 @@ function layers(e){
       arm[3].push({d:'M80 99Q100 104 120 99L122 170L78 170Z',f:T0},{d:'M104 103Q114 102 120 99L122 170L106 170Z',f:TD},
         {d:'M80 99Q100 104 120 99',s:Tr,w:1.4},{d:'M80 101L78 170M120 101L122 170',s:Tr,w:1.2},
         {d:'M88 112Q90 140 87 168M112 114Q110 140 113 168',s:TD,w:1},{d:'M84 104Q86 130 84 160',s:TL,w:1.2})}
+    if(e.banditCap&&arm[1]){const L0=e.banditCap,LD=mix(L0,'#000000',.45),LL=mix(L0,'#c8a880',.3),St=mix(L0,'#e0c8a0',.45);  // Varro (Jamil): a dark leather cap with an eye and nose guard; a bandit's look that hides who he is
+      const ring=(cx)=>`M${cx-9} 54Q${cx-9} 46 ${cx} 46Q${cx+9} 46 ${cx+9} 54Q${cx+9} 61 ${cx} 61Q${cx-9} 61 ${cx-9} 54ZM${cx-6} 54Q${cx-6} 50.5 ${cx} 50.5Q${cx+6} 50.5 ${cx+6} 54Q${cx+6} 57.5 ${cx} 57.5Q${cx-6} 57.5 ${cx-6} 54Z`;
+      arm[1]=[{d:'M80 50Q78 20 100 19Q122 20 120 50L116 46Q112 34 100 34Q88 34 84 46Z',f:L0},{d:'M104 20Q121 23 120 50L116 46Q113 36 104 34Z',f:LD},
+        {d:'M83 40Q100 34 117 40L118 46Q100 40 82 46Z',f:LD},{d:'M83 40Q100 34 117 40',s:LL,w:1},{d:'M86 34Q88 24 98 22',s:LL,w:1.6},{d:'M100 20V36',s:St,w:.7},
+        {d:ring(93),f:L0,fr:'evenodd'},{d:ring(107),f:L0,fr:'evenodd'},{d:'M104 47Q108 45 115 49L116 55Q108 58 104 56Z',f:'rgba(0,0,0,.22)'},
+        {d:'M97 44H103V66Q100 68 97 66Z',f:L0},{d:'M101 45H103V66Q102 67 101 66.6Z',f:LD},{d:'M98 46V64',s:LL,w:.7},
+        {d:'M85 45Q92 43 99 45M101 45Q108 43 115 45',s:St,w:.6},{d:C(84,47,1),f:St},{d:C(116,47,1),f:St},
+        {d:'M80 50L84 46L86 62L81 60Z',f:L0},{d:'M120 50L116 46L114 62L119 60Z',f:LD}]}
+    if(e.woodCap&&arm[1]){const F0=e.woodCap,FD=mix(F0,'#000000',.4),FL=mix(F0,'#e0d0a0',.3),Q=mix(Tr,'#f0e0c0',.5),V='#d8ccb4',VD='#8a7a66';  // Isolde (Jamil): a simple woodsman's cap with a feather
+      arm[1]=[{d:'M131 12Q126 26 114 38L116 39Q128 28 133 13Z',f:V},{d:'M131 12Q136 24 120 38L117 38Q130 26 131 12Z',f:VD},{d:'M132 12Q124 26 115 39',s:Q,w:.8},  // the feather, tucked in the band
+        {d:'M83 42Q82 22 101 21Q118 22 118 40Z',f:F0},{d:'M104 22Q118 24 118 40L104 40Z',f:FD},{d:'M87 34Q89 26 98 24',s:FL,w:1.4},
+        {d:'M80 43Q90 37 100 38Q112 37 121 41L120 46Q110 42 100 43Q90 42 81 47Z',f:F0},{d:'M100 38Q112 37 121 41L120 46Q110 42 100 43Z',f:FD},
+        {d:'M80 43Q90 37 100 38Q112 37 121 41',s:FL,w:.9},{d:'M93 38L100 33L107 38',s:FD,w:.9}]}
+    if(e.saxon){  // Lorcan (Jamil): light plate of Anglo-Saxon make: slim pauldrons, gilt interlace bands, a helm with its visor raised
+      const knot=(x0,x1,y)=>{let d='',d2='';for(let x=x0;x<x1;x+=6){d+=`M${x} ${y}q3 -3 6 0`;d2+=`M${x} ${y}q3 3 6 0`}return[{d,s:Tr,w:.9},{d:d2,s:mix(Tr,'#000000',.3),w:.9}]};
+      const sc=(it,cx,cy,k)=>({...it,m:[k,0,0,k,(1-k)*cx,(1-k)*cy]});arm[0]=arm[0].map((it,i)=>i<9?sc(it,52,112,.82):sc(it,148,112,.82));
+      arm[3]=arm[3].filter(it=>!/^M(70|127) (108|128)h3/.test(it.d)&&!/^M76 108Q80/.test(it.d));arm[3].push(...knot(66,134,103),...knot(70,130,133));
+      arm[2]=arm[2].filter((it,i)=>i<3||it.f===Tr||it.f===e.gem||/^M64 145\.5H/.test(it.d));
+      arm[1]=[{d:'M80 52Q80 23 100 23Q120 23 120 52L115 52Q114 36 100 36Q86 36 85 52Z',f:A},{d:'M104 24Q120 27 120 52L115 52Q115 38 104 36Z',f:Ad},
+        {d:'M80 52L85 52L87 68L81 65Z',f:A},{d:'M120 52L115 52L113 68L119 65Z',f:Ad},{d:'M85 52Q86 36 100 36Q114 36 115 52',s:Tr,w:1.6},  // skull and cheek-pieces
+        {d:'M82 34Q83 12 100 8Q117 12 118 34Q100 28 82 34Z',f:A},{d:'M100 9Q117 13 118 34Q109 30 100 29Z',f:Ad},  // the visor, raised up over the brow
+        {d:'M87 24Q93 22 98 24M102 24Q107 22 113 24',s:K,w:1.8},{d:'M90 30h2M95 30h2M103 30h2M108 30h2',s:K,w:1},{d:'M86 20Q90 12 98 10',s:Al,w:1.6},
+        {d:'M100 8V30',s:Tr,w:1.6},{d:'M82 34Q100 28 118 34',s:Tr,w:1.2},{d:C(81,38,2),f:Tr},{d:C(119,38,2),f:Tr},{d:C(81,38,.9),f:K},{d:C(119,38,.9),f:K}]}
+    if(e.cavalier){const H0='#14100e',HL0='#2c2533',BL=mix(A,'#000000',.45),BLL=mix(A,'#ffffff',.15),Br=Tr;  // Miguel (Jamil's reference): a wide black hat, a leather cuera with crossed belts, a broad belt
+      arm[1]=[{d:E(100,41,36,6.5),f:H0},{d:'M64 41Q100 34 136 41',s:HL0,w:1.2},{d:'M80 41Q80 14 100 12Q120 14 120 41Q100 37 80 41Z',f:H0},{d:'M100 13Q120 15 120 41Q110 38 100 38Z',f:'#0a080c'},{d:'M88 14Q100 20 112 14',s:'#0a080c',w:1.2},
+        {d:'M87 32Q88 22 97 19',s:HL0,w:1.6},{d:'M80 36Q100 32 120 36L120 40Q100 36 80 40Z',f:'#3a1418'},{d:'M66 44Q100 50 134 44',s:'#0a080c',w:1.4}];base.push(...arm[1]);arm[1]=[];  // his hat is part of him (no hat piece in his fight: it never comes off)
+      arm[3]=arm[3].filter(it=>!/^M(70|127) (108|128)h3/.test(it.d)&&!/^M76 108Q80/.test(it.d)&&!(it.f===e.gem||/^M[0-9.]+ 118a3/.test(it.d)));
+      arm[3].push({d:'M66 101L72 99L134 136L128 138Z',f:BL},{d:'M134 101L128 99L66 136L72 138Z',f:BL},{d:'M72 99L134 136',s:BLL,w:.8},{d:'M128 99L66 136',s:BLL,w:.8},  // crossed belts
+        {d:Rc(97,115,6,6),f:Br},{d:Rc(98.5,116.5,3,3),f:BL},{d:'M100 96V136',s:K,w:1.2},{d:C(100,106,1),f:Br},{d:C(100,128,1),f:Br});
+      arm[2]=arm[2].filter(it=>!/^M9(5 148h10|7\.5 150h5)/.test(it.d)).concat([{d:Rc(62,135,76,9),f:BL},{d:Rc(62,135,76,1.5),f:BLL},{d:Rc(93,134,14,11),f:Br},{d:Rc(96,137,8,5),f:BL}])}
     if(e.mail){let R='';for(let y=14,r=0;y<172;y+=3.6,r++)for(let x=24+(r&1)*2;x<178;x+=4)R+=`M${x} ${y}q2 2.6 4 0`;  // chain mail: rows of interlocked rings over every plate
       const mc=mix(A,'#000000',.55);arm.forEach((p,i)=>{if(p&&(!Array.isArray(e.mail)||e.mail.includes(i)))arm[i]=p.flatMap(it=>it.f===A||it.f===Ad?[it,{d:R,s:mc,w:1.1,clip:it.d,m:it.m}]:[it])})}
     if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
@@ -186,6 +216,8 @@ function layers(e){
     {d:'M152 118Q156 132 158 150',s:skD,w:1}];
   if(PET)base.push({d:E(63,110,8,8),f:sk},{d:E(61,108,4,4),f:skL},{d:E(137,110,8,8),f:sk},{d:E(140,112,4,5),f:skS},
     {d:'M68 101Q100 95 132 101Q131 121 121 137Q118 146 124 154Q130 162 130 170L70 170Q70 162 76 154Q82 146 79 137Q69 121 68 101Z',f:sk});  // hourglass (Jamil): a narrower waist, fuller hips
+  else if(e.tunic){const T=e.top;base.push({d:E(50,112,12,11),f:T},{d:E(46,110,6,6),f:mix(T,'#ffffff',.15)},{d:E(150,112,12,11),f:T},{d:E(155,114,6,7),f:mix(T,'#000000',.3)},  // Varro: sleeves of his tunic
+    {d:'M60 100Q100 92 140 100L135 170L65 170Z',f:T})}
   else base.push({d:E(50,112,12,11),f:sk},{d:E(46,110,6,6),f:skL},{d:E(150,112,12,11),f:sk},{d:E(155,114,6,7),f:skS},
     {d:'M60 100Q100 92 140 100L135 170L65 170Z',f:sk});
   if(PET){const T=e.top,TD=mix(T,'#000000',.4),TL=mix(T,'#ffffff',.18);  // sleeveless gown, plunging neckline, waist belt
@@ -216,11 +248,19 @@ function layers(e){
     {d:'M86 101Q100 112 114 101L114 104Q100 116 86 104Z',f:mix(e.top,'#000000',.4)},{d:'M100 110V168',s:mix(e.top,'#000000',.3),w:1.2},
     {d:'M70 120Q76 140 72 168M128 120Q124 140 128 168',s:mix(e.top,'#000000',.3),w:1.2}]),{d:'M74 110Q86 105 96 106',s:'rgba(255,255,255,.14)',w:1.6},
     {d:'M88 104L90 108M94 106L95 110M105 106L104 110M111 104L109 108',s:Tr,w:.9});
+  if(PET&&e.tattered){const T=e.top,TD=mix(T,'#000000',.45),TL=mix(T,'#ffffff',.25),G='M70 103Q100 98 130 103Q129 122 120 137Q117 146 123 154Q128 162 128 170L72 170Q72 162 77 154Q83 146 80 137Q71 122 70 103Z';
+    base.push(  // Morwen (Jamil): her gown torn in the fight: slashes showing skin, a ragged shoulder, frayed edges, dust (no blood)
+      {d:'M79 125L84 124L88 129L93 131L97 137L94 138L89 134L85 132L82 129L78 128Z',f:sk,clip:G},{d:'M84 124L88 129L93 131L97 137',s:TD,w:.8,clip:G},
+      {d:'M118 132L121 130L124 136L122 141L125 146L121 147L119 141L117 137Z',f:sk,clip:G},{d:'M121 130L124 136L122 141L125 146',s:TD,w:.8,clip:G},
+      {d:'M70 103L78 102L76 106L79 109L74 110L75 114L71 113Z',f:sk},{d:'M78 102L76 106L79 109L74 110L75 114',s:TD,w:.8},
+      {d:'M72 170L74 163L77 168L80 160L83 167L85 170Z',f:sk,clip:G},{d:'M128 170L126 162L123 168L120 161L117 170Z',f:sk,clip:G},
+      {d:'M108 158L110 166L112 158L114 165',s:TD,w:.8,clip:G},{d:'M88 158L86 164M92 160L91 166',s:TL,w:.6,clip:G},
+      {d:E(110,124,5,3),f:'rgba(120,100,90,.25)',clip:G},{d:E(86,154,6,3),f:'rgba(120,100,90,.25)',clip:G},{d:'M96 112L99 110M83 140L86 141',s:TL,w:.6,clip:G})}
   if(e.shirt&&!PET){const W=e.top,WD=mix(W,'#5a4a3a',.35);  // a white button-down shirt open at the top (Harrow): an open collar showing the throat, a button line
     base.push({d:'M88 86L100 104L112 86Q100 90 88 86Z',f:sk},{d:'M100 104L98 101',s:skS,w:1},
       {d:'M82 84L90 85L99 101L87 96Z',f:W},{d:'M118 84L110 85L101 101L113 96Z',f:WD},{d:'M82 84L90 85L99 101',s:WD,w:.8},
       {d:C(100,116,1),f:WD},{d:C(100,124,1),f:WD});}
-  else if(!PET)base.push({d:'M71 110Q86 126 99 115L99 121Q86 131 71 117Z',f:skS},  // pecs and abs: male bare torsos only (Jamil: not on Aisling)
+  else if(!PET&&!e.tunic)base.push({d:'M71 110Q86 126 99 115L99 121Q86 131 71 117Z',f:skS},  // pecs and abs: male bare torsos only (Jamil: not on Aisling)
     {d:'M101 115Q114 126 129 110L129 117Q114 131 101 121Z',f:skS},
     {d:'M100 121V152',s:skS,w:1.6},{d:'M89 134H98M102 134H111M90 144H98M102 144H110',s:skS,w:1.4},{d:C(100,154,1.4),f:skD},
     {d:'M76 103Q87 106 96 104M104 104Q113 106 124 103',s:skS,w:1.6},{d:'M128 103Q141 102 139 110L135 170L124 170Q130 140 128 103Z',f:'rgba(30,10,40,.22)'},
@@ -266,6 +306,8 @@ function layers(e){
     {d:E(92,52.5,5,2.2),f:skS},{d:E(108,52.5,5,2.2),f:skS},{d:E(92,40,6,3),f:skL},{d:'M86 63Q90 67.5 94 66.5',s:skS,w:1.4},{d:'M106 66.5Q110 67.5 114 63',s:skS,w:1.4},
     {d:E(88,62,3,2),f:mix(sk,'#c05060',.15)},{d:'M92 79Q100 83 108 79',s:skL,w:1});
   if(e.stubble&&!PX)base.push({d:'M85 64Q86 76 93 80Q100 84 107 80Q114 76 115 64Q110 72 100 74Q90 72 85 64Z',f:mix(sk,H,.3)});
+  if(e.goatee&&!PX)base.push({d:'M89 70Q94 67.5 100 69Q106 67.5 111 70Q108 72 106 71Q100 70.5 94 71Q92 72 89 70Z',f:H},{d:'M89 70Q87 73 88 76M111 70Q113 73 112 76',s:H,w:1.2},  // Miguel: moustache and a pointed goatee
+    {d:'M95 77Q100 76 105 77Q104 84 100 88Q96 84 95 77Z',f:H},{d:'M100 77Q104 77 105 77Q104 84 100 88Z',f:HD},{d:'M97 79L98 84',s:HL,w:.7});
   if(e.beard&&!PX)base.push({d:'M84 61Q85 78 93 82Q100 86 107 82Q115 78 116 61Q114 71 108 75Q100 78 92 75Q86 71 84 61Z',f:H},{d:'M100 75Q106 80 108 82Q115 78 116 61Q114 71 108 75Z',f:HD},
     {d:'M92 71Q100 68.5 108 71Q104 72.5 100 72Q96 72.5 92 71Z',f:H},{d:'M88 72L89 78M93 76L94 81M100 77V83M107 76L106 81M112 72L111 78',s:HD,w:1},{d:'M86 66Q88 75 93 79M90 74Q92 79 95 81',s:HL,w:.9});
   if(e.expr==='weary'&&!PX)base.push({d:E(92,53.6,6,3.6),f:'rgba(50,15,40,.3)'},{d:E(108,53.6,6,3.6),f:'rgba(50,15,40,.34)'},
@@ -335,6 +377,10 @@ function layers(e){
     {d:Rc(153.5,233,8.5,9),f:'#5a6470'},{d:'M162 234.5L184 240L162 242Z',f:steel},{d:'M162 235.2L183 239.8',s:'#ffffff',w:.8},
     {d:Rc(146.5,234.5,7,7),f:steel},{d:Rc(146.5,234.5,1.4,7),f:'#ffffff'},{d:C(157.7,237.5,1.2),f:e.gem}];
   // cutlass: a broad, gently curved blade under a brass basket guard (Captain Oren)
+  const saxSword=[{d:'M157.5 166Q154 168 154.6 171Q153 174 157.5 176Q162 174 160.4 171Q161 168 157.5 166Z',f:Tr},{d:'M157.5 167Q155.5 169 156 171',s:'rgba(255,255,255,.5)',w:.8},  // Lorcan (Jamil): an Anglo-Saxon sword: lobed gilt pommel,
+    {d:Rc(155.4,176,4.2,18),f:'#3a2418'},{d:Rc(149,193,17,3.4),f:Tr},{d:'M149 193.6H166',s:'rgba(255,255,255,.45)',w:.7},                                          // a short straight guard,
+    {d:'M152.6 196.4L162.4 196.4L162 252L157.5 258L153 252Z',f:steel},{d:'M157.5 199V250',s:'#5a6470',w:1.6},{d:'M154 198L154.2 250',s:'#ffffff',w:.8},          // a broad blade with a fuller
+    {d:'M155 204L156.4 210M159 214L160.4 220M155 226L156.4 232M159 236L160.4 242',s:'#9aa4b0',w:.6}];                                                        // pattern-welded shimmer
   const cutlass=[{d:'M146 190Q157.5 184 169 190L168 198Q157.5 194 147 198Z',f:Tr},{d:'M146 190Q157.5 184 169 190',s:'rgba(255,255,255,.45)',w:.9},{d:'M168 192Q172 186 166 182',s:Tr,w:1.6},
     {d:'M153.5 198L162 198Q164.5 220 168 236Q169 244 164.5 248Q160.5 236 157 226Q153.5 214 153.5 198Z',f:steel},{d:'M155.5 200Q157 220 162 236',s:'#7d8792',w:1.1},{d:'M161.4 199Q163.6 220 167 240',s:'#ffffff',w:.9}];
   // a knife held normally: a short blade out of the bottom of the fist (Jack, Aisling; only Morwen holds hers reverse-grip)
@@ -347,17 +393,19 @@ function layers(e){
     rU:[{d:'M139 101Q158 100 164 122L164 147Q157 153 149 150L145 146L140 126Z',f:sk},{d:'M157 110Q164 120 164 132L164 147L158 149Q161 128 157 110Z',f:skS},
       {d:'M146 112Q150 120 150 132',s:skL,w:1.2},{d:'M143 128Q145 138 147 147',s:skS,w:1.2},{d:'M150 147Q156 150 162 147',s:skD,w:1}],
     rF:[{d:'M148 144Q157 139 166 145L165 160L150 160Z',f:sk},{d:'M160 144Q166 147 165 160L160 160Z',f:skS},...bracer(148.5),...fist(157.5),
-      ...(e.unarmed?[]:e.dagger?dagger:e.knife?knife:e.bottle?bottle:e.shamshir?shamshir:e.pick?pick:e.cutlass?cutlass:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
+      ...(e.unarmed?[]:e.dagger?dagger:e.knife?knife:e.bottle?bottle:e.shamshir?shamshir:e.saxon?saxSword:e.pick?pick:e.cutlass?cutlass:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
       {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:e.eblade?'#b8a8e0':steel},{d:'M157.5 199V231',s:e.eblade?'#7a4ac0':'#7d8792',w:1.4},...(e.eblade?[{d:'M155.5 205L157.5 211L159.5 205M155.5 216L157.5 222L159.5 216',s:'#e8dcff',w:.8}]:[]),{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
     lU:[{d:'M61 101Q42 100 36 122L36 147Q43 153 51 150L55 146L60 126Z',f:sk},{d:'M43 110Q36 120 36 132L36 147L41 148Q39 128 43 110Z',f:skL},
       {d:'M57 128Q55 138 53 147',s:skS,w:1.2},{d:'M50 147Q44 150 38 147',s:skD,w:1}],
-    lF:[{d:'M52 144Q43 139 34 145L35 160L50 160Z',f:sk},{d:'M40 144Q34 147 35 160L40 160Z',f:skL},...bracer(34.5),...fist(42.5,-1)]};
+    lF:[{d:'M52 144Q43 139 34 145L35 160L50 160Z',f:sk},{d:'M40 144Q34 147 35 160L40 160Z',f:skL},...bracer(34.5),...fist(42.5,-1),...(e.buckler?[  // Miguel: a round wooden buckler on the left fist, iron rim and boss
+      {d:C(42,164,14),f:'#5a4024'},{d:C(42,164,14),s:'#3a3a40',w:2},{d:'M30 160H54M30 168H54',s:'#3a2a18',w:.8},{d:'M33 156Q38 151 46 151',s:'#8a6a40',w:1.2},
+      {d:C(42,164,4),f:'#5a6470'},{d:C(41,163,1.4),f:'#a9b2bc'},{d:C(31,164,.9),f:'#a9b2bc'},{d:C(53,164,.9),f:'#a9b2bc'},{d:C(42,153,.9),f:'#a9b2bc'},{d:C(42,175,.9),f:'#a9b2bc'}]:[])]};
   const fa=[...eye(92,false),...eye(108,false),{d:E(92,51.6,5.4,1.6),f:mix(sk,'#5a3050',.2)},{d:E(108,51.6,5.4,1.6),f:mix(sk,'#5a3050',.2)},
     {d:'M86.4 47.2Q92 48.2 97.8 51.8',s:brow,w:2.4},{d:'M102.2 51.8Q108 48.2 113.6 47.2',s:brow,w:2.4},{d:'M98.4 46.6L99.4 51.4M101.6 46.6L100.6 51.4',s:skD,w:1},...nose,
     {d:'M93 63Q91 69 93.6 75.4M107 63Q109 69 106.4 75.4',s:skD,w:1.2},
     {d:E(100,75.6,5.6,2.4),f:'#2a0a0e'},{d:Rc(95.2,74.6,9.6,1.9),f:'#e6dccb'},{d:'M97.6 74.6V76.5M100 74.6V76.5M102.4 74.6V76.5',s:'#9a8e80',w:.6},
     {d:'M94 74.4Q100 72.6 106 74.4',s:lipD,w:1.2},{d:'M94.6 77.4Q100 78.8 105.4 77.4',s:lip,w:1}];
-  if(e.shirt&&e.top){const W=e.top,WD=mix(W,'#5a4a3a',.35);for(const k of['rU','lU'])rig[k]=rig[k].map(it=>it.f===sk?{...it,f:W}:it.f===skS?{...it,f:WD}:it.f===skL?{...it,f:mix(W,'#ffffff',.3)}:it)}  // shirt sleeves rolled to the elbow (Harrow)
+  if((e.shirt||e.tunic)&&e.top){const W=e.top,WD=mix(W,'#5a4a3a',.35);for(const k of['rU','lU'])rig[k]=rig[k].map(it=>it.f===sk?{...it,f:W}:it.f===skS?{...it,f:WD}:it.f===skL?{...it,f:mix(W,'#ffffff',.3)}:it)}  // shirt sleeves rolled to the elbow (Harrow)
   if(e.sleeve)for(const k in rig)rig[k]=rig[k].map(it=>it.f===sk?{...it,f:e.sleeve}:it.f===skS?{...it,f:mix(e.sleeve,'#000000',.3)}:it.f===skL?{...it,f:mix(e.sleeve,'#ffffff',.18)}:it);  // sleeves and gloves (story NPCs)
   if(PET){  // slimmer arms on narrower shoulders: squeeze each arm about its own line, and move the joints to match
     for(const k of['rU','rF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,18,0]}));
@@ -443,7 +491,7 @@ const PS=.9,PW=180,PH=153;
 function raster(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.round(vb.w*PS),PH=Math.round(vb.h*PS);
   const cnv=document.createElement('canvas');cnv.width=PW;cnv.height=PH;const x=cnv.getContext('2d');
   x.setTransform(PS,0,0,PS,vb.tr?-vb.ox*PS:0,vb.tr?-vb.oy*PS:0);x.lineCap='round';x.lineJoin='round';
-  for(const it of items){const p=new Path2D(it.d),sv=it.m||it.clip;if(sv)x.save();if(it.m)x.transform(...it.m);if(it.clip)x.clip(new Path2D(it.clip));if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(sv)x.restore()}
+  for(const it of items){const p=new Path2D(it.d),sv=it.m||it.clip;if(sv)x.save();if(it.m)x.transform(...it.m);if(it.clip)x.clip(new Path2D(it.clip));if(it.f){x.fillStyle=it.f;x.fill(p,it.fr||'nonzero')}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(sv)x.restore()}
   const im=x.getImageData(0,0,PW,PH),d=im.data,on=new Uint8Array(PW*PH);
   for(let i=0;i<PW*PH;i++){on[i]=d[i*4+3]>=110?1:0;d[i*4+3]=on[i]?255:0}
   if(shade){

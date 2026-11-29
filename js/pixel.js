@@ -21,7 +21,7 @@ function rasterV2(items,shade,vb){const f=typeof foe!=='undefined'&&foe;rampSet=
 function rasterV2_(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.round(vb.w*PS),PH=Math.round(vb.h*PS);
   const cnv=document.createElement('canvas');cnv.width=PW;cnv.height=PH;const x=cnv.getContext('2d');
   x.setTransform(PS,0,0,PS,vb.tr?-vb.ox*PS:0,vb.tr?-vb.oy*PS:0);x.lineCap='round';x.lineJoin='round';
-  for(const it of items){const p=new Path2D(it.d),sv=it.m||it.clip;if(sv)x.save();if(it.m)x.transform(...it.m);if(it.clip)x.clip(new Path2D(it.clip));if(it.f){x.fillStyle=it.f;x.fill(p)}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(sv)x.restore()}  // clip: chain mail rings stay on their plate
+  for(const it of items){const p=new Path2D(it.d),sv=it.m||it.clip;if(sv)x.save();if(it.m)x.transform(...it.m);if(it.clip)x.clip(new Path2D(it.clip));if(it.f){x.fillStyle=it.f;x.fill(p,it.fr||'nonzero')}else{x.strokeStyle=it.s;x.lineWidth=it.w;x.stroke(p)}if(sv)x.restore()}  // clip: chain mail rings stay on their plate
   const im=x.getImageData(0,0,PW,PH),d=im.data,N=PW*PH,on=new Uint8Array(N),base=new Int16Array(N).fill(-1);
   for(let i=0;i<N;i++)if(d[i*4+3]>=110){on[i]=1;base[i]=nearest(d[i*4],d[i*4+1],d[i*4+2])}
   // distance to the silhouette edge (chamfer), for rounded form shading
