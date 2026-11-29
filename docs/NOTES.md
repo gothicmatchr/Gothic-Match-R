@@ -76,6 +76,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   right-hand pillar is dropped), with a shaft of light (`roseBeam()`) slanting down to a pool on the floor to her right: an
   ordered dither of faint pixels tinted in the glass colours, fading with distance (no blur, no full-screen blending); the
   dust motes drift in it (`bgStatic.motes`).
+  **Journey backdrops** (Jamil, Nov 2026: nothing directly behind an enemy's head; the centre column stays plain and dark,
+  lights and landmarks in the outer thirds, horizon behind the shoulders; the top ~20% sits under the HUD): `scene.pub`
+  (Harrow: hearth left, bar and lamprey sign right), `scene.cliff` (August: cliff face left, moon over the sea right),
+  `scene.cove` (Oren: cliff left, the ship at anchor right, crates on the shingle), `scene.hall` (Dask: red silk, brass
+  lamps, chart of the coast). Kit: `kit()`, `nightSea()`, Voronoi `rock()`; `noFlame`, `noMotes`, `glowR` on the canvas.
+  Still to do: Jack's alley and Varro's road reworked; bay road (August2, Lorcan, Grey Men), sea-steps (Isolde), drowned
+  chapel (Aisling, August3), island fort (Miguel).
   Varro's stage is **outdoors** (`scene.outdoor`, `outdoorV2()` in pixel.js): a dithered dusk sky from `scene.win` with a
   crescent moon and first stars, a castle on a far hill, pine silhouettes, a rutted road, and his oxblood-and-gilt stagecoach
   (lit window, roof luggage, lamp whose flame drawBackdrop animates: `oneFlame`) with a pair of black horses, placed small on

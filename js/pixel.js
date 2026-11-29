@@ -550,6 +550,7 @@ function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
   if(e.scene.outdoor)return outdoorV2(e,H);
   if(e.scene.alley)return alleyV2(e,H);
+  if(e.scene.pub)return pubV2(e,H);if(e.scene.cliff)return cliffV2(e,H);if(e.scene.cove)return coveV2(e,H);if(e.scene.hall)return hallV2(e,H);
   const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},O=RAMPS.obsidian,G=RAMPS.gold;
   let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   const floorY=H-20,cx=128;
@@ -757,6 +758,137 @@ function alleyV2(e,H){
   c.scx=lx;c.scy=ly+1;c.oneFlame=1;c.motes=[fx0-10,fx1+10];
   return c}
 backdrop=backdropV2;
+/* ---------- journey backdrops (Jamil, Nov 2026): nothing directly behind the enemy's head ----------
+   The centre column (x ~84-172, head and shoulders) stays plain and dark; lights and landmarks sit in the outer thirds and
+   the horizon falls behind the shoulders. Palette colours only, ordered dither for gradients. Shared kit: kit(H,seed). */
+function kit(H,seed){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');
+  let s=seed;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+  const R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},P=(X,Y,col)=>{X=Math.round(X);Y=Math.round(Y);if(X>=0&&Y>=0&&X<BGW&&Y<H)R(col,X,Y,1,1)};
+  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dith=(X,Y,a)=>(B4[(X&3)+((Y&3)<<2)]+.5)/16<a;
+  const inPoly=(X,Y,p)=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)q=!q}return q};
+  const poly=(pts,shade)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[a,b]of pts){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
+    for(let Y=Math.max(0,Math.floor(y0));Y<=Math.min(H-1,y1);Y++)for(let X=Math.max(0,Math.floor(x0));X<=Math.min(BGW-1,x1);X++)if(inPoly(X+.5,Y+.5,pts)){const v=shade(X,Y);if(v)R(v,X,Y,1,1)}};
+  // vertical gradient through a list of palette colours, dithered between neighbours
+  const vgrad=(x0,y0,w,h,cols)=>{for(let Y=y0;Y<y0+h;Y++){const t=(Y-y0)/Math.max(1,h-1)*(cols.length-1),i=Math.min(cols.length-2,Math.floor(t)),f=t-i;
+    for(let X=x0;X<x0+w;X++)R(dith(X,Y,f)?cols[i+1]:cols[i],X,Y,1,1)}};
+  const box=(x0,y0,w,h,col)=>R(col,x0,y0,w,h);
+  // rock: irregular stacked blocks, lit on their top edges, cracks between (for cliff faces)
+  const h2=(a,b)=>{let v=(a*374761393+b*668265263)>>>0;v=(v^(v>>13))*1274126177>>>0;return(v>>>8)/16777216};
+  const seeds=[];for(let Y=-10;Y<H+20;Y+=13)for(let X=-10;X<BGW+20;X+=15)seeds.push([X+h2(X,Y)*12,Y+h2(Y,X)*10,h2(X+7,Y+3)]);
+  const rock=(X,Y,lit)=>{let b=1e9,b2=1e9,s0=null;for(const q of seeds){if(Math.abs(q[0]-X)>26||Math.abs(q[1]-Y)>24)continue;const d=(q[0]-X)**2+(q[1]-Y)**2*1.4;if(d<b){b2=b;b=d;s0=q}else if(d<b2)b2=d}
+    const O=RAMPS.obsidian;if(!s0)return O[2];if(Math.sqrt(b2)-Math.sqrt(b)<1.3)return O[1];const dx=X-s0[0],dy=Y-s0[1],face=-(dx*.5+dy)/9,k=s0[2]+face*.5+(lit?.25:0);
+    return k>1.05?O[4]:k>.6?O[3]:k>.2?O[2]:(X+Y)%2?O[2]:O[1]};
+  return{c,x,R,P,rnd,dith,poly,vgrad,box,inPoly,rock}}
+// a night sky with a moon (or none), a few stars kept out of the centre column, and a sea below the horizon
+function nightSea(K,H,hz,moon,sky){const{P,R,rnd,dith,vgrad}=K,M=RAMPS.midnight,Mn=RAMPS.moon,O=RAMPS.obsidian;
+  vgrad(0,0,BGW,hz,sky||[O[0],M[0],M[1],M[2]]);
+  for(let i=0;i<34;i++){const X=Math.floor(rnd()*BGW),Y=Math.floor(rnd()*hz*.7);if(X>78&&X<178)continue;P(X,Y,i%4?M[3]:Mn[1])}
+  if(moon){const[mx,my,mr]=moon;for(let Y=-mr-7;Y<=mr+7;Y++)for(let X=-mr-7;X<=mr+7;X++){const d=Math.hypot(X,Y);
+      if(d<=mr)P(mx+X,my+Y,d>mr-1.2?Mn[1]:((X*3+Y*5)%11===0&&d<mr-3)?Mn[1]:(X+Y<-mr*.3)?Mn[3]:Mn[2]);
+      else if(d<mr+7&&dith(mx+X,my+Y,(1-(d-mr)/7)*.35))P(mx+X,my+Y,M[3])}}
+  // sea: darker toward us, long low swells; the moon's path a broken column of light
+  for(let Y=hz;Y<H;Y++){const t=(Y-hz)/(H-hz);for(let X=0;X<BGW;X++){let col=dith(X,Y,.5-t*.5)?M[1]:M[0];
+      if(((X+Math.floor(Y*7.3))%(23+Math.floor(t*30)))<3+t*4)col=dith(X,Y,.5)?M[2]:M[1];R(col,X,Y,1,1)}}
+  if(moon){const mx=moon[0];for(let Y=hz+1;Y<H;Y+=2){const t=(Y-hz)/(H-hz),w=3+t*18;for(let X=Math.round(mx-w);X<mx+w;X++)if(rnd()<.32-t*.18)R(rnd()<.3?Mn[2]:Mn[0],X,Y,Math.min(3,1+Math.floor(t*3)),1)}}
+  R(M[2],0,hz,BGW,1)}
+// Harrow: the Lantern & Lamprey. Low beams, dark panelling behind him; the hearth on the left, the bar and its bottles on the right
+function pubV2(e,H){const K=kit(H,23),{c,R,P,rnd,dith,poly,vgrad,box}=K,O=RAMPS.obsidian,L=RAMPS.leather,G=RAMPS.gold,Ox=RAMPS.oxblood,Bn=RAMPS.bone,V=RAMPS.verdigris;
+  const floorY=H-26,rail=Math.round(H*.5),hx=40;
+  // plaster above, warm near the hearth, dark behind him
+  for(let Y=0;Y<rail;Y++)for(let X=0;X<BGW;X++){const warm=Math.max(0,1-Math.hypot(X-hx,(Y-rail)*1.2)/150),k=warm*1.3+(Y/rail)*.45;R(dith(X,Y,k%1)?[O[1],O[2],L[1]][Math.min(2,Math.floor(k)+1)]:[O[1],O[2],L[1]][Math.min(2,Math.floor(k))],X,Y,1,1)}
+  // panelling below the rail
+  for(let Y=rail;Y<floorY;Y++)for(let X=0;X<BGW;X++){const pX=(X+6)%28,warm=Math.max(0,1-Math.hypot(X-hx,Y-floorY)/110);R(pX<1?L[0]:pX<2?(dith(X,Y,.5+warm*.5)?L[2]:L[1]):dith(X,Y,warm*.7)?L[2]:L[1],X,Y,1,1)}
+  box(0,rail,BGW,3,L[2]);box(0,rail,BGW,1,L[3]);box(0,rail+3,BGW,1,L[0]);
+  // low beams: a heavy one along the top, joists coming toward us, posts at the edges
+  box(0,0,BGW,9,L[1]);box(0,8,BGW,1,L[0]);for(let X=0;X<BGW;X+=3)if(rnd()<.3)P(X,3+Math.floor(rnd()*4),L[2]);
+  for(const jx of[18,74,182,238]){poly([[jx-6,9],[jx+6,9],[jx+4,16],[jx-4,16]],(X,Y)=>Y>14?L[0]:X<jx-3?L[2]:L[1])}
+  box(0,0,7,floorY,L[1]);box(6,0,1,floorY,L[0]);box(BGW-7,0,7,floorY,L[1]);box(BGW-7,0,1,floorY,L[2]);
+  // the hearth (left): stone surround, mantel with tankards, a fire of logs; drawBackdrop flickers its glow at (scx,scy)
+  const h0=12,h1=72,ht=Math.round(H*.46);
+  for(let Y=ht;Y<floorY;Y++)for(let X=h0;X<h1;X++){const row=Math.floor((Y-ht)/7),bx=(X+row*5)%12;R(bx<1||(Y-ht)%7<1?O[2]:(X+Y)%5?O[4]:O[3],X,Y,1,1)}
+  box(h0-4,ht-5,h1-h0+8,5,L[2]);box(h0-4,ht-5,h1-h0+8,1,L[4]);box(h0-4,ht-1,h1-h0+8,1,L[0]);
+  for(const tx of[h0+4,h0+14,h1-12]){box(tx,ht-11,5,6,Bn[1]);box(tx,ht-11,1,6,Bn[2]);box(tx+5,ht-9,1,3,Bn[0])}
+  const o0=h0+9,o1=h1-9,oy=Math.round(H*.6);poly([[o0,floorY],[o0,oy+6],[o0+6,oy],[o1-6,oy],[o1,oy+6],[o1,floorY]],(X,Y)=>dith(X,Y,(Y-oy)/(floorY-oy)*.5)?Ox[0]:O[0]);
+  const fc=(o0+o1)/2;for(let i=0;i<3;i++)box(o0+4+i*3,floorY-5+i%2,o1-o0-8-i*6,3,i?L[2]:L[1]);
+  poly([[fc-12,floorY-5],[fc-7,floorY-17],[fc-3,floorY-11],[fc,floorY-22],[fc+4,floorY-12],[fc+8,floorY-18],[fc+12,floorY-5]],(X,Y)=>{const t=(floorY-5-Y)/17;return t>.6?Ox[5]:t>.3?(dith(X,Y,.5)?G[4]:Ox[5]):dith(X,Y,.6)?G[5]:G[4]});
+  for(let i=0;i<10;i++)P(o0+3+rnd()*(o1-o0-6),floorY-2-rnd()*3,rnd()<.5?Ox[5]:G[4]);
+  // the bar (right): shelves of bottles, a counter with tankards, the lamprey sign on its chain
+  const b0=184;
+  for(const sy of[Math.round(H*.36),Math.round(H*.5)]){box(b0+2,sy,BGW-b0-9,3,L[2]);box(b0+2,sy,BGW-b0-9,1,L[3]);
+    for(let bx=b0+5;bx<BGW-12;bx+=6+Math.floor(rnd()*3)){const col=[V[2],Ox[3],G[2],V[1],Bn[0]][Math.floor(rnd()*5)],bh=7+Math.floor(rnd()*4);box(bx,sy-bh,4,bh,col);box(bx+1,sy-bh-3,2,3,col);box(bx,sy-bh+1,1,bh-2,O[4])}}
+  const cy=Math.round(H*.64);box(b0-6,cy,BGW-b0,floorY-cy,L[2]);box(b0-6,cy,BGW-b0,3,L[3]);box(b0-6,cy,BGW-b0,1,L[4]);
+  for(let X=b0-6;X<BGW-7;X+=9)box(X,cy+4,1,floorY-cy-4,L[1]);
+  for(const tx of[b0+6,b0+30]){box(tx,cy-7,6,7,Bn[1]);box(tx,cy-7,6,1,Bn[3]);box(tx+6,cy-5,2,3,Bn[0])}
+  const sg=Math.round(H*.22),gx=200;box(gx+6,9,1,sg-9,O[3]);box(gx+18,9,1,sg-9,O[3]);box(gx,sg,24,11,L[3]);box(gx,sg,24,1,L[4]);box(gx,sg+10,24,1,L[1]);
+  for(let i=0;i<16;i++){const X=gx+3+i,Y=sg+5+Math.round(Math.sin(i*.8)*2);P(X,Y,V[3]);P(X,Y+1,V[2])}P(gx+3,sg+4,G[4]);
+  // floor: dark boards running away from us
+  for(let Y=floorY;Y<H;Y++){const t=(Y-floorY)/(H-floorY);for(let X=0;X<BGW;X++){const lane=Math.floor((X-128)/(10+t*30)+100);R((X-128)%Math.round(10+t*30)===0?L[0]:dith(X,Y,.3+(lane%2)*.2)?L[1]:L[0],X,Y,1,1)}}
+  box(0,floorY,BGW,1,L[2]);
+  c.scx=Math.round(fc);c.scy=floorY-8;c.oneFlame=1;c.motes=[o0-20,o1+30];return c}
+// August, first meeting: halfway up the cliff road at night. Rock face on the left, the moon over the sea on the right
+function cliffV2(e,H){const K=kit(H,31),{c,R,P,rnd,dith,poly}=K,O=RAMPS.obsidian,M=RAMPS.midnight,Mn=RAMPS.moon,L=RAMPS.leather;
+  const hz=Math.round(H*.6);nightSea(K,H,hz,[212,Math.round(H*.33),12]);
+  // a far headland on the right, very dark, with two pin lights (Brackmoor is behind us)
+  poly([[150,hz+1],[176,hz-6],[200,hz-9],[226,hz-5],[256,hz-3],[256,hz+1]],()=>O[1]);
+  // the cliff face rising on the left, moonlit on its right edge
+  const edge=Y=>58+Math.round(10*Math.sin(Y/19)+6*Math.sin(Y/7+2)+Y*.12);
+  for(let Y=0;Y<H;Y++){const ex=edge(Y);for(let X=0;X<=ex;X++){const k=K.rock(X,Y,X>ex-14);R(X>=ex&&((Y>>2)&1)?M[3]:X>=ex-1?O[1]:k,X,Y,1,1)}}
+  // the road: a rough ledge in the foreground, falling away to the right
+  poly([[0,H],[0,H-40],[90,H-34],[180,H-30],[256,H-20],[256,H]],(X,Y)=>(X*7+Y*13)%19===0?O[4]:dith(X,Y,.4)?L[1]:O[2]);
+  for(let X=0;X<BGW;X++){const Y=Math.round(H-40+X*.08+(X>180?(X-180)*.1:0));P(X,Y,dith(X,Y,.5)?Mn[0]:O[3])}
+  // a wind-bent dead tree at the right edge
+  for(let Y=H-34;Y>hz-60;Y--){const X=244+Math.round((H-34-Y)*-.12+Math.sin(Y/9)*2);R(O[1],X,Y,3,1)}
+  for(const[a,b,dx,dy,n]of[[236,hz-40,-1,-.6,14],[240,hz-25,-1,-.3,10],[232,hz-50,1,-1,8]])for(let i=0;i<n;i++)P(a+dx*i,b+dy*i,O[1]);
+  c.noFlame=1;c.noMotes=1;return c}
+// Oren: the smugglers' cove at night. Cliff on the left, broken Company crates on the shingle, the Black Gull at anchor right
+function coveV2(e,H){const K=kit(H,41),{c,R,P,rnd,dith,poly,box}=K,O=RAMPS.obsidian,M=RAMPS.midnight,Mn=RAMPS.moon,L=RAMPS.leather,G=RAMPS.gold,Bn=RAMPS.bone,S=RAMPS.silver;
+  const hz=Math.round(H*.55);nightSea(K,H,hz,[208,Math.round(H*.2),9],[O[0],O[1],M[0],M[1]]);
+  // clouds dragging over the moon
+  for(const[cx,cy,w]of[[214,Math.round(H*.22),40],[70,Math.round(H*.22),30],[150,Math.round(H*.17),44]])for(let Y=-3;Y<=3;Y++)for(let X=-w/2;X<w/2;X++)if(Math.abs(Y)<=3-Math.abs(X)/w*6&&dith(cx+X,cy+Y,.55))P(cx+X,cy+Y,Y<0?M[2]:M[1]);
+  // the cliff wall on the left
+  const edge=Y=>Y<hz?44+Math.round(8*Math.sin(Y/13)+Y*.05):50+Math.round(6*Math.sin(Y/9));
+  for(let Y=0;Y<H;Y++){const ex=edge(Y);for(let X=0;X<=ex;X++)R(X>=ex&&((Y>>2)&1)?M[2]:X>=ex-1?O[1]:K.rock(X,Y,X>ex-10),X,Y,1,1)}
+  // the ship: black hull, two masts with furled sails, rigging, a lantern at the stern (it flickers: scx)
+  const wl=hz+22,s0=156,s1=252;
+  poly([[s0-8,wl-18],[s0+4,wl-16],[s1-10,wl-16],[s1+2,wl-24],[s1-2,wl],[s0+8,wl]],(X,Y)=>Y<wl-15?S[2]:Y>wl-3?O[0]:dith(X,Y,.3)?O[2]:O[1]);
+  box(s0+4,wl-12,s1-s0-14,1,G[2]);for(let X=s0+14;X<s1-14;X+=9)box(X,wl-9,3,2,O[0]);
+  const ms=[[188,wl-104],[228,wl-90]];for(const[mx,mh]of ms){box(mx,mh,3,wl-16-mh,O[1]);box(mx+2,mh,1,wl-16-mh,O[3]);for(const[yy,w]of[[mh+14,34],[mh+40,42]]){box(mx-w/2+1,yy,w,2,O[2]);box(mx-w/2+3,yy+2,w-4,4,Bn[0]);box(mx-w/2+3,yy+2,w-4,1,Bn[1]);box(mx-w/2+3,yy+5,w-4,1,O[3])}}
+  const line=(a,b,c2,d)=>{const n=Math.ceil(Math.hypot(c2-a,d-b));for(let i=0;i<=n;i+=1)if(i%2===0)P(a+(c2-a)*i/n,b+(d-b)*i/n,S[1])};
+  line(189,wl-104,s0-6,wl-18);line(229,wl-90,s1,wl-24);line(189,wl-102,229,wl-88);
+  const lx=s1-4,ly=wl-30;box(lx-2,ly-1,5,6,O[1]);box(lx-1,ly,3,4,G[5]);P(lx,ly+1,G[6]);
+  for(let i=0;i<9;i++){const Y=wl+2+i*3;box(lx-2+Math.round(Math.sin(i*1.7)*2),Y,2+(i%2),1,i<4?G[4]:G[2])}
+  // surf line and the shingle beach
+  const sh=Math.round(H*.76);for(let X=0;X<BGW;X++){const Y=sh-2+Math.round(Math.sin(X/11)*1.5);if(dith(X,Y,.7))P(X,Y,Bn[2]);if(dith(X,Y+1,.4))P(X,Y+1,M[3])}
+  for(let Y=sh;Y<H;Y++)for(let X=0;X<BGW;X++){const v=(X*13+Y*7+((X*Y)>>3))%37;R(v===0?O[4]:dith(X,Y,.35-(Y-sh)/(H-sh)*.25)?O[3]:O[2],X,Y,1,1)}
+  // stove-in Gilt Anchor crates on the shingle, left
+  const crate=(x0,y0,w,h,broken)=>{box(x0,y0,w,h,L[2]);box(x0,y0,w,2,L[3]);for(let i=0;i<w;i+=5)box(x0+i,y0,1,h,L[1]);box(x0,y0+h-1,w,1,L[0]);
+    if(broken)poly([[x0+4,y0],[x0+w-5,y0],[x0+w-8,y0+7],[x0+9,y0+9]],()=>O[0]);
+    const sx=x0+Math.round(w*.6),sy=y0+Math.round(h*.6);box(sx-1,sy-1,3,3,G[4]);P(sx,sy,G[2])};
+  crate(4,sh-4,26,18,1);crate(26,sh+6,22,15,0);poly([[52,sh+16],[60,sh+11],[66,sh+14],[58,sh+19]],()=>L[2]);
+  c.scx=lx;c.scy=ly+1;c.oneFlame=1;c.noMotes=1;c.glowR=.45;return c}
+// Dask: his hall. Red silk on both sides, sweet-oil lamps on brass stands, his chart of the coast on the left wall
+function hallV2(e,H){const K=kit(H,53),{c,R,P,rnd,dith,poly,vgrad,box}=K,O=RAMPS.obsidian,L=RAMPS.leather,G=RAMPS.gold,Ox=RAMPS.oxblood,Bn=RAMPS.bone,V=RAMPS.verdigris;
+  const floorY=H-24;
+  // dark panelled wall, warmed at the sides by the lamps
+  for(let Y=0;Y<floorY;Y++)for(let X=0;X<BGW;X++){const w=Math.max(0,1-Math.min(Math.hypot(X-46,Y-H*.46),Math.hypot(X-210,Y-H*.46))/80),pX=X%32;
+    R(pX===0?O[0]:dith(X,Y,w*.8)?(w>.6&&dith(X+1,Y,w-.5)?Ox[2]:Ox[1]):O[1],X,Y,1,1)}
+  for(let X=0;X<BGW;X++){R(G[2],X,Math.round(H*.12),1,1);R(G[1],X,Math.round(H*.12)+1,1,1)}
+  // silk hangings, gathered at a gilt rod, heavy folds
+  const silk=(x0,w)=>{box(x0-2,4,w+4,3,G[3]);box(x0-2,4,w+4,1,G[5]);for(let Y=7;Y<floorY;Y++)for(let X=x0;X<x0+w;X++){const f=Math.sin((X-x0)/w*Math.PI*3.2+Y*.01),k=f>.6?5:f>.1?4:f>-.4?3:2;
+      R(dith(X,Y,(f+1)/2%1*.4)?Ox[Math.min(6,k+1)]:Ox[k],X,Y,1,1)}box(x0,floorY-4,w,2,G[3])};
+  silk(0,30);silk(BGW-30,30);
+  // the chart of the coast, framed, on the left wall
+  const c0=40,c1=82,r0=Math.round(H*.18),r1=Math.round(H*.36);box(c0-2,r0-2,c1-c0+4,r1-r0+4,G[2]);box(c0-2,r0-2,c1-c0+4,1,G[4]);
+  for(let Y=r0;Y<r1;Y++)for(let X=c0;X<c1;X++)R(dith(X,Y,.5+.3*Math.sin(X*.3+Y*.2))?Bn[1]:Bn[2],X,Y,1,1);
+  for(let Y=r0+2;Y<r1-1;Y++){const X=c0+12+Math.round(6*Math.sin(Y*.35)+(Y-r0)*.4);P(X,Y,L[2]);for(let xx=X+1;xx<c1-1;xx+=3)if((xx+Y)%2)P(xx,Y,V[3])}
+  P(c0+18,r0+6,Ox[4]);P(c0+16,r1-6,Ox[4]);P(c1-8,r0+8,O[3]);P(c1-9,r0+7,O[3]);P(c1-7,r0+7,O[3]);
+  // brass lamp stands with sweet-oil flames: the left one flickers (scx), the right one is lit too
+  const lamp=(lx)=>{const ly=Math.round(H*.46);box(lx,ly+6,2,floorY-ly-6,G[2]);box(lx-1,ly+6,1,floorY-ly-6,G[3]);box(lx-5,floorY-3,12,3,G[2]);box(lx-4,ly+2,10,4,G[3]);box(lx-4,ly+2,10,1,G[5]);box(lx-3,ly+6,8,1,G[1]);return ly+1};
+  const ly=lamp(44);lamp(210);box(210,ly-6,1,4,G[5]);P(210,ly-7,G[6]);P(211,ly-5,Ox[5]);
+  // floor: a rich carpet with a gilt border
+  for(let Y=floorY;Y<H;Y++){const t=(Y-floorY)/(H-floorY);for(let X=0;X<BGW;X++)R(((X>>3)+(Y>>2))%5===0?Ox[3]:dith(X,Y,.4-t*.3)?Ox[2]:Ox[1],X,Y,1,1)}
+  box(0,floorY,BGW,2,G[3]);box(0,floorY+2,BGW,1,O[0]);
+  c.scx=44;c.scy=ly;c.oneFlame=1;c.noMotes=1;return c}
 let motes=[],bgT=0,bgA=1;
 // Lighting on the backdrop (small canvas, upscaled): flares of coloured light behind the enemy when blows land, big
 // matches pop, a chalice fires, and for spells; a slow red pulse from below while the enemy rages. Drawn with additive
@@ -768,12 +900,12 @@ drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+
   const raging=$('stage').classList.contains('rage');if(!lights.length&&!raging&&bgA<(lowFx?1/8:1/12))return;if(raging&&!lights.length&&bgA<1/24)return;bgA=0;
   if(bg.width!==bgStatic.width||bg.height!==bgStatic.height){bg.width=bgStatic.width;bg.height=bgStatic.height}
   const x=bg.getContext('2d'),sx=bgStatic.scx,sy=bgStatic.scy;x.imageSmoothingEnabled=false;x.drawImage(bgStatic,0,0);
-  const fl=.85+.15*Math.sin(bgT*11)+.08*Math.sin(bgT*23.7),gr=x.createRadialGradient(sx,sy-12,1,sx,sy-12,40*fl);
+  if(!bgStatic.noFlame){const fl=.85+.15*Math.sin(bgT*11)+.08*Math.sin(bgT*23.7),gr=x.createRadialGradient(sx,sy-12,1,sx,sy-12,40*fl*(bgStatic.glowR||1));
   gr.addColorStop(0,'rgba(255,170,80,.35)');gr.addColorStop(1,'rgba(255,120,40,0)');x.globalCompositeOperation='lighter';x.fillStyle=gr;x.fillRect(sx-45,sy-57,90,90);x.globalCompositeOperation='source-over';
   for(const[i,dx]of(bgStatic.oneFlame?[[1,0]]:[[0,-5],[1,0],[2,5]])){const top=sy-1-(dx?6:9),h=2+((Math.sin(bgT*9+i*2)>0)?1:0),sw=Math.sin(bgT*6+i)>.6?1:0;
-    x.fillStyle='#c24a44';x.fillRect(dx+sx+sw,top-h-1,1,h+1);x.fillStyle='#fff2c4';x.fillRect(dx+sx,top-h,1,h)}
+    x.fillStyle='#c24a44';x.fillRect(dx+sx+sw,top-h-1,1,h+1);x.fillStyle='#fff2c4';x.fillRect(dx+sx,top-h,1,h)}}
   // dust motes drifting in the window light
-  const n=lowFx?0:12;while(motes.length<n)motes.push({x:(bgStatic.motes?bgStatic.motes[0]+Math.random()*(bgStatic.motes[1]-bgStatic.motes[0]):100+Math.random()*56),y:Math.random()*bg.height,v:2+Math.random()*3});
+  const n=lowFx||bgStatic.noMotes?0:12;if(motes.length>n)motes.length=n;while(motes.length<n)motes.push({x:(bgStatic.motes?bgStatic.motes[0]+Math.random()*(bgStatic.motes[1]-bgStatic.motes[0]):100+Math.random()*56),y:Math.random()*bg.height,v:2+Math.random()*3});
   x.fillStyle='rgba(244,236,220,.5)';for(const m of motes){m.y+=m.v*1/12;m.x+=Math.sin(bgT+m.v)*.15;if(m.y>bg.height)m.y=0;x.fillRect(Math.round(m.x),Math.round(m.y),1,1)}
   // August's '???' aura: teal and violet motes rising around him, more as his bar fills (here at 12 fps, not on the fx layer)
   const ak=typeof auraK!=='undefined'?auraK:0,na=lowFx||ak<.2?0:Math.round(6+16*ak);if(aura.length>na)aura.length=na;
