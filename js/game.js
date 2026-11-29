@@ -135,7 +135,11 @@ $('logMode').addEventListener('click',()=>{logMode=logMode==='report'?'raw':'rep
 $('logCopy').addEventListener('click',()=>{const t=logText(),b=$('logCopy');
   const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
   try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(e){}});
-function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — ').replace(/<[^>]+>/g,''));if(side==='foe')foeToast(html.split('<small>')[0].replace(/<[^>]+>/g,''));const fd=$('feed-'+side);while(fd.children.length>=4)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=html;fd.prepend(d)}
+function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — ').replace(/<[^>]+>/g,''));if(side==='foe')foeToast(html.split('<small>')[0].replace(/<[^>]+>/g,''));const one=html.split('<small>')[0];if(BANNER_RX.test(one.replace(/<[^>]+>/g,'')))return;  // already a big board banner
+  const fd=$('feed-'+side);while(fd.children.length>=FEED_MAX)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=one;fd.prepend(d);
+  setTimeout(()=>d.classList.add('gone'),FEED_LIFE*1000);setTimeout(()=>d.remove(),FEED_LIFE*1000+600)}
+// the stage feeds (Jamil): one short line each, at most FEED_MAX, fading after FEED_LIFE s; board banners aren't repeated
+const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Second strike|Third strike|Fourth strike|Brutal blow)/;
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
 function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f)})}

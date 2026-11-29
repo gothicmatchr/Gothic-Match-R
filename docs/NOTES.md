@@ -367,6 +367,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Stage feeds (Jamil): low on the stage, one short line each (`FEED_MAX` 3), fading after `FEED_LIFE` 3 s; texts already
+  shown as board banners (multi-strike, strikes, Brutal blow) are not repeated (`BANNER_RX`); details stay in the battle log.
 - **Aisling and August** (Jamil: a hint of romance): soundly beating anyone sets flag `sound_<key>`. If Aisling was soundly
   beaten, the finale prelude gains `aislingPre` pages (he is upset) and August opens with **Punish** (`punish()`): one diagonal
   cut 3 times, then the other once, `PUNISH_DMG` 4/4/4/8, before your first move.

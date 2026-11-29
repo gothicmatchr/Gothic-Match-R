@@ -581,3 +581,7 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 #routemap .road b{font:400 17px Marcellus,serif;color:#6e1a22}#routemap .road small{font-size:14px;line-height:1.35;font-style:italic}
 #routemap .road:active{background:rgba(201,162,74,.45)}
 #routemap .road.odd{background:transparent;box-shadow:inset 0 0 0 1px rgba(107,78,30,.35);opacity:.6;padding:6px 12px}#routemap .road.odd small{font-size:13px}
+
+/* stage feeds (Jamil): low on the stage, away from the face and speech bubble; lines fade out on their own */
+.art2 .feed{top:auto;bottom:52px;justify-content:flex-end;max-width:48%}.art2 .feed.fl{bottom:44px}
+.feed .pop{transition:opacity .5s}.feed .pop.gone{opacity:0!important}
