@@ -367,6 +367,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Imported gems (Jamil's Gemini test): `?gems=img` swaps in img/gems.png (from art/raw/gems.jpg via tools/art/import_gems.py:
+  magenta cut-out, area-averaged to 26 px in a 28 px tile, each gem snapped to its own palette ramps). Off = code gems.
 - Stage feeds (Jamil): numbers only (damage, heals, gold, armour %) in the action colour; the strip under the stage names
   the action (both sides). Feeds sit low on the stage, one short line each (`FEED_MAX` 3), fading after `FEED_LIFE` 3 s; texts already
   shown as board banners (multi-strike, strikes, Brutal blow) are not repeated (`BANNER_RX`); details stay in the battle log.

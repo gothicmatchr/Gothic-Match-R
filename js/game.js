@@ -1493,7 +1493,7 @@ function release(e){
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>{if(drag&&drag.sling&&e.pointerId===drag.id&&!slingOk(drag)){setTarget(false);slack(drag);drag=null;return}release(e)});cv.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)release(e)});
 
-icons=[0,1,2,3,4,5].map(t=>gemCanvas(t,64).toDataURL());
+icons=[0,1,2,3,4,5].map(t=>{try{return gemCanvas(t,64).toDataURL()}catch(e){return ''}});  // (an imported gem sheet opened from file:// taints the canvas)
 $('pwIcon').src=icons[RED];
 $('wardTag').style.setProperty('--ico','url('+icons[1]+')');$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
 if(ART2){  // V2 has no top bar: HP lives on the board's side bars; Ward/Pierce sit in the stage's bottom-left, gold + merchant bottom-right

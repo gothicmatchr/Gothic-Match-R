@@ -118,8 +118,14 @@ function goblet(){const c=canvas(),x=c.getContext('2d'),Gr=R_.garnet,G=R_.gold,p
   for(let X=7;X<=20;X++){px2(X,22,X<12?Gr[3]:Gr[2]);px2(X,23,X<11?Gr[2]:Gr[1])}for(let X=9;X<=18;X++)px2(X,21,Gr[2]);
   for(let X=6;X<=21;X++)px2(X,24,G[X<10?4:3]);                                        // gilded foot rim
   finish(c,[...Gr,...G],Gr[0]);return c}
-const cache={};window.CLEAVE_P=1;  // V2 has a pressed-pommel cleave frame (gemArt(9))
+const cache={};window.CLEAVE_P=1;
+// imported gem sheet (Jamil's Gemini test): ?gems=img swaps in img/gems.png (9 gems of 28x28 art px, tools/art/import_gems.py);
+// without it, or until it loads, the code-drawn gems below are used. The pressed cleave frame reuses the imported cleave.
+const GEMIMG=/[?&]gems=img/.test(location.search)?new Image():null;
+if(GEMIMG){GEMIMG.onload=()=>{for(const k in cache)delete cache[k];try{resize();for(let t=0;t<6;t++)icons[t]=gemCanvas(t,64).toDataURL();
+  document.querySelectorAll('#gauges .g img').forEach((im,j)=>im.src=icons[ATK[j]])}catch(e){}};GEMIMG.src='img/gems.png?v=dev'}  // V2 has a pressed-pommel cleave frame (gemArt(9))
 gemArt=function(t){if(cache[t])return cache[t];let c;
+  if(GEMIMG&&GEMIMG.complete&&GEMIMG.naturalWidth&&t<=9){c=canvas();c.getContext('2d').drawImage(GEMIMG,(t===9?6:t)*GS,0,GS,GS,0,0,GS,GS);return cache[t]=c}
   if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);
   return cache[t]=c};
 gemCanvas=function(t,px){const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingEnabled=false;
