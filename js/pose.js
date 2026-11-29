@@ -27,15 +27,29 @@ const Pose=(()=>{
   function setFace(fa){face=fa}
   const ease={lin:k=>k,in:k=>k*k*k,out:k=>1-Math.pow(1-k,3),io:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
   // Strike keyframes, relative timing in seconds. 'from' = pose when the strike began.
-  const STRIKE=[
+  // Three strike styles (Jamil: not only overhead chops), picked at random per blow, never the same twice running.
+  // wrap: the chop circles on round the shoulder as it recovers; the others swing back the way they came.
+  const STRIKES={
+    chop:{wrap:1,k:[
     {t:.20,e:'out',p:{rU:-110,rF:-50,lU:66,lF:126,lean:-4,ty:-4,sc:1.02}},   // wind-up: draw the blade further back
     {t:.29,e:'lin',p:{rU:-200,rF:105,lU:68,lF:80,lean:0,ty:2,sc:1.06}},           // over the top: the weapon held level above the head, not pointing up (Jamil: blades left the screen)
     {t:.36,e:'in', p:{rU:-296,rF:14,lU:70,lF:40,lean:4,ty:9,sc:1.12}, hit:1},    // the cut: overhead, then down across the body at the player
     {t:.52,e:'out',p:{rU:-306,rF:22,lU:74,lF:36,lean:5,ty:11,sc:1.13}},          // follow-through
-  ];
+  ]},
+    slash:{k:[  // a sweeping side slash: blade held out back on its own side, then swept across the body
+      {t:.22,e:'out',p:{rU:-100,rF:-35,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}},
+      {t:.36,e:'in', p:{rU:70,rF:25,lU:30,lF:40,lean:6,ty:6,sc:1.10}, hit:1},
+      {t:.50,e:'out',p:{rU:84,rF:30,lU:28,lF:36,lean:7,ty:7,sc:1.10}}]},
+    thrust:{k:[  // a lunge: drawn up and back, then driven forward and down at you (the zoom sells the reach)
+      {t:.22,e:'out',p:{rU:-70,rF:-95,lU:40,lF:60,lean:-5,ty:-4,sc:.98}},
+      {t:.32,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
+      {t:.46,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]}};
+  let STRIKE=STRIKES.chop.k,style='chop';
+  function pickStyle(){const ks=Object.keys(STRIKES).filter(k=>k!==style);style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc'];
-  function startStrike(cb){strike={t:0,from:{...cur},cb,fired:false}}
+  function startStrike(cb){pickStyle();strike={t:0,from:{...cur},cb,fired:false,wrap:!!STRIKES[style].wrap}}
   function doStrike(cb){if(strike)queue.push(cb);else startStrike(cb)}
   function base(threat){return threat?THREAT:REST}
   function tick(dt,threat){
@@ -45,9 +59,9 @@ const Pose=(()=>{
       for(const k of STRIKE){if(T<k.t){const kk=ease[k.e]((T-prevT)/(k.t-prevT));for(const q of keys)cur[q]=prev[q]+(k.p[q]-prev[q])*kk;done=false;break}
         if(k.hit&&!s.fired){s.fired=true;try{s.cb&&s.cb()}catch(e){}}prevT=k.t;prev=k.p}
       if(done){const last=STRIKE[STRIKE.length-1],k=Math.min(1,(T-last.t)/RECOVER),kk=ease.io(k),b=live(threat);
-        b.rU-=360;  // keep circling the same way: down and back up the sword side, never back across the face
+        if(s.wrap)b.rU-=360;  // the chop keeps circling the same way: down and back up the sword side, never back across the face
         for(const q of keys)cur[q]=last.p[q]+(b[q]-last.p[q])*kk;
-        if(k>=1){cur.rU+=360;strike=null;if(queue.length)startStrike(queue.shift())}}
+        if(k>=1){if(s.wrap)cur.rU+=360;strike=null;if(queue.length)startStrike(queue.shift())}}
       settled=false;apply();return}
     if(queue.length){startStrike(queue.shift());return}
     tk+=((tired&&!threat?1:0)-tk)*(1-Math.exp(-dt*2.5));
@@ -75,5 +89,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get cur(){return cur}};
+  return{build,setFace,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur}};
 })();
