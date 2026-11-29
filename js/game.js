@@ -10,7 +10,7 @@ function say(kind,force){const L=foe.lines;if(!L||!L[kind])return;const now=perf
 const cv=document.getElementById('c'),ctx=cv.getContext('2d',{willReadFrequently:false}),$=id=>document.getElementById(id);
 let size=300,cell=size/N,dpr=1,sprites=[],icons=[];
 let grid,score=0,best=0,battleScore=0,state='idle',combo=0,popT=0,drag=null,floats=[],lastMoved=null;
-let ammo=0,summoned=false,summonN=0,ward=0,lackeyQ=false,roundMax=MAXHP,money=0,replay=null,firstStep=false,chainN=0,chainBase=0,locked=false,preview=null,charge=null,fz=0,parts=[],flT,em=null,noGauge=false,fi=0,foe,foeHp,hp,turns,cursed,curseNow,gauge,power,pendingTurn,phase,rage,rageQueued,armDur,toastT,hl=null,rq=null;
+let ammo=0,summoned=false,summonN=0,twinNow=false,ward=0,lackeyQ=false,roundMax=MAXHP,money=0,replay=null,firstStep=false,chainN=0,chainBase=0,locked=false,preview=null,charge=null,fz=0,parts=[],flT,em=null,noGauge=false,fi=0,foe,foeHp,hp,turns,cursed,curseNow,gauge,power,pendingTurn,phase,rage,rageQueued,armDur,toastT,hl=null,rq=null;
 try{best=+localStorage.getItem('gothicmatchr-best')||0}catch(e){}
 try{money=+localStorage.getItem('gothicmatchr-gold')||0}catch(e){}
 
@@ -284,7 +284,8 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<BOMB_CHANCE)return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
-  if(phase==='enemy'){phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
+  if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
+  if(phase==='enemy'){twinNow=false;phase='player';curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
   renderFoe();
@@ -323,7 +324,7 @@ function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x
     ctx.fillStyle='#0e0a12';for(const[a,b]of C)ctx.fillRect(X+(a+1)*u,Y+b*u,u,u);ctx.fillStyle='#eceef2';for(const[a,b]of C)ctx.fillRect(X+a*u,Y+b*u,u,u)}}
 function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
-  turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
+  if(!twinNow)turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
     if(state!=='enemy')return;
     const m=bestEnemyMove();phase='enemy';
@@ -575,11 +576,13 @@ function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';sa
     if(++n<WRIST_STABS)setTimeout(stab,380);else setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},600)};
   setTimeout(stab,READ*1000)}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+(foe.dogs?'The dogs are loosed!':foe.key+' sets Mutt on you!')+'</span>','foe');
-  setTimeout(()=>Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
-      if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
+  const bite=()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
+      if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+(foe.dogs?'The dogs\' teeth find only your ward':'Mutt\'s teeth find only your ward')+'</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
       const d=Math.max(0,Math.min(foe.bite||16,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
-      if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">Mutt bites -'+d+'</span>','foe')}},
-    ()=>{if(state!=='lackey')return;state='idle';afterTurn()}),READ*1000)}
+      if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">'+(foe.dogs?'The dogs bite -':'Mutt bites -')+d+'</span>','foe')}};
+  // the grey men's dogs (Jamil): a pack that bites three times
+  setTimeout(()=>Mutt.run(()=>{bite();if(foe.dogs){setTimeout(bite,320);setTimeout(bite,640)}},
+    ()=>{setTimeout(()=>{if(state!=='lackey')return;state='idle';afterTurn()},foe.dogs?700:0)}),READ*1000)}
 function throwVial(){Stat.act('foe','vial (poison)');state='spell';const L=foe.lines.vial;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#9ab060">'+foe.key+' throws a vial!</span>','foe');
   const f=$('foe').getBoundingClientRect(),hb=$('vbMe').getBoundingClientRect();
   setTimeout(()=>Vial.toss([f.left+f.width*.3,f.top+f.height*.55],[hb.left+hb.width/2,hb.top+hb.height*.3],()=>{if(state!=='spell')return;

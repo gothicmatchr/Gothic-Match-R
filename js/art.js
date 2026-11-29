@@ -127,7 +127,8 @@ function layers(e){
       {d:'M97.5 36.5L100 33L102.5 36.5L100 40Z',f:Tr},{d:C(100,36.6,1.1),f:e.gem}];if(e.noNasal&&arm[1])arm[1]=arm[1].filter(it=>!/^M(98 32|98\.4 33|100\.8 33)h/.test(it.d||''));  // an open helm (August): no nose-guard over his face
     if(e.hood&&arm[1]){const H0=e.cape,HD0=mix(H0,'#000000',.4),HL0=mix(H0,'#8fa6c8',.35);  // a cloth hood instead of a helm (August)
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
-        {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1}]}
+        {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1},
+        ...(e.faceless?[{d:'M83 66Q82 32 100 30Q118 32 117 66Q108 78 100 80Q92 78 83 66Z',f:'#0e0a12'},{d:'M90 50h5M105 50h5',s:'#4a4e58',w:1}]:[])]}  // the grey men: the hood hides the face, two dull glints
     if(e.mail){let R='';for(let y=14,r=0;y<172;y+=3.6,r++)for(let x=24+(r&1)*2;x<178;x+=4)R+=`M${x} ${y}q2 2.6 4 0`;  // chain mail: rows of interlocked rings over every plate
       const mc=mix(A,'#000000',.55);arm.forEach((p,i)=>{if(p&&(!Array.isArray(e.mail)||e.mail.includes(i)))arm[i]=p.flatMap(it=>it.f===A||it.f===Ad?[it,{d:R,s:mc,w:1.1,clip:it.d,m:it.m}]:[it])})}
     if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);

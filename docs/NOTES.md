@@ -369,7 +369,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 
 - **Branching route** (Jamil: you don't meet everyone in one run): `ROUTE` in progress.js, 11 stops with forks chosen on
   a pixel map (`RouteMap`, routemap.js): Varro or Morwen; then Oren or whichever of those you passed; Isolde is fixed; then
-  the grey men (`Gang`, filler: a gang and their dogs, `?fight=13`) or, secretly, **Jack Lorcan**: soundly beat Poor Jack,
+  the grey men (`Gang`, filler, kept easy: two hooded faceless men (`twin`, a mirrored shadowed second figure) who each move in
+  turn (`twinNow`), and a dog pack summon that bites 3 times; `?fight=13`) or, secretly, **Jack Lorcan**: soundly beat Poor Jack,
   feed his dog (flag `bread`), hear Dask's hint (flag `lorcan`, `{if:'flag:x'}`), then take the faint unlabelled path on
   the map. Missing him, you still see Jack summoned by Isolde: the hint that he matters.
   `ROUTE_DAY` dates the stops (travel days between) so the finale stays on 12 August. Scenes point down both roads with

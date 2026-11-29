@@ -135,7 +135,11 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   if(this.flash>0){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,246,230,.85)';x.fillRect(0,0,RIGW,RIGH);x.globalCompositeOperation='source-over'}
   if($('stage').classList.contains('rage')&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
-    x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}};
+    x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}
+  // the grey men (twin): a second man stands behind and to the left, mirrored in the canvas (no CSS flip) and in shadow
+  if(typeof foe!=='undefined'&&foe&&foe.twin){let tc=this.twinC;if(!tc||!tc.isConnected){tc=document.createElement('canvas');tc.className='comp twin';tc.width=RIGW;tc.height=RIGH;this.fig.insertBefore(tc,this.fig.firstChild);this.twinC=tc}
+    const tx=tc.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.save();tx.translate(RIGW,0);tx.scale(-1,1);tx.drawImage(this.c,0,0);tx.restore();
+    tx.globalCompositeOperation='source-atop';tx.fillStyle='rgba(8,6,12,.45)';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over'}};
 window.Comp=Comp;
 /* ---------- hand-pixelled faces ---------- */
 // Each face is placed pixel by pixel in base-canvas pixels from an origin at the face's top-left.

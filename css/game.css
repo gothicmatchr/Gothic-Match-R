@@ -202,6 +202,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
    Motion snaps to whole pixels: no scale, skew, rotation or brightness filters on pixel art. */
 .art2 #foe .fig>canvas:not(.comp),.art2 #foe .rig{opacity:0!important;will-change:auto}
 .art2 #foe canvas.comp{inset:auto;left:-10%;top:-23.529%;width:120%;height:194.118%}
+.art2 #foe canvas.comp.twin{left:-44%;top:-27%}
 .art2 #foe canvas.target,.art2 #foe canvas.struck{animation:none}
 .art2 .stage.rage #foe:not(.down) .fig{filter:none}
 .art2 #foe.hit .fig{animation:hit2 .35s steps(1,end)}
