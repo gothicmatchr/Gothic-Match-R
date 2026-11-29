@@ -39,7 +39,13 @@ const FOES=[
  {key:'Gang',name:'The Grey Men',mutt:1,dogs:1,twin:1,hood:1,faceless:1,noCollar:1,robe:1,knife:1,powerAll:1,theme:0,hp:520,hit:1.5,big:16,cap:18,arm:[[3,1,120],[4,5,130],[1,3,140],[5,4,160]],
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],skin:'#c8a088',hair:'#2a2620',cape:'#3a3a40',lining:'#5a5a60',gem:'#8a8a90',
   style:'crop',stubble:1,cloth:'#3a3a40',armour:'#4a4e58',iris:'#5a5a5a',trim:'#6e7684',scene:{win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18',alley:1},eye:'#1a1a10',bite:5,
-  plea:'',spare:'',kill:''}];  // August3, the finale (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
+  plea:'',spare:'',kill:''},
+ {key:'Miguel',name:'Miguel Alberto Ibarra',healFirst:1,henchmen:1,riposte:1,powerAll:1,theme:1,rest:{rU:-40,rF:-115},expr:'weary',
+  ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],
+  hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,0],[5,1,170]],pieceNames:[,,,'Cuera'],
+  skin:'#c8946c',hair:'#14100e',cape:'#1a1418',lining:'#8a2a2a',gem:'#c9a24a',style:'short',beard:1,cloth:'#2a2024',armour:'#7a5236',iris:'#3a2a1a',trim:'#c9a24a',
+  scene:{win:['#0a1424','#1e3a54','#8aa6b8'],stone:'#262022'},eye:'#1a120c',
+  plea:'',spare:'',kill:''}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp. I have gutted better than thee... many times."],
   armour:["Mere scratch! I have... spare armour.","Thou'lt pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","Mine blood is merely... restless."],
@@ -233,6 +239,18 @@ const CLEAVE_LINES={
   August3:{hoard:["You, holding it, I see you saving them. So does He.","Hoard them. I'll make them sit still."],
     chain:["That's the blow He made you for. Again, then.","There. That's what we are. Look at it."],
     counter:["Be still. All of them.","No. Not those. Not yet.","Hold. Every one of them."]}};
+ENEMY_LINES.Miguel={intro:["¿Quién eres? No one comes to this rock uninvited.","Dask sold me, then. Of course he did."],
+  armour:["My cuera! Madre de Dios, that was good leather.","Bah. Leather is for men who expect to be hit."],
+  hurt:["A scratch. I have had worse from my own fencing master.","Hm. Thou hast a heavy hand, señor."],
+  attack:["En garde.","Again. Watch the point, not the eyes.","Toca."],heal:["Un momento. A gentleman binds his wounds.","Patience. I am not finished."],
+  rage:["¡Basta! Now I fight properly.","Enough courtesy. To the death, then."],low:["Ay... I was told this island was safe.","Not like this. Not on this rock."],
+  beaten:["Enough. Put up thy blade. I will talk."],broken:["My cuera... it was my father's."],dread:["What art thou? Aisling spoke of a pale one. I did not believe her."],
+  lackey:["¡Hombres! To me! Bind me up!","Muchachos! Hold him while I breathe!"],flinch:["¡Ay!"],
+  triumph:["¿Ves? Steel and patience.","Touché, as the French say. They are good for something."],taunt:["Come, envoy. My blade grows cold.","Every flourish of thine, I answer."],
+  riposte:["¡Riposte!","Thy trick opens thy guard.","Too slow."],
+  prelude:["(A rocky island off the coast, in the dark. Dask's boat scrapes the shingle below an old fort, and a man in a leather coat stands on the wall, a rapier at his hip.)",
+    "Three men, Dask's boat, and thou. If my men see thee, they bind my wounds while I keep thee busy. They are slow, but they are many.",
+    "And use thy little tricks if thou must. Every time thou dost, my point will find thee. ¡En garde!"]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
 // Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)

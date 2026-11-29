@@ -137,9 +137,23 @@ const STORY={
       {s:'npc',t:"The carters' beasts? Real, envoy. My men never touch a wagon. The hounds do: black things with too many teeth that climb out of the salt marsh where her people pray. They take the drivers into the water and leave the crates for me."},{s:'npc',t:"She keeps some black water, in a glass. It is a wrong thing. The Church broke three such cults with false relics. This one is true, I know, and I was paid very well to guard it."},{s:'npc',t:"She loves no god. She is a servant of the pit, and the water is her means to bring about ruin. On Sunday the twelfth of August she will walk into the cathedral during mass and let it out, and the Cardinal will die."},{s:'npc',t:"Her name is Aisling. She leads them, and none of them knows why. Mark the day in thy little journal, envoy."},{s:'npc',t:"Two ways down to the bay, and both are watched. The grey men run their dogs on the bay road. And at the foot of the sea-steps a woman in mail whose blade should not exist."},{if:'flag:bread',then:[{s:'npc',t:"And the beggar in the Brackmoor alleys, with the dog. He is no beggar. If thou wouldst find him again, leave the bay road where the gulls will not fly."},{fx:{flag:'lorcan'}}]},{s:'npc',t:"So. I have been honest. And honesty, like everything on this coast, has a price."},
       {ask:[{l:"Name your price.",fx:{gold:-40,item:'holy'},then:[{s:'npc',t:"Forty gold. In return: the sea-steps are watched by a man who limps when it suits him. And a flask of holy water from my cellar. I never did find a use for it."}]},
             {l:"No deals.",fx:{next:'ward'},then:[{s:'npc',t:"A pity. Then a warning, free, for professional courtesy: the sea-steps are watched. Keep thy guard up, envoy."}]}]},
-      {s:'you',t:"Then that is where I'm going."}]}}};
+      {s:'npc',t:"One more thing. There is an island off this coast, an old Spanish fort. The cult keeps a man there, Ibarra, and he keeps her secrets. My boat can take thee across tonight. For nine hundred and sixty gold."},
+      {if:'gold:960',then:[{ask:[{l:"Pay 960 gold for the boat.",fx:{gold:-960,flag:'boat',routeText:'Tonight, the island fort.'},then:[{s:'npc',t:"A pleasure. Mind the rocks, and mind his rapier more."}]},
+            {l:"Keep my gold.",then:[{s:'npc',t:"Then the island keeps its secrets."}]}]}],
+        else:[{s:'you',t:"I don't have that kind of gold."},{s:'npc',t:"Then the island keeps its secrets. Pity."}]},
+      {s:'you',t:"Then that is where I'm going."}]},
+    Miguel:{plain:{h:'Miguel Ibarra, beaten',t:"On the island fort, Miguel Alberto Ibarra, a Spaniard in the cult's pay, lowered his rapier and let me go. He would say nothing of Aisling.",lines:[{s:'npc',t:"Go. Take Dask's boat back. I have said nothing, ¿entiendes? Nothing."},{fx:{gold:40}}]},
+      h:'Miguel Alberto Ibarra',t:"On the island fort, Miguel Alberto Ibarra, who guards the cult's secrets, told me who Aisling was before the glass: a girl from this coast whose family drowned, given the relic by a higher power that spoke to her from the deep.",lines:[
+      {s:'npc',t:"Enough. My cuera is in ribbons and my men are on the floor. Ask, then."},
+      {s:'npc',t:"Aisling was born on this coast. A fisherman's daughter. The sea took her father, her mother and her brothers in one night."},
+      {s:'npc',t:"She went down to the water every evening after, to ask it why. One evening the water answered."},
+      {ask:[{l:"Who answered her?",then:[{s:'npc',t:"Something below. She calls it the Mother. It is older than the Church, and it is not alone down there. Something higher than it gave the order."}]},
+            {l:"And the relic?",then:[{s:'npc',t:"The glass of black water. It was given to her, señor. Not found, not stolen. Placed in her hands by a higher power, she says, with a purpose."}]}]},
+      {s:'npc',t:"She believes it. And she is not wrong, I think. That is what frightens me."},
+      {s:'npc',t:"I came for the gold, like Dask. I stayed because I have seen what she can do. Go to the chapel if thou must. But know what thou art fighting: not a woman. What stands behind her."},
+      {s:'you',t:"Then I'll meet what stands behind her."}]}}};
 // milestone relics: the first time each enemy is soundly beaten (every armour piece stripped)
-const MILESTONE={Harrow:'skin',Varro:'pistols',Morwen:'lantern',Oren:'steward',Dask:'shuffle',Lorcan:'flask',Isolde:'coif',Aisling:'salts'};
+const MILESTONE={Miguel:'gauche',Harrow:'skin',Varro:'pistols',Morwen:'lantern',Oren:'steward',Dask:'shuffle',Lorcan:'flask',Isolde:'coif',Aisling:'salts'};
 // what each soundly beaten foe says as they hand their keepsake over (Varro's line is in his scene)
 const KEEP_LINE={
   Harrow:"Take the jerkin, then. Boiled leather. Turned a blade or three. Didn't turn you, did it.",
@@ -148,6 +162,7 @@ const KEEP_LINE={
   Dask:"A gift, between men of quality. My powder horn. One charge of it and the ground forgets its shape.",
   Lorcan:"Take the flask. Isolde filled it. Only thing she ever gave me I couldn't bring myself to pawn.",
   Isolde:"My coif. Riveted mail. Wear it under thy hood. It's turned worse than me.",
+  Miguel:"My main-gauche. A parrying dagger. Catch the blade with it, then answer. Thou hast seen how.",
   Aisling:"Salts. For the faint-hearted at mass. Thou wilt need them more than any of them, before Sunday's done."};
 
 // the Envoy from behind: a deep hood, a long travel cloak with folds, a satchel strap across the back.
@@ -209,7 +224,7 @@ const Story=(()=>{
   function pick(i){const node=box._ask;if(!node)return;box._ask=null;const o=node.ask[i];picks.push('You: “'+o.l+'”');q=[{s:'you',t:o.l},...o.then,...(o.fx?[{fx:o.fx}]:[]),...q];step()}
   function tap(){if(box._ask)return;if(typing){clearInterval(typing);typing=null;box.querySelector('.line').textContent=txt;box.classList.add('typed');return}step()}
   function step(){const node=q.shift();if(!node)return end();
-    if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'?Prog.beaten(v):k==='flag'?Prog.flag(v):false;q=[...(ok?node.then:node.else||[]),...q];return step()}
+    if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'?Prog.beaten(v):k==='flag'?Prog.flag(v):k==='gold'?money>=+v:false;q=[...(ok?node.then:node.else||[]),...q];return step()}
     if(node.reveal){revealed=true;drawEnvoy();Sfx.boom(3);buzz([60,40,120]);return step()}
     if(node.fx){const t=Prog.apply(node.fx);if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
     if(node.ask)ask(node);else show(node)}

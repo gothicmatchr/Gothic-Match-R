@@ -20,6 +20,7 @@ const RELICS={
   flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly.',col:'#b0a2c8',from:'Jack Lorcan'},
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly.',col:'#6e7684',from:'Isolde'},
   salts:{n:'Smelling Salts',d:'Once a fight: restore 40 HP and clear poison.',how:'Beat Aisling soundly.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
+  gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly.',col:'#c9a24a',from:'Miguel'},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400}};
 const relicSlots=()=>2;  // you keep every keepsake, but only two can be active at once (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
@@ -51,10 +52,11 @@ const Prog=(()=>{
   function revive(){run.revived=true;save()}  // the Envoy's one cheat of death per journey
   // the journey (Jamil: you don't meet everyone in one run): ROUTE slots, three of them forks chosen on the map (run.picks);
   // an unpicked fork shows its first option until the map is answered. ?fight=N plays FOES[N-1] alone (testing).
-  function pickOf(i){const s=ROUTE[i];if(typeof s==='string')return s;const pk=run.picks&&run.picks[i];if(pk)return pk;
+  function pickOf(i){const s=ROUTE[i];if(typeof s==='string')return s;if(s.extra)return flag(s.flag)?s.extra:null;  // an extra stop only for those who earned it (the island)
+   const pk=run.picks&&run.picks[i];if(pk)return pk;
     const o=s.opts.map(k=>k==='*'?(ROUTE.findIndex(x=>x.fork===1)>=0?skipped(1):null):k).filter(Boolean);return o[0]}
   function skipped(f){const i=ROUTE.findIndex(x=>x.fork===f),s=ROUTE[i];const pk=run.picks&&run.picks[i];return pk?s.opts.find(k=>k!==pk&&k!=='*'):null}
-  function forkOpts(i){const s=ROUTE[i];if(!s||typeof s==='string')return null;return s.opts.map(k=>k==='*'?skipped(1):k).filter(k=>k&&!(s.secret&&s.secret[k]&&!flag(s.secret[k])))}
+  function forkOpts(i){const s=ROUTE[i];if(!s||typeof s==='string'||s.extra)return null;return s.opts.map(k=>k==='*'?skipped(1):k).filter(k=>k&&!(s.secret&&s.secret[k]&&!flag(s.secret[k])))}
   function flag(k){return !!(run.flags&&run.flags[k])}
   function choose(i,k){run.picks=run.picks||{};run.picks[i]=k;save()}
   function order(){if(TEST_FOE>=0)return[TEST_FOE];return ROUTE.map((_,i)=>FOES.findIndex(f=>f.key===pickOf(i)))}
@@ -82,8 +84,8 @@ const Prog=(()=>{
 // ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.
 // Fork 3 (Jamil): the grey men's gang on the bay road, or, only for those who earned it, an unmarked path to Jack Lorcan
 // (soundly beat Poor Jack + feed his dog (flag bread) + hear Dask's hint (flag lorcan) + take the odd path on the map).
-const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask','August2','Isolde',{fork:3,opts:['Gang','Lorcan'],secret:{Lorcan:'lorcan'}},'Aisling','August3'];
-const ROUTE_DAY=[1,2,4,5,6,7,8,9,10,11,12];
+const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask',{extra:'Miguel',flag:'boat'},'August2','Isolde',{fork:3,opts:['Gang','Lorcan'],secret:{Lorcan:'lorcan'}},'Aisling','August3'];
+const ROUTE_DAY=[1,2,4,5,6,7,7,8,9,10,11,12];  // Miguel's island: the night after Dask
 const TEST_FOE=(()=>{try{const n=+new URLSearchParams(location.search).get('fight');return n>0?n-1:-1}catch(e){return -1}})();
 const ORD=()=>Prog.order()[fi];
 // Journal dates (Jamil): the Gilt Anchor briefing on 31 July, then one fight a day, so the twelfth falls on 12 August 18xx

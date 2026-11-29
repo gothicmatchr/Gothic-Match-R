@@ -6,7 +6,7 @@ const RouteMap=(()=>{
   const PLACE={Jack:[18,16,'Brackmoor alleys'],Harrow:[26,22,'The Lantern & Lamprey'],Varro:[12,48,'The salt-marsh road'],
     Morwen:[56,10,'The cliff chapel'],August:[44,30,'The cliff road'],Oren:[86,30,"The smugglers' cove"],Dask:[58,54,"Dask's fort"],
     August2:[72,62,'The road to the bay'],Lorcan:[86,70,'The road to the bay'],Isolde:[100,64,'The foot of the sea-steps'],
-    Gang:[82,72,'The bay road'],Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water']};
+    Gang:[82,72,'The bay road'],Miguel:[72,44,'The island fort'],Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water']};
   const DESC={Varro:'A highwayman holds the marsh road. He robs purses, he says, never caravans.',
     Morwen:'A woman folk call a witch keeps the ruined chapel, and a crow keeps her.',
     Oren:"A pirate captain hides his ship in the cove below the cliffs.",
@@ -52,7 +52,7 @@ const RouteMap=(()=>{
     opts.forEach(k=>{if(ODD[k]){mark(PLACE[k],R.obsidian[4]);return}ring(PLACE[k],R.oxblood[5]);if(!icon(k,R.oxblood[6]||R.oxblood[5],R.bone[3],R.oxblood[3]))mark(PLACE[k],R.oxblood[5],true)});
     icon('August3',R.violet?R.violet[4]:R.oxblood[3],R.violet?R.violet[6]:R.bone[3],R.midnight[1]);  // the black water, always waiting  // the black water, always waiting
     return c}
-  function show(i,opts,then){const order=Prog.order(),trail=order.slice(0,i).map(n=>FOES[n].key);
+  function show(i,opts,then){const order=Prog.order(),trail=order.slice(0,i).filter(n=>n>=0).map(n=>FOES[n].key);
     const el=document.createElement('div');el.id='routemap';el.setAttribute('role','dialog');el.setAttribute('aria-label','Choose your road');
     el.innerHTML=`<div class="leaf"><div class="jtop"><span>The road on</span><span class="jd">${journalDateFor(i)}</span></div><div class="mapbox"></div>`+
       `<p class="hint">${opts.length>2||opts.some(k=>ODD[k])?'The roads part. Something else is out there, too.':'Two roads. You will not walk both.'}</p><div class="roads">${opts.map(k=>ODD[k]?`<button type="button" class="road odd" data-k="${k}"><small>${ODD[k]}</small></button>`:`<button type="button" class="road" data-k="${k}"><b>${PLACE[k][2]}</b><small>${DESC[k]||''}</small></button>`).join('')}</div></div>`;

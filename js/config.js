@@ -7,7 +7,8 @@ const N=7,TYPES=6,SP=6,SL=7,CR=8,POP=0.5,MAXHP=100,EVERY=3,DMG=2.5,RED=0,GREEN=2
 const COLORS=[['#7a6090','#4e3862','#2a1a38'],['#8fd3ff','#1f7ae0','#0e3f86'],['#9df2a8','#21b34a','#0d6428'],['#ffe58a','#f5a623','#9a5b06'],['#d9a8ff','#8b3ee0','#4b1586'],['#ffb3d9','#ff4fa0','#a0105a']];
 // chalice caps were raised ~40% (Jamil: they filled too quickly); each chalice heals BUCKET_HEAL of max HP when fired
 const BUCKET_HEAL=.06;  // halved (Jamil, playtest: potions should matter)
-const STEAL_PER_COIN=3;  // gold an enemy steals per coin it matches (Jamil: gold should be scarcer)
+const STEAL_PER_COIN=3;
+const HENCH_HEAL=25,RIPOSTE_DMG=4,BOAT_PRICE=960;  // Miguel (Jamil): his men bind his wounds; his rapier ripostes whenever you fire a chalice; Dask's boat to the island  // gold an enemy steals per coin it matches (Jamil: gold should be scarcer)
 // chalice caps (Jamil): gems of that kind to fill ~ cap/pts: Shield ~18, Coin ~15, Granite (Square) ~31, Goblet (Star) ~15
 const GEMS=[
  {n:'Diamond',pts:10},

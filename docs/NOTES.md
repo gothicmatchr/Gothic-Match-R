@@ -687,3 +687,9 @@ TEST_SLINGS is off (keep it so); title screen + settings; lock portrait; test sm
 Capacitor Android project (API 36); icon, screenshots, privacy policy page; Play Console
 account + identity verification; closed test with 15–20 testers for 14 days; content rating,
 target audience (teens and adults, to confirm), data safety and ads forms; apply for production.
+- **Miguel Alberto Ibarra** (secret extra stop after Dask; Jamil): soundly beat Dask, then pay him `BOAT_PRICE` (960) in his
+  scene (`if:'gold:960'`, flag `boat`) and his boat takes you to the cult's island fort the same night (ROUTE `{extra:'Miguel',flag:'boat'}`,
+  skipped otherwise). A Spaniard, not expecting you: only a leather cuera (`arm` [0,0,0,170]; rages when it breaks, `rageDue`).
+  `healFirst` (always goes for Plus gems), `henchmen` summon (`runHenchmen`: +`HENCH_HEAL`), `riposte` (`RIPOSTE_DMG` 4 each chalice you fire).
+  Soundly beaten: Aisling's backstory (a fisherman's daughter, the relic given to her by a higher power) and the Main-Gauche
+  keepsake (`gauche`: perfect cleaves cut 5% more). Code-drawn art for now (no Gemini sheet yet).
