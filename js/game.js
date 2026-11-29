@@ -284,11 +284,11 @@ function afterTurn(){rageHeal=false;
   if(vialQ){vialQ=false;return throwVial()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
   if(punishQ&&phase==='player'){punishQ=false;return punish()}
-  if(rageQueued){rageQueued=false;return startRage()}
+  if(rageQueued&&!replay){rageQueued=false;return startRage()}  // rage waits for your multi-strike to finish
   if(lackeyQ){lackeyQ=false;return runLackey()}
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
-    const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkCap++;phase=r.ph;combo=1;
+    const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
       Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n];pop('<span style="color:#fff3c4">'+ord+' strike!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord+' strike!',1.6,true);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
