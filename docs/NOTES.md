@@ -367,6 +367,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- **Aisling and August** (Jamil: a hint of romance): soundly beating anyone sets flag `sound_<key>`. If Aisling was soundly
+  beaten, the finale prelude gains `aislingPre` pages (he is upset) and August opens with **Punish** (`punish()`): one diagonal
+  cut 3 times, then the other once, `PUNISH_DMG` 4/4/4/8, before your first move.
 - **Branching route** (Jamil: you don't meet everyone in one run): `ROUTE` in progress.js, 11 stops with forks chosen on
   a pixel map (`RouteMap`, routemap.js): Varro or Morwen; then Oren or whichever of those you passed; Isolde is fixed; then
   the grey men (`Gang`, filler, kept easy: two hooded faceless men (`twin`, a mirrored shadowed second figure) who each move in

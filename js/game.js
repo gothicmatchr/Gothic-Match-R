@@ -269,6 +269,7 @@ function afterTurn(){rageHeal=false;
   if(spellQ){spellQ=false;return eldritch()}
   if(vialQ){vialQ=false;return throwVial()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
+  if(punishQ&&phase==='player'){punishQ=false;return punish()}
   if(rageQueued){rageQueued=false;return startRage()}
   if(lackeyQ){lackeyQ=false;return runLackey()}
   if(replay){const r=replay;replay=null;state='replay';
@@ -670,7 +671,14 @@ let winTalked=false,auraK=0;
 const L8=(col,x,y,r,dur,a)=>{if(window.bgLight&&!lowFx)window.bgLight(col,x,y,r,dur,a)};  // a flare of light on the backdrop (pixel.js)
 // August's Cross Slash: two blade-strokes cut an X corner to corner across the board; every ordinary gem on both diagonals
 // shatters and counts as his (strikes on you at half weight, Plus heals him, coins are stolen, his ??? bar fills).
-let crossDone=false,xslash=null;
+let crossDone=false,xslash=null,punishQ=false;
+// Punish (Jamil): August's opening blow in the finale if you soundly beat Aisling. One diagonal three times, then the
+// other once; each cut bumps the gems along it and stings a little (not that powerful).
+function punish(){Stat.act('foe','punish');state='spell';const L=foe.lines.punish;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+  pop('<span style="color:#8cc0d8">Punish</span><small>One diagonal three times, then the other</small>','foe');
+  [0,0,0,1].forEach((d,i)=>setTimeout(()=>{if(state!=='spell')return;xslash={t:0,d};Sfx.snap();setTimeout(()=>Sfx.crush(false),120);buzz([30,30,60]);shake('board');
+    for(let k=0;k<N;k++){const c=d?N-1-k:k;bump(c+.5,k+.5,.5,1.2)}hurtMe(i<3?PUNISH_DMG:PUNISH_DMG*2,'Punish');
+    if(i===3)setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},700)},READ*1000+i*550))}
 function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.lines.cross;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#8cc0d8">'+foe.name+' cuts a Cross Slash!</span>','foe');
   setTimeout(()=>{if(state!=='spell')return;xslash={t:0};Sfx.snap();L8('#8cc0d8',.5,.55,.9,.6,.45);setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60])},READ*1000-420);
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
@@ -698,7 +706,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
 function win(){
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits and the relic
-    Prog.beat(foe.key);if(sound&&m&&!Prog.p.owned.includes(m)){if(KEEP_LINE[foe.key])extra.push({s:'npc',t:KEEP_LINE[foe.key]});extra.push({fx:{relic:m}})}
+    Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});if(sound&&m&&!Prog.p.owned.includes(m)){if(KEEP_LINE[foe.key])extra.push({s:'npc',t:KEEP_LINE[foe.key]});extra.push({fx:{relic:m}})}
     if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
@@ -827,7 +835,9 @@ function fill(){
 let pre=null;
 function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
 const EXPECT={Morwen:'the witch in the ruined chapel',Oren:'the captain in the smugglers\' cove',Dask:'the warlord',Varro:'the highwayman on the marsh road'};
-function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=foe.lines.prelude.map(t=>fourthText(t.replace('{next}',nx&&EXPECT[nx.key]||'someone else'))),i=pre.i,last=i===L.length-1,summon=i===1;
+// August3 adds a page if you soundly beat Aisling (Jamil: he is upset; a hint of romance between them)
+const preLines=()=>foe.lines.prelude.concat(foe.key==='August3'&&Prog.flag('sound_Aisling')&&foe.lines.aislingPre||[]);
+function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=preLines().map(t=>fourthText(t.replace('{next}',nx&&EXPECT[nx.key]||'someone else'))),i=pre.i,last=i===L.length-1,summon=i===1;
   const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
@@ -837,7 +847,7 @@ function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=foe.lines.prelude.map
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
   $('over').classList.remove('typed')}
 function preludeTap(){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
-  if(pre.i<foe.lines.prelude.length-1){pre.i++;preludePage();buzz(8);return}
+  if(pre.i<preLines().length-1){pre.i++;preludePage();buzz(8);return}
   pre=null;
   if(foe.key==='August3'&&STORY.declare){$('over').classList.remove('on','prelude-on','typed');$('over').innerHTML='';state='scene';Stat.act('sys','scene');  // the finale: the Envoy declares (story.js)
     Story.play(STORY.declare.lines,foe.name,()=>{state='intro';dropBoard()});return}
@@ -852,7 +862,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){summonN=0;hoardSaid=false;myTurnN=0;fullAt={};
+function battle(opt){summonN=0;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
@@ -1189,7 +1199,7 @@ function drawFx(){
     fctx.save();fctx.globalAlpha=.35;fctx.strokeStyle='#ffe8b0';fctx.lineWidth=2;fctx.beginPath();fctx.moveTo(arrow.sx,arrow.sy);fctx.lineTo(arrow.x,arrow.y);fctx.stroke();fctx.restore()}
   for(const r of rings){const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
   if(xslash){const br=cv.getBoundingClientRect(),t=xslash.t,a=t<.4?1:Math.max(0,1-(t-.4)/.5);
-    for(const[k,x0,y0,x1,y1]of[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom],[Math.min(1,Math.max(0,(t-.12)/.16)),br.right,br.top,br.left,br.bottom]]){if(k<=0)continue;
+    for(const[k,x0,y0,x1,y1]of(xslash.d===0?[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom]]:xslash.d===1?[[Math.min(1,t/.16),br.right,br.top,br.left,br.bottom]]:[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom],[Math.min(1,Math.max(0,(t-.12)/.16)),br.right,br.top,br.left,br.bottom]])){if(k<=0)continue;
       const ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;fctx.globalAlpha=a;fctx.lineCap='square';
       fctx.strokeStyle='#5e3a8a';fctx.lineWidth=cell*.34;fctx.beginPath();fctx.moveTo(x0,y0);fctx.lineTo(ex,ey);fctx.stroke();
       fctx.strokeStyle='#8cc0d8';fctx.lineWidth=cell*.18;fctx.stroke();fctx.strokeStyle='#ffffff';fctx.lineWidth=cell*.06;fctx.stroke()}fctx.globalAlpha=1}
