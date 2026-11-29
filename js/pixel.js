@@ -499,7 +499,7 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
-const IMPORTED_FACES=['Oren'];
+const IMPORTED_FACES={Oren:[62,13,56,66]};  // key: face crop [x0,y0,w,h] in base-canvas px (art/raw/<key>_face_ref.json)
 // imported armour (Gemini test, ?bodies=img): img/bodies/<key>.png holds the four armour pieces (180x153 each: pauldrons,
 // helm, faulds, cuirass) in the game's own piece shapes (tools/art/import_body.py); painted over the piece canvases
 const IMPORTED_BODIES=['Oren'];
@@ -518,8 +518,8 @@ const IMPORTED_BODIES=['Oren'];
       scarVer++;Comp.sig=''};
     ai.src='img/bodies/'+key+'_arms.png?v=dev';
     img.src='img/bodies/'+key+'.png?v=dev'}
-  if(F&&/[?&]faces=img/.test(location.search)&&IMPORTED_FACES.includes(foe.key)){const fig=b.parentNode,dy=Math.round((foe.headDy||0)*PS),key=foe.key,img=new Image();
-    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*48,0,48,56,66,14+dy,48,56)});Comp.sig=''};
+  if(F&&/[?&]faces=img/.test(location.search)&&IMPORTED_FACES[foe.key]){const fig=b.parentNode,dy=Math.round((foe.headDy||0)*PS),key=foe.key,img=new Image();
+    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const[X,Y,W,H]=IMPORTED_FACES[key];['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*W,0,W,H,X,Y,W,H)});Comp.sig=''};
     img.src='img/faces/'+key+'.png?v=dev'}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick

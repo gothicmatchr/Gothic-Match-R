@@ -11,14 +11,26 @@ import numpy as np
 from PIL import Image
 
 src, ramps, key, refp = sys.argv[1], json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4]
-GW, GH = 48, 56
-REF_TOP, REF_GX, REF_GB = 3.0, 25.2, 35.9  # reference landmarks in art pixels (top of head, guard x, guard tip)
+meta = json.load(open(refp.replace('.png', '.json')))  # {crop:[x0,y0,w,h] in base-canvas px, scale, gap}
+GW, GH = meta['crop'][2], meta['crop'][3]
+RS, RG = meta['scale'], meta['gap']
+def landmarks(img, x0, x1):  # top of the head, nose-guard centre x and tip, in source pixels
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    mg = (r > 180) & (b > 180) & (g < 110)
+    st = (b > r + 15) & (b > g + 5) & (r > 60) & (r < 170) & (b < 210)
+    top = np.where(~mg[:, x0:x1])[0].min()
+    st = st[:, x0:x1].copy(); w = x1 - x0; st[:, :int(w * .35)] = False; st[:, int(w * .65):] = False
+    sy, sx = np.where(st)
+    return top, np.median(sx), sy.max()
+_ri = np.asarray(Image.open(refp).convert('RGB'), float)
+_t, _gx, _gb = landmarks(_ri, 0, GW * RS)
+REF_TOP, REF_GX, REF_GB = _t / RS, _gx / RS, _gb / RS  # reference landmarks in art pixels
 FAM = ['skin', 'bone', 'obsidian', 'midnight', 'moon', 'oxblood', 'leather', 'gold', 'silver']
 pal = [(k, c) for k in FAM for c in ramps[k]]
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in pal], float)
 
 # the face mask, from the game's own head: skin (and teeth/eye whites) anywhere below the cap, the beard's darks below
-ref = np.asarray(Image.open(refp).convert('RGB'), float)[5::10, 5:480:10][:GH, :GW]
+ref = _ri[RS // 2::RS, RS // 2:GW * RS:RS][:GH, :GW]
 SK = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramps['skin'][3:] + ramps['bone'][2:]], float)  # light tones only (dark skin tones look like hair)
 dsk = np.sqrt(((ref[..., None, :] - SK[None, None]) ** 2).sum(-1)).min(-1)
 dark = ref.max(-1) < 70
