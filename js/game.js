@@ -737,7 +737,7 @@ $('over').addEventListener('click',e=>{
 });
 
 /* ---------- items: satchel + merchant ---------- */
-let satchel=[];try{satchel=JSON.parse(localStorage.getItem('gothicmatchr-satchel')||'[]').filter(k=>ITEMS[k]).slice(0,SATCHEL)}catch(e){}
+let satchel=[];try{satchel=JSON.parse(localStorage.getItem('gothicmatchr-satchel')||'[]').filter((k,i,a)=>ITEMS[k]&&a.indexOf(k)===i).slice(0,SATCHEL)}catch(e){}
 const itemIcons={};for(const k in ITEMS)itemIcons[k]=itemArt(k).toDataURL();
 // a new journey: nothing carries over (a page load, a game over, or after Dask)
 function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
@@ -747,17 +747,17 @@ function renderSatchel(){const el=$('satchel');let h='';
   el.innerHTML=h}  // no buying mid-fight (Jamil): items come from the merchant between fights
 // the merchant (between battles, normal price) or the satchel shop (mid-battle, EMERGENCY_MULT x)
 function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle?EMERGENCY_MULT:1;let rows='';
-  for(const k in ITEMS){if(ITEMS[k].special)continue;const it=ITEMS[k],p=it.p*m,can=money>=p&&satchel.length<SATCHEL;
+  for(const k in ITEMS){if(ITEMS[k].special)continue;const it=ITEMS[k],p=it.p*m,can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(Prog.p.trader?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
 // the Pale Pedlar (unlocked in the story): rarer wares, after a victory only
 function pedlar(){let rows='';if(!Prog.p.owned.includes('salt')){const R=RELICS.salt,can=money>=R.price;
-    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="salt" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL;
+    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="salt" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}
-function buy(k,btn){const p=+btn.dataset.p;if(money<p||satchel.length>=SATCHEL){nudge(btn);Sfx.clunk();return}
+function buy(k,btn){const p=+btn.dataset.p;if(money<p||satchel.length>=SATCHEL||satchel.includes(k)){nudge(btn);Sfx.clunk();return}
   addMoney(-p);satchel.push(k);saveSatchel();Sfx.gold(false);const slotEl=$('satchel');
   flyIcon(btn,slotEl,itemIcons[k],1,renderSatchel);if(PEDLAR_ITEMS[k])pedlar();else shop(!!$('over').dataset.battle)}
 function useItem(i,el){const k=satchel[i];if(!k)return;

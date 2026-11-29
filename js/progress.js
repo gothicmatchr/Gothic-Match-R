@@ -53,7 +53,7 @@ const Prog=(()=>{
   // apply a story effect; returns the text shown to the player
   function apply(fx){const out=[];
     if(fx.gold){addMoney(fx.gold);out.push((fx.gold>0?'+':'')+fx.gold+' gold')}
-    if(fx.item){if(satchel.length<SATCHEL){satchel.push(fx.item);saveSatchel();renderSatchel();out.push('Received: '+ITEMS[fx.item].n)}else{addMoney(Math.round(ITEMS[fx.item].p/2));out.push('Your satchel is full: sold the '+ITEMS[fx.item].n.toLowerCase()+' for '+Math.round(ITEMS[fx.item].p/2)+' gold')}}
+    if(fx.item){if(satchel.length<SATCHEL&&!satchel.includes(fx.item)){satchel.push(fx.item);saveSatchel();renderSatchel();out.push('Received: '+ITEMS[fx.item].n)}else{addMoney(Math.round(ITEMS[fx.item].p/2));out.push((satchel.includes(fx.item)?'You already carry one: sold the ':'Your satchel is full: sold the ')+ITEMS[fx.item].n.toLowerCase()+' for '+Math.round(ITEMS[fx.item].p/2)+' gold')}}
     if(fx.next){run.next.push(fx.next);out.push(BOONS[fx.next].n)}
     if(fx.route){const o=order(),a=o.indexOf(FOES.findIndex(f=>f.key===fx.route[0])),b=o.indexOf(FOES.findIndex(f=>f.key===fx.route[1]));
       if(a>fi&&b>fi&&a>b){[o[a],o[b]]=[o[b],o[a]]}out.push(fx.routeText||'Your road changes.')}

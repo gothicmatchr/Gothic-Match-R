@@ -19,7 +19,8 @@ const GEMS=[
 // Carried in a satchel of SATCHEL slots; using one is a free action on your turn.
 const ITEMS={draught:{n:'Healing draught',p:105,d:'Restores 35 HP'},glass:{n:'Hourglass',p:120,d:'The enemy waits one more turn'},
   holy:{n:'Holy water',p:150,d:'Every diamond on the board shatters'},hammer:{n:'Warhammer',p:225,d:'A Crush gem drops onto the board'}};
-const SATCHEL=3,EMERGENCY_MULT=2,DRAUGHT_HP=35;
+const SATCHEL=2,  // two slots, one of each kind (Jamil)
+ EMERGENCY_MULT=2,DRAUGHT_HP=35;
 // Crush gem: made by every 2nd perfect force hit in a row; cuts the current armour piece by this share of its
 // total (perfect release / outside the band / overshoot). Its ring charges at force-chain stage CRUSH_STAGE speed.
 const CRUSH_CUT={perfect:1,weak:.6,fizzle:.25},CRUSH_STAGE=3;  // a perfect Crush knocks the piece clean off
