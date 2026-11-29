@@ -1,7 +1,8 @@
 """Strip hood/helm leftovers from an imported face (img/faces/<Key>.png, 3 panels) so it sits seamlessly on the bare head
 of img/bodies/<Key>_base.png once the helm breaks: drops pixels outside the head, grey/blue cloth (skin is always red > blue),
 and peels the dark rim (hood shadow, the old helm outline) wherever it is darker than the head underneath.
-Usage: python3 tools/art/clean_face.py Jack [peel=2]"""
+Usage: python3 tools/art/clean_face.py Jack [peel=2]
+Applied to every imported face except Gang (his dark eye band is meant) and Morwen (pale bluish skin trips the cloth test)."""
 import sys, re, json, numpy as np
 from PIL import Image
 key = sys.argv[1]; peel = int(sys.argv[2]) if len(sys.argv) > 2 else 2

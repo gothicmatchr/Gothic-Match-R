@@ -74,15 +74,15 @@ function bounds(c){if(c._bb)return c._bb;const d=c.getContext('2d').getImageData
 let scarVer=0;
 function up4(c){if(c._up&&c._upv===scarVer)return c._up;const b=bounds(c),src=new Uint32Array(c.getContext('2d').getImageData(b.x0,b.y0,b.w,b.h).data.buffer);
   const s2=scale2x(src,b.w,b.h),s4=scale2x(s2,b.w*2,b.h*2);c._upv=scarVer;c._rot={};return c._up={px:s4,w:b.w*4,h:b.h*4,b}}
-// rotate canvas c by deg (clockwise, screen coords) about pivot (px,py) in the canvas's own pixels
-function rotated(c,deg,px,py){const u=up4(c),key=deg+'|'+px.toFixed(1)+'|'+py.toFixed(1);if(c._rot[key])return c._rot[key];
+// rotate canvas c by deg (clockwise, screen coords) about pivot (px,py) in the canvas's own pixels; m: mirrored about x=px first
+function rotated(c,deg,px,py,m){const u=up4(c),key=deg+'|'+px.toFixed(1)+'|'+py.toFixed(1)+(m?'m':'');if(c._rot[key])return c._rot[key];
   const ks=Object.keys(c._rot);if(ks.length>48)delete c._rot[ks[0]];
   const a=deg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a),b=u.b;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  for(const[X,Y]of[[b.x0,b.y0],[b.x0+b.w,b.y0],[b.x0,b.y0+b.h],[b.x0+b.w,b.y0+b.h]]){const dx=X-px,dy=Y-py,rx=px+dx*cs-dy*sn,ry=py+dx*sn+dy*cs;
+  for(const[X0,Y]of[[b.x0,b.y0],[b.x0+b.w,b.y0],[b.x0,b.y0+b.h],[b.x0+b.w,b.y0+b.h]]){const X=m?2*px-X0:X0,dx=X-px,dy=Y-py,rx=px+dx*cs-dy*sn,ry=py+dx*sn+dy*cs;
     x0=Math.min(x0,rx);y0=Math.min(y0,ry);x1=Math.max(x1,rx);y1=Math.max(y1,ry)}
   x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)-x0+2,h=Math.ceil(y1)-y0+2;
   const o=document.createElement('canvas');o.width=w;o.height=h;const ox=o.getContext('2d'),id=ox.createImageData(w,h),dst=new Uint32Array(id.data.buffer);
-  for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const dx=X+x0+.5-px,dy=Y+y0+.5-py,sx=px+dx*cs+dy*sn,sy=py-dx*sn+dy*cs;
+  for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const dx=X+x0+.5-px,dy=Y+y0+.5-py,sx=m?px-dx*cs-dy*sn:px+dx*cs+dy*sn,sy=py-dx*sn+dy*cs;
     const ux=Math.floor((sx-b.x0)*4),uy=Math.floor((sy-b.y0)*4);if(ux<0||uy<0||ux>=u.w||uy>=u.h)continue;dst[Y*w+X]=u.px[uy*u.w+ux]}
   ox.putImageData(id,0,0);return c._rot[key]={c:o,x:x0,y:y0}}
 /* ---------- the enemy compositor ---------- */
@@ -121,11 +121,14 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   x.drawImage(this.base,OX,OY);
   const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
   for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Harrow's shirt is worn over his leather
+  // hands are painted hanging down (thumb forward, back of the hand to us); a forearm raised past level shows the palm,
+  // so it is drawn mirrored about the elbow and the thumb lands on the outside (Jamil: thumbs were on the wrong side)
+  const handFlip=q=>!(typeof foe!=='undefined'&&foe&&foe.noHandFlip)&&Math.abs((((q%360)+540)%360)-180)>100;
   const limb=(U,F,S,E,aU,aF,noF)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
     const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y);
     // the forearm is drawn in its own rest frame, rotated about its elbow, then moved to where the elbow now sits
-    if(noF)return;const b=rotated(F,qF,e[0],e[1]);x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
+    if(noF)return;const b=rotated(F,qF,e[0],e[1],handFlip(qF));x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid);
   piece(0);
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
