@@ -12,7 +12,7 @@ Under the armour: grubby linen bandages wound right round his chest AND shoulder
 A wooden crutch under his left arm, and a short knife in his right fist. No blood.
 
 ## Harrow (attach art/raw/harrow_sheet_ref.png)
-Repaint Grinnin' Harrow, keeping the layout. He's Brackmoor's street boss: bald, a heavy brow, small hard eyes, a flattened nose, and a pale scar from the corner of his mouth to his ear.
+Repaint Smilin' Harrow, keeping the layout. He's Hastinges' street boss: bald, a heavy brow, small hard eyes, a flattened nose, and a pale scar from the corner of his mouth to his ear.
 Coarse dark stubble covers his whole jaw and wraps round the sides of his face up to the ears. It must not stop short of the jaw edges.
 He wears a leather hood and leather pauldrons over a loose white shirt that is open at the throat. No cloak.
 

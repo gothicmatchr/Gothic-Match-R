@@ -453,7 +453,7 @@ FACES.Dask={o:[74,29],wrap:()=>({y0:22,y1:30,y2:47,c:[C_('obsidian',0),C_('obsid
     for(let x=13;x<=18;x++)P(x,30,L(4));for(let x=13;x<=18;x++)P(x,31,K);for(let x=13;x<=18;x++)P(x,32,L(5))},
   fa(P){for(const s of[1,-1]){brow(P,s,[[6,15],[7,15],[8,16],[9,16],[10,17],[11,17],[12,18]]);eye(P,s,{lash:20,rows:1})}
     for(let x=13;x<=18;x++)P(x,30,L(3));P(19,29,L(3));P(20,28,L(3));for(let x=12;x<=19;x++)P(x,31,L(1));for(let x=13;x<=18;x++)P(x,32,L(4))}}}
-// Grinnin' Harrow: Brackmoor's street boss. Bald, a heavy brow, small hard eyes, a flattened nose, coarse dark stubble, and
+// Smilin' Harrow: Hastinges' street boss. Bald, a heavy brow, small hard eyes, a flattened nose, coarse dark stubble, and
 // a pale scar from the corner of his mouth to his ear (a knife from behind, another gang). fn: a contemptuous sneer;
 // ff: a snarl, teeth bared; fa: a wide nasty grin.
 FACES.Harrow={o:[74,29],wrap:()=>({y0:26,y1:60,y2:46,wd:9,c:[C_('skin',1),C_('skin',2),C_('skin',1)]}),
@@ -805,7 +805,7 @@ function nightSea(K,H,hz,moon,sky){const{P,R,rnd,dith,vgrad}=K,M=RAMPS.midnight,
       if(((X+Math.floor(Y*7.3))%(23+Math.floor(t*30)))<3+t*4)col=dith(X,Y,.5)?M[2]:M[1];R(col,X,Y,1,1)}}
   if(moon){const mx=moon[0];for(let Y=hz+1;Y<H;Y+=2){const t=(Y-hz)/(H-hz),w=3+t*18;for(let X=Math.round(mx-w);X<mx+w;X++)if(rnd()<.32-t*.18)R(rnd()<.3?Mn[2]:Mn[0],X,Y,Math.min(3,1+Math.floor(t*3)),1)}}
   R(M[2],0,hz,BGW,1)}
-// Harrow: the Lantern & Lamprey. Low beams, dark panelling behind him; the hearth on the left, the bar and its bottles on the right
+// Harrow: the Old Golden Cross. Low beams, dark panelling behind him; the hearth on the left, the bar and its bottles on the right
 function pubV2(e,H){const K=kit(H,23),{c,R,P,rnd,dith,poly,vgrad,box}=K,O=RAMPS.obsidian,L=RAMPS.leather,G=RAMPS.gold,Ox=RAMPS.oxblood,Bn=RAMPS.bone,V=RAMPS.verdigris;
   const floorY=H-26,rail=Math.round(H*.5),hx=40;
   // plaster above, warm near the hearth, dark behind him
@@ -842,7 +842,7 @@ function pubV2(e,H){const K=kit(H,23),{c,R,P,rnd,dith,poly,vgrad,box}=K,O=RAMPS.
 // August, first meeting: halfway up the cliff road at night. Rock face on the left, the moon over the sea on the right
 function cliffV2(e,H){const K=kit(H,31),{c,R,P,rnd,dith,poly}=K,O=RAMPS.obsidian,M=RAMPS.midnight,Mn=RAMPS.moon,L=RAMPS.leather;
   const hz=Math.round(H*.6);nightSea(K,H,hz,[212,Math.round(H*.33),12]);
-  // a far headland on the right, very dark, with two pin lights (Brackmoor is behind us)
+  // a far headland on the right, very dark, with two pin lights (Hastinges is behind us)
   poly([[150,hz+1],[176,hz-6],[200,hz-9],[226,hz-5],[256,hz-3],[256,hz+1]],()=>O[1]);
   // the cliff face rising on the left, moonlit on its right edge
   const edge=Y=>58+Math.round(10*Math.sin(Y/19)+6*Math.sin(Y/7+2)+Y*.12);
@@ -907,7 +907,7 @@ function hallV2(e,H){const K=kit(H,53),{c,R,P,rnd,dith,poly,vgrad,box}=K,O=RAMPS
 function seaGlow(K,cx,cy,rx,ry){const{P,dith}=K,V=RAMPS.verdigris;for(let Y=Math.round(cy-ry);Y<cy+ry;Y++)for(let X=Math.round(cx-rx);X<cx+rx;X++){const d=((X-cx)/rx)**2+((Y-cy)/ry)**2;if(d>=1)continue;
   if(dith(X,Y,(1-d)*.95))P(X,Y,d<.12&&dith(X+1,Y,.6)?V[3]:d<.4?V[2]:V[1])}}
 // the road down to the bay: hillside and road on the left, the bay on the right. scene.bay: 'glow' (August2: the chapel's
-// light under the water), 'town' (Jack Lorcan: Brackmoor's lights far behind on the hill), 'fog' (the Grey Men: low tide,
+// light under the water), 'town' (Jack Lorcan: Hastinges' lights far behind on the hill), 'fog' (the Grey Men: low tide,
 // mud flats, reeds, a fog bank)
 function bayV2(e,H){const K=kit(H,61),{c,R,P,rnd,dith,poly,box}=K,O=RAMPS.obsidian,M=RAMPS.midnight,Mn=RAMPS.moon,L=RAMPS.leather,G=RAMPS.gold,V=RAMPS.verdigris,S=RAMPS.silver,mood=e.scene.bay;
   const hz=Math.round(H*.52);nightSea(K,H,hz,mood==='fog'?null:[214,Math.round(H*.24),8],[O[0],M[0],M[0],M[1]]);
@@ -921,7 +921,7 @@ function bayV2(e,H){const K=kit(H,61),{c,R,P,rnd,dith,poly,box}=K,O=RAMPS.obsidi
   for(let X=0;X<118;X++)for(let Y=hill(X);Y<H;Y++)R(Y===hill(X)&&(X>>1)%3?M[2]:Y===hill(X)?O[1]:K.rock(X,Y,Y<hill(X)+8),X,Y,1,1);
   const rl=Y=>{const t=(Y-hill(26))/(H-hill(26));return[Math.round(22+t*14+Math.sin(t*5)*6),Math.round(30+t*58+Math.sin(t*5)*6)]};
   for(let Y=hill(26)+2;Y<H;Y++){const[a,b]=rl(Y);for(let X=a;X<b;X++)R(X===a||X===b-1?O[1]:(X*7+Y*11)%31===0?O[4]:dith(X,Y,.35)?O[3]:L[1],X,Y,1,1)}
-  if(mood==='town'){  // Brackmoor far behind on the hilltop: roofs and a few lit windows
+  if(mood==='town'){  // Hastinges far behind on the hilltop: roofs and a few lit windows
     for(const[hx,hw,hh]of[[4,10,9],[14,8,13],[24,12,8],[38,9,11],[48,7,7]]){const by=hill(hx+hw/2)-1;poly([[hx,by],[hx,by-hh],[hx+hw/2,by-hh-5],[hx+hw,by-hh],[hx+hw,by]],()=>O[1]);if(hh>8)P(hx+3,by-hh+4,G[4])}
     box(28,hill(28)-22,2,10,O[1]);P(28,hill(28)-24,O[1])}
   // the reeds: tall on the shore (right foreground), and on both sides at low tide

@@ -81,7 +81,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (Harrow: hearth left, bar and lamprey sign right), `scene.cliff` (August: cliff face left, moon over the sea right),
   `scene.cove` (Oren: cliff left, the ship at anchor right, crates on the shingle), `scene.hall` (Dask: red silk, brass
   lamps, chart of the coast). Kit: `kit()`, `nightSea()`, Voronoi `rock()`; `noFlame`, `noMotes`, `glowR` on the canvas.
-  `scene.bay` (the road down to the bay: 'glow' August2, the chapel's light under the water; 'town' Lorcan, Brackmoor's
+  `scene.bay` (the road down to the bay: 'glow' August2, the chapel's light under the water; 'town' Lorcan, Hastinges'
   roofs on the hill; 'fog' Grey Men, low tide, mud, reeds, a fog bank), `scene.steps` (Isolde: steps up the cliff left, the
   drowned chapel's arch half-sunk right). Still to do: Jack's alley and Varro's road reworked; drowned chapel (Aisling,
   August3), island fort (Miguel).
@@ -182,7 +182,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   lands (`pendHeal` in game.js: the heal still on its way; caught up after 1.5 s if no dust arrives).
 - Your green matches never heal the enemy.
 - **Fight order** (FOES in enemies.js, Jamil): Poor Jack, Varro, August, Sister Morwen, Captain Oren, August (again, key `August2`),
-  Warlord Dask. Story: Jack (Brackmoor's alleys) sends you to Varro (salt-marsh road), who points you up the cliff road to
+  Warlord Dask. Story: Jack (Hastinges' alleys) sends you to Varro (salt-marsh road), who points you up the cliff road to
   Morwen's chapel; his route reply "I'll go to the garrison first." puts Oren before Morwen.
 - Enemy acts every 2 of your turns (Morwen every 3: `every:3` in FOES), and always after at most 3 (`QUIET_MAX`) whatever delays are
   stacked. Making specials no longer delays him; force gem use still does (+1, capped at 2).
@@ -426,7 +426,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   armour (`wraps`, art.js), so he is never bare.
 ## Story (Jamil's outline; scenes in `js/story.js`)
 - The player is **the Envoy**: sent from the city by a trading company (the Gilt Anchor, Factor Hollis Vane) to find out
-  why trade imports are going missing on the coast road. The town isn't known at first (it turns out to be Brackmoor, near
+  why trade imports are going missing on the coast road. The town isn't known at first (it turns out to be Hastinges, near
 - **Reading time** (Jamil: every declaration must be readable before its action): enemy specials wait `READ` (1.4 s)
   after their line before acting (summons, knives, volleys, wind, bombs, vials, Cross Slash, freeze, chains, hold still);
   rage waits `RAGE_READ` (2 s) before tearing up the board.
@@ -457,8 +457,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   ones, is "the real deal"); killing the Cardinal and toppling the Church breaks heaven's hold and frees him. His
   August2 line about "someone means to kill the Cardinal" is misdirection. Can cheat death once too: a twist in the
   final fight. **Roster plan: about 12 characters**; new ones (incl. more occultists) slot in before August's finale.
-- **Grinnin' Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Brackmoor's street-gang boss, fought in
-  the Lantern & Lamprey pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky, swears at you
+- **Smilin' Harrow** (fight 2, before Varro; Jamil; name is Claude's placeholder): Hastinges' street-gang boss, fought in
+  the Old Golden Cross pub. Jack now sends you to him; he sends you to Varro (and gives the Andressa hint). Nasty, cocky, swears at you
   constantly and hates the sight of you (mild oaths only: bloody, sod, git, rat; for the age rating), thinks nothing can kill him. Bald, coarse stubble, a scar from mouth to ear (`FACES.Harrow`); a white button-down shirt open at the top under
   the leather (`shirt`, `top`: open collar, sleeves rolled to the elbow, no body showing through); no cloak (`noCape`). **His shirt is worn over his leather** (`shirtOver`, Jamil): piece 2 is the shirt
   (90), drawn over piece 3, the leather (170); beat the shirt to shreds (tatters stay at the hem) to reach the armour.

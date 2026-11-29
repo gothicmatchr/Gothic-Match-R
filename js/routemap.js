@@ -3,7 +3,7 @@
 // the two roads on offer as dotted lines to marked places, and a parchment card with one button per road.
 const RouteMap=(()=>{
   const AW=128,AH=88;  // art pixels
-  const PLACE={Jack:[18,16,'Brackmoor alleys'],Harrow:[26,22,'The Lantern & Lamprey'],Varro:[12,48,'The salt-marsh road'],
+  const PLACE={Jack:[18,16,'Hastinges alleys'],Harrow:[26,22,'The Old Golden Cross'],Varro:[12,48,'The salt-marsh road'],
     Morwen:[56,10,'The cliff chapel'],August:[44,30,'The cliff road'],Oren:[86,30,"The smugglers' cove"],Dask:[58,54,"Dask's fort"],
     August2:[72,62,'The road to the bay'],Lorcan:[86,70,'The road to the bay'],Isolde:[100,64,'The foot of the sea-steps'],
     Gang:[82,72,'The bay road'],Miguel:[72,44,'The island fort'],Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water']};

@@ -6,9 +6,9 @@ const FOES=[
   expr:'weary',stubble:1,hp:460,hit:2,big:22,cap:16,healOnce:1,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
   style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c',alley:1},eye:'#1a1a10',
   plea:'Please... I\'ve nothing left. Not even a coin to beg with.',spare:'Jack limps away into the alleys, Mutt at his heel, clutching the coin you tossed him.',kill:'Jack falls. Mutt whimpers beside him and will not leave.'},
- {key:'Harrow',rest:{rU:-20,rF:-160},hood:1,counter:'smash',name:"Grinnin' Harrow",theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
+ {key:'Harrow',rest:{rU:-20,rF:-160},hood:1,counter:'smash',name:"Smilin' Harrow",theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
   hp:560,hit:2,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,90],[5,1,170]],skin:'#cc9a80',hair:'#1c140e',shirt:1,shirtOver:1,pieceNames:[,,'Shirt','Leather'],noCape:1,top:'#e8e0d0',cape:'#2a1a12',lining:'#4a3020',gem:'#8a6a3a',cloth:'#3a2a1c',armour:'#6e4a30',iris:'#6a3a2a',trim:'#4a3020',
-  scene:{pub:1,win:['#1a0e08','#5a3418','#e8a050'],stone:'#22180f'},eye:'#1a0f0a',plea:'',spare:'',kill:''},  // Grinnin' Harrow (Jamil): Brackmoor's street-gang boss, fought in a pub; chest leather only; bottle, chair leg, poker, a hidden wrist knife; beer on every multi-strike; rage empties the board and refills it with diamonds, Plus and goblets
+  scene:{pub:1,win:['#1a0e08','#5a3418','#e8a050'],stone:'#22180f'},eye:'#1a0f0a',plea:'',spare:'',kill:''},  // Smilin' Harrow (Jamil): Hastinges' street-gang boss, fought in a pub; chest leather only; bottle, chair leg, poker, a hidden wrist knife; beer on every multi-strike; rage empties the board and refills it with diamonds, Plus and goblets
  {key:'Varro',name:'Varro of Szarronetska',pxFace:1,mail:1,noCape:1,banditCap:'#3a2a22',top:'#24361e',tunic:1,cleaveArcher:1,serrated:1,rest:{rU:-20,rF:-160},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:16,healOnce:1,arm:[[3,1,83],[4,5,90],[1,3,98],[5,4,120]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12',
   plea:'Enough! I yield. I only took to the road to feed my crew.',spare:'Varro bows low and slips away into the hills. The road is safe again.',kill:'Varro falls. His crew scatters without a leader.'},
  {key:'August',name:'August',pieceNames:[,'Gorget'],pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:11,rest:{rU:-20,rF:-160},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{cliff:1,win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:750,hit:3,crossMult:.35,big:24,cap:14,arm:[[3,5,150],[4,1,999],[1,3,999],[5,4,999]],
@@ -113,8 +113,8 @@ Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "(A crow watches from the broken altar. Vesper. She has been waiting for you longer than Morwen has.)",
   "Thou smellest of city soot and someone else's errands. Come closer, child. Let us see what the candles make of thee."]});
 Object.assign(ENEMY_LINES.Jack,{prelude:[
-  "(Brackmoor's back alleys: washing lines, shuttered windows, the smell of the dead docks.) Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of.",
-  "(At his heel, a dog that is mostly ribs and bad temper. Mutt. The only one in Brackmoor who still trusts him.)",
+  "(Hastinges' back alleys: washing lines, shuttered windows, the smell of the dead docks.) Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of.",
+  "(At his heel, a dog that is mostly ribs and bad temper. Mutt. The only one in Hastinges who still trusts him.)",
   "Thy purse, friend, and we part as strangers. Nobody here'll miss a city-folk anyway."]});
 Object.assign(ENEMY_LINES.August,{prelude:[
   "(Halfway up the cliff road, a hooded figure steps out of the dark. Not the one you came looking for.) Of all the roads in the realm, you take this one. Hello, pup.",
@@ -187,7 +187,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth.",
     "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
     "And you. Yes, you, holding the envoy up to the light at {hour}. Don't you want to see what happens when no one is holding the strings?"]};
-// Grinnin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
+// Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
 ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to the bay.","Dogs first. Then the knives."],
   attack:["Take it!","Together, lads!","Now!"],hurt:["Agh!","Hold the line!","Get up, Tam!"],heal:["Patch him up!","Bind it, quick."],
   rage:["Loose every dog we've got!","All of you! Now!"],low:["It's not stopping. Why isn't it stopping?","Run! No! Hold!"],
@@ -203,11 +203,11 @@ ENEMY_LINES.Harrow={intro:["You. I hate your face already. Get over here so I ca
   attack:["Bottle, you git!","Chair leg! Eat it!","Have the poker, then, you filth!","Here, a kiss, you ugly sod."],heal:["Hold on. Thirsty.","Ahh. Better. Still hate you."],
   rage:["Right! Clear the bar! I'll gut this bloody rat myself!","Everybody out! This one's mine!"],
   low:["Ain't been hurt this bad since the Crows cut me this grin, you rat!","Can't kill me, you worm. Nobody kills me. Ask the Vanes. Ask the Crows.","Knifed, drowned and hanged, and I'm still here, you sorry bastard!"],flinch:["Argh! Damn you!"],
-  triumph:["Ha! How'd that taste, you rat?","Somebody get the mop. And a sack for this one.","That's Brackmoor, city scum!"],
+  triumph:["Ha! How'd that taste, you rat?","Somebody get the mop. And a sack for this one.","That's Hastinges, city scum!"],
   taunt:["Stop gawping and fight, you useless lump.","Can't stand the sight of you. Hurry up and die.","Barkeep! Another! This bloody rat's taking forever."],
   dread:["What... what the hell are you?","You ain't from the city. You ain't from anywhere decent."],lackey:["Surprise, you prat.","Always keep one up the sleeve, rat.","Didn't see that, did you, you thick sod?"],
   beaten:["This ain't over, you rat. Nothing kills me."],broken:["...You can't. Nobody can. ...What the hell are you?"],
-  prelude:["(The Lantern & Lamprey: low beams, a smoking fire, every table gone quiet. A bald man in a leather jerkin is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so even scowling he seems to grin.) Grinnin' Harrow. These are my streets.",
+  prelude:["(The Old Golden Cross: low beams, a smoking fire, every table gone quiet. A bald man in a leather jerkin is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so even scowling he seems to grin.) Smilin' Harrow. These are my streets.",
     "(Nobody in the pub moves. Somebody quietly slides a broken bottle along the bar to him. He looks you up and down and spits.)",
     "Look at it. A city rat in my pub, asking about carts. I hate you already. Sit down, or lie down. I don't care which."]};
 // Cleave chains (Jamil): hoard = you sit on 3+ cleave gems (once a fight); chain = you land a cleave chain of 3 or more;

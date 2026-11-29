@@ -1195,7 +1195,7 @@ function flinch(){if(Math.random()<.6)say('flinch');Crow.fluster();const f=$('fo
 const fx=document.getElementById('fx'),fctx=fx.getContext('2d');let proj=null,fxp=[],rings=[],fxDrawn=true;
 function sizeFx(){const d=Math.min(window.devicePixelRatio||1,FX_DPR());fxDrawn=true;fx.width=innerWidth*d;fx.height=innerHeight*d;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';fctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',sizeFx);
-const target=()=>piece()>=4?$('foe').querySelector('.fig canvas:not([class])'):$('foe').querySelector('.arm[data-p="'+piece()+'"]');
+const target=()=>piece()>=4?$('foe').querySelector('.fig .basec')||$('foe').querySelector('.fig canvas:not([class])'):$('foe').querySelector('.arm[data-p="'+piece()+'"]');
 function setTarget(on){$('foe').querySelectorAll('.arm').forEach(a=>a.classList.remove('target'));if(!on)return;
   if(ammo>0&&piece()<4){$('foe').querySelectorAll('.arm').forEach(a=>{if(armDur[a.dataset.p]>0)a.classList.add('target')});return}
   const t=target();if(t)t.classList.add('target')}
@@ -1206,7 +1206,13 @@ function pixHit(el,x,y){if(!el||el.classList.contains('off'))return false;const 
 // returns the armour canvas that was hit (or null). Piercing shots can hit any intact piece, front-most first.
 // bare skin (Jamil): the bolt strikes the body where no unbroken armour piece covers it (only while some armour is left)
 function skinHit(x,y){if(piece()>=4)return null;const f=$('foe');for(const p of[0,1,2,3]){if(armDur[p]>0&&pixHit(f.querySelector('.arm[data-p="'+p+'"]'),x,y))return null}
-  const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)){b.dataset.skin=1;return b}}return null}
+  const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)&&isSkin(b,x,y)){b.dataset.skin=1;return b}}return null}
+// only skin counts (Jamil: Jack's bandage wraps and cloaks said "bare skin"): the body pixel's nearest palette colour is in the skin ramp
+const skinMemo={};
+function isSkin(el,x,y){const r=el.getBoundingClientRect(),W=el.width,px=Math.floor((x-r.left)/r.width*W),py=Math.floor((y-r.top)/r.height*el.height),i=(py*W+px)*4,a=el._a,k=a[i]<<16|a[i+1]<<8|a[i+2];
+  if(k in skinMemo)return skinMemo[k];let best=1e9,fam='';
+  for(const f in RAMPS)for(const h of RAMPS[f]){const v=parseInt(h.slice(1),16),d=((v>>16)-a[i])**2+(((v>>8)&255)-a[i+1])**2+((v&255)-a[i+2])**2;if(d<best){best=d;fam=f}}
+  return skinMemo[k]=fam==='skin'}
 function armourHit(x,y,pierce){
   if(pierce&&piece()<4){for(const p of[0,1,3,2]){if(armDur[p]<=0)continue;const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(pixHit(el,x,y))return el}return null}
   const el=target();return pixHit(el,x,y)?el:null}

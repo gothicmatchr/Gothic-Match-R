@@ -17,7 +17,7 @@ brass stabs on top), the same length so the game can crossfade bar for bar. Ever
   defeat   Ashen Requiem      defeat: mournful, 66 BPM, cello, piano, strings, a slow heartbeat.
   lorcan   Two Faces          Jack Lorcan: sly alley shuffle turning regretful, 160 BPM, accordion, nylon guitar, English horn, viola.
   aisling  Vigil (Aisling remix) Aisling: the prelude theme doubled to 168 BPM, music box, choir, sultry cello, flute, jungle breaks.
-  ruck     Last Orders        Grinnin' Harrow: a rowdy, drunken pub stomp, 158 BPM, fiddle, accordion, honky-tonk piano, tuba.
+  ruck     Last Orders        Smilin' Harrow: a rowdy, drunken pub stomp, 158 BPM, fiddle, accordion, honky-tonk piano, tuba.
   isolde   Steel and Shadow   Isolde: cold, driving, devoted, 176 BPM, synth bass, harp, sweep pad, violin, trombone, hard breaks.
   august   The General's Oath August: stately, tragic, martial, 164 BPM, French horn, strings, harp, cello, snare rudiments.
   august3  Oath Unbroken      August risen (finale): the same oath, holy and apocalyptic, 176 BPM, choir, organ, trumpet, bells.
@@ -364,7 +364,7 @@ SUITE = [
          sections=[(8, 1), (16, 2), (8, 3), (16, 4), (16, 2)],
          inst=dict(pad=52, bass=33, arp=10, lead=42, counter=73, bell=14), bass='walk', arp_step=2, arp_lo='D5', arp_hi='D6',
          lead_range=(nn('D3'), nn('D5')), lead_start='A3', warm=7000, tex=(.04, .5), stabs=(0, 6, 12)),
-    # Grinnin' Harrow: a pub brawl. A rowdy, drunken tavern stomp in D minor (fiddle lead, accordion, honky-tonk piano,
+    # Smilin' Harrow: a pub brawl. A rowdy, drunken tavern stomp in D minor (fiddle lead, accordion, honky-tonk piano,
     # oom-pah tuba), swung hard, with stomping breaks; the rage version adds the distorted lead and brass.
     dict(key='ruck', file='theme_ruck', title='Last Orders', bpm=158, bars=64, seed=158, rage=True, rhy='brute', drums='hard', swing=.14,
          prog=[('D', 'm', 1), ('A', '7', 1), ('D', 'm', 1), ('G', 'm', 1), ('Bb', 'M', 1), ('A', '7', 1), ('D', 'm', 1), ('A', '7', 1)],
