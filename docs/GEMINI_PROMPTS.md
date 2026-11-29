@@ -69,7 +69,8 @@ Repaint Mutt, Jack's scruffy stray dog, keeping the layout: five side-view poses
 Make him a lovable, scrappy mongrel: shaggy brown and tan fur, one torn ear, a rope for a collar, lean ribs, and a bright eye.
 Each pose stays inside its own box at the same size, facing left, feet on the same line. The bite pose shows his teeth (no blood).
 
-## Andressa (attach art/raw/andressa_sheet_ref.png)
-Repaint Andressa, Varro's reluctant archer, keeping the canvas size, layout and pose (a bust drawing a bow to the right).
-She's a young woman with tired eyes, freckles and a long red braid. She wears a worn green-brown hooded jerkin over a pale shirt, leather bracers, and a quiver of red-fletched arrows over her shoulder.
-The bow is a plain longbow with a pale string, and the arrow is nocked with its steel head pointing right. Make her look like she didn't choose this road. No blood.
+## The archer (attach art/raw/andressa_sheet_ref.png)
+Repaint this archer, keeping the canvas size, layout and pose: a bust drawing a bow to the right.
+She's an original character: a weary young woman in a highwayman's band, with dark brown hair tied low under a deep hood, a few freckles and a thin face.
+She wears a worn, patched grey-brown hood and jerkin, leather bracers, and a quiver of grey-fletched arrows over her shoulder.
+The bow is a plain short hunting bow with a pale string, and the arrow is nocked with its steel head pointing right. No blood.
