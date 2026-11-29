@@ -701,12 +701,12 @@ function win(){
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
       Stat.act('sys','after-battle scene');Music.setTrack(MUS_VIGIL);Story.play([...S.lines,...extra],foe.name,()=>win(),{key:foe.key,h:S.h,t:S.t});return}
     for(const e of extra)Prog.apply(e.fx)}
-  winTalked=false;Stat.end('WIN, '+armDur.filter(d=>d<=0).length+'/4 armour stripped');
+  winTalked=false;Stat.end('WIN, '+armDur.filter(d=>d<=0).length+'/4 armour destroyed');
   $('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();
-  if(foe.key==='Morwen')overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (full strip!)':''}</p><p class="q">“${foe.plea}”</p><div class="btns"><button class="btn alt" data-act="spare">Spare</button><button class="btn red" data-act="kill">Kill</button></div>`);  // only Morwen asks: she would rather die
-  else overlay(`<h3>${foe.name} is beaten</h3><p>Armour stripped ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
+  if(foe.key==='Morwen')overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (all armour destroyed!)':''}</p><p class="q">“${foe.plea}”</p><div class="btns"><button class="btn alt" data-act="spare">Spare</button><button class="btn red" data-act="kill">Kill</button></div>`);  // only Morwen asks: she would rather die
+  else overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
 let riseN=0;  // August breaks the fourth wall each time you rise (his `risen` lines, in order)

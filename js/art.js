@@ -199,6 +199,13 @@ function layers(e){
     {d:'M100 121V152',s:skS,w:1.6},{d:'M89 134H98M102 134H111M90 144H98M102 144H110',s:skS,w:1.4},{d:C(100,154,1.4),f:skD},
     {d:'M76 103Q87 106 96 104M104 104Q113 106 124 103',s:skS,w:1.6},{d:'M128 103Q141 102 139 110L135 170L124 170Q130 140 128 103Z',f:'rgba(30,10,40,.22)'},
     {d:'M73 107Q84 103 94 107',s:skL,w:2},{d:'M80 120Q86 124 92 122',s:skL,w:1.2},{d:'M118 126Q122 140 120 156',s:skD,w:1});
+  if(e.wraps&&!e.top){  // Poor Jack (Jamil): grubby linen bandages wound round his chest under the armour, so he is never bare
+    const BL='#d8ccb4',BM='#a89880',BD='#6a5e4e';
+    for(const[y,t]of[[106,-2],[116,3],[127,-1],[137,2],[147,-2]]){
+      base.push({d:`M67 ${y+t}L133 ${y-t}L133 ${y-t+7}L67 ${y+t+7}Z`,f:BL},{d:`M104 ${y+(t*-.1)}L133 ${y-t}L133 ${y-t+7}L104 ${y+7}Z`,f:BM},
+        {d:`M67 ${y+t+7}L133 ${y-t+7}`,s:BD,w:.9},{d:`M80 ${y+t*.6+2}L92 ${y+t*.3+3}`,s:'#f4ecdc',w:.8})}
+    base.push({d:'M78 104L126 152L120 156L72 108Z',f:BL},{d:'M100 126L126 152L120 156L96 130Z',f:BM},{d:'M72 108L120 156',s:BD,w:.9},  // a strap across the chest
+      {d:'M128 150L136 156L133 160Z',f:BM},{d:'M66 122L60 127L65 129Z',f:BL})}  // loose ends
   if(!PET)base.push({d:Rc(65,158,70,12),f:e.cloth},{d:Rc(65,158,70,3),f:'rgba(0,0,0,.3)'},{d:Rc(95,157,10,9),f:Tr},{d:Rc(97,159,6,4),f:e.cloth},{d:Rc(96,157.5,8,1),f:'rgba(255,255,255,.4)'});
   // neck, chain clasp and brooch
   if(PET)base.push({d:'M93 72L93 99L107 99L107 72Z',f:sk},{d:'M93 90Q84 97 70 101L130 101Q116 97 107 90Z',f:sk},{d:'M103 74L107 74L107 98L103 98Z',f:skS},

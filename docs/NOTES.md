@@ -367,6 +367,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Wording (Jamil): armour is "destroyed", never "stripped". Poor Jack wears grubby bandage wraps round his chest under the
+  armour (`wraps`, art.js), so he is never bare.
 ## Story (Jamil's outline; scenes in `js/story.js`)
 - The player is **the Envoy**: sent from the city by a trading company (the Gilt Anchor, Factor Hollis Vane) to find out
   why trade imports are going missing on the coast road. The town isn't known at first (it turns out to be Brackmoor, near
