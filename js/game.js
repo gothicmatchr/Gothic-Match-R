@@ -135,11 +135,19 @@ $('logMode').addEventListener('click',()=>{logMode=logMode==='report'?'raw':'rep
 $('logCopy').addEventListener('click',()=>{const t=logText(),b=$('logCopy');
   const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
   try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(e){}});
-function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — ').replace(/<[^>]+>/g,''));if(side==='foe')foeToast(html.split('<small>')[0].replace(/<[^>]+>/g,''));const one=html.split('<small>')[0];if(BANNER_RX.test(one.replace(/<[^>]+>/g,'')))return;  // already a big board banner
-  const fd=$('feed-'+side);while(fd.children.length>=FEED_MAX)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';d.innerHTML=one;fd.prepend(d);
+// Jamil: the strip under the stage says what happened (moves and actions, both sides); the stage feeds show only the
+// numbers (damage, heals, gold, armour %), in the action's colour, fading after FEED_LIFE s. Board banners repeat in neither.
+function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — ').replace(/<[^>]+>/g,''));
+  const one=html.split('<small>')[0],txt=one.replace(/<[^>]+>/g,'').trim();if(BANNER_RX.test(txt))return;
+  const nm=txt.match(NUM_RX),tail=nm&&/^[\s!.)]*$/.test(txt.slice(nm.index+nm[0].length));  // a number mid-sentence stays in the action
+  const act=(tail?txt.replace(nm[0],''):txt).replace(/\s+[-—·:]?\s*$/,'').replace(/\s{2,}/g,' ').trim();
+  if(act)foeToast(act);if(!nm)return;
+  const col=(one.match(/color:\s*(#[0-9a-fA-F]{3,6})/)||[])[1];
+  const fd=$('feed-'+side);while(fd.children.length>=FEED_MAX)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';
+  d.textContent=(/steal|snatch/i.test(txt)&&!/^[+-]/.test(nm[0])?'-':'')+nm[0].trim()+(!tail&&/gold/.test(txt)&&!/gold/.test(nm[0])?' gold':'');if(col)d.style.color=col;fd.prepend(d);
   setTimeout(()=>d.classList.add('gone'),FEED_LIFE*1000);setTimeout(()=>d.remove(),FEED_LIFE*1000+600)}
-// the stage feeds (Jamil): one short line each, at most FEED_MAX, fading after FEED_LIFE s; board banners aren't repeated
-const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Second strike|Third strike|Fourth strike|Brutal blow)/;
+const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Second strike|Third strike|Fourth strike|Brutal blow|Chain x\d)/,
+  NUM_RX=/(?<![x\d])[+-]?\d+%?(?:\s*(?:gold|HP|armour))?(?!.*\d)/;
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
 function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f)})}
