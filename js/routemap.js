@@ -29,11 +29,28 @@ const RouteMap=(()=>{
     for(let i=1;i<trail.length;i++)line(PLACE[trail[i-1]],PLACE[trail[i]],R.gold[4]);
     const here=PLACE[trail[trail.length-1]];
     for(const k of opts)line(here,PLACE[k],ODD[k]?R.obsidian[3]:R.bone[3],true);
+    // 7x7 pixel icons per stop (Jamil): '#' = main colour, '+' = light, '.' = dark; drawn centred on the place
+    const ICON={Jack:['...#...','...#...','...#...','..###..','...+...','...+...','.......'],             // a knife
+      Harrow:['.......','.####..','.#++#+.','.#++#.+','.#++#+.','.####..','.......'],                          // a tankard
+      Varro:['.#.....','..#..+.','...#+..','...+#..','..+..#.','.+....#','.......'],                           // an arrow
+      Morwen:['...#...','..###..','...#...','...#...','.#####.','.#+.+#.','.#####.'],                          // the chapel
+      August:['......+','.....#.','....#..','.#.#...','..#....','.#.#...','.......'],August2:null,               // a sword
+      Oren:['...#...','..###..','...#...','...#...','#..#..#','.#.#.#.','..###..'],                            // an anchor
+      Dask:['#.#.#.#','#######','#+###+#','#######','##...##','##...##','.......'],                            // the fort
+      Isolde:['.......','.#####.','.#+++#.','.#+++#.','..#+#..','...#...','.......'],                          // a shield
+      Gang:['.......','..###..','.#...#.','.#.#.#.','.#...#.','.#####.','.......'],                            // a hood
+      Lorcan:['.......','.####..','.#.....','.###...','.#.....','.#.....','.......'],                          // (secret) a pick? kept plain
+      Aisling:['..###..','..#+#..','..#+#..','...#...','..###..','.......','.......'],                         // the glass
+      August3:['...#...','..#+#..','.#+++#.','.#+++#.','..###..','.......','.......']};                       // the black water
+    ICON.August2=ICON.August;ICON.Lorcan=['.......','..###..','..#.#..','...#...','..#....','.......','.......'];  // a question
+    const icon=(k,main,light,dark)=>{const I=ICON[k];if(!I)return false;const[X,Y]=PLACE[k];
+      for(let r=0;r<7;r++)for(let c=0;c<7;c++){const ch=I[r][c];if(ch==='.')continue;px(X-3+c,Y-3+r,ch==='+'?light:ch==='#'?main:dark)}return true};
     const mark=([X,Y],col,big)=>{px(X,Y,col);px(X-1,Y,col);px(X+1,Y,col);px(X,Y-1,col);px(X,Y+1,col);
       if(big){px(X-2,Y,col);px(X+2,Y,col);px(X,Y-2,col);px(X,Y+2,col);px(X,Y,R.bone[3])}};
-    for(const k of trail)mark(PLACE[k],R.gold[5]);
-    opts.forEach(k=>mark(PLACE[k],ODD[k]?R.obsidian[4]:R.oxblood[5],!ODD[k]));
-    mark(PLACE.August3,R.violet?R.violet[4]:R.oxblood[3]);  // the black water, always waiting
+    const ring=([X,Y],col)=>{for(let a=0;a<40;a++){const t=a/40*Math.PI*2;px(Math.round(X+Math.cos(t)*5),Math.round(Y+Math.sin(t)*5),col)}};
+    for(const k of trail)if(!icon(k,R.gold[5],R.bone[3],R.gold[3]))mark(PLACE[k],R.gold[5]);
+    opts.forEach(k=>{if(ODD[k]){mark(PLACE[k],R.obsidian[4]);return}ring(PLACE[k],R.oxblood[5]);if(!icon(k,R.oxblood[6]||R.oxblood[5],R.bone[3],R.oxblood[3]))mark(PLACE[k],R.oxblood[5],true)});
+    icon('August3',R.violet?R.violet[4]:R.oxblood[3],R.violet?R.violet[6]:R.bone[3],R.midnight[1]);  // the black water, always waiting  // the black water, always waiting
     return c}
   function show(i,opts,then){const order=Prog.order(),trail=order.slice(0,i).map(n=>FOES[n].key);
     const el=document.createElement('div');el.id='routemap';el.setAttribute('role','dialog');el.setAttribute('aria-label','Choose your road');
