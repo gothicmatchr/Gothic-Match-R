@@ -286,14 +286,15 @@ function afterTurn(){rageHeal=false;
   if(lackeyQ){lackeyQ=false;return runLackey()}
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
-    setTimeout(()=>{if(state!=='replay')return;const prev=phase;phase=r.ph;combo=1;
+    const go=()=>{if(state!=='replay')return;const prev=phase;phase=r.ph;combo=1;
       Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n];pop('<span style="color:#fff3c4">'+ord+' strike!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord+' strike!',1.6,true);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
-      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
+      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
-      phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)},mine?280:900);return}
+      phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)};
+    const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,mine?300:900)};wait();return}  // the last strike's blows land before the next banner
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<BOMB_CHANCE)return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
