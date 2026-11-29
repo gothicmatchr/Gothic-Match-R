@@ -303,6 +303,7 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
   if(phase==='enemy'){twinNow=false;phase='player';brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+    if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
@@ -310,13 +311,16 @@ function afterTurn(){rageHeal=false;
     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove(frozen))&&tries<400);state='falling'}
 }
 /* ---------- cleave gems: cracking, and each enemy's counter (Jamil: chains are the fun, counters the challenge) ----------
-   savedCleaves(): unused cleave gems on the board. crackCleaves(): after each of your turns, any older than CLEAVE_LIFE cracks.
+   savedCleaves(): unused cleave gems on the board. crackCleaves(): after each of your turns, any older than CLEAVE_LIFE shatters away and the gems above fall.
    breakCleave(g,msg): a cleave gem turns into an ordinary gem with a puff of shards. iceCleave(g): it can't be used until
    after your next turn. foe.counter picks the enemy's counter (run at the start of its turn, or inside its own attack). */
 const savedCleaves=()=>{const L=[];if(grid)for(const row of grid)for(const g of row)if(g&&g.t===SP&&!g.pop&&g.dying===undefined)L.push(g);return L};
 function breakCleave(g,quiet){g.t=1+Math.floor(Math.random()*5);g.born=undefined;g.iced=-1;g.wig=0;boardDirty=true;
   pixels(g.x+.5,g.y+.5,['#eceef2','#9aa2ae','#c9a24a'],lowFx?6:12,1.2);bump(g.x+.5,g.y+.5,.5,1.4);if(!quiet){Sfx.clunk(true);buzz(30)}}
-function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){breakCleave(g,true);n++}}
+// a fully cracked cleave shatters away (Jamil): the gems above fall into its place (afterTurn pops it, then collapse)
+let crackedNow=false;
+function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){
+    g.pop=true;crackedNow=true;pixels(g.x+.5,g.y+.5,['#eceef2','#9aa2ae','#c9a24a'],lowFx?6:12,1.2);bump(g.x+.5,g.y+.5,.5,1.4);n++}}
   if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems crack':'A cleave gem cracks')+'</span><small>Left unused too long</small>');Stat.note(n+' cleave gem(s) cracked')}}
 const iceCleave=g=>{g.iced=myTurnN+1;boardDirty=true};
 // the enemy's counter at the start of its turn: certain with 3+ cleaves saved, likelier the more you hoard
