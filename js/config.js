@@ -63,7 +63,7 @@ const FOE_CHAIN_MAX=2;
 const TURN_CAP=45;
 // 3-turn rhythm (Jamil: room to set up cleave chains). Enemy blows scale by FOE_DMG to keep the old difficulty (tuned by sim).
 // A cleave gem left unused for CLEAVE_LIFE of your turns cracks into an ordinary gem (hairline cracks on its last turn).
-const FOE_DMG=1.3,CLEAVE_LIFE=4;
+const FOE_DMG=(typeof window!=="undefined"&&window.__FD)||1.3,CLEAVE_LIFE=4;  // __FD: the balance sim tries other values
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
 const ENEMY_PAUSE=1.2;

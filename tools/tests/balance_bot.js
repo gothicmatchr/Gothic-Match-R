@@ -3,6 +3,7 @@
 //  weak    a struggling player: 60% of slides are any legal slide, perfect releases 20%, sits on full gauges half the time
 //  hoard   an odd player: never fires gauges, slings, crushes or cleaves; just slides (first match found)
 //  diamond an odd player who matches diamonds on purpose (tests self-burn)
+//  chain   a strong player who saves cleave gems and fires 3+ back to back (or before they crack)
 // Tracks per-battle stats in window.__bal.
 window.__bal={pt:0,et:0,falls:0,minHp:100,taken:0,foeHeal:0,maxHit:0,hits:[]};
 (()=>{const _hurt=hurtMe;hurtMe=function(d,label,back){const h0=hp;_hurt(d,label,back);const lost=h0-hp;if(lost>0&&!back){__bal.taken+=lost;__bal.hits.push(lost);__bal.maxHit=Math.max(__bal.maxHit,lost)}if(lost>0&&back)__bal.taken+=lost;__bal.minHp=Math.min(__bal.minHp,hp)};
@@ -18,6 +19,9 @@ window.__botAct=function(){
   if(P==='hoard'){sl.length=0;cr.length=0;sp.length=0}
   if(sl.length){const[r,c]=sl[0];fireSling({r,c,g:grid[r][c],px:0,py:cell*1.5});return 'sling'}
   if(cr.length){const[r,c]=cr[0];__bal.pt++;__bal.crush=(__bal.crush||0)+1;crushAt({r,c},Math.random()<(P==='weak'?.2:.6)?'perfect':'weak');return 'crush'}
+  if(P==='chain'){const ok=sp.filter(([r,c])=>!(grid[r][c].iced>=myTurnN)),old=ok.some(([r,c])=>myTurnN-(grid[r][c].born??myTurnN)>=CLEAVE_LIFE-1);  // build a chain of 3+, fire before they crack
+    if(ok.length&&(ok.length>=3||old||__bal.firing)){__bal.firing=ok.length>1;const[r,c]=ok[0];const perfect=Math.random()<.7,f=perfect?charge0():.5;__bal.pt++;__bal.chains=Math.max(__bal.chains||0,chainN+1);burstAt(r,c,burstSize(f),true,perfect);return 'force'}
+    __bal.firing=false;sp.length=0}
   if(sp.length&&Math.random()<.6){const[r,c]=sp[0];const perfect=Math.random()<(P==='weak'?.2:.6),f=perfect?charge0():.5;__bal.pt++;burstAt(r,c,burstSize(f),true,perfect);return 'force'}
   let best=null,bv=-1e9;const rnd=P==='weak'&&R()<.6,first=P==='hoard';const opts=[];
   for(const axis of['h','v'])for(let i=0;i<N;i++)for(let o=0;o<N;o++){const L=lineOf(types(),axis,i);if(L[o]>=SP)continue;const[lo,hi]=span(L,o,axis);
