@@ -585,3 +585,6 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 /* stage feeds (Jamil): low on the stage, away from the face and speech bubble; lines fade out on their own */
 .art2 .feed{top:auto;bottom:52px;justify-content:flex-end;max-width:48%}.art2 .feed.fl{bottom:44px}
 .feed .pop{transition:opacity .5s}.feed .pop.gone{opacity:0!important}
+/* stage feed lines float bare over the art (Jamil: no box): a hard 1-px dark outline keeps them readable, no blur */
+.art2 .feed .pop{background:none;box-shadow:none;padding:1px 2px;font-size:14px;
+  text-shadow:1px 0 0 #0a080c,-1px 0 0 #0a080c,0 1px 0 #0a080c,0 -1px 0 #0a080c,1px 1px 0 #0a080c,-1px 1px 0 #0a080c,1px -1px 0 #0a080c,-1px -1px 0 #0a080c,0 2px 0 #0a080c}
