@@ -638,7 +638,7 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
 let startPiece=0;const rageDue=()=>!foe.unbreak&&piece()>=(startPiece>=3?4:3);  // rage at one piece left; a foe who starts on his last piece (Miguel's cuera) rages when it breaks
-const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.75:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
+const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, you rise again from death.')+'</small>');return}
       const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
@@ -656,12 +656,12 @@ function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||pha
   if(r.act.cd){if(lanternCd>0){nudge(el);Sfx.clunk();return}const m=bestPlayerMove();if(!m){nudge(el);Sfx.clunk();return}
     hint={...m,life:6};lanternCd=r.act.cd;Sfx.forge();boardDirty=true}
   else{if(!relicUses[id]){nudge(el);Sfx.clunk();return}
-    if(id==='steward'){const h=Math.min(20,MAXHP-hp);hp+=h;turns+=1;renderMe();renderFoe();flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);flash($('turns'),'bump');Sfx.bucket();
-      pop('<span style="color:#e8d08a">Medicine chest</span><small>You bind '+h+' HP of wounds · the enemy waits a turn</small>')}
+    if(id==='steward'){turns+=1;renderFoe();flash($('turns'),'bump');Sfx.bucket();  // balance pass (Jamil): the turn's delay only, no heal
+      pop('<span style="color:#e8d08a">Medicine chest</span><small>You tend your wounds · the enemy waits a turn</small>')}
     else if(id==='salt'){const cells=[];for(let r2=0;r2<N;r2++)for(let c=0;c<N;c++)if(grid[r2][c]&&grid[r2][c].t===RED)cells.push([r2,c]);if(!cells.length){nudge(el);Sfx.clunk();return}
       for(const[r2,c]of cells){const ok=[1,2,3,4,5].sort(()=>Math.random()-.5).find(t=>{grid[r2][c].t=t;return!matchesIn(types(),'all').hit.size})??1;grid[r2][c].t=ok;pixels(c+.5,r2+.5,['#eceef2','#c4cad2','#ffffff'],8,.7)}
       boardDirty=true;Sfx.gold(true,2);pop('<span style="color:#c4cad2">Transmuting Salt</span><small>'+cells.length+' diamonds turn to other gems</small>')}
-    else if(id==='salts'){if(!poison&&hp>=MAXHP){nudge(el);Sfx.clunk();return}poison=0;hp=Math.min(MAXHP,hp+40);flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);Sfx.match(4);pop('<span style="color:#f08ab0">Smelling salts</span><small>Your head clears</small>')}
+    else if(id==='salts'){if(!poison&&hp>=MAXHP){nudge(el);Sfx.clunk();return}poison=0;hp=Math.min(MAXHP,hp+25);flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);Sfx.match(4);pop('<span style="color:#f08ab0">Smelling salts</span><small>Your head clears</small>')}
     else if(id==='shuffle'){const slots=[];for(let r2=0;r2<N;r2++)for(let c=0;c<N;c++)if(grid[r2][c].t<SP)slots.push([r2,c]);const pool=slots.map(([r2,c])=>grid[r2][c].t);let tries=0;
       do{pool.sort(()=>Math.random()-.5);slots.forEach(([r2,c],k)=>grid[r2][c].t=pool[k]);if(++tries>60)slots.forEach(([r2,c])=>grid[r2][c].t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);
       for(const[r2,c]of slots){grid[r2][c].jv=-1.5;pixels(c+.5,r2+.5,['#c24a44','#e07a60'],2,.5)}boardDirty=true;shake();Sfx.boom(1);pop('<span style="color:#e07a60">Powder Horn</span><small>The board is blasted up anew</small>')}
@@ -901,7 +901,7 @@ function battle(opt){summonN=0;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='Aug
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   Stat.begin(opt&&opt.retry);
-  if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.8));Stat.edge('Vitriol: armour 80%')}
+  if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.85));Stat.edge('Vitriol: armour 80%')}
   if(Prog.on('coif'))ward=1;
   if(Prog.on('flask')){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap/3}renderGauges()}
   relicUses={};for(const id of Prog.p.equipped){const a=RELICS[id].act;if(a)relicUses[id]=a.uses||0}lanternCd=0;hint=null;renderRelics();

@@ -2,7 +2,7 @@
 // the Pale Pedlar (a special trader you can unlock) and the Journal screen (story recap + relics to equip).
 //
 // Relics: permanent, kept after a defeat and across new games. The drip-feed (Jamil: manageable, never too easy too soon):
-//  - slots grow slowly: 1 at the start, a 2nd after your first win over Varro, a 3rd after your first win over Dask;
+//  - two slots; a third once Aisling is soundly beaten (relicSlots), so the finale can wear three;
 //  - each relic comes from exactly one place: a first win over an enemy, one dialogue reply, or one costly Pedlar purchase;
 //  - actives have limited uses (once per fight, or a cooldown in your turns), passives are modest;
 //  - relics persist, so every completed run (Dask beaten) makes enemies RUN_SCALE tougher (HP), up to RUN_SCALE_MAX.
@@ -10,19 +10,19 @@ const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
 // Keepsakes (Jamil: no supernatural relics): real period items a soundly beaten foe hands over (MILESTONE in story.js),
 // or won with one reply. Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
 const RELICS={
-  skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for a quarter less.',how:"Beat Grinnin' Harrow soundly.",col:'#7a5a3a',from:"Grinnin' Harrow"},
+  skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:"Beat Grinnin' Harrow soundly.",col:'#7a5a3a',from:"Grinnin' Harrow"},
   pistols:{n:'Brace of Flintlock Pistols',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly.',col:'#9aa2ae',from:'Varro'},
-  lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 4 of your turns.',how:'Beat Sister Morwen soundly.',col:'#e8d08a',act:{cd:4},from:'Sister Morwen'},
-  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 30% slower.",how:'Something Morwen might give, if asked kindly.',col:'#5e3a8a'},
-  steward:{n:"Ship's Medicine Chest",d:'Once a fight: bind 20 HP of wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
-  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour a fifth weaker.",how:'Someone below the fort needs you.',col:'#4f8a7a'},
+  lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Sister Morwen soundly.',col:'#e8d08a',act:{cd:3},from:'Sister Morwen'},
+  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Something Morwen might give, if asked kindly.',col:'#5e3a8a'},
+  steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
+  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'Someone below the fort needs you.',col:'#4f8a7a'},
   shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat Warlord Dask soundly.',col:'#c24a44',act:{uses:1},from:'Warlord Dask'},
   flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly.',col:'#b0a2c8',from:'Jack Lorcan'},
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly.',col:'#6e7684',from:'Isolde'},
-  salts:{n:'Smelling Salts',d:'Once a fight: restore 40 HP and clear poison.',how:'Beat Aisling soundly.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
+  salts:{n:'Smelling Salts',d:'Once a fight: restore 25 HP and clear poison.',how:'Beat Aisling soundly.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
   gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly.',col:'#c9a24a',from:'Miguel'},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400}};
-const relicSlots=()=>2;  // you keep every keepsake, but only two can be active at once (Jamil)
+const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
 const BOONS={
   ward:{n:'You start the next fight with a Ward raised.',good:1},
@@ -93,7 +93,7 @@ const ordinal=d=>d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13
 const journalDateFor=i=>ordinal(ROUTE_DAY[i]||i+1)+' August, 18xx';
 const journalDate=k=>{if(k==='Vane')return '31st July, 18xx';const d=TEST_FOE>=0?FOES.findIndex(f=>f.key===k)+1:ROUTE_DAY[fi]||fi+1;return d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th')+' August, 18xx'};
 // relic numbers used by game.js
-const capOf=()=>foe.cap*(Prog.on('hush')?1.3:1);
+const capOf=()=>foe.cap*(Prog.on('hush')?1.45:1);
 const PB=()=>PERFECT;
 const poisonTurns=()=>POISON_TURNS,poisonHit=()=>POISON_HIT;
 const runScale=()=>1;  // was: tougher foes per finished run while relics persisted (RUN_SCALE); off now that nothing persists
@@ -109,7 +109,7 @@ const Journal=(()=>{let el=null,tab='story';
     if(tab==='story'){const J=Prog.run.journal||[];
       b.innerHTML=J.length?J.map(e=>`<section>${e.d?`<p class="date">${e.d}</p>`:''}<h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
     else if(tab==='allies'){const A=Prog.run.allies||[];b.innerHTML=A.length?A.map(k=>`<div class="relic eq"><i style="--c:#c9a24a"></i><div><b>${ALLIES[k].n}</b><small>${ALLIES[k].d}</small></div></div>`).join(''):'<p class="empty">No keepsakes yet. Beat a foe soundly, every piece of armour off, and they may hand you something worth carrying.</p>'}
-    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. You keep every keepsake you earn; any two can be active. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
+    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. You keep every keepsake you earn; any ${relicSlots()===3?'three':'two'} can be active. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
       return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
         :`<div class="relic locked"><i></i><div><b>???</b><small>${r.how}</small></div></div>`}).join('')}}
   function open(t){ensure();if(t)tab=t;render();el.hidden=false}
