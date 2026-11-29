@@ -409,6 +409,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .stage>.hudL,.art2 .stage>.hudR{position:absolute!important;bottom:8px;z-index:4!important;display:flex;align-items:center;gap:6px;pointer-events:none}
 .art2 .stage>.hudL{left:54px}.art2 .stage>.hudR{right:10px}
 .art2 .hudR .score{gap:0;background:rgba(10,8,12,.7);box-shadow:inset 0 0 0 1px #6b4e1e;padding:3px 3px 3px 8px;pointer-events:auto}
+.ui-img.art2 .hudR .score{box-shadow:none;border:6px solid transparent;border-image:var(--frame) 6 / 6px round;image-rendering:pixelated;background-clip:padding-box;padding:0 0 0 4px}  /* the gold box wears the imported gem-cornered frame */
 .art2 .hudR .coin b{font-size:16px;text-shadow:0 2px 0 #0a080c;font-variant-numeric:tabular-nums}
 .art2 .hudR .merch{width:30px;height:30px;background-size:19px 19px,auto}
 .art2 .hudL .ward{width:24px;height:24px;background-size:18px 18px,auto}
