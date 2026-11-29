@@ -378,8 +378,10 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .armrow{position:absolute;top:34px;right:12px;margin:0;z-index:2;flex-direction:column;align-items:flex-end;gap:2px;font-size:11px}
 .art2 .armrow>span:first-child{display:none}  /* the icons say "armour" */
 .art2 .chips{font-size:11px}.art2 .chips img{width:13px;height:13px}
-.art2 #foe{position:absolute;left:0;right:0;top:22px;bottom:0;height:auto;margin:0}
-.art2 #foe .fig{height:100%;max-width:100%}
+.art2 #foe{position:absolute;left:0;right:0;top:22px;bottom:0;height:auto;margin:0;container-type:size}
+/* the figure keeps its art's own shape (200:170): it fits the stage's height or width, whichever runs out first (Jamil: on tall
+   phones height:100% with max-width:100% stretched every enemy ~24% taller) */
+.art2 #foe .fig{height:auto;width:min(100cqw,calc(100cqh*200/170));max-width:none;aspect-ratio:200/170}
 .art2 .speech{top:74px}.art2 .feed{top:76px}
 /* chalices beside the satchel: narrower chalice cells with the gem icon tucked in the corner */
 .art2 .gauges{gap:4px}
