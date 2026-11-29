@@ -47,9 +47,16 @@ const Prog=(()=>{
   function grant(id){if(!RELICS[id]||p.owned.includes(id))return false;p.owned.push(id);if(p.equipped.length<relicSlots())p.equipped.push(id);save();return true}
   function toggle(id){if(!p.owned.includes(id))return;const i=p.equipped.indexOf(id);if(i>=0)p.equipped.splice(i,1);else if(p.equipped.length<relicSlots())p.equipped.push(id);else return false;save();return true}
   function finishedRun(){p.runs=(p.runs||0)+1;save()}
-  function newRun(){p.owned=[];p.equipped=[];p.wins={};p.trader=false;run={order:FOES.map((_,i)=>i),next:[],journal:[],allies:[],revived:false};save()}  // nothing outlives a journey (Jamil): relics, wins, the Pedlar, allies
+  function newRun(){p.owned=[];p.equipped=[];p.wins={};p.trader=false;run={picks:{},next:[],journal:[],allies:[],revived:false};save()}  // nothing outlives a journey (Jamil): relics, wins, the Pedlar, allies
   function revive(){run.revived=true;save()}  // the Envoy's one cheat of death per journey
-  function order(){if(!run.order||run.order.length!==FOES.length)run.order=FOES.map((_,i)=>i);return run.order}
+  // the journey (Jamil: you don't meet everyone in one run): ROUTE slots, three of them forks chosen on the map (run.picks);
+  // an unpicked fork shows its first option until the map is answered. ?fight=N plays FOES[N-1] alone (testing).
+  function pickOf(i){const s=ROUTE[i];if(typeof s==='string')return s;const pk=run.picks&&run.picks[i];if(pk)return pk;
+    const o=s.opts.map(k=>k==='*'?(ROUTE.findIndex(x=>x.fork===1)>=0?skipped(1):null):k).filter(Boolean);return o[0]}
+  function skipped(f){const i=ROUTE.findIndex(x=>x.fork===f),s=ROUTE[i];const pk=run.picks&&run.picks[i];return pk?s.opts.find(k=>k!==pk&&k!=='*'):null}
+  function forkOpts(i){const s=ROUTE[i];if(!s||typeof s==='string')return null;return s.opts.map(k=>k==='*'?skipped(1):k).filter(Boolean)}
+  function choose(i,k){run.picks=run.picks||{};run.picks[i]=k;save()}
+  function order(){if(TEST_FOE>=0)return[TEST_FOE];return ROUTE.map((_,i)=>FOES.findIndex(f=>f.key===pickOf(i)))}
   // apply a story effect; returns the text shown to the player
   function apply(fx){const out=[];
     if(fx.gold){addMoney(fx.gold);out.push((fx.gold>0?'+':'')+fx.gold+' gold')}
@@ -67,11 +74,18 @@ const Prog=(()=>{
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
   function log(entry){run.journal.push(entry);save()}
   function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events (Jack's breastplate)
-  return{on,revive,mark,marked,grant,toggle,finishedRun,newRun,order,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
+  return{on,revive,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
+// the route: fixed stops and forks. Fork 2 offers Oren or whichever of Varro/Morwen you passed by ('*').
+// ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.
+const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask','August2',{fork:3,opts:['Lorcan','Isolde']},'Aisling','August3'];
+const ROUTE_DAY=[1,2,4,5,7,8,9,10,11,12];
+const TEST_FOE=(()=>{try{const n=+new URLSearchParams(location.search).get('fight');return n>0?n-1:-1}catch(e){return -1}})();
 const ORD=()=>Prog.order()[fi];
 // Journal dates (Jamil): the Gilt Anchor briefing on 31 July, then one fight a day, so the twelfth falls on 12 August 18xx
-const journalDate=k=>{if(k==='Vane')return '31st July, 18xx';const d=fi+1;return d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th')+' August, 18xx'};
+const ordinal=d=>d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th');
+const journalDateFor=i=>ordinal(ROUTE_DAY[i]||i+1)+' August, 18xx';
+const journalDate=k=>{if(k==='Vane')return '31st July, 18xx';const d=TEST_FOE>=0?FOES.findIndex(f=>f.key===k)+1:ROUTE_DAY[fi]||fi+1;return d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th')+' August, 18xx'};
 // relic numbers used by game.js
 const capOf=()=>foe.cap*(Prog.on('hush')?1.3:1);
 const PB=()=>PERFECT;

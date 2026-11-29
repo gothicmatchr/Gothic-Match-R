@@ -696,7 +696,7 @@ function win(){
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits and the relic
     Prog.beat(foe.key);if(sound&&m&&!Prog.p.owned.includes(m)){if(KEEP_LINE[foe.key])extra.push({s:'npc',t:KEEP_LINE[foe.key]});extra.push({fx:{relic:m}})}
-    if(fi===FOES.length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
+    if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
       Stat.act('sys','after-battle scene');Music.setTrack(MUS_VIGIL);Story.play([...S.lines,...extra],foe.name,()=>win(),{key:foe.key,h:S.h,t:S.t});return}
@@ -726,7 +726,7 @@ $('over').addEventListener('click',e=>{
   if(act==='spare'||act==='kill'){
     $('foe').classList.add(act==='spare'?'spared':'killed');
     overlay(`<h3>${act==='spare'?'Spared':'Slain'}</h3><p>${act==='spare'?foe.spare:foe.kill}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
-  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%FOES.length;if(fi===0)freshRun();battle()}
+  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();const fo=Prog.forkOpts(fi);if(fo&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
   else if(act==='buyrelic'){const R=RELICS[a.dataset.k];if(money<R.price){nudge(a);Sfx.clunk();return}addMoney(-R.price);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);
@@ -1493,6 +1493,6 @@ if(QS.has('test')){const b=document.createElement('button');b.id='testKill';b.ty
 if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
   Prog.p.equipped=Object.keys(RELICS).filter(id=>RELICS[id].act).slice(0,3)}
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
-if(QS.get('fight'))fi=Math.max(0,Math.min(FOES.length-1,(+QS.get('fight')||1)-1));
+if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
 if(fi===0&&!/noprelude/.test(location.search)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen

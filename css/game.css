@@ -547,7 +547,7 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
   box-shadow:inset 0 0 26px rgba(110,74,48,.55),inset 0 0 0 2px #6b4e1e,0 0 0 2px #0a080c;transform:translateY(10px);transition:transform .35s}
 #jpage.on .leaf{transform:none}
 #jpage .jtop{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.16em;font-variant:small-caps;color:#6e1a22;border-bottom:1px solid rgba(74,48,32,.45);padding-bottom:6px}
-#jpage .jd{font-style:italic;text-transform:none;letter-spacing:.04em;font-size:14px;color:#4a3020}
+#jpage .jd{font-variant:normal;font-style:italic;text-transform:none;letter-spacing:.04em;font-size:14px;color:#4a3020}
 #jpage h3{margin:12px 0 8px;font:400 22px/1.2 Marcellus,serif;color:#3a1a10}
 #jpage .jt{margin:0;font-size:17px;line-height:1.5;font-style:italic}
 #jpage .jt::first-letter{font-size:2.9em;line-height:.85;color:#6e1a22;font-style:normal;float:left;margin:.06em .1em 0 0}
@@ -563,3 +563,19 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 #rise.on{opacity:1}
 #rise p{margin:0;text-align:center;font:400 clamp(24px,8vw,44px)/1.3 Marcellus,serif;letter-spacing:.18em;color:#f4ecdc;opacity:0;transition:opacity 2.4s .6s}
 #rise.on p{opacity:1}
+
+/* the road map at a fork (RouteMap, routemap.js): parchment leaf over the dark, a pixel map, one button per road */
+#routemap{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,8,12,.86);opacity:0;transition:opacity .35s}
+#routemap.on{opacity:1}
+#routemap .leaf{width:100%;max-width:420px;max-height:100%;overflow:auto;box-sizing:border-box;padding:16px 18px;color:#2a1608;
+  background:var(--parch,linear-gradient(#f4ead0,#e6d5ab)) 0 0/179.2px 179.2px;background-color:#e6d5ab;box-shadow:inset 0 0 26px rgba(110,74,48,.55),inset 0 0 0 2px #6b4e1e,0 0 0 2px #0a080c}
+#routemap .jtop{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.16em;font-variant:small-caps;color:#6e1a22;border-bottom:1px solid rgba(74,48,32,.45);padding-bottom:6px}
+#routemap .jd{font-variant:normal;font-style:italic;letter-spacing:.04em;font-size:14px;color:#4a3020}
+#routemap .mapbox{display:flex;justify-content:center;margin:12px 0 8px}
+#routemap canvas{image-rendering:pixelated;box-shadow:0 0 0 2px #6b4e1e,0 0 0 4px #0a080c}
+#routemap .hint{margin:0 0 10px;text-align:center;font-style:italic;font-size:15px}
+#routemap .roads{display:flex;flex-direction:column;gap:10px}
+#routemap .road{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:0;border-radius:6px;cursor:pointer;
+  font:inherit;color:#2a1608;background:rgba(244,236,220,.65);box-shadow:inset 0 0 0 2px #6b4e1e}
+#routemap .road b{font:400 17px Marcellus,serif;color:#6e1a22}#routemap .road small{font-size:14px;line-height:1.35;font-style:italic}
+#routemap .road:active{background:rgba(201,162,74,.45)}
