@@ -513,7 +513,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Morwen hint; **Scarcity and scaling** (Jamil): no buying mid-fight (merchant between fights only, prices 1.5x); no items from dialogue
   before Oren; Poor Jack gives only gold and information (no keepsake, no next-fight edges); keepsakes scale from weakest
   (Harrow) to strongest (Aisling): jerkin burns x0.75, pistols +2, lantern every 4, chest 20 HP, horn, flask 1/3, coif, salts 40 HP.
-  The satchel holds 2 items, one of each kind (a duplicate reward is sold for half its price).
+  The satchel holds 2 items, one of each kind (a duplicate reward is sold for half its price). You keep every keepsake,
+  but only 2 can be active at once (`relicSlots`; swap them in Journal > Keepsakes).
   **Nobody joins; relics became keepsakes** (Jamil): every soundly beaten foe hands over a real period item (`MILESTONE` +
   `KEEP_LINE` in story.js, still `RELICS` in code, equipped in slots, Journal > Keepsakes): Jack glove (+12 gold per break), Harrow
   leather jerkin (diamond burns halved), Varro flintlock pistols (Goblet +3 diamonds), Morwen dark lantern (best move), Oren ship's

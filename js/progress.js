@@ -21,7 +21,7 @@ const RELICS={
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly.',col:'#6e7684',from:'Isolde'},
   salts:{n:'Smelling Salts',d:'Once a fight: restore 40 HP and clear poison.',how:'Beat Aisling soundly.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400}};
-const relicSlots=()=>1+(Prog.p.wins.Varro?1:0)+(Prog.p.wins.Dask?1:0);
+const relicSlots=()=>2;  // you keep every keepsake, but only two can be active at once (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
 const BOONS={
   ward:{n:'You start the next fight with a Ward raised.',good:1},
@@ -89,7 +89,7 @@ const Journal=(()=>{let el=null,tab='story';
     if(tab==='story'){const J=Prog.run.journal||[];
       b.innerHTML=J.length?J.map(e=>`<section>${e.d?`<p class="date">${e.d}</p>`:''}<h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
     else if(tab==='allies'){const A=Prog.run.allies||[];b.innerHTML=A.length?A.map(k=>`<div class="relic eq"><i style="--c:#c9a24a"></i><div><b>${ALLIES[k].n}</b><small>${ALLIES[k].d}</small></div></div>`).join(''):'<p class="empty">No keepsakes yet. Beat a foe soundly, every piece of armour off, and they may hand you something worth carrying.</p>'}
-    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. More slots open as you overcome stronger foes. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
+    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. You keep every keepsake you earn; any two can be active. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
       return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
         :`<div class="relic locked"><i></i><div><b>???</b><small>${r.how}</small></div></div>`}).join('')}}
   function open(t){ensure();if(t)tab=t;render();el.hidden=false}
