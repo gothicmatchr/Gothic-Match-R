@@ -135,12 +135,21 @@ function layers(e){
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
         {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1},
         ...(e.faceless?[{d:'M83 66Q82 32 100 30Q118 32 117 66Q108 78 100 80Q92 78 83 66Z',f:'#0e0a12'},{d:'M90 50h5M105 50h5',s:'#4a4e58',w:1}]:[])]}  // the grey men: the hood hides the face, two dull glints
+    if(e.noBuckle&&arm[2])arm[2]=arm[2].filter(it=>!/^M9(5 148h10|7\.5 150h5)/.test(it.d));  // Dask (Jamil): a plain midriff, no buckle
+    if(e.tabard){  // August (Jamil): clean plate, no rivets or buckles, and a light tabard hung over the breastplate (falls with it)
+      arm[3]=arm[3].filter(it=>!/^M(70|127) (108|128)h3/.test(it.d)&&!/^M76 108Q80/.test(it.d));
+      arm[2]=arm[2].filter(it=>!(it.f===K&&/a1\.5 1\.5/.test(it.d))&&!/^M95 148h10/.test(it.d)&&!/^M97\.5 150h5/.test(it.d));
+      const T0=e.tabard,TD=mix(T0,'#000000',.3),TL=mix(T0,'#ffffff',.35);
+      arm[3].push({d:'M80 99Q100 104 120 99L122 170L78 170Z',f:T0},{d:'M104 103Q114 102 120 99L122 170L106 170Z',f:TD},
+        {d:'M80 99Q100 104 120 99',s:Tr,w:1.4},{d:'M80 101L78 170M120 101L122 170',s:Tr,w:1.2},
+        {d:'M88 112Q90 140 87 168M112 114Q110 140 113 168',s:TD,w:1},{d:'M84 104Q86 130 84 160',s:TL,w:1.2})}
     if(e.mail){let R='';for(let y=14,r=0;y<172;y+=3.6,r++)for(let x=24+(r&1)*2;x<178;x+=4)R+=`M${x} ${y}q2 2.6 4 0`;  // chain mail: rows of interlocked rings over every plate
       const mc=mix(A,'#000000',.55);arm.forEach((p,i)=>{if(p&&(!Array.isArray(e.mail)||e.mail.includes(i)))arm[i]=p.flatMap(it=>it.f===A||it.f===Ad?[it,{d:R,s:mc,w:1.1,clip:it.d,m:it.m}]:[it])})}
     if(!e.patch)return arm;const P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
     const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
     const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
     arm[0].push(...patch(38,103,13,11,P2),...patch(146,101,12,12,P3),sew(34,120,60,126));
+    {const sc=(it,cx,cy,k)=>({...it,m:[k,0,0,k,(1-k)*cx,(1-k)*cy]});arm[0]=arm[0].map((it,i)=>(i<9||(i>=18&&i<23)||i===28)?sc(it,46,110,1.32):sc(it,154,110,1.32))}  // Jack: big, sagging leather pauldrons over the whole shoulderconst P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
     arm[1]=[{d:'M77 60Q74 20 100 17Q126 20 123 60L116 62Q117 33 100 31Q83 33 84 62Z',f:A},{d:'M104 18Q125 22 123 60L116 62Q117 36 104 31Z',f:Ad},
       {d:'M84 62Q83 33 100 31Q117 33 116 62',s:K,w:2},{d:'M82 40Q84 26 96 21',s:Al,w:2},...patch(86,22,10,9,P1),...patch(108,36,8,12,P3),sew(100,17,100,31),sew(80,50,84,62)];  // a patched leather hood
     arm[2].push(...patch(72,139,16,12,P3),...patch(110,148,15,11,P2));
@@ -159,6 +168,15 @@ function layers(e){
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
   if(e.noCape)base.splice(capeAt,base.length-capeAt);  // no cloak at all (Harrow: a street boss in his shirtsleeves)
   else if(e.patch||e.petite||e.robe||e.noCollar||e.seaCollar)base.splice(capeAt+5,6);
+  if(e.patch&&!e.noCape){  // Jack (Jamil): a patchwork beggar's cloak, torn: ragged edges, rips, mismatched sewn patches
+    const CO='M38 100Q100 92 162 100L166 112L170 110L173 124L178 122L180 138L185 136L186 152L190 150L190 170L10 170L10 150L14 152L15 136L20 138L22 122L27 124L30 110L34 112Z';
+    base[capeAt]={d:CO,f:cp};const q1=mix(cp,'#6a4a2a',.45),q2=mix(cp,'#3a4a2a',.5),q3=mix(cp,'#5a2a2a',.4),th=mix(Tr,'#f0e0c0',.4),rip='#0c0a10';
+    const pt=(pts,f)=>{const d='M'+pts.map(p=>p.join(' ')).join('L')+'Z';let s='';for(let i=0;i<pts.length;i++){const[a,b]=pts[i],[c,g]=pts[(i+1)%pts.length],n=Math.max(2,Math.round(Math.hypot(c-a,g-b)/3));for(let k=0;k<n;k+=2)s+=`M${a+(c-a)*k/n} ${b+(g-b)*k/n}L${a+(c-a)*(k+1)/n} ${b+(g-b)*(k+1)/n}`}
+      return[{d,f,clip:CO},{d:s,s:th,w:.7,clip:CO}]};
+    base.splice(capeAt+5,0,...pt([[18,128],[34,126],[35,146],[16,148]],q1),...pt([[22,152],[40,150],[42,170],[20,170]],q2),...pt([[160,118],[176,120],[178,138],[161,136]],q3),
+      ...pt([[164,146],[184,144],[186,164],[166,166]],q1),...pt([[40,104],[56,102],[55,114],[41,116]],q2),
+      {d:'M26 158L30 146L33 160L31 170L28 170Z',f:rip},{d:'M170 152L173 141L176 154L174 162Z',f:rip},{d:'M44 130L47 122L49 133Z',f:rip},  // rips
+      {d:'M28 146L30 140M32 146L35 141M171 141L169 136M174 142L177 137',s:cpD,w:.9})}  // frayed threads at the rips
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
@@ -209,12 +227,16 @@ function layers(e){
     {d:'M73 107Q84 103 94 107',s:skL,w:2},{d:'M80 120Q86 124 92 122',s:skL,w:1.2},{d:'M118 126Q122 140 120 156',s:skD,w:1});
   if(e.wraps&&!e.top){  // Poor Jack (Jamil): grubby linen bandages wound round his chest under the armour, so he is never bare
     const BL='#d8ccb4',BM='#a89880',BD='#6a5e4e';
-    for(const[y,t]of[[106,-2],[116,3],[127,-1],[137,2],[147,-2]]){
-      base.push({d:`M67 ${y+t}L133 ${y-t}L133 ${y-t+7}L67 ${y+t+7}Z`,f:BL},{d:`M104 ${y+(t*-.1)}L133 ${y-t}L133 ${y-t+7}L104 ${y+7}Z`,f:BM},
-        {d:`M67 ${y+t+7}L133 ${y-t+7}`,s:BD,w:.9},{d:`M80 ${y+t*.6+2}L92 ${y+t*.3+3}`,s:'#f4ecdc',w:.8})}
-    base.push({d:'M78 104L126 152L120 156L72 108Z',f:BL},{d:'M100 126L126 152L120 156L96 130Z',f:BM},{d:'M72 108L120 156',s:BD,w:.9},  // a strap across the chest
+    const TO='M59 99Q100 91 141 99L136 171L64 171Z';  // the bandages wrap the whole torso, edge to edge (Jamil: no bare skin at the sides)
+    for(const[y,t]of[[99,-2],[108,2],[117,-1],[126,3],[135,-2],[144,1],[152,-1]]){
+      base.push({d:`M56 ${y+t}L144 ${y-t}L144 ${y-t+9.5}L56 ${y+t+9.5}Z`,f:BL,clip:TO},{d:`M114 ${y-t*.3}L144 ${y-t}L144 ${y-t+9.5}L114 ${y-t*.3+9.5}Z`,f:BM,clip:TO},
+        {d:`M120 ${y-t*.4}Q132 ${y-t+3} 144 ${y-t}L144 ${y-t+9.5}Q132 ${y-t+11} 120 ${y-t*.4+9.5}Z`,f:'rgba(40,20,30,.18)',clip:TO},
+        {d:`M56 ${y+t+9.5}L144 ${y-t+9.5}`,s:BD,w:.9,clip:TO},{d:`M74 ${y+t*.7+2.5}L90 ${y+t*.4+3}`,s:'#f4ecdc',w:.8,clip:TO})}
+    for(const[cx,s]of[[50,1],[150,-1]])for(const[dy,r]of[[-5,0],[1,1],[7,2]])  // the shoulders are wound too
+      base.push({d:E(cx,112+dy,13-r*1.2,3.6),f:r===2?BM:BL,clip:E(cx,112,12.5,11.5)},{d:`M${cx-12} ${112+dy+3}Q${cx} ${112+dy+5} ${cx+12} ${112+dy+3}`,s:BD,w:.8,clip:E(cx,112,12.5,11.5)});
+    base.push({d:'M74 100L132 158L125 162L67 104Z',f:BL,clip:TO},{d:'M100 126L132 158L125 162L96 130Z',f:BM,clip:TO},{d:'M67 104L125 162',s:BD,w:.9,clip:TO},  // a strap across the chest
       {d:'M128 150L136 156L133 160Z',f:BM},{d:'M66 122L60 127L65 129Z',f:BL})}  // loose ends
-  if(!PET)base.push({d:Rc(65,158,70,12),f:e.cloth},{d:Rc(65,158,70,3),f:'rgba(0,0,0,.3)'},{d:Rc(95,157,10,9),f:Tr},{d:Rc(97,159,6,4),f:e.cloth},{d:Rc(96,157.5,8,1),f:'rgba(255,255,255,.4)'});
+  if(!PET)base.push({d:Rc(65,158,70,12),f:e.cloth},{d:Rc(65,158,70,3),f:'rgba(0,0,0,.3)'},...(e.noBuckle?[]:[{d:Rc(95,157,10,9),f:Tr},{d:Rc(97,159,6,4),f:e.cloth},{d:Rc(96,157.5,8,1),f:'rgba(255,255,255,.4)'}]));
   if(e.seaCollar){const C0=e.cape,CD=mix(C0,'#000000',.45),CL=mix(C0,'#8fa6c8',.3),Ln=e.lining;  // Oren (Jamil): a sea captain's greatcoat collar, broad and turned down
     base.push({d:'M66 96Q80 84 96 90L92 106Q78 102 64 102Z',f:C0},{d:'M134 96Q120 84 104 90L108 106Q122 102 136 102Z',f:CD},
       {d:'M66 96Q80 84 96 90',s:CL,w:1.4},{d:'M64 102Q78 102 92 106',s:Ln,w:1.6},{d:'M136 102Q122 102 108 106',s:Ln,w:1.6},

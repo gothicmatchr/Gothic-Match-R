@@ -327,8 +327,7 @@ FACES.August={o:[74,29],
     const bd=i=>C_('leather',i);                                                                  // a short, full brown beard, trimmed
     for(let y=29;y<=47;y++)for(let x=2;x<=29;x++){const jaw=x<8||x>23||y>36;if(!jaw&&!(y>=32&&y<=33&&x>=10&&x<=21))continue;if(y>=34&&y<=36&&x>=11&&x<=20)continue;
       S(x,y,(x*5+y*3)%7===0?bd(3):(x+y)%3===0?bd(1):bd(2))}
-    for(let x=10;x<=21;x++)S(x,32,x===10||x===21?bd(1):bd(2));                                       // moustache
-    for(let x=6;x<=25;x++){const y=5+((x*7)%3);for(let yy=3;yy<=y;yy++)P(x,yy,(x+yy)%3?bd(2):bd(3))}},  // brown hair under the hood
+    for(let x=10;x<=21;x++)S(x,32,x===10||x===21?bd(1):bd(2));},  // moustache (the brown hair band across his forehead is gone, Jamil)
   fn(P){const k=i=>C_('skin',i),h=i=>C_('oxblood',i),g=C_('silver',4);
     for(const s of[1,-1]){const X=x=>s>0?x:31-x;
       [[6,16],[7,15],[8,15],[9,15],[10,15],[11,15],[12,16]].forEach(([x,y])=>P(X(x),y,h(1)));      // level, dark auburn brows
@@ -345,6 +344,9 @@ FACES.August={o:[74,29],
       [[6,16],[7,16],[8,16],[9,16],[10,17],[11,17],[12,17]].forEach(([x,y])=>P(X(x),y,h(1)));
       for(let x=7;x<=12;x++)P(X(x),19,k(1));P(X(8),20,t(4));P(X(9),20,t(3));P(X(10),20,t(4));P(X(11),20,t(2))}  // eyes lit teal
     for(let x=12;x<=18;x++)P(x,34,k(1));P(19,33,k(1));P(20,32,k(1));for(let x=13;x<=18;x++)P(x,35,k(3))}};
+FACES.Varro.wrap=()=>({y0:22,y1:31,y2:46,c:[C_('obsidian',0),C_('leather',1),C_('leather',2)]});
+FACES.Oren.wrap=()=>({y0:22,y1:28,y2:54,c:[C_('obsidian',0),C_('obsidian',1),C_('obsidian',2)]});
+FACES.August.wrap=()=>({y0:24,y1:32,y2:46,c:[C_('leather',0),C_('leather',1),C_('leather',2)]});
 FACES.August2=FACES.August;FACES.August3=FACES.August;
 // August risen (Jamil: biblical angel vibes, still a man): three pairs of pale feathered wings fanned behind him, a few
 // watching eyes set in the upper feathers, and a gold halo ring set with eyes above his head. Drawn behind the body.
@@ -364,7 +366,7 @@ function angelArt(){if(angelC)return angelC;const W='#f4ecdc',Wd='#d8ccb4',Wl='#
 // Dask: a clever, handsome warlord. Warm olive-brown skin (one step darker on the skin ramp), high cheekbones, an
 // aquiline nose, kohl-lined dark eyes, a neat black boxed beard and moustache. fn: one brow raised, a knowing smile;
 // ff: brows down, a sneer; fa: cold, eyes narrowed, mouth a thin line.
-FACES.Dask={o:[74,29],
+FACES.Dask={o:[74,29],wrap:()=>({y0:22,y1:30,y2:47,c:[C_('obsidian',0),C_('obsidian',1),C_('obsidian',2)]}),
   base(P,S){const k=i=>C_('skin',i),ob=i=>C_('obsidian',i);
     for(let x=6;x<=13;x++)P(x,18,k(2));for(let x=18;x<=25;x++)P(x,18,k(1));                      // deep-set eyes
     for(const[x,y]of[[4,22],[5,22],[5,23],[6,23],[5,24]])P(x,y,k(4));for(let y=24;y<=29;y++){P(25,y,k(1));P(26,y,k(1))}  // high cheekbones
@@ -451,7 +453,7 @@ FACES.Dask={o:[74,29],
 // Grinnin' Harrow: Brackmoor's street boss. Bald, a heavy brow, small hard eyes, a flattened nose, coarse dark stubble, and
 // a pale scar from the corner of his mouth to his ear (a knife from behind, another gang). fn: a contemptuous sneer;
 // ff: a snarl, teeth bared; fa: a wide nasty grin.
-FACES.Harrow={o:[74,29],
+FACES.Harrow={o:[74,29],wrap:()=>({y0:26,y1:60,y2:46,wd:9,c:[C_('skin',1),C_('skin',2),C_('skin',1)]}),
   base(P,S){const k=i=>C_('skin',i),st=i=>C_('obsidian',i);
     for(let x=5;x<=26;x++)P(x,17,k(2));for(let x=6;x<=13;x++)P(x,18,k(3));for(let x=18;x<=25;x++)P(x,18,k(2));   // a heavy brow
     for(let y=21;y<=27;y++){P(15,y,k(4));P(16,y,k(4))}P(14,26,k(3));P(17,26,k(2));for(let x=13;x<=18;x++)P(x,28,k(2));P(12,27,k(1));P(19,27,k(1));  // a broad, flattened nose
@@ -499,11 +501,20 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
+// beards wrap round the jaw (Jamil): on each row from y0 (sideburn) down, paint the face's own skin from both edges inward,
+// tapering from 2 px at y0 to the full width at y1, stopping at the first non-skin pixel (the beard already painted)
+function wrapBeard(c,o,w){const x=c.getContext('2d'),id=x.getImageData(0,0,c.width,c.height),d=id.data;
+  const sk=(X,Y)=>{const i=(Y*c.width+X)*4;return d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2])};
+  const put=(X,Y,h)=>{const i=(Y*c.width+X)*4,v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255};
+  for(let y=w.y0;y<=w.y2;y++){const Y=o[1]+y,lim=y>=w.y1?99:Math.round(2+(y-w.y0)/(w.y1-w.y0)*(w.wd||5));
+    for(const s of[1,-1]){let X=s>0?o[0]-8:o[0]+40,n=0;while(X>=0&&X<c.width&&!sk(X,Y)&&n<12){X+=s;n++}
+      for(let k=0;k<lim&&X>=0&&X<c.width&&sk(X,Y);k++,X+=s){if(w.dot&&(X*3+Y*2)%w.dot&&k>0)continue;put(X,Y,k===0?w.c[0]:(s>0&&(X+Y)%3===0?w.c[2]||w.c[1]:w.c[1]))}}}
+  x.putImageData(id,0,0)}
 const ART_ON=!/[?&]classic/.test(location.search);  // the imported (Gemini) art is the default; ?classic shows the code-drawn look
 const artOf=k=>ART_ON&&typeof ART_IMPORTED!=='undefined'&&ART_IMPORTED[(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k];
 const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
 {const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.face||foe.key];
-  if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
+  if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);if(F.wrap)wrapBeard(b,o,F.wrap());for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
   // imported faces (Jamil's Gemini test, ?faces=img): img/faces/<key>.png, three 48x56 panels (calm, hurt, threat) painted over
   // the head at base-canvas (66,14) on the fn/ff/fa canvases (tools/art/import_face.py); hair, helm and collar stay the game's
   const AM=foe&&artOf(foe.key);
