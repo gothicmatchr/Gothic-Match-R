@@ -42,6 +42,14 @@ Next task: character redesigns with Jamil: he gives creative changes, Claude reb
 exports refs (`node tools/art/export_refs.js <Key>` + `python3 tools/art/make_sheet.py <key>`) and writes a Gemini prompt; Jamil relays.
 Recent (Nov 2026): Miguel secret island fight (after Dask, 960 gold), keepsake rebalance (3rd slot after soundly beating Aisling),
 gold scarcer (steal 3/coin, cleave gold 3-5), chalice heal 6%. Known art issues: salmon fringe on August3 body.
+GPT art (late Nov 2026, Jamil relays prompts to GPT; Claude imports): Vane bust + counting room (opening scene, tools/art/import_vane.py,
+img/bodies/Vane_scene.png, img/bg/vane.png), title key art with painted lettering (import_title.py; HTML h1 hidden), Raphon sprites
+(import_raphon.py, img/envoy.png). Story: the Envoy is **Raphon**, August's full name **Augustine**, both only in the finale
+(STORY.declare); angels have no gender (pronoun rules in docs/NOTES.md Story). Killing blow reworked (killBlow/drawKO in game.js:
+music hush, dark stage, gold stroke, synth bell, board ripple, slack arm + stagger, feathers).
+Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road), August3 face retry,
+check August2's threat/attack swings keep the eldritch blade on stage (rest pose fixed). To playtest: Varro + Andressa, Lorcan's
+rubble, August2's mocking heal, the three strike styles, the new killing blow (bell, music cut) and the finale reveal sprite.
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
