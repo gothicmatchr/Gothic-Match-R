@@ -1,0 +1,11 @@
+"""Import GPT's title key art (art/raw/title_gpt.png, 9:16, title lettering painted in) into img/title.png:
+360x640 art pixels (js/title.js draws it at a whole-number scale), box-averaged and snapped to the palette.
+Usage: python3 tools/art/import_title.py ramps.json
+"""
+import sys, json
+import numpy as np
+from PIL import Image
+ramps = json.load(open(sys.argv[1]))
+P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in ramps[k]], float)
+a = np.asarray(Image.open('art/raw/title_gpt.png').convert('RGB').resize((360, 640), Image.BOX), float)
+Image.fromarray(P[((a[:, :, None] - P[None, None]) ** 2).sum(-1).argmin(-1)].astype(np.uint8)).save('img/title.png'); print('title 360 640')

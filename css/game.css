@@ -536,6 +536,8 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 #title canvas{position:absolute;inset:0;width:100%;height:100%}
 #title .tbox{position:absolute;inset:9vh 0 7vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
 #title .tbox #beginBtn{margin-top:auto}
+#title .tbox>.orn,#title .tbox>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}  /* the key art carries the title lettering (GPT, Nov 2026) */
+#title .tbox>.sub{margin-top:18vh}
 #title h1{margin:0;white-space:nowrap;font:400 clamp(28px,9.5vw,56px)/1.05 Marcellus,serif;letter-spacing:.06em;color:#e8d08a;background:linear-gradient(#fff2c4 10%,#e8d08a 45%,#a07a32 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   -webkit-text-stroke:1px #2a1c0a;paint-order:stroke fill}
 #title .orn{display:flex;align-items:center;gap:8px;margin:6px 0}#title .orn i{width:70px;height:2px;background:linear-gradient(90deg,transparent,#c9a24a)}#title .orn i:last-child{transform:scaleX(-1)}
