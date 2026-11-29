@@ -29,7 +29,9 @@ const Music=(()=>{
   const VOL=.42,FADE=2.5;
   let cur=calm,mixT=0,fading=null,raging=false;  // mixT: 0 = calm, 1 = rage
   const on=()=>Vol.bgm>0&&audioUnlocked&&!document.hidden;
-  function apply(){const v=VOL*Vol.bgm;calm.volume=v*(1-mixT);rageEl.volume=v*mixT}
+  let duck=1,duckT=null;  // the killing blow cuts the music, then it comes back (hush)
+  function hush(hold,back){clearInterval(duckT);duck=0;apply();const t0=performance.now()+hold*1000;duckT=setInterval(()=>{const k=(performance.now()-t0)/(back*1000);if(k<0)return;duck=Math.min(1,k);apply();if(k>=1){clearInterval(duckT);duckT=null}},60)}
+  function apply(){const v=VOL*Vol.bgm*duck;calm.volume=v*(1-mixT);rageEl.volume=v*mixT}
   function play(){if(!on()){if(Vol.bgm<=0)stop();return}
     for(const a of (mixT>0&&mixT<1)?[calm,rageEl]:[cur]){const p=a.play();if(p&&p.catch)p.catch(()=>{})}apply()}
   function stop(){calm.pause();rageEl.pause()}
@@ -51,7 +53,7 @@ const Music=(()=>{
   const NAMES=['Requiem',"Varro's theme","Morwen's theme",'Garrison Bell (Oren)',"Warlord's Pyre (Dask)","Vesper's Prowl","Andressa's Quarrel",'Two Faces (Jack)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Harrow)',"The General's Oath (August)",'Oath Unbroken (August, finale)',
     'Vigil (prelude)',"The Pedlar's Lantern",'Candles Gutter (victory)','Ashen Requiem (defeat)'];
   function next(){setTrack((ti+1)%TRACKS.length,true);document.dispatchEvent(new Event('trackchange'))}
-  return{play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
+  return{hush,play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
 })();
 
 const Sfx=(()=>{
@@ -72,6 +74,9 @@ const Sfx=(()=>{
     s.connect(g);g.connect(master);voices++;s.onended=()=>{voices--;g.disconnect()};s.start()}
   const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12);
   return{init,setVol,play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
+    bell(){if(Vol.sfx<=0||!ctx||document.hidden)return;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,f0=73.4;  // the killing blow's toll (synth: a church bell, low D)
+      [[.5,.5,7],[1,.9,5.5],[1.19,.35,4],[1.5,.3,3.5],[2,.45,3],[2.74,.18,2],[3,.15,1.8],[4.07,.08,1.2]].forEach(([r,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();
+        o.frequency.value=f0*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)})},
     match:i=>play('match',st(i),1,0),  // struck crystal (recorded foley): each gem in a chain one step up D harmonic minor, up to an octave
     pop:(t,low)=>play('pop',(low?.5:1)*Math.pow(2,[0,3,7,0,7,3][t%6]/12),.9,22),  // a glass tick on a D minor chord tone per gem kind
     forge:()=>play('forge'),

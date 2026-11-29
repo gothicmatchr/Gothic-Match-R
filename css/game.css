@@ -61,6 +61,8 @@ main.hurt{animation:hurt .4s}
 @keyframes flinch{0%{transform:none}12%{transform:translateX(12px) scale(.93) skewX(-5deg)}24%{transform:translateX(6px) scale(.95)}36%{transform:translateX(10px) scale(.94)}48%{transform:translateX(7px) scale(.95)}100%{transform:none}}
 #foe.hit .fig{animation:hit .35s}
 @keyframes hit{0%{filter:brightness(2.2)}30%{transform:translateX(8px)}60%{transform:translateX(-6px)}100%{filter:none;transform:none}}
+#bg{transition:opacity .5s}.stage.ko #bg{opacity:.12;transition:opacity .12s}main>.arena{transition:opacity .5s}body:has(.stage.ko) main>.arena{opacity:.35;transition:opacity .12s}
+#foe.stagger .fig{transform:translateY(10px)}
 #foe.down .fig{filter:grayscale(.6) brightness(.8);transform:translateY(8px) rotate(-4deg)}
 #foe.killed .fig{opacity:0;transform:translateY(40px) scale(.8)}
 #foe.spared .fig{opacity:0;transform:translateX(140%)}

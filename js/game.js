@@ -50,7 +50,7 @@ function buildFoe(e){
   {const c=raster(L.arm[0],true);c.dataset.p=0;add(c,'arm');armC[0]=c}
   if(L.back&&L.back[1]){const c=raster(L.back[1],true);c.dataset.p=1;add(c,'armback')}  // V2 Morwen: her cloth collar goes with the helm
   Scars.attach(baseC,armC,rig);
-  const f=$('foe');f.innerHTML='';f.appendChild(fig);
+  const f=$('foe');f.innerHTML='';f.classList.remove('stagger');f.appendChild(fig);
   const bg=$('bg');bgStatic=backdrop(e);bg.width=BW;bg.height=BH;drawBackdrop(0);
 }
 const TH=[.75,.5,.25],PIECES_STD=['Shoulders','Helmet','Lower chest','Upper chest'];
@@ -770,7 +770,25 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
   Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro';if(pre)preludePage()},  // retype the prelude page: it ran unseen behind the scene
    {key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
 // the killing blow: time slows, sparks fly off the foe, a heavy boom
-function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(3)}
+// the killing blow (Jamil): the music cuts and the stage goes dark but for the foe; one white-gold stroke across them; a bell
+// tolls; the board ripples; then the weapon arm goes slack with a clang and the foe staggers; a few white feathers drift
+// down while they speak (the one tell of what the Envoy is). Real-time timers: the hit-stop slows the game clock.
+let ko=null;
+function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(2);
+  try{Music.hush(1.4,2)}catch(e){}$('stage').classList.add('ko');bump(N/2,N/2,2.4,8);
+  const r=$('foe').getBoundingClientRect(),now=performance.now(),rises=foe.revive&&!augRisen;
+  ko={t0:now,x:r.left+r.width*.5,y:r.top+r.height*.55,L:Math.min(innerWidth,r.width)*.75,feathers:[]};
+  setTimeout(()=>Sfx.bell(),350);
+  setTimeout(()=>{$('stage').classList.remove('ko');if(rises||!ko)return;try{Pose.setRest({})}catch(e){}$('foe').classList.add('stagger');Sfx.play('clunk',.7,1)},1200);
+  for(let i=0;i<3;i++)setTimeout(()=>{if(!ko)return;const s=$('stage').getBoundingClientRect();ko.feathers.push({t0:performance.now(),x:s.left+s.width*(.25+Math.random()*.5),y:s.top+s.height*.22,ph:Math.random()*6})},1300+i*700);
+  setTimeout(()=>{ko=null},7500)}
+function drawKO(c){if(!ko)return;const t=(performance.now()-ko.t0)/1000,P=Math.max(2,Math.round(cell/14));
+  if(t<1.6){const w=t<.12?t/.12:1,a=t<.9?1:Math.max(0,1-(t-.9)/.7),L=ko.L*(.3+.7*Math.min(1,t/.12)),ang=-.62,ux=Math.cos(ang),uy=Math.sin(ang);
+    c.save();c.globalAlpha=a;for(let s=-L/2;s<L/2;s+=P){const k=1-Math.abs(s)/(L/2),hw=Math.max(1,Math.round(k*3*w))*P,x=Math.round((ko.x+ux*s)/P)*P,y=Math.round((ko.y+uy*s)/P)*P;
+      c.fillStyle='#c9a24a';c.fillRect(x-P,y-hw,P*2,hw*2);c.fillStyle='#fff2c4';c.fillRect(x-P,y-hw+P,P*2,Math.max(P,hw*2-P*2))}c.restore()}
+  for(const f of ko.feathers){const ft=(performance.now()-f.t0)/1000,a=Math.min(1,ft*2)*Math.max(0,1-Math.max(0,ft-4)/1.5);if(a<=0)continue;
+    const x=Math.round((f.x+Math.sin(ft*1.6+f.ph)*cell*.6)/P)*P,y=Math.round((f.y+ft*cell*.55)/P)*P,tilt=Math.sin(ft*1.6+f.ph)>0?1:-1;c.save();c.globalAlpha=a*.9;
+    for(let i=0;i<6;i++){c.fillStyle=i===0?'#8a847a':'#e8e4dc';c.fillRect(x+tilt*i*P*.5,y+i*P,(i>0&&i<5?3:1)*P,P)}c.fillStyle='#b8b2a6';c.fillRect(x+tilt*P,y+P,P,4*P);c.restore()}}
 function sparks(k){const r=$('foe').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;
   for(let i=0;i<k;i++)setTimeout(()=>burstFx(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,['#ffffff','#ffd166','#e8a040','#c84a2a'],22,r.width*.05),i*160)}
 // beaten: the foe reacts (a different line if soundly beaten), and the player taps Continue for the scene
@@ -1249,7 +1267,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#c8283e':'#3a0c14',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=xslash||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
+  const any=ko||xslash||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -1288,6 +1306,7 @@ function drawFx(){
       fctx.strokeStyle='#5e3a8a';fctx.lineWidth=cell*.34;fctx.beginPath();fctx.moveTo(x0,y0);fctx.lineTo(ex,ey);fctx.stroke();
       fctx.strokeStyle='#8cc0d8';fctx.lineWidth=cell*.18;fctx.stroke();fctx.strokeStyle='#ffffff';fctx.lineWidth=cell*.06;fctx.stroke()}fctx.globalAlpha=1}
   for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
+  drawKO(fctx);
 }
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
    forth while you hold. Let go to stop it: inside the gold zone = perfect blow, beside it = weak, anywhere else = a glancing
