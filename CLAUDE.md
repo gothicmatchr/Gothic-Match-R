@@ -30,9 +30,14 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, August2, Isolde, [Gang|secret Lorcan], Aisling, August3 (finale): 11 fights, finale on 12 August.
 
 ## Current milestone
-V2 graphic redesign + story/relics systems done for all 7 fights; Varro/Morwen/Oren/Jack/August/Dask/Lorcan/Isolde/Aisling have V2 faces.
-Next: balance pass from Jamil's battle reports (Options > Battle log > Copy), then the pre-launch checklist
-(title screen, portrait lock, Capacitor API 36, store assets, privacy policy, closed test).
+Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
+keepsakes, journal pages, title screen. Art rebrand in progress: Gemini art is the default (`?classic` = code-drawn).
+Imported so far: gems, UI, parchment, Oren, Dask, Aisling, Gang, August3 (body only). Still to send to Gemini: Jack, Harrow,
+Varro, August, Morwen, Lorcan, Isolde (+ retries: August3 face, Aisling arms). Pipeline (docs/NOTES.md "Art rebrand"):
+Jamil pastes/uploads `art/raw/<key>_sheet.png` → `python3 tools/art/import_all.py <Key> ramps.json` (ramps.json: export
+RAMPS from js/palette.js with node vm). Prompts: one per character (all_prompts.txt, sent to Jamil).
+Next: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
+store assets, privacy policy, closed test).
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle`.
