@@ -329,6 +329,14 @@ function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TX
 // taunts as the fight gets intense: once a fight when you hoard 3+ cleave gems, and at each cleave chain of 3 or more
 let hoardSaid=false;
 function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
+// the Diamond's core (Jamil): a brighter red heart that softly pulses (a slow 2.4 s breath, each gem out of step; never
+// flashes). Whole art pixels over the gem art, code-drawn or imported.
+function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
+  k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u;
+  ctx.globalAlpha=.25+.3*k;ctx.fillStyle='#9a2a2e';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
+  ctx.globalAlpha=.45+.35*k;ctx.fillStyle='#c24a44';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
+  ctx.globalAlpha=.6+.4*k;ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
+  ctx.globalAlpha=.5*k;ctx.fillStyle='#ffd0b0';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
 // a cleave gem's wear: hairline cracks on its last turn before it cracks, frost while a counter has it frozen (whole art pixels)
 function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
   if(g.iced>=myTurnN){ctx.fillStyle='rgba(154,114,196,.38)';ctx.fillRect(X+u*4,Y+u*4,cell-u*8,cell-u*8);ctx.fillStyle='#cdb4ec';
@@ -1336,7 +1344,7 @@ function frame(now){
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
   shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||cleaveHint()||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0));requestAnimationFrame(frame);
@@ -1421,7 +1429,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   if(charge){const R1=VR*cell,m=.8*R1+6;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB();
