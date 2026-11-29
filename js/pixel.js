@@ -529,7 +529,8 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
   if(AM&&AM.body){const ak=artKey(key);
     load('img/bodies/'+ak+'.png?v=dev',img=>{for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
-    load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig=''});  // the body under the armour
+    load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';
+      if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
     if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
         if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);c._rot={};c._up=null;c._bb=null});
