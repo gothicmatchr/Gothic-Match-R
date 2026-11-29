@@ -33,7 +33,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
 keepsakes, journal pages, title screen. Art rebrand in progress: Gemini art is the default (`?classic` = code-drawn).
 Imported (Nov 2026 redesign, docs/REDESIGN.md): every enemy, plus Mutt and Andressa (tools/art/import_extras.py, img/mutt.png,
-img/andressa.png). Retries still open: August3 face, Aisling arms, Oren arms (too small when raised). Pipeline (docs/NOTES.md "Art rebrand"):
+img/andressa.png). Retries still open: August3 face, Aisling arms. Oren: armS 1.3 (bigger rig arms), Gemini sleeves/forearms, own cutlass kept (import_arms.py keepblade). Pipeline (docs/NOTES.md "Art rebrand"):
 Jamil pastes/uploads `art/raw/<key>_sheet.png` → `python3 tools/art/import_all.py <Key> ramps.json` (ramps.json: export
 RAMPS from js/palette.js with node vm). Prompts: one per character (all_prompts.txt, sent to Jamil).
 Workflow with Gemini (it can't run the game): Gemini only paints sheets from reference layouts (brief: docs/GEMINI_BRIEF.md);
