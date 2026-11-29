@@ -160,11 +160,11 @@ function layers(e){
   const rarm=[{d:'M140 100Q158 104 163 126L167 170L143 170L139 128Z',f:sk},{d:'M156 110Q163 120 163 130L167 170L158 170Q160 140 156 110Z',f:skS},{d:'M141 128Q143 150 145 170L149 170Q147 148 147 130Z',f:skS},
     {d:'M152 118Q156 132 158 150',s:skD,w:1}];
   if(PET)base.push({d:E(63,110,8,8),f:sk},{d:E(61,108,4,4),f:skL},{d:E(137,110,8,8),f:sk},{d:E(140,112,4,5),f:skS},
-    {d:'M68 101Q100 95 132 101L126 148Q123 156 125 170L75 170Q77 156 74 148Z',f:sk});
+    {d:'M68 101Q100 95 132 101Q131 121 121 137Q118 146 124 154Q130 162 130 170L70 170Q70 162 76 154Q82 146 79 137Q69 121 68 101Z',f:sk});  // hourglass (Jamil): a narrower waist, fuller hips
   else base.push({d:E(50,112,12,11),f:sk},{d:E(46,110,6,6),f:skL},{d:E(150,112,12,11),f:sk},{d:E(155,114,6,7),f:skS},
     {d:'M60 100Q100 92 140 100L135 170L65 170Z',f:sk});
   if(PET){const T=e.top,TD=mix(T,'#000000',.4),TL=mix(T,'#ffffff',.18);  // sleeveless gown, plunging neckline, waist belt
-    base.push({d:'M70 103Q100 98 130 103L125 148Q122 156 124 170L76 170Q78 156 75 148Z',f:T},{d:'M112 101Q128 101 130 103L125 148Q122 156 124 170L112 170Z',f:'rgba(0,0,0,.25)'},
+    base.push({d:'M70 103Q100 98 130 103Q129 122 120 137Q117 146 123 154Q128 162 128 170L72 170Q72 162 77 154Q83 146 80 137Q71 122 70 103Z',f:T},{d:'M112 101Q128 101 130 103Q129 122 120 137Q117 146 123 154Q128 162 128 170L112 170Z',f:'rgba(0,0,0,.25)'},
       // a modest feminine bust under the gown: two soft curves lit from the upper left, shadowed beneath
       ...(e.bust?[  // bust (Aisling): fuller curves under a white silk gown, a gold-trimmed neckline and a garnet pendant; only seen once her armour is off
         {d:E(86,120,15,12.5),f:mix(T,'#ffffff',.12)},{d:E(114,120,15,12.5),f:mix(T,'#000000',.06)},{d:E(119,124,8,7),f:'rgba(0,0,0,.2)'},
@@ -173,9 +173,9 @@ function layers(e){
         {d:'M70 103Q100 98 130 103L130 107L127 110L124 106L121 111L118 107L114 110L110 106L90 106L86 110L82 107L79 111L76 106L73 110L70 107Z',f:sk},
         {d:'M110 106L114 110L118 107L121 111L124 106L127 110L130 107L130 103Q122 101 112 101Z',f:skS},
         {d:'M80 104Q90 103 96 106M104 106Q110 103 120 104',s:skS,w:.9},                                                  // collarbones
-        {d:'M76 133L80 129L83 134L87 128L91 133L95 129L99 134L103 129L107 133L111 128L115 134L119 129L124 133L125 146L75 146Z',f:sk},  // a bare midriff under the torn bodice
-        {d:'M112 131L115 134L119 129L124 133L125 146L112 146Z',f:skS},{d:E(100,140,.9,1.3),f:skS},{d:'M86 136Q92 140 98 139',s:skS,w:.7},
-        {d:'M76 133L80 129L83 134L87 128L91 133L95 129L99 134L103 129L107 133L111 128L115 134L119 129L124 133',s:TD,w:.9}]:[
+        {d:'M80 133L83 134L87 128L91 133L95 129L99 134L103 129L107 133L111 128L115 134L119 129L120 133L119 146L81 146Z',f:sk},  // a bare midriff under the torn bodice
+        {d:'M112 131L115 134L119 129L120 133L119 146L112 146Z',f:skS},{d:E(100,140,.9,1.3),f:skS},{d:'M86 136Q92 140 98 139',s:skS,w:.7},
+        {d:'M80 133L83 134L87 128L91 133L95 129L99 134L103 129L107 133L111 128L115 134L119 129L120 133',s:TD,w:.9}]:[
       {d:E(87,119,12.5,10.5),f:typeof ART2!=='undefined'&&ART2&&!e.bust?'#3a2058':mix(T,'#ffffff',.1)},{d:E(113,119,12.5,10.5),f:mix(T,'#000000',.05)},{d:E(117,122,7,6),f:'rgba(0,0,0,.2)'},
       {d:'M75 124Q86 134 98 127',s:TD,w:1.8},{d:'M102 127Q114 134 125 124',s:TD,w:1.8}]),
       {d:'M77 114Q83 107 92 108',s:typeof ART2!=='undefined'&&ART2?'#5e3a8a':TL,w:1.3},{d:'M106 109Q112 107 118 110',s:TL,w:.8},
