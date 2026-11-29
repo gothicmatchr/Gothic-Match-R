@@ -36,7 +36,13 @@ Imported so far: gems, UI, parchment, Oren, Dask, Aisling, Gang, August3 (body o
 Varro, August, Morwen, Lorcan, Isolde (+ retries: August3 face, Aisling arms, Oren arms: too small for his body when raised). Pipeline (docs/NOTES.md "Art rebrand"):
 Jamil pastes/uploads `art/raw/<key>_sheet.png` → `python3 tools/art/import_all.py <Key> ramps.json` (ramps.json: export
 RAMPS from js/palette.js with node vm). Prompts: one per character (all_prompts.txt, sent to Jamil).
-Next: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
+Workflow with Gemini (it can't run the game): Gemini only paints sheets from reference layouts (brief: docs/GEMINI_BRIEF.md);
+Claude does code, imports, render checks and pushes. Don't apply Gemini scripts that resize or re-cut existing art (deformed results, reverted).
+Next task: character redesigns with Jamil: he gives creative changes, Claude rebuilds the code-drawn model (art.js), shows renders,
+exports refs (`node tools/art/export_refs.js <Key>` + `python3 tools/art/make_sheet.py <key>`) and writes a Gemini prompt; Jamil relays.
+Recent (Nov 2026): Miguel secret island fight (after Dask, 960 gold), keepsake rebalance (3rd slot after soundly beating Aisling),
+gold scarcer (steal 3/coin, cleave gold 3-5), chalice heal 6%. Known art issues: salmon fringe on Aisling and August3 bodies, Oren arms small.
+Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
 ## Quick test URL params
