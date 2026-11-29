@@ -510,7 +510,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   reply relics) and the first-win `MILESTONE` relic (`win()`, `sound`). A plain win plays `STORY.after[key].plain`: a
   grudging line, a little gold, directions onward. August (unbreakable, driven off) always gets his full scene.
   Soundly beaten (Jamil): Jack doesn't join but tells more (the weeping-eye sigil, cargo carried into the bay) and gives a
-  Morwen hint; **Nobody joins; relics became keepsakes** (Jamil): every soundly beaten foe hands over a real period item (`MILESTONE` +
+  Morwen hint; **Scarcity and scaling** (Jamil): no buying mid-fight (merchant between fights only, prices 1.5x); no items from dialogue
+  before Oren; Poor Jack gives only gold and information (no keepsake, no next-fight edges); keepsakes scale from weakest
+  (Harrow) to strongest (Aisling): jerkin burns x0.75, pistols +2, lantern every 4, chest 20 HP, horn, flask 1/3, coif, salts 40 HP.
+  **Nobody joins; relics became keepsakes** (Jamil): every soundly beaten foe hands over a real period item (`MILESTONE` +
   `KEEP_LINE` in story.js, still `RELICS` in code, equipped in slots, Journal > Keepsakes): Jack glove (+12 gold per break), Harrow
   leather jerkin (diamond burns halved), Varro flintlock pistols (Goblet +3 diamonds), Morwen dark lantern (best move), Oren ship's
   medicine chest (25 HP + enemy waits), Dask powder horn (reshuffle), Lorcan hip flask (chalices start 1/4), Isolde mail coif (start

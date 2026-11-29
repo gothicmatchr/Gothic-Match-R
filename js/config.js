@@ -15,10 +15,10 @@ const GEMS=[
  {n:'Coin',pts:15,cap:230,atk:'Coin blast',dmg:27,fx:'3 hits of 9 armour damage'},
  {n:'Square',pts:20,cap:620,atk:'Square blast',dmg:33,fx:'33 armour damage'},
  {n:'Star',pts:25,cap:385,atk:'Star blast',dmg:40,fx:'40 armour damage'}];
-// Items: bought with gold from the merchant after a win (price p) or mid-battle from the satchel at EMERGENCY_MULT x.
+// Items (Jamil: scarce): bought only from the merchant between fights (price p, raised 1.5x); none for sale mid-fight.
 // Carried in a satchel of SATCHEL slots; using one is a free action on your turn.
-const ITEMS={draught:{n:'Healing draught',p:70,d:'Restores 35 HP'},glass:{n:'Hourglass',p:80,d:'The enemy waits one more turn'},
-  holy:{n:'Holy water',p:100,d:'Every diamond on the board shatters'},hammer:{n:'Warhammer',p:150,d:'A Crush gem drops onto the board'}};
+const ITEMS={draught:{n:'Healing draught',p:105,d:'Restores 35 HP'},glass:{n:'Hourglass',p:120,d:'The enemy waits one more turn'},
+  holy:{n:'Holy water',p:150,d:'Every diamond on the board shatters'},hammer:{n:'Warhammer',p:225,d:'A Crush gem drops onto the board'}};
 const SATCHEL=3,EMERGENCY_MULT=2,DRAUGHT_HP=35;
 // Crush gem: made by every 2nd perfect force hit in a row; cuts the current armour piece by this share of its
 // total (perfect release / outside the band / overshoot). Its ring charges at force-chain stage CRUSH_STAGE speed.

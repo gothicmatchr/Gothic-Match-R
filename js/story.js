@@ -24,7 +24,7 @@ const STORY={
     {s:'npc',t:"Ah. The envoy. Sit, sit. Forgive the hour: the Company keeps its own clock."},
     {s:'npc',t:"Three cargoes lost on the coast road this season. Bolts of cloth and machinery. Gone somewhere between the harbour and our warehouses."},
     {ask:[{l:"Bandits, surely.",fx:{gold:30},then:[{s:'npc',t:"So the magistrate says. The carters say beasts. Wild things that tear a wagon open and leave nothing of the drivers but their boots."},{s:'npc',t:"Take this for the road. Bribes are cheaper than graves."}]},
-          {l:"Why send me?",fx:{item:'draught'},then:[{s:'npc',t:"Because you are discreet. And because the last man I sent has not written back."},{s:'npc',t:"And you came recommended. Very highly. Letters on my desk the morning after he went quiet. I can't for the life of me recall who wrote them."},{s:'npc',t:"Take this. He did not think he would need one either."}]}]},
+          {l:"Why send me?",fx:{gold:30},then:[{s:'npc',t:"Because you are discreet. And because the last man I sent has not written back."},{s:'npc',t:"And you came recommended. Very highly. Letters on my desk the morning after he went quiet. I can't for the life of me recall who wrote them."},{s:'npc',t:"Take this. He did not think he would need one either."}]}]},
     {s:'npc',t:"It is one of the coast towns. Which one, I cannot say. Find where my goods are going, and who is taking them."},
     {s:'npc',t:"Travel plain. Outsiders are not loved out there."},
     {s:'you',t:"I'll find your cargo."}]},
@@ -44,7 +44,7 @@ const STORY={
       {s:'npc',t:"Varro's on the salt-marsh road, robbing anything with wheels and telling everyone he's a gentleman about it."},
       {s:'npc',t:"All bluster, Varro. But that archer of his, Andressa, she shoots for whatever's shiniest on the board. Your special gems. Spend 'em before she does."},
       {ask:[{l:"Stay out of my way, Harrow.",fx:{next:'foeHurt'},then:[{s:'npc',t:"...Fine. Get out of my sight. I'll send word to Varro you're coming. Hope he shoots you."}]},
-            {l:"Nothing's unkillable.",fx:{item:'draught'},then:[{s:'npc',t:"Everything's unkillable till it isn't. Here, my last draught. Take it and sod off. I won't need it. I don't die, remember."}]}]},
+            {l:"Nothing's unkillable.",fx:{gold:25},then:[{s:'npc',t:"Everything's unkillable till it isn't. Here, my last draught. Take it and sod off. I won't need it. I don't die, remember."}]}]},
       {s:'you',t:"Go back to your beer."},{s:'npc',t:"Gladly. ...Barkeep. Something stronger. And burn that stool he sat on."}]},
     Varro:{plain:{h:'Varro, beaten',t:"Varro called it a draw, paid a small toll and sent me to a witch still in the empty chapel up the cliff road.",lines:[{s:'npc',t:"Enough! A draw. Let us call it a draw."},{fx:{gold:20}},{s:'npc',t:"Answers? There's a witch who calls home a dirty old chapel up the cliff road. Bother her, not me."}]},h:'Varro of Szarronetska',t:"On the salt-marsh road, Varro, a blustering highwayman, swore he robbed purses, never whole caravans. Something howls by the marsh at night. He pointed me up the cliff road, to a ruined chapel kept by a woman folk call a witch. Then, to my surprise, he pressed his brace of flintlock pistols on me, primed and loaded.",lines:[
       {s:'npc',t:"I yield! I yield. Hah... you fight like a tax collector."},{s:'npc',t:"No. Tax collectors sometimes have mercy. What are you, truly? No clerk of any company hits like that."},
@@ -59,7 +59,7 @@ const STORY={
             {l:"Come home with me.",fx:{next:'ward'},then:[{s:'npc',t:"Home? I think not, lest the machinations undo themselves here. Hahaha."}]}]},
       {s:'npc',t:"The Company sent you after mere cargo, easy enough to write off from their desk. Why send you? Foolish."},{s:'npc',t:"Brother, lost cargo is a clerk's errand, and neither of us was ever going to be a clerk. There are better uses for us."},{s:'npc',t:"Anyhow, this coast is mine to deal with. Go home, before something worse than me finds you."},
       {ask:[{l:"I'm not leaving.",fx:{next:'foeSummon'},then:[{s:'npc',t:"Then I'll make sure they know you're coming. Perhaps fear will do what I can't."}]},
-            {l:"...Fine. I'll go.",fx:{item:'draught'},then:[{s:'npc',t:"Hahaha! I think not. You never were mendacious. Take this, then. For the road you won't take."}]}]}]},
+            {l:"...Fine. I'll go.",fx:{gold:30},then:[{s:'npc',t:"Hahaha! I think not. You never were mendacious. Take this, then. For the road you won't take."}]}]}]},
     August2:{h:'August, again',t:"On the road down to the bay, with Dask behind me, August stood in my way a second time, stronger, and still holding something back. He spoke of a price he had paid for what answers his call. He would not stop me, he said, but he would not help me either. Not yet. Forget the cargo, he said: someone means to kill the Cardinal and pull the Church down after him.",lines:[
       {s:'npc',t:"...You're stronger than I let myself believe."},{s:'npc',t:"No. That's a lie. I always knew. I just hoped the world would never find out what we are."},{s:'npc',t:"There were twelve of us, once, sent down to keep the faith in order. Twelve, like the ones who followed. Count how many are left, pup. I have."},
       {ask:[{l:"What are you calling on, August?",fx:{next:'foeHurt'},then:[{s:'npc',t:"Something that answered when I called. It asks a price. I've paid it."},{s:'npc',t:"Whoever waits on the sea-steps won't be fresh. Don't thank me."}]},
@@ -72,8 +72,8 @@ const STORY={
       {ask:[{l:"Why rob me?",fx:{gold:20},then:[{s:'npc',t:"Why? Look at me. Look at this place. Nobody works the docks no more. The ships come in, and the crews... don't come out."},{s:'npc',t:"Here. Have it back. I'm no good at this anyway."}]},
             {l:"Who buys stolen goods here?",fx:{trader:1},then:[{s:'npc',t:"Buys? Nobody buys. Men in grey come at night and take. Crates, barrels... and anybody walkin' alone."},{s:'npc',t:"There's a pale old pedlar who picks over what they drop. Tell him Jack sent you. He'll find you, after."}]}]},
       {s:'npc',t:"This is Brackmoor, city-folk, and it don't like outsiders. You want carts that vanished? Ask Grinnin' Harrow at the Lantern & Lamprey. Nothin' moves in this town without him gettin' a cut."},
-      {ask:[{l:"Keep your head down, Jack.",fx:{next:'ward'},then:[{s:'npc',t:"Always do, kind ser. You keep yours up. Harrow's quick when he's drunk, and he's always drunk. Shield first, questions after."}]},
-            {l:"Here. Buy the dog some bread.",fx:{gold:-20,next:'foeHurt'},then:[{s:'npc',t:"...You're a strange one, city-folk. Here's one for free: Harrow's been on the beer since noon. He'll be slow."}]}]},{s:'npc',t:"And Harrow? Watch his wrist. That's all you get from me."}]},
+      {ask:[{l:"Keep your head down, Jack.",then:[{s:'npc',t:"Always do, kind ser. You keep yours up. Harrow's quick when he's drunk, and he's always drunk. Shield first, questions after."}]},
+            {l:"Here. Buy the dog some bread.",fx:{gold:-20},then:[{s:'npc',t:"...You're a strange one, city-folk. Here's one for free: Harrow's been on the beer since noon. He'll be slow."}]}]},{s:'npc',t:"And Harrow? Watch his wrist. That's all you get from me."}]},
     Lorcan:{plain:{h:'Jack Lorcan, beaten',t:"On the road to the bay, Poor Jack stood straight in real armour: Jack Lorcan, a captain of the cult, sent to measure me in that alley. Beaten, he paid me off and pointed me down to the drowned chapel.",lines:[{s:'npc',t:"Enough. I'm done. Truly, this time."},{s:'npc',t:"Don't look at me like that. Thou'd have limped too, if it put bread in thy mouth."},{fx:{gold:40}},{s:'npc',t:"The drowned chapel's under the bay, past the sea-steps. Go on. I'll not stand in thy way twice."}]},
       h:'Jack Lorcan',t:"On the road to the bay, Poor Jack stood straight in real armour: Jack Lorcan, a captain of the cult, sent to measure me in that alley. Soundly beaten, he said he never wanted the job, that the real relic came from a hooded man who called me pup, and that the faithful do not forgive failure.",lines:[
       {s:'npc',t:"Mutt, down. Down, boy. ...It's over. I knew it'd be over the moment I saw thee walk off his teeth in that alley."},
@@ -136,9 +136,9 @@ const STORY={
             {l:"No deals.",fx:{next:'ward'},then:[{s:'npc',t:"A pity. Then a warning, free, for professional courtesy: the sea-steps are watched. Keep thy guard up, envoy."}]}]},
       {s:'you',t:"Then that is where I'm going."}]}}};
 // milestone relics: the first time each enemy is soundly beaten (every armour piece stripped)
-const MILESTONE={Jack:'glove',Harrow:'skin',Varro:'pistols',Morwen:'lantern',Oren:'steward',Dask:'shuffle',Lorcan:'flask',Isolde:'coif',Aisling:'salts'};
+const MILESTONE={Harrow:'skin',Varro:'pistols',Morwen:'lantern',Oren:'steward',Dask:'shuffle',Lorcan:'flask',Isolde:'coif',Aisling:'salts'};
 // what each soundly beaten foe says as they hand their keepsake over (Varro's line is in his scene)
-const KEEP_LINE={Jack:"Here. My glove. Two fingers cut off so they work quicker in a pocket. You'll do better with it than I did.",
+const KEEP_LINE={
   Harrow:"Take the jerkin, then. Boiled leather. Turned a blade or three. Didn't turn you, did it.",
   Morwen:"Take the lantern. Shutter it and it shows only what you aim it at. It showed me you, coming. I didn't believe it.",
   Oren:"Take the chest. Surgeon's kit off the Eleanor. Needles, lint, a bottle of rum. Rum's for the patient. Mostly.",
