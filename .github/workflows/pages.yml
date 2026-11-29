@@ -22,7 +22,7 @@ jobs:
       - name: Collect game files only
         run: |
           mkdir _site
-          cp -r index.html css js audio fonts _site/
+          cp -r index.html css js audio fonts img _site/
           # stamp this build on every script, stylesheet and sound URL so phones never mix cached old files with new ones
           V=${GITHUB_SHA::7}
           sed -i "s/?v=dev/?v=$V/g; s/name=\"build\" content=\"dev\"/name=\"build\" content=\"$V\"/" _site/index.html
