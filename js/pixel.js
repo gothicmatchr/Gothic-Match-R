@@ -500,10 +500,17 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
 const IMPORTED_FACES=['Oren'];
+// imported armour (Gemini test, ?bodies=img): img/bodies/<key>.png holds the four armour pieces (180x153 each: pauldrons,
+// helm, faulds, cuirass) in the game's own piece shapes (tools/art/import_body.py); painted over the piece canvases
+const IMPORTED_BODIES=['Oren'];
 {const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.face||foe.key];
   if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
   // imported faces (Jamil's Gemini test, ?faces=img): img/faces/<key>.png, three 48x56 panels (calm, hurt, threat) painted over
   // the head at base-canvas (66,14) on the fn/ff/fa canvases (tools/art/import_face.py); hair, helm and collar stay the game's
+  if(/[?&]bodies=img/.test(location.search)&&foe&&IMPORTED_BODIES.includes(foe.key)){const fig=b.parentNode,key=foe.key,img=new Image();
+    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
+      const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}};
+    img.src='img/bodies/'+key+'.png?v=dev'}
   if(F&&/[?&]faces=img/.test(location.search)&&IMPORTED_FACES.includes(foe.key)){const fig=b.parentNode,dy=Math.round((foe.headDy||0)*PS),key=foe.key,img=new Image();
     img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*48,0,48,56,66,14+dy,48,56)});Comp.sig=''};
     img.src='img/faces/'+key+'.png?v=dev'}
