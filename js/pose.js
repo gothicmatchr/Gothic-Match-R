@@ -44,8 +44,14 @@ const Pose=(()=>{
       {t:.22,e:'out',p:{rU:-70,rF:-95,lU:40,lF:60,lean:-5,ty:-4,sc:.98}},
       {t:.32,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
       {t:.46,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]}};
+  // Aisling (behindBack): the knife comes out from behind her back to the side, held a beat so you see it coming, then the stab
+  STRIKES.backstab={k:[
+    {t:.24,e:'out',p:{rU:-55,rF:-95,lU:40,lF:70,lean:-6,ty:-3,sc:1.0}},
+    {t:.62,e:'lin',p:{rU:-60,rF:-100,lU:42,lF:72,lean:-7,ty:-4,sc:1.01}},
+    {t:.72,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
+    {t:.86,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]};
   let STRIKE=STRIKES.chop.k,style='chop';
-  function pickStyle(){const ks=Object.keys(STRIKES).filter(k=>k!==style);style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+  function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const ks=['chop','slash','thrust'].filter(k=>k!==style);style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc'];

@@ -30,7 +30,7 @@ const FOES=[
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#7ea6c8',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{steps:1,win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018',plea:'',spare:'',kill:''},
  {key:'Aisling',counter:'freeze',name:'Aisling',theme:9,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose'],
-  knife:1,circlet:1,portal:1,freeze:1,rageCoins:1,bust:1,behindBack:1,powerAll:1,hp:860,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:-4,rF:75},
+  knife:1,circlet:1,portal:1,freeze:1,rageCoins:1,bust:1,behindBack:1,powerAll:1,hp:860,hit:3,big:28,cap:12,arm:[[1,3,115],[4,5,125],[3,4,135],[5,1,150]],rest:{rU:8,rF:20},
   skin:'#ecc8aa',hair:'#a07a32',cape:'#eceef2',lining:'#c4cad2',gem:'#c8507a',style:'long',top:'#f4ecdc',cloth:'#f4ecdc',armour:'#d8ccb4',iris:'#9a72c4',trim:'#c9a24a',
   scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''},
  {key:'August3',counter:'still',name:'August',pieceNames:[,'Gorget'],pxFace:1,fourth:1,mirror:1,revive:1,angelRamps:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:12,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather','gold'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1300,hit:4,big:30,cap:11,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
