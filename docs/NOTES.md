@@ -224,6 +224,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   and lets go. No text label. Aiming shows the full crossbow flexing with the pull.
 - Buckets fill from gem dust: the bar rises only as dust lands (`shown[]`; `gauge[]` is the true
   total, 1.5 s catch-up if no dust arrives); fire once the bar is visibly full; tap to fire; each heals `BUCKET_HEAL` (12%, was 20%) of max HP.
+  A full chalice left untapped for 2 of your turns gets a bigger bounce (`.g.nudge`, `fullAt`/`myTurnN`; Jamil, after the sim showed a
+  player who never taps them dies to Jack in ~8 turns).
   Caps (`GEMS[].cap`) were raised ~40% (Shield 180, Coin 230, Square 310, Star 385) because they filled too quickly.
   Emptying a bucket does **not** damage the enemy (removed: it stripped armour too fast and unclearly).
   Slingshot hits still fire the piece's weak bucket ×1.5 as armour damage (`fire()`).
