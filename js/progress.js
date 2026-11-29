@@ -11,7 +11,7 @@ const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
 // or won with one reply. Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
 const RELICS={
   skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for a quarter less.',how:"Beat Grinnin' Harrow soundly.",col:'#7a5a3a',from:"Grinnin' Harrow"},
-  pistols:{n:'Brace of Flintlock Pistols',d:'Your Goblet power also shatters 2 more Diamonds.',how:'Beat Varro soundly.',col:'#9aa2ae',from:'Varro'},
+  pistols:{n:'Brace of Flintlock Pistols',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly.',col:'#9aa2ae',from:'Varro'},
   lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 4 of your turns.',how:'Beat Sister Morwen soundly.',col:'#e8d08a',act:{cd:4},from:'Sister Morwen'},
   hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 30% slower.",how:'Something Morwen might give, if asked kindly.',col:'#5e3a8a'},
   steward:{n:"Ship's Medicine Chest",d:'Once a fight: bind 20 HP of wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},

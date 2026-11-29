@@ -739,8 +739,7 @@ function win(){
   $('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();
-  if(foe.key==='Morwen')overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (all armour destroyed!)':''}</p><p class="q">“${foe.plea}”</p><div class="btns"><button class="btn alt" data-act="spare">Spare</button><button class="btn red" data-act="kill">Kill</button></div>`);  // only Morwen asks: she would rather die
-  else overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
+  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
 let riseN=0;  // August breaks the fourth wall each time you rise (his `risen` lines, in order)
@@ -757,10 +756,7 @@ function lose(){
 $('over').addEventListener('click',e=>{
   if(state==='intro'){preludeTap();return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act==='spare'||act==='kill'){
-    $('foe').classList.add(act==='spare'?'spared':'killed');
-    overlay(`<h3>${act==='spare'?'Spared':'Slain'}</h3><p>${act==='spare'?foe.spare:foe.kill}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
-  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
+  if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
   else if(act==='buyrelic'){const R=RELICS[a.dataset.k];if(money<R.price){nudge(a);Sfx.clunk();return}addMoney(-R.price);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);
@@ -1021,7 +1017,7 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
   const pick=all.slice(0,GOBLET_N);if(!pick.includes(r0*N+c0)&&pick.length===GOBLET_N&&all.includes(r0*N+c0))pick[GOBLET_N-1]=r0*N+c0;
   let vx=0;if(Prog.on('pistols')){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c],k=r*N+c;if(g&&g.t===RED&&!g.pop&&g.dying===undefined&&!pick.includes(k))ds.push(k)}  // Varro's pistols: 3 more Diamonds
-    for(let i=0;i<2&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
+    for(let i=0;i<3&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
   clearLog();Sfx.bucket();floats.push({s:'×1.25!',x:c0+.5,y:r0-.2,life:1.4});
   pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Pistols shoot '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
   state='idle';$('choose').classList.remove('on');const gs=finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25);
