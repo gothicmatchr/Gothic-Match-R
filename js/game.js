@@ -770,6 +770,7 @@ $('over').addEventListener('click',e=>{
 /* ---------- items: satchel + merchant ---------- */
 let satchel=[];try{satchel=JSON.parse(localStorage.getItem('gothicmatchr-satchel')||'[]').filter((k,i,a)=>ITEMS[k]&&a.indexOf(k)===i).slice(0,SATCHEL)}catch(e){}
 const itemIcons={};for(const k in ITEMS)itemIcons[k]=itemArt(k).toDataURL();
+if(/[?&]ui=img/.test(location.search))for(const k of['draught','glass','holy','hammer'])itemIcons[k]='img/ui/item_'+k+'.png?v=dev';  // imported item icons (test)
 // a new journey: nothing carries over (a page load, a game over, or after Dask)
 function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}

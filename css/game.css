@@ -588,3 +588,7 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 /* stage feed lines float bare over the art (Jamil: no box): a hard 1-px dark outline keeps them readable, no blur */
 .art2 .feed .pop{background:none;box-shadow:none;padding:1px 2px;font-size:14px;
   text-shadow:1px 0 0 #0a080c,-1px 0 0 #0a080c,0 1px 0 #0a080c,0 -1px 0 #0a080c,1px 1px 0 #0a080c,-1px 1px 0 #0a080c,1px -1px 0 #0a080c,-1px -1px 0 #0a080c,0 2px 0 #0a080c}
+
+/* imported gold buttons (?ui=img): a 48x16 pixel button as a 9-slice, pressed state on :active */
+.ui-img.art2 button.btn:not(.alt):not(.red){background:none;box-shadow:none;border:10px solid transparent;border-image:url(../img/ui/button.png?v=dev) 5 fill / 10px stretch;image-rendering:pixelated}
+.ui-img.art2 button.btn:not(.alt):not(.red):active{border-image-source:url(../img/ui/button_down.png?v=dev)}

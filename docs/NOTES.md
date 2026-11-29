@@ -367,6 +367,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Imported UI (Gemini test): `?ui=img` swaps in img/ui/* (frame 9-slice, bow, chalice, pip, pouch, armour and item icons,
+  buttons; tools/art/import_icons.py, import_frames.py) and img/parchment.png; CSS vars need full URLs (relative ones resolve
+  against css/). The coin and ward stay code-drawn.
 - Imported gems (Jamil's Gemini test): `?gems=img` swaps in img/gems.png (from art/raw/gems.jpg via tools/art/import_gems.py:
   magenta cut-out, area-averaged to 26 px in a 28 px tile, each gem snapped to its own palette ramps). Off = code gems.
 - Stage feeds (Jamil): numbers only (damage, heals, gold, armour %) in the action colour; the strip under the stage names
