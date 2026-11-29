@@ -220,7 +220,7 @@ function layers(e){
     {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr});
   // a woman's face (Morwen): widest at the cheekbones, a soft V jaw to a small rounded chin (manhwa-style references
   // from Jamil); men keep the broad, square jaw
-  const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L91.6 68.2Q93.4 72.6 100 72.4Q106.6 72.6 108.4 68.2L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M83 50Q83 72 92 79Q100 84 108 79Q117 72 117 50Q117 33 100 32Q83 33 83 50Z';
+  const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L91.6 68.2Q93.4 72.6 100 72.4Q106.6 72.6 108.4 68.2L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M82 49Q82 67 86 75Q91 82 100 82Q109 82 114 75Q118 67 118 49Q118 33 100 32Q82 33 82 49Z';
   // V2 art: an enemy with a hand-pixelled face (pxFace, see FACES in pixel.js) keeps only the face shape here
   const PX=!!(e.pxFace&&typeof ART2!=='undefined'&&ART2);
   if(!e.fem)base.push({d:E(83,57,3.5,5),f:sk},{d:E(117,57,3.5,5),f:skS},{d:E(83,57,1.4,2.5),f:skD},{d:E(117,57,1.4,2.5),f:skD});  // her hair covers her ears
@@ -332,7 +332,8 @@ function layers(e){
     for(const k of['lU','lF'])rig[k]=rig[k].map(it=>({...it,m:[.8,0,0,1,22,0]}));
     rig.J={rS:[138,108],rE:[143.6,146],lS:[62,108],lE:[56.4,146]}}
   if(PX){const arm=armourParts();
-    if(e.headDy){const m=[1,0,0,1,0,e.headDy],sh=it=>({...it,m:it.m?[it.m[0],it.m[1],it.m[2],it.m[3],it.m[4],it.m[5]+e.headDy]:m});
+    if(e.headDy||e.headS){const k=e.headS||1,dy=e.headDy||0,m=[k,0,0,k,(1-k)*100,(1-k)*80+dy],  // headS: a bigger head, grown up from the chin (Jamil)
+      sh=it=>({...it,m:it.m?[it.m[0]*k,it.m[1]*k,it.m[2]*k,it.m[3]*k,it.m[4]*k+(1-k)*100,it.m[5]*k+(1-k)*80+dy]:m});
       for(const[a,b]of headAt)for(let i=a;i<b;i++)base[i]=sh(base[i]);arm[1]=arm[1].map(sh)}  // the helm moves with the head
     // Morwen: the tall cloth collar of her cloak framing her head comes off with her helm (drawn behind the body by Comp)
     const back=null;  // (Morwen's collar used to come off with her helm here; she has none now)
