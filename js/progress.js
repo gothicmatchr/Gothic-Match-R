@@ -102,7 +102,7 @@ const Journal=(()=>{let el=null,tab='story';
     el.innerHTML='<div class="jhead"><span>Journal</span><button type="button" data-t="story">Story</button><button type="button" data-t="relics">Keepsakes</button><button type="button" class="jclose" aria-label="Close">✕</button></div><div class="jbody"></div>';
     document.body.appendChild(el);
     el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('jclose')){el.hidden=true;return}
-      if(t.dataset.t){tab=t.dataset.t;render();return}if(t.dataset.r){if(Prog.toggle(t.dataset.r)===false){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');Sfx.clunk()}else Sfx.clunk(true);render()}})}
+      if(t.dataset.t){tab=t.dataset.t;render();return}if(t.dataset.r){if(Prog.toggle(t.dataset.r)===false){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');Sfx.clunk()}else{Sfx.clunk(true);if(typeof renderRelics==='function'){const A=RELICS[t.dataset.r].act;if(A&&relicUses[t.dataset.r]===undefined)relicUses[t.dataset.r]=A.uses||0;renderRelics()}}render()}})}  // equipped mid-fight: its button shows on the HUD now
   function render(){const b=el.querySelector('.jbody');el.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
     if(tab==='story'){const J=Prog.run.journal||[];
       b.innerHTML=J.length?J.map(e=>`<section>${e.d?`<p class="date">${e.d}</p>`:''}<h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}

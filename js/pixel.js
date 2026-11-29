@@ -507,20 +507,21 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
   // imported faces (Jamil's Gemini test, ?faces=img): img/faces/<key>.png, three 48x56 panels (calm, hurt, threat) painted over
   // the head at base-canvas (66,14) on the fn/ff/fa canvases (tools/art/import_face.py); hair, helm and collar stay the game's
   const AM=foe&&artOf(foe.key);
-  if(AM&&AM.body){const fig=b.parentNode,key=foe.key,ak=artKey(key),img=new Image();
-    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
-      const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}};
-    const bi=new Image();bi.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig=''};
-    bi.src='img/bodies/'+ak+'_base.png?v=dev';  // the body under the armour
-    const ai=new Image();ai.onload=()=>{if(!fig.isConnected||foe.key!==key)return;  // the arms: lU, lF, rU, rF rig canvases (same sizes)
+  // every imported sheet loads first, then all are painted in the same frame; the figure stays hidden till then (Jamil: Oren
+  // popped in section by section over the code-drawn look). A slow or missing sheet stops holding it back after 2.5 s.
+  const fig=b.parentNode,key=foe&&foe.key,ok=()=>fig.isConnected&&foe.key===key;let wait=0,shown=false;const ready=[];
+  const show=()=>{if(shown)return;shown=true;if(!ok())return;ready.forEach(f=>f());ready.length=0;fig.style.visibility=''};
+  const load=(src,fn)=>{wait++;const im=new Image();im.onload=()=>{if(shown){if(ok())fn(im)}else{ready.push(()=>fn(im));if(!--wait)show()}};im.onerror=()=>{if(!shown&&!--wait)show()};im.src=src};
+  if(AM&&AM.body){const ak=artKey(key);
+    load('img/bodies/'+ak+'.png?v=dev',img=>{for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
+      const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
+    load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig=''});  // the body under the armour
+    if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
         if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);c._rot={};c._up=null});
-      scarVer++;Comp.sig=''};
-    if(AM.arms)ai.src='img/bodies/'+ak+'_arms.png?v=dev';
-    img.src='img/bodies/'+ak+'.png?v=dev'}
-  if(AM&&AM.face){const fig=b.parentNode,key=foe.key,img=new Image();
-    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*W,0,W,H,X,Y,W,H)});Comp.sig=''};
-    img.src='img/faces/'+artKey(key)+'.png?v=dev'}
+      scarVer++;Comp.sig=''})}
+  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*W,0,W,H,X,Y,W,H)});Comp.sig=''});
+  if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
 {const pb=Pose.build;Pose.build=(fig,L)=>{Comp.J=L.rig.J||J0;return pb(fig,L)};
