@@ -555,9 +555,12 @@ function eldritchBlade(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.
     if(k%7===3&&k<L-8){R(G[4],cx,y,1,1);R(G[3],cx-1,y+1,1,1)}}                                                                 // runes glowing down the fuller
   R(V[5],cx,gy+4,1,3)}
 /* ---------- chapel backdrop ---------- */
+const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Vane'){bgStatic=backdrop(foe);drawBackdrop(1)}};VANE_BG.src='img/bg/vane.png?v=dev';  // the opening scene's room
 const BGW=256;
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
+  if(e.key==='Vane'&&VANE_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;  // GPT's counting room (tools/art/import_vane.py)
+    const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(VANE_BG,0,0,BGW,H,0,0,BGW,H);c.noFlame=1;return c}
   if(e.scene.outdoor)return outdoorV2(e,H);
   if(e.scene.alley)return alleyV2(e,H);
   if(e.scene.pub)return pubV2(e,H);if(e.scene.cliff)return cliffV2(e,H);if(e.scene.cove)return coveV2(e,H);if(e.scene.hall)return hallV2(e,H);if(e.scene.bay)return bayV2(e,H);if(e.scene.steps)return stepsV2(e,H);

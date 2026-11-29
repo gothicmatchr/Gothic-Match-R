@@ -21,3 +21,7 @@ for ty in range(th):
         col = (a[ty * Q:(ty + 1) * Q, tx * Q:(tx + 1) * Q] * mm[..., None]).sum((0, 1)) / mm.sum()
         out[oy + ty, ox + tx] = [*P[((P - col) ** 2).sum(1).argmin()].astype(int), 255]
 Image.fromarray(out).save('img/bodies/Vane_scene.png'); print('Vane', tw, th, 'at', ox, oy)
+# the counting room (art/raw/vane_gpt_room.png, empty) -> img/bg/vane.png, 256 x 300 (BGW x the tallest backdrop), box-averaged, palette-snapped
+rm = np.asarray(Image.open('art/raw/vane_gpt_room.png').convert('RGB').resize((256, 300), Image.BOX), float)
+idx = ((rm[:, :, None, :] - P[None, None]) ** 2).sum(-1).argmin(-1)
+Image.fromarray(P[idx].astype(np.uint8)).save('img/bg/vane.png'); print('room 256 300')
