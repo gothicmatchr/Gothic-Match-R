@@ -169,7 +169,9 @@ const KEEP_LINE={
 // Pixel art on a 96x128 grid in palette colours (dark blue cloak, leather, wood), dithered cloth, a moonlit rim on both edges.
 const Envoy=(()=>{const cache={};
   const K=1.35,DW=96,DH=128;  // drawn on a 96x128 design grid at x1.7: the Envoy is nearer the camera, so bigger, with the same pixel size
-  function art(tru){tru=!!tru;if(cache[tru])return cache[tru];const W=Math.round(DW*K),H=Math.round(DH*K),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
+  const IMG=new Image();IMG.onload=()=>{delete cache[true];delete cache[false];document.dispatchEvent(new Event('envoyart'))};IMG.src='img/envoy.png?v=dev';  // GPT's Raphon (tools/art/import_raphon.py): hooded | revealed, 130x173 each
+  function art(tru){tru=!!tru;if(cache[tru])return cache[tru];
+    if(IMG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=130;c.height=173;c.getContext('2d').drawImage(IMG,tru?130:0,0,130,173,0,0,130,173);return cache[tru]=c}const W=Math.round(DW*K),H=Math.round(DH*K),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
     const M=RAMPS.midnight,O=RAMPS.obsidian,L=RAMPS.leather,G=RAMPS.gold,Mn=RAMPS.moon;
     const inPoly=(X,Y,p)=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)q=!q}return q};
     const P1=(X,Y,col)=>{if(X>=0&&Y>=0&&X<W&&Y<H)px[Y*W+X]=col};
@@ -214,6 +216,7 @@ const Story=(()=>{
       box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return pick(+b.dataset.i);tap()})}
     if(typeof foe!=='undefined'&&foe&&foe.key!=='August3')revealed=false;drawEnvoy()}
   // the Envoy on stage: hooded, or (from the finale's declaration on) their true self
+  document.addEventListener('envoyart',()=>{if(env)drawEnvoy()});  // GPT's Raphon arrived after the scene began
   function drawEnvoy(){const A=Envoy.art(revealed);env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(A,0,0);size()}
   function size(){const st=document.getElementById('stage').getBoundingClientRect(),s=st.width?st.width/183:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}  // the Envoy's size follows the screen, not the speaker
   function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?(revealed?'Raphon':'You'):revealed&&npcName==='August'?'Augustine':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
