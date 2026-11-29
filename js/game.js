@@ -411,7 +411,7 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
         boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
 function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
 function runLackey(){Stat.act('foe','summon: Andressa');const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
-  state='lackey';say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
+  state='lackey';say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
   pop('<span style="color:#c8a070">'+(cult?foe.name+' calls '+LACKEY.name+'!</span><small>Varro\'s archer, shooting for his life':'Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
@@ -870,7 +870,7 @@ function preludePage(){const nx=FOES[Prog.order().slice(fi+1).find(n=>n>=0)],L=p
   const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
-  if(who){const c=foe.jackSummon?jackArt():foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?'':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster();Sfx.caw()}}
+  if(who){const c=foe.jackSummon?jackArt():foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?' archart':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster();Sfx.caw()}}
   $('pwBar').parentNode.classList.toggle('warn',summon);
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);

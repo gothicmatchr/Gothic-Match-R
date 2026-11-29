@@ -67,7 +67,7 @@ main.hurt{animation:hurt .4s}
 @keyframes swing{0%{transform:rotate(0)}32%{transform:rotate(-160deg)}50%{transform:rotate(-172deg)}64%{transform:rotate(-325deg)}78%{transform:rotate(-318deg)}100%{transform:rotate(-360deg)}}
 .arm{transform-origin:center;transition:transform .7s cubic-bezier(.4,0,.8,.4),opacity .7s}
 .arm.off{transform:translateY(90px) rotate(35deg);opacity:0}
-#lackey{position:absolute;left:-45%;bottom:0;height:62%;aspect-ratio:1;z-index:4;transition:left .55s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+#lackey{position:absolute;left:-110%;bottom:0;height:62%;aspect-ratio:1;z-index:4;transition:left .55s cubic-bezier(.2,.8,.3,1);pointer-events:none}
 #lackey canvas{width:100%;height:100%;image-rendering:pixelated}
 #lackey.on{left:2%}#lackey.shoot canvas{animation:recoil .3s}
 @keyframes recoil{30%{transform:translateX(-6px)}}
@@ -446,6 +446,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .box.foeturn::before{opacity:.38}
 /* Poor Jack: Mutt and the thrown vial (js/jack.js) fly on fixed canvases; the poison badge and a sickly HP bar */
 #mutt,#vialfly{position:fixed;left:0;top:0;z-index:7;pointer-events:none;image-rendering:pixelated;will-change:transform}
+.pre-art.archart{image-rendering:pixelated;width:auto!important;height:96px!important;aspect-ratio:172/115}
 .pre-art.muttart{image-rendering:pixelated;width:auto!important;height:96px!important;aspect-ratio:51/36}
 .ward.poison{background:#2f5e55;color:#d8f0e0}
 .art2 .ward.poison{background:var(--ico) center/12px 18px no-repeat,#1e3a36}

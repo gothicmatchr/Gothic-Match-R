@@ -18,7 +18,11 @@ const JackArt=(()=>{
     x.putImageData(id,0,0);return c}
   // Mutt: a scruffy, rib-thin mongrel facing left. Poses: stand, run1, run2, leap, bite
   const dogCache={},MK=1.5;
-  function dog(pose){if(dogCache[pose])return dogCache[pose];
+  // Gemini's Mutt (img/mutt.png: stand, run1, run2, leap, bite, 51x36 each; tools/art/import_extras.py); ?classic = code-drawn
+  const MI=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/mutt.png?v=dev'}),POSES=['stand','run1','run2','leap','bite'];
+  function dog(pose){if(MI&&MI.complete&&MI.naturalWidth&&POSES.includes(pose)){const k='i'+pose;if(!dogCache[k]){const c=document.createElement('canvas');c.width=51;c.height=36;
+      c.getContext('2d').drawImage(MI,POSES.indexOf(pose)*51,0,51,36,0,0,51,36);dogCache[k]=c}return dogCache[k]}
+    if(dogCache[pose])return dogCache[pose];
     const air=pose==='leap'||pose==='bite',oy=air?-3:0;
     return dogCache[pose]=sprite(34,24,(P,fill)=>{
       const fur=(X,Y,cx,cy)=>{const l=(cx-X)*.25+(cy-Y)*.5;return l>1.2?L[4]:l>-.4?L[3]:L[2]};

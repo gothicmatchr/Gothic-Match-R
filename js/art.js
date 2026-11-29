@@ -525,7 +525,10 @@ function catArt(){const B='#16121c',B2='#221a2a',hl='#3a2e48',eye='#c89aff';
     {d:'M38 74Q50 80 62 74',s:'#6a3aa0',w:2.4},{d:C(50,79,2.2),f:'#d4c27a'},{d:C(50,79,1.1),f:'#9a5ae0'},
     {d:E(52,107,6,3.4),f:B},{d:E(66,107,6,3.4),f:B},{d:E(82,106,6,3.2),f:B}];
   const c=raster(it,true,{w:120,h:120,ox:0,oy:0});return c}
+// Gemini's Andressa (img/andressa.png, 115 px tall, tools/art/import_extras.py); ?classic = code-drawn
+const ARCH_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/andressa.png?v=dev'});
 function archerArt(){
+  if(ARCH_IMG&&ARCH_IMG.complete&&ARCH_IMG.naturalWidth){const c=document.createElement('canvas');c.width=ARCH_IMG.naturalWidth;c.height=ARCH_IMG.naturalHeight;c.getContext('2d').drawImage(ARCH_IMG,0,0);return c}
   const sk='#e2b896',skS=mix(sk,'#5a3050',.25),hr='#8a3a1a',hrD=mix(hr,'#000000',.4),jk='#6a4426',jkD=mix(jk,'#000000',.4),jkL=mix(jk,'#ffffff',.18),bow='#4a2a12',str='#e8dcc0',K='#2a1a10';
   const it=[{d:'M40 120Q40 96 46 86L74 86Q80 96 80 120Z',f:'#3a2a1a'},
     {d:'M44 64Q40 76 42 92L48 92L50 66Z',f:sk},{d:'M76 64Q86 70 96 66L98 72Q86 78 74 72Z',f:sk},
