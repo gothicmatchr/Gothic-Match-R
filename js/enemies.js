@@ -1,3 +1,4 @@
+const HEAD_DY=8;  // design units a man's head sits lower than the original rig
 // Enemy roster: stats, armour [weak gem, resisted gem, durability], looks, backdrop and dialogue.
 // To add an enemy: add an entry to FOES and a matching block in ENEMY_LINES.
 const FOES=[
@@ -234,3 +235,7 @@ const CLEAVE_LINES={
     counter:["Be still. All of them.","No. Not those. Not yet.","Hold. Every one of them."]}};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
+// Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)
+for(const f of FOES)if(f.headDy===undefined)f.headDy=HEAD_DY;
+// (the Gemini import test for Oren was traced at the old height: keep it there while those switches are on)
+if(typeof location!=='undefined'&&/[?&](faces|bodies)=img/.test(location.search))FOES.find(f=>f.key==='Oren').headDy=0;

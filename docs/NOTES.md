@@ -367,6 +367,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Necks (Jamil: front on only an inch or two of neck shows): every man's head sits `HEAD_DY` (8) units lower (`headDy`,
+  which also moves the helm and the pixel face); women already use 13.333.
 - Imported armour (Gemini test): `?bodies=img` paints img/bodies/<key>.png (4 pieces of 180x153) over the piece canvases
   (`IMPORTED_BODIES`); tools/art/import_body.py fills the game's own piece shapes (art/raw/<key>_pieces_ref.png) with colours
   sampled from the repainted reference. Oren first.
