@@ -765,6 +765,8 @@ function driveOff(){if(state==='over'||state==='scene')return;$('speech').classL
     overlay(`<h3>August withdraws</h3><p>He sheathes his blade and steps back into the dark, untouched where it counts.</p><p class="q">“Go home, pup.”</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
   if(S&&!/noprelude/.test(location.search)){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(S.lines,'August',leave,{key:foe.key,h:S.h,t:S.t})}else leave()}
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
+  if(!/[?&]classic/.test(location.search)&&ART2){const im=new Image();im.onload=()=>{const fig=$('foe').querySelector('.fig'),cc=fig&&fig.querySelector('canvas.comp');if(!cc||foe!==VANE)return;  // GPT's Vane bust (tools/art/import_vane.py)
+    const c=document.createElement('canvas');c.className='comp';c.width=cc.width;c.height=cc.height;c.getContext('2d').drawImage(im,0,0);cc.style.visibility='hidden';fig.appendChild(c)};im.src='img/bodies/Vane_scene.png?v=dev'}
   Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro';if(pre)preludePage()},  // retype the prelude page: it ran unseen behind the scene
    {key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
 // the killing blow: time slows, sparks fly off the foe, a heavy boom
