@@ -16,10 +16,10 @@ const STORY={
   // before the finale fight (Jamil): the Envoy, who has said almost nothing all game, becomes their true self ({reveal})
   // and declares for God against August. No journal entry of its own.
   declare:{lines:[{s:'you',t:"Enough, August. I let them call me envoy. I let you call me pup."},{reveal:1},
-    {s:'you',t:"My name is Raphon. I am the Lord's lieutenant. Of the twelve He sent down, I am the one who never asked why. He sent me to this coast for one thing, and it was never the cargo."},
-    {s:'npc',t:"There it is. The voice I haven't heard since we came down."},
+    {s:'you',t:"I am the Lord's lieutenant. Of the twelve He sent down, I am the one who never asked why. He sent me to this coast for one thing, and it was never the cargo."},
+    {s:'npc',t:"Raphon. There it is: the voice I haven't heard since we came down."},
     {s:'you',t:"I serve Him. I will break the glass, and I will end you, brother. Gladly."},
-    {s:'npc',t:"Then come, Raphon. Let's see which of us He made better."}]},
+    {s:'npc',t:"Then come, lieutenant. Let's see which of us He made better."}]},
   opening:{npc:VANE,h:'The Gilt Anchor',t:"Factor Hollis Vane of the Gilt Anchor sent me to the coast: three cargoes lost on the coast road, carters blaming beasts, and his last agent silent. Which town, he could not say. I came well recommended, he said, though he could not remember by whom.",lines:[
     {s:'npc',t:"Ah. The envoy. Sit, sit. Forgive the hour: the Company keeps its own clock."},
     {s:'npc',t:"Three cargoes lost on the coast road this season. Bolts of cloth and machinery. Gone somewhere between the harbour and our warehouses."},
