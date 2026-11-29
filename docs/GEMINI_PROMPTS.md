@@ -53,8 +53,8 @@ Armour: brown leather. Under the armour: a light blue jerkin in tatters (torn he
 Repaint the Grey Men, a gang of cult heavies in grey-black, keeping the layout.
 Their faces must SHOW under the deep cowls: ordinary hard faces, only darkened by the cowl's shadow (deepest at the brow and the far side). The eyes stay visible. Dark plate over grey robes.
 
-## Miguel (attach art/raw/miguel_sheet_ref.png and art/ref/miguel_ref.png)
-Repaint Miguel Alberto Ibarra in the style of the attached reference drawing, keeping the sheet's layout:
+## Miguel (attach art/raw/miguel_sheet_ref.png only)
+Repaint Miguel Alberto Ibarra, a 17th-century Spanish swordsman, keeping the sheet's layout:
 - a wide-brimmed black hat;
 - a lean duellist's face with a thin moustache and a pointed goatee;
 - a brown leather doublet (cuera) with crossed leather belts, a broad belt and buckle;
