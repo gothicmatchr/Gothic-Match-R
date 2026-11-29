@@ -367,6 +367,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 ## Story (Jamil's outline; scenes in `js/story.js`)
 - The player is **the Envoy**: sent from the city by a trading company (the Gilt Anchor, Factor Hollis Vane) to find out
   why trade imports are going missing on the coast road. The town isn't known at first (it turns out to be Brackmoor, near
+- **Reading time** (Jamil: every declaration must be readable before its action): enemy specials wait `READ` (1.4 s)
+  after their line before acting (summons, knives, volleys, wind, bombs, vials, Cross Slash, freeze, chains, hold still);
+  rage waits `RAGE_READ` (2 s) before tearing up the board.
   the coast). Reports speak of wild murderous beasts, or something worse. Morwen knows the occult is behind it: a cult
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
   old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.

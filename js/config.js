@@ -65,7 +65,8 @@ const TURN_CAP=45;
 // A cleave gem left unused for CLEAVE_LIFE of your turns cracks into an ordinary gem (hairline cracks on its last turn).
 // CRUSH_BARE: a crush on a foe with no armour left deals this share of the last piece's durability (was 1: 170 to Harrow).
 // RAGE_READ: seconds between the rage line and the board tearing up.
-const CRUSH_BARE=.4,RAGE_READ=2;
+// READ: seconds every enemy declaration stays up before its action fires (Jamil: time to read it first).
+const CRUSH_BARE=.4,RAGE_READ=2,READ=1.4;
 const FOE_DMG=(typeof window!=="undefined"&&window.__FD)||1.3,CLEAVE_LIFE=4;  // __FD: the balance sim tries other values
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;

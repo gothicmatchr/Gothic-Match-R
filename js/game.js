@@ -425,7 +425,7 @@ function runVolley(){Stat.act('foe','summon: arrow barrage');state='lackey';say(
   const first=savedCleaves().slice(0,2).map(g=>{breakCleave(g,true);return g.y*N+g.x});  // the first arrows find saved cleave gems
   const ks=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t<TYPES&&!first.includes(r*N+c))ks.push(r*N+c);
   for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.unshift(...first);
-  volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-.25-i*.09,hit:false}))}}
+  volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-READ-i*.09,hit:false}))}}
 function volleyTick(dt){const V=volley;V.t+=dt;let one=0;
   for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true);
     burstFx(br.left+(a.c+.5)*cell,br.top+(a.r+.5)*cell,['#ffffff','#c8a070','#7a5a3a'],8,cell*3);bump(a.c+.5,a.r+.5,1.2,1.8);if(!one++)Sfx.hit(false);buzz(10)}}
@@ -447,13 +447,13 @@ function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',tr
     setTimeout(()=>{if(state!=='lackey')return;hurtMe(foe.stab||7,'Jack stabs!');Sfx.hit(n===JACK_STABS-1);shake();buzz([30,20,60]);
       const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width*(.3+.4*Math.random()),r.top+r.height/2,['#ffffff','#c9d0d8'],10,r.width*.04);
       if(++n<JACK_STABS)setTimeout(stab,320);else setTimeout(()=>{L.classList.remove('on','pounce');if(state==='lackey'){state='idle';afterTurn()}},650)},230)};
-  setTimeout(stab,1400)}
+  setTimeout(stab,Math.max(1400,READ*1000))}
 // Aisling's summon: a hellish portal tears open over your board and KNIVES eldritch knives fly from it at your HP bar
 // (KNIFE_DMG each; a ward stops one).
 let knives=null;
 function runPortal(){Stat.act('foe','summon: eldritch knives');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#c89aff">'+foe.key+' opens a door to somewhere worse</span>','foe');
-  knives={t:0,a:Array.from({length:KNIVES},(_,i)=>({t:-.7-i*.16,hit:false,dx:(Math.random()-.5)*1.6}))}}
+  knives={t:0,a:Array.from({length:KNIVES},(_,i)=>({t:-READ-i*.16,hit:false,dx:(Math.random()-.5)*1.6}))}}
 function knivesTick(dt){const K=knives;K.t+=dt;let one=0;
   for(const a of K.a){a.t+=dt;if(!a.hit&&a.t>=.42){a.hit=true;hurtMe(KNIFE_DMG,'Eldritch knife');if(!one++)Sfx.hit(false);buzz(20);
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),['#cdb4ec','#9a72c4','#ffffff'],8,r.width*.04)}}
@@ -468,7 +468,7 @@ let frozen=-1;
 function eldritchFreeze(){const kinds=[1,2,3,4,5].filter(t=>grid.some(row=>row.some(g=>g&&g.t===t))&&hasMove(t));if(!kinds.length)return;frozen=kinds[Math.floor(Math.random()*kinds.length)];  // never a kind that would leave you no move
   Stat.note('freeze: '+GEMS[frozen].n);sayText(foe.lines.freeze?foe.lines.freeze[Math.floor(Math.random()*foe.lines.freeze.length)]:'Be still.');Sfx.drain();buzz([20,30,20]);
   pop('<span style="color:#c89aff">Be still</span><small>'+GEMS[frozen].n+' gems won\'t move for you this turn</small>','foe');boardDirty=true;
-  setTimeout(()=>{if(state==='idle'&&phase==='player')bindBoard()},500)}
+  setTimeout(()=>{if(state==='idle'&&phase==='player')bindBoard()},READ*1000)}
 function drawFrozen(){const u=Math.max(1,Math.round(cell/30));for(const row of grid)for(const g of row){if(!g||g.t!==frozen||g.pop)continue;const X=Math.round(g.x*cell),Y=Math.round(g.y*cell);
   ctx.fillStyle='rgba(154,114,196,.32)';ctx.fillRect(X+u*3,Y+u*3,cell-u*6,cell-u*6);ctx.fillStyle='#cdb4ec';  // frost: a violet veil and rime at the corners
   for(const[a,b]of[[3,3],[cell/u-5,3],[3,cell/u-5],[cell/u-5,cell/u-5]]){ctx.fillRect(X+a*u,Y+b*u,u*2,u);ctx.fillRect(X+a*u,Y+b*u,u,u*2)}}}
@@ -504,10 +504,11 @@ function drawChains(){if(!grid)return;const u=Math.max(1,Math.round(cell/30));fo
     ctx.fillStyle=k%10?'#6e7684':'#c4cad2';ctx.fillRect(lx,ly,u*5,u*5);ctx.fillStyle='#1c1e26';ctx.fillRect(lx+u*2,ly+u*2,u,u);ctx.fillStyle='#eceef2';ctx.fillRect(lx,ly,u*2,u)}}}
 // "Don't move." A countdown: if the phone moves (or you touch the screen), he lands a heavy blow; stay still and he overreaches
 let stillT=null;
-function holdStill(){Stat.act('foe','fourth wall: hold still');state='lackey';motion=0;stillT={t:0,moved:false};sayText(foe.lines.still[Math.floor(Math.random()*foe.lines.still.length)]);
+function holdStill(){Stat.act('foe','fourth wall: hold still');state='lackey';motion=0;stillT={t:-READ,moved:false};sayText(foe.lines.still[Math.floor(Math.random()*foe.lines.still.length)]);
   pop('<span style="color:#ff9ad5">Don\'t move</span><small>Hold your phone still</small>','foe');Sfx.drain();buzz(200)}
 addEventListener('pointerdown',()=>{if(stillT)stillT.moved=true},true);
-function stillTick(dt){const S=stillT,L=STILL_SECS;S.t+=dt;if(S.t>.35&&motion>STILL_MS2)S.moved=true;motion*=Math.exp(-dt*4);  // a short grace as the countdown appears
+function stillTick(dt){const S=stillT,L=STILL_SECS;S.t+=dt;if(S.t<0){motion=0;return}  // reading time first
+  if(S.t>.35&&motion>STILL_MS2)S.moved=true;motion*=Math.exp(-dt*4);  // a short grace as the countdown appears
   const n=Math.ceil(L-S.t);if(n!==S.n&&n>0){S.n=n;strikeBanner(String(n),.9);Sfx.clunk(true);buzz(30)}
   if(S.moved||S.t>=L){stillT=null;if(S.moved){hurtMe(foe.big,'You moved');shake('board',true);sayText('I told you.')}
     else{const d=STILL_COUNTER;foeHp=Math.max(1,foeHp-d);strikeFx(d,undefined,1);renderFoe();pop('<span style="color:#7ff5e1">He overreaches</span><small>Your stillness opens him up −'+d+'</small>');sayText('...Clever.')}
@@ -520,7 +521,7 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';S
 // Aisling's "Be still" also wraps the whole board in chains (Jamil): shake the phone BIND_SHAKES times within BIND_SECS
 // (taps on the board count half, for phones without a motion sensor). Fail and they tighten, then snap off into your HP.
 let bind=null;
-function bindBoard(){bind={t:0,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
+function bindBoard(){bind={t:-READ,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
   pop('<span style="color:#c4cad2">Bound</span><small>Shake your phone to break free</small>','foe');noSensorHint('Tap the board fast to break free')}
 function bindShake(k){const B=bind;if(!B||B.fail||B.done)return;B.n+=k;Sfx.crush(false);bump(Math.random()*N,Math.random()*N,1.2,3);buzz(Array.from({length:Math.ceil(B.n)},()=>35));
   if(B.n>=BIND_SHAKES){B.done=B.t;const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);Sfx.boom(2);pop('<span style="color:#7ff5e1">Free</span>')}}
@@ -544,7 +545,7 @@ function drawBind(){const B=bind;if(B.done)return;const u=Math.max(2,Math.round(
 let bomb=null,bombDone=false;
 function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=foe.lines.bomb;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   const S=savedCleaves(),tg=S.length?S[Math.floor(Math.random()*S.length)]:null,cl=v=>Math.max(1,Math.min(N-2,v));  // aims at a saved cleave gem
-  const r=tg?cl(tg.y):1+Math.floor(Math.random()*(N-2)),c=tg?cl(tg.x):1+Math.floor(Math.random()*(N-2));bomb={r,c,t:0};pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
+  const r=tg?cl(tg.y):1+Math.floor(Math.random()*(N-2)),c=tg?cl(tg.x):1+Math.floor(Math.random()*(N-2));setTimeout(()=>{if(state==='spell')bomb={r,c,t:0}},READ*1000);pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
 function bombTick(dt){const B=bomb;B.t+=dt;
   if(!B.boom&&B.t>=BOMB_FALL+BOMB_FUSE){B.boom=true;const br=cv.getBoundingClientRect(),cells=[];
     for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(g&&g.t===SP)breakCleave(g,true);if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
@@ -560,7 +561,7 @@ let wind=null;
 function runWind(){Stat.act('foe','summon: cold wind');state='lackey';say('lackey',true);Sfx.hiss();buzz([30,30,30,30,60]);
   pop('<span style="color:#b0d0f8">A cold wind off the sea</span>','foe');const ks=grid.flat().filter(g=>g&&g.t<SP);
   for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
-  wind={t:0,g:ks.slice(0,WIND_N).map((g,i)=>({g,d:.15+i*.07})),hurt:false}}
+  wind={t:-READ,g:ks.slice(0,WIND_N).map((g,i)=>({g,d:.15+i*.07})),hurt:false}}
 function windTick(dt){const W=wind;W.t+=dt;for(const o of W.g){const k=W.t-o.d;if(k>0&&!o.g.pop){o.g.jx=k*k*14;o.g.jy=-k*1.2;if(o.g.jx>N){o.g.pop=true;o.g.burst=true;o.g.jx=0;o.g.jy=0}}}
   if(!W.hurt&&W.t>.6){W.hurt=true;hurtMe(foe.windDmg||WIND_DMG,'Cold wind');flash($('vbMe'),'hurt')}
   if(W.g.every(o=>o.g.pop)&&W.t>1.4){wind=null;popExtra=0;state='popping';popT=0}}
@@ -572,20 +573,20 @@ function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';sa
   const stab=()=>{if(state!=='lackey')return;const f=$('foe');f.classList.remove('flinch');Pose.strike&&Pose.strike();hurtMe(WRIST_DMG,'Wrist knife');Sfx.hit(n===WRIST_STABS-1);shake('board');buzz([30,20,60]);
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),['#ffffff','#c9d0d8'],10,r.width*.04);
     if(++n<WRIST_STABS)setTimeout(stab,380);else setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},600)};
-  setTimeout(stab,700)}
+  setTimeout(stab,READ*1000)}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
-  Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
+  setTimeout(()=>Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
       const d=Math.max(0,Math.min(foe.bite||16,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
       if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">Mutt bites -'+d+'</span>','foe')}},
-    ()=>{if(state!=='lackey')return;state='idle';afterTurn()})}
+    ()=>{if(state!=='lackey')return;state='idle';afterTurn()}),READ*1000)}
 function throwVial(){Stat.act('foe','vial (poison)');state='spell';const L=foe.lines.vial;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#9ab060">'+foe.key+' throws a vial!</span>','foe');
   const f=$('foe').getBoundingClientRect(),hb=$('vbMe').getBoundingClientRect();
-  Vial.toss([f.left+f.width*.3,f.top+f.height*.55],[hb.left+hb.width/2,hb.top+hb.height*.3],()=>{if(state!=='spell')return;
+  setTimeout(()=>Vial.toss([f.left+f.width*.3,f.top+f.height*.55],[hb.left+hb.width/2,hb.top+hb.height*.3],()=>{if(state!=='spell')return;
     const x=hb.left+hb.width/2,y=hb.top+hb.height*.3;Sfx.vial();shake();buzz([40,30,90]);
     burstFx(x,y,['#eceef2','#c4cad2','#9aa2ae'],lowFx?8:14,cell*5);burstFx(x,y,['#4f8a7a','#2f5e55','#6e4a30','#8cc0aa'],lowFx?14:28,cell*6);  // glass, then the murky splash
     poison=poisonTurns();renderMe();pop('<span style="color:#9ab060">Poisoned!</span><small>'+poison+' turns</small>','foe');
-    setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)})}
+    setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)}),READ*1000)}
 function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,Math.round(MAXHP*poisonHit()));hp-=d;poison--;renderMe();flash($('vbMe'),'hurt');Sfx.poison();
   const hb=$('vbMe').getBoundingClientRect();burstFx(hb.left+hb.width/2,hb.top+hb.height*(.3+.4*Math.random()),['#4f8a7a','#2f5e55','#8cc0aa'],lowFx?6:12,cell*2.5);
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
@@ -633,14 +634,14 @@ function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||pha
   renderRelics();buzz(20)}
 function runFamiliar(){Stat.act('foe','summon: Vesper');state='lackey';say('lackey',true);Sfx.caw();
   pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
-  Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
+  setTimeout(()=>Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s talons find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
       const d=Math.max(0,Math.min(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1)),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Vesper takes more
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
       const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?8:16;
       for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120})},
     ()=>{if(state!=='lackey')return;const h=Math.min(famD,foe.hp-foeHp);famD=0;foeHp+=h;renderFoe();
-      if(h)pop('<span style="color:#c89aff">Morwen drinks your life +'+h+'</span>','foe');endFamiliar(300)})}
+      if(h)pop('<span style="color:#c89aff">Morwen drinks your life +'+h+'</span>','foe');endFamiliar(300)}),READ*1000)}
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function startRage(){Stat.act('foe','rage');
@@ -668,11 +669,11 @@ const L8=(col,x,y,r,dur,a)=>{if(window.bgLight&&!lowFx)window.bgLight(col,x,y,r,
 // shatters and counts as his (strikes on you at half weight, Plus heals him, coins are stolen, his ??? bar fills).
 let crossDone=false,xslash=null;
 function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.lines.cross;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#8cc0d8">'+foe.name+' cuts a Cross Slash!</span>','foe');
-  xslash={t:0};Sfx.snap();L8('#8cc0d8',.5,.55,.9,.6,.45);setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60]);
+  setTimeout(()=>{if(state!=='spell')return;xslash={t:0};Sfx.snap();L8('#8cc0d8',.5,.55,.9,.6,.45);setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60])},READ*1000-420);
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
     for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t===SP){breakCleave(g,true);Stat.note('cross slash cut a cleave gem')}if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
-    phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},420)}
+    phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},READ*1000)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
 function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
   const leave=()=>{state='over';Stat.end('DRIVEN OFF');$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
