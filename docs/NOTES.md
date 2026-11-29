@@ -369,6 +369,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 
 - Necks (Jamil: front on only an inch or two of neck shows): every man's head sits `HEAD_DY` (8) units lower (`headDy`,
   which also moves the helm and the pixel face); women already use 13.333.
+- Imported arms: img/bodies/<key>_arms.png (rig canvases lU, lF, rU, rF), tools/art/import_arms.py stretches each generated
+  piece onto the game's own outline (offsets in art/raw/<key>_arms_ref.json); the rotation cache is cleared after.
 - Imported armour (Gemini test): `?bodies=img` paints img/bodies/<key>.png (4 pieces of 180x153) over the piece canvases
   (`IMPORTED_BODIES`); tools/art/import_body.py fills the game's own piece shapes (art/raw/<key>_pieces_ref.png) with colours
   sampled from the repainted reference. Oren first.
