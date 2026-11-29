@@ -33,7 +33,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
 keepsakes, journal pages, title screen. Art rebrand in progress: Gemini art is the default (`?classic` = code-drawn).
 Imported (Nov 2026 redesign, docs/REDESIGN.md): every enemy, plus Mutt and Andressa (tools/art/import_extras.py, img/mutt.png,
-img/andressa.png). Retries still open: August3 face, Aisling arms. Oren: armS 1.3 (bigger rig arms), Gemini sleeves/forearms, own cutlass kept (import_arms.py keepblade). Pipeline (docs/NOTES.md "Art rebrand"):
+img/andressa.png). Retries still open: August3 face. Aisling arms done (torn silk sleeves, salmon blocks cut from her pauldrons/helm). Oren: armS 1.3 (bigger rig arms), Gemini sleeves/forearms, own cutlass kept (import_arms.py keepblade). Pipeline (docs/NOTES.md "Art rebrand"):
 Jamil pastes/uploads `art/raw/<key>_sheet.png` → `python3 tools/art/import_all.py <Key> ramps.json` (ramps.json: export
 RAMPS from js/palette.js with node vm). Prompts: one per character (all_prompts.txt, sent to Jamil).
 Workflow with Gemini (it can't run the game): Gemini only paints sheets from reference layouts (brief: docs/GEMINI_BRIEF.md);
@@ -41,7 +41,7 @@ Claude does code, imports, render checks and pushes. Don't apply Gemini scripts 
 Next task: character redesigns with Jamil: he gives creative changes, Claude rebuilds the code-drawn model (art.js), shows renders,
 exports refs (`node tools/art/export_refs.js <Key>` + `python3 tools/art/make_sheet.py <key>`) and writes a Gemini prompt; Jamil relays.
 Recent (Nov 2026): Miguel secret island fight (after Dask, 960 gold), keepsake rebalance (3rd slot after soundly beating Aisling),
-gold scarcer (steal 3/coin, cleave gold 3-5), chalice heal 6%. Known art issues: salmon fringe on Aisling and August3 bodies, Oren arms small.
+gold scarcer (steal 3/coin, cleave gold 3-5), chalice heal 6%. Known art issues: salmon fringe on August3 body.
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
