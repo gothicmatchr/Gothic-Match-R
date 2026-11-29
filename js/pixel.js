@@ -560,7 +560,7 @@ const BGW=256;
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
   if(e.key==='Vane'&&VANE_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;  // GPT's counting room (tools/art/import_vane.py)
-    const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(VANE_BG,0,0,BGW,H,0,0,BGW,H);c.noFlame=1;return c}
+    const x=c.getContext('2d');x.imageSmoothingEnabled=false;const D=40;x.drawImage(VANE_BG,0,0,BGW-D,H,D,0,BGW-D,H);x.save();x.scale(-1,1);x.drawImage(VANE_BG,0,0,D,H,-D,0,D,H);x.restore();c.noFlame=1;return c}  // shifted right D px (Jamil: more sphere, less window); the gap mirrors the shelves
   if(e.scene.outdoor)return outdoorV2(e,H);
   if(e.scene.alley)return alleyV2(e,H);
   if(e.scene.pub)return pubV2(e,H);if(e.scene.cliff)return cliffV2(e,H);if(e.scene.cove)return coveV2(e,H);if(e.scene.hall)return hallV2(e,H);if(e.scene.bay)return bayV2(e,H);if(e.scene.steps)return stepsV2(e,H);
