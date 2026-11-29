@@ -7,12 +7,13 @@ const N=7,TYPES=6,SP=6,SL=7,CR=8,POP=0.5,MAXHP=100,EVERY=3,DMG=2.5,RED=0,GREEN=2
 const COLORS=[['#7a6090','#4e3862','#2a1a38'],['#8fd3ff','#1f7ae0','#0e3f86'],['#9df2a8','#21b34a','#0d6428'],['#ffe58a','#f5a623','#9a5b06'],['#d9a8ff','#8b3ee0','#4b1586'],['#ffb3d9','#ff4fa0','#a0105a']];
 // chalice caps were raised ~40% (Jamil: they filled too quickly); each chalice heals BUCKET_HEAL of max HP when fired
 const BUCKET_HEAL=.12;
+// chalice caps (Jamil): gems of that kind to fill ~ cap/pts: Shield ~18, Coin ~15, Granite (Square) ~31, Goblet (Star) ~15
 const GEMS=[
  {n:'Diamond',pts:10},
- {n:'Shield',pts:12,cap:180,atk:'Shield blast',dmg:22,fx:'22 armour damage'},
+ {n:'Shield',pts:12,cap:216,atk:'Shield blast',dmg:22,fx:'22 armour damage'},
  {n:'Plus',pts:8},
  {n:'Coin',pts:15,cap:230,atk:'Coin blast',dmg:27,fx:'3 hits of 9 armour damage'},
- {n:'Square',pts:20,cap:310,atk:'Square blast',dmg:33,fx:'33 armour damage'},
+ {n:'Square',pts:20,cap:620,atk:'Square blast',dmg:33,fx:'33 armour damage'},
  {n:'Star',pts:25,cap:385,atk:'Star blast',dmg:40,fx:'40 armour damage'}];
 // Items: bought with gold from the merchant after a win (price p) or mid-battle from the satchel at EMERGENCY_MULT x.
 // Carried in a satchel of SATCHEL slots; using one is a free action on your turn.
