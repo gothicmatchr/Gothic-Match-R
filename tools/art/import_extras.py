@@ -13,6 +13,23 @@ src = lambda k: next(p for p in (f'art/raw/{k}_sheet.png', f'art/raw/{k}_sheet.j
 def load(p):
     a = np.asarray(Image.open(p).convert('RGB'), float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
     return a, ~((((r + b) / 2 - g > 55) & (r > 110) & (b > 90)) | ((b > g + 25) & (r > g + 25)))  # magenta, its pink fringe, and dark magenta smears
+def blobs(m, q=8, n=5):  # the n biggest shapes at 1/q scale (thin haze and touching tails fall apart there), left to right, as full-res masks
+    h, w = m.shape; sm = m[:h // q * q, :w // q * q].reshape(h // q, q, w // q, q).mean((1, 3)) > .6; H, W = sm.shape
+    lab = np.zeros((H, W), int); k = 0; info = []
+    for y0 in range(H):
+        for x0 in range(W):
+            if sm[y0, x0] and not lab[y0, x0]:
+                k += 1; st = [(y0, x0)]; lab[y0, x0] = k; c = 0; xs = 0
+                while st:
+                    y, x = st.pop(); c += 1; xs += x
+                    for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                        if 0 <= yy < H and 0 <= xx < W and sm[yy, xx] and not lab[yy, xx]: lab[yy, xx] = k; st.append((yy, xx))
+                info.append((c, xs / c, k))
+    out = []
+    for c, cx, k in sorted(sorted(info)[-n:], key=lambda t: t[1]):
+        g = lab == k; g = g | np.roll(g, 1, 0) | np.roll(g, -1, 0) | np.roll(g, 1, 1) | np.roll(g, -1, 1)  # grow 1 cell back over the edge
+        full = np.zeros_like(m); full[:H * q, :W * q] = np.kron(g, np.ones((q, q), bool)); out.append(m & full)
+    return out
 def bbox(m):
     ys, xs = np.where(m); return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
 def down(a, m, tw, th, cover=.5):  # area-average the opaque pixels of a (h,w) region into tw x th, snapped to the palette
@@ -31,14 +48,22 @@ a, m = load(src('mutt')); sx, sy = a.shape[1] / (lay['size'][0] * S), a.shape[0]
 ra, rm = load('art/raw/mutt_sheet_ref.png')
 frames = []
 MIRROR = 1  # Gemini drew him facing right; the game's frames face left
-for k in ('stand', 'run1', 'run2', 'leap', 'bite'):
-    X, Y, W, H = lay['parts'][k]; G = 6  # each pose's box, padded halfway into the gaps (Gemini drifts)
-    gx0, gy0, gx1, gy1 = [round(v) for v in ((X - G / 2) * S * sx, (Y - G / 2) * S * sy, (X + W + G / 2) * S * sx, (Y + H + G / 2) * S * sy)]
-    gm = m[gy0:gy1, gx0:gx1]; bx0, by0, bx1, by1 = bbox(gm)
+# Gemini paints bigger than the layout and the poses touch, so each pose is found as its own shape (not cut from the layout box)
+# and all five share one scale (fitted on the stand pose's height), feet on the layout's ground line: no per-pose stretching
+dogs = blobs(m); K = None
+for k, gm in zip(('stand', 'run1', 'run2', 'leap', 'bite'), dogs):
+    X, Y, W, H = lay['parts'][k]; bx0, by0, bx1, by1 = bbox(gm)
     rx0, ry0, rx1, ry1 = bbox(rm[Y * S:(Y + H) * S, X * S:(X + W) * S]); rx0, ry0, rx1, ry1 = rx0 // S, ry0 // S, -(-rx1 // S), -(-ry1 // S)
+    if K is None: K = min((ry1 - ry0) / (by1 - by0), (W - 1) / (bx1 - bx0))
+    tw, th = min(W, round((bx1 - bx0) * K)), min(ry1, round((by1 - by0) * K)); x0 = max(0, min(W - tw, (rx0 + rx1 - tw) // 2)); y0 = ry1 - th
     f = np.zeros((H, W, 4), np.uint8)
-    f[ry0:ry1, rx0:rx1] = down(a[gy0:gy1, gx0:gx1][by0:by1, bx0:bx1], gm[by0:by1, bx0:bx1], rx1 - rx0, ry1 - ry0)
+    f[y0:ry1, x0:x0 + tw] = down(a[by0:by1, bx0:bx1], gm[by0:by1, bx0:bx1], tw, th)
     frames.append(f[:, ::-1] if MIRROR else f)
+# the stand pose's jaw is lost in a magenta smear on Gemini's sheet: its head (left of the neck) is taken from run2, 1 px left
+st, r2 = frames[0], frames[2]
+for y in range(36):
+    for x in range(51):
+        if x <= (19 if y < 9 else 13 if y <= 15 else -1): st[y, x] = r2[y, x + 1] if x + 1 < 51 else 0
 Image.fromarray(np.concatenate(frames, 1), 'RGBA').save('img/mutt.png', optimize=True); print('img/mutt.png', (51 * 5, 36))
 # Andressa: three bow frames (art/raw/andressa_frames.*: ready, full draw, loosed) if Gemini has painted them, else the one bust
 fr = next((p for p in ('art/raw/andressa_frames.png', 'art/raw/andressa_frames.jpg') if os.path.exists(p)), None)

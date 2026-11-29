@@ -701,7 +701,7 @@ function roseBeam(x,w,H,floorY,c){const P=[w.cx-52,floorY+9],dx=P[0]-w.cx,dy=P[1
 /* Poor Jack's stage: a back alley at night, seen down its length. Brick walls close in on both sides towards a far wall
    with a dark arch; a slit of starry sky above, a washing line of patched rags strung across, a shuttered window with
    candlelight on the left, crates (his hiding place) at the left wall, an iron lantern on a bracket on the right (its flame
-   animated by drawBackdrop: oneFlame), wet cobbles with a puddle catching the lamp, and a little ground mist. */
+   animated by drawBackdrop: oneFlame), wet cobbles with a puddle catching the lamp. */
 function alleyV2(e,H){
   const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),O=RAMPS.obsidian,G=RAMPS.gold,Lr=RAMPS.leather,Mn=RAMPS.moon,Ox=RAMPS.oxblood,Bn=RAMPS.bone;
   let seed=19;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
@@ -743,15 +743,13 @@ function alleyV2(e,H){
   for(let Y=hz+1;Y<H;Y++){const t=(Y-hz)/(H-hz),xl=fx0*(1-t)*(1-t)*.0+wl(1-Math.min(1,t*1.1),1)[0],xr=wr(1-Math.min(1,t*1.1),1)[0];
     const rowh=Math.max(2,Math.round(2+t*7)),r=Math.floor((Y-hz)/rowh);
     for(let X=Math.max(0,Math.floor(xl));X<Math.min(BGW,xr);X++){const cw=Math.max(3,Math.round(4+t*12)),edge=(Y-hz)%rowh===0||((X+r*cw/2)%cw)<1;
-      R(edge?O[1]:(((X*13+Y*7)%29===0)?Mn[0]:t>.6?O[3]:O[2]),X,Y,1,1)}}
+      R(edge?O[1]:t>.6?O[3]:O[2],X,Y,1,1)}}  // no pale glint pattern (Jamil: read as dots behind Jack)
   for(let Y=H-34;Y<H-14;Y++)for(let X=lx-34;X<lx+30;X++){const e2=((X-lx+2)/32)**2+((Y-(H-24))/9)**2;if(e2>1)continue;R(dith(X,Y,.5)?O[1]:O[0],X,Y,1,1);
     if(Math.abs(X-lx)<3&&dith(X,Y,.6))R(G[(Y&1)?3:4],X,Y,1,1);if(e2<.3&&dith(X,Y,.15))R(Mn[1],X,Y,1,1)}
   // crates and a barrel at the left wall (where Jack keeps things hidden)
   const crate=(cx,cy,w,h)=>{R(Lr[2],cx,cy,w,h);R(Lr[3],cx,cy,w,2);R(Lr[1],cx,cy+h-2,w,2);for(let i=0;i<w;i+=5)R(Lr[1],cx+i,cy,1,h);R(Lr[1],cx,cy,w,1);R(Lr[1],cx,cy,1,h);R(Lr[1],cx+w-1,cy,1,h)};
   crate(4,H-46,30,26);crate(10,H-66,22,20);
   for(let Y=H-40;Y<H-12;Y++){const w=Math.round(9-Math.abs(Y-(H-26))*.12);R(Lr[2],40-w,Y,w*2,1);if((Y-(H-40))%9===0)R(O[1],40-w,Y,w*2,1);R(Lr[3],40-w,Y,2,1)}
-  // a little ground mist
-  for(let Y=hz-4;Y<hz+10;Y++)for(let X=fx0-30;X<fx1+30;X++)if(dith(X,Y,.06*(1-Math.abs(Y-hz-3)/8)))R(Mn[0],X,Y,1,1);
   c.scx=lx;c.scy=ly+1;c.oneFlame=1;c.motes=[fx0-10,fx1+10];
   return c}
 backdrop=backdropV2;

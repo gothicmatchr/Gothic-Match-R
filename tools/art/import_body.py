@@ -31,6 +31,12 @@ for p in range(4):
             continue
         col = np.median(blk, 0)
         out[ay, p * GW + ax] = [*P[((P - col) ** 2).sum(1).argmin()].astype(int), 255]
+OX = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramps['oxblood']])
+def defringe(o):  # magenta bleed snaps to oxblood/salmon on the silhouette's edge (dotted red rim in game): make it the dark outline
+    op = o[..., 3] > 0; edge = op & ~(np.roll(op, 1, 0) & np.roll(op, -1, 0) & np.roll(op, 1, 1) & np.roll(op, -1, 1))
+    red = (o[..., None, :3].astype(int) == OX[None, None]).all(-1).any(-1); o[edge & red, :3] = [int(ramps['obsidian'][0][i:i + 2], 16) for i in (1, 3, 5)]
+    return o
+out = defringe(out)
 os.makedirs('img/bodies', exist_ok=True)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{key}.png', optimize=True)
 print(f'img/bodies/{key}.png', out.shape)
@@ -48,5 +54,6 @@ if len(sys.argv) > 4:  # the body under the armour
         col = np.median(blk, 0)
         if col[0] > 180 and col[2] > 180 and col[1] < 110: continue  # magenta where the new art leaves a gap
         ob[ay, ax] = [*P[((P - col) ** 2).sum(1).argmin()].astype(int), 255]
+    ob = defringe(ob)
     Image.fromarray(ob, 'RGBA').save(f'img/bodies/{key}_base.png', optimize=True)
     print(f'img/bodies/{key}_base.png')
