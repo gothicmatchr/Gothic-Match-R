@@ -274,7 +274,7 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     setTimeout(()=>{if(state!=='replay')return;const prev=phase;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n],xm=mine?' x'+r.n:'';pop('<span style="color:#ff9ad5">'+ord+' strike'+xm+'!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord+' strike'+xm+'!',1.6);shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n];pop('<span style="color:#fff3c4">'+ord+' strike!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord+' strike!',1.6,true);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.22;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
@@ -872,7 +872,8 @@ function battle(opt){summonN=0;hoardSaid=false;myTurnN=0;fullAt={};
 }
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
-function strikeBanner(s,life){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,title:true})}
+// the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
+function strikeBanner(s,life,hit){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.58:.36})}
 function showMult(n,foeSide){Stat.chain(n);const m=$('mult');m.textContent='×'+n;m.className='mult on'+(foeSide?' foe':'')+' l'+Math.min(n,5);flash(m,'kick')}
 function hideMult(){$('mult').classList.remove('on')}
 function step(){
@@ -1427,7 +1428,7 @@ function draw(){
     ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
     ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
-  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?.44:.62))+'px Marcellus,system-ui,sans-serif';const y=Math.max(cell*.4,(f.y-(1-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
+  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?f.tsz||.44:.62))+'px Marcellus,system-ui,sans-serif';const y=Math.max(cell*.4,(f.y-(1-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
 }
 
 /* ---------- input ---------- */

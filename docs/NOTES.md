@@ -258,6 +258,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Balance bot after this (6/enemy): your turns ~12–17 per fight (was ~17–25), enemy turns ~3–6, all wins.
 - Multi-strike banners (`strikeBanner`) share one spot mid-board; each replaces the last (they used to pile up).
   Your multi-strike counter shows live and counts up as each cascade adds a new kind (Jamil: it used to appear late).
+  Build-up banners are small and pink; the strikes themselves ("Second strike!", no "x2") big and pale gold.
 - Each burst of held blows shows its total damage as a number over the enemy (`dmgNums`, drawn on the fx layer).
 - Match chains: each cascade link multiplies damage and bucket fill (x2, x3…) for you; the enemy's
   chains multiply his damage up to x2 (`FOE_CHAIN_MAX`). A live ×N badge (top right of the board,
