@@ -641,7 +641,8 @@ function bestPlayerMove(){const T0=types();let best=null,bs=0;
   for(const axis of['h','v'])for(let i=0;i<N;i++){const L0=lineOf(T0,axis,i);for(let o=0;o<N;o++){if(L0[o]>=SP)continue;
     for(let t=0;t<N;t++){if(t===o)continue;const T=T0.map(r=>r.slice());setLine(T,axis,i,slide(L0,o,t));const m=matchesIn(T,'p');if(!m.hit.size)continue;
       const kinds=new Set();let n=0,reds=0;m.hit.forEach(k=>{const v=T[Math.floor(k/N)][k%N];kinds.add(v);n++;if(v===RED)reds++});
-      const sc=n-reds*1.5+kinds.size*3+(m.big&&m.big.length?4:0)+Math.random()*.3;if(sc>bs){bs=sc;best={axis,i,o,t}}}}}
+      let bg=0;for(const B of m.big||[])bg+=B.shape==='LT'||B.length>=5?8:5;  // an L/T or a 5-line is worth more than an extra kind (Jamil: it skipped an L)
+      const sc=n-reds*1.5+(kinds.size-1)*4+bg+Math.random()*.3;if(sc>bs){bs=sc;best={axis,i,o,t}}}}}
   return best}
 function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||phase!=='player'){nudge(el);Sfx.clunk(locked);return}
   Stat.act('you','relic: '+r.n);
