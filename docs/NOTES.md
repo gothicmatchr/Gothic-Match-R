@@ -396,7 +396,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   y < 189 (of 216x297), so rest guards and THREAT hold the blade upright beside the shoulder.
 - Art fixes (Nov 2026): Oren's base lost its painted shirt sleeves (four arms); Harrow's head and face grown 1.3x up
   from the neck (face panel [50,38,80,84]); August3 wears August's painted head and face (his own was blocky) and lost the
-  salmon caps on his pauldrons. Re-importing these with import_all.py would undo the fixes.
+  salmon caps on his pauldrons; Morwen, August and Lorcan had armour painted on their upper arms (it stayed after
+  the pauldrons broke): Morwen's is now sleeve cloth, August's and Lorcan's bare skin. Re-importing these with import_all.py would undo the fixes.
 - Imported armour (Gemini test): `?bodies=img` paints img/bodies/<key>.png (4 pieces of 180x153) over the piece canvases
   (`IMPORTED_BODIES`); tools/art/import_body.py fills the game's own piece shapes (art/raw/<key>_pieces_ref.png) with colours
   sampled from the repainted reference. Oren first.
