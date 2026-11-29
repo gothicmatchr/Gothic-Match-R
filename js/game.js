@@ -879,7 +879,7 @@ function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
   if(!hit.size){hideMult();combo=0;noGauge=false;firstStep=false;state='idle';
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
-      strikeBanner('Multi-strike x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
+      strikeBanner('Multi-strike x'+hits+'!',1.2);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
@@ -896,7 +896,8 @@ function step(){
   hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:kinds,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
-    if(mv)Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)})}
+    if(mv){const n0=mv.kinds.size;Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)});
+      const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){strikeBanner('Multi-strike x'+n+'!',1.4);Sfx.forge();buzz(20)}}}  // live: counts up as cascades add kinds (Jamil)
   firstStep=false;
   if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
   if(dbl){const hits=Math.min(4,kinds);strikeBanner('Multi-strike x'+hits+'!',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
