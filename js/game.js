@@ -1052,7 +1052,8 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
 function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
     burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#c8283e'],h.kind==='perfect'?50:24,cell*8);rings.push({x:h.x,y:h.y,t:0});
-    if(p>=4){const d=Math.round(foe.arm[3][2]*h.cut*CRUSH_BARE);foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
+    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE);  // August: his unyielding plates (999) aren't a measure; his pauldrons are
+    foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
       floats.push({s:(h.kind==='perfect'?'CRUSH! ':'')+'-'+d,x:N/2,y:.6,life:1.5,big:h.kind==='perfect'});
