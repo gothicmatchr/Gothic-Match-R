@@ -29,7 +29,7 @@ His short, full brown beard wraps round the whole jaw to the ears. His forehead 
 Armour: clean, dark, polished plate with no buckles or rivets on the chest, and a steel gorget at the throat. Over the breastplate hangs a light, pale-grey cloth tabard with a thin gold edge. No cloak.
 
 ## Morwen (attach art/raw/morwen_sheet_ref.png)
-Repaint Sister Morwen, a witch-nun, keeping the layout. She has a pale manhwa-style face, black hair, green eyes and mauve lips. She wears violet armour with silver and gold trim, and a dark cloak.
+Repaint Sister Morwen, a witch-nun, keeping the layout. She has a pale, delicate face, black hair, green eyes and mauve lips. She wears violet armour with silver and gold trim, and a dark cloak.
 Under the armour: a dark violet gown, visibly tattered from the fight. Paint slashes across the bodice, a ragged torn shoulder, a torn hem, frayed edges and dust, with skin showing only through the tears. No blood.
 
 ## Dask (attach art/raw/dask_sheet_ref.png)

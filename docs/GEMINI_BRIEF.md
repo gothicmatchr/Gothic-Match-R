@@ -6,7 +6,7 @@ Paste this whole file to Gemini, then attach the files it names.
 A gothic match-3 battle game for Android phones. It's plain JavaScript, HTML and CSS drawn on a 2D canvas, with no build step and no frameworks. Each enemy stands on a stage above a 7×7 gem board. Their armour (pauldrons, helmet, faulds, cuirass) breaks off piece by piece as the player matches gems.
 
 ## Art rules (all assets)
-- **Style:** gothic pixel art inspired by *Castlevania: Symphony of the Night*. Use moody, low-key lighting from the upper left. It must be original: no likeness of any existing game character.
+- **Style:** original gothic pixel art: detailed 16-bit-era character portraits, dark fantasy, richly shaded. Use moody, low-key lighting from the upper left. It must be original: no likeness of any existing game character.
 - **Palette only:** every pixel must be a colour from `js/palette.js` (the `RAMPS` object: obsidian, midnight, moon, oxblood, gold, silver, verdigris, violet, skin, leather, rose, bone, sapphire, emerald, amethyst, garnet, pale, vsteel, osteel, flush). Use no other colours, no anti-aliasing, no gradients, no blur and no glow.
 - **One pixel size:** don't mix pixel scales. Use clean, hard 1-pixel outlines in the darkest obsidian/midnight tones.
 - **No blood, ever:** damage shows only as bruises, cuts as dark lines, dents and torn cloth. Don't put red fringes or red speckles on skin or cloth. Use red only where the design calls for it (crimson linings, a cockade, gems).
