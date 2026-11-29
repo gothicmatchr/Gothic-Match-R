@@ -218,7 +218,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Treated as a special: no gravity, slingshots push it aside, Andressa can shoot it.
 - **Slingshot gem** (L/T/cross): pull down and release; free action; pops gems in its path;
   hitting the current armour piece fires that piece's weak bucket ×1.5; no armour = **Stagger**
-  (Jamil; was a 16-HP body blow): the enemy's Summon/Power bar empties and their turn comes one later. Pushes force gems aside. No gravity. Specials can't destroy each other.
+  (Jamil; was a 16-HP body blow): the enemy's Summon/Power bar empties and their turn comes one later. Pushes force gems aside. Specials can't destroy each other.
+  Bare skin (Jamil, Nov 2026): while armour is left, a bolt that hits the body where no unbroken piece covers it hits for `SLING_SKIN` 10 and drains
+  `SLING_SKIN_DRAIN` 35% of the Summon/Power bar (`skinHit`). Slingshots always sink to the bottom row of their column (`collapse`); other specials keep no gravity.
   Drawn as a crossbow (`crossbow()` in game.js: recurve limbs, stock with steel rail, string to the
   nock). Idle nudge every 3.2 s on your turn: a small crossbow fades in over the gem, draws it down
   and lets go. No text label. Aiming shows the full crossbow flexing with the pull.

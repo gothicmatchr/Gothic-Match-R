@@ -1003,8 +1003,9 @@ function boxTick(dt){for(const p of boxParts){p.life-=dt;if(p.settled)continue;p
     if(p.y>p.floor-p.s/2){p.y=p.floor-p.s/2;if(Math.abs(p.vy)>2.5){p.vy=-p.vy*.3;p.vx*=.6}else{p.vy=0;p.settled=true}}}
   boxParts=boxParts.filter(p=>p.life>0)}
 function collapse(){
-  for(let c=0;c<N;c++){const fixed=new Set(),keep=[];
-    for(let r=N-1;r>=0;r--){const g=grid[r][c];if(!g.pop&&(g.t>=SP))fixed.add(r);else if(!g.pop)keep.push(g)}
+  for(let c=0;c<N;c++){const fixed=new Set(),keep=[],sl=[];  // slingshots sink to the bottom (Jamil): other specials stay put
+    for(let r=N-1;r>=0;r--){const g=grid[r][c];if(!g.pop&&g.t===SL)sl.push(g);else if(!g.pop&&(g.t>=SP))fixed.add(r);else if(!g.pop)keep.push(g)}
+    keep.unshift(...sl);
     let s=0,ki=0;for(let r=N-1;r>=0;r--){if(fixed.has(r))continue;grid[r][c]=keep[ki++]||gem(rnd(),c,-1-(s++))}}
   state='falling';
 }
@@ -1136,6 +1137,9 @@ function pixHit(el,x,y){if(!el||el.classList.contains('off'))return false;const 
   if(!el._a)el._a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
   const px=Math.floor((x-r.left)/r.width*el.width),py=Math.floor((y-r.top)/r.height*el.height);return el._a[(py*el.width+px)*4+3]>0}
 // returns the armour canvas that was hit (or null). Piercing shots can hit any intact piece, front-most first.
+// bare skin (Jamil): the bolt strikes the body where no unbroken armour piece covers it (only while some armour is left)
+function skinHit(x,y){if(piece()>=4)return null;const f=$('foe');for(const p of[0,1,2,3]){if(armDur[p]>0&&pixHit(f.querySelector('.arm[data-p="'+p+'"]'),x,y))return null}
+  const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)){b.dataset.skin=1;return b}}return null}
 function armourHit(x,y,pierce){
   if(pierce&&piece()<4){for(const p of[0,1,3,2]){if(armDur[p]<=0)continue;const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(pixHit(el,x,y))return el}return null}
   const el=target();return pixHit(el,x,y)?el:null}
@@ -1147,7 +1151,10 @@ function fireSling(D){Stat.act('you','slingshot');
 }
 function endSling(hit){
   const p=proj;proj=null;
-  if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later
+  if(hit&&p.skin){const d=SLING_SKIN;foeHp=Math.max(0,foeHp-d);power=Math.max(0,power-capOf()*SLING_SKIN_DRAIN);renderFoe();flash($('pwBar').parentNode,'bump');
+    strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a'});logIt('me','Slingshot on bare skin: '+d+' damage, power drained');
+    pop('<span style="color:#7ff5e1">Bare skin!</span><small>−'+d+' and his power drains</small>');Stat.note('sling skin');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
+  else if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later
     pop('<span style="color:#7ff5e1">Staggered!</span><small>'+foe.key+' reels: power drained, turn delayed</small>');floats.push({s:'Staggered!',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit!</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
@@ -1172,7 +1179,7 @@ function slingTick(dt){
         proj.cells.forEach(q=>{const qr=Math.floor(q/N),qc=q%N,dd=Math.hypot(qr-r,qc-c);if(dd<bd){bd=dd;bk=q}});
         if(bk>=0){const qr=Math.floor(bk/N),qc=bk%N,hole=grid[qr][qc];grid[qr][qc]=g;grid[r][c]=hole;proj.cells.delete(bk);proj.cells.add(k);proj.pushed.add(g);floats.push({s:'Pushed!',x:qc+.5,y:qr+.3,life:1});buzz(12)}}
       if(g&&g.t<SP&&!proj.cells.has(k)&&Math.hypot(bx-c-.5,by-r-.5)<.55){proj.cells.add(k);g.dying=0;g.burst=true;Sfx.pop(g.t);if(g.t<TYPES)burstCell(c,r,g.t,false);buzz(8)}}
-    else if(by<0){const hel=armourHit(proj.x,proj.y,proj.pierce);if(hel){proj.hit=true;proj.hold=.35;const el=hel;proj.hitP=el.dataset.p===undefined?4:+el.dataset.p;
+    else if(by<0){const hel=armourHit(proj.x,proj.y,proj.pierce)||skinHit(proj.x,proj.y);if(hel){proj.hit=true;proj.hold=.35;const el=hel;proj.hitP=el.dataset.p===undefined?4:+el.dataset.p;if(el.dataset.skin){delete el.dataset.skin;proj.skin=true}
         el.classList.remove('struck');void el.offsetWidth;el.classList.add('struck');setTimeout(()=>el.classList.remove('struck'),550);
         burstFx(proj.x,proj.y,['#ffffff','#7ff5e1','#3fd6c0',foe.armour,'#ffd166'],46,cell*9);rings.push({x:proj.x,y:proj.y,t:0});buzz(60);return}
       if(proj.y<st.top){burstFx(proj.x,st.top+4,['#7ff5e1','#ffffff'],12,cell*4);return endSling(false)}

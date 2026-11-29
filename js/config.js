@@ -33,6 +33,7 @@ const CRUSH_CUT={perfect:1,weak:.6,fizzle:.25},CRUSH_STAGE=3;  // a perfect Crus
 const ARMOUR_HIT=.6,ARMOUR_WEAK=3,ARMOUR_RESIST=.5;
 // Slingshot hits fire the piece's weak blast at this multiple (two good hits usually break a piece).
 const SLING_WEAK=2.2;
+const SLING_SKIN=10,SLING_SKIN_DRAIN=.35;  // a slingshot bolt on bare skin: 10 HP and 35% of the Summon/Power bar (Jamil)
 // Crush aim (golf style): hold the Crush gem and a marker sweeps across a meter while you hold; let go to stop it.
 // CRUSH_SWEEP = seconds for one pass, CRUSH_ZONE = width of the gold zone (share of the meter), CRUSH_NEAR = the band
 // either side of it that still counts as a weak blow. Anywhere else is a glancing blow (CRUSH_CUT.fizzle).
