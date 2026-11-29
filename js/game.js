@@ -412,6 +412,7 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
 function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
 function runLackey(){Stat.act('foe','summon: Andressa');const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
   state='lackey';say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
+  const AC=L.firstChild;if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
   pop('<span style="color:#c8a070">'+(cult?foe.name+' calls '+LACKEY.name+'!</span><small>Varro\'s archer, shooting for his life':'Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
@@ -419,8 +420,8 @@ function runLackey(){Stat.act('foe','summon: Andressa');const cult=foe.key!=='Va
   if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
   else{const row=[];for(let c=0;c<N;c++){const t=grid[N-1][c].t;if(t<SP)row.push(c)}tgt={r:N-1,c:row.length?row[Math.floor(Math.random()*row.length)]:0,special:false}}
   setTimeout(()=>{if(state!=='lackey')return;sayL(tgt.special?LL.special[Math.floor(Math.random()*LL.special.length)]:LL.none[Math.floor(Math.random()*LL.none.length)])},900);
-  setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');
-    const a=L.getBoundingClientRect(),br=cv.getBoundingClientRect(),sx=a.left+a.width*.85,sy=a.top+a.height*.54,tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
+  setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');if(AC&&AC.frame)AC.frame(2);const tp=AC&&AC.tip||[.85,.54];
+    const a=L.getBoundingClientRect(),br=cv.getBoundingClientRect(),sx=a.left+a.width*tp[0],sy=a.top+a.height*tp[1],tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
     arrow={x:sx,y:sy,sx,sy,tx,ty,t:0,dur:.6,tgt}},1900);
 }
 let arrow=null;

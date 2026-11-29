@@ -528,7 +528,8 @@ function catArt(){const B='#16121c',B2='#221a2a',hl='#3a2e48',eye='#c89aff';
 // Gemini's Andressa (img/andressa.png, 115 px tall, tools/art/import_extras.py); ?classic = code-drawn
 const ARCH_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/andressa.png?v=dev'});
 function archerArt(){
-  if(ARCH_IMG&&ARCH_IMG.complete&&ARCH_IMG.naturalWidth){const c=document.createElement('canvas');c.width=ARCH_IMG.naturalWidth;c.height=ARCH_IMG.naturalHeight;c.getContext('2d').drawImage(ARCH_IMG,0,0);return c}
+  if(ARCH_IMG&&ARCH_IMG.complete&&ARCH_IMG.naturalWidth){const W=ARCH_IMG.naturalWidth/3,H=ARCH_IMG.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
+    c.frame=i=>{const x=c.getContext('2d');x.clearRect(0,0,W,H);x.drawImage(ARCH_IMG,i*W,0,W,H,0,0,W,H)};c.frame(0);c.tip=[.93,.48];return c}  // 3 bow frames: ready, full draw, loosed
   const sk='#e2b896',skS=mix(sk,'#5a3050',.25),hr='#8a3a1a',hrD=mix(hr,'#000000',.4),jk='#6a4426',jkD=mix(jk,'#000000',.4),jkL=mix(jk,'#ffffff',.18),bow='#4a2a12',str='#e8dcc0',K='#2a1a10';
   const it=[{d:'M40 120Q40 96 46 86L74 86Q80 96 80 120Z',f:'#3a2a1a'},
     {d:'M44 64Q40 76 42 92L48 92L50 66Z',f:sk},{d:'M76 64Q86 70 96 66L98 72Q86 78 74 72Z',f:sk},

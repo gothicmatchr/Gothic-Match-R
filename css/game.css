@@ -446,7 +446,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .box.foeturn::before{opacity:.38}
 /* Poor Jack: Mutt and the thrown vial (js/jack.js) fly on fixed canvases; the poison badge and a sickly HP bar */
 #mutt,#vialfly{position:fixed;left:0;top:0;z-index:7;pointer-events:none;image-rendering:pixelated;will-change:transform}
-.pre-art.archart{image-rendering:pixelated;width:auto!important;height:96px!important;aspect-ratio:171/115}
+.pre-art.archart{image-rendering:pixelated;width:auto!important;height:96px!important;aspect-ratio:108/128}
 .pre-art.muttart{image-rendering:pixelated;width:auto!important;height:96px!important;aspect-ratio:51/36}
 .ward.poison{background:#2f5e55;color:#d8f0e0}
 .art2 .ward.poison{background:var(--ico) center/12px 18px no-repeat,#1e3a36}
