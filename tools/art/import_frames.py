@@ -42,6 +42,7 @@ for s in objs:
     elif w > 2.5 * h: by.setdefault('buttons', []).append(s)
     else: by['bow'] = s
 piece(by['frame'], 18, 18, 'frame')
+piece(by['grand'], 36, 36, 'frame_gem')  # quatrefoil gem corners: --frameG, slice 9, on the big panels
 piece(by['bow'], 36, 18, 'bow')
 bt = sorted(by['buttons'], key=lambda s: s[1].start)
 piece(bt[0], 48, 16, 'button')

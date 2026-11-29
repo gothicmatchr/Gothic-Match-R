@@ -282,7 +282,7 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
 // imported UI (Jamil's Gemini test, ?ui=img): frames, bow, chalice, HP pip, pouch and armour icons from img/ui/
 // (tools/art/import_icons.py, import_frames.py); the coin and ward stay code-drawn. Off = everything code-drawn.
 if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style,u=n=>'url('+new URL('img/ui/'+n+'.png?v=dev',location.href).href+')';document.documentElement.classList.add('ui-img');  // full URLs: a relative one in a CSS variable resolves against the stylesheet
-  st.setProperty('--frame',u('frame'));st.setProperty('--cloth',u('bow'));st.setProperty('--chalice',u('chalice'));st.setProperty('--pip',u('pip'));
+  st.setProperty('--frame',u('frame'));st.setProperty('--frameG',u('frame_gem')+' 9');st.setProperty('--cloth',u('bow'));st.setProperty('--chalice',u('chalice'));st.setProperty('--pip',u('pip'));
   st.setProperty('--pouch',u('pouch'));for(const p of[0,1,2,3])st.setProperty('--a'+p,u('a'+p))}
 /* ---------- parchment: a tiling pixel texture (bone ramp, fibres, foxing) for speech, end screens and the prelude ---------- */
 {const W=112,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),B=R_.bone;let seed=21;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
