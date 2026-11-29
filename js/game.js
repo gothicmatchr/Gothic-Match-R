@@ -312,15 +312,20 @@ function afterTurn(){rageHeal=false;
 }
 /* ---------- cleave gems: cracking, and each enemy's counter (Jamil: chains are the fun, counters the challenge) ----------
    savedCleaves(): unused cleave gems on the board. crackCleaves(): after each of your turns, any older than CLEAVE_LIFE shatters away and the gems above fall.
-   breakCleave(g,msg): a cleave gem turns into an ordinary gem with a puff of shards. iceCleave(g): it can't be used until
+   vanishCleave(g)/dropCleave(g): a broken cleave gem shatters away and the gems above fall. iceCleave(g): it can't be used until
    after your next turn. foe.counter picks the enemy's counter (run at the start of its turn, or inside its own attack). */
 const savedCleaves=()=>{const L=[];if(grid)for(const row of grid)for(const g of row)if(g&&g.t===SP&&!g.pop&&g.dying===undefined)L.push(g);return L};
-function breakCleave(g,quiet){g.t=1+Math.floor(Math.random()*5);g.born=undefined;g.iced=-1;g.wig=0;boardDirty=true;
+// a broken cleave gem shatters away (Jamil): it pops with the blast it is caught in (vanishCleave), or, when an enemy counter
+// breaks it on its own, its column drops straight away (dropCleave; any match this makes resolves with your next move)
+function vanishCleave(g,quiet){g.born=undefined;g.iced=-1;g.pop=true;g.burst=true;boardDirty=true;
   pixels(g.x+.5,g.y+.5,['#eceef2','#9aa2ae','#c9a24a'],lowFx?6:12,1.2);bump(g.x+.5,g.y+.5,.5,1.4);if(!quiet){Sfx.clunk(true);buzz(30)}}
+function dropCleave(g){let R=-1,C=-1;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]===g){R=r;C=c}if(R<0)return;vanishCleave(g);
+  const fixed=new Set(),keep=[],sl=[];for(let r=N-1;r>=0;r--){const h=grid[r][C];if(h.pop)continue;if(h.t===SL)sl.push(h);else if(h.t>=SP)fixed.add(r);else keep.push(h)}keep.unshift(...sl);
+  let s=0,ki=0;for(let r=N-1;r>=0;r--){if(fixed.has(r))continue;grid[r][C]=keep[ki++]||gem(rnd(),C,-1-(s++))}}
 // a fully cracked cleave shatters away (Jamil): the gems above fall into its place (afterTurn pops it, then collapse)
 let crackedNow=false;
 function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){
-    g.pop=true;crackedNow=true;pixels(g.x+.5,g.y+.5,['#eceef2','#9aa2ae','#c9a24a'],lowFx?6:12,1.2);bump(g.x+.5,g.y+.5,.5,1.4);n++}}
+    vanishCleave(g,true);crackedNow=true;n++}}
   if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems crack':'A cleave gem cracks')+'</span><small>Left unused too long</small>');Stat.note(n+' cleave gem(s) cracked')}}
 const iceCleave=g=>{g.iced=myTurnN+1;boardDirty=true};
 // the enemy's counter at the start of its turn: certain with 3+ cleaves saved, likelier the more you hoard
@@ -329,7 +334,7 @@ const COUNTER_TXT={smash:'smashes a bottle on your cleave gem',snatch:'Vesper sn
 function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TXT[C]||!L.length)return false;
   if(C==='cut'&&!rage)return false;if(Math.random()>(L.length>=3?1:L.length===2?.5:.2))return false;
   const g=L[Math.floor(Math.random()*L.length)];Stat.act('foe','counter: '+C);
-  if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.drain()}else breakCleave(g);
+  if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.drain()}else dropCleave(g);
   if(C==='snatch'&&typeof Crow!=='undefined'&&Crow.fluster)Crow.fluster();if(C==='dig')Sfx.bark&&Sfx.bark();shake('board');
   const lines=foe.lines.counter;if(lines)sayText(lines[Math.floor(Math.random()*lines.length)]);
   pop('<span style="color:#c4cad2">'+foe.name+' '+COUNTER_TXT[C].replace(/^Vesper|^Mutt/,m=>m)+'!</span><small>'+(C==='still'||C==='freeze'?'They can\'t be used until after your next turn':'It turns ordinary')+'</small>','foe');return true}
@@ -452,12 +457,12 @@ let vialQ=false,poison=0;
 let volley=null;
 function runVolley(){Stat.act('foe','summon: arrow barrage');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#e0a030">'+foe.key+' calls down an arrow barrage!</span>','foe');
-  const first=savedCleaves().slice(0,2).map(g=>{breakCleave(g,true);return g.y*N+g.x});  // the first arrows find saved cleave gems
+  const first=savedCleaves().slice(0,2).map(g=>g.y*N+g.x);  // the first arrows find saved cleave gems
   const ks=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t<TYPES&&!first.includes(r*N+c))ks.push(r*N+c);
   for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.unshift(...first);
   volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-READ-i*.09,hit:false}))}}
 function volleyTick(dt){const V=volley;V.t+=dt;let one=0;
-  for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true);
+  for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();if(g.t===SP)vanishCleave(g,true);else{g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true)}
     burstFx(br.left+(a.c+.5)*cell,br.top+(a.r+.5)*cell,['#ffffff','#c8a070','#7a5a3a'],8,cell*3);bump(a.c+.5,a.r+.5,1.2,1.8);if(!one++)Sfx.hit(false);buzz(10)}}
   if(!V.hurt&&V.a.every(a=>a.hit)){V.hurt=true;hurtMe(foe.volleyDmg||20,'Arrow barrage');flash($('vbMe'),'hurt');shake();
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#ffffff','#c8a070'],14,r.width*.04)}
@@ -578,7 +583,7 @@ function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=f
   const r=tg?cl(tg.y):1+Math.floor(Math.random()*(N-2)),c=tg?cl(tg.x):1+Math.floor(Math.random()*(N-2));setTimeout(()=>{if(state==='spell')bomb={r,c,t:0}},READ*1000);pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
 function bombTick(dt){const B=bomb;B.t+=dt;
   if(!B.boom&&B.t>=BOMB_FALL+BOMB_FUSE){B.boom=true;const br=cv.getBoundingClientRect(),cells=[];
-    for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(g&&g.t===SP)breakCleave(g,true);if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
+    for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(g&&g.t===SP){vanishCleave(g,true);continue}if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
     rings.push({x:br.left+(B.c+.5)*cell,y:br.top+(B.r+.5)*cell,t:0});burstFx(br.left+(B.c+.5)*cell,br.top+(B.r+.5)*cell,['#ffffff','#ffd166','#e8a040','#4a4e58'],50,cell*8);
     Sfx.boom(4);shake('board',true);bump(B.c+.5,B.r+.5,3,3.5);buzz([80,40,160]);hurtMe(BOMB_DMG,'Black powder')}
   if(B.boom&&B.t>BOMB_FALL+BOMB_FUSE+.25){bomb=null;popExtra=0;state='popping';popT=0}}
@@ -718,7 +723,7 @@ function punish(){Stat.act('foe','punish');state='spell';const L=foe.lines.punis
 function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.lines.cross;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#8cc0d8">'+foe.name+' cuts a Cross Slash!</span>','foe');
   setTimeout(()=>{if(state!=='spell')return;xslash={t:0};Sfx.snap();L8('#8cc0d8',.5,.55,.9,.6,.45);setTimeout(()=>Sfx.crush(false),160);buzz([30,40,60])},READ*1000-420);
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
-    for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t===SP){breakCleave(g,true);Stat.note('cross slash cut a cleave gem')}if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
+    for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t===SP){vanishCleave(g,true);Stat.note('cross slash cut a cleave gem')}if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
     phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},READ*1000)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
