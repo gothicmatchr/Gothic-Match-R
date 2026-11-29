@@ -81,8 +81,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (Harrow: hearth left, bar and lamprey sign right), `scene.cliff` (August: cliff face left, moon over the sea right),
   `scene.cove` (Oren: cliff left, the ship at anchor right, crates on the shingle), `scene.hall` (Dask: red silk, brass
   lamps, chart of the coast). Kit: `kit()`, `nightSea()`, Voronoi `rock()`; `noFlame`, `noMotes`, `glowR` on the canvas.
-  Still to do: Jack's alley and Varro's road reworked; bay road (August2, Lorcan, Grey Men), sea-steps (Isolde), drowned
-  chapel (Aisling, August3), island fort (Miguel).
+  `scene.bay` (the road down to the bay: 'glow' August2, the chapel's light under the water; 'town' Lorcan, Brackmoor's
+  roofs on the hill; 'fog' Grey Men, low tide, mud, reeds, a fog bank), `scene.steps` (Isolde: steps up the cliff left, the
+  drowned chapel's arch half-sunk right). Still to do: Jack's alley and Varro's road reworked; drowned chapel (Aisling,
+  August3), island fort (Miguel).
   Varro's stage is **outdoors** (`scene.outdoor`, `outdoorV2()` in pixel.js): a dithered dusk sky from `scene.win` with a
   crescent moon and first stars, a castle on a far hill, pine silhouettes, a rutted road, and his oxblood-and-gilt stagecoach
   (lit window, roof luggage, lamp whose flame drawBackdrop animates: `oneFlame`) with a pair of black horses, placed small on

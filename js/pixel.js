@@ -550,7 +550,7 @@ function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
   if(e.scene.outdoor)return outdoorV2(e,H);
   if(e.scene.alley)return alleyV2(e,H);
-  if(e.scene.pub)return pubV2(e,H);if(e.scene.cliff)return cliffV2(e,H);if(e.scene.cove)return coveV2(e,H);if(e.scene.hall)return hallV2(e,H);
+  if(e.scene.pub)return pubV2(e,H);if(e.scene.cliff)return cliffV2(e,H);if(e.scene.cove)return coveV2(e,H);if(e.scene.hall)return hallV2(e,H);if(e.scene.bay)return bayV2(e,H);if(e.scene.steps)return stepsV2(e,H);
   const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},O=RAMPS.obsidian,G=RAMPS.gold;
   let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   const floorY=H-20,cx=128;
@@ -889,6 +889,49 @@ function hallV2(e,H){const K=kit(H,53),{c,R,P,rnd,dith,poly,vgrad,box}=K,O=RAMPS
   for(let Y=floorY;Y<H;Y++){const t=(Y-floorY)/(H-floorY);for(let X=0;X<BGW;X++)R(((X>>3)+(Y>>2))%5===0?Ox[3]:dith(X,Y,.4-t*.3)?Ox[2]:Ox[1],X,Y,1,1)}
   box(0,floorY,BGW,2,G[3]);box(0,floorY+2,BGW,1,O[0]);
   c.scx=44;c.scy=ly;c.oneFlame=1;c.noMotes=1;return c}
+// green-blue light leaking up through the water from the drowned chapel (a dithered pool under the surface)
+function seaGlow(K,cx,cy,rx,ry){const{P,dith}=K,V=RAMPS.verdigris;for(let Y=Math.round(cy-ry);Y<cy+ry;Y++)for(let X=Math.round(cx-rx);X<cx+rx;X++){const d=((X-cx)/rx)**2+((Y-cy)/ry)**2;if(d>=1)continue;
+  if(dith(X,Y,(1-d)*.95))P(X,Y,d<.12&&dith(X+1,Y,.6)?V[3]:d<.4?V[2]:V[1])}}
+// the road down to the bay: hillside and road on the left, the bay on the right. scene.bay: 'glow' (August2: the chapel's
+// light under the water), 'town' (Jack Lorcan: Brackmoor's lights far behind on the hill), 'fog' (the Grey Men: low tide,
+// mud flats, reeds, a fog bank)
+function bayV2(e,H){const K=kit(H,61),{c,R,P,rnd,dith,poly,box}=K,O=RAMPS.obsidian,M=RAMPS.midnight,Mn=RAMPS.moon,L=RAMPS.leather,G=RAMPS.gold,V=RAMPS.verdigris,S=RAMPS.silver,mood=e.scene.bay;
+  const hz=Math.round(H*.52);nightSea(K,H,hz,mood==='fog'?null:[214,Math.round(H*.24),8],[O[0],M[0],M[0],M[1]]);
+  if(mood==='glow')seaGlow(K,196,hz+36,50,20);
+  if(mood==='fog'){  // low tide: mud flats with pools in front, a fog bank on the water behind
+    for(let Y=hz+10;Y<H;Y++)for(let X=0;X<BGW;X++)R(dith(X,Y,.3)?L[1]:O[2],X,Y,1,1);
+    for(let i=0;i<34;i++){const py=hz+12+Math.floor(rnd()*(H-hz-14)),t=(py-hz)/(H-hz),pw=8+rnd()*30*(.5+t),px=rnd()*BGW;box(Math.round(px),py,Math.round(pw),1+(t>.5?1:0),M[1]);box(Math.round(px+2),py,Math.round(pw*.6),1,rnd()<.5?M[2]:M[1])}
+    for(let Y=hz-20;Y<hz+14;Y++)for(let X=0;X<BGW;X++){const t=1-Math.abs(Y-hz+3)/17;if(dith(X,Y,t*.85*(.75+.25*Math.sin(X/17))))P(X,Y,t>.6&&dith(X+2,Y,.5)?S[3]:M[3])}}
+  // the hillside falling to the shore on the left, the road winding down it toward us
+  const hill=X=>Math.round(hz-46+X*.55+6*Math.sin(X/14));
+  for(let X=0;X<118;X++)for(let Y=hill(X);Y<H;Y++)R(Y===hill(X)&&(X>>1)%3?M[2]:Y===hill(X)?O[1]:K.rock(X,Y,Y<hill(X)+8),X,Y,1,1);
+  const rl=Y=>{const t=(Y-hill(26))/(H-hill(26));return[Math.round(22+t*14+Math.sin(t*5)*6),Math.round(30+t*58+Math.sin(t*5)*6)]};
+  for(let Y=hill(26)+2;Y<H;Y++){const[a,b]=rl(Y);for(let X=a;X<b;X++)R(X===a||X===b-1?O[1]:(X*7+Y*11)%31===0?O[4]:dith(X,Y,.35)?O[3]:L[1],X,Y,1,1)}
+  if(mood==='town'){  // Brackmoor far behind on the hilltop: roofs and a few lit windows
+    for(const[hx,hw,hh]of[[4,10,9],[14,8,13],[24,12,8],[38,9,11],[48,7,7]]){const by=hill(hx+hw/2)-1;poly([[hx,by],[hx,by-hh],[hx+hw/2,by-hh-5],[hx+hw,by-hh],[hx+hw,by]],()=>O[1]);if(hh>8)P(hx+3,by-hh+4,G[4])}
+    box(28,hill(28)-22,2,10,O[1]);P(28,hill(28)-24,O[1])}
+  // the reeds: tall on the shore (right foreground), and on both sides at low tide
+  const reeds=(x0,x1,base,n)=>{for(let i=0;i<n;i++){const X=x0+rnd()*(x1-x0),h=10+rnd()*22,lean=(rnd()-.5)*.5;for(let k=0;k<h;k++)P(X+lean*k,base-k,k>h-4?L[2]:V[0]);if(rnd()<.5){P(X+lean*h,base-h,L[3]);P(X+lean*h,base-h-1,L[3])}}};
+  reeds(196,256,H-2,26);if(mood==='fog'){reeds(0,70,H-2,22);reeds(150,256,H-14,18)}
+  c.noFlame=1;c.noMotes=1;return c}
+// Isolde: the foot of the sea-steps. Steps cut in the cliff climb away on the left; the drowned chapel's arch stands half-sunk
+// in the water on the right, green-blue light leaking out of it
+function stepsV2(e,H){const K=kit(H,71),{c,R,P,rnd,dith,poly,box}=K,O=RAMPS.obsidian,M=RAMPS.midnight,Mn=RAMPS.moon,V=RAMPS.verdigris,S=RAMPS.silver;
+  const hz=Math.round(H*.56);nightSea(K,H,hz,null,[O[0],O[1],M[0],M[1]]);
+  // the cliff and the steps cut into it, climbing up and away to the left
+  const edge=Y=>70+Math.round(8*Math.sin(Y/17)+Y*.08);
+  for(let Y=0;Y<H;Y++){const ex=edge(Y);for(let X=0;X<=ex;X++)R(X>=ex&&((Y>>2)&1)?M[2]:X>=ex-1?O[1]:K.rock(X,Y,X>ex-10),X,Y,1,1)}
+  for(let i=0;i<14;i++){const sx=100-i*7,sy=H-34-i*12,w=32-i;if(sy<H*.2)break;box(sx-w,sy,w,4,O[4]);box(sx-w,sy,w,1,S[2]);box(sx-w,sy+4,w,8,O[3]);box(sx-w,sy+4,w,1,O[1]);for(let X=sx-w;X<sx;X+=3)if(dith(X,sy+7,.4))P(X,sy+7,O[2]);box(sx-1,sy,1,12,O[1])}
+  // the drowned chapel: a pointed arch and a stub of wall above the water, light leaking from inside and below
+  const ax=212,aw=40,top=hz-58,wl=hz+6;seaGlow(K,ax,wl+20,48,22);
+  const archIn=(X,Y,w)=>{const r=w*.86,dy=Math.max(0,top+w*.55-Y);return((X-(ax-w/2+w-r))**2+dy*dy<=r*r)&&((X-(ax+w/2-(w-r)))**2+dy*dy<=r*r)&&Math.abs(X-ax)<=w/2};
+  for(let Y=top-8;Y<wl;Y++)for(let X=ax-aw/2-8;X<ax+aw/2+8;X++){if(!archIn(X,Y+6,aw+16))continue;const inner=archIn(X,Y,aw);
+    if(inner)R(dith(X,Y,(Y-top)/(wl-top)*.8)?V[1]:V[0],X,Y,1,1);else R(K.rock(X,Y,X<ax),X,Y,1,1)}
+  box(ax-1,top+18,2,wl-top-18,O[1]);box(ax-aw/4,top+30,1,wl-top-30,O[1]);box(ax+aw/4,top+30,1,wl-top-30,O[1]);  // tracery
+  for(let X=ax-aw/2-8;X<ax+aw/2+8;X++){const Y=wl+Math.round(Math.sin(X/3));if(dith(X,Y,.6))P(X,Y,V[3]);if(dith(X,Y+2,.3))P(X,Y+2,V[2])}
+  // wet rocks at the foot of the steps
+  poly([[60,H],[70,H-22],[96,H-28],[124,H-18],[136,H]],(X,Y)=>K.rock(X,Y,Y<H-20));
+  c.noFlame=1;c.noMotes=1;return c}
 let motes=[],bgT=0,bgA=1;
 // Lighting on the backdrop (small canvas, upscaled): flares of coloured light behind the enemy when blows land, big
 // matches pop, a chalice fires, and for spells; a slow red pulse from below while the enemy rages. Drawn with additive
