@@ -1013,7 +1013,7 @@ function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS
     g.t=k;g.sq=.22;pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
   bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'Granite!',x:c0+.5,y:r0-.4,life:1.4,title:true,col:'#d8d0e8'});
   clearLog();phase='player';firstStep=false;boardDirty=true;state='falling'}
-// Goblet power (Jamil): no choosing now; up to GOBLET_N random diamonds shatter at 1.25x (Varro's pistols, a keepsake, add 3 more)
+// Goblet power (Jamil): no choosing now; GOBLET_N random diamonds shatter (it won't fire with fewer on the board) at 1.25x (Varro's pistols, a keepsake, add 3 more)
 function gobletBlast(){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)ds.push([r,c])}
   if(!ds.length){pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>No diamonds to shatter</small>');Sfx.bucket();return}
   const[r,c]=ds[Math.floor(Math.random()*ds.length)];starPick(RED,r,c)}
@@ -1515,6 +1515,8 @@ $('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gau
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===4&&state==='select'&&selMode===t){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}
     if(!(ready(t)&&state==='idle'&&!locked)){nudge(b);Sfx.clunk(locked);buzz(15);return}  // not yet: the bucket shakes and clunks
+    if(t===STAR){let n=0;for(const row of grid)for(const g of row)if(g&&g.t===RED&&!g.pop&&g.dying===undefined)n++;  // the Goblet needs GOBLET_N diamonds to shatter; until then it stays full
+      if(n<GOBLET_N){nudge(b);Sfx.clunk();buzz(15);pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>Needs '+GOBLET_N+' diamonds on the board</small>');return}}
     Stat.act('you','chalice ('+(t===STAR?'Goblet':GEMS[t].n)+')');gauge[t]=shown[t]=0;gq[t]=[];if(t===4)startSelect(t);else if(t===STAR)gobletBlast();else{Sfx.bucket();flash(b,'fire')}  // buckets no longer damage the enemy
     // bucket bonuses fly to where they land instead of being described
     if(t===1){ward=1;const w=$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,icons[1],1,()=>w.classList.remove('due'))}
