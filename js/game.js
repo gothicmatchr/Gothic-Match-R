@@ -227,7 +227,7 @@ let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(isMatch&&!onArmour)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
-    if(coins){const st=Math.min(money,Math.round(coins*COIN_GOLD*mult/2*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
+    if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if(foe.eblade&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'})}if(!foe.powerAll)power+=reds}
@@ -1077,7 +1077,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   if(!perfect)chainN=0;
   const cells=new Set([r0*N+c0]);
   for(let r=Math.max(0,r0-rad);r<=Math.min(N-1,r0+rad);r++){const t=grid[r][c0].t;if(r!==r0&&(t>=SP))continue;cells.add(r*N+c0)}
-  const n=1;freeMove=true;let earned=0;for(let i=0;i<n;i++)earned+=8+Math.floor(Math.random()*5);money+=earned;hud();floats.push({s:'+'+earned+' gold',x:c0+.5,y:r0+.9,life:1.6});
+  const n=1;freeMove=true;let earned=0;for(let i=0;i<n;i++)earned+=3+Math.floor(Math.random()*3);money+=earned;hud();floats.push({s:'+'+earned+' gold',x:c0+.5,y:r0+.9,life:1.6});
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}
   // the cleave shatters every ordinary gem in its own column within reach (specials are skipped). Diamonds it shatters
   // burn you, as matching them does: the tradeoff (Jamil). (Perfect releases no longer snipe random diamonds elsewhere.)

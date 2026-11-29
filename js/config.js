@@ -6,7 +6,8 @@ const TEST_SLINGS=false;// testing: start each battle with 3 slingshot gems
 const N=7,TYPES=6,SP=6,SL=7,CR=8,POP=0.5,MAXHP=100,EVERY=3,DMG=2.5,RED=0,GREEN=2,COIN=3,STAR=5,COIN_GOLD=1,ATK=[1,3,4,5];
 const COLORS=[['#7a6090','#4e3862','#2a1a38'],['#8fd3ff','#1f7ae0','#0e3f86'],['#9df2a8','#21b34a','#0d6428'],['#ffe58a','#f5a623','#9a5b06'],['#d9a8ff','#8b3ee0','#4b1586'],['#ffb3d9','#ff4fa0','#a0105a']];
 // chalice caps were raised ~40% (Jamil: they filled too quickly); each chalice heals BUCKET_HEAL of max HP when fired
-const BUCKET_HEAL=.12;
+const BUCKET_HEAL=.06;  // halved (Jamil, playtest: potions should matter)
+const STEAL_PER_COIN=3;  // gold an enemy steals per coin it matches (Jamil: gold should be scarcer)
 // chalice caps (Jamil): gems of that kind to fill ~ cap/pts: Shield ~18, Coin ~15, Granite (Square) ~31, Goblet (Star) ~15
 const GEMS=[
  {n:'Diamond',pts:10},
@@ -50,7 +51,7 @@ const SUMMON_WARN=.75;
 // Force gem charge: hold time to start, full charge seconds, perfect window size, diamonds cleared on a perfect, chain strike limits.
 // Perfect cleave: the current armour piece loses FORCE_CUT[0]..FORCE_CUT[1] % of its strength (+4% per chain link);
 // any excess carries to the next piece. (Was 12-16% off every piece at once: too strong with cascades.)
-const FORCE_CUT=[24,32];
+const FORCE_CUT=[20,26];  // was 24-32 (playtest: cleaves a bit strong)
 // BRUTAL BLOW (the CHAIN_MAX-th perfect Cleave in a row): a big visual moment only (was MAX CHAIN: armour torn off + gold); the chain then resets
 const CHAIN_MAX=5,CHAIN_SPEEDUP=.06,HOLD=.28,CHARGE=1.6,VR=3.4,PERFECT=.08,PERFECT_REDS=5;
 // Falling gems: gravity (cells/s^2), top speed (cells/s), bounce kept on landing (0-1).
