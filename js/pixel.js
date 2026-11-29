@@ -499,7 +499,7 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
-const IMPORTED_FACES={Oren:[62,13,56,66]};  // key: face crop [x0,y0,w,h] in base-canvas px (art/raw/<key>_face_ref.json)
+const IMPORTED_FACES={Oren:[50,7,80,72]};  // key: face crop [x0,y0,w,h] in base-canvas px (art/raw/<key>_face_ref.json)
 // imported armour (Gemini test, ?bodies=img): img/bodies/<key>.png holds the four armour pieces (180x153 each: pauldrons,
 // helm, faulds, cuirass) in the game's own piece shapes (tools/art/import_body.py); painted over the piece canvases
 const IMPORTED_BODIES=['Oren'];

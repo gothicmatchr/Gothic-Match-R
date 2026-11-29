@@ -367,6 +367,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Oren (Jamil): a black felt bicorne with gold trim and a crimson cockade (`bicorne`, his helm piece) and a turned-down sea
+  captain's greatcoat collar (`seaCollar`) instead of the pointed cloak collar.
 - Heads (Jamil: too small, too oval): the male face shape is squarer (broad cheekbones and jaw, flat chin); `headS` scales a
   head up from the chin (Oren 1.12 first, as his face is repainted to fit; others keep 1 until their faces are redone).
 - Necks (Jamil: front on only an inch or two of neck shows): every man's head sits `HEAD_DY` (8) units lower (`headDy`,

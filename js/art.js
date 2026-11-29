@@ -125,6 +125,12 @@ function layers(e){
         {d:'M82 78Q100 88 118 78',s:Tr,w:1.6},{d:'M84 82Q92 86 98 87',s:Al,w:1.2},{d:'M76 97Q100 106 124 97',s:Tr,w:1.4},{d:C(100,96,1.8),f:Tr},{d:C(100,96,1.1),f:e.gem}]}
     if(e.circlet&&arm[1])arm[1]=[{d:'M82 41Q100 34 118 41L118 44.5Q100 37.5 82 44.5Z',f:A},{d:'M82 41Q100 34 118 41',s:Al,w:.9},{d:'M82 44.5Q100 37.5 118 44.5',s:K,w:.8},  // just a metal headband (Aisling, Jamil)
       {d:'M97.5 36.5L100 33L102.5 36.5L100 40Z',f:Tr},{d:C(100,36.6,1.1),f:e.gem}];if(e.noNasal&&arm[1])arm[1]=arm[1].filter(it=>!/^M(98 32|98\.4 33|100\.8 33)h/.test(it.d||''));  // an open helm (August): no nose-guard over his face
+    if(e.bicorne&&arm[1]){const F0='#14100e',FL='#2c2533',G0=e.trim||'#c9a24a',Hh=e.hair||'#14100e',HL=mix(Hh,'#8a7a6a',.3);  // Oren (Jamil): a black felt bicorne worn side to side, gold trim, a crimson cockade, his curls under it
+      arm[1]=[{d:'M80 44Q74 60 76 76Q80 70 84 54Z',f:Hh},{d:'M120 44Q126 60 124 76Q120 70 116 54Z',f:Hh},{d:'M78 52Q76 62 78 70',s:HL,w:1},
+        {d:'M54 46Q70 40 82 34Q90 16 100 16Q110 16 118 34Q130 40 146 46Q132 52 118 47Q100 42 82 47Q68 52 54 46Z',f:F0},
+        {d:'M82 34Q90 18 100 18Q106 18 112 26',s:FL,w:2},{d:'M54 46Q70 40 82 34Q90 16 100 16Q110 16 118 34Q130 40 146 46',s:G0,w:1.2},
+        {d:'M54 46Q68 52 82 47Q100 42 118 47Q132 52 146 46',s:mix(G0,'#000000',.35),w:1.2},
+        {d:C(100,34,3.2),f:'#9a2a2e'},{d:C(100,34,1.6),f:G0},{d:'M100 37L100 44',s:G0,w:1}]}
     if(e.hood&&arm[1]){const H0=e.cape,HD0=mix(H0,'#000000',.4),HL0=mix(H0,'#8fa6c8',.35);  // a cloth hood instead of a helm (August)
       arm[1]=[{d:'M76 62Q72 18 100 14Q128 18 124 62L117 64Q118 32 100 30Q82 32 83 64Z',f:H0},{d:'M104 15Q127 20 124 62L117 64Q118 36 104 30Z',f:HD0},
         {d:'M83 64Q82 32 100 30Q118 32 117 64',s:HD0,w:2.2},{d:'M80 42Q82 24 96 18',s:HL0,w:1.8},{d:'M100 14Q96 22 92 30',s:HD0,w:1},
@@ -152,7 +158,7 @@ function layers(e){
     {d:'M82 98Q67 78 67 50Q77 68 90 82Z',f:ln},{d:'M118 98Q133 78 133 50Q123 68 110 82Z',f:lnD},
     {d:'M62 40Q60 70 80 100',s:Tr,w:1.4},{d:'M138 40Q140 70 120 100',s:mix(Tr,'#000000',.3),w:1.4});
   if(e.noCape)base.splice(capeAt,base.length-capeAt);  // no cloak at all (Harrow: a street boss in his shirtsleeves)
-  else if(e.patch||e.petite||e.robe||e.noCollar)base.splice(capeAt+5,6);  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
+  else if(e.patch||e.petite||e.robe||e.noCollar||e.seaCollar)base.splice(capeAt+5,6);
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
@@ -209,6 +215,10 @@ function layers(e){
     base.push({d:'M78 104L126 152L120 156L72 108Z',f:BL},{d:'M100 126L126 152L120 156L96 130Z',f:BM},{d:'M72 108L120 156',s:BD,w:.9},  // a strap across the chest
       {d:'M128 150L136 156L133 160Z',f:BM},{d:'M66 122L60 127L65 129Z',f:BL})}  // loose ends
   if(!PET)base.push({d:Rc(65,158,70,12),f:e.cloth},{d:Rc(65,158,70,3),f:'rgba(0,0,0,.3)'},{d:Rc(95,157,10,9),f:Tr},{d:Rc(97,159,6,4),f:e.cloth},{d:Rc(96,157.5,8,1),f:'rgba(255,255,255,.4)'});
+  if(e.seaCollar){const C0=e.cape,CD=mix(C0,'#000000',.45),CL=mix(C0,'#8fa6c8',.3),Ln=e.lining;  // Oren (Jamil): a sea captain's greatcoat collar, broad and turned down
+    base.push({d:'M66 96Q80 84 96 90L92 106Q78 102 64 102Z',f:C0},{d:'M134 96Q120 84 104 90L108 106Q122 102 136 102Z',f:CD},
+      {d:'M66 96Q80 84 96 90',s:CL,w:1.4},{d:'M64 102Q78 102 92 106',s:Ln,w:1.6},{d:'M136 102Q122 102 108 106',s:Ln,w:1.6},
+      {d:'M96 90L100 102L104 90',s:CD,w:1.2})}  // no tall cloak collar: a beggar's cloak (Jack), and Morwen (Jamil)
   // neck, chain clasp and brooch
   if(PET)base.push({d:'M93 72L93 99L107 99L107 72Z',f:sk},{d:'M93 90Q84 97 70 101L130 101Q116 97 107 90Z',f:sk},{d:'M103 74L107 74L107 98L103 98Z',f:skS},
     {d:'M95 94Q100 97 105 94',s:skS,w:1},{d:C(72,101,1.6),f:Tr},{d:C(128,101,1.6),f:Tr},
