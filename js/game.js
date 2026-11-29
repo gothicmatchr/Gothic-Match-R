@@ -352,7 +352,7 @@ function enemyTick(dt){
   em.time+=dt;const LIFT=.7,SLIDE=1.1,HOLD=.5;
   if(em.time<LIFT)drag.d=0;
   else if(em.time<LIFT+SLIDE){const p=(em.time-LIFT)/SLIDE,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;drag.d=(em.t-em.o)*cell*e}
-  else if(!em.done){em.done=true;drag=null;firstStep=true;setLine(grid,em.axis,em.i,slide(lineOf(grid,em.axis,em.i),em.o,em.t));hl={axis:em.axis,i:em.i,life:1.2};shake();buzz(60)}
+  else if(!em.done){em.done=true;drag=null;firstStep=true;mvSlide=true;setLine(grid,em.axis,em.i,slide(lineOf(grid,em.axis,em.i),em.o,em.t));hl={axis:em.axis,i:em.i,life:1.2};shake();buzz(60)}
   else if(em.time>=LIFT+SLIDE+HOLD){em=null;state='falling'}
 }
 // Varro's lackey, Andressa: targets a special gem (bursting a radius-2 area around it); with none on the board she shoots a bottom-row gem.
@@ -897,7 +897,9 @@ function step(){
   lastMoved=null;let sx=0,sy=0;const gs=[];
   hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
-  if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:kinds,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
+  const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
+  if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
+  if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:mvSlide?kinds:0,gs:ord,bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv){const n0=mv.kinds.size;Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)});
       const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){strikeBanner('Multi-strike x'+n+'!',1.4);Sfx.forge();buzz(20)}}}  // live: counts up as cascades add kinds (Jamil)
   firstStep=false;
@@ -987,7 +989,10 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
   pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Pistols shoot '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
   state='idle';$('choose').classList.remove('on');const gs=finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25);
   if(t===RED){for(let i=gs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gs[i],gs[j]]=[gs[j],gs[i]]}gs.forEach((g,i)=>g.bAt=i*GOBLET_GAP);popExtra=0}}  // the Goblet's diamonds go one by one, in random order, so you can watch
-function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult){
+// Goblet, crush, cleave and slingshot blasts start a move of their own: their cascades count towards multi-strike (Jamil),
+// but only a slide's own kinds can earn a free move (mvSlide)
+let mvSlide=false;
+function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult){firstStep=true;mvSlide=false;
   const gs=[];cells.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];if(keepSL&&g.t===SL)return;g.pop=true;gs.push(g)});
   combo=1;resolve(gs,bonus,x,y,false,mult||1,healGreens);combo=0;
   phase='player';if(!free)pendingTurn=true;setPopOrder(x-.5,y-.5);state='popping';popT=0;return gs;
@@ -1458,7 +1463,7 @@ function release(e){
   if(D.special&&!D.axis){const[x,y]=pos(e);if(!D.cancel&&(D.hold||0)<HOLD&&Math.hypot(x-D.sx,y-D.sy)<cell*.6&&state==='idle'){if(D.crush){D.g.wig=0;buzz(10)}else burstAt(D.r,D.c,1,'tap')}return}
   if(!D.axis)return;const t=Math.max(0,Math.min(N-1,Math.round(D.o+D.d/cell)));if(t===D.o)return;
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
-  if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling'}
+  if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling'}
   else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8)}
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>{if(drag&&drag.sling&&e.pointerId===drag.id&&!slingOk(drag)){setTarget(false);slack(drag);drag=null;return}release(e)});cv.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)release(e)});

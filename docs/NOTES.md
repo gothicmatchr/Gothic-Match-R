@@ -246,7 +246,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   gems), and those update when they land; dust landing in a full bucket sparks over the rim
   (`Sfx.spill`); a weak slingshot pull makes the band go slack and wobble (`Sfx.snap`); in Star
   power, tapping a special gem wiggles it and clunks. No opening tutorial toast, no tutorial Star prompt (only the short "Choose a gem" label).
-- **Multi-strike (yours)**: every different gem kind matched during your whole move, **cascades included** (`mv` in
+- **Multi-strike (yours)**: every different gem kind matched during your whole move, **cascades included** (Jamil: Goblet,
+  slingshot, cleave and crush blasts start a move too, `finishBlast`; only a slide's own kinds earn a free move, `mvSlide`;
+  extra strikes replay ordinary gems only, never Diamonds) (`mv` in
   step(), Jamil's call), counts; 2–4 kinds give 1–3 extra strikes, decided when the cascade settles. Each extra strike
   replays your **opening match** at an escalating multiplier: 2nd ×2, 3rd ×3, 4th ×4 (`resolve(...,mult=r.n)`, on HP,
   armour, chalices, gold), lands ~0.3 s after the board settles; its HP damage goes **onto the current armour** instead
