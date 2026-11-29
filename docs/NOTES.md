@@ -438,7 +438,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   sent by God to stop him; the finale reveals it (sad ending: August only wanted free will, and you end him gladly). The
   carters' "beasts" are real hounds of the pit from the salt marsh where the cult prays (Dask tells, Aisling confirms).
 - **August's full name is Augustine** (Jamil): only in the finale: Raphon says it after the reveal ("I will end you, Augustine"), and the box labels them Augustine from the reveal on.
-- **Angels have no gender or sex** (Jamil): neither Raphon nor August. "Brother" is simply how angels address one another. Text: humans call August "he" (they see the borrowed man's form; Morwen: "he is not a man, he only wears one"); Raphon's journal and the screen text use the name or "they".
+- **Angels have no gender or sex** (Jamil): neither Raphon nor August. "Brother" is simply how angels address one another. Text: humans call August "he" (they see the borrowed man's form; Morwen: "he is not a man, he only wears one"); Aisling knows what August is, so she never says "he" either; Raphon's journal and the screen text use the name or "they".
 - **The Envoy's name** (Jamil): **Raphon**, never spoken or shown until the finale reveal (`STORY.declare`): August says it when the Envoy reveals themselves (he always knew it; the Envoy never introduces themselves), and the dialogue box labels them Raphon from the reveal on.
 - **The Envoy's secret** (Jamil): the Envoy is a **lieutenant of heaven**, hence the unnatural strength and the one
   revival per journey. Ancient; over the eras has done terrible things to mankind in the Church's name (Jamil scrapped "the fire" backstory; was: a
