@@ -21,7 +21,8 @@ def fit(x, y, w, h):  # Gemini moves and rescales parts: stretch the generated p
     out = Image.new('RGB', (w, h), (255, 0, 255))
     out.paste(g.crop((gx0, gy0, gx1, gy1)).resize((rx1 - rx0, ry1 - ry0), Image.LANCZOS), (rx0, ry0))
     return out
-for k, name in (('face', 'face'), ('armoured', 'body_armoured'), ('bare', 'body_bare')):
+for k, name in (('face', 'face'), ('armoured', 'body_armoured'), ('bare', 'body_bare'), ('arms', 'arms')):
+    if k not in lay: continue
     x, y, w, h = lay[k]
     if k == 'face':  # three panels (from the face reference's json)
         fm = json.load(open(f'art/raw/{low}_face_ref.json')); pw = fm['crop'][2] * fm['scale']; gap = fm['gap']

@@ -237,4 +237,6 @@ for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LI
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
 // Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)
 for(const f of FOES)if(f.headDy===undefined)f.headDy=HEAD_DY;
-FOES.find(f=>f.key==='Oren').headS=1.12;  // a bigger head, first on Oren (his face is being repainted to fit)
+for(const f of FOES)if(!f.petite&&f.headS===undefined)f.headS=1.12;  // bigger, squarer men's heads (Jamil), faces repainted to fit
+// imported art (Gemini rebrand): August's second fight wears the same art as his first
+const ART_ALIAS={August2:'August'};

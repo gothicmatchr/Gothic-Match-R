@@ -499,28 +499,28 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
-const IMPORTED_FACES={Oren:[50,7,80,72]};  // key: face crop [x0,y0,w,h] in base-canvas px (art/raw/<key>_face_ref.json)
-// imported armour (Gemini test, ?bodies=img): img/bodies/<key>.png holds the four armour pieces (180x153 each: pauldrons,
-// helm, faulds, cuirass) in the game's own piece shapes (tools/art/import_body.py); painted over the piece canvases
-const IMPORTED_BODIES=['Oren'];
+const ART_ON=!/[?&]classic/.test(location.search);  // the imported (Gemini) art is the default; ?classic shows the code-drawn look
+const artOf=k=>ART_ON&&typeof ART_IMPORTED!=='undefined'&&ART_IMPORTED[(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k];
+const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
 {const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.face||foe.key];
   if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
   // imported faces (Jamil's Gemini test, ?faces=img): img/faces/<key>.png, three 48x56 panels (calm, hurt, threat) painted over
   // the head at base-canvas (66,14) on the fn/ff/fa canvases (tools/art/import_face.py); hair, helm and collar stay the game's
-  if(/[?&]bodies=img/.test(location.search)&&foe&&IMPORTED_BODIES.includes(foe.key)){const fig=b.parentNode,key=foe.key,img=new Image();
+  const AM=foe&&artOf(foe.key);
+  if(AM&&AM.body){const fig=b.parentNode,key=foe.key,ak=artKey(key),img=new Image();
     img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}};
     const bi=new Image();bi.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig=''};
-    bi.src='img/bodies/'+key+'_base.png?v=dev';  // the body under the armour
+    bi.src='img/bodies/'+ak+'_base.png?v=dev';  // the body under the armour
     const ai=new Image();ai.onload=()=>{if(!fig.isConnected||foe.key!==key)return;  // the arms: lU, lF, rU, rF rig canvases (same sizes)
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
         if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);c._rot={};c._up=null});
       scarVer++;Comp.sig=''};
-    ai.src='img/bodies/'+key+'_arms.png?v=dev';
-    img.src='img/bodies/'+key+'.png?v=dev'}
-  if(F&&/[?&]faces=img/.test(location.search)&&IMPORTED_FACES[foe.key]){const fig=b.parentNode,dy=Math.round((foe.headDy||0)*PS),key=foe.key,img=new Image();
-    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const[X,Y,W,H]=IMPORTED_FACES[key];['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*W,0,W,H,X,Y,W,H)});Comp.sig=''};
-    img.src='img/faces/'+key+'.png?v=dev'}
+    if(AM.arms)ai.src='img/bodies/'+ak+'_arms.png?v=dev';
+    img.src='img/bodies/'+ak+'.png?v=dev'}
+  if(AM&&AM.face){const fig=b.parentNode,key=foe.key,img=new Image();
+    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*W,0,W,H,X,Y,W,H)});Comp.sig=''};
+    img.src='img/faces/'+artKey(key)+'.png?v=dev'}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
 {const pb=Pose.build;Pose.build=(fig,L)=>{Comp.J=L.rig.J||J0;return pb(fig,L)};

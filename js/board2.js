@@ -121,7 +121,7 @@ function goblet(){const c=canvas(),x=c.getContext('2d'),Gr=R_.garnet,G=R_.gold,p
 const cache={};window.CLEAVE_P=1;
 // imported gem sheet (Jamil's Gemini test): ?gems=img swaps in img/gems.png (9 gems of 28x28 art px, tools/art/import_gems.py);
 // without it, or until it loads, the code-drawn gems below are used. The pressed cleave frame reuses the imported cleave.
-const GEMIMG=/[?&]gems=img/.test(location.search)?new Image():null;
+const GEMIMG=!/[?&]classic/.test(location.search)?new Image():null;  // imported gems are the default; ?classic = code-drawn
 if(GEMIMG){GEMIMG.onload=()=>{for(const k in cache)delete cache[k];try{resize();for(let t=0;t<6;t++)icons[t]=gemCanvas(t,64).toDataURL();
   document.querySelectorAll('#gauges .g img').forEach((im,j)=>im.src=icons[ATK[j]])}catch(e){}};GEMIMG.src='img/gems.png?v=dev'}  // V2 has a pressed-pommel cleave frame (gemArt(9))
 gemArt=function(t){if(cache[t])return cache[t];let c;
@@ -281,7 +281,7 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
 }
 // imported UI (Jamil's Gemini test, ?ui=img): frames, bow, chalice, HP pip, pouch and armour icons from img/ui/
 // (tools/art/import_icons.py, import_frames.py); the coin and ward stay code-drawn. Off = everything code-drawn.
-if(/[?&]ui=img/.test(location.search)){const st=document.documentElement.style,u=n=>'url('+new URL('img/ui/'+n+'.png?v=dev',location.href).href+')';document.documentElement.classList.add('ui-img');  // full URLs: a relative one in a CSS variable resolves against the stylesheet
+if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style,u=n=>'url('+new URL('img/ui/'+n+'.png?v=dev',location.href).href+')';document.documentElement.classList.add('ui-img');  // full URLs: a relative one in a CSS variable resolves against the stylesheet
   st.setProperty('--frame',u('frame'));st.setProperty('--cloth',u('bow'));st.setProperty('--chalice',u('chalice'));st.setProperty('--pip',u('pip'));
   st.setProperty('--pouch',u('pouch'));for(const p of[0,1,2,3])st.setProperty('--a'+p,u('a'+p))}
 /* ---------- parchment: a tiling pixel texture (bone ramp, fibres, foxing) for speech, end screens and the prelude ---------- */
@@ -290,5 +290,5 @@ if(/[?&]ui=img/.test(location.search)){const st=document.documentElement.style,u
   for(let i=0;i<900;i++){x.fillStyle=rnd()<.6?'#ddd2bc':'#d0c3a7';x.fillRect(Math.floor(rnd()*W),Math.floor(rnd()*W),1+Math.floor(rnd()*2),1)}  // speckle
   for(let i=0;i<40;i++){const y=Math.floor(rnd()*W),x0=Math.floor(rnd()*W),l=4+Math.floor(rnd()*10);x.fillStyle=rnd()<.5?'#cfc1a3':'#e2d8c4';x.fillRect(x0,y,l,1)}  // fibres
   for(let i=0;i<9;i++){const cx=rnd()*W,cy=rnd()*W,r=1+rnd()*2.5;for(let Y=-3;Y<=3;Y++)for(let X=-3;X<=3;X++)if(X*X+Y*Y<=r*r&&((X+Y)&1)){x.fillStyle='#b8a47e';x.fillRect(((cx+X)|0+W)%W,((cy+Y)|0+W)%W,1,1)}}  // foxing
-  document.documentElement.style.setProperty('--parch',/[?&]ui=img/.test(location.search)?'url('+new URL('img/parchment.png?v=dev',location.href).href+')':'url('+c.toDataURL()+')')}  // ?ui=img: Jamil's imported parchment tile (64 px, art/raw/ui_parchment.jpg)
+  document.documentElement.style.setProperty('--parch',!/[?&]classic/.test(location.search)?'url('+new URL('img/parchment.png?v=dev',location.href).href+')':'url('+c.toDataURL()+')')}  // ?ui=img: Jamil's imported parchment tile (64 px, art/raw/ui_parchment.jpg)
 })();

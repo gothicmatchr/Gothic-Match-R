@@ -367,6 +367,10 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- **Art rebrand** (Jamil): the Gemini art is the default (`?classic` = code-drawn). Per character: tools/art/export_refs.js →
+  make_sheet.py (one all-in-one reference: faces, armoured, bare, arms) → Jamil uploads art/raw/<key>_sheet.png →
+  `python3 tools/art/import_all.py <Key> ramps.json` (split, import, js/art_manifest.js). August2 reuses August (`ART_ALIAS`).
+  Men's heads are 1.12x (`headS`), faces repainted to fit.
 - Oren (Jamil): a black felt bicorne with gold trim and a crimson cockade (`bicorne`, his helm piece) and a turned-down sea
   captain's greatcoat collar (`seaCollar`) instead of the pointed cloak collar.
 - Heads (Jamil: too small, too oval): the male face shape is squarer (broad cheekbones and jaw, flat chin); `headS` scales a
