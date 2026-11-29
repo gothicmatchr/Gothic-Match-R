@@ -390,6 +390,13 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   which also moves the helm and the pixel face); women already use 13.333.
 - Imported arms: img/bodies/<key>_arms.png (rig canvases lU, lF, rU, rF), tools/art/import_arms.py stretches each generated
   piece onto the game's own outline (offsets in art/raw/<key>_arms_ref.json); the rotation cache is cleared after.
+  Arm size (Jamil: hands and arms looked comically small): `ARM_S` 1.25 (config.js) grows every rig arm about its shoulder
+  (art.js, like Oren's own `armS` 1.3); the arm sheets in img/bodies are baked at that size (palette-sampled, one pixel
+  size); `armsBaked` (default ARM_S) tells the loader what size a sheet was painted at. The stage shows only comp x 18..198,
+  y < 189 (of 216x297), so rest guards and THREAT hold the blade upright beside the shoulder.
+- Art fixes (Nov 2026): Oren's base lost its painted shirt sleeves (four arms); Harrow's head and face grown 1.3x up
+  from the neck (face panel [50,38,80,84]); August3 wears August's painted head and face (his own was blocky) and lost the
+  salmon caps on his pauldrons. Re-importing these with import_all.py would undo the fixes.
 - Imported armour (Gemini test): `?bodies=img` paints img/bodies/<key>.png (4 pieces of 180x153) over the piece canvases
   (`IMPORTED_BODIES`); tools/art/import_body.py fills the game's own piece shapes (art/raw/<key>_pieces_ref.png) with colours
   sampled from the repainted reference. Oren first.

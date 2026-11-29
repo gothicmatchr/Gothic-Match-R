@@ -33,7 +33,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
 keepsakes, journal pages, title screen. Art rebrand in progress: Gemini art is the default (`?classic` = code-drawn).
 Imported (Nov 2026 redesign, docs/REDESIGN.md): every enemy, plus Mutt and Andressa (tools/art/import_extras.py, img/mutt.png,
-img/andressa.png). Retries still open: August3 face. Aisling arms done (torn silk sleeves, salmon blocks cut from her pauldrons/helm). Oren: armS 1.3 (bigger rig arms), Gemini sleeves/forearms, own cutlass kept (import_arms.py keepblade). Pipeline (docs/NOTES.md "Art rebrand"):
+img/andressa.png). August3 uses August's painted head/face (grafted onto his base). Aisling arms done (torn silk sleeves, salmon blocks cut from her pauldrons/helm). Oren: armS 1.3 (bigger rig arms), Gemini sleeves/forearms, own cutlass kept (import_arms.py keepblade). Pipeline (docs/NOTES.md "Art rebrand"):
 Jamil pastes/uploads `art/raw/<key>_sheet.png` → `python3 tools/art/import_all.py <Key> ramps.json` (ramps.json: export
 RAMPS from js/palette.js with node vm). Prompts: one per character (all_prompts.txt, sent to Jamil).
 Workflow with Gemini (it can't run the game): Gemini only paints sheets from reference layouts (brief: docs/GEMINI_BRIEF.md);
@@ -41,14 +41,15 @@ Claude does code, imports, render checks and pushes. Don't apply Gemini scripts 
 Next task: character redesigns with Jamil: he gives creative changes, Claude rebuilds the code-drawn model (art.js), shows renders,
 exports refs (`node tools/art/export_refs.js <Key>` + `python3 tools/art/make_sheet.py <key>`) and writes a Gemini prompt; Jamil relays.
 Recent (Nov 2026): Miguel secret island fight (after Dask, 960 gold), keepsake rebalance (3rd slot after soundly beating Aisling),
-gold scarcer (steal 3/coin, cleave gold 3-5), chalice heal 6%. Known art issues: salmon fringe on August3 body.
+gold scarcer (steal 3/coin, cleave gold 3-5), chalice heal 6%.
 GPT art (late Nov 2026, Jamil relays prompts to GPT; Claude imports): Vane bust + counting room (opening scene, tools/art/import_vane.py,
 img/bodies/Vane_scene.png, img/bg/vane.png), title key art with painted lettering (import_title.py; HTML h1 hidden), Raphon sprites
 (import_raphon.py, img/envoy.png). Story: the Envoy is **Raphon**, August's full name **Augustine**, both only in the finale
 (STORY.declare); angels have no gender (pronoun rules in docs/NOTES.md Story). Killing blow reworked (killBlow/drawKO in game.js:
 music hush, dark stage, gold stroke, synth bell, board ripple, slack arm + stagger, feathers).
-Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road), August3 face retry,
-check August2's threat/attack swings keep the eldritch blade on stage (rest pose fixed). To playtest: Varro + Andressa, Lorcan's
+Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road).
+Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rest guards and THREAT hold
+the blade upright by the shoulder so it stays on stage (stage shows comp x 18..198, y <189). Harrow's head grown 1.3x. To playtest: Varro + Andressa, Lorcan's
 rubble, August2's mocking heal, the three strike styles, the new killing blow (bell, music cut) and the finale reveal sprite.
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
