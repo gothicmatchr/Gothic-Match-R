@@ -367,6 +367,9 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
+- Imported faces (Gemini test): `?faces=img` paints img/faces/<key>.png (3 panels of 48x56: calm, hurt, threat) over the
+  head on fn/ff/fa (`IMPORTED_FACES`, pixel.js); tools/art/import_face.py registers on head top + nose-guard tip and masks
+  to the face using the game's own head (art/raw/<key>_face_ref.png). Oren first.
 - Imported UI (Gemini test): `?ui=img` swaps in img/ui/* (frame 9-slice, bow, chalice, pip, pouch, armour and item icons,
   buttons; tools/art/import_icons.py, import_frames.py) and img/parchment.png; CSS vars need full URLs (relative ones resolve
   against css/). The coin and ward stay code-drawn.

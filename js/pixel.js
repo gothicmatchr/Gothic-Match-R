@@ -499,8 +499,14 @@ function paintFace(c,fn,o){const x=c.getContext('2d'),id=x.getImageData(0,0,c.wi
   const put=(i,h)=>{const v=parseInt(h.slice(1),16);d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255};
   fn((px,py,h)=>{const i=at(px,py);if(i>=0)put(i,h)},(px,py,h)=>{const i=at(px,py);if(i>=0&&d[i+3]&&SKIN.has((d[i]<<16)|(d[i+1]<<8)|d[i+2]))put(i,h)});
   x.putImageData(id,0,0)}
+const IMPORTED_FACES=['Oren'];
 {const at=Comp.attach;Comp.attach=function(b,a,rig){const F=typeof foe!=='undefined'&&foe&&foe.pxFace&&FACES[foe.face||foe.key];
   if(F){const fig=b.parentNode,o=[F.o[0],F.o[1]+Math.round((foe.headDy||0)*PS)];paintFace(b,F.base,o);for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)paintFace(c,F[k],o)}}
+  // imported faces (Jamil's Gemini test, ?faces=img): img/faces/<key>.png, three 48x56 panels (calm, hurt, threat) painted over
+  // the head at base-canvas (66,14) on the fn/ff/fa canvases (tools/art/import_face.py); hair, helm and collar stay the game's
+  if(F&&/[?&]faces=img/.test(location.search)&&IMPORTED_FACES.includes(foe.key)){const fig=b.parentNode,dy=Math.round((foe.headDy||0)*PS),key=foe.key,img=new Image();
+    img.onload=()=>{if(!fig.isConnected||foe.key!==key)return;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c)c.getContext('2d').drawImage(img,i*48,0,48,56,66,14+dy,48,56)});Comp.sig=''};
+    img.src='img/faces/'+key+'.png?v=dev'}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
 {const pb=Pose.build;Pose.build=(fig,L)=>{Comp.J=L.rig.J||J0;return pb(fig,L)};
