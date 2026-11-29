@@ -129,7 +129,7 @@ gemArt=function(t){if(cache[t])return cache[t];let c;
   if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);
   return cache[t]=c};
 gemCanvas=function(t,px){const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingEnabled=false;
-  const g=Math.round(px*.05);x.drawImage(gemArt(t),g,g,px-2*g,px-2*g);return o};
+  const g=Math.round(px*(t===0?-.02:.05));x.drawImage(gemArt(t),g,g,px-2*g,px-2*g);return o};  // Diamonds drawn a touch larger (Jamil)
 /* ---------- board: one continuous surface, no slab under each gem ----------
    (Jamil: the black carved slabs were hard on the eye and boxed every gem in.) A muted dusk-violet stone with a gothic
    ogee trellis that ignores the cell grid, small quatrefoils where its lines cross, a dim gold thread in a few of them,
