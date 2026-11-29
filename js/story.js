@@ -18,7 +18,7 @@ const STORY={
   declare:{lines:[{s:'you',t:"Enough, August. I let them call me envoy. I let you call me pup."},{reveal:1},
     {s:'you',t:"I am the Lord's lieutenant. Of the twelve He sent down, I am the one who never asked why. He sent me to this coast for one thing, and it was never the cargo."},
     {s:'npc',t:"Raphon. There it is: the voice I haven't heard since we came down."},
-    {s:'you',t:"I serve Him. I will break the glass, and I will end you, brother. Gladly."},
+    {s:'you',t:"I serve Him. I will break the glass, and I will end you, Augustine. Gladly."},
     {s:'npc',t:"Then come, lieutenant. Let's see which of us He made better."}]},
   opening:{npc:VANE,h:'The Gilt Anchor',t:"Factor Hollis Vane of the Gilt Anchor sent me to the coast: three cargoes lost on the coast road, carters blaming beasts, and his last agent silent. Which town, he could not say. I came well recommended, he said, though he could not remember by whom.",lines:[
     {s:'npc',t:"Ah. The envoy. Sit, sit. Forgive the hour: the Company keeps its own clock."},
@@ -216,7 +216,7 @@ const Story=(()=>{
   // the Envoy on stage: hooded, or (from the finale's declaration on) their true self
   function drawEnvoy(){const A=Envoy.art(revealed);env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(A,0,0);size()}
   function size(){const st=document.getElementById('stage').getBoundingClientRect(),s=st.width?st.width/183:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}  // the Envoy's size follows the screen, not the speaker
-  function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?(revealed?'Raphon':'You'):npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
+  function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?(revealed?'Raphon':'You'):revealed&&npcName==='August'?'Augustine':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
     box.classList.toggle('you',you);box.classList.remove('typed');txt=node.t;n=0;const el=box.querySelector('.line');clearInterval(typing);
     typing=setInterval(()=>{n=Math.min(txt.length,n+2);el.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(typing);typing=null;box.classList.add('typed')}},34)}
   function ask(node){clearInterval(typing);typing=null;box.classList.remove('you','typed');
