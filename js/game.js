@@ -754,7 +754,7 @@ function lose(){
   else overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p><p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`);
 }
 $('over').addEventListener('click',e=>{
-  if(state==='intro'){preludeTap();return}
+  if(state==='intro'){preludeTap(!!e.target.closest('[data-act="fight"]'));return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
@@ -866,9 +866,9 @@ function preludePage(){const nx=FOES[Prog.order()[fi+1]],L=preLines().map(t=>fou
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
   $('over').classList.remove('typed')}
-function preludeTap(){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
+function preludeTap(btn){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
   if(pre.i<preLines().length-1){pre.i++;preludePage();buzz(8);return}
-  pre=null;
+  if(!btn)return;pre=null;  // the last page only goes on with its 'To battle' button
   if(foe.key==='August3'&&STORY.declare){$('over').classList.remove('on','prelude-on','typed');$('over').innerHTML='';state='scene';Stat.act('sys','scene');  // the finale: the Envoy declares (story.js)
     Story.play(STORY.declare.lines,foe.name,()=>{state='intro';dropBoard()});return}
   dropBoard()}
