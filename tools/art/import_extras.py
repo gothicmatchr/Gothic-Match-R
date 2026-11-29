@@ -12,7 +12,7 @@ P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in r
 src = lambda k: next(p for p in (f'art/raw/{k}_sheet.png', f'art/raw/{k}_sheet.jpg') if os.path.exists(p))
 def load(p):
     a = np.asarray(Image.open(p).convert('RGB'), float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    return a, ~(((r + b) / 2 - g > 55) & (r > 110) & (b > 90))  # magenta and its pink fringe
+    return a, ~((((r + b) / 2 - g > 55) & (r > 110) & (b > 90)) | ((b > g + 25) & (r > g + 25)))  # magenta, its pink fringe, and dark magenta smears
 def bbox(m):
     ys, xs = np.where(m); return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
 def down(a, m, tw, th, cover=.5):  # area-average the opaque pixels of a (h,w) region into tw x th, snapped to the palette
