@@ -27,7 +27,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - `money` gold · `satchel[3]` items (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
-- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, August2, [Lorcan|Isolde], Aisling, August3 (finale): 10 fights chosen on a map, finale on 12 August.
+- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, August2, Isolde, [Gang|secret Lorcan], Aisling, August3 (finale): 11 fights, finale on 12 August.
 
 ## Current milestone
 V2 graphic redesign + story/relics systems done for all 7 fights; Varro/Morwen/Oren/Jack/August/Dask/Lorcan/Isolde/Aisling have V2 faces.

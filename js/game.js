@@ -574,7 +574,7 @@ function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';sa
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),['#ffffff','#c9d0d8'],10,r.width*.04);
     if(++n<WRIST_STABS)setTimeout(stab,380);else setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},600)};
   setTimeout(stab,READ*1000)}
-function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+foe.key+' sets Mutt on you!</span>','foe');
+function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+(foe.dogs?'The dogs are loosed!':foe.key+' sets Mutt on you!')+'</span>','foe');
   setTimeout(()=>Mutt.run(()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();pop('<span style="color:#8fc8ff">Blocked!</span><small>Mutt\'s teeth find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
       const d=Math.max(0,Math.min(foe.bite||16,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
@@ -726,7 +726,7 @@ $('over').addEventListener('click',e=>{
   if(act==='spare'||act==='kill'){
     $('foe').classList.add(act==='spare'?'spared':'killed');
     overlay(`<h3>${act==='spare'?'Spared':'Slain'}</h3><p>${act==='spare'?foe.spare:foe.kill}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
-  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();const fo=Prog.forkOpts(fi);if(fo&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
+  }else if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
   else if(act==='buyrelic'){const R=RELICS[a.dataset.k];if(money<R.price){nudge(a);Sfx.clunk();return}addMoney(-R.price);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);

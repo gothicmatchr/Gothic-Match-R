@@ -6,12 +6,14 @@ const RouteMap=(()=>{
   const PLACE={Jack:[18,16,'Brackmoor alleys'],Harrow:[26,22,'The Lantern & Lamprey'],Varro:[12,48,'The salt-marsh road'],
     Morwen:[56,10,'The cliff chapel'],August:[44,30,'The cliff road'],Oren:[86,30,"The smugglers' cove"],Dask:[58,54,"Dask's fort"],
     August2:[72,62,'The road to the bay'],Lorcan:[86,70,'The road to the bay'],Isolde:[100,64,'The foot of the sea-steps'],
-    Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water']};
+    Gang:[82,72,'The bay road'],Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water']};
   const DESC={Varro:'A highwayman holds the marsh road. He robs purses, he says, never caravans.',
     Morwen:'A woman folk call a witch keeps the ruined chapel, and a crow keeps her.',
     Oren:"A pirate captain hides his ship in the cove below the cliffs.",
     Lorcan:'A man who limps when it suits him watches the road down to the bay.',
-    Isolde:"The cult's enforcer stands guard at the foot of the sea-steps."};
+    Isolde:"The cult's enforcer stands guard at the foot of the sea-steps.",
+    Gang:'Grey coats and dogs wait in the reeds along the bay road.',Lorcan:''};
+  const ODD={Lorcan:'Where the gulls will not fly'};  // a secret road: faint on the map, no description
   function art(trail,opts){const c=document.createElement('canvas');c.width=AW;c.height=AH;const x=c.getContext('2d');
     const R=RAMPS,px=(X,Y,col)=>{x.fillStyle=col;x.fillRect(X,Y,1,1)};
     // sea, then land: a coast that runs from the top right down to the bay at the bottom right
@@ -26,17 +28,17 @@ const RouteMap=(()=>{
       for(let i=0;i<=n;i++){if(dot&&(i%3)===2)continue;px(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),col)}};
     for(let i=1;i<trail.length;i++)line(PLACE[trail[i-1]],PLACE[trail[i]],R.gold[4]);
     const here=PLACE[trail[trail.length-1]];
-    for(const k of opts)line(here,PLACE[k],R.bone[3],true);
+    for(const k of opts)line(here,PLACE[k],ODD[k]?R.obsidian[3]:R.bone[3],true);
     const mark=([X,Y],col,big)=>{px(X,Y,col);px(X-1,Y,col);px(X+1,Y,col);px(X,Y-1,col);px(X,Y+1,col);
       if(big){px(X-2,Y,col);px(X+2,Y,col);px(X,Y-2,col);px(X,Y+2,col);px(X,Y,R.bone[3])}};
     for(const k of trail)mark(PLACE[k],R.gold[5]);
-    opts.forEach(k=>mark(PLACE[k],R.oxblood[5],true));
+    opts.forEach(k=>mark(PLACE[k],ODD[k]?R.obsidian[4]:R.oxblood[5],!ODD[k]));
     mark(PLACE.August3,R.violet?R.violet[4]:R.oxblood[3]);  // the black water, always waiting
     return c}
   function show(i,opts,then){const order=Prog.order(),trail=order.slice(0,i).map(n=>FOES[n].key);
     const el=document.createElement('div');el.id='routemap';el.setAttribute('role','dialog');el.setAttribute('aria-label','Choose your road');
     el.innerHTML=`<div class="leaf"><div class="jtop"><span>The road on</span><span class="jd">${journalDateFor(i)}</span></div><div class="mapbox"></div>`+
-      `<p class="hint">Two roads. You will not walk both.</p><div class="roads">${opts.map(k=>`<button type="button" class="road" data-k="${k}"><b>${PLACE[k][2]}</b><small>${DESC[k]||''}</small></button>`).join('')}</div></div>`;
+      `<p class="hint">${opts.length>2||opts.some(k=>ODD[k])?'The roads part. Something else is out there, too.':'Two roads. You will not walk both.'}</p><div class="roads">${opts.map(k=>ODD[k]?`<button type="button" class="road odd" data-k="${k}"><small>${ODD[k]}</small></button>`:`<button type="button" class="road" data-k="${k}"><b>${PLACE[k][2]}</b><small>${DESC[k]||''}</small></button>`).join('')}</div></div>`;
     document.body.appendChild(el);const c=art(trail,opts),box=el.querySelector('.mapbox');box.appendChild(c);
     const fit=()=>{const s=Math.max(1,Math.floor(Math.min(box.clientWidth,innerHeight*.42)/AW));c.style.width=AW*s+'px';c.style.height=AH*s+'px'};fit();
     requestAnimationFrame(()=>el.classList.add('on'));Sfx.forge&&Sfx.forge();

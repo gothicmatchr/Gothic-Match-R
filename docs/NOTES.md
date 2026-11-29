@@ -367,8 +367,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   of the enemy's head; each enemy has a distinct voice (Varro blusters to hide fear of death).
 - No score on screen (still counted internally; shown on the defeat screen).
 
-- **Branching route** (Jamil: you don't meet everyone in one run): `ROUTE` in progress.js, 10 stops with three forks chosen on
-  a pixel map (`RouteMap`, routemap.js): Varro or Morwen; then Oren or whichever of those you passed; then Lorcan or Isolde.
+- **Branching route** (Jamil: you don't meet everyone in one run): `ROUTE` in progress.js, 11 stops with forks chosen on
+  a pixel map (`RouteMap`, routemap.js): Varro or Morwen; then Oren or whichever of those you passed; Isolde is fixed; then
+  the grey men (`Gang`, filler: a gang and their dogs, `?fight=13`) or, secretly, **Jack Lorcan**: soundly beat Poor Jack,
+  feed his dog (flag `bread`), hear Dask's hint (flag `lorcan`, `{if:'flag:x'}`), then take the faint unlabelled path on
+  the map. Missing him, you still see Jack summoned by Isolde: the hint that he matters.
   `ROUTE_DAY` dates the stops (travel days between) so the finale stays on 12 August. Scenes point down both roads with
   `{if:'beat:Key'}`; Dask and Aisling mention the foes you skipped. `?fight=N` still plays FOES[N-1] alone.
 - Wording (Jamil): armour is "destroyed", never "stripped". Poor Jack wears grubby bandage wraps round his chest under the

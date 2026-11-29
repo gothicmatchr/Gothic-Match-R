@@ -54,7 +54,8 @@ const Prog=(()=>{
   function pickOf(i){const s=ROUTE[i];if(typeof s==='string')return s;const pk=run.picks&&run.picks[i];if(pk)return pk;
     const o=s.opts.map(k=>k==='*'?(ROUTE.findIndex(x=>x.fork===1)>=0?skipped(1):null):k).filter(Boolean);return o[0]}
   function skipped(f){const i=ROUTE.findIndex(x=>x.fork===f),s=ROUTE[i];const pk=run.picks&&run.picks[i];return pk?s.opts.find(k=>k!==pk&&k!=='*'):null}
-  function forkOpts(i){const s=ROUTE[i];if(!s||typeof s==='string')return null;return s.opts.map(k=>k==='*'?skipped(1):k).filter(Boolean)}
+  function forkOpts(i){const s=ROUTE[i];if(!s||typeof s==='string')return null;return s.opts.map(k=>k==='*'?skipped(1):k).filter(k=>k&&!(s.secret&&s.secret[k]&&!flag(s.secret[k])))}
+  function flag(k){return !!(run.flags&&run.flags[k])}
   function choose(i,k){run.picks=run.picks||{};run.picks[i]=k;save()}
   function order(){if(TEST_FOE>=0)return[TEST_FOE];return ROUTE.map((_,i)=>FOES.findIndex(f=>f.key===pickOf(i)))}
   // apply a story effect; returns the text shown to the player
@@ -62,6 +63,7 @@ const Prog=(()=>{
     if(fx.gold){addMoney(fx.gold);out.push((fx.gold>0?'+':'')+fx.gold+' gold')}
     if(fx.item){if(satchel.length<SATCHEL&&!satchel.includes(fx.item)){satchel.push(fx.item);saveSatchel();renderSatchel();out.push('Received: '+ITEMS[fx.item].n)}else{addMoney(Math.round(ITEMS[fx.item].p/2));out.push((satchel.includes(fx.item)?'You already carry one: sold the ':'Your satchel is full: sold the ')+ITEMS[fx.item].n.toLowerCase()+' for '+Math.round(ITEMS[fx.item].p/2)+' gold')}}
     if(fx.next){run.next.push(fx.next);out.push(BOONS[fx.next].n)}
+    if(fx.flag){run.flags=run.flags||{};run.flags[fx.flag]=1;save()}  // silent story flags (the secret Lorcan road)
     if(fx.route){const o=order(),a=o.indexOf(FOES.findIndex(f=>f.key===fx.route[0])),b=o.indexOf(FOES.findIndex(f=>f.key===fx.route[1]));
       if(a>fi&&b>fi&&a>b){[o[a],o[b]]=[o[b],o[a]]}out.push(fx.routeText||'Your road changes.')}
     else if(fx.routeText)out.push(fx.routeText);
@@ -74,12 +76,14 @@ const Prog=(()=>{
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
   function log(entry){run.journal.push(entry);save()}
   function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events (Jack's breastplate)
-  return{on,revive,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
+  return{on,revive,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
 // the route: fixed stops and forks. Fork 2 offers Oren or whichever of Varro/Morwen you passed by ('*').
 // ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.
-const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask','August2',{fork:3,opts:['Lorcan','Isolde']},'Aisling','August3'];
-const ROUTE_DAY=[1,2,4,5,7,8,9,10,11,12];
+// Fork 3 (Jamil): the grey men's gang on the bay road, or, only for those who earned it, an unmarked path to Jack Lorcan
+// (soundly beat Poor Jack + feed his dog (flag bread) + hear Dask's hint (flag lorcan) + take the odd path on the map).
+const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask','August2','Isolde',{fork:3,opts:['Gang','Lorcan'],secret:{Lorcan:'lorcan'}},'Aisling','August3'];
+const ROUTE_DAY=[1,2,4,5,6,7,8,9,10,11,12];
 const TEST_FOE=(()=>{try{const n=+new URLSearchParams(location.search).get('fight');return n>0?n-1:-1}catch(e){return -1}})();
 const ORD=()=>Prog.order()[fi];
 // Journal dates (Jamil): the Gilt Anchor briefing on 31 July, then one fight a day, so the twelfth falls on 12 August 18xx

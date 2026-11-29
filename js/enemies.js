@@ -33,6 +33,11 @@ const FOES=[
   skin:'#ecc8aa',hair:'#a07a32',cape:'#eceef2',lining:'#c4cad2',gem:'#c8507a',style:'long',top:'#f4ecdc',cloth:'#f4ecdc',armour:'#d8ccb4',iris:'#9a72c4',trim:'#c9a24a',
   scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10',plea:'',spare:'',kill:''},
  {key:'August3',counter:'still',name:'August',pieceNames:[,'Gorget'],pxFace:1,fourth:1,mirror:1,revive:1,angelRamps:1,cross:1,noHelm:1,noCollar:1,beard:1,powerAll:1,theme:12,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather','gold'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1300,hit:4,big:30,cap:11,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
+  plea:'',spare:'',kill:''},
+ // the grey men (Jamil: filler on the bay road): a gang of the cult's footmen and their dogs; the dogs are the summon
+ {key:'Gang',name:'The Grey Men',mutt:1,dogs:1,knife:1,powerAll:1,theme:0,hp:600,hit:3,big:24,cap:13,arm:[[3,1,120],[4,5,130],[1,3,140],[5,4,160]],
+  ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],skin:'#c8a088',hair:'#2a2620',cape:'#3a3a40',lining:'#5a5a60',gem:'#8a8a90',
+  style:'crop',stubble:1,cloth:'#3a3a40',armour:'#4a4e58',iris:'#5a5a5a',trim:'#6e7684',scene:{win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18',alley:1},eye:'#1a1a10',bite:12,
   plea:'',spare:'',kill:''}];  // August3, the finale (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp. I have gutted better than thee... many times."],
@@ -169,6 +174,15 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
     "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
     "And you. Yes, you, holding the envoy up to the light at {hour}. Don't you want to see what happens when no one is holding the strings?"]};
 // Grinnin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
+ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to the bay.","Dogs first. Then the knives."],
+  attack:["Take it!","Together, lads!","Now!"],hurt:["Agh!","Hold the line!","Get up, Tam!"],heal:["Patch him up!","Bind it, quick."],
+  rage:["Loose every dog we've got!","All of you! Now!"],low:["It's not stopping. Why isn't it stopping?","Run! No! Hold!"],
+  flinch:["Gah!","Watch it!"],triumph:["That's how the bay road treats strangers.","Again! Again!"],
+  taunt:["The Mother sees you.","Nobody walks the bay road twice."],dread:["What did that? What did that?","That's no man. That's no man!"],
+  beaten:["Scatter! Scatter!"],broken:["Leave the dogs! Leave them!"],lackey:["Dogs! Loose!","Get it, girls!","Teeth!"],
+  hoard:["It's saving something. Dogs, sniff it out."],chain:["What is that? What is it doing?!"],
+  prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes.)",
+    "We know the face. The Mother showed us. Turn round, or the dogs eat well tonight."]};
 ENEMY_LINES.Harrow={intro:["You. I hate your face already. Get over here so I can fix it.","Jack sent you? Bloody Jack. I'll skin him after I'm done with you, you city rat."],
   armour:["My shirt! That was clean on Sunday, you mangy cur!","Hah! Didn't think I'd come to a fight soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
