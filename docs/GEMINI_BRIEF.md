@@ -19,15 +19,9 @@ For each character, attach `art/raw/<key>_sheet_ref.png` (for example `miguel_sh
 - **Middle left:** the body in full armour. **Middle right:** the same body without armour (bare, or in shirt and undergarments).
 - **Bottom row:** four arm pieces (left upper arm, left forearm, right upper arm, right forearm with the weapon). Keep each piece inside its outline. The arms are rotated in game, so keep the detail chunky and readable. Arms must match the scale and bulk of the body; they can't be thinner or shorter than it.
 
-Characters still to do:
-- **Jack:** "Poor Jack", a beggar in rags with a crutch; later he's revealed as an occult captain.
-- **Harrow:** "Grinnin' Harrow", a street-gang boss: bald and grinning, in a shirt and a leather vest.
-- **Varro:** a vain highwayman in a plumed hat and polished steel.
-- **August:** a hooded veteran swordsman with a long beard and dark plate armour.
-- **Morwen:** a witch-nun in violet robes and silver.
-- **Lorcan:** Jack Lorcan as his true self, in occult armour, carrying a war pick.
-- **Isolde:** an occult fighter in leather with a mail coif and an eldritch short sword.
-- **Miguel:** Miguel Alberto Ibarra, a Spaniard caught by surprise in an island fort, so he wears only a leather cuera (a long sleeveless leather coat). In the full-armour panel, paint the helmet, pauldrons and faulds as his own head, shoulders and hips, because those pieces never show in game. Dark hair, a short beard and a lean duellist's build. Paint his blade as a rapier (thin blade, swept hilt) inside the existing weapon outline.
+Characters still to do (redesigned with Jamil, Nov 2026; full prompts in docs/GEMINI_PROMPTS.md):
+- **Jack, Harrow, Varro, August, Morwen, Dask, Lorcan, Isolde, the Grey Men (Gang), Miguel**: one sheet each.
+- **Mutt** (Jack's dog, 5 poses) and **Andressa** (Varro's archer, one bust): `mutt_sheet_ref.png`, `andressa_sheet_ref.png`.
 
 Retries:
 - **Oren arms:** bigger and thicker, to match his body.
