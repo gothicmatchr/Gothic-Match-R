@@ -534,6 +534,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
     if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
         if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);c._rot={};c._up=null;c._bb=null});
+      if(foe.eblade2)eldritchBlade(rig.lU.querySelector('.lF>canvas'));
       scarVer++;Comp.sig=''})}
   if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);
     if(AM.body){x.globalCompositeOperation='destination-in';x.drawImage(b,0,0);x.globalCompositeOperation='source-over'}}});Comp.sig=''});  // imported body: the face is clipped to its outline (Oren's stray collar bits)
@@ -544,6 +545,15 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
  const pt=Pose.tick;Pose.tick=(dt,th)=>{pt(dt,th);Comp.tick(dt)};
  const sa=Scars.attach;Scars.attach=(b,a,rig)=>{sa(b,a,rig);Comp.attach(b,a,rig)};
  const sk=Scars.skin,sr=Scars.armour;Scars.skin=n=>{sk(n);scarVer++;Comp.sig=''};Scars.armour=(p,h)=>{sr(p,h);Comp.sig='';Comp.outl={}}}  // armour dents never touch the arms: keep their rotation cache
+// August2 (Jamil): a second sword in his off hand, tellingly eldritch: a violet blade with green-lit runes and a black guard,
+// drawn hanging from the fist of the left forearm (it turns with the rig like any held weapon)
+function eldritchBlade(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data;let y1=-1,xs=0,n=0;
+  for(let y=H-1;y>=0&&y1<0;y--)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]){y1=y;break}if(y1<0)return;
+  for(let y=y1-6;y<=y1;y++)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]){xs+=X;n++}const cx=Math.round(xs/n),V=RAMPS.violet,G=RAMPS.verdigris,O=RAMPS.obsidian,R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+  const gy=y1-1,L=66;R(O[0],cx-7,gy-1,15,4);R(O[3],cx-6,gy,13,2);R(V[3],cx-6,gy,13,1);R(G[3],cx-7,gy,1,2);R(G[3],cx+7,gy,1,2);   // black guard, green-lit tips
+  for(let k=0;k<L;k++){const y=gy+3+k,w=k>L-8?Math.max(1,Math.round((L-k)/1.6)):5;R(O[0],cx-Math.ceil(w/2)-1,y,w+2,1);R(V[3],cx-Math.ceil(w/2),y,w,1);if(w>=3){R(V[5],cx-1,y,1,1);R(V[4],cx,y,1,1);R(V[2],cx+1,y,2,1)}
+    if(k%7===3&&k<L-8){R(G[4],cx,y,1,1);R(G[3],cx-1,y+1,1,1)}}                                                                 // runes glowing down the fuller
+  R(V[5],cx,gy+4,1,3)}
 /* ---------- chapel backdrop ---------- */
 const BGW=256;
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}

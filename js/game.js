@@ -222,7 +222,11 @@ function hurtMe(d,label,backlash){
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);
   if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
+  if(foe.mockHeal&&hp>0&&hp<=MAXHP*.25&&mockN<MOCK_MAX&&Math.random()<MOCK_CHANCE){mockN++;setTimeout(()=>{if(state==='over'||hp<=0)return;  // August2 (Jamil): he hands you back some life and mocks you
+    const h=Math.min(MAXHP-hp,Math.round(MAXHP*MOCK_HEAL));hp+=h;renderMe();const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');
+    say('mock',true);pop('<span style="color:#9a72c4">August gives it back</span><small>+'+h+' HP. He wants you on your feet</small>','foe');Stat.note('August2 mock heal '+h);Sfx.drain()},1300)}
 }
+let mockN=0;
 // One armour piece breaks per strike (Jamil): only a multi-strike's extra strikes break more in a turn; the rest leaves the next piece hanging by a thread
 let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
@@ -298,13 +302,15 @@ function afterTurn(){rageHeal=false;
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)};
     const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,mine?300:900)};wait();return}  // the last strike's blows land before the next banner
+  if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<CRACK_CHANCE)return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<BOMB_CHANCE)return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
   if(phase==='enemy'){twinNow=false;phase='player';brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
-    if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
+    if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
+    if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle!',x:N/2,y:N/2,life:1.2});
@@ -356,7 +362,7 @@ function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x
     for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
   if(g.born!==undefined&&myTurnN-g.born>=CLEAVE_LIFE-1){const C=[[7,5],[8,6],[8,7],[9,8],[9,9],[10,10],[11,11],[10,12],[10,13],[20,15],[19,16],[19,17],[18,18],[17,19],[17,20],[16,21],[16,22],[19,7],[20,8],[21,9],[22,10]];
     ctx.fillStyle='#0e0a12';for(const[a,b]of C)ctx.fillRect(X+(a+1)*u,Y+b*u,u,u);ctx.fillStyle='#eceef2';for(const[a,b]of C)ctx.fillRect(X+a*u,Y+b*u,u,u)}}
-function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
+function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   if(!twinNow)turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   setTimeout(()=>{
@@ -392,6 +398,7 @@ function enemyTick(dt){
 }
 // Varro's lackey, Andressa: targets a special gem (bursting a radius-2 area around it); with none on the board she shoots a bottom-row gem.
 const LACKEY={name:'Andressa',radius:2,
+  aim:["I see it. Hold still.","That one, then.","Steady... steady.","Breathe out. Loose."],
   special:["Pretty bauble. Mine now.","That glitter won't save thee!","Shatter, trinket!"],
   none:["No baubles to break? This'll do, then.","Nothing worth, but mine arrow is notched."],
   // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
@@ -420,16 +427,21 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
           const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
         boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
 function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
-function runLackey(){Stat.act('foe','summon: Andressa');const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
-  state='lackey';say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
+// Varro (Jamil): four saved cleave gems on the board and he panics: Andressa shoots one. She can miss (ARCHER_MISS) and hit the gem beside it.
+let archerTurn=-1;
+function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.length)];let r=-1,c=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(grid[y][x]===g){r=y;c=x}
+  if(Math.random()<ARCHER_MISS){const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&x>=0&&y<N&&x<N&&grid[y][x].t<TYPES);if(nb.length){const[y,x]=nb[Math.floor(Math.random()*nb.length)];return{r:y,c:x,cleaveShot:true,miss:true}}}
+  return{r,c,cleaveShot:true,miss:false}}
+function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave shot)':''));const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
+  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
   const AC=L.firstChild;if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
-  pop('<span style="color:#c8a070">'+(cult?foe.name+' calls '+LACKEY.name+'!</span><small>Varro\'s archer, shooting for his life':'Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer')+'</small>','foe');
+  pop('<span style="color:#c8a070">'+(forced?'Varro panics: '+LACKEY.name+'!</span><small>Four cleave gems: he fears the blow coming':cult?foe.name+' calls '+LACKEY.name+'!</span><small>Varro\'s archer, shooting for his life':'Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
-  let tgt;
-  if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
+  let tgt=forced;
+  if(tgt){}else if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
   else{const row=[];for(let c=0;c<N;c++){const t=grid[N-1][c].t;if(t<SP)row.push(c)}tgt={r:N-1,c:row.length?row[Math.floor(Math.random()*row.length)]:0,special:false}}
-  setTimeout(()=>{if(state!=='lackey')return;sayL(tgt.special?LL.special[Math.floor(Math.random()*LL.special.length)]:LL.none[Math.floor(Math.random()*LL.none.length)])},900);
+  setTimeout(()=>{if(state!=='lackey')return;const Q=tgt.cleaveShot?LACKEY.aim:tgt.special?LL.special:LL.none;sayL(Q[Math.floor(Math.random()*Q.length)])},900);
   setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');if(AC&&AC.frame)AC.frame(2);const tp=AC&&AC.tip||[.85,.54];
     const a=L.getBoundingClientRect(),br=cv.getBoundingClientRect(),sx=a.left+a.width*tp[0],sy=a.top+a.height*tp[1],tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
     arrow={x:sx,y:sy,sx,sy,tx,ty,t:0,dur:.6,tgt}},1900);
@@ -438,6 +450,12 @@ let arrow=null;
 function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A.sx+(A.tx-A.sx)*k;A.y=A.sy+(A.ty-A.sy)*k;
   if(k<1)return;
   arrow=null;$('lackey').classList.remove('on','shoot');const T=A.tgt,cells=[[T.r,T.c]];
+  if(T.cleaveShot){const g=grid[T.r][T.c];rings.push({x:A.tx,y:A.ty,t:0});shake('board');buzz([40,30,100]);
+    if(!T.miss&&g.t===SP){vanishCleave(g,true);burstFx(A.tx,A.ty,['#ffffff','#eceef2','#c9a24a','#7a5a3a'],40,cell*7);Sfx.clunk(true);
+      pop('<span style="color:#c8a070">'+LACKEY.name+' shatters a cleave gem!</span>','foe');setTimeout(()=>say('relief',true),500)}
+    else{g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(T.c,T.r,g.t,false,true);burstFx(A.tx,A.ty,['#ffffff','#c84a2a'],16,cell*4);
+      pop('<span style="color:#c8a070">'+LACKEY.name+' misses!</span><small>The arrow hits the gem beside it</small>','foe');setTimeout(()=>say('missed',true),500)}
+    popExtra=0;state='popping';popT=0;return}
   if(T.special){for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(r===T.r&&c===T.c)continue;const t=grid[r][c].t;if(t>=SP)continue;if((r-T.r)**2+(c-T.c)**2<=LACKEY.radius*LACKEY.radius+.01)cells.push([r,c])}
     rings.push({x:A.tx,y:A.ty,t:0});burstFx(A.tx,A.ty,['#ffffff','#ffd166','#c84a2a','#7a5a3a'],50,cell*8);shake('board');bump(T.c+.5,T.r+.5,2.6,2.8);buzz([40,30,100]);
     pop('<span style="color:#c8a070">'+LACKEY.name+' shatters your '+(grid[T.r][T.c].t===SP?'cleave':grid[T.r][T.c].t===CR?'crush':'slingshot')+' gem!</span>','foe')}
@@ -535,6 +553,11 @@ function bindChains(){Stat.act('foe','fourth wall: chains');state='lackey';const
 let chainsBroken=0;
 function breakChain(g){g.chained=0;chainsBroken++;const br=cv.getBoundingClientRect();burstFx(br.left+(g.x+.5)*cell,br.top+(g.y+.5)*cell,['#c4cad2','#6e7684','#ffffff'],12,cell*3);
   bump(g.x+.5,g.y+.5,1.4,2);Sfx.crush(false);buzz(Array.from({length:Math.min(5,chainsBroken%6+1)},()=>40));boardDirty=true}
+function drawRubble(){if(!grid)return;const u=Math.max(1,Math.round(cell/30)),k=Math.round(cell/u);for(const row of grid)for(const g of row){if(!g||!g.rubble||g.pop)continue;
+  const X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),R=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(X+a*u,Y+b*u,w*u,h*u)};
+  R('#0a080c',2,2,k-4,k-4);R('#2e3240',3,3,k-6,k-6);R('#4a505e',4,4,k-9,k-9);R('#6e7684',4,4,k-9,2);R('#6e7684',4,4,2,k-9);   // a slab of broken stone over the gem
+  R('#1c1e26',Math.round(k*.3),5,2,Math.round(k*.35));R('#1c1e26',Math.round(k*.3),Math.round(k*.35)+4,Math.round(k*.3),2);R('#1c1e26',Math.round(k*.6),Math.round(k*.38)+4,2,Math.round(k*.4)-4);
+  R('#9aa2ae',Math.round(k*.62),6,3,2);R('#1c1e26',k-9,k-9,4,4)}}
 function drawChains(){if(!grid)return;const u=Math.max(1,Math.round(cell/30));for(const row of grid)for(const g of row){if(!g||!g.chained||g.pop)continue;const X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
   for(const[a,b,dx,dy]of[[2,2,1,1],[cell/u-7,2,-1,1]])for(let k=0;k<cell/u-7;k+=5){const lx=X+(a+dx*k)*u,ly=Y+(b+dy*k)*u;ctx.fillStyle='#0a080c';ctx.fillRect(lx-u,ly-u,u*7,u*7);  // heavy iron links, outlined
     ctx.fillStyle=k%10?'#6e7684':'#c4cad2';ctx.fillRect(lx,ly,u*5,u*5);ctx.fillStyle='#1c1e26';ctx.fillRect(lx+u*2,ly+u*2,u,u);ctx.fillStyle='#eceef2';ctx.fillRect(lx,ly,u*2,u)}}}
@@ -578,7 +601,16 @@ function drawBind(){const B=bind;if(B.done)return;const u=Math.max(2,Math.round(
   const cracks=Math.floor(B.n);ctx.fillStyle='#eceef2';for(let i=0;i<cracks;i++){const cx=size*(.3+.2*i),cy=size*.5;ctx.fillRect(cx-u,cy-u*3,u*2,u*6)}}
 // Captain Oren's black powder (Jamil): a bomb lands on the board, its fuse fizzes, and it blows out the 3x3 around it and
 // hurts you (BOMB_DMG; a ward stops the hurt, not the blast)
-let bomb=null,bombDone=false;
+let bomb=null,bombDone=false,crackDone=false;
+// Jack Lorcan (Jamil): his war pick comes down on the board and CRACK_N gems in one column turn to rubble: they can't be picked
+// up or matched, and crumble when a gem beside them is cleared (or a blast catches them)
+function crackColumn(){Stat.act('foe','war pick: rubble');state='spell';const L=foe.lines.crack;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+  pop('<span style="color:#c4cad2">'+foe.name+' swings the war pick!</span><small>Rubble crumbles when a gem beside it is cleared</small>','foe');
+  setTimeout(()=>{if(state!=='spell')return;const cols=[...Array(N).keys()].sort(()=>Math.random()-.5);
+    for(const c of cols){const r0=N-CRACK_N-Math.floor(Math.random()*3),run=[];for(let r=r0;r<r0+CRACK_N;r++)if(grid[r][c]&&grid[r][c].t<TYPES&&!grid[r][c].rubble)run.push(grid[r][c]);
+      if(run.length<CRACK_N-1)continue;for(const g of run){g.rubble=true;g.wig=0}const br=cv.getBoundingClientRect();
+      burstFx(br.left+(c+.5)*cell,br.top+(r0+CRACK_N/2)*cell,['#9aa2ae','#6e7684','#4a505e','#ffffff'],30,cell*6);break}
+    Sfx.crush(true);shake('board',true);buzz([60,30,120]);boardDirty=true;setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},700)},READ*1000)}
 function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=foe.lines.bomb;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   const S=savedCleaves(),tg=S.length?S[Math.floor(Math.random()*S.length)]:null,cl=v=>Math.max(1,Math.min(N-2,v));  // aims at a saved cleave gem
   const r=tg?cl(tg.y):1+Math.floor(Math.random()*(N-2)),c=tg?cl(tg.x):1+Math.floor(Math.random()*(N-2));setTimeout(()=>{if(state==='spell')bomb={r,c,t:0}},READ*1000);pop('<span style="color:#e8a040">'+foe.key+' throws black powder!</span>','foe');Sfx.snap()}
@@ -834,7 +866,7 @@ renderSatchel();
 /* ---------- board ---------- */
 const rnd=()=>Math.floor(Math.random()*TYPES);
 const gem=(t,x,y)=>({t,x,y,pop:false});
-const types=()=>grid.map(r=>r.map(g=>g?g.t:-1));
+const types=()=>grid.map(r=>r.map(g=>g?(g.rubble?50:g.t):-1));  // rubble never matches
 function matchesIn(T,mode){
   const hit=new Set(),runs=[];
   const ok=v=>v>=0&&v<SP&&(mode==='all'||v!==RED);
@@ -902,7 +934,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){summonN=0;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
+function battle(opt){summonN=0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
@@ -1013,6 +1045,8 @@ function boxTick(dt){for(const p of boxParts){p.life-=dt;if(p.settled)continue;p
     if(p.y>p.floor-p.s/2){p.y=p.floor-p.s/2;if(Math.abs(p.vy)>2.5){p.vy=-p.vy*.3;p.vx*=.6}else{p.vy=0;p.settled=true}}}
   boxParts=boxParts.filter(p=>p.life>0)}
 function collapse(){
+  {const near=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.pop||g.rubble)continue;for(const[y,x]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&x>=0&&y<N&&x<N&&grid[y][x]&&grid[y][x].rubble&&!grid[y][x].pop)near.push(grid[y][x])}
+   for(const h of near){h.pop=true;pixels(h.x+.5,h.y+.5,['#6e7684','#4a505e','#2e3240','#9aa2ae'],lowFx?4:8,1.1)}if(near.length){Sfx.clunk(true);buzz(20)}}  // Lorcan's rubble crumbles when a gem beside it goes
   for(let c=0;c<N;c++){const fixed=new Set(),keep=[],sl=[];  // slingshots sink to the bottom (Jamil): other specials stay put
     for(let r=N-1;r>=0;r--){const g=grid[r][c];if(!g.pop&&g.t===SL)sl.push(g);else if(!g.pop&&(g.t>=SP))fixed.add(r);else if(!g.pop)keep.push(g)}
     keep.unshift(...sl);
@@ -1475,7 +1509,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
-  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();
+  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();
   for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';
@@ -1507,6 +1541,7 @@ cv.addEventListener('pointerdown',e=>{
   if(state!=='idle'||drag)return;const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;
   if(grid[r][c]&&grid[r][c].t===SP&&grid[r][c].iced>=myTurnN){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}  // frozen by a counter
   if(grid[r][c]&&grid[r][c].t===frozen){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}
+  if(grid[r][c]&&grid[r][c].rubble){grid[r][c].wig=0;Sfx.clunk();buzz(15);return}  // rubble: clear a gem beside it
   if(grid[r][c]&&grid[r][c].chained){const g=grid[r][c];g.wig=0;g.taps=(g.taps||0)+1;if(g.taps>=3)breakChain(g);else{Sfx.clunk();buzz(15)}return}  // August's chains: shake the phone (or tap thrice)  // Aisling's freeze: that kind won't come up
   drag={r,c,sx:x,sy:y,axis:null,d:0,g:grid[r][c],id:e.pointerId,special:grid[r][c].t===SP||grid[r][c].t===CR,crush:grid[r][c].t===CR,sling:grid[r][c].t===SL,px:0,py:0};if(drag.sling)setTarget(true);cv.setPointerCapture(e.pointerId);buzz(8);
 });

@@ -9,7 +9,7 @@ const FOES=[
  {key:'Harrow',hood:1,counter:'smash',name:"Grinnin' Harrow",theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
   hp:560,hit:2,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,90],[5,1,170]],skin:'#cc9a80',hair:'#1c140e',shirt:1,shirtOver:1,pieceNames:[,,'Shirt','Leather'],noCape:1,top:'#e8e0d0',cape:'#2a1a12',lining:'#4a3020',gem:'#8a6a3a',cloth:'#3a2a1c',armour:'#6e4a30',iris:'#6a3a2a',trim:'#4a3020',
   scene:{pub:1,win:['#1a0e08','#5a3418','#e8a050'],stone:'#22180f'},eye:'#1a0f0a',plea:'',spare:'',kill:''},  // Grinnin' Harrow (Jamil): Brackmoor's street-gang boss, fought in a pub; chest leather only; bottle, chair leg, poker, a hidden wrist knife; beer on every multi-strike; rage empties the board and refills it with diamonds, Plus and goblets
- {key:'Varro',name:'Varro of Szarronetska',pxFace:1,mail:1,noCape:1,banditCap:'#3a2a22',top:'#24361e',tunic:1,lackey:1,serrated:1,rest:{rU:-40,rF:-115},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:16,healOnce:1,arm:[[3,1,83],[4,5,90],[1,3,98],[5,4,120]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12',
+ {key:'Varro',name:'Varro of Szarronetska',pxFace:1,mail:1,noCape:1,banditCap:'#3a2a22',top:'#24361e',tunic:1,cleaveArcher:1,serrated:1,rest:{rU:-40,rF:-115},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:16,healOnce:1,arm:[[3,1,83],[4,5,90],[1,3,98],[5,4,120]],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#a9b2bc',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12',
   plea:'Enough! I yield. I only took to the road to feed my crew.',spare:'Varro bows low and slips away into the hills. The road is safe again.',kill:'Varro falls. His crew scatters without a leader.'},
  {key:'August',name:'August',pieceNames:[,'Gorget'],pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:11,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{cliff:1,win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:750,hit:3,crossMult:.35,big:24,cap:14,arm:[[3,5,150],[4,1,999],[1,3,999],[5,4,999]],
   plea:'',spare:'',kill:''},
@@ -19,9 +19,9 @@ const FOES=[
   plea:'',spare:'',kill:''},  // Captain Oren (Jamil): a pirate ship's captain who takes the cargoes for the cult; long black beard, cutlass, black powder bombs, a cold wind; terse and mean
  {key:'Dask',theme:4,name:'Warlord Dask',pxFace:1,hp:640,hit:4,big:32,cap:10,volley:1,volleyDmg:20,mail:1,noBuckle:1,shamshir:1,arm:[[4,3,135],[5,1,150],[3,4,160],[1,5,195]],skin:'#a8785a',hair:'#14100e',cape:'#1e1a3a',lining:'#8a1e2a',gem:'#2aa0a0',style:'short',beard:1,cloth:'#2a1e3a',armour:'#8a8e96',iris:'#3a2416',trim:'#c9a23a',scene:{hall:1,win:['#2a0608','#8a1418','#e04a3a'],stone:'#281a1c'},eye:'#1a0f0a',
   plea:'You fight like a storm... Let me leave with my life.',spare:'Dask drops his blade and rides off into the wastes, never to return.',kill:'The warlord\'s banner falls, and his horde scatters.'},
- {key:'August2',name:'August',pieceNames:[,'Gorget'],pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:11,rest:{rU:-30,rF:-100},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{bay:'glow',win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
+ {key:'August2',mockHeal:1,eblade2:1,name:'August',pieceNames:[,'Gorget'],pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:11,rest:{rU:-30,rF:-100,lU:20,lF:140},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{bay:'glow',win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1100,hit:5,big:28,cap:14,arm:[[4,3,170],[5,1,999],[3,4,999],[1,5,999]],
   plea:'',spare:'',kill:''},
- {key:'Lorcan',counter:'dig',saxon:1,noCape:1,name:'Jack Lorcan',theme:7,face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],mutt:1,vial:1,powerAll:1,
+ {key:'Lorcan',crack:1,counter:'dig',saxon:1,noCape:1,name:'Jack Lorcan',theme:7,face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],mutt:1,vial:1,powerAll:1,
   hp:660,hit:3,big:30,cap:13,arm:[[5,1,160],[3,4,170],[4,5,185],[1,3,215]],skin:'#c8a088',hair:'#4a3a2a',cape:'#1a1a14',lining:'#3a4a2a',gem:'#7a8a4a',
   style:'crop',stubble:1,cloth:'#24201c',armour:'#a9b2bc',iris:'#6a6a4a',trim:'#c9a23a',scene:{bay:'town',win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18'},eye:'#1a1a10',
   plea:'',spare:'',kill:''},  // Poor Jack was an act: an occult captain sent to measure the Envoy, now in real armour with a war pick (Mutt is real)
@@ -92,6 +92,9 @@ const ENEMY_LINES={
   flinch:["Crude. Effective, but crude."],fall:["Stay down, there's a dear. I'll make it quick."]}};
 // triumph: shouted after a big blow lands. taunt: now and then when the player sits idle on their turn.
 Object.assign(ENEMY_LINES.Varro,{
+  worry:["Four of those cursed blades? Andressa! Break them, quick!","No, no, no. That's a killing blow brewing. Andressa!","Andressa! Shoot those things before they're used on me!","I can count, envoy. Andressa! The glinting ones!"],
+  relief:["Ha! Good girl. Breathe, Varro. Breathe.","There! Thou seest? Fortune loves Varro.","One fewer. Thank the saints."],
+  missed:["Missed?! I'll dock thy pay!","The one beside it?! Girl!","Andressa! The other one! The glinting one!"],
   triumph:["Ha! Didst thou see that? Varro the Unbroken!","Feel that? That is legend, whelp!","Ha-Ha! I meant that. Every bit of it!"],
   taunt:["Well? Art thou praying, or merely lost?","Take thy time! I'm in no hurry. None at all.","Dost thou fear me? Wise. Very wise."]});
 Object.assign(ENEMY_LINES.Morwen,{spell:['Scream! Writhe!!'],nuisance:['That bloody nuisance.'],
@@ -119,7 +122,7 @@ Object.assign(ENEMY_LINES.August,{prelude:[
   "Go home. Tell the Gilt Anchor their cargo sank. It's kinder than the truth."]});
 const AUGUST_LATER={intro:["Hello, pup. You should not be here.","Draw, then. Let's get this over with, gently."],taunt:["Take your time. I've had centuries.","Thinking won't make you faster, pup.","Go home. The offer stands."],
   dread:["There it is. Don't let them see that, pup.","Careful. You know what that costs.","Easy. People will start asking what we are."],armour:["Mm. You always did aim for the shoulders.","That one was for show. The rest is not."]};  // Jamil edited only the first meeting's lines
-ENEMY_LINES.August2={...ENEMY_LINES.August,...AUGUST_LATER,prelude:[
+ENEMY_LINES.August2={...ENEMY_LINES.August,...AUGUST_LATER,mock:["Up you get. I'm not finished teaching.","There. Don't say I never gave you anything.","Not yet, pup. Not on a road like this.","Breathe. Dying here would bore us both."],prelude:[
   "(Dask's hall is behind you and the road runs down to the bay. Halfway down, your brother waits in the dark.) Still here. Of course you are. You never could leave a door unopened.",
   "Down there is the drowned chapel, and in it something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. I've been holding back. You'd notice if I stopped."]};
@@ -135,6 +138,7 @@ Object.assign(ENEMY_LINES.Dask,{prelude:[
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure thee. I measured. I'd hoped never to see thee again."],
   armour:["Real steel this time. Doesn't help much, does it?","That's cult silver, that. Bought with stolen cargo."],hurt:["Should've stayed Poor Jack.","Easy... easy. I know what thou art."],
   attack:["Nothin' personal. Truly, this time.","For the Mother. Gods help me."],heal:["Breathe, Jack. Breathe."],rage:["I won't go quiet! Not for thee, not for them!"],
+  crack:["Mind the ground, city-folk.","That's what a pick's for.","Dig thyself out of that.","Real work, this. Not begging."],
   low:["They promised me thou'd be weary by now. They lied.","I measured thee wrong. I measured thee so wrong."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
   flinch:["Gah! That light!"],triumph:["Hah! Didn't see that comin', did thee?","Poor Jack never hit like that."],taunt:["Waitin' won't save either of us.","Go on. I've seen thee think."],
   dread:["That's the blow I saw in the alley. Only now thou meanest it.","Gods. They sent me against that?"],beaten:["Enough... I'm done. Truly done."],broken:["I should never have taken the job. Never."],
