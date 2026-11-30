@@ -60,5 +60,13 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
+## Latest (30 Nov 2026, late)
+- **Zabulon** (hell's lieutenant, fight=15): real finale after August3 at Sunday mass. Lore + Undertow rules: docs/NOTES.md Story
+  ("Zabulon, the real finale"). Open: Gemini sheet (code-drawn placeholder now), cathedral nave backdrop, balance (HP 1200, hit 4 untested), playtest.
+- **Script**: every voice and dialogue rule is in `docs/VOICES.md` (read it before writing any line). Three passes done (trim,
+  Jamil's dispositions, elegant/subtle tone). No blood words at all (not even "bloody"); nobody genders Raphon; on-board text
+  is Raphon's first-person thoughts ("Blocked.", "my ward"); multi-strike banners "Twice." / "Thrice." / "Four times.".
+- Waiting on Jamil: Dask's and Morwen's long exposition runs (split into a second reply?), playtest of the new lines.
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
