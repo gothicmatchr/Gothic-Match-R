@@ -66,6 +66,10 @@ const Pose=(()=>{
       K(.42,'in',{rU:20,rF:-320,lean:6,ty:8,sc:1.12},1),K(.56,'out',{rU:24,rF:-316,lean:6,ty:8,sc:1.12})]},
     arc:{k:[K(.32,'io',{rU:-40,rF:-200,lU:30,lF:50,lean:-4,ty:-1}),                  // a slow graceful arc
       K(.46,'in',{rU:50,rF:-320,lean:5,ty:6,sc:1.08},1),K(.66,'out',{rU:60,rF:-315,lean:4,ty:5,sc:1.08})]},
+    stab:{k:[K(.10,'out',{rU:-8,rF:-196,lean:-2,ty:-3}),                              // Aisling: fist up, point down, then short frantic stabs
+      K(.17,'in',{rU:20,rF:-285,lean:5,ty:7,sc:1.1},1),K(.26,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),   // driven down in front of her chest
+      K(.33,'in',{rU:22,rF:-290,lean:6,ty:8,sc:1.12}),K(.42,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),
+      K(.49,'in',{rU:24,rF:-295,lean:7,ty:9,sc:1.14}),K(.62,'out',{rU:22,rF:-290,lean:6,ty:8,sc:1.12})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-400,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-400,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -84,7 +88,7 @@ const Pose=(()=>{
     Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
     Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
     Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
-    Aisling:{rest:{rU:-4,rF:-186},threat:{lU:0,lF:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['arc','lunge']},   // her free arm stays still (it swung out as a white block)
+    Aisling:{rest:{rU:-4,rF:-186},threat:{lU:0,lF:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
     Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
     Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
     Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};

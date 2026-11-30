@@ -67,7 +67,9 @@ FIG = {
     'Oren':   (217, 162, 22, GLOVE('obsidian', 'leather'), (2, 1), dict(grip_len=11, grip_w=2.4, guard_half=6, guard_t=3, blade=34, blade_w=9, curve=.18, bow=True), 228, 56),
     'Dask':   (219, 160, 22, SKIN, (1, 1), dict(grip_len=11, grip_w=2.2, guard_half=8, blade=40, blade_w=9, curve=.2), 223, 55),
     'Isolde': (215, 147, 18, SKIN, (1, 1), dict(grip_len=10, grip_w=2, guard='leather', pommel='violet', guard_half=7, blade=38, blade_w=9, blade_ramp='violet'), 216, 67),
-    'Aisling':(215, 147, 18, SKIN, (2, 1), dict(grip_len=9, grip_w=1.8, guard_half=5, blade=24, blade_w=5), 215, 67),
+    # Aisling (Jamil): not a trained fighter, an ice-pick grip: the blade out of the little-finger side, lying in front of the
+    # forearm, so from her raised fist it points down
+    'Aisling':(215, 147, 18, SKIN, (-1, -1), dict(grip_len=8, grip_w=1.8, guard_half=4, blade=26, blade_w=5), 215, 67),
     'August3':(212, 162, 22, GLOVE('bone', 'gold'), (1, 1), dict(grip_len=11, grip_w=2.2, guard='oxblood', pommel='oxblood', guard_half=9, blade=42, blade_w=8), 214, 54),
     'Gang':   (216, 161, 22, WRAP, (2, 1), dict(grip_len=10, grip_w=2.2, grip_ramp='obsidian', pommel='obsidian', guard='obsidian', guard_half=3, guard_t=1.5, blade=24, blade_w=8, fuller=False), 216, 55),
     'Miguel': (213, 162, 22, (0, ('skin',), [RAMPS['leather']]), (1, 1), dict(grip_len=10, grip_w=1.8, guard='silver', pommel='silver', guard_half=7, guard_t=1.5, blade=46, blade_w=3, cup=4.5, fuller=False), 218, 55),
@@ -91,7 +93,7 @@ for key in (sys.argv[1:] or FIG):
     fR = mk()
     CY = yR - 1 + round(13 * fR.shape[0] / 32)       # grip line: the curled-finger row
     w = draw(H, 216, cxR + .5, CY, d, weapon(**wargs))
-    m = (w[..., 3] > 0) & (np.arange(H)[:, None] >= yR - 2)
+    m = (w[..., 3] > 0) & (np.arange(H)[:, None] >= (0 if d[1] < 0 else yR - 2))   # a reverse grip lies over the forearm
     p[m] = w[m]
     paste(p, fR, yR - 1, cxR)
     # left (empty) arm

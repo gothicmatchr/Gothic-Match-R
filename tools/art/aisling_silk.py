@@ -2,7 +2,7 @@
 """Aisling (Jamil: "issues with her arms"): her torn silk sleeves ended in bare skin patches that read as round flesh blobs
 at the elbows, and her bare forearms were a flat skin block poking out at the stage bottom. The silk now runs the whole
 arm: every skin pixel on the upper arms, and on the forearms above the hand (row < 213), moves two steps up the silver
-ramp (her silk), so the shading stays; only the hands stay bare. Run after regrip.py. Usage: python3 tools/art/aisling_silk.py"""
+ramp (her silk), so the shading stays; only the hands stay bare. Run after regrip.py on the original sheet: git show e73234b~1:img/bodies/Aisling_arms.png > img/bodies/Aisling_arms.png; python3 tools/art/regrip.py Aisling. Usage: python3 tools/art/aisling_silk.py"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
