@@ -17,34 +17,28 @@ scene) is fine as it is: never edit it.
   CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); keep each speaker's
   thou/thee or you exactly as now.
 
-## The cast
-- **Raphon (the Envoy)**: cold, certain, almost silent. Plain words, never explains, never jokes. Before the reveal, a
-  traveller's few words; after it, short declarations.
-- **Factor Hollis Vane**: brisk, polite company man; counts costs. Clipped business sentences. Allowed: one dry aside
-  about money.
-- **Poor Jack**: whining, cringing, street-poor; cockney contractions (nothin', don't, ser). Short bursts, flinching,
-  apologies. Allowed: the nervous take-back ("...Did a bit.").
-- **Jack Lorcan** (the act dropped): tired, plain, a soldier who regrets the job; thou/thee. Flat short sentences, no
-  jokes.
-- **Smilin' Harrow**: cocky, vicious, drunk on his own legend; hates you. Short, rude, punchy; the insult usually comes
-  first. Allowed: a final insult or boast ("I don't die").
-- **Varro**: blustering, vain coward with a soft heart; archaic flourishes and exclamations. Allowed: the comic
-  back-pedal ("Not that I'm afraid"). One back-pedal per line at most.
-- **Andressa** (Varro's archer, lackey lines): curt, cool, practical.
-- **Sister Morwen**: old witch, wary, cryptic, proud; calls you "child". Riddling short sentences, images not speeches.
-  Allowed: one ominous image.
+## The cast (Jamil's dispositions, 30 Nov 2026)
+- **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes.
+- **Factor Hollis Vane**: brisk. Clipped business sentences.
+- **Poor Jack**: cringing, cockney (nothin', don't, ser), **with hidden strength**: the whine slips now and then and
+  something steady shows (he is really Jack Lorcan, a cult captain; never say so outright).
+- **Jack Lorcan**: an experienced soldier; knows this will be his toughest fight but thinks he can win. Calm, sure,
+  professional; thou/thee.
+- **Smilin' Harrow**: ignorant, rude and punchy. His scar: they came from behind him, drew a blade across his face and
+  ran (cowards; he never saw them). Mild oaths only.
+- **Varro**: blustering, in over his head. Bravado that keeps cracking.
+- **Andressa** (Varro's archer): curt, cool, practical.
+- **Sister Morwen**: tired from a long life lived with eldritch darkness; not afraid of death; cryptic images; calls you
+  "child".
 - **Vesper** (her crow): caws only.
-- **August**: warm, mocking elder sibling; dry wit, calls Raphon "pup"; modern "you". Short teasing jabs that hide
-  sadness. Allowed: the needle at the end of a jab. In the finale: weary and plain, the jokes gone.
-- **Captain Oren**: terse, mean, practical; sea dialect (ye, yer, ta). Fewest words in the game.
-- **Warlord Dask**: suave, amused, mercantile; thou/thee; courtly phrasing. Polished, but each line is one clean
-  sentence or two: elegance, not length. Allowed: a courteous barb.
-- **Miguel Alberto Ibarra**: proud Spanish swordsman, weary courtesy; Spanish words. Precise, formal, brief, like a
-  fencing lesson.
-- **The grey men** (gang): cult thugs, a mocking chorus. Short jeers.
-- **Isolde**: blunt, fiercely loyal to Jack; thou/thee. Hard short sentences; when she softens it is one line, not a
-  confession.
-- **Aisling**: temptress, gentle, sure of herself, sad underneath; thou/thee; calls Raphon "angel". Soft questions
-  that cut. Allowed: one teasing endearment.
-- **Zabulon**: ancient, cold, patient; thou/thee; images of water and "down". Very few words, never explains himself.
+- **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
+  tide, the bells across the bay: the delay; never say what).
+- **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,
+  unimpressed; sea dialect (ye, yer, ta).
+- **Warlord Dask**: intelligent, courtly; hopes he can sway the player (reasons, offers, flatters); thou/thee.
+- **Miguel Alberto Ibarra**: surprised, interrupted, belligerent: nobody should be on his rock; Spanish words.
+- **The grey men** (gang): cult thugs, a mocking chorus.
+- **Isolde**: blunt; wants to make it out alive to see Jack again; thou/thee.
+- **Aisling**: soft questions that cut; thou/thee; calls Raphon "angel".
+- **Zabulon**: furious at being summoned, even more so at the sight of an angel; water imagery; thou/thee.
 - **Mutt**: no lines.
