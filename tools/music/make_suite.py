@@ -76,13 +76,21 @@ def compose(sp, rage=False):
     B = 16 * PPQ // 4; S = PPQ // 4  # ticks per bar, per 16th
     chords = []  # chord for every bar
     for (c, q, nb) in sp['prog']: chords += [(c, q)] * nb
+    # long themes (Dec 2026, Jamil: loop fatigue): bars 0..63 are the original tune; then a development section with its
+    # own motifs over the progression started from its middle (or sp['prog2']), then the tune returns for the last 16 bars
+    dev0 = sp.get('ext'); dev1 = sp['bars'] - 16
+    chords2 = []
+    for (c, q, nb) in sp.get('prog2', []): chords2 += [(c, q)] * nb
+    if not chords2: h = len(chords) // 2; chords2 = chords[h:] + chords[:h]
+    def dev(bar): return dev0 is not None and dev0 <= bar < dev1
+    def CH(bar): return chords2[(bar - dev0) % len(chords2)] if dev(bar) else chords[bar % len(chords)]
     secs = []
     for (nb, e) in sp['sections']: secs += [e] * nb
     total = len(secs); assert total == sp['bars'], (sp['key'], total)
     # one 2-bar motif per section type, reused so the tune is memorable
     motifs = {}
-    def motif(e, sec_i):
-        key = (sec_i % 2, e >= 3)
+    def motif(e, sec_i, bar=0):
+        key = (sec_i % 2 + (2 if dev(bar) else 0), e >= 3)  # new motifs in the development (drawn lazily: the first 64 bars stay as they were)
         if key not in motifs:
             r = RHY[sp['rhy']]; a = r[rng.integers(len(r))]; b = r[rng.integers(len(r))]
             moves = [int(x) for x in rng.choice([-2, -1, -1, 1, 1, 2, 0, 3, -3], 24)]
@@ -91,14 +99,14 @@ def compose(sp, rage=False):
     lead_lo, lead_hi = sp.get('lead_range', (nn('D4'), nn('D6')))
     prev = nn(sp.get('lead_start', 'A4')); sec_i = -1
     for bar in range(total):
-        e = secs[bar]; t0 = bar * B; c = chords[bar % len(chords)]; cp = chord_pcs(c); sc = scale_for(c)
+        e = secs[bar]; t0 = bar * B; c = CH(bar); cp = chord_pcs(c); sc = scale_for(c)
         if bar == 0 or secs[bar - 1] != e: sec_i += 1
-        first_of_chord = bar == 0 or chords[(bar - 1) % len(chords)] != c
+        first_of_chord = bar == 0 or CH(bar - 1) != c
         vel = lambda base: int(base + 7 * e)
         # pad: the chord, voiced close around D4
         if 'pad' in I and e >= sp.get('pad_from', 0) and first_of_chord:
             nbars = 1
-            while bar + nbars < total and chords[(bar + nbars) % len(chords)] == c: nbars += 1
+            while bar + nbars < total and CH(bar + nbars) == c: nbars += 1
             voic = sorted(notes_in(cp, nn('A3'), nn('A4')))[:4]
             for m in voic: s.add('pad', t0, m, vel(50), nbars * B - 20)
         # bass
@@ -125,7 +133,7 @@ def compose(sp, rage=False):
                 s.add('arp', t0 + st * S, seq[k % len(seq)], vel(42) - (0 if st % 4 == 0 else 8), step * S)
         # lead melody (2-bar motifs, walking the bent scale, landing on chord tones on the strong beats)
         if 'lead' in I and e >= sp.get('lead_from', 2):
-            a, b, moves = motif(e, sec_i); rhythm = a if bar % 2 == 0 else b
+            a, b, moves = motif(e, sec_i, bar); rhythm = a if bar % 2 == 0 else b
             pool = notes_in(sc, lead_lo, lead_hi); ctp = notes_in(cp, lead_lo, lead_hi)
             for k, (st, ln) in enumerate(rhythm):
                 if st in (0, 8):  # strong beat: nearest chord tone
@@ -385,6 +393,27 @@ SUITE = [
          sections=[(8, 2), (16, 3), (8, 2), (16, 4), (16, 4)],
          inst=dict(pad=52, bass=34, arp=19, lead=56, counter=60, bell=14), bass='sync', arp_step=2, arp_lo='D4', arp_hi='D5',
          lead_range=(nn('D4'), nn('A5')), lead_start='A4', bell_every=1, stabs=(0, 4, 8, 12), warm=9000, drum_gain=.3),
+    # Miguel (Dec 2026): the Spaniard's island fort. Andalusian cadence with a Phrygian A7b9, flamenco nylon guitar arpeggios,
+    # trumpet lead, cello answering, quick jungle breaks with a swagger in the swing.
+    dict(key='miguel', file='theme_miguel', title='The Island Fort', bpm=168, bars=64, seed=168, rage=True, rhy='nimble', drums='jungle', swing=.08,
+         prog=[('D', 'm', 1), ('C', 'M', 1), ('Bb', 'M', 1), ('A', '7b9', 1), ('D', 'm', 1), ('G', 'm', 1), ('Bb', 'M', 1), ('A', '7b9', 1)],
+         sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
+         inst=dict(pad=48, bass=32, arp=24, lead=56, counter=42, bell=None), bass='sync', arp_step=2, arp_lo='D4', arp_hi='D5',
+         lead_range=(nn('D4'), nn('D5')), lead_start='A4', stabs=(0, 3, 6, 10, 12), warm=8500, tex=(.0, .3)),
+    # Zabulon (Dec 2026): hell's lieutenant at Sunday mass, the real finale. Church organ and choir, a distorted guitar lead,
+    # a tolling bell every bar, Neapolitan Eb and a C# diminished; hard breaks with gabber at the peak.
+    dict(key='zabulon', file='theme_zabulon', title='Sunday Mass', bpm=180, bars=64, seed=666, rage=True, rhy='brute', drums='hard', swing=.02,
+         prog=[('D', '5', 2), ('Eb', 'M', 2), ('C#', 'dim7', 2), ('A', '7b9', 2)],
+         sections=[(8, 2), (16, 4), (8, 2), (16, 4), (16, 3)],
+         inst=dict(pad=19, bass=34, arp=52, lead=30, counter=60, bell=14), bass='sync', arp_step=4, arp_lo='D4', arp_hi='A5',
+         lead_range=(nn('D4'), nn('A5')), lead_start='A4', bell_every=1, stabs=(0, 4, 8, 12), warm=9000, drum_gain=.32),
+    # The Grey Men (Dec 2026): faceless, mechanical, cold. A plodding march, oboe lead over synth strings and harp, cello counter,
+    # a half-diminished E that never warms.
+    dict(key='grey', file='theme_grey', title='The Grey Men', bpm=150, bars=64, seed=151, rage=True, rhy='march', drums='military', swing=0,
+         prog=[('D', 'm', 2), ('G', 'm6', 2), ('E', 'm7b5', 2), ('A', '7', 2)],
+         sections=[(8, 1), (16, 3), (8, 2), (16, 4), (16, 2)],
+         inst=dict(pad=50, bass=38, arp=46, lead=68, counter=42, bell=None), bass='march', arp_step=4, arp_lo='D4', arp_hi='A5',
+         lead_range=(nn('A3'), nn('D5')), lead_start='D4', stabs=(0, 8), warm=6500, tex=(.03, .2)),
     dict(key='vigil', file='theme_vigil', title='Vigil', bpm=84, bars=32, seed=84, rage=False, rhy='slow', drums='soft', swing=.14,
          prog=[('D', 'm', 2), ('Bb', 'maj7', 2), ('G', 'm', 2), ('A', 'sus4', 1), ('A', '7', 1)],
          sections=[(8, 0), (8, 1), (8, 2), (8, 1)],
@@ -407,6 +436,10 @@ SUITE = [
          lead_start='A3', lead_from=1, warm=6000, tex=(.07, .6), kbps='64k', drum_gain=.22),
 ]
 for sp in SUITE: sp['inst'] = {k: v for k, v in sp['inst'].items() if v is not None}
+# fight themes loop in battle now (Jamil, Dec 2026), so they run twice as long: a 64-bar development and return after the tune
+EXT = [(8, 1), (16, 3), (8, 2), (16, 4), (16, 3)]
+for sp in SUITE:
+    if sp['rage'] and sp['bars'] == 64 and sp['key'] not in ('vesper', 'andressa'): sp['ext'] = 64; sp['sections'] = sp['sections'] + EXT; sp['bars'] = 128
 
 if __name__ == '__main__':
     want = set(sys.argv[1:])

@@ -36,11 +36,11 @@ const FOES=[
  {key:'August3',counter:'still',name:'August',pieceNames:[,'Gorget'],pxFace:1,fourth:1,mirror:1,revive:1,angelRamps:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:12,rest:{rU:-20,rF:-170},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather','gold'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1300,hit:4,big:30,cap:11,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
   plea:'',spare:'',kill:''},
  // the grey men (Jamil: filler on the bay road): a gang of the cult's footmen and their dogs; the dogs are the summon
- {key:'Gang',rest:{rU:-20,rF:-170},name:'The Grey Men',mutt:1,dogs:1,twin:1,hood:1,faceless:1,noCollar:1,robe:1,knife:1,powerAll:1,theme:0,hp:520,hit:1.5,big:16,cap:18,arm:[[3,1,120],[4,5,130],[1,3,140],[5,4,160]],
+ {key:'Gang',rest:{rU:-20,rF:-170},name:'The Grey Men',mutt:1,dogs:1,twin:1,hood:1,faceless:1,noCollar:1,robe:1,knife:1,powerAll:1,theme:15,hp:520,hit:1.5,big:16,cap:18,arm:[[3,1,120],[4,5,130],[1,3,140],[5,4,160]],
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],skin:'#c8a088',hair:'#2a2620',cape:'#3a3a40',lining:'#5a5a60',gem:'#8a8a90',
   style:'crop',stubble:1,cloth:'#3a3a40',armour:'#4a4e58',iris:'#5a5a5a',trim:'#6e7684',scene:{bay:'fog',win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18'},eye:'#1a1a10',bite:5,
   plea:'',spare:'',kill:''},
- {key:'Miguel',name:'Miguel Alberto Ibarra',cavalier:1,goatee:1,buckler:1,noCollar:1,top:'#d8cfc0',shirt:1,healFirst:1,henchmen:1,riposte:1,powerAll:1,theme:1,rest:{rU:-20,rF:-170},expr:'weary',
+ {key:'Miguel',name:'Miguel Alberto Ibarra',cavalier:1,goatee:1,buckler:1,noCollar:1,top:'#d8cfc0',shirt:1,healFirst:1,henchmen:1,riposte:1,powerAll:1,theme:13,rest:{rU:-20,rF:-170},expr:'weary',
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],
   hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,0],[5,1,170]],pieceNames:[,,,'Cuera'],
   skin:'#c8946c',hair:'#14100e',cape:'#1a1418',lining:'#2a2024',gem:'#c9a24a',style:'short',cloth:'#2a2024',armour:'#6a5038',iris:'#3a2a1a',trim:'#b89a5a',
@@ -48,7 +48,7 @@ const FOES=[
   plea:'',spare:'',kill:''},
  // Zabulon (Jamil): hell's lieutenant, called up through the cathedral's font at Sunday mass; the real final fight.
  // Summon: the Undertow (gravity pulls sideways for TIDE_MOVES of your moves). Code-drawn: an angel in hell, black wings, two gold halo rings crossed low like a crown, angry or furious, muscular, no armour or clothes (nothing shown), wavy medium hair, a sickle (Jamil); GPT sheet next.
- {key:'Zabulon',name:'Zabulon',pxFace:1,noArmour:1,take:.75,stones:1,tideEvery:3,rageMix:[0,1,2,3,4,5],zab:1,scythe:1,noHelm:1,noCape:1,noCollar:1,powerAll:1,theme:12,rest:{rU:-20,rF:-170},
+ {key:'Zabulon',name:'Zabulon',pxFace:1,noArmour:1,take:.75,stones:1,tideEvery:3,rageMix:[0,1,2,3,4,5],zab:1,scythe:1,noHelm:1,noCape:1,noCollar:1,powerAll:1,theme:14,rest:{rU:-20,rF:-170},
   ramps:['obsidian','midnight','moon','oxblood','silver','verdigris','bone','leather','gold'],
   hp:1200,hit:4,big:30,cap:12,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
   skin:'#c4d2e6',hair:'#0a080c',cape:'#141018',lining:'#4a1018',gem:'#c24a44',style:'wavy',cloth:'#2a0a10',armour:'#2c2533',iris:'#e8d08a',trim:'#c9a24a',
