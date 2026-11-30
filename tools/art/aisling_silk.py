@@ -23,5 +23,13 @@ for x0, ymax in ((0, 297), (216, 213), (432, 297), (648, 213)):   # lU, lF, rU, 
                 k = max(2, min(6, k + (-2 if ph == 0 else -1 if ph == 4 else 1 if ph == 2 else 0)))
                 if ymax - y <= 2 + (x * 7 + 3) % 4 and (x * 7 + 3) % 4 > 1: k = 2
             p[y, x, :3] = SV[k]
+for x0 in (216, 648):                                                # forearm tops: no hard ink cap (it read as a box below
+    p = a[:, x0:x0 + 216]                                            # the sleeve hem); a soft ragged silk edge instead
+    for x in np.where(p[..., 3].any(0))[0]:
+        ys = np.where(p[:, x, 3] > 0)[0]; t = ys.min()
+        for y in range(t, t + 3):
+            if int(p[y, x, :3].astype(int).sum()) < 120: p[y, x, :3] = SV[5 if y > t else 4]   # ink and dark rim -> silk
+        cut = (x * 5 + 1) % 3                                         # ragged: drop 0-2 px off the top
+        p[t:t + cut, x] = 0
 Image.fromarray(a).save(P)
 print('silk sleeves to the wrist in', P)
