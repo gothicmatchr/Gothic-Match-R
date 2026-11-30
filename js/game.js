@@ -628,10 +628,16 @@ function bombTick(dt){const B=bomb;B.t+=dt;
     rings.push({x:br.left+(B.c+.5)*cell,y:br.top+(B.r+.5)*cell,t:0});burstFx(br.left+(B.c+.5)*cell,br.top+(B.r+.5)*cell,['#ffffff','#ffd166','#e8a040','#4a4e58'],50,cell*8);
     Sfx.boom(4);shake('board',true);bump(B.c+.5,B.r+.5,3,3.5);buzz([80,40,160]);hurtMe(BOMB_DMG,'Black powder')}
   if(B.boom&&B.t>BOMB_FALL+BOMB_FUSE+.25){bomb=null;popExtra=0;state='popping';popT=0}}
-function drawBomb(){const B=bomb;if(B.boom)return;const u=Math.max(2,Math.round(cell/14)),k=Math.min(1,B.t/BOMB_FALL),cx=(B.c+.5)*cell,cy=(B.r+.5)*cell-(1-k*k)*cell*3,R=Math.round(cell*.4);
-  ctx.fillStyle='#0a080c';ctx.beginPath();ctx.arc(Math.round(cx),Math.round(cy),R+u,0,7);ctx.fill();ctx.fillStyle='#e8d08a';ctx.beginPath();ctx.arc(Math.round(cx),Math.round(cy),R+u*.5,0,7);ctx.fill();ctx.fillStyle='#3d3445';ctx.beginPath();ctx.arc(Math.round(cx),Math.round(cy),R,0,7);ctx.fill();  // a brass band picks it out
-  ctx.fillStyle='#9aa2ae';ctx.fillRect(Math.round(cx-R*.5),Math.round(cy-R*.55),u*3,u*2);ctx.fillStyle='#6b4e1e';ctx.fillRect(Math.round(cx+R*.3),Math.round(cy-R-u*2),u,u*3);  // shine and fuse
-  if(k>=1&&Math.floor(B.t*6)%2===0){ctx.fillStyle='#ffd166';ctx.fillRect(Math.round(cx+R*.3-u),Math.round(cy-R-u*4),u*3,u*2)}}  // the fuse spark (slow blink)
+function drawBomb(){const B=bomb;if(B.boom)return;const u=Math.max(2,Math.round(cell/14)),k=Math.min(1,B.t/BOMB_FALL),cx=Math.round((B.c+.5)*cell),cy=Math.round((B.r+.5)*cell-(1-k*k)*cell*3),x=Math.round(cx/u)*u,y=Math.round(cy/u)*u;
+  // A falling iron powder keg: pixel-stepped silhouette, brass hoops, rivets and a little skull stamp.
+  ctx.fillStyle='rgba(5,7,12,.58)';ctx.fillRect((B.c+.22)*cell,(B.r+.42)*cell,cell*.56,u*2);
+  if(k>.18){ctx.globalAlpha=.35+.2*Math.sin(B.t*5);ctx.strokeStyle='#c9a24a';ctx.lineWidth=u;ctx.setLineDash([u*2,u*2]);ctx.strokeRect((B.c+.1)*cell,(B.r+.1)*cell,cell*.8,cell*.8);ctx.setLineDash([]);ctx.globalAlpha=1}
+  ctx.fillStyle='#09090e';for(let row=0;row<6;row++){const a=row===0||row===5?-4:row===1||row===4?-5:-6,w=-2*a;ctx.fillRect(x+a*u,y+(row-3)*u,w*u,u)}  // stepped outer shell
+  ctx.fillStyle='#30313a';ctx.fillRect(x-4*u,y-2*u,8*u,4*u);ctx.fillRect(x-5*u,y-u,10*u,2*u);ctx.fillStyle='#5a5360';ctx.fillRect(x-3*u,y-2*u,6*u,u);ctx.fillRect(x-4*u,y-u,2*u,u);
+  ctx.fillStyle='#9b7537';ctx.fillRect(x-5*u,y-3*u,10*u,u);ctx.fillRect(x-6*u,y+2*u,12*u,u);ctx.fillStyle='#e8d08a';ctx.fillRect(x-4*u,y-3*u,2*u,u);ctx.fillRect(x+2*u,y+2*u,3*u,u);
+  ctx.fillStyle='#17151d';ctx.fillRect(x-3*u,y-u,6*u,3*u);ctx.fillStyle='#d4c6a0';ctx.fillRect(x-2*u,y-u,4*u,u);ctx.fillRect(x-3*u,y,2*u,u);ctx.fillRect(x+u,y,2*u,u);ctx.fillRect(x-u,y+u,2*u,u);ctx.fillRect(x-2*u,y+2*u,4*u,u);ctx.fillStyle='#0a080c';ctx.fillRect(x-2*u,y, u,u);ctx.fillRect(x+u,y,u,u);  // skull-and-crossbones maker's mark
+  ctx.fillStyle='#6b4e1e';ctx.fillRect(x+3*u,y-5*u,2*u,3*u);ctx.fillStyle='#9aa2ae';ctx.fillRect(x+2*u,y-6*u,3*u,u);ctx.fillStyle='#e8d08a';ctx.fillRect(x+4*u,y-6*u,u,u);
+  if(k>=1){const spark=.5+.5*Math.sin(B.t*5);ctx.fillStyle=spark>.5?'#fff2c4':'#e8a040';ctx.fillRect(x+2*u,y-8*u,2*u,2*u);ctx.fillStyle='#e8a040';ctx.fillRect(x+5*u,y-7*u,u,u);if(spark>.72){ctx.fillStyle='rgba(232,160,64,.35)';ctx.fillRect(x+u,y-10*u,4*u,2*u)}}}
 // Oren's summon, the cold wind off the sea (Jamil): WIND_N random gems are blown off the board sideways, and it hurts you
 let wind=null;
 // Miguel's henchmen (Jamil): a few cultists run in and bind his wounds, a modest heal
@@ -647,8 +653,13 @@ function runWind(){Stat.act('foe','summon: cold wind');state='lackey';say('lacke
 function windTick(dt){const W=wind;W.t+=dt;for(const o of W.g){const k=W.t-o.d;if(k>0&&!o.g.pop){o.g.jx=k*k*14;o.g.jy=-k*1.2;if(o.g.jx>N){o.g.pop=true;o.g.burst=true;o.g.jx=0;o.g.jy=0}}}
   if(!W.hurt&&W.t>.6){W.hurt=true;hurtMe(foe.windDmg||WIND_DMG,'Cold wind');flash($('vbMe'),'hurt')}
   if(W.g.every(o=>o.g.pop)&&W.t>1.4){wind=null;popExtra=0;state='popping';popT=0}}
-function drawWind(){const W=wind,u=Math.max(2,Math.round(cell/16));ctx.fillStyle='rgba(220,236,255,.85)';
-  for(let i=0;i<14;i++){const y=((i*37)%N+.3)*cell,x=((W.t*2.4+i*.37)%1.4-.2)*size;ctx.fillRect(Math.round(x),Math.round(y),Math.round(cell*1.2),u)}}
+function drawWind(){const W=wind,u=Math.max(2,Math.round(cell/16)),bands=lowFx?3:5;
+  // Layered, curling sea gusts: deep slate shadows under pale salt spray, sweeping across the gems.
+  for(let i=0;i<bands;i++){const base=size*(.12+i*.17)+Math.sin(W.t*2+i)*cell*.18,shift=((W.t*cell*1.8+i*cell*.72)%(size+cell*2))-cell;
+    for(let layer=0;layer<2;layer++){ctx.beginPath();for(let p=0;p<=6;p++){const x=-cell+size*p/6+shift*.18,y=base+Math.sin(p*1.45+W.t*2.7+i*.8+layer*.3)*cell*(.28+layer*.08)+(layer?u*2:0);if(!p)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+      ctx.globalAlpha=layer?.62:.78;ctx.strokeStyle=layer?'#d8e8df':'#263b50';ctx.lineWidth=layer?u:cell*.13;ctx.lineCap='square';ctx.stroke()}}
+  ctx.globalAlpha=1;ctx.lineCap='butt';
+  const flecks=lowFx?4:9;for(let i=0;i<flecks;i++){const x=((W.t*cell*3+i*cell*1.31)%(size+cell))-cell*.5,y=((i*47+Math.sin(W.t*3+i)*cell*.4)%size),s=(i%3+1)*u;ctx.fillStyle=i%3?'#b9d6dc':'#e8d08a';ctx.globalAlpha=.45+(i%2)*.2;ctx.fillRect(Math.round(x),Math.round(y),s,u);ctx.fillRect(Math.round(x+s),Math.round(y-u),u,s)}ctx.globalAlpha=1}
 // Harrow's summon: a knife hidden up his sleeve flicks out and he goes at you with it (WRIST_STABS of WRIST_DMG; a ward stops one)
 function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#c9d0d8">'+foe.key+' flicks out a hidden wrist knife!</span>','foe');let n=0;
