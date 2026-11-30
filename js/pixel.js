@@ -152,7 +152,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
       const g=x.createLinearGradient(0,L.y<.5?0:RIGH,0,L.y<.5?RIGH:0);g.addColorStop(0,`rgba(${c},${a.toFixed(3)})`);g.addColorStop(.55,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,RIGW,RIGH)}
     x.globalCompositeOperation='source-over'}
-  if(this.flash>0){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,246,230,.85)';x.fillRect(0,0,RIGW,RIGH);x.globalCompositeOperation='source-over'}
+  if(this.flash>0){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,246,230,.3)';x.fillRect(0,0,RIGW,RIGH);x.globalCompositeOperation='source-over'}
   if($('stage').classList.contains('rage')&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
     x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}

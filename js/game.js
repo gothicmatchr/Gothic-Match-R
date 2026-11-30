@@ -1437,7 +1437,9 @@ function drawFx(){
     fctx.drawImage(im,gx-cell/2,gy-cell/2,cell,cell)}
   for(const k of slacks){const ox=br.left+(k.c+.5)*cell,oy=br.top+(k.r+.5)*cell,e=Math.exp(-k.t*9)*Math.cos(k.t*34),gx=ox+k.px*e,gy=oy+k.py*e;
     const L=Math.hypot(k.px,k.py),ang=L>2?Math.atan2(-k.py,-k.px):-Math.PI/2;crossbow(fctx,ox,oy-cell*.15,ang,Math.min(1,L/(cell*2.2))*Math.abs(e),gx,gy,1,Math.min(1,(.45-k.t)*6))}
-  if(proj){fctx.save();proj.trail.forEach(([x,y],i)=>{const f=i/proj.trail.length;fctx.globalAlpha=f*.8;fctx.fillStyle=i%2?'#ffffff':'#7ff5e1';const z=cell*.42*f;fctx.fillRect(x-z/2,y-z/2,z,z)});fctx.restore();
+  if(proj&&spOk()){const fx=proj.vx<0,fy=proj.vy<0,z=cell/15,w=Math.round(SPW*z),h=Math.round(SPH*z);  // GPT's slingshot stone at 2x (Jamil: keep the new stone), its own streak as the trail, mirrored to its flight (never rotated)
+    fctx.save();fctx.translate(Math.round(proj.x),Math.round(proj.y));fctx.scale(fx?-1:1,fy?-1:1);fctx.drawImage(SPS,(Math.floor(proj.spin/1.6)%4)*SPW,14*SPH,SPW,SPH,-Math.round(w*.6),-Math.round(h/2),w,h);fctx.restore()}
+  else if(proj){fctx.save();proj.trail.forEach(([x,y],i)=>{const f=i/proj.trail.length;fctx.globalAlpha=f*.8;fctx.fillStyle=i%2?'#ffffff':'#7ff5e1';const z=cell*.42*f;fctx.fillRect(x-z/2,y-z/2,z,z)});fctx.restore();
     const z=cell*1.3*(proj.hit?1+Math.sin(proj.hold*40)*.12:1);
     fctx.save();fctx.translate(Math.round(proj.x),Math.round(proj.y));  // the launched slingshot gem itself, never rotated (pixel art)
     if(lowFx)fctx.drawImage(im,-z/2,-z/2,z,z);else{const gs=glowSprite(SL,'#7ff5e1',12),gz=z*(1+2*gs.pad/cell);fctx.drawImage(gs,-gz/2,-gz/2,gz,gz)}fctx.restore();
