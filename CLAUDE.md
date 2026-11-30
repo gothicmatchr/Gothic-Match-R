@@ -16,17 +16,17 @@ When back: read the "Log while Claude was away" section at the end of `AGENTS.md
 - Visual signposting over text tutorials. `TEST_SLINGS` stays off.
 
 ## File map (classic scripts, load order = index.html)
-config (constants, ITEMS) · palette (ART2, RAMPS/PAL) · audio (Music/Sfx, TRACKS) · enemies (FOES, armour, lines) ·
+config (constants, ITEMS) · palette (ART2, RAMPS/PAL) · audio (Music/Sfx, TRACKS) · enemies (FOES, armour, lines) · art_manifest (ART_IMPORTED) ·
 art (layers(), gems, rig parts) · pose (arm rig, rest/tired/limp) · scars · pixel (rasterV2, Comp, FACES, backdrops, bgLight) ·
-board2 (V2 gems, frame, HUD icons, pixelDraw) · crow (Vesper) · jack (Mutt, Vial) · story (STORY, Envoy, Story.play) ·
-progress (RELICS, BOONS, Prog, Journal) · stats (Stat battle report) · game (rules, board, fx, input, UI; ~largest file).
+board2 (V2 gems, frame, HUD icons, pixelDraw) · crow (Vesper) · jack (Mutt, Vial) · story (STORY, Envoy, Story.play) · title ·
+progress (RELICS, BOONS, Prog, Journal) · routemap · stats (Stat battle report) · game (rules, board, fx, input, UI; ~largest file).
 css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (balance.js, stress.py, perf.js) · tools/music.
 
 ## Game state (globals in game.js unless noted)
 - `grid` 7×7 cells `{t}` (t 0 Diamond,1 Shield,2 Plus,3 Coin,4 Square,5 Goblet; specials SP cleave, CR crush, sling).
 - `state` / `phase` ('you' | 'enemy') · `fi` fight index (`FOES[ORD()]`) · `foe` current FOES entry.
 - `hp` / `foeHp` · `armDur[4]` (pauldrons, helm, faulds, cuirass; break in order) · `gauge[]`/`shown[]` chalices.
-- `money` gold · `satchel[3]` items (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
+- `money` gold · `satchel[2]` items (SATCHEL) (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
 - Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, Isolde, [Gang|secret Lorcan], Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; flaming-stone portal, full-heal rage; docs/NOTES.md Story): 12 fights, both finales on 12 August.

@@ -47,7 +47,7 @@ const FOES=[
   scene:{win:['#0a1424','#1e3a54','#8aa6b8'],stone:'#262022'},eye:'#1a120c',
   plea:'',spare:'',kill:''},
  // Zabulon (Jamil): hell's lieutenant, called up through the cathedral's font at Sunday mass; the real final fight.
- // Summon: the Undertow (gravity pulls sideways for TIDE_MOVES of your moves). Code-drawn: an angel in hell, black wings, two gold halo rings crossed low like a crown, angry or furious, muscular, no armour or clothes (nothing shown), wavy medium hair, a sickle (Jamil); GPT sheet next.
+ // Summon: a portal of flaming stones; every 3rd of his turns the Undertow (gravity pulls sideways for TIDE_MOVES of your moves). Code-drawn: an angel in hell, black wings, two gold halo rings crossed low like a crown, angry or furious, muscular, no armour or clothes (nothing shown), wavy medium hair, a sickle (Jamil); GPT sheet next.
  {key:'Zabulon',name:'Zabulon',pxFace:1,noArmour:1,take:.75,stones:1,tideEvery:3,rageMix:[0,1,2,3,4,5],zab:1,scythe:1,noHelm:1,noCape:1,noCollar:1,powerAll:1,theme:14,rest:{rU:-20,rF:-170},
   ramps:['obsidian','midnight','moon','oxblood','silver','verdigris','bone','leather','gold'],
   hp:1200,hit:4,big:30,cap:12,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],

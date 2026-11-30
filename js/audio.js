@@ -13,10 +13,10 @@ let audioUnlocked=false;
 const Music=(()=>{
   // Battle themes: [calm, rage] pairs of the same length, synced bar for bar. A battle starts on the enemy's own
   // theme (or a random one); when a track ends the next one plays, cycling through the list.
-  // 0: original theme, 1: Varro's theme, 2: Sister Morwen's theme. The Next button cycles through every track (all 11).
+  // 0: original theme, 1: Varro's theme, 2: Sister Morwen's theme. The Next button cycles through every track (all 20).
   // ?v=<build> makes phones fetch new audio after each deploy instead of reusing cached files
   const AV='?v='+((document.querySelector('meta[name=build]')||{}).content||'dev');
-  // 3-8: battle themes from tools/music/make_suite.py (Oren, Dask, Vesper, Andressa, Lorcan, Isolde, Aisling, Harrow, August, August finale). 13-16: moment themes with no rage
+  // 3-15: battle themes from tools/music/make_suite.py (Oren, Dask, Vesper, Andressa, Lorcan, Isolde, Aisling, Harrow, August, August finale, Miguel, Zabulon, Grey Men). 16-19: moment themes with no rage
   // version (prelude, merchant, victory, defeat), which loop on their own and are left out of the battle playlist.
   const TRACKS=[['audio/battle_theme.ogg','audio/battle_theme_rage.ogg'],['audio/battle_theme2.ogg','audio/battle_theme2_rage.ogg'],
     ['audio/battle_theme3.ogg','audio/battle_theme3_rage.ogg'],
