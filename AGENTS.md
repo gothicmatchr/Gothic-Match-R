@@ -77,3 +77,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30 (Claude): Zabulon's GPT sheet imported (pxFace); his fist mirrored in img/bodies/Zabulon_arms.png by tools/art/fix_zabulon_fist.py.
 - 2026-11-30 (Claude): GPT's cathedral nave imported as Zabulon's backdrop (img/bg/cathedral.png, CATH_BG in backdropV2).
 - 2026-11-30: Added the palette-verified Gothic cathedral battle backdrop to art/raw/cathedral_gpt.png.
+- 2026-11-30: Added both palette-verified spell effect atlases to art/raw/.
