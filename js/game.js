@@ -305,7 +305,7 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=['','','Twice.','Thrice.','Four times.'][r.n];pop('<span style="color:#fff3c4">'+ord+'</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord,1.6,true);shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
@@ -1056,6 +1056,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
 // the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
+const ORD_HIT=['','','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
 function strikeBanner(s,life,hit){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.58:.36})}
 function showMult(n,foeSide){Stat.chain(n);const m=$('mult');m.textContent='×'+n;m.className='mult on'+(foeSide?' foe':'')+' l'+Math.min(n,5);flash(m,'kick')}
 function hideMult(){$('mult').classList.remove('on')}
@@ -1063,7 +1064,7 @@ function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
   if(!hit.size){hideMult();combo=0;noGauge=false;firstStep=false;state='idle';
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
-      strikeBanner('Multi-strike x'+hits+'',1.2);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'.</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+', each harder</small>','me');shake();buzz([30,40,60]);
+      strikeBanner(ORD_HIT[hits],1.2);shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
@@ -1085,10 +1086,10 @@ function step(){
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:mvSlide?kinds:0,gs:ord,bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv){const n0=mv.kinds.size;Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)});
-      const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){strikeBanner('Multi-strike x'+n,1.4);Sfx.forge();buzz(20)}}}  // live: counts up as cascades add kinds (Jamil)
+      const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){strikeBanner(ORD_HIT[n],1.4);Sfx.forge();buzz(20)}}}  // live: counts up as cascades add kinds (Jamil)
   firstStep=false;
   if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
-  if(dbl){const hits=Math.min(4,kinds);strikeBanner('Multi-strike x'+hits+'',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'.</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
+  if(dbl){const hits=Math.min(4,kinds);strikeBanner(ORD_HIT[hits],1.8);shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
   made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'A slingshot.':'A cleave gem.',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
