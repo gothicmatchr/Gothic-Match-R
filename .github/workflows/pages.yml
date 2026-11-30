@@ -26,6 +26,8 @@ jobs:
           # stamp this build on every script, stylesheet and sound URL so phones never mix cached old files with new ones
           V=${GITHUB_SHA::7}
           sed -i "s/?v=dev/?v=$V/g; s/name=\"build\" content=\"dev\"/name=\"build\" content=\"$V\"/" _site/index.html
+          # the art and sounds the scripts and styles load themselves (arm sheets, bodies, faces, UI) carry ?v=dev too
+          find _site/js _site/css -type f \( -name "*.js" -o -name "*.css" \) -exec sed -i "s/?v=dev/?v=$V/g" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
