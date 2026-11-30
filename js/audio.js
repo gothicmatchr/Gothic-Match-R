@@ -60,9 +60,15 @@ const Sfx=(()=>{
   const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,caw:.55,bark:.6,vial:.6,poison:.6,drain:.6,boom:.55}; // name: volume
   // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to a fifth
   const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
+  // ?sfx=gpt: GPT's synthesised suite (audio/sfx_gpt, tools/music/gpt_sfx_prompt.txt) replaces the recorded set, and the
+  // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
+  const GPT=/[?&]sfx=gpt/.test(location.search),TAKES={match:2,clunk:2,hit:2,gold:2,footstep:2};
+  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5};
+  if(GPT)Object.assign(FILES,EXTRA);
   let ctx=null,master=null;const buf={},last={};let voices=0;
-  function load(name){const x=new XMLHttpRequest();x.open('GET','audio/sfx/'+name+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
-    x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>buf[name]=b,()=>{})};x.send()}
+  function load(name){if(GPT&&TAKES[name]){for(const k of['_a','_b'])get(name,name+k);return}get(name,name)}
+  function get(name,file){const x=new XMLHttpRequest();x.open('GET','audio/'+(GPT&&!/^(caw|bark|hiss|poison)$/.test(name)?'sfx_gpt/':'sfx/')+file+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
+    x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>(buf[name]=buf[name]||[]).push(b),()=>{})};x.send()}
   function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     ctx=new AC();master=ctx.createGain();master.gain.value=Vol.sfx;master.connect(ctx.destination);Object.keys(FILES).forEach(load)}
   function setVol(v){if(master)master.gain.value=v}
@@ -70,11 +76,12 @@ const Sfx=(()=>{
     if(Vol.sfx<=0||!ctx||document.hidden||!buf[name])return;
     const now=performance.now();if(gap&&last[name]&&now-last[name]<gap)return;if(voices>=12)return;last[name]=now;
     if(ctx.state==='suspended')ctx.resume();
-    const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf[name];s.playbackRate.value=rate;g.gain.value=FILES[name]*vol;
+    const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf[name][Math.floor(Math.random()*buf[name].length)];s.playbackRate.value=rate;g.gain.value=FILES[name]*vol;
     s.connect(g);g.connect(master);voices++;s.onended=()=>{voices--;g.disconnect()};s.start()}
   const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12);
   return{init,setVol,play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
-    bell(){if(Vol.sfx<=0||!ctx||document.hidden)return;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,f0=73.4;  // the killing blow's toll (synth: a church bell, low D)
+    fx(name,rate=1,vol=1){if(!GPT||!buf[name])return false;play(name,rate,vol,150);return true},  // GPT-only effect; false = caller plays its usual sound
+    bell(){if(GPT&&buf.bell){play('bell');return}if(Vol.sfx<=0||!ctx||document.hidden)return;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,f0=73.4;  // the killing blow's toll (synth: a church bell, low D)
       [[.5,.5,7],[1,.9,5.5],[1.19,.35,4],[1.5,.3,3.5],[2,.45,3],[2.74,.18,2],[3,.15,1.8],[4.07,.08,1.2]].forEach(([r,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();
         o.frequency.value=f0*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)})},
     match:i=>play('match',st(i),1,0),  // struck crystal (recorded foley): each gem in a chain one step up D harmonic minor, up to an octave
