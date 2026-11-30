@@ -1,0 +1,59 @@
+Attach: js/palette.js, img/spells.png (style and pixel size to match) and img/gems.png (the Crush gem's warhammer and the
+Cleave gem's greatsword are the two weapons to paint). Send this whole prompt. Ask for ONE image back: strikes.png.
+Upload it to art/raw/strikes.png.
+
+Paint one sprite sheet of two WEAPON STRIKES for a gothic pixel-art match-3 battle game (dark fantasy, Castlevania:
+Symphony of the Night mood, but original): a warhammer CRUSH blow and a spectral greatsword CLEAVE. Match the attached
+spells.png exactly in pixel size, outline weight and colour use. The weapons are the ones on the attached gems.png
+(the hammer roundel and the sword roundel): same designs, just bigger and out of their roundels.
+
+FORMAT (important):
+- Square, 1024 x 1024 pixels. Pixel art at exactly 3x3 screen pixels per art pixel: every 3x3 block is one flat colour.
+  One pixel size throughout.
+- Background flat magenta #FF00FF (it is keyed out). Never use magenta or pink inside a sprite.
+- A grid of 6 columns x 6 rows. Each cell is 144 x 144 pixels (48 x 48 art pixels), separated by 2-pixel dark purple
+  #800080 lines. Leftover space at the right and bottom stays magenta.
+- One animation per ROW, frames left to right. If a row has fewer than 6 frames, leave the rest of its cells empty magenta.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no soft
+  light, no transparency. Shade with hard steps and dithering. "Glow" = a bright core with stepped darker rings.
+- The game cannot rotate pixel art, so every angle of the swing must be painted as its own frame.
+- Rules: no blood or red liquid anywhere; no text, letters or runes; no skulls; no rapid strobing between frames.
+- No labels on the sheet.
+
+ANCHOR (important, for rows 1 and 2): the point where the hammer's head STRIKES is always the SAME spot in every frame:
+the bottom centre of the cell (art pixel x 24, y 44). The game puts that spot on the armour being hit.
+
+ROW 1. WARHAMMER SWING (6 frames): a heavy war-hammer: a long pale ash-wood haft with a dark edge and a gold band, a big
+  steel block head (lit face, dark underside, gold collar) with a back spike, as on the Crush gem. It swings down from the
+  upper right onto the anchor point:
+  1 raised high, head up at the top right, haft leaning back;
+  2 starting down, head at the upper right;
+  3 a SMEAR frame: the head drawn as a stretched streak of steel colours along its arc (pixel-art motion smear, hard edges);
+  4 IMPACT: head flat on the anchor point, haft angled up to the right, a few pixels squashed;
+  5 recoil: head bounced 2-3 pixels up;
+  6 settling, head resting on the anchor.
+  The hammer is big: haft about 40 art px long, head about 18 x 10 art px.
+
+ROW 2. CRUSH IMPACT (6 frames), centred on the same anchor point: the shockwave under the hammer:
+  1 a flat white-and-silver flash, small;
+  2 a ring of broken iron and stone shards bursting out sideways along the ground line;
+  3 the ring wider, chunks flying, dust (bone/obsidian greys) starting to rise;
+  4 dust cloud, a few gold sparks;
+  5 dust thinning;
+  6 a few motes left.
+  Low and wide (about 46 art px wide, 20 tall), sitting on the ground line.
+
+ROW 3. SPECTRAL GREATSWORD, SILVER (4 frames, looping): the greatsword from the Cleave gem, POINT DOWN, vertical,
+  translucent-looking ghost steel: pale silver and moon blues with a darker silver edge, a gold crossguard and a garnet
+  pommel at the top. About 14 art px wide, 46 art px tall (it fills the cell's height). The 4 frames only shimmer: a pale
+  highlight runs down the blade. The game slides it down the board's column.
+
+ROW 4. SPECTRAL GREATSWORD, GOLD (4 frames, looping): the same sword for a perfect cleave: gold and pale gold blade,
+  silver edge, same pommel and crossguard, same size and position as row 3, with the same highlight run.
+
+ROW 5. CUT FLASH, SILVER (5 frames): where the falling blade cuts a gem: a thin vertical slash of light about 4 x 30 art
+  px, centred in the cell: appears, flares wide with tiny silver sparks either side, narrows, breaks into 3-4 motes, gone.
+
+ROW 6. CUT FLASH, GOLD (5 frames): row 5 in gold (perfect cleave).
+
+Return the one PNG image only (no scripts, no resizing of existing art).

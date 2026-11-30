@@ -1270,10 +1270,10 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
   if(burnt)hurtMe(burnOf(burnt,1),'Diamonds burn you',true);
-  if(ok==='tap'){pixels(c0+.5,r0+.5,['#ffd166','#f5a623'],14,.6);buzz(40)}
+  for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;  // cleaved gems split along the cut when they burst (splitGem), instead of popping
+  if(ok==='tap'){pixels(c0+.5,r0+.5,[GOLD_R[5],GOLD_R[4]],10,.6);buzz(40)}
   else if(ok){
-    pixels(c0+.5,r0+.5,['#fff6d5','#ffd166','#f5a623','#c47f00'],46,1);
-    for(const g of gs)if(g.t<TYPES)pixels(g.x+.5,g.y+.5,COLORS[g.t],4,.6);
+    pixels(c0+.5,r0+.5,perfect?[GOLD_R[6],GOLD_R[5],GOLD_R[4],GOLD_R[3]]:[SILV_R[6],SILV_R[5],SILV_R[4],GOLD_R[4]],24,1);  // palette sparks, fewer (Jamil: on brand)
     if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave.':'Cleave.')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();bump(c0+.5,r0+.5,perfect?2.2:1.4,2.6);
     if(perfect){
       chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+4*(chainN-1)+(Prog.on('gauche')?5:0);
@@ -1290,6 +1290,13 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
       if(chainN>=3&&foe.lines.chain)sayText(foe.lines.chain[Math.floor(Math.random()*foe.lines.chain.length)]);pop('<span style="color:#ffd166">'+(maxed?'Brutal blow.':chainN>1?'Cleave chain x'+chainN:'Perfect cleave.')+'</span><small>'+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken.':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
   }else floats.push({s:'Fizzle…',x:c0+.5,y:r0-.3,life:1.2});
 }
+const GOLD_R=RAMPS.gold,SILV_R=RAMPS.silver;
+// a cleaved gem splits down the blade's line: its two halves slide apart and fall (debris layer, never rotated), a pale
+// sliver of light along the cut (gold on a perfect cleave)
+function splitGem(g){const im=sprites[g.t];if(!im||debris.length>56){burstCell(g.x,g.y,g.t,false);return}const br=cv.getBoundingClientRect(),W=im.width,H=im.height,h2=Math.floor(W/2);
+  for(const sd of[-1,1]){const c=document.createElement('canvas');c.width=h2;c.height=H;c.getContext('2d').drawImage(im,sd<0?0:W-h2,0,h2,H,0,0,h2,H);
+    debris.push({c,x:br.left+(g.x+.5+sd*.25)*cell,y:br.top+(g.y+.5)*cell,w:cell/2,h:cell,vx:sd*cell*(1.2+Math.random()*.8),vy:-cell*(1.5+Math.random()*1.5),r:0,vr:0,t:.25})}
+  const col=g.cut>1?[GOLD_R[6],GOLD_R[5]]:[SILV_R[6],SILV_R[5]];for(let i=0;i<3;i++)capPush(parts,{x:g.x+.5,y:g.y+.2+i*.3,vx:0,vy:0,life:.25,s:.06,col:col[i&1]})}
 function pixels(x,y,cols,n,sp){
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(1.5+Math.random()*5)*sp;
     capPush(parts,{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2*sp,life:.6+Math.random()*.6,s:.07+Math.random()*.09,col:cols[Math.floor(Math.random()*cols.length)]})}
@@ -1570,7 +1577,7 @@ function frame(now){
   chargeTick(dt);Pose.tick(dt,(locked||state==='rage'||state==='enemy'||state==='enemyAnim')&&state!=='over');
   const lk=state==='enemy'||state==='enemyAnim'||state==='lackey'||(phase==='enemy'&&state!=='over');if(lk!==locked){locked=lk;cv.parentNode.classList.toggle('locked',lk)}
   if(state==='popping'){let one=0;for(const row of grid)for(const g of row)if(g&&g.pop&&!g._lit&&g.dying===undefined&&popT>=(g.bAt||0)){g._lit=1;if(!one++)Sfx.match(sfxN);sfxN++}}  // one note per frame: a blast lighting many gems at once was deafening
-  if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
+  if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);if(!g.cut)flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}if(g.cut)splitGem(g);else burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
   for(const f of flares)f.t+=dt;flares=flares.filter(f=>f.t<FLARE);
   boxTick(dt);dustTick(dt);for(const f of forges){if(!f.pulled){f.pulled=1;bump(f.x+.5,f.y+.5,-.7,2)}const was=f.t<.32;f.t+=dt;if(was&&f.t>=.32)bump(f.x+.5,f.y+.5,1,2)}forges=forges.filter(f=>f.t<.95);  // neighbours lean in, then snap out as the special forms
   if(state==='crushDrop')crushDropTick(dt);else if(state==='crushAim')aimTick(dt);else if(state==='rage')rageTick(dt);
