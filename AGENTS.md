@@ -79,3 +79,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30: Added the palette-verified Gothic cathedral battle backdrop to art/raw/cathedral_gpt.png.
 - 2026-11-30: Added both palette-verified spell effect atlases to art/raw/.
 - 2026-11-30 (Claude): Fixed: no enemy swung on a hit since the howClose change (a // comment in hurtMe swallowed `enemyStrikeFx(d)` and the backlash flash). Lorcan's fist + war pick redrawn with the haft across the palm (tools/art/lorcan_grip.py, img/hands.png from GPT's empty-hands sheet).
+- 2026-11-30 (Claude): Whole roster re-gripped (tools/art/regrip.py, morwen_grip.py): GPT fists in each fighter's skin/glove/wraps, weapons redrawn in code across the palm. Per-fighter stance, idle and strikes: PERSONA in js/pose.js.
