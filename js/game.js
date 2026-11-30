@@ -238,7 +238,7 @@ let mockN=0;
 // One armour piece breaks per strike (Jamil): only a multi-strike's extra strikes break more in a turn; the rest leaves the next piece hanging by a thread
 let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
-function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(isMatch&&!onArmour)Stat.kinds(gs);
+function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(isMatch)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
@@ -1103,10 +1103,10 @@ function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.t
 // Square power, Granite (Jamil): the 3x3 block around the tapped gem is re-cut into that gem's kind and crashes into one big
 // match (free action; specials in the block stay as they are)
 function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS[k].n+')');$('choose').classList.remove('on');
-  for(let r=Math.max(0,r0-1);r<=Math.min(N-1,r0+1);r++)for(let c=Math.max(0,c0-1);c<=Math.min(N-1,c0+1);c++){const g=grid[r][c];if(!g||g.t>=SP)continue;
-    g.t=k;g.sq=.22;pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
+  const cells=new Set();for(let r=Math.max(0,r0-1);r<=Math.min(N-1,r0+1);r++)for(let c=Math.max(0,c0-1);c<=Math.min(N-1,c0+1);c++){const g=grid[r][c];if(!g||g.t>=SP)continue;
+    g.t=k;g.sq=.22;cells.add(r*N+c);pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
   bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'Granite!',x:c0+.5,y:r0-.4,life:1.4,title:true,col:'#d8d0e8'});
-  clearLog();phase='player';firstStep=false;boardDirty=true;state='falling'}
+  clearLog();phase='player';firstStep=false;boardDirty=true;finishBlast(cells,0,c0+.5,r0+.5,true,false,true,1,true)}
 // Goblet power (Jamil): no choosing now; GOBLET_N random diamonds shatter (it won't fire with fewer on the board) at 1.25x (Varro's pistols, a keepsake, add 3 more)
 function gobletBlast(){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)ds.push([r,c])}
   if(!ds.length){pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>No diamonds to shatter</small>');Sfx.bucket();return}
@@ -1123,9 +1123,9 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
 // Goblet, crush, cleave and slingshot blasts start a move of their own: their cascades count towards multi-strike (Jamil),
 // but only a slide's own kinds can earn a free move (mvSlide)
 let mvSlide=false;
-function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult){firstStep=true;mvSlide=false;
+function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult,asMatch){firstStep=true;mvSlide=false;
   const gs=[];cells.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];if(keepSL&&g.t===SL)return;g.pop=true;gs.push(g)});
-  combo=1;resolve(gs,bonus,x,y,false,mult||1,healGreens);combo=0;
+  combo=1;resolve(gs,bonus,x,y,!!asMatch,mult||1,healGreens,!!asMatch);combo=0;
   phase='player';if(!free)pendingTurn=true;setPopOrder(x-.5,y-.5);state='popping';popT=0;return gs;
 }
 const burstSize=f=>Math.min(7,1+Math.floor(f/.12));
@@ -1567,19 +1567,21 @@ function draw(){
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB(),outer=charge.T*R1,inner=Math.max(0,(charge.T-PB())*R1),mid=(outer+inner)/2;
     ctx.save();ctx.lineCap='butt';
-    // Reliquary Seal: a clearly blue timing window beneath engraved brass edges and compass points.
+    // Reliquary Seal: restore the broad, continuous blue timing zone; keep its brass work inside the old compass reach.
     ctx.globalAlpha=.9;ctx.strokeStyle='#10131b';ctx.lineWidth=Math.max(7*u,outer-inner+4*u);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
-    ctx.globalAlpha=1;ctx.strokeStyle='#77bce8';ctx.lineWidth=Math.max(4*u,outer-inner-2*u);ctx.setLineDash([7*u,2*u,3*u,2*u]);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    ctx.strokeStyle='#d7edfa';ctx.globalAlpha=.8;ctx.lineWidth=u;for(const rr of[outer,inner]){ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.stroke()}
-    ctx.globalAlpha=.78;ctx.strokeStyle='#6b4e1e';ctx.lineWidth=2*u;ctx.beginPath();ctx.arc(cx,cy,R1*.9,0,Math.PI*2);ctx.stroke();ctx.setLineDash([2*u,3*u]);ctx.globalAlpha=.65;ctx.lineWidth=u;ctx.beginPath();ctx.arc(cx,cy,R1*.96,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=R1*.82,len=i%2===0?7*u:4*u,x1=Math.round((cx+Math.cos(a)*rr)/u)*u,y1=Math.round((cy+Math.sin(a)*rr)/u)*u,x2=Math.round((cx+Math.cos(a)*(rr+len))/u)*u,y2=Math.round((cy+Math.sin(a)*(rr+len))/u)*u;
-      ctx.globalAlpha=i%2===0?1:.7;ctx.strokeStyle=i%2===0?'#e8d08a':'#9b793d';ctx.lineWidth=i%2===0?2*u:u;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-      if(i%2===0){const tx=Math.round((cx+Math.cos(a)*(rr+len+2*u))/u)*u,ty=Math.round((cy+Math.sin(a)*(rr+len+2*u))/u)*u;ctx.fillStyle='#c9a24a';ctx.beginPath();ctx.moveTo(tx,ty-2*u);ctx.lineTo(tx+2*u,ty);ctx.lineTo(tx,ty+2*u);ctx.lineTo(tx-2*u,ty);ctx.closePath();ctx.fill()}}
-    ctx.globalAlpha=.45;ctx.strokeStyle='#e8d08a';ctx.lineWidth=u;ctx.beginPath();ctx.arc(cx,cy,R1*.2,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=1;ctx.strokeStyle='#8fc8ff';ctx.lineWidth=Math.max(3*u,outer-inner);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='#d7edfa';ctx.globalAlpha=.85;ctx.lineWidth=u;for(const rr of[outer,inner]){ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.stroke()}
+    ctx.globalAlpha=.85;ctx.strokeStyle='#6b4e1e';ctx.lineWidth=2*u;ctx.beginPath();ctx.arc(cx,cy,R1*.94,0,Math.PI*2);ctx.stroke();
+    for(let i=0;i<4;i++){const a=i*Math.PI/2,rr=R1*.82,len=7*u,x1=Math.round((cx+Math.cos(a)*rr)/u)*u,y1=Math.round((cy+Math.sin(a)*rr)/u)*u,x2=Math.round((cx+Math.cos(a)*(rr+len))/u)*u,y2=Math.round((cy+Math.sin(a)*(rr+len))/u)*u;
+      ctx.globalAlpha=1;ctx.strokeStyle='#e8d08a';ctx.lineWidth=2*u;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      const tx=Math.round((cx+Math.cos(a)*(rr+len+2*u))/u)*u,ty=Math.round((cy+Math.sin(a)*(rr+len+2*u))/u)*u;ctx.fillStyle='#c9a24a';ctx.beginPath();ctx.moveTo(tx,ty-2*u);ctx.lineTo(tx+2*u,ty);ctx.lineTo(tx,ty+2*u);ctx.lineTo(tx-2*u,ty);ctx.closePath();ctx.fill()}
+    ctx.fillStyle='#10131b';ctx.beginPath();ctx.moveTo(cx,cy-5*u);ctx.lineTo(cx+5*u,cy);ctx.lineTo(cx,cy+5*u);ctx.lineTo(cx-5*u,cy);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#c9a24a';ctx.beginPath();ctx.moveTo(cx,cy-4*u);ctx.lineTo(cx+4*u,cy);ctx.lineTo(cx,cy+4*u);ctx.lineTo(cx-4*u,cy);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#8fc8ff';ctx.beginPath();ctx.moveTo(cx,cy-2*u);ctx.lineTo(cx+2*u,cy);ctx.lineTo(cx,cy+2*u);ctx.lineTo(cx-2*u,cy);ctx.closePath();ctx.fill();
     if(state==='charging'){const rr=Math.max(4,charge.f*R1),rp=()=>{ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2)};
       if(!lowFx){ctx.globalAlpha=inZone?.24:.16;ctx.strokeStyle=inZone?'#d8f2ff':'#8fc9f0';ctx.lineWidth=8*u;rp();ctx.stroke()}
       ctx.globalAlpha=1;ctx.lineWidth=inZone?4*u:3*u;ctx.strokeStyle=inZone?'#fff2c4':'#d8edff';rp();ctx.stroke();
-      if(inZone){ctx.globalAlpha=.9;ctx.fillStyle='#fff2c4';ctx.fillRect(Math.round((cx+rr-2*u)/u)*u,Math.round((cy-1.5*u)/u)*u,4*u,3*u)}}
+      if(inZone){const px=Math.round((cx+rr)/u)*u,py=Math.round(cy/u)*u;ctx.globalAlpha=1;ctx.fillStyle='#10131b';ctx.beginPath();ctx.moveTo(px,py-4*u);ctx.lineTo(px+4*u,py);ctx.lineTo(px,py+4*u);ctx.lineTo(px-4*u,py);ctx.closePath();ctx.fill();ctx.fillStyle='#fff2c4';ctx.beginPath();ctx.moveTo(px,py-2*u);ctx.lineTo(px+2*u,py);ctx.lineTo(px,py+2*u);ctx.lineTo(px-2*u,py);ctx.closePath();ctx.fill()}}
     ctx.restore()}
   for(const f of forges){const cx=(f.x+.5)*cell,cy=(f.y+.5)*cell,col=f.sl?['#bffff4','#3fd6c0']:['#fff3c4','#ffd166'];ctx.save();
     if(f.t<.32){const k=f.t/.32,e=k*k;for(const p of f.src){const px=((p.x+.5)+(f.x-p.x)*e)*cell,py=((p.y+.5)+(f.y-p.y)*e)*cell;

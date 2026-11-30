@@ -59,3 +59,5 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30: Applied the chosen Reliquary Seal treatment to the Cleave timing ring; its target zone stays light blue and success gets a separate pale glint.
 - 2026-11-30: Kept the Reliquary Seal decoration within the original Cleave ring footprint after Jamil's feedback.
 - 2026-11-30: Fixed Poor Jack slingshot freeze: skin detection referenced private `FACES` data and threw during projectile impact; it now uses Jack's face boundary without that cross-script reference.
+- 2026-11-30: Restored a broad continuous light-blue Cleave zone with a clear centre jewel; Granite now resolves its recoloured block as one match, including green healing at board edges.
+- 2026-11-30: Turned off Poor Jack's Plus-gem heal stealing; Granite matches now record their gem kinds, including coin gems.
