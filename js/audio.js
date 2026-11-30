@@ -62,15 +62,19 @@ const Sfx=(()=>{
   const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
   // ?sfx=gpt: GPT's synthesised suite (audio/sfx_gpt, tools/music/gpt_sfx_prompt.txt) replaces the recorded set, and the
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
-  const GPT=/[?&]sfx=gpt/.test(location.search),TAKES={match:2,clunk:2,hit:2,gold:2,footstep:2};
+  let GPT=/[?&]sfx=gpt/.test(location.search);try{if(!GPT)GPT=localStorage.getItem('gothicmatchr-sfxset')==='remix'}catch(e){}
+  const BASE=Object.assign({},FILES),TAKES={match:2,clunk:2,hit:2,gold:2,footstep:2};
   const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5};
   if(GPT)Object.assign(FILES,EXTRA);
-  let ctx=null,master=null;const buf={},last={};let voices=0;
+  let ctx=null,master=null;let buf={};const last={};let voices=0;
   function load(name){if(GPT&&TAKES[name]){for(const k of['_a','_b'])get(name,name+k);return}get(name,name)}
-  function get(name,file){const x=new XMLHttpRequest();x.open('GET','audio/'+(GPT&&!/^(caw|bark|hiss|poison)$/.test(name)?'sfx_gpt/':'sfx/')+file+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
-    x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>(buf[name]=buf[name]||[]).push(b),()=>{})};x.send()}
+  function get(name,file){const B=buf,x=new XMLHttpRequest();x.open('GET','audio/'+(GPT&&!/^(caw|bark|hiss|poison)$/.test(name)?'sfx_gpt/':'sfx/')+file+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
+    x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>(B[name]=B[name]||[]).push(b),()=>{})};x.send()}
   function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     ctx=new AC();master=ctx.createGain();master.gain.value=Vol.sfx;master.connect(ctx.destination);Object.keys(FILES).forEach(load)}
+  // Options > Sounds: Original (recorded foley) or Remix (GPT suite + extra cues); swaps live and is remembered
+  function setSet(remix){GPT=!!remix;try{localStorage.setItem('gothicmatchr-sfxset',GPT?'remix':'original')}catch(e){}
+    for(const k in FILES)delete FILES[k];Object.assign(FILES,BASE,GPT?EXTRA:{});buf={};if(ctx)Object.keys(FILES).forEach(load)}
   function setVol(v){if(master)master.gain.value=v}
   function play(name,rate=1,vol=1,gap=0){
     if(Vol.sfx<=0||!ctx||document.hidden||!buf[name])return;
@@ -79,7 +83,7 @@ const Sfx=(()=>{
     const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf[name][Math.floor(Math.random()*buf[name].length)];s.playbackRate.value=rate;g.gain.value=FILES[name]*vol;
     s.connect(g);g.connect(master);voices++;s.onended=()=>{voices--;g.disconnect()};s.start()}
   const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12);
-  return{init,setVol,play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
+  return{init,setVol,setSet,get remix(){return GPT},play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
     fx(name,rate=1,vol=1){if(!GPT||!buf[name])return false;play(name,rate,vol,150);return true},  // GPT-only effect; false = caller plays its usual sound
     bell(){if(GPT&&buf.bell){play('bell');return}if(Vol.sfx<=0||!ctx||document.hidden)return;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,f0=73.4;  // the killing blow's toll (synth: a church bell, low D)
       [[.5,.5,7],[1,.9,5.5],[1.19,.35,4],[1.5,.3,3.5],[2,.45,3],[2.74,.18,2],[3,.15,1.8],[4.07,.08,1.2]].forEach(([r,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();
@@ -127,5 +131,7 @@ const Sfx=(()=>{
   setInterval(showTrack,1000);  // battle starts change the track too
   if(sfxIn){sfxIn.addEventListener('input',()=>{Vol.sfx=sfxIn.value/100;Sfx.setVol(Vol.sfx);show()});
     sfxIn.addEventListener('change',()=>Sfx.match(4))}  // preview the effects level when the slider is let go
+  const ss=document.getElementById('sfxSet'),sn=document.getElementById('sfxSetName'),showSet=()=>{if(sn)sn.textContent=Sfx.remix?'Remix':'Original'};
+  if(ss)ss.addEventListener('click',()=>{unlock();Sfx.setSet(!Sfx.remix);showSet();setTimeout(()=>Sfx.hit(),400)});showSet();
   show();
 })();
