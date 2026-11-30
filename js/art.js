@@ -189,6 +189,14 @@ function layers(e){
   const lip=mix(sk,e.fem?'#8a1a30':'#9a4a4a',e.fem?.6:.3),lipD=mix(lip,'#000000',.3),lipL=mix(lip,'#ffffff',.3),brow=mix(H,'#000000',.3);
   const cp=e.cape,cpD=mix(cp,'#000000',.45),cpL=mix(cp,'#8a7aa0',.25),ln=e.lining,lnL=mix(ln,'#ffffff',.2),lnD=mix(ln,'#000000',.35);
   const base=[];
+  const zR=(a,y)=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return[c,n,-n,c,100,y]},zHalo=bk=>e.zab?[-15,15].flatMap(a=>[  // Zabulon (Jamil): two gold halo rings crossed diagonally, low round the brow like a crown
+    {d:'M-22 0A22 5 0 0 '+(bk?1:0)+' 22 0',s:mix(Tr,'#000000',bk?.45:.15),w:2.2,m:zR(a,41)},{d:'M-22 0A22 5 0 0 '+(bk?1:0)+' 22 0',s:bk?mix(Tr,'#000000',.2):mix(Tr,'#fff2c4',.45),w:.8,m:zR(a,bk?40.4:41.6)}]):[];
+  if(e.zab){const W='#141018',WD='#0a080c',WL='#2c2533',WH='#3d3445',fl=[1,0,0,1,0,0],fr=[-1,0,0,1,200,0];  // black wings, raised behind the shoulders
+    for(const m of[fl,fr])base.push({d:'M72 104Q56 58 36 12Q22 16 8 38Q2 64 6 92L12 86L12 110L19 102L20 126L28 116L30 140L38 128L42 152L50 134L56 154L60 126Z',f:W,m},
+      {d:'M36 12Q22 16 8 38Q2 64 6 92L12 86Q10 60 18 40Q26 24 36 12Z',f:WD,m},
+      {d:'M66 96Q48 54 34 18M58 112Q40 80 22 46M54 128Q34 104 14 70M50 142Q34 124 18 100',s:WL,w:1.4,m},
+      {d:'M34 18Q24 22 14 40M44 46Q30 52 20 66M48 72Q34 80 22 94',s:WH,w:1,m},{d:'M60 126L50 134M48 116L38 128M40 108L28 116',s:WD,w:1.2,m})}
+  base.push(...zHalo(1));
   // cape behind the body, with high collar
   const capeAt=base.length;base.push({d:'M38 100Q18 140 12 170L188 170Q182 140 162 100Q130 92 100 96Q70 92 38 100Z',f:cp},
     {d:'M24 140Q16 156 12 170L36 170Q30 158 32 140Z',f:ln},{d:'M176 140Q184 156 188 170L164 170Q170 158 168 140Z',f:lnD},
@@ -333,6 +341,7 @@ function layers(e){
   if(e.style==='crop')base.push({d:'M83 46Q82 30 100 29Q118 30 117 46Q113 37 100 36Q87 37 83 46Z',f:H},{d:'M100 29Q118 30 117 46Q113 37 104 36Z',f:HD},{d:'M88 36Q96 31 106 32',s:HL,w:1},{d:'M86 40L87 36M92 36L93 33M98 35L99 31',s:HM,w:.8});
   if(e.style==='mohawk')base.push({d:'M95 16L105 16L106 40L94 40Z',f:H},{d:'M100 16L105 16L106 40L100 40Z',f:HD},{d:'M97.5 18V38',s:HL,w:.8},{d:'M96 20V36',s:HM,w:.8},
     {d:'M83 46Q84 38 92 37M117 46Q116 38 108 37',s:mix(sk,H,.35),w:2.2},{d:Rc(94,26,12,2),f:Tr},{d:Rc(94,33,12,2),f:Tr});
+  base.push(...zHalo(0));
   const eye=(cx,wide)=>wide?[{d:E(cx,54,4.6,3.4),f:'#fbf7f2'},{d:C(cx,53.6,1.5),f:e.iris},{d:C(cx,53.6,.8),f:'#0d0806'},{d:Rc(cx-.9,52.4,.9,.9),f:'#fff'},{d:`M${cx-5} 51Q${cx} 49 ${cx+5} 51`,s:'#24160f',w:1}]
     :[{d:`M${cx-4} 54Q${cx} 51.4 ${cx+4} 54Q${cx} 55.8 ${cx-4} 54Z`,f:'#efe8e0'},{d:C(cx+.3,53.8,1.8),f:e.iris},{d:C(cx+.3,54.3,1.2),f:mix(e.iris,'#000000',.35)},{d:C(cx+.3,53.8,.85),f:'#0d0806'},{d:Rc(cx-.6,52.6,.9,.9),f:'#fff'},
       {d:`M${cx-4.6} 53.9Q${cx} 50.6 ${cx+4.6} 53.6`,s:'#1a0e0a',w:e.fem?1.9:1.4},{d:`M${cx-3} 55.6Q${cx} 56.6 ${cx+3} 55.6`,s:skS,w:.8},{d:`M${cx-4} 50.8Q${cx} 49 ${cx+4} 50.6`,s:skS,w:.8}];
@@ -427,7 +436,9 @@ function layers(e){
     const back=null;  // (Morwen's collar used to come off with her helm here; she has none now)
     return{base,rarm,weapon,rig,fa:[],fn:[],ff:[],arm,back,px:1}}
   return{base,rarm,weapon,rig,fa,
-    fn:e.expr==='weary'?[...tiredEye(92),...tiredEye(108),{d:'M86.6 48.4Q92 47.6 97.2 50.8',s:brow,w:2.1},{d:'M102.8 50.8Q108 47.6 113.4 48.4',s:brow,w:2.1},{d:'M98.6 47.6L99.3 51.2M101.4 47.6L100.7 51.2',s:skS,w:.9},...nose,
+    fn:e.zab?[...eye(92,false),...eye(108,false),{d:'M86.6 47.6Q92 48 97.6 51.4',s:brow,w:2.3},{d:'M102.4 51.4Q108 48 113.4 47.6',s:brow,w:2.3},{d:'M98.6 47.4L99.4 51.2M101.4 47.4L100.6 51.2',s:skD,w:.9},...nose,  // Zabulon (Jamil): never calm, only angry or furious
+      {d:'M93.6 63Q92 69 94 74M106.4 63Q108 69 106 74',s:skS,w:1},{d:'M94.5 74.6Q100 72.8 105.5 74.6Q100 75.4 94.5 74.6Z',f:lipD},{d:'M95.5 75Q100 76.6 104.5 75Q100 75.6 95.5 75Z',f:lip}]:
+      e.expr==='weary'?[...tiredEye(92),...tiredEye(108),{d:'M86.6 48.4Q92 47.6 97.2 50.8',s:brow,w:2.1},{d:'M102.8 50.8Q108 47.6 113.4 48.4',s:brow,w:2.1},{d:'M98.6 47.6L99.3 51.2M101.4 47.6L100.7 51.2',s:skS,w:.9},...nose,
       {d:'M94.6 75.6Q97 73.2 100 73.4Q103 73.2 105.4 75.6Q100 74.6 94.6 75.6Z',f:lipD},{d:'M95.8 76Q100 77.4 104.2 76Q100 75.6 95.8 76Z',f:lip},{d:'M94 75.4L93.3 76.6M106 75.4L106.7 76.6',s:skS,w:.9}]:
     [...eye(92,false),...eye(108,false),{d:'M87 49.5Q92 46.6 97 48.8',s:brow,w:e.fem?1.3:1.9},{d:'M103 48.8Q108 46.6 113 49.5',s:brow,w:e.fem?1.3:1.9},...nose,
       {d:'M94.5 73Q97 71.5 100 72.5Q103 71.5 105.5 73Q100 74 94.5 73Z',f:lipD},{d:'M95.5 73.6Q100 77.2 104.5 73.6Q100 74.6 95.5 73.6Z',f:lip},{d:Rc(98.8,74.8,2.2,.8),f:lipL},{d:'M94 73.2L93 74',s:skS,w:.8}],

@@ -619,8 +619,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   stands up on one side (alternating left/right), washes away that edge column, and gems fall toward it for `TIDE_MOVES` (3)
   of your moves (refills slide in from the far side; tide strip + pips on that edge). The slide and its cascades are
   Zabulon's move (they count for him). Below half HP the pull swaps sides after each of your moves. Specials stay put;
-  slingshots sink to the wall. Morwen's candle (`hush`) slows his bar like any summon. Placeholder code-drawn figure until
-  a Gemini sheet; backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
+  slingshots sink to the wall. Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
+  black wings, two gold halo rings crossed low on the brow like a crown (`zab` in art.js); GPT prompt tools/art/zabulon_gpt_prompt.txt; backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
 
 ## Choices, relics and the Journal (`js/progress.js`)
 - **Replies have effects** (Jamil: most replies; hidden on the buttons, revealed after the answer as a gold line in the

@@ -1,0 +1,18 @@
+Attach: art/raw/zabulon_sheet_ref.png (and js/palette.js). Ask for zabulon_sheet.png back, same size and layout.
+
+Repaint this character sheet as original gothic pixel art (detailed 16-bit-era dark-fantasy portrait, Castlevania-era mood but no likeness of any existing character). Keep the layout exactly: every face, body and arm piece stays in the same place, size, pose and outline. Repaint them; don't move, resize or crop anything.
+
+Who he is: Zabulon, a biblical angel who lives in Hell, its lieutenant, dragged up through a cathedral font. He is never calm: always angry or furious.
+- Face: hard, handsome, ageless; cold marble-pale skin with a faint grey-blue cast; short black hair; gold/amber eyes that look lit from within. Deep furrowed brow, flared nostrils, a clenched jaw.
+  Top row, left to right: ANGRY (brows driven down, lips pressed thin), HURT (shocked, eyes wide, mouth open), FURIOUS (snarling, teeth bared, brow crushed down). Same head outline in all three.
+- Halo: TWO thin gold rings, not one, and NOT floating flat above the head. They sit low, around the forehead just above the brows, each ring tilted diagonally the opposite way so they criss-cross in an X at the centre of his forehead, like a crown. Tarnished, dark old gold with a bright edge where the light hits; the back halves of the rings go behind his head, the front halves in front of the brow. Keep them thin and crisp, no glow.
+- Wings: large BLACK feathered angel wings raised behind his shoulders, filling the shapes on the sheet. Layered feathers (long primaries at the outer and lower edges, rows of smaller coverts near the shoulder), ragged and a little singed at the tips, a cold violet-grey sheen on the upper edges only. No glow, no fire effects.
+- Armour (middle left): blackened plate with thin tarnished-gold trim: a high gorget at the throat, heavy pauldrons, cuirass, banded faulds. Severe and holy-looking, not spiky demon armour. One small deep-red gem at the chest.
+- Under the armour (middle right): a long dark oxblood robe with a gold cord and a gold-and-red pendant. Wings the same as the armoured body.
+- Arms (bottom row: left upper arm, left forearm, right upper arm, right forearm with the sword): pale marble skin like the face, dark leather-and-gold bracers, fists. The sword is black steel with a gold crossguard and a red gem. Keep the arms chunky and as thick as the body; they are rotated in game.
+
+Art rules:
+- Every pixel must be a colour from js/palette.js (RAMPS: obsidian, midnight, moon, oxblood, gold, silver, bone, pale, ...). No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere. Clean, hard 1-pixel outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as cuts as dark lines, bruises, dents and torn cloth. No red speckles on skin or cloth.
+- Solid pure magenta (#FF00FF) background behind everything, with no magenta or pink bleeding into the edges.
