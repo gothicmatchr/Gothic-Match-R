@@ -1379,7 +1379,7 @@ function drawAnims(){const z=cell/30,w=Math.round(FXW*z),h=Math.round(FXH*z);
   for(const a of anims){if(a.s){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)spr(fctx,a.r,f,a.x,a.y);continue}const f=Math.floor(a.t*14);if(f<0||f>=FXN[a.r])continue;
     fctx.drawImage(FXS,f*FXW,a.r*FXH,FXW,FXH,Math.round(a.x-w/2),Math.round(a.g?a.y-h:a.y-h/2),w,h)}}
 function burstFx(x,y,cols,n,spd){if(lowFx)n=Math.ceil(n/2);const cs=cols.join(),chunk=fxOk()?FXMETAL.test(cs)?1:FXEARTH.test(cs)?0:-1:-1;let nc=0;
-  for(let i=0;i<n;i++){if(fxp.length>=PCAP())break;const a=Math.random()*Math.PI*2,v=(.3+Math.random())*spd;fxp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.3,life:.5+Math.random()*.6,s:3+Math.random()*5,col:cols[Math.floor(Math.random()*cols.length)]});
+  for(let i=0;i<n;i++){if(fxp.length>=PCAP())break;const a=Math.random()*Math.PI*2,v=(.3+Math.random())*spd;fxp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.3,life:.5+Math.random()*.6,s:2+Math.random()*3.5,col:cols[Math.floor(Math.random()*cols.length)]});
     if(chunk>=0&&i%5===0&&nc++<(lowFx?2:4))fxp[fxp.length-1].spr=chunk*6+Math.floor(Math.random()*6)}}
 function slingTick(dt){
   if(proj.hit){proj.hold-=dt;if(proj.hold<=0)endSling(true);return}
@@ -1457,7 +1457,7 @@ function drawFx(){
       const ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;fctx.globalAlpha=a;fctx.lineCap='square';
       fctx.strokeStyle='#5e3a8a';fctx.lineWidth=cell*.34;fctx.beginPath();fctx.moveTo(x0,y0);fctx.lineTo(ex,ey);fctx.stroke();
       fctx.strokeStyle='#8cc0d8';fctx.lineWidth=cell*.18;fctx.stroke();fctx.strokeStyle='#ffffff';fctx.lineWidth=cell*.06;fctx.stroke()}fctx.globalAlpha=1}
-  drawAnims();const fz=cell/30;for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);if(p.spr!==undefined){const w=Math.round(FXW*fz),h=Math.round(FXH*fz);fctx.drawImage(FXS,(p.spr%6)*FXW,Math.floor(p.spr/6)*FXH,FXW,FXH,Math.round(p.x-w/2),Math.round(p.y-h/2),w,h);continue}fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
+  drawAnims();const fz=cell/30*.8;for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);if(p.spr!==undefined){const w=Math.round(FXW*fz),h=Math.round(FXH*fz);fctx.drawImage(FXS,(p.spr%6)*FXW,Math.floor(p.spr/6)*FXH,FXW,FXH,Math.round(p.x-w/2),Math.round(p.y-h/2),w,h);continue}fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
   drawKO(fctx);
 }
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
