@@ -50,10 +50,77 @@ const Pose=(()=>{
     {t:.62,e:'lin',p:{rU:-60,rF:-100,lU:42,lF:72,lean:-7,ty:-4,sc:1.01}},
     {t:.72,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
     {t:.86,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]};
+  // Character strikes (Jamil: each fighter swings in their own way). Same keys as above; hit:1 lands the blow.
+  Object.assign(STRIKES,{
+    weary:{k:[  // Morwen: a slow, heavy lift, a low tired cut, and she sags after it
+      {t:.36,e:'io',p:{rU:-60,rF:-80,lU:10,lF:20,lean:-2,ty:1,sc:1}},
+      {t:.50,e:'in',p:{rU:40,rF:10,lU:20,lF:30,lean:5,ty:8,sc:1.08},hit:1},
+      {t:.76,e:'out',p:{rU:50,rF:22,lU:24,lF:34,lean:6,ty:12,sc:1.08}}]},
+    drop:{k:[  // Morwen: the blade lifted point-down and let fall, more gravity than effort
+      {t:.40,e:'io',p:{rU:-35,rF:-150,lU:8,lF:16,lean:-1,ty:-1,sc:1}},
+      {t:.52,e:'in',p:{rU:14,rF:-12,lU:16,lF:26,lean:5,ty:10,sc:1.1},hit:1},
+      {t:.74,e:'out',p:{rU:16,rF:-6,lU:18,lF:28,lean:6,ty:13,sc:1.1}}]},
+    jab:{k:[  // Poor Jack: quick little pokes from a crouch, no reach to speak of
+      {t:.10,e:'out',p:{rU:-30,rF:-90,lU:20,lF:30,lean:-2,ty:2,sc:1}},
+      {t:.17,e:'in',p:{rU:10,rF:-20,lU:24,lF:40,lean:6,ty:7,sc:1.12},hit:1},
+      {t:.27,e:'out',p:{rU:12,rF:-18,lU:24,lF:40,lean:6,ty:7,sc:1.12}}]},
+    hook:{k:[  // brawler's haymaker (Harrow, the grey men, Miguel): wound right back, thrown round with the whole body
+      {t:.18,e:'out',p:{rU:-130,rF:-40,lU:40,lF:60,lean:-8,ty:-2,sc:1}},
+      {t:.28,e:'in',p:{rU:60,rF:-30,lU:20,lF:40,lean:9,ty:6,sc:1.12},hit:1},
+      {t:.44,e:'out',p:{rU:75,rF:-20,lU:18,lF:36,lean:10,ty:7,sc:1.12}}]},
+    flail:{k:[  // Varro: too big, too wild, and he stumbles after it
+      {t:.26,e:'out',p:{rU:-150,rF:-80,lU:60,lF:90,lean:-9,ty:-5,sc:1}},
+      {t:.36,e:'in',p:{rU:80,rF:40,lU:30,lF:40,lean:10,ty:10,sc:1.12},hit:1},
+      {t:.58,e:'out',p:{rU:95,rF:50,lU:26,lF:36,lean:12,ty:14,sc:1.12}}]},
+    flick:{k:[  // August: barely trying, a lazy flick of the wrist
+      {t:.14,e:'out',p:{rU:-50,rF:-60,lU:10,lF:20,lean:-1,ty:0,sc:1}},
+      {t:.21,e:'in',p:{rU:30,rF:-10,lU:12,lF:24,lean:3,ty:4,sc:1.07},hit:1},
+      {t:.34,e:'out',p:{rU:32,rF:-8,lU:12,lF:24,lean:3,ty:4,sc:1.07}}]},
+    hack:{k:[  // Oren, Lorcan: no wasted motion, short and flat
+      {t:.12,e:'out',p:{rU:-80,rF:-60,lU:20,lF:30,lean:-2,ty:0,sc:1}},
+      {t:.20,e:'in',p:{rU:25,rF:0,lU:20,lF:34,lean:4,ty:6,sc:1.1},hit:1},
+      {t:.30,e:'out',p:{rU:26,rF:2,lU:20,lF:34,lean:4,ty:6,sc:1.1}}]},
+    lunge:{k:[  // Isolde, Dask: a precise straight lunge, fast and far
+      {t:.16,e:'out',p:{rU:-40,rF:-120,lU:30,lF:50,lean:-3,ty:-1,sc:.99}},
+      {t:.26,e:'in',p:{rU:12,rF:-4,lU:30,lF:50,lean:9,ty:13,sc:1.22},hit:1},
+      {t:.40,e:'out',p:{rU:14,rF:-2,lU:30,lF:50,lean:9,ty:13,sc:1.22}}]},
+    salute:{k:[  // Dask: the blade raised upright in salute, a beat, then the cut
+      {t:.30,e:'io',p:{rU:-150,rF:-30,lU:10,lF:20,lean:-2,ty:-3,sc:1}},
+      {t:.42,e:'in',p:{rU:20,rF:10,lU:20,lF:30,lean:6,ty:8,sc:1.12},hit:1},
+      {t:.56,e:'out',p:{rU:24,rF:14,lU:20,lF:30,lean:6,ty:8,sc:1.12}}]},
+    arc:{k:[  // a slow graceful arc (Aisling's open strikes)
+      {t:.32,e:'io',p:{rU:-120,rF:-30,lU:30,lF:50,lean:-4,ty:-1,sc:1}},
+      {t:.46,e:'in',p:{rU:60,rF:30,lU:20,lF:40,lean:5,ty:6,sc:1.08},hit:1},
+      {t:.66,e:'out',p:{rU:70,rF:40,lU:20,lF:40,lean:4,ty:5,sc:1.08}}]},
+    reap:{wrap:1,k:[  // Zabulon: the sickle wound up high and brought round in a full furious circle
+      {t:.24,e:'out',p:{rU:-150,rF:-60,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}},
+      {t:.36,e:'lin',p:{rU:-240,rF:40,lU:60,lF:80,lean:0,ty:2,sc:1.06}},
+      {t:.44,e:'in',p:{rU:-330,rF:20,lU:60,lF:60,lean:8,ty:12,sc:1.16},hit:1},
+      {t:.60,e:'out',p:{rU:-338,rF:26,lU:60,lF:60,lean:9,ty:13,sc:1.16}}]}});
+  // Rest stances keep the fist at chest height or above (lower and the weapon leaves the stage).
+  // Each fighter's own resting stance, idle motion (hz; sway sizes in deg/px; jit = a fast tremble) and strike set.
+  const PERSONA={
+    Jack:{rest:{rU:12,rF:-150,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab']},
+    Harrow:{rest:{lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop']},
+    Varro:{idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
+    August:{rest:{rU:-8,rF:-176,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
+    August2:{idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
+    August3:{rest:{rU:-8,rF:-176,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
+    Morwen:{rest:{rU:2,rF:-140,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop']},
+    Oren:{rest:{rU:-15,rF:-160},idle:{hz:.3,ty:.5},styles:['hack']},
+    Dask:{rest:{rU:-30,rF:-150,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
+    Lorcan:{idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
+    Isolde:{rest:{rU:-35,rF:-140,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
+    Aisling:{idle:{hz:.4,ty:1,lean:1}},
+    Gang:{rest:{rU:-20,rF:-150,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
+    Miguel:{rest:{rU:-40,rF:-110,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
+    Zabulon:{idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
+  let PER={};
+  function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
   const OFF=.35;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
-  function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const ks=['chop','slash','thrust'].filter(k=>k!==style);style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+  function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc'];
@@ -75,10 +142,12 @@ const Pose=(()=>{
     tk+=((tired&&!threat?1:0)-tk)*(1-Math.exp(-dt*2.5));
     const b=live(threat);let moving=false;const a=1-Math.exp(-dt*7);
     for(const q of keys){const d=b[q]-cur[q];if(Math.abs(d)>.02){cur[q]+=d*a;moving=true}else cur[q]=b[q]}
-    if(moving||threat||tk>.01||limp||!settled){apply();settled=!moving&&!threat&&tk<=.01&&!limp}
+    if(moving||threat||tk>.01||limp||PER.idle||!settled){apply();settled=!moving&&!threat&&tk<=.01&&!limp&&!PER.idle}
   }
   function live(threat){const b={...base(threat)};
     if(threat){b.rU+=Math.sin(t*2.6)*3;b.rF+=Math.sin(t*2.6+1)*4;b.lF+=Math.sin(t*3.1)*1;b.ty+=Math.sin(t*2.2)*1.2}  // menacing sway, blade trembling
+    const I=PER.idle;if(I&&!threat){const w=t*I.hz*2*Math.PI;b.ty+=Math.sin(w)*(I.ty||0);b.rU+=Math.sin(w+.7)*(I.rU||0);b.rF+=Math.sin(w+1.3)*(I.rF||0);b.lean+=Math.sin(w*.5)*(I.lean||0);
+      if(I.jit){b.rF+=Math.sin(t*23)*I.jit;b.rU+=Math.sin(t*17+1)*I.jit*.6}}  // each fighter's own idle: breath, sway, a tremble of fury
     if(limp&&!threat){const ph=(t%2.6)/2.6,dip=ph<.18?Math.sin(ph/.18*Math.PI):0;b.ty+=2+dip*4;b.lean+=-1.2+dip*-2.2}  // a hunch, and the lurch
     if(tk>.01){const k=tk,br=Math.sin(t*2*Math.PI*1.3);  // heavy, quick breathing
       b.ty+=k*(TIRED.ty+br*2.4);b.lean+=k*TIRED.lean;b.lU+=k*(TIRED.lU-b.lU);b.lF+=k*(TIRED.lF-b.lF);b.rU*=1-.5*k;b.rF*=1-.4*k}
@@ -97,5 +166,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur}};
+  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur}};
 })();

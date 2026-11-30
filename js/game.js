@@ -46,7 +46,7 @@ function buildFoe(e){
   const add=(c,cls)=>{if(cls)c.className=cls;fig.appendChild(c)};
   const baseC=raster(L.base,true);add(baseC,'basec');add(raster(L.fn,false),'fn');add(raster(L.ff,false),'ff');add(raster(L.fa,false),'fa');
   const armC=[];for(const i of[2,3,1]){const c=raster(L.arm[i],true);c.dataset.p=i;add(c,'arm');armC[i]=c}
-  const rig=Pose.build(fig,L);Pose.setRest(e.rest);Pose.setLimp(!!e.limp);fig.appendChild(rig.lU);fig.appendChild(rig.rU);
+  const rig=Pose.build(fig,L);Pose.setRest(e.rest);Pose.setFoe&&Pose.setFoe(e.key);Pose.setLimp(!!e.limp);fig.appendChild(rig.lU);fig.appendChild(rig.rU);
   {const c=raster(L.arm[0],true);c.dataset.p=0;add(c,'arm');armC[0]=c}
   if(L.back&&L.back[1]){const c=raster(L.back[1],true);c.dataset.p=1;add(c,'armback')}  // V2 Morwen: her cloth collar goes with the helm
   Scars.attach(baseC,armC,rig);
