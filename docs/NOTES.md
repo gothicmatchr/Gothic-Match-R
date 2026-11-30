@@ -618,8 +618,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   watches from the third pew. **Fight (Jamil, 30 Nov 2026)**: an HP burndown / DPS check. No armour (`noArmour`: armDur all 0, every blow goes to HP)
   but he takes blows slower (`take` 0.75 on match, slingshot and Crush damage). **Summon**: a door to Hell opens (Aisling's
   portal, `stones`) and `STONES` flaming stones hit your HP bar for `STONE_DMG` each. **Rage** once, at `ZAB_RAGE` (30%) HP:
-  he gets all his HP back and smashes 30% of the board with his off-hand fist (refill any gem, no Plus healing). The
-  Undertow code (`runUndertow`, `grav`) stays but nobody uses it now. Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
+  he gets all his HP back and smashes 30% of the board with his off-hand fist (refill any gem, no Plus healing). Every
+  `tideEvery` (3rd) of his turns he also casts the **Undertow** (gravity sideways, rules below; not while a tide is on). Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
   black wings, two gold halo rings crossed low on the brow like a crown (`zab` in art.js); GPT prompt tools/art/zabulon_gpt_prompt.txt; backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
 
 ## Choices, relics and the Journal (`js/progress.js`)

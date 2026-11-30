@@ -73,3 +73,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30 (Claude): Zabulon, hell's lieutenant: the real finale after August3 (ROUTE, story.js, enemies.js); Undertow summon: gravity sideways for 3 moves (`grav`, `packLine`, `runUndertow`, `tideStep` in game.js). Lore in docs/NOTES.md Story.
 - 2026-11-30 (Claude): Script passes over story.js and enemies.js per new docs/VOICES.md (dispositions, elegant tone, no blood words, Raphon never gendered); on-board text rewritten as Raphon's thoughts; multi-strike banners Twice./Thrice./Four times.
 - 2026-11-30 (Claude): Zabulon redesigned (angel in Hell, no armour, sickle) and his fight made an HP burndown: noArmour, take .75, stones summon via runPortal, rage at ZAB_RAGE heals to full + smashes 30% of the board.
+- 2026-11-30 (Claude): Zabulon casts the Undertow every 3rd of his turns (tideEvery, zabN), besides the stones summon.
