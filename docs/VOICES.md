@@ -5,6 +5,9 @@ Dialogue lives in `js/story.js` (scenes, after-win scenes, `declare`, `opening`,
 scene) is fine as it is: never edit it.
 
 ## Rules for every speaker
+- **Tone: elegant and subtle, where the character allows** (Jamil). Imply rather than state; understatement over
+  exclamation; a well-chosen image over an explanation. Rough characters (Harrow, Oren, Poor Jack, the grey men) stay
+  rough, but even they say less and mean more.
 - **Say it once.** No comment tacked onto a sentence that already landed ("…I'll take it back off somebody else",
   "Not that I care", "Funny, isn't it"). Cut the tail unless the tail *is* the character (each voice below says which
   tails it is allowed).
@@ -18,18 +21,19 @@ scene) is fine as it is: never edit it.
   thou/thee or you exactly as now.
 
 ## The cast (Jamil's dispositions, 30 Nov 2026)
-- **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes.
+- **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a
+  woman: ordinary people can't tell, so no one genders Raphon (envoy, stranger, city-folk, "thou", "this one").
 - **Factor Hollis Vane**: brisk. Clipped business sentences.
 - **Poor Jack**: cringing, cockney (nothin', don't, ser), **with hidden strength**: the whine slips now and then and
   something steady shows (he is really Jack Lorcan, a cult captain; never say so outright).
 - **Jack Lorcan**: an experienced soldier; knows this will be his toughest fight but thinks he can win. Calm, sure,
   professional; thou/thee.
 - **Smilin' Harrow**: ignorant, rude and punchy. His scar: they came from behind him, drew a blade across his face and
-  ran (cowards; he never saw them). Mild oaths only.
+  ran. He knows who they were, and they've been dealt with (never named in the game; he only hints it). Mild oaths only.
 - **Varro**: blustering, in over his head. Bravado that keeps cracking.
 - **Andressa** (Varro's archer): curt, cool, practical.
 - **Sister Morwen**: tired from a long life lived with eldritch darkness; not afraid of death; cryptic images; calls you
-  "child".
+  "child". She badly wants to see your pain, said with cold appetite, never gore or screaming (age rating).
 - **Vesper** (her crow): caws only.
 - **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
   tide, the bells across the bay: the delay; never say what).
