@@ -620,7 +620,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   portal, `stones`) and `STONES` flaming stones hit your HP bar for `STONE_DMG` each. **Rage** once, at `ZAB_RAGE` (30%) HP:
   he gets all his HP back and smashes 30% of the board with his off-hand fist (refill any gem, no Plus healing). Every
   `tideEvery` (3rd) of his turns he also casts the **Undertow** (gravity sideways, rules below; not while a tide is on). Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
-  black wings, two gold halo rings crossed low on the brow like a crown (`zab` in art.js); GPT prompt tools/art/zabulon_gpt_prompt.txt; backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
+  black wings, two gold halo rings crossed low on the brow like a crown (`zab` in art.js); GPT sheet imported (art/raw/zabulon_sheet.png; after import_all.py run tools/art/fix_zabulon_fist.py: GPT's fist was mirrored); backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
 
 ## Choices, relics and the Journal (`js/progress.js`)
 - **Replies have effects** (Jamil: most replies; hidden on the buttons, revealed after the answer as a gold line in the
