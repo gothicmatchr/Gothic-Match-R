@@ -1,3 +1,6 @@
+GENERATE AN IMAGE. This is an image request, not a code task: do not read, check or edit any files; the attachments are
+visual references only. Paint the sprite sheet described below and return it as one PNG image.
+
 Attach: js/palette.js, art/raw/hands_ref.png (every fighter's current forearms and fists at the target pixel size) and
 img/spells.png (style and pixel size to match). Send this whole prompt. Ask for ONE image back: hands.png.
 Upload it to art/raw/hands.png.
