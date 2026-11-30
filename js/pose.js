@@ -43,9 +43,9 @@ const Pose=(()=>{
       K(.36,'in',{rU:-290,rF:-20,lean:7,ty:6,sc:1.1},1),K(.50,'out',{rU:-300,rF:-10,lean:8,ty:7,sc:1.1})]},
     thrust:{k:[K(.22,'out',{rU:-30,rF:-190,lU:40,lF:60,lean:-5,ty:-4,sc:.98}),    // drawn up and back by the shoulder
       K(.32,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.46,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
-    backstab:{k:[K(.24,'out',{rU:-30,rF:165,lU:40,lF:70,lean:-6,ty:-3}),           // Aisling: the knife out from behind her, held a beat
-      K(.62,'lin',{rU:-32,rF:162,lU:42,lF:72,lean:-7,ty:-4,sc:1.01}),
-      K(.72,'in',{rU:5,rF:15,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.86,'out',{rU:6,rF:16,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
+    backstab:{k:[K(.24,'out',{rU:4,rF:166,lU:0,lF:0,lean:-6,ty:-3}),               // Aisling: the knife out from behind her, raised with the
+      K(.62,'lin',{rU:3,rF:164,lU:0,lF:0,lean:-7,ty:-4,sc:1.01}),                      // elbow tucked under her sleeve, held a beat; the free arm still
+      K(.72,'in',{rU:5,rF:15,lU:0,lF:0,lean:8,ty:12,sc:1.2},1),K(.86,'out',{rU:6,rF:16,lU:0,lF:0,lean:8,ty:12,sc:1.2})]},
     weary:{k:[K(.36,'io',{rU:15,rF:185,lU:10,lF:20,lean:-2,ty:1}),                // Morwen: lifted slowly up across her body
       K(.50,'in',{rU:30,rF:40,lean:5,ty:8,sc:1.08},1),K(.76,'out',{rU:34,rF:46,lean:6,ty:12,sc:1.08})]},   // a low tired cut, then she sags
     drop:{k:[K(.40,'io',{rU:10,rF:178,lU:8,lF:16,lean:-1,ty:-1}),                  // Morwen: raised point-down and let fall
@@ -84,7 +84,7 @@ const Pose=(()=>{
     Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
     Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
     Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
-    Aisling:{idle:{hz:.4,ty:1,lean:1}},
+    Aisling:{threat:{rU:8,rF:20,lU:0,lF:0},idle:{hz:.4,ty:1,lean:1}},   // arms stay down on her turn: the knife is behind her back
     Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
     Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
     Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
@@ -99,7 +99,7 @@ const Pose=(()=>{
   const keys=['rU','rF','lU','lF','lean','ty','sc'];
   function startStrike(cb){pickStyle();strike={t:0,from:{...cur},cb,fired:false}}
   function doStrike(cb){if(strike)queue.push(cb);else startStrike(cb)}
-  function base(threat){return threat?THREAT:REST}
+  function base(threat){return threat?(PER.threat?{...THREAT,...PER.threat}:THREAT):REST}  // a fighter may keep their own guard
   function tick(dt,threat){
     t+=dt;on=threat;
     if(!el.rU)return;
