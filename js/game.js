@@ -186,16 +186,16 @@ let fireBoost=1;  // a buffed slingshot's bolt (SLING_BUFF per merged L/T)
 function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   let p=piece();
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
-    armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak! ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
+    armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak. ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');buzz(25);renderFoe();return true}
   if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*(foe.take||1));foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
-    pop((src||G.atk)+' '+dmg+'<small>No armour left, hits HP (reduced)</small>');
+    pop((src||G.atk)+' '+dmg+'<small>No armour left. My blow lands, softened.</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
     buzz(25);renderFoe();return true}
   const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1;
   let dmg=Math.round(G.dmg*m*fireBoost);const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);armHit(p,dmg,broke);
-  pop(G.atk+' '+dmg+(t===3?' (3 hits)':'')+'<small>'+(m>1?'Weak! ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken.':'')+'</small>');
+  pop(G.atk+' '+dmg+(t===3?' (3 hits)':'')+'<small>'+(m>1?'Weak. ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken.':'')+'</small>');
   if(broke.length){say('armour',true);Sfx.fx('armour_drop')}else if(Math.random()<.4)say('hurt');
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
   const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire');
@@ -632,7 +632,7 @@ let bind=null;
 function bindBoard(){bind={t:-READ,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
   pop('<span style="color:#c4cad2">Bound.</span><small>Shake the phone to break free</small>','foe');noSensorHint('Tap the board fast to break free')}
 function bindShake(k){const B=bind;if(!B||B.fail||B.done)return;B.n+=k;Sfx.crush(false);bump(Math.random()*N,Math.random()*N,1.2,3);buzz(Array.from({length:Math.ceil(B.n)},()=>35));
-  if(B.n>=BIND_SHAKES){B.done=B.t;const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);Sfx.boom(2);pop('<span style="color:#7ff5e1">Free</span>')}}
+  if(B.n>=BIND_SHAKES){B.done=B.t;const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);Sfx.boom(2);pop('<span style="color:#7ff5e1">Free.</span>')}}
 function bindTick(dt){const B=bind;B.t+=dt;const n=Math.ceil(BIND_SECS-B.t);
   if(!B.done&&!B.fail){if(n!==B.c&&n>0){B.c=n;strikeBanner(String(n),.9);Sfx.clunk(true)}if(B.t>=BIND_SECS){B.fail=B.t;Sfx.anvil();shake('board',true);buzz([60,30,60,30,200])}}  // they tighten
   if(B.done&&B.t-B.done>.5){bind=null;state='idle'}
@@ -1063,7 +1063,7 @@ function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
   if(!hit.size){hideMult();combo=0;noGauge=false;firstStep=false;state='idle';
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
-      strikeBanner('Multi-strike x'+hits+'',1.2);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow, each harder</small>','me');shake();buzz([30,40,60]);
+      strikeBanner('Multi-strike x'+hits+'',1.2);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'.</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' from me, each harder</small>','me');shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
@@ -1088,9 +1088,9 @@ function step(){
       const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){strikeBanner('Multi-strike x'+n,1.4);Sfx.forge();buzz(20)}}}  // live: counts up as cascades add kinds (Jamil)
   firstStep=false;
   if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
-  if(dbl){const hits=Math.min(4,kinds);strikeBanner('Multi-strike x'+hits+'',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'!</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
+  if(dbl){const hits=Math.min(4,kinds);strikeBanner('Multi-strike x'+hits+'',1.8);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'.</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' follow</small>',phase==='enemy'?'foe':'me');shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
-  made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'Slingshot.':'A cleave gem.',x:c+.5,y:r+.1,life:1.6})});
+  made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'A slingshot.':'A cleave gem.',x:c+.5,y:r+.1,life:1.6})});
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
   if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length));const k0=[...hit][0],t0=grid[Math.floor(k0/N)][k0%N];L8(t0&&COLORS[t0.t]?COLORS[t0.t][0]:'#e8d08a',.5,1.02,.75,.6,.35+.1*Math.min(4,combo))}
   if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);
@@ -1179,7 +1179,7 @@ function drawTide(){const u=Math.max(2,Math.round(cell/16)),t=performance.now()/
 // Star bucket power: tap a gem, then up to 5 random gems of that kind shatter at 1.25x value (free action).
 let selMode=STAR;  // which chalice power is choosing a gem: STAR (Goblet) or 4 (Square: Granite)
 function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.textContent=selMode===4?'Choose a block':'Choose a gem';ch.classList.add('on');Sfx.fx('star')||Sfx.forge();
-  pop(selMode===4?'<span style="color:#c8c0d8">Granite!</span><small>Tap a gem: the block around it becomes that kind</small>':'<span style="color:#ff9ad5">'+GEMS[STAR].n+' power!</span>')}
+  pop(selMode===4?'<span style="color:#c8c0d8">Granite.</span><small>Tap a gem: the block around it becomes that kind</small>':'<span style="color:#ff9ad5">'+GEMS[STAR].n+' power.</span>')}
 // Square power, Granite (Jamil): the 3x3 block around the tapped gem is re-cut into that gem's kind and crashes into one big
 // match (free action; specials in the block stay as they are)
 function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS[k].n+')');$('choose').classList.remove('on');
@@ -1349,7 +1349,7 @@ function endSling(hit){
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}
-  else floats.push({s:'Miss',x:N/2,y:.6,life:1.2});
+  else floats.push({s:'Missed.',x:N/2,y:.6,life:1.2});
   fireBoost=1;finishBlast(p.cells,20*p.cells.size+(hit?100:0),N/2,N/2,false,true,true);
 }
 // a weak pull: the band goes slack and wobbles back to rest
@@ -1597,9 +1597,9 @@ function frame(now){
    and a tug every few seconds, where the orb dips on two bands and springs back inside its cell */
 const TUG_EVERY=3.2,TUG_LEN=.75;
 function slingBuff(k){let s=null;for(const row of grid)for(const g of row)if(g&&g.t===SL&&!g.pop)s=g;if(!s)return;const b=cv.getBoundingClientRect();
-  if((s.lv||0)>=SLING_BUFF_MAX){floats.push({s:'Slingshot at full strength',x:s.x+.5,y:s.y-.1,life:1.4,col:'#7ff5e1'});return}
+  if((s.lv||0)>=SLING_BUFF_MAX){floats.push({s:'My slingshot is at full strength.',x:s.x+.5,y:s.y-.1,life:1.4,col:'#7ff5e1'});return}
   s.lv=(s.lv||0)+1;s.sq=.25;Sfx.forge();bump(s.x+.5,s.y+.5,.8,1.6);pixels(s.x+.5,s.y+.5,['#bffff4','#3fd6c0'],12,.7);
-  forges.push({x:s.x,y:s.y,t:0,sl:true,src:[{x:k%N,y:Math.floor(k/N)}]});floats.push({s:'Slingshot +'+Math.round(SLING_BUFF*100*s.lv)+'%',x:s.x+.5,y:s.y-.1,life:1.6,col:'#7ff5e1'})}
+  forges.push({x:s.x,y:s.y,t:0,sl:true,src:[{x:k%N,y:Math.floor(k/N)}]});floats.push({s:'My slingshot +'+Math.round(SLING_BUFF*100*s.lv)+'%',x:s.x+.5,y:s.y-.1,life:1.6,col:'#7ff5e1'})}
 const slingOnBoard=()=>grid&&grid.some(row=>row.some(g=>g&&g.t===SL));
 function tugK(){if(state!=='idle'||locked)return 0;const t=(performance.now()/1000)%TUG_EVERY;if(t>TUG_LEN)return 0;
   const d=.22;return t<d?Math.sin(t/d*Math.PI/2):Math.exp(-(t-d)*7)*Math.cos((t-d)*14)}
