@@ -1567,13 +1567,19 @@ function draw(){
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB(),outer=charge.T*R1,inner=Math.max(0,(charge.T-PB())*R1),mid=(outer+inner)/2;
     ctx.save();ctx.lineCap='butt';
-    // fixed compass ring and eight marks keep the expanding target legible against busy gems
-    ctx.globalAlpha=.7;ctx.strokeStyle='#3a2a10';ctx.lineWidth=3*u;ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
-    ctx.globalAlpha=1;ctx.strokeStyle=inZone?'#8cc0aa':'#e8d08a';ctx.lineWidth=Math.max(3*u,outer-inner);ctx.setLineDash([4*u,2*u]);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    ctx.strokeStyle='#6b4e1e';ctx.lineWidth=2*u;for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=R1*.94;ctx.beginPath();ctx.moveTo(Math.round((cx+Math.cos(a)*rr)/u)*u,Math.round((cy+Math.sin(a)*rr)/u)*u);ctx.lineTo(Math.round((cx+Math.cos(a)*(rr+4*u))/u)*u,Math.round((cy+Math.sin(a)*(rr+4*u))/u)*u);ctx.stroke()}
+    // Reliquary Seal: a clearly blue timing window beneath engraved brass edges and compass points.
+    ctx.globalAlpha=.9;ctx.strokeStyle='#10131b';ctx.lineWidth=Math.max(7*u,outer-inner+4*u);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=1;ctx.strokeStyle='#77bce8';ctx.lineWidth=Math.max(4*u,outer-inner-2*u);ctx.setLineDash([7*u,2*u,3*u,2*u]);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#d7edfa';ctx.globalAlpha=.8;ctx.lineWidth=u;for(const rr of[outer,inner]){ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.stroke()}
+    ctx.globalAlpha=.78;ctx.strokeStyle='#6b4e1e';ctx.lineWidth=2*u;ctx.beginPath();ctx.arc(cx,cy,R1*1.06,0,Math.PI*2);ctx.stroke();ctx.setLineDash([2*u,3*u]);ctx.globalAlpha=.65;ctx.lineWidth=u;ctx.beginPath();ctx.arc(cx,cy,R1*1.13,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=R1*.98,len=i%2===0?7*u:4*u,x1=Math.round((cx+Math.cos(a)*rr)/u)*u,y1=Math.round((cy+Math.sin(a)*rr)/u)*u,x2=Math.round((cx+Math.cos(a)*(rr+len))/u)*u,y2=Math.round((cy+Math.sin(a)*(rr+len))/u)*u;
+      ctx.globalAlpha=i%2===0?1:.7;ctx.strokeStyle=i%2===0?'#e8d08a':'#9b793d';ctx.lineWidth=i%2===0?2*u:u;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      if(i%2===0){const tx=Math.round((cx+Math.cos(a)*(rr+len+2*u))/u)*u,ty=Math.round((cy+Math.sin(a)*(rr+len+2*u))/u)*u;ctx.fillStyle='#c9a24a';ctx.beginPath();ctx.moveTo(tx,ty-2*u);ctx.lineTo(tx+2*u,ty);ctx.lineTo(tx,ty+2*u);ctx.lineTo(tx-2*u,ty);ctx.closePath();ctx.fill()}}
+    ctx.globalAlpha=.45;ctx.strokeStyle='#e8d08a';ctx.lineWidth=u;ctx.beginPath();ctx.arc(cx,cy,R1*.2,0,Math.PI*2);ctx.stroke();
     if(state==='charging'){const rr=Math.max(4,charge.f*R1),rp=()=>{ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2)};
-      if(!lowFx){ctx.globalAlpha=inZone?.24:.16;ctx.strokeStyle=inZone?'#8cc0aa':'#e8d08a';ctx.lineWidth=8*u;rp();ctx.stroke()}
-      ctx.globalAlpha=1;ctx.lineWidth=3*u;ctx.strokeStyle=inZone?'#f4ecdc':'#fff2c4';rp();ctx.stroke()}
+      if(!lowFx){ctx.globalAlpha=inZone?.24:.16;ctx.strokeStyle=inZone?'#d8f2ff':'#8fc9f0';ctx.lineWidth=8*u;rp();ctx.stroke()}
+      ctx.globalAlpha=1;ctx.lineWidth=inZone?4*u:3*u;ctx.strokeStyle=inZone?'#fff2c4':'#d8edff';rp();ctx.stroke();
+      if(inZone){ctx.globalAlpha=.9;ctx.fillStyle='#fff2c4';ctx.fillRect(Math.round((cx+rr-2*u)/u)*u,Math.round((cy-1.5*u)/u)*u,4*u,3*u)}}
     ctx.restore()}
   for(const f of forges){const cx=(f.x+.5)*cell,cy=(f.y+.5)*cell,col=f.sl?['#bffff4','#3fd6c0']:['#fff3c4','#ffd166'];ctx.save();
     if(f.t<.32){const k=f.t/.32,e=k*k;for(const p of f.src){const px=((p.x+.5)+(f.x-p.x)*e)*cell,py=((p.y+.5)+(f.y-p.y)*e)*cell;
