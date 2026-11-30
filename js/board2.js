@@ -208,7 +208,7 @@ addEventListener('DOMContentLoaded',()=>{  // game.js functions exist only after
   const cb=crossbow;
   crossbow=function(c,ox,oy,ang,pull,nx,ny,sc,alpha){const R=cell*1.25*sc,x0=Math.min(ox-R,nx-4),y0=Math.min(oy-R,ny-4),x1=Math.max(ox+R,nx+4),y1=Math.max(oy+R,ny+4);
     pixelDraw(c,x0,y0,x1-x0,y1-y0,alpha,x=>cb(x,ox,oy,ang,pull,nx,ny,sc,1))};
-  drawHammer=function(){const h=hammer;if(!h)return;const fade=h.t>.45?Math.max(0,1-(h.t-.45)/.17):1,L=cell*2.4,R=L+cell*2.2;
+  const dh=drawHammer;drawHammer=function(){const h=hammer;if(!h)return;if(stkOk())return dh();const fade=h.t>.45?Math.max(0,1-(h.t-.45)/.17):1,L=cell*2.4,R=L+cell*2.2;
     pixelDraw(fctx,h.x+L-R,h.y-R,R*2,R*2,fade,x=>hammerVec(x,h))}});
 /* ---------- satchel item icons (20 px, palette) ---------- */
 const IS=20;

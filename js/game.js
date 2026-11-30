@@ -63,7 +63,9 @@ function chips(){const p=piece(),a=foe.arm[p];
 let qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
-let debris=[];
+let debris=[],blades=[];
+function drawBlades(){for(const b of blades){const k=Math.min(1,b.t/.24),y=b.top+(b.bot-b.top)*k*k;fctx.save();fctx.globalAlpha=b.t>.3?Math.max(0,1-(b.t-.3)/.15):1;
+  stk(fctx,b.gold?3:2,Math.floor(b.t*16)%4,b.x,y,24,46);fctx.restore()}}
 function smash(el,p,also){if(p===1&&!also){const bk=$('foe').querySelector('canvas.armback');if(bk)smash(bk,1,true)}const r=el.getBoundingClientRect(),W=el.width,H=el.height,sx=r.width/W,sy=r.height/H,d=el.getContext('2d').getImageData(0,0,W,H).data;
   let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<x0)return;const cx=r.left+(x0+x1)/2*sx,cy=r.top+(y0+y1)/2*sy,cols=p===0?6:4,rows=p===0?2:3,cw=(x1-x0+1)/cols,ch=(y1-y0+1)/rows;
@@ -1230,7 +1232,7 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
   hammer={x:sp.x,y:sp.y,t:0,hit:false,kind,cut,ch};state='hammer';buzz(30)}
 function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
-    burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#c8283e'],h.kind==='perfect'?50:24,cell*8);fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1);rings.push({x:h.x,y:h.y,t:0});
+    burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#c8283e'],h.kind==='perfect'?50:24,cell*8);if(!stkAnim(1,6,h.x,h.y,24,28,14)){fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1)}else fxAnim('strike',h.x,h.y);rings.push({x:h.x,y:h.y,t:0});
     if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*(foe.take||1));  // August: his unyielding plates (999) aren't a measure; his pauldrons are
     foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
@@ -1241,7 +1243,8 @@ function hammerTick(dt){const h=hammer;h.t+=dt;
     flinch();const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe()}
   if(h.t>=.62){hammer=null;const ch=h.ch;finishBlast(new Set([ch.r*N+ch.c]),0,ch.c+.5,ch.r+.5,true)}}
 // the warhammer: haft and an iron head with a spike, swung down onto the armour piece
-function drawHammer(){const h=hammer;if(!h)return;const k=Math.min(1,h.t/.28),e=k*k*k,L=cell*2.4,a=.6+(-Math.PI/2-.6)*e,fade=h.t>.45?Math.max(0,1-(h.t-.45)/.17):1;
+function drawHammer(){const h=hammer;if(!h)return;if(stkOk()){const t=h.t,f=t<.1?0:t<.2?1:t<.28?2:t<.36?3:t<.44?4:5;fctx.save();fctx.globalAlpha=t>.5?Math.max(0,1-(t-.5)/.12):1;stk(fctx,0,f,h.x,h.y,20,40);fctx.restore();return}  // GPT's painted swing, head landing on the armour
+  const k=Math.min(1,h.t/.28),e=k*k*k,L=cell*2.4,a=.6+(-Math.PI/2-.6)*e,fade=h.t>.45?Math.max(0,1-(h.t-.45)/.17):1;
   // pivot to the right of the target, so the head arcs over the top and lands squarely on the armour
   fctx.save();fctx.globalAlpha=fade;fctx.translate(h.x+L,h.y);fctx.rotate(a);
   fctx.fillStyle='#1a0d08';fctx.fillRect(-cell*.13,-L-2,cell*.26,L+4);fctx.fillStyle='#5a3418';fctx.fillRect(-cell*.09,-L,cell*.18,L);
@@ -1270,7 +1273,8 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
   if(burnt)hurtMe(burnOf(burnt,1),'Diamonds burn you',true);
-  for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;  // cleaved gems split along the cut when they burst (splitGem), instead of popping
+  for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;
+  if(ok&&ok!=='tap'&&stkOk()){const b=cv.getBoundingClientRect();blades.push({x:b.left+(c0+.5)*cell,top:b.top-cell*1.5,bot:b.bottom,t:0,gold:!!perfect})}  // the spectral greatsword drops down the column  // cleaved gems split along the cut when they burst (splitGem), instead of popping
   if(ok==='tap'){pixels(c0+.5,r0+.5,[GOLD_R[5],GOLD_R[4]],10,.6);buzz(40)}
   else if(ok){
     pixels(c0+.5,r0+.5,perfect?[GOLD_R[6],GOLD_R[5],GOLD_R[4],GOLD_R[3]]:[SILV_R[6],SILV_R[5],SILV_R[4],GOLD_R[4]],24,1);  // palette sparks, fewer (Jamil: on brand)
@@ -1297,6 +1301,7 @@ function splitGem(g){const im=sprites[g.t];if(!im||debris.length>56){burstCell(g
   const kick=.75+Math.random()*.5,lean=(Math.random()-.5)*.6;  // each gem its own blow, and its cut a touch off-centre: one half flies a little further
   for(const sd of[-1,1]){const c=document.createElement('canvas');c.width=h2;c.height=H;c.getContext('2d').drawImage(im,sd<0?0:W-h2,0,h2,H,0,0,h2,H);
     debris.push({c,x:br.left+(g.x+.5+sd*.25)*cell,y:br.top+(g.y+.5)*cell,w:cell/2,h:cell,vx:sd*cell*kick*(1+sd*lean)*(1+Math.random()*.5),vy:-cell*kick*(1.2+Math.random()*1.4),g:.85+Math.random()*.3,drag:Math.random()*1.5,r:0,vr:0,t:.25})}
+  if(stkAnim(g.cut>1?5:4,5,br.left+(g.x+.5)*cell,br.top+(g.y+.5)*cell,24,24,16))return;
   const col=g.cut>1?[GOLD_R[6],GOLD_R[5]]:[SILV_R[6],SILV_R[5]];for(let i=0;i<3;i++)capPush(parts,{x:g.x+.5,y:g.y+.2+i*.3,vx:0,vy:0,life:.25,s:.06,col:col[i&1]})}
 function pixels(x,y,cols,n,sp){
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(1.5+Math.random()*5)*sp;
@@ -1380,11 +1385,18 @@ function spr(c,row,f,x,y,flip){const z=cell/30,w=Math.round(SPW*z),h=Math.round(
   if(!flip)return c.drawImage(SPS,f*SPW,row*SPH,SPW,SPH,X-Math.round(w/2),Y,w,h);c.save();c.translate(X,0);c.scale(-1,1);c.drawImage(SPS,f*SPW,row*SPH,SPW,SPH,-Math.round(w/2),Y,w,h);c.restore()}
 function wardIco(){if(!spOk())return icons[1];if(!wardIco.u){const c=document.createElement('canvas');c.width=c.height=38;c.getContext("2d").drawImage(SPS,4*SPW+11,8*SPH+7,34,38,2,0,34,38);  // the ward badge and its flying icon: GPT's ward shield (spell row 8)
   try{wardIco.u=c.toDataURL()}catch(e){return icons[1]}}return wardIco.u}
+/* GPT's strikes sheet (img/strikes.png, tools/art/import_strikes.py): 6 x 6 cells of 48 art px, drawn at 2x the board's
+   art pixel (cell/15). Rows: 0 hammer swing (head strikes at art px 20,40), 1 crush impact, 2/3 greatsword silver/gold
+   (4 frames, point down), 4/5 cut flash silver/gold (5 frames). */
+const STK=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/strikes.png?v=dev'}),STC=48;
+const stkOk=()=>STK&&STK.naturalWidth&&typeof ART2!=='undefined'&&ART2;
+function stk(c,row,f,x,y,ax,ay,sc){const z=cell/(sc||15),w=Math.round(STC*z);c.drawImage(STK,f*STC,row*STC,STC,STC,Math.round(x-ax*z),Math.round(y-ay*z),w,w)}
+function stkAnim(row,n,x,y,ax,ay,fps,delay){if(!stkOk()||anims.length>=(lowFx?6:14))return false;anims.push({k:1,r:row,n,fps:fps||14,x,y,ax,ay,t:-(delay||0)});return true}
 function spellAnim(row,x,y,delay,fps){if(!spOk()||anims.length>=(lowFx?6:14))return false;anims.push({s:1,r:row,n:6,fps:fps||12,x,y,t:-(delay||0)});return true}
 const fxOk=()=>FXS&&FXS.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 function fxAnim(k,x,y,delay){if(!fxOk()||anims.length>=(lowFx?6:14))return;anims.push({r:FXR[k],g:!!FXGROUND[k],x,y,t:-(delay||0)})}
 function drawAnims(){const z=cell/30,w=Math.round(FXW*z),h=Math.round(FXH*z);
-  for(const a of anims){if(a.s){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)spr(fctx,a.r,f,a.x,a.y);continue}const f=Math.floor(a.t*14);if(f<0||f>=FXN[a.r])continue;
+  for(const a of anims){if(a.k){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)stk(fctx,a.r,f,a.x,a.y,a.ax,a.ay);continue}if(a.s){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)spr(fctx,a.r,f,a.x,a.y);continue}const f=Math.floor(a.t*14);if(f<0||f>=FXN[a.r])continue;
     fctx.drawImage(FXS,f*FXW,a.r*FXH,FXW,FXH,Math.round(a.x-w/2),Math.round(a.g?a.y-h:a.y-h/2),w,h)}}
 function burstFx(x,y,cols,n,spd){if(lowFx)n=Math.ceil(n/2);const cs=cols.join(),chunk=fxOk()?FXMETAL.test(cs)?1:FXEARTH.test(cs)?0:-1:-1;let nc=0;
   for(let i=0;i<n;i++){if(fxp.length>=PCAP())break;const a=Math.random()*Math.PI*2,v=(.3+Math.random())*spd;fxp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.3,life:.5+Math.random()*.6,s:2+Math.random()*3.5,col:cols[Math.floor(Math.random()*cols.length)]});
@@ -1410,7 +1422,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>.9)xslash=null}for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);if(debris.length)debrisTick(dt)}
+function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>.9)xslash=null}for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, crimson torn edges, tapered ends)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -1426,7 +1438,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#c8283e':'#3a0c14',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=ko||xslash||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length;
+  const any=ko||xslash||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -1444,7 +1456,7 @@ function drawFx(){
     fctx.save();fctx.translate(Math.round(proj.x),Math.round(proj.y));  // the launched slingshot gem itself, never rotated (pixel art)
     if(lowFx)fctx.drawImage(im,-z/2,-z/2,z,z);else{const gs=glowSprite(SL,'#7ff5e1',12),gz=z*(1+2*gs.pad/cell);fctx.drawImage(gs,-gz/2,-gz/2,gz,gz)}fctx.restore();
     if(proj.hit){fctx.save();fctx.globalAlpha=Math.min(1,proj.hold*4);fctx.fillStyle='#fff';fctx.beginPath();fctx.arc(proj.x,proj.y,cell*.9,0,Math.PI*2);fctx.fill();fctx.restore()}}
-  drawHammer();
+  drawHammer();drawBlades();
   for(const w of wisps){if(w.t<0)continue;const k=w.t/w.dur,e=k*k*(3-2*k),x=w.sx+(w.tx-w.sx)*e+Math.sin(k*Math.PI)*w.w*.3,y=w.sy+(w.ty-w.sy)*e-Math.sin(k*Math.PI)*60;
     if(spOk()){spr(fctx,2,Math.floor(w.t*14)%6,x,y);continue}fctx.globalAlpha=Math.min(1,(1-k)*3)*.9;const z=cell*.5;fctx.drawImage(halo('#c89aff'),x-z/2,y-z/2,z,z);fctx.fillStyle='#f4e8ff';fctx.fillRect(Math.round(x-1.5),Math.round(y-1.5),3,3);fctx.globalAlpha=1}
   for(const sl of slashes)drawShred(sl);
