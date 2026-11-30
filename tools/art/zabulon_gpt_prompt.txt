@@ -16,3 +16,13 @@ Art rules:
 - One pixel size everywhere. Clean, hard 1-pixel outlines in the darkest obsidian tones. Light from the upper left.
 - No blood anywhere: damage only as cuts as dark lines, bruises, dents and torn cloth. No red speckles on skin or cloth.
 - Solid pure magenta (#FF00FF) background behind everything, with no magenta or pink bleeding into the edges.
+
+---
+RETRY: right hand with the sickle only (attach art/raw/zabulon_rF_ref.png = the outline, and art/raw/zabulon_rF_example.png = how a hand holding a weapon should look). Return zabulon_rF.png at exactly the same size as zabulon_rF_ref.png, same magenta background.
+
+Repaint only this one piece: Zabulon's right forearm and hand holding his sickle, same style, palette and pixel size as the sheet you already made (marble-pale skin, dark leather bracer with gold bands, black-steel hooked blade with a pale edge, red gem at the joint).
+The last one had the fist upside down. Fix the hand like this:
+- The forearm hangs straight down: elbow at the TOP of the piece, wrist and bracer below it, the fist at the bottom.
+- The fist grips the handle the way you'd hold a sword point-down at your side (see the example): fingers wrapped round the handle and curled toward the viewer, knuckles in a row across the front of the fist, the thumb wrapped over the fingers on the upper side of the fist, near the wrist. No thumb sticking up, no palm showing.
+- The handle comes straight out of the BOTTOM of the fist and runs down; the blade hooks out at the bottom end, curving to the right and back up, inside the outline.
+- Keep the forearm as thick as on the sheet, and keep everything inside the outline.
