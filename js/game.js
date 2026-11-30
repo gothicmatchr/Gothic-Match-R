@@ -1632,7 +1632,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
-// quick-test URL options: ?fight=N starts at fight N (1 = first, skips the opening), ?gold=N sets your gold,
+// quick-test URL options: ?fight=N starts at fight N (1 = first; past Jack it skips Vane's opening), ?gold=N sets your gold,
 // ?relics=all owns and fills every slot with relics (actives first), ?hp=N starts you at N HP. Combine with &, e.g.
 // ...?art=v2&fight=4&gold=500&relics=all
 freshRun();const QS=new URLSearchParams(location.search);
@@ -1643,4 +1643,4 @@ if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.V
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
 if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
-if(fi===0&&!/noprelude/.test(location.search)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
+if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
