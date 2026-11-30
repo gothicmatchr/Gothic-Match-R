@@ -30,7 +30,7 @@ const CRUSH_CUT={perfect:1,weak:.6,fizzle:.25},CRUSH_STAGE=3;  // a perfect Crus
 // x ARMOUR_WEAK if it is the piece's weakness, x ARMOUR_RESIST if resisted. Coin gems hit armour too (no HP damage).
 // Overflow carries on to the next piece. Plus (heal) and enemy diamond gems never hit armour.
 // A weak 3-gem match takes ~20% of a 110 piece (5 of them break the shoulders; chains do it faster).
-const ARMOUR_HIT=.6,ARMOUR_WEAK=3,ARMOUR_RESIST=.5;
+const ARMOUR_HIT=.6,ARMOUR_WEAK=2,ARMOUR_RESIST=.5;  // ARMOUR_WEAK was 3: armour came off every foe in average play (Jamil, 30 Nov 2026)
 // Slingshot hits fire the piece's weak blast at this multiple (two good hits usually break a piece).
 const SLING_WEAK=2.2;
 const ARCHER_MISS=.3;

@@ -163,7 +163,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (gold coin), Square (purple), Star (pink).
 - Enemy HP = right board border; player HP = left border. Matches damage enemy HP (`DMG` 2.5 per gem,
   lowered from 3 so armour has time to come off without fights dragging). Armour comes off from **gem matches**
-  (each Shield/Coin/Square/Star gem deals `DMG`×`ARMOUR_HIT` (0.6) × chain to the current piece, ×`ARMOUR_WEAK` (3) if it
+  (each Shield/Coin/Square/Star gem deals `DMG`×`ARMOUR_HIT` (0.6) × chain to the current piece, ×`ARMOUR_WEAK` (2, was 3) if it
   is the piece's weakness, ×`ARMOUR_RESIST` (0.5) if resisted; overflow carries to the next piece; coins hit armour though
   not HP), slingshot hits (the weak blast ×`SLING_WEAK` 2.2), perfect force hits and Crush gems (buckets no longer damage
   the enemy). History: 0.4 with weak ×1.5 (a weak 3-match = ~4% of a 110 piece) felt far too tough in Jamil's play even
@@ -195,7 +195,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (Jamil). Gold resets to 0 at the start of a new game (battle() at fight 0, not a retry) and carries between fights;
   the satchel still carries over.
 - On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
-- Rage at one armour piece left: enemy destroys ~30% of gems, refilled with Plus gems;
+- Rage once all armour is off (Jamil, 30 Nov 2026; was one piece left; non-clever foes then play loose, see CLEVER in game.js): enemy destroys ~30% of gems, refilled with Plus gems;
   music crossfades to the rage version. The cascade that follows is hers (`rageHeal`): its Plus matches heal **her** (green dust
   flies to her bar), up to `RAGE_HEAL` (10%) of her max HP; its diamonds still burn you; nothing else lands and it starts no
   multi-strike (Jamil: healing the player from her rage felt unfair to her).

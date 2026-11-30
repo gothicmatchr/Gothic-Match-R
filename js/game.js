@@ -399,15 +399,17 @@ function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;tideDone=fal
   },900);
 }
 let mv=null,spellQ=false,wardAtTurn=0,healMode=false,quiet=0,turnDmg=0,crushQ=null,crushFall=null,hammer=null,freeMove=false,aim=null,strikes=[];
+const CLEVER=new Set(['Dask','Lorcan','Aisling','August','August2','August3']),LOOSE_HEAL=.6;  // foes who keep their heads in rage (Jamil)
 function bestEnemyMove(){
-  healMode=foe.healFirst?foeHp<foe.hp:foeHp<foe.hp*HEAL_BELOW&&Math.random()<HEAL_CHANCE;  // Miguel always goes for heals first
+  const loose=rage&&!CLEVER.has(foe.key);  // in rage the unclever stop reading the board: they snatch heals or swing at anything (Jamil)
+  healMode=foe.healFirst?foeHp<foe.hp:loose?foeHp<foe.hp&&Math.random()<LOOSE_HEAL:foeHp<foe.hp*HEAL_BELOW&&Math.random()<HEAL_CHANCE;  // Miguel always goes for heals first
   const T0=types(),cands=[];let best=null,bs=0;
   for(const axis of['h','v'])for(let i=0;i<N;i++){const L0=lineOf(T0,axis,i);
     for(let o=0;o<N;o++){if(L0[o]>=SP)continue;const[lo,hi]=span(L0,o,axis);
       for(let t=lo;t<=hi;t++){if(t===o)continue;const T=T0.map(r=>r.slice());setLine(T,axis,i,slide(L0,o,t));
         const cnt={};let n=0;matchesIn(T,'all').hit.forEach(k=>{const v=T[Math.floor(k/N)][k%N];cnt[v]=(cnt[v]||0)+1;n++});
         if(!n)continue;const greens=cnt[GREEN]||0,four=Object.values(cnt).some(v=>v>=4),dbl=Object.keys(cnt).length>=2;
-        const sc=(healMode&&greens?1e6+greens*1e3:0)+(four?1e4:0)+(dbl?1e3:0)+n+Math.random()*.5;
+        const sc=(healMode&&greens?1e6+greens*1e3:0)+(loose?n+Math.random()*20:(four?1e4:0)+(dbl?1e3:0)+n+Math.random()*.5);
         if(sc>bs){bs=sc;best={axis,i,o,t,greens,four,dbl}}if(assist)cands.push({sc,m:{axis,i,o,t,greens,four,dbl}})}}}
   if(assist&&cands.length>1&&Math.random()<assist*ASSIST_MISJUDGE){cands.sort((a,b)=>b.sc-a.sc);const k=1+Math.floor(Math.random()*Math.min(2,cands.length-1));
     best=cands[k].m;logIt('turn','assist: enemy takes its '+(k===1?'2nd':'3rd')+' best move')}  // the secret assist: now and then the foe misjudges
@@ -744,7 +746,7 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-let startPiece=0;const rageDue=()=>foe.noArmour?foeHp>0&&foeHp<=foe.hp*ZAB_RAGE:!foe.unbreak&&piece()>=(startPiece>=3?4:3);  // Zabulon rages once, low on HP  // rage at one piece left; a foe who starts on his last piece (Miguel's cuera) rages when it breaks
+let startPiece=0;const rageDue=()=>foe.noArmour?foeHp>0&&foeHp<=foe.hp*ZAB_RAGE:!foe.unbreak&&piece()>=4;  // Zabulon rages once, low on HP  // rage once every piece is off (Jamil, Nov 2026; was one piece left); a foe who starts on his last piece (Miguel's cuera) rages when it breaks
 const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, I rise again from death.')+'</small>');return}
