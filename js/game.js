@@ -502,13 +502,13 @@ function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A
   if(T.cleaveShot){const g=grid[T.r][T.c];rings.push({x:A.tx,y:A.ty,t:0});shake('board');buzz([40,30,100]);
     if(!T.miss&&g.t===SP){vanishCleave(g,true);burstFx(A.tx,A.ty,['#ffffff','#eceef2','#c9a24a','#7a5a3a'],40,cell*7);Sfx.clunk(true);
       pop('<span style="color:#c8a070">'+LACKEY.name+' shatters a cleave gem.</span>','foe');setTimeout(()=>say('relief',true),500)}
-    else{g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(T.c,T.r,g.t,false,true);burstFx(A.tx,A.ty,['#ffffff','#c84a2a'],16,cell*4);
+    else{g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(T.c,T.r,g.t,false,true);burstFx(A.tx,A.ty,['#ffffff','#7a5a3a'],16,cell*4);
       pop('<span style="color:#c8a070">'+LACKEY.name+' misses.</span><small>Her arrow takes the gem beside it</small>','foe');setTimeout(()=>say('missed',true),500)}
     popExtra=0;state='popping';popT=0;return}
   if(T.special){for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(r===T.r&&c===T.c)continue;const t=grid[r][c].t;if(t>=SP)continue;if((r-T.r)**2+(c-T.c)**2<=LACKEY.radius*LACKEY.radius+.01)cells.push([r,c])}
-    rings.push({x:A.tx,y:A.ty,t:0});burstFx(A.tx,A.ty,['#ffffff','#ffd166','#c84a2a','#7a5a3a'],50,cell*8);shake('board');bump(T.c+.5,T.r+.5,2.6,2.8);buzz([40,30,100]);
+    rings.push({x:A.tx,y:A.ty,t:0});burstFx(A.tx,A.ty,['#ffffff','#ffd166','#c9a24a','#7a5a3a'],50,cell*8);shake('board');bump(T.c+.5,T.r+.5,2.6,2.8);buzz([40,30,100]);
     pop('<span style="color:#c8a070">'+LACKEY.name+' shatters my '+(grid[T.r][T.c].t===SP?'cleave':grid[T.r][T.c].t===CR?'crush':'slingshot')+' gem.</span>','foe')}
-  else{burstFx(A.tx,A.ty,['#ffffff','#c84a2a'],16,cell*4);buzz(40);pop('<span style="color:#c8a070">'+LACKEY.name+'\'s arrow</span><small>Nothing worth aiming at. She takes the bottom row</small>','foe')}
+  else{burstFx(A.tx,A.ty,['#ffffff','#7a5a3a'],16,cell*4);buzz(40);pop('<span style="color:#c8a070">'+LACKEY.name+'\'s arrow</span><small>Nothing worth aiming at. She takes the bottom row</small>','foe')}
   for(const[r,c]of cells){const g=grid[r][c];g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true)}
   popExtra=0;state='popping';popT=0}
 /* Morwen's familiar: Vesper slides in, hisses, pounces at your HP bar and carries your life back to her as violet wisps.
@@ -862,7 +862,7 @@ function drawKO(c){if(!ko)return;const t=(performance.now()-ko.t0)/1000,P=Math.m
     for(let i=0;i<6;i++){c.fillStyle=i===0?'#8a847a':'#e8e4dc';c.fillRect(x+tilt*i*P*.5,y+i*P,(i>0&&i<5?3:1)*P,P)}c.fillStyle='#b8b2a6';c.fillRect(x+tilt*P,y+P,P,4*P);c.restore()}}
 function sparks(k){const r=$('foe').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;
   for(let i=0;i<k;i++)fxAnim('strike',x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,i*.16);
-  for(let i=0;i<k;i++)setTimeout(()=>burstFx(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,['#ffffff','#ffd166','#e8a040','#c84a2a'],22,r.width*.05),i*160)}
+  for(let i=0;i<k;i++)setTimeout(()=>burstFx(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,['#ffffff','#ffd166','#e8a040','#c9a24a'],22,r.width*.05),i*160)}
 // beaten: the foe reacts (a different line if soundly beaten), and the player taps Continue for the scene
 function finale(){state='finale';$('foe').classList.remove('flinch','threat');$('stage').classList.remove('rage');sparks(2);
   say(armDur.every(d=>d<=0)?'broken':'beaten',true);clearTimeout(sayHide);
@@ -1251,7 +1251,7 @@ function dropCrush(q){state='crushDrop';crushFall={c:q.c,r:q.r,y:-1.4,vy:0};buzz
 function crushDropTick(dt){const f=crushFall;f.vy=Math.min(26,f.vy+60*dt);f.y+=f.vy*dt;
   if(f.y>=f.r){const old=grid[f.r][f.c];if(old&&old.t<TYPES)burstCell(f.c,f.r,old.t,false,true);
     grid[f.r][f.c]=gem(CR,f.c,f.r);grid[f.r][f.c].sq=.25;crushFall=null;Sfx.anvil();buzz([60,30,120]);shake('board',true);bump(f.c+.5,f.r+.5,2.4,2.6);
-    pixels(f.c+.5,f.r+.9,['#9aa0aa','#4a4e58','#c8283e','#ffffff'],24,.9);{const b=cv.getBoundingClientRect();fxAnim('impact',b.left+(f.c+.5)*cell,b.top+(f.r+1)*cell)}boardDirty=true;state='idle';afterTurn()}}
+    pixels(f.c+.5,f.r+.9,['#9aa0aa','#4a4e58','#6e7684','#ffffff'],24,.9);{const b=cv.getBoundingClientRect();fxAnim('impact',b.left+(f.c+.5)*cell,b.top+(f.r+1)*cell)}boardDirty=true;state='idle';afterTurn()}}
 // where an armour piece actually is on screen: the centre of its opaque pixels (left pauldron for the shoulders)
 function armourSpot(el){const r=el.getBoundingClientRect();if(!el._a)el._a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
   const W=el.width,H=el.height,half=el.dataset.p==='0';let sx=0,sy=0,n=0;
@@ -1262,7 +1262,7 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
   hammer={x:sp.x,y:sp.y,t:0,hit:false,kind,cut,ch};state='hammer';buzz(30)}
 function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
-    burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#c8283e'],h.kind==='perfect'?50:24,cell*8);if(!stkAnim(1,6,h.x,h.y,24,28,14)){fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1)}else fxAnim('strike',h.x,h.y);rings.push({x:h.x,y:h.y,t:0});
+    burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#6e7684'],h.kind==='perfect'?50:24,cell*8);if(!stkAnim(1,6,h.x,h.y,24,28,14)){fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1)}else fxAnim('strike',h.x,h.y);rings.push({x:h.x,y:h.y,t:0});
     if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*(foe.take||1));  // August: his unyielding plates (999) aren't a measure; his pauldrons are
     foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);

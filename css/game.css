@@ -631,3 +631,10 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 .chips.teach{animation:chipTeach 1.6s ease-in-out 3}
 @keyframes chipTeach{0%,100%{color:inherit;box-shadow:none}50%{color:#ffe7a3;box-shadow:inset 0 -1px 0 #c9a24a}}
 
+/* audit (Dec 2026): no CSS filters or rotated pixel art in V2 (weak phones; pixel rules) */
+.art2 #foe.down .fig{filter:none;transform:translateY(8px);opacity:.72;transition:opacity .8s,transform .8s}
+.art2 .box.locked canvas{filter:none;opacity:.72;transition:opacity .2s}
+.art2 .speech,.art2 .speech::before{filter:none}.art2 .speech .paper{box-shadow:0 4px 0 rgba(10,8,12,.6)}
+.art2 .vbar.dmg{animation:bdmg2 .9s}.art2 .vbar.heal{animation:bheal2 1s}
+@keyframes bdmg2{0%,55%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #e8d08a,0 0 0 5px #6e1a22}35%,100%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}}
+@keyframes bheal2{0%,60%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #e8d08a,0 0 0 5px #2e6a44}35%,100%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}}
