@@ -483,7 +483,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   cleared (`collapse`) or a blast catches it. **August2** carries a second, eldritch sword in his off hand (`eblade2`,
   `eldritchBlade()` in pixel.js) and, when you're at 25% HP or below, may hand you back `MOCK_HEAL` 30% HP and mock you
   (`mockHeal`, `MOCK_CHANCE` .5, at most `MOCK_MAX` 2 a fight). Enemy strikes vary: chop, side slash, thrust (pose.js
-  `STRIKES`); Aisling's knife comes out from behind her back and holds a beat before the stab (`backstab`).
+  `STRIKES`); each fighter has their own set (PERSONA in pose.js). Aisling's behind-the-back knife was scrapped (Jamil, 30 Nov 2026):
+  she holds her dagger in view, arc and lunge, free arm still.
 - **Jack Lorcan** (fight 8, after Dask; Jamil): Poor Jack was an act. A captain of the cult, sent to measure the Envoy;
   now in real armour (`armour` steel) with a war pick (`pick`), Mutt and a cult vial; face `FACES.Lorcan` (Jack unhurt,
   `face:'Lorcan'`). Regrets the job. Soundly beaten: the relic came from a hooded man who called the Envoy pup (August).

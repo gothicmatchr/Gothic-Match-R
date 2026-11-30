@@ -84,7 +84,7 @@ const Pose=(()=>{
     Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
     Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
     Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
-    Aisling:{threat:{rU:8,rF:20,lU:0,lF:0},idle:{hz:.4,ty:1,lean:1}},   // arms stay down on her turn: the knife is behind her back
+    Aisling:{rest:{rU:-4,rF:-186},threat:{lU:0,lF:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['arc','lunge']},   // her free arm stays still (it swung out as a white block)
     Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
     Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
     Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
@@ -114,6 +114,7 @@ const Pose=(()=>{
           c.sort((x,y)=>(crosses(x)-crosses(y))||Math.abs(x-last.p[F])-Math.abs(y-last.p[F]));b[F]=c[0]}
         for(const q of keys)cur[q]=last.p[q]+(b[q]-last.p[q])*kk;
         if(k>=1){const b2=live(threat);for(const q of ['rU','rF','lU','lF'])cur[q]-=360*Math.round((cur[q]-b2[q])/360);strike=null;if(queue.length)startStrike(queue.shift())}}
+      if(PER.offStill){cur.lU=REST.lU;cur.lF=REST.lF}
       settled=false;apply();return}
     if(queue.length){startStrike(queue.shift());return}
     tk+=((tired&&!threat?1:0)-tk)*(1-Math.exp(-dt*2.5));
