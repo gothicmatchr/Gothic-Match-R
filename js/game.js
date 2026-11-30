@@ -1563,7 +1563,7 @@ function targets(){
 let last=performance.now();
 function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(hitStop>0){hitStop-=dt;dt*=.08}
-  idleTaunt(now);Stat.tick();Crow.tick(dt);if(hint){hint.life-=dt;if(hint.life<=0||drag||state!=='idle')hint=null}
+  idleTaunt(now);teachTick(now);Stat.tick();Crow.tick(dt);if(hint){hint.life-=dt;if(hint.life<=0||drag||state!=='idle')hint=null}
   auraK=foe&&foe.noSummon&&state!=='over'&&!Story.on?power/capOf():0;  // August's aura motes are drawn by drawBackdrop (12 fps), not the fx layer
   if(auraK>.5&&Math.random()<dt*.4*auraK){const fo=$('foe');fo.classList.add('glint');clearTimeout(frame.gt);frame.gt=setTimeout(()=>fo.classList.remove('glint'),450)}Mutt.tick(dt);Vial.tick(dt);
   {const tr=!!foe&&!foe.flees&&(foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over'||state==='scene'&&foeHp<=0);  // beaten foes pant through their scene
@@ -1663,6 +1663,22 @@ const CLEAVE_HINT=4;
 function cleaveHint(){if(state!=='idle'||phase!=='player'||!grid||drag||charge)return null;const L=[];
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===SP&&!g.pop&&!g.dark)L.push(g)}
   if(!L.length)return null;const T=performance.now()/1000/CLEAVE_HINT,p=(T%1)*CLEAVE_HINT;return p<1.3?{g:L[Math.floor(T)%L.length],p}:null}
+// First lesson (Jamil): Raphon has not fought in an age and thinks it through on the board against Poor Jack: the armour
+// chip glows and the weak gems glint, a thought when the first piece breaks, one for holding a cleave. Once per phone
+// (gothicmatchr-taught); ?teach shows it again.
+const TAUGHT=(()=>{try{if(/[?&]teach/.test(location.search))localStorage.removeItem('gothicmatchr-taught');return JSON.parse(localStorage.getItem('gothicmatchr-taught'))||{}}catch(e){return {}}})();
+function learnt(k){TAUGHT[k]=1;try{localStorage.setItem('gothicmatchr-taught',JSON.stringify(TAUGHT))}catch(e){}}
+let teach=null;
+const plural=n=>n==='Plus'?'Pluses':n+'s';
+function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
+  if(!teach||teach.key!==foe.key)teach={key:foe.key,at:now,step:foe.key==='Jack'&&!TAUGHT.armour?0:3,said:0};const T=teach;
+  if(T.step===0&&now-T.at>700){toast('An age since I last fought. Slowly, then.');T.step=1;T.at=now}
+  else if(T.step===1&&now-T.at>2900){const p=piece();if(p<4){const w=foe.arm[p][0];toast('His iron first. '+plural(GEMS[w].n)+' find the seams.');
+      const c=$('chips');c.classList.remove('teach');void c.offsetWidth;c.classList.add('teach');
+      for(const row of grid)for(const g of row)if(g&&g.t===w&&!g.pop&&!shines.some(s=>s.g===g))shines.push({g,t:0})}
+    T.step=2}
+  else if(T.step===2&&armDur[0]<=0){toast('One piece gone. The rest fall in turn, then him.');learnt('armour');T.step=3;T.at=now}
+  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>3600&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;toast('Hold the cleave. Let go on the gold.')}}
 let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
@@ -1775,7 +1791,7 @@ cv.addEventListener('pointermove',e=>{
 });
 function release(e){
   if(state==='crushAim'&&aim&&aim.stop<0){if(drag&&e.pointerId!==drag.id)return;drag=null;stopAim();return}  // let go to stop the Crush marker
-  if(state==='charging'&&charge){drag=null;const ch=charge;charge=null;if(ch.crush)crushAt(ch,ch.f>=ch.T-PB()?'perfect':'weak');else burstAt(ch.r,ch.c,burstSize(ch.f),true,ch.f>=ch.T-PB());return}
+  if(state==='charging'&&charge){drag=null;const ch=charge;charge=null;if(ch.crush)crushAt(ch,ch.f>=ch.T-PB()?'perfect':'weak');else{if(ch.f>=ch.T-PB())learnt('cleave');burstAt(ch.r,ch.c,burstSize(ch.f),true,ch.f>=ch.T-PB())}return}
   if(!drag||e.pointerId!==drag.id)return;const D=drag;drag=null;
   if(D.sling){setTarget(false);if(slingOk(D)&&state==='idle')fireSling(D);else slack(D);return}
   if(D.special&&!D.axis){const[x,y]=pos(e);if(!D.cancel&&(D.hold||0)<HOLD&&Math.hypot(x-D.sx,y-D.sy)<cell*.6&&state==='idle'){if(D.crush){D.g.wig=0;buzz(10)}else burstAt(D.r,D.c,1,'tap')}return}
