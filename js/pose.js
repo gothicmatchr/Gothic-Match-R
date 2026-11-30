@@ -6,7 +6,7 @@ const Pose=(()=>{
   const J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]}; // joints (an enemy's rig may override with rig.J)
   const pct=(x,y)=>((x-RIG.ox)/RIG.w*100)+'% '+((y-RIG.oy)/RIG.h*100)+'%';
   const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1};let REST={...REST0};
-  const THREAT={rU:-30,rF:-150,lU:30,lF:150,lean:-2,ty:-2,sc:1.03};
+  const THREAT={rU:-35,rF:-155,lU:30,lF:150,lean:-2,ty:-2,sc:1.03};
   let el={},cur={...REST},strike=null,queue=[],t=0,face=null,on=false,settled=false,tired=false,tk=0;
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
   // to brace on the frame below. tk eases 0..1 so it settles in; breath() gives the phase for breath puffs.
@@ -50,6 +50,8 @@ const Pose=(()=>{
     {t:.62,e:'lin',p:{rU:-60,rF:-100,lU:42,lF:72,lean:-7,ty:-4,sc:1.01}},
     {t:.72,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
     {t:.86,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]};
+  // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
+  const OFF=.35;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
   function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const ks=['chop','slash','thrust'].filter(k=>k!==style);style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
@@ -76,7 +78,7 @@ const Pose=(()=>{
     if(moving||threat||tk>.01||limp||!settled){apply();settled=!moving&&!threat&&tk<=.01&&!limp}
   }
   function live(threat){const b={...base(threat)};
-    if(threat){b.rU+=Math.sin(t*2.6)*3;b.rF+=Math.sin(t*2.6+1)*4;b.lF+=Math.sin(t*3.1)*3;b.ty+=Math.sin(t*2.2)*1.2}  // menacing sway, blade trembling
+    if(threat){b.rU+=Math.sin(t*2.6)*3;b.rF+=Math.sin(t*2.6+1)*4;b.lF+=Math.sin(t*3.1)*1;b.ty+=Math.sin(t*2.2)*1.2}  // menacing sway, blade trembling
     if(limp&&!threat){const ph=(t%2.6)/2.6,dip=ph<.18?Math.sin(ph/.18*Math.PI):0;b.ty+=2+dip*4;b.lean+=-1.2+dip*-2.2}  // a hunch, and the lurch
     if(tk>.01){const k=tk,br=Math.sin(t*2*Math.PI*1.3);  // heavy, quick breathing
       b.ty+=k*(TIRED.ty+br*2.4);b.lean+=k*TIRED.lean;b.lU+=k*(TIRED.lU-b.lU);b.lF+=k*(TIRED.lF-b.lF);b.rU*=1-.5*k;b.rF*=1-.4*k}
