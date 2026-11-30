@@ -233,7 +233,8 @@ function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
   if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();
-  if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
+  if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)
+  if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
   if(foe.mockHeal&&hp>0&&hp<=MAXHP*.25&&mockN<MOCK_MAX&&Math.random()<MOCK_CHANCE){mockN++;setTimeout(()=>{if(state==='over'||hp<=0)return;  // August2 (Jamil): he hands you back some life and mocks you
     const h=Math.min(MAXHP-hp,Math.round(MAXHP*MOCK_HEAL));hp+=h;renderMe();const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');

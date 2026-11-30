@@ -69,8 +69,9 @@ store assets, privacy policy, closed test).
   channel, passes code-drawn weapons through it (like `tools/art/lorcan_warpick.py`), recolours per foe (skin / glove /
   gauntlet / wrap). Optional wrist joint in the rig (pose.js + pixel.js) once hands are separate pieces. GPT sheet in
   (prompt tools/art/hands_gpt_prompt.txt): art/raw/hands.png → img/hands.png (import_hands.py, 6x6 48-px cells; its
-  grip-hole fists are messy, use column 4 closed fist with the haft behind it). First use: Lorcan's right fist
-  (lorcan_hand.py, after lorcan_warpick.py). Waiting on Jamil's verdict before other foes.
+  grip-hole fists are messy, use column 4 closed fist with the haft behind it). Lorcan: lorcan_grip.py (fist + war pick redrawn
+  together). RULE (Jamil): a weapon lies ACROSS the palm, ~60-90 degrees to the forearm, never along it "through the fingers";
+  every other foe's weapon still runs along the forearm and needs the same fix. Waiting on Jamil's verdict before other foes.
 - **Play links:** always `https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2&notitle&from=9`
   (`from=N` = fresh journey from FOES[N-1]'s route stop, carries on, skips Vane; he is testing Lorcan = 9). `fight=N` repeats one foe.
 - Done this session: GPT spell atlas (img/spells.png, import_spells.py: portals, knives, stones, eldritch blast, tear, ward,
