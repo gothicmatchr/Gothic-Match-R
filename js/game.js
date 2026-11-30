@@ -80,7 +80,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     if(px){fctx.drawImage(b.c,Math.round(b.x-b.w/2),Math.round(b.y-b.h/2),b.w,b.h)}  // pixel art never rotates: chunks tumble without spinning
     else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
     fctx.restore()}}
-function renderFoe(){
+function renderFoe(){if(foe&&foe.noArmour&&!rage&&state!=='over'&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
   $('foeName').textContent=foe.name+(rage?' · Rage':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley||foe.portal?'Summon':'Power';
   {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
@@ -188,7 +188,7 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak! ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');buzz(25);renderFoe();return true}
-  if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4);foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
+  if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*(foe.take||1));foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
     pop((src||G.atk)+' '+dmg+'<small>No armour left, hits HP (reduced)</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
@@ -272,7 +272,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
   if(onArmour&&ap<4){if(spill&&foeHp>0){foeHp=Math.max(0,foeHp-spill);strikeFx(spill+ad,ap)}else if(ad)strikeFx(ad,ap)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
-  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm;foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
+  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*(foe.take||1);foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
@@ -316,7 +316,7 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<assisted(CROSS_CHANCE))return crossSlash()}  // August: Cross Slash, often
-  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.undertow)return runUndertow();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal||foe.stones)return runPortal();if(foe.wind)return runWind();if(foe.undertow)return runUndertow();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
   if(phase==='enemy'){twinNow=false;phase='player';assistStep();brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<assisted(FREEZE_CHANCE))eldritchFreeze();if(foe.mirror&&Math.random()<assisted(MIRROR_CHANCE))mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
@@ -547,16 +547,18 @@ function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',tr
 // (KNIFE_DMG each; a ward stops one).
 let knives=null;
 function runPortal(){Stat.act('foe','summon: eldritch knives');state='lackey';say('lackey',true);Sfx.fx('portal');buzz(40);
-  pop('<span style="color:#c89aff">'+foe.key+' opens a door to somewhere worse</span>','foe');
-  knives={t:0,a:Array.from({length:KNIVES},(_,i)=>({t:-READ-i*.16,hit:false,dx:(Math.random()-.5)*1.6}))}}
+  pop(foe.stones?'<span style="color:#e8a04a">A door to Hell opens</span><small>flaming stones</small>':'<span style="color:#c89aff">'+foe.key+' opens a door to somewhere worse</span>','foe');
+  knives={t:0,stone:!!foe.stones,a:Array.from({length:foe.stones?STONES:KNIVES},(_,i)=>({t:-READ-i*.16,hit:false,dx:(Math.random()-.5)*1.6}))}}
 function knivesTick(dt){const K=knives;K.t+=dt;let one=0;
-  for(const a of K.a){a.t+=dt;if(!a.hit&&a.t>=.42){a.hit=true;hurtMe(KNIFE_DMG,'Eldritch knife');if(!one++)Sfx.hit(false);buzz(20);
-    const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),['#cdb4ec','#9a72c4','#ffffff'],8,r.width*.04)}}
+  for(const a of K.a){a.t+=dt;if(!a.hit&&a.t>=.42){a.hit=true;hurtMe(K.stone?STONE_DMG:KNIFE_DMG,K.stone?'Flaming stone':'Eldritch knife');if(!one++)Sfx.hit(false);buzz(20);
+    const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),K.stone?['#e8d08a','#e07a60','#3d3445']:['#cdb4ec','#9a72c4','#ffffff'],8,r.width*.04)}}
   if(K.a.every(a=>a.hit)&&K.t>K.a.length*.16+1.3){knives=null;state='idle';afterTurn()}}
 function drawKnives(){const K=knives,px=N/2*cell,py=cell*2.3,u=Math.max(2,Math.round(cell/20)),open=Math.min(1,K.t/.5)*(K.a.every(a=>a.hit)?Math.max(0,1-(K.t-K.a.length*.16-.9)/.4):1);
-  if(open>0){const R=cell*1.7*open;for(let k=3;k>=0;k--){ctx.fillStyle=['#1e060a','#4a1018','#5e3a8a','#cdb4ec'][k];const rr=R*(1-k*.2);  // the portal: rings of oxblood and violet, a pale core
+  if(open>0){const R=cell*1.7*open;for(let k=3;k>=0;k--){ctx.fillStyle=(K.stone?['#1e060a','#6e1a22','#e07a60','#fff2c4']:['#1e060a','#4a1018','#5e3a8a','#cdb4ec'])[k];const rr=R*(1-k*.2);  // the portal: rings of oxblood and violet, a pale core
       for(let i=0;i<40;i++){const an=i/40*Math.PI*2+K.t*(k%2?2:-2);ctx.fillRect(Math.round(px+Math.cos(an)*rr-u),Math.round(py+Math.sin(an)*rr*.45-u),u*2,u*2)}}}
   for(const a of K.a){if(a.hit||a.t<0)continue;const k=a.t/.42,x=px+(a.dx*cell)*(1-k)+(-cell*1.2-px)*k*k,y=py+(N*cell*.55-py)*k;  // curving off the board's left edge, to your HP bar
+    if(K.stone){ctx.fillStyle='#e07a60';ctx.fillRect(Math.round(x-u),Math.round(y-u*6),u*4,u*3);ctx.fillStyle='#e8d08a';ctx.fillRect(Math.round(x),Math.round(y-u*4),u*2,u*2);  // a flame trail above
+      ctx.fillStyle='#1f1a24';ctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*5);ctx.fillStyle='#544a5c';ctx.fillRect(Math.round(x-u),Math.round(y-u),u*3,u*2);ctx.fillStyle='#c9a24a';ctx.fillRect(Math.round(x+u*2),Math.round(y+u),u*2,u*2);continue}
     ctx.fillStyle='#0a080c';ctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*4);ctx.fillStyle='#cdb4ec';ctx.fillRect(Math.round(x-u),Math.round(y-u),u*4,u*2);ctx.fillStyle='#5e3a8a';ctx.fillRect(Math.round(x+u*3),Math.round(y-u),u*2,u*2)}}
 // Aisling's eldritch freeze: "Be still." One gem kind (never diamonds) can't be picked up this turn; frosted violet on the board.
 let frozen=-1;
@@ -732,7 +734,7 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-let startPiece=0;const rageDue=()=>!foe.unbreak&&piece()>=(startPiece>=3?4:3);  // rage at one piece left; a foe who starts on his last piece (Miguel's cuera) rages when it breaks
+let startPiece=0;const rageDue=()=>foe.noArmour?foeHp>0&&foeHp<=foe.hp*ZAB_RAGE:!foe.unbreak&&piece()>=(startPiece>=3?4:3);  // Zabulon rages once, low on HP  // rage at one piece left; a foe who starts on his last piece (Miguel's cuera) rages when it breaks
 const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, I rise again from death.')+'</small>');return}
@@ -775,7 +777,8 @@ function runFamiliar(){Stat.act('foe','summon: Vesper');state='lackey';say('lack
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function startRage(){Stat.act('foe','rage');
-  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+foe.name+' tears up the board</small>','foe');buzz(150);shake();
+  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
+  if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe()}  // Zabulon (Jamil): all his HP backbuzz(150);shake();
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
   cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:-RAGE_READ};  // a pause to read the rage line first (Jamil)  // rageAll: Harrow clears the whole board first
 }
@@ -786,7 +789,7 @@ function rageTick(dt){
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.dying!==undefined){g.dying+=dt;busy=true;if(g.dying>=.15)grid[r][c]=null}}
   if(rq.i>=rq.list.length&&!busy&&rq.t>rq.list.length*.11+.45){
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(foe.rageMix?foe.rageMix[Math.floor(Math.random()*foe.rageMix.length)]:foe.rageCoins?COIN:foe.rageGem!==undefined?foe.rageGem:GREEN,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
-    rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
+    rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=foe.noArmour?0:Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
@@ -1032,6 +1035,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
   // relics (permanent) and one-fight edges won or lost in story scenes
   Stat.begin(opt&&opt.retry);
   if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.85));Stat.edge('Vitriol: armour 80%')}
+  if(foe.noArmour)armDur=[0,0,0,0];  // Zabulon (Jamil): no armour, every blow goes to HP
   if(Prog.on('coif'))ward=1;
   if(Prog.on('flask')){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap/3}renderGauges()}
   relicUses={};for(const id of Prog.p.equipped){const a=RELICS[id].act;if(a)relicUses[id]=a.uses||0}lanternCd=0;hint=null;renderRelics();
@@ -1218,7 +1222,7 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
 function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
     burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#c8283e'],h.kind==='perfect'?50:24,cell*8);fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1);rings.push({x:h.x,y:h.y,t:0});
-    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE);  // August: his unyielding plates (999) aren't a measure; his pauldrons are
+    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*(foe.take||1));  // August: his unyielding plates (999) aren't a measure; his pauldrons are
     foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
@@ -1329,7 +1333,7 @@ function fireSling(D){Stat.act('you','slingshot');
 function endSling(hit){
   const p=proj;proj=null;
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
-  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost);foeHp=Math.max(0,foeHp-d);power=Math.max(0,power-capOf()*SLING_SKIN_DRAIN);renderFoe();flash($('pwBar').parentNode,'bump');
+  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);power=Math.max(0,power-capOf()*SLING_SKIN_DRAIN);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a'});logIt('me','Slingshot on bare skin: '+d+' damage, power drained');
     pop('<span style="color:#7ff5e1">Bare skin.</span><small>−'+d+', and the power drains</small>');Stat.note('sling skin');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
   else if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later

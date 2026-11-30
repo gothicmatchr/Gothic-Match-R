@@ -29,7 +29,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - `money` gold · `satchel[3]` items (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
-- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, Isolde, [Gang|secret Lorcan], Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; gravity Undertow; docs/NOTES.md Story): 12 fights, both finales on 12 August.
+- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, Isolde, [Gang|secret Lorcan], Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; flaming-stone portal, full-heal rage; docs/NOTES.md Story): 12 fights, both finales on 12 August.
 
 ## Current milestone
 Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
@@ -62,7 +62,7 @@ store assets, privacy policy, closed test).
 
 ## Latest (30 Nov 2026, late)
 - **Zabulon** (hell's lieutenant, fight=15): real finale after August3 at Sunday mass. Lore + Undertow rules: docs/NOTES.md Story
-  ("Zabulon, the real finale"). Design done (angel in Hell: black wings, crossed low double halo, angry/furious, muscular, wavy medium hair, no armour or clothes (nothing shown), sickle; fight meant as an HP burndown/DPS check, rules not built yet); open: GPT sheet (prompt tools/art/zabulon_gpt_prompt.txt, ref art/raw/zabulon_sheet_ref.png), cathedral nave backdrop, balance (HP 1200, hit 4 untested), playtest.
+  ("Zabulon, the real finale"). Design done (angel in Hell: black wings, crossed low double halo, angry/furious, muscular, wavy medium hair, no armour or clothes (nothing shown), sickle; HP burndown: no armour, takes ×0.75, summon = portal of flaming stones, rage at 30% = full heal + fist smash); open: GPT sheet (prompt tools/art/zabulon_gpt_prompt.txt, ref art/raw/zabulon_sheet_ref.png), cathedral nave backdrop, balance (HP 1200, hit 4 untested), playtest.
 - **Script**: every voice and dialogue rule is in `docs/VOICES.md` (read it before writing any line). Three passes done (trim,
   Jamil's dispositions, elegant/subtle tone). No blood words at all (not even "bloody"); nobody genders Raphon; on-board text
   is Raphon's first-person thoughts ("Blocked.", "my ward"); multi-strike banners "Twice." / "Thrice." / "Four times.".

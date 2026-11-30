@@ -615,11 +615,11 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   calls Zabulon. **August's encounters were delays**: he never meant to win, only to make Raphon late; the glass had to weep
   to the last night, and by the time Raphon breaks it, it is empty. **Rise again in August3 was August sparing Raphon** (each
   rise bought an hour); it does not carry over to Zabulon (the normal once-per-journey Undying still applies). Aisling
-  watches from the third pew. **Undertow** (his summon, `runUndertow`, `grav`, `packLine`, `tideStep` in game.js): the sea
-  stands up on one side (alternating left/right), washes away that edge column, and gems fall toward it for `TIDE_MOVES` (3)
-  of your moves (refills slide in from the far side; tide strip + pips on that edge). The slide and its cascades are
-  Zabulon's move (they count for him). Below half HP the pull swaps sides after each of your moves. Specials stay put;
-  slingshots sink to the wall. Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
+  watches from the third pew. **Fight (Jamil, 30 Nov 2026)**: an HP burndown / DPS check. No armour (`noArmour`: armDur all 0, every blow goes to HP)
+  but he takes blows slower (`take` 0.75 on match, slingshot and Crush damage). **Summon**: a door to Hell opens (Aisling's
+  portal, `stones`) and `STONES` flaming stones hit your HP bar for `STONE_DMG` each. **Rage** once, at `ZAB_RAGE` (30%) HP:
+  he gets all his HP back and smashes 30% of the board with his off-hand fist (refill any gem, no Plus healing). The
+  Undertow code (`runUndertow`, `grav`) stays but nobody uses it now. Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
   black wings, two gold halo rings crossed low on the brow like a crown (`zab` in art.js); GPT prompt tools/art/zabulon_gpt_prompt.txt; backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
 
 ## Choices, relics and the Journal (`js/progress.js`)
