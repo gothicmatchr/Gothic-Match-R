@@ -60,7 +60,7 @@ const Sfx=(()=>{
   const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,caw:.55,bark:.6,vial:.6,poison:.6,drain:.6,boom:.55}; // name: volume
   // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to a fifth
   const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
-  // ?sfx=gpt: GPT's synthesised suite (audio/sfx_gpt, tools/music/gpt_sfx_prompt.txt) replaces the recorded set, and the
+  // ?sfx=gpt: the Remix set (audio/sfx_gpt, tools/music/breakcore_sfx.py: breakcore kit, low bell, choir) replaces the recorded set, and the
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
   let GPT=/[?&]sfx=gpt/.test(location.search);try{if(!GPT)GPT=localStorage.getItem('gothicmatchr-sfxset')==='remix'}catch(e){}
   const BASE=Object.assign({},FILES),TAKES={match:2,clunk:2,hit:2,gold:2,footstep:2};
