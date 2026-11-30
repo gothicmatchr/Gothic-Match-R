@@ -49,6 +49,10 @@ img/bodies/Vane_scene.png, img/bg/vane.png), title key art with painted letterin
 (import_raphon.py, img/envoy.png). Story: the Envoy is **Raphon**, August's full name **Augustine**, both only in the finale
 (STORY.declare); angels have no gender (pronoun rules in docs/NOTES.md Story). Killing blow reworked (killBlow/drawKO in game.js:
 music hush, dark stage, gold stroke, synth bell, board ripple, slack arm + stagger, feathers).
+30 Nov 2026 (see AGENTS.md log + docs/RESEARCH_FINDINGS.md): resume journeys, defeat "how close", secret assist (`?noassist`),
+shorter enemy turns, Story mode (Options > Mode, blows ×0.75), one slingshot at a time (extra L/T buffs it, teal pips), Cross cleave
+(cleave slid onto cleave also clears its row, gold side arrows), special-forming lean-in, Square gem lightened (colour-blind check),
+helmet covers the face for slingshot skin hits. Waiting on Jamil: Morwen balance, Original vs Remix sound default, where curse.ogg plays.
 Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road).
 Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rest guards and THREAT hold
 the blade upright by the shoulder so it stays on stage (stage shows comp x 18..198, y <189). Harrow's head grown 1.3x. To playtest: Varro + Andressa, Lorcan's
