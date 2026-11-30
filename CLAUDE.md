@@ -106,5 +106,16 @@ store assets, privacy policy, closed test).
   is Raphon's first-person thoughts ("Blocked.", "my ward"); multi-strike banners "Twice." / "Thrice." / "Four times.".
 - Waiting on Jamil: Dask's and Morwen's long exposition runs (split into a second reply?), playtest of the new lines.
 
+## Latest (1 Dec 2026)
+- **Damage tally** (`?tally=0` off): per-match numbers (gold flesh, grey armour), running total in the ×N plate, flies to the
+  stage bottom as -N; best move recorded once in the win overlay (Prog.record, `p.bestMove`).
+- **Remix sounds** rebuilt (tools/music/breakcore_sfx.py → audio/sfx_gpt): breakcore kit + low D bell + synth choir, <7 kHz.
+  Original (Kenney foley) is still the default; Jamil dislikes both old sets. Waiting: should Remix be the default.
+- **Music**: every theme loops (`a.loop`); suite fight themes 128 bars (`ext` in make_suite.py: dev section + return);
+  new themes Miguel 13, Zabulon 14, Grey Men 15 (moment themes now 16-19). Varro's theme (65 s, make_breakcore2.py) still short.
+  make_suite needs `apt-get install fluidsynth fluid-soundfont-gm` + `pip install mido scipy`.
+- **Isolde face**: Gemini sheet imported with tools/art/import_face_painted.py (import_face.py mis-masks painted skin).
+- Options panel fits the stage and scrolls (Battle log row was cut off).
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
