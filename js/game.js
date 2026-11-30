@@ -1219,6 +1219,8 @@ function skinHit(x,y){if(piece()>=4)return null;const f=$('foe');for(const p of[
 // only skin counts (Jamil: Jack's bandage wraps and cloaks said "bare skin"): the body pixel's nearest palette colour is in the skin ramp
 const skinMemo={};
 function isSkin(el,x,y){const r=el.getBoundingClientRect(),W=el.width,px=Math.floor((x-r.left)/r.width*W),py=Math.floor((y-r.top)/r.height*el.height),i=(py*W+px)*4,a=el._a,k=a[i]<<16|a[i+1]<<8|a[i+2];
+  // Jack's imported wraps were snapped to warm skin colours; only his face is exposed on the base layer.
+  if(foe&&foe.key==='Jack'&&py>=Math.ceil((FACES.Jack.o[1]+56)*PS))return false;
   if(k in skinMemo)return skinMemo[k];let best=1e9,fam='';
   for(const f in RAMPS)for(const h of RAMPS[f]){const v=parseInt(h.slice(1),16),d=((v>>16)-a[i])**2+(((v>>8)&255)-a[i+1])**2+((v&255)-a[i+2])**2;if(d<best){best=d;fam=f}}
   return skinMemo[k]=fam==='skin'}
@@ -1355,11 +1357,17 @@ function aimTick(dt){const a=aim;if(!a)return;
 function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),u=cell/30,W=cell*6,H=cell*.62,x0=br.left+(size-W)/2,y0=br.top+(a.r-1.15)*cell,S=(x,y,w,h,c)=>{fctx.fillStyle=c;fctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
   S(x0-3*u,y0-3*u,W+6*u,H+6*u,'#0a080c');S(x0-2*u,y0-2*u,W+4*u,H+4*u,'#a07a32');S(x0-u,y0-u,W+2*u,H+2*u,'#0a080c');S(x0,y0,W,H,'#1f1a24');
   const bx=x0+4*u,bw=W-8*u,by=y0+H*.3,bh=H*.4,zw=bw*CRUSH_ZONE,nw=bw*CRUSH_NEAR,zx=bx+bw*a.z-zw/2;
-  S(bx,by,bw,bh,'#141018');S(zx-nw,by,nw,bh,'#6b4e1e');S(zx+zw,by,nw,bh,'#6b4e1e');S(zx,by,zw,bh,'#c9a24a');S(zx,by,zw,u,'#fff2c4');
+  S(bx-u,by-u,bw+2*u,bh+2*u,'#0a080c');S(bx,by,bw,bh,'#141018');
+  S(zx-nw,by,nw,bh,'#3a2a10');S(zx+zw,by,nw,bh,'#3a2a10');S(zx,by,zw,bh,'#a07a32');
+  S(zx+u,by+u,Math.max(u,zw-2*u),Math.max(u,bh-2*u),'#c9a24a');S(zx+u,by+u,Math.max(u,zw-2*u),u,'#fff2c4');
+  for(let i=1;i<8;i++){const tx=bx+bw*i/8;S(tx-u/2,by+2*u,u,Math.max(u,bh-4*u),'#3d3445')}
   const done=a.stop>=0,mx=bx+bw*(done?a.stop:a.x),k=done?aimKind(a):'';
-  if(done&&Math.floor(a.t*12)%2===0){S(zx,by,zw,bh,k==='perfect'?'#fff2c4':'#c9a24a')}
-  // marker: an iron pin with a hammer-head cap
-  S(mx-u,y0-u,2*u,H+2*u,'#0a080c');S(mx-u*.5,y0,u,H,done&&k==='perfect'?'#fff2c4':'#c4cad2');S(mx-4*u,y0-3*u,8*u,3*u,'#0a080c');S(mx-3*u,y0-2.5*u,6*u,2*u,'#9aa2ae');S(mx-3*u,y0-2.5*u,6*u,u*.7,'#eceef2')}
+  if(done&&Math.floor(a.t*12)%2===0){S(zx,by,zw,bh,k==='perfect'?'#fff2c4':k==='weak'?'#e8d08a':'#c9a24a')}
+  // marker: a bright iron needle with a distinct pointer and hammer-head cap
+  const pin=Math.round(mx/u)*u,metal=done?(k==='perfect'?'#fff2c4':k==='weak'?'#e8d08a':'#c24a44'):'#eceef2';
+  S(pin-u,y0-4*u,2*u,H+5*u,'#0a080c');S(pin-u*.5,y0-3*u,u,H+3*u,metal);
+  S(pin-3*u,y0-5*u,6*u,3*u,'#0a080c');S(pin-2*u,y0-4*u,4*u,2*u,'#9aa2ae');S(pin-u,y0-4*u,2*u,u,'#eceef2');
+  S(pin-2*u,y0+H+u,4*u,u,'#0a080c')}
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
 function strikeFx(d,p,now){if(!now)qDmg+=d||0;if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;killBlow()}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
@@ -1544,13 +1552,18 @@ function draw(){
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
     if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
-  if(charge){const R1=VR*cell,m=.8*R1+6;
+  if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
-    const inZone=state==='charging'&&charge.f>=charge.T-PB();
-    ctx.save();ctx.beginPath();ctx.arc(cx,cy,charge.T*R1,0,Math.PI*2);ctx.arc(cx,cy,(charge.T-PB())*R1,0,Math.PI*2,true);
-    ctx.fillStyle=inZone?'rgba(120,255,160,.7)':'rgba(95,220,122,.38)';ctx.fill();
-    ctx.setLineDash([6,5]);ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(cx,cy,charge.T*R1,0,Math.PI*2);ctx.stroke();ctx.restore();
-    if(state==='charging'){ctx.save();const rr=Math.max(4,charge.f*R1),rp=()=>{ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2)};if(!lowFx){ctx.globalAlpha=inZone?.35:.25;ctx.strokeStyle=inZone?'#b8ffd0':'#ffd166';ctx.lineWidth=inZone?16:12;rp();ctx.stroke();ctx.globalAlpha=1}ctx.lineWidth=5;ctx.strokeStyle=inZone?'#ffffff':'#ffd166';rp();ctx.stroke();ctx.restore()}}
+    const inZone=state==='charging'&&charge.f>=charge.T-PB(),outer=charge.T*R1,inner=Math.max(0,(charge.T-PB())*R1),mid=(outer+inner)/2;
+    ctx.save();ctx.lineCap='butt';
+    // fixed compass ring and eight marks keep the expanding target legible against busy gems
+    ctx.globalAlpha=.7;ctx.strokeStyle='#3a2a10';ctx.lineWidth=3*u;ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=1;ctx.strokeStyle=inZone?'#8cc0aa':'#e8d08a';ctx.lineWidth=Math.max(3*u,outer-inner);ctx.setLineDash([4*u,2*u]);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#6b4e1e';ctx.lineWidth=2*u;for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=R1*.94;ctx.beginPath();ctx.moveTo(Math.round((cx+Math.cos(a)*rr)/u)*u,Math.round((cy+Math.sin(a)*rr)/u)*u);ctx.lineTo(Math.round((cx+Math.cos(a)*(rr+4*u))/u)*u,Math.round((cy+Math.sin(a)*(rr+4*u))/u)*u);ctx.stroke()}
+    if(state==='charging'){const rr=Math.max(4,charge.f*R1),rp=()=>{ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2)};
+      if(!lowFx){ctx.globalAlpha=inZone?.24:.16;ctx.strokeStyle=inZone?'#8cc0aa':'#e8d08a';ctx.lineWidth=8*u;rp();ctx.stroke()}
+      ctx.globalAlpha=1;ctx.lineWidth=3*u;ctx.strokeStyle=inZone?'#f4ecdc':'#fff2c4';rp();ctx.stroke()}
+    ctx.restore()}
   for(const f of forges){const cx=(f.x+.5)*cell,cy=(f.y+.5)*cell,col=f.sl?['#bffff4','#3fd6c0']:['#fff3c4','#ffd166'];ctx.save();
     if(f.t<.32){const k=f.t/.32,e=k*k;for(const p of f.src){const px=((p.x+.5)+(f.x-p.x)*e)*cell,py=((p.y+.5)+(f.y-p.y)*e)*cell;
         if(!lowFx){ctx.globalAlpha=.6;ctx.drawImage(halo(col[1]),px-cell*.4,py-cell*.4,cell*.8,cell*.8)}ctx.globalAlpha=1;ctx.fillStyle=col[1];ctx.beginPath();ctx.arc(px,py,cell*(.22-.1*k),0,7);ctx.fill();
