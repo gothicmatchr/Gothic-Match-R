@@ -1063,7 +1063,7 @@ function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
   if(!hit.size){hideMult();combo=0;noGauge=false;firstStep=false;state='idle';
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
-      strikeBanner('Multi-strike x'+hits+'',1.2);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'.</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+' from me, each harder</small>','me');shake();buzz([30,40,60]);
+      strikeBanner('Multi-strike x'+hits+'',1.2);pop('<span style="color:#ff9ad5">Multi-strike x'+hits+'.</span><small>'+(hits-1)+' more strike'+(hits>2?'s':'')+', each harder</small>','me');shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
@@ -1179,13 +1179,13 @@ function drawTide(){const u=Math.max(2,Math.round(cell/16)),t=performance.now()/
 // Star bucket power: tap a gem, then up to 5 random gems of that kind shatter at 1.25x value (free action).
 let selMode=STAR;  // which chalice power is choosing a gem: STAR (Goblet) or 4 (Square: Granite)
 function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.textContent=selMode===4?'Choose a block':'Choose a gem';ch.classList.add('on');Sfx.fx('star')||Sfx.forge();
-  pop(selMode===4?'<span style="color:#c8c0d8">Granite.</span><small>Tap a gem: the block around it becomes that kind</small>':'<span style="color:#ff9ad5">'+GEMS[STAR].n+' power.</span>')}
+  pop(selMode===4?'<span style="color:#c8c0d8">Grow.</span><small>Tap a gem: the block around it becomes that kind</small>':'<span style="color:#ff9ad5">'+GEMS[STAR].n+' power.</span>')}
 // Square power, Granite (Jamil): the 3x3 block around the tapped gem is re-cut into that gem's kind and crashes into one big
 // match (free action; specials in the block stay as they are)
-function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Granite ('+GEMS[k].n+')');$('choose').classList.remove('on');
+function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Grow ('+GEMS[k].n+')');$('choose').classList.remove('on');
   const cells=new Set();for(let r=Math.max(0,r0-1);r<=Math.min(N-1,r0+1);r++)for(let c=Math.max(0,c0-1);c<=Math.min(N-1,c0+1);c++){const g=grid[r][c];if(!g||g.t>=SP)continue;
     g.t=k;g.sq=.22;cells.add(r*N+c);pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
-  bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'Granite.',x:c0+.5,y:r0-.4,life:1.4,title:true,col:'#d8d0e8'});
+  bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'Grow.',x:c0+.5,y:r0-.4,life:1.4,title:true,col:'#d8d0e8'});
   clearLog();phase='player';firstStep=false;boardDirty=true;finishBlast(cells,0,c0+.5,r0+.5,true,false,true,1,true)}
 // Goblet power (Jamil): no choosing now; GOBLET_N random diamonds shatter (it won't fire with fewer on the board) at 1.25x (Varro's pistols, a keepsake, add 3 more)
 function gobletBlast(){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)ds.push([r,c])}

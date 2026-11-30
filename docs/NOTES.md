@@ -242,7 +242,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Emptying a bucket does **not** damage the enemy (removed: it stripped armour too fast and unclearly).
   Slingshot hits still fire the piece's weak bucket ×1.5 as armour damage (`fire()`).
   Shield: also a Ward that blocks the next enemy attack. Coin: also +15 gold.
-  Square: **Granite** (Jamil; first called Masonry; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
+  Square: **Grow** (Jamil; first called Masonry, then Granite; replaced the Piercing shot, which needed a rare slingshot): tap a gem and the 3×3 block
   around it turns into that kind and resolves as one big match (not diamonds: the tap clunks); free action; tap the chalice again to cancel.
   Star/Goblet: **Goblet power** (Jamil: no choosing): up to `GOBLET_N` (3) random diamonds shatter one by one in random order (`GOBLET_GAP`) at 1.25× value (`gobletBlast`; Varro's pistols, a keepsake, add 3);
   free action.
