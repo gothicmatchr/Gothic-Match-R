@@ -51,3 +51,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 
 ## Log while Claude was away
 - 2026-11-30: Added `OUT=balance.csv` export to `tools/tests/balance.js`, including battle stats, bot profile and reproducible seeds; fixed Windows file URL handling for the simulator.
+- 2026-11-30: Restored the summon/power meter fill and full/warn state updates in `renderFoe()`.
