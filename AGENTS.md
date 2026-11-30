@@ -54,3 +54,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30: Restored the summon/power meter fill and full/warn state updates in `renderFoe()`.
 - 2026-11-30: Jack's slingshot skin check now ignores his warm-coloured bandage wraps; refreshed the cleave charge ring and Crush timing slider without changing their timing rules.
 - 2026-11-30: Added visible keyboard focus outlines across game controls, using the current pink and gold themes.
+- 2026-11-30: Lowered Captain Oren's regular attack strength from 3 to 2.5 after the battle log showed 91 damage from ordinary moves; bombs and cold wind are unchanged.
