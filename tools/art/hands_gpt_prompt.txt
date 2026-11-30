@@ -1,0 +1,49 @@
+Attach: js/palette.js, art/raw/hands_ref.png (every fighter's current forearms and fists at the target pixel size) and
+img/spells.png (style and pixel size to match). Send this whole prompt. Ask for ONE image back: hands.png.
+Upload it to art/raw/hands.png.
+
+Paint one sprite sheet of EMPTY HANDS for a gothic pixel-art battle game (dark fantasy, Castlevania: Symphony of the
+Night mood, but original). The hands hold NOTHING: no weapons, no hafts, no objects. Weapons are added later by hand.
+Match the attached hands_ref.png in pixel size, outline weight and shading, and spells.png in colour use.
+
+FORMAT (important):
+- Square, 1024 x 1024 pixels. Pixel art at exactly 3x3 screen pixels per art pixel: every 3x3 block is one flat colour.
+  One pixel size throughout.
+- Background flat magenta #FF00FF (it is keyed out). Never use magenta or pink inside a hand.
+- A grid of 6 columns x 6 rows. Each cell is 144 x 144 pixels (48 x 48 art pixels), separated by 2-pixel dark purple
+  #800080 lines. Leftover space at the right and bottom stays magenta.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow, no
+  transparency. Shade with hard steps. A 1-art-pixel dark outline (obsidian) round every hand. Light from the top left.
+- No labels, no text, no blood, no rings or jewellery.
+
+POSE AND SIZE (important, same in every cell):
+- The forearm points straight UP, the hand hangs at the bottom, as in hands_ref.png. Each hand includes 6 art px of
+  wrist above it, cut off flat and straight across at the top (the sleeve covers that edge in the game).
+- Wrist top edge centred at art pixel (24, 8). The hand itself about 18 art px wide and 16 art px tall below the wrist.
+  Every hand in a row the same size and in the same place, so they swap cleanly.
+- Real anatomy: four fingers and one thumb, clear knuckle row, fingers in proportion, no extra or fused fingers.
+  Few, clean pixels: readable at this tiny size beats detail.
+
+COLUMNS (the same six hands in every row 1-4, left to right):
+  1 GRIP, narrow: a fist seen from the front, knuckles toward the viewer, thumb wrapped across the front over the
+    index and middle fingers, fingers curled round an EMPTY vertical tube. Where a haft would come out at the bottom
+    (between the curled little finger and the heel of the palm) leave a hole of flat magenta 3 art px wide, open
+    downward, and a matching 3 px magenta notch at the top of the curl just under the thumb. Nothing inside the hole.
+  2 GRIP, medium: column 1 with the hole and notch 5 art px wide.
+  3 GRIP, wide: column 1 with the hole and notch 7 art px wide (a heavy hammer haft).
+  4 CLOSED FIST, empty, no hole: a tight fist, knuckles toward the viewer, thumb across the front.
+  5 RELAXED HAND hanging down, side view (thumb side toward the viewer), fingers loosely curled.
+  6 OPEN HAND, palm toward the viewer, fingers down and slightly spread (a hand reaching out to catch or cast).
+
+ROWS (materials):
+  1 BARE SKIN: the "skin" ramp only (it is recoloured per fighter later). Knuckles and finger joints by light/shade only.
+  2 LEATHER GLOVE: dark brown "leather" ramp, a stitched cuff at the wrist, seams along the fingers.
+  3 CLOTH WRAPS: bare fingers (skin) with bone-coloured bandage strips wound across the palm, back of the hand and wrist,
+    like the wrapped fists in hands_ref.png.
+  4 PLATE GAUNTLET: "silver" ramp, a flared cuff at the wrist, overlapping plates on the back of the hand, segmented
+    fingers, small gold rivets. A little bulkier than the bare hand but in the same place.
+  5 BARE SKIN, three-quarter view (the hand turned 45 degrees toward the right): columns 1-4 only, same rules; cells 5-6
+    stay empty magenta.
+  6 PLATE GAUNTLET, three-quarter view: as row 5. Cells 5-6 stay empty magenta.
+
+Return the one PNG image only (no scripts, no resizing of existing art).
