@@ -60,6 +60,26 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
+## Session handoff (30 Nov 2026, evening) — start here
+- **Prime directive (Jamil):** AI art is fine, but craft must show everywhere so the game never reads as "AI slop". Hands are
+  the biggest tell; GPT/Gemini cannot draw hands gripping weapons, so never ask for that.
+- **Next task:** the hands plan. Jamil has GPT Pro + Gemini Pro "for Claude to command" (GPT = strict new sheets; Gemini =
+  edits of existing characters). Plan agreed in principle: GPT paints EMPTY hands only (closed fist with a hollow grip
+  channel + open hand, side/3-4 views, palette, 3 px/art px, magenta, grid); Claude cleans the knuckles by hand, cuts the
+  channel, passes code-drawn weapons through it (like `tools/art/lorcan_warpick.py`), recolours per foe (skin / glove /
+  gauntlet / wrap). Optional wrist joint in the rig (pose.js + pixel.js) once hands are separate pieces. Next step: write
+  the GPT hand-sheet prompt; first render on Lorcan for Jamil to judge.
+- **Play links:** always `https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2&notitle&from=9`
+  (`from=N` = fresh journey from FOES[N-1]'s route stop, carries on, skips Vane; he is testing Lorcan = 9). `fight=N` repeats one foe.
+- Done this session: GPT spell atlas (img/spells.png, import_spells.py: portals, knives, stones, eldritch blast, tear, ward,
+  frost, chains, arrows, vial, fist smash, undertow, slingshot stone at 2x); GPT strikes (img/strikes.png,
+  import_strikes.py: painted hammer swing + shockwave, spectral greatsword down the cleaved column, cut flashes); cleaved gems
+  split and fall with varied physics; buckets = the gem filling (no chalice), bottom row 44 px; bigger gems + hard shadow,
+  Diamond rim (`?gems=old`); ward badge = GPT shield; Square power renamed **Grow**; multi-strike text = only the per-strike
+  banner (Twice./Thrice./Four times.); on-board text in Raphon's first person; foe hit flash a faint tint; forehead line
+  on bare heads stripped (stripBrow in pixel.js); Lorcan's war pick (claw-hammer head).
+- Waiting on Jamil: playtest of all the above on his phone; whether the slingshot stone at 2x and the 0.8x hit chips read well.
+
 ## Latest (30 Nov 2026, late)
 - **Zabulon** (hell's lieutenant, fight=15): real finale after August3 at Sunday mass (lore: docs/NOTES.md Story, "Zabulon, the real finale").
   Look: angel in Hell, black wings, two gold halo rings crossed low like a crown, always angry/furious, muscular, wavy jaw-length hair,
