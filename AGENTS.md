@@ -57,3 +57,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30: Lowered Captain Oren's regular attack strength from 3 to 2.5 after the battle log showed 91 damage from ordinary moves; bombs and cold wind are unchanged.
 - 2026-11-30: Redrew Oren's bomb as a pixel iron keg and cold wind as layered sea gusts; damage and timing remain unchanged.
 - 2026-11-30: Applied the chosen Reliquary Seal treatment to the Cleave timing ring; its target zone stays light blue and success gets a separate pale glint.
+- 2026-11-30: Kept the Reliquary Seal decoration within the original Cleave ring footprint after Jamil's feedback.
