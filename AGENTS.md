@@ -50,4 +50,4 @@ Read `CLAUDE.md` first: it holds the working rules, file map, game state and URL
 Add a dated line to "Log while Claude was away" below for each change, so Claude can catch up in one read.
 
 ## Log while Claude was away
-- (none yet)
+- 2026-11-30: Added `OUT=balance.csv` export to `tools/tests/balance.js`, including battle stats, bot profile and reproducible seeds; fixed Windows file URL handling for the simulator.
