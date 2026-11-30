@@ -86,15 +86,23 @@ function rotated(c,deg,px,py,m){const u=up4(c),key=deg+'|'+px.toFixed(1)+'|'+py.
     const ux=Math.floor((sx-b.x0)*4),uy=Math.floor((sy-b.y0)*4);if(ux<0||uy<0||ux>=u.w||uy>=u.h)continue;dst[Y*w+X]=u.px[uy*u.w+ux]}
   ox.putImageData(id,0,0);return c._rot[key]={c:o,x:x0,y:y0}}
 /* ---------- the enemy compositor ---------- */
+// eldritch blades (Isolde, August2): a pixel halo round the violet blade, built once per forearm canvas (no live blur or filters):
+// a solid violet ring and a dithered outer ring; pts are the blade's pixels, where the motes start
+function eldGlow(c){if(c._glow!==undefined&&c._glowv===c._up)return c._glow;c._glowv=c._up;const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,V=RAMPS.violet,vs=new Set(V.slice(2).map(h=>parseInt(h.slice(1),16)));
+  const bl=new Uint8Array(W*H),pts=[];for(let i=0;i<W*H;i++)if(d[i*4+3]&&vs.has(d[i*4]<<16|d[i*4+1]<<8|d[i*4+2])){bl[i]=1;pts.push([i%W,(i/W)|0])}
+  if(pts.length<6)return c._glow=null;const o=document.createElement('canvas');o.width=W;o.height=H;const ox=o.getContext('2d');
+  for(const[X,Y]of pts)for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const r=Math.abs(dx)+Math.abs(dy);if(r===0||r>4)continue;const x2=X+dx,y2=Y+dy;if(x2<0||y2<0||x2>=W||y2>=H||bl[y2*W+x2])continue;
+    if(r>=3&&(x2+y2)%2)continue;ox.fillStyle=r>=3?V[3]:V[4];ox.fillRect(x2,y2,1,1)}
+  o._rot={};return c._glow={c:o,pts}}
 const RIGW=Math.round(240*PS),RIGH=Math.round(330*PS),OX=Math.round(20*PS),OY=Math.round(40*PS),J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]};
 const rp=([x,y])=>[(x+20)*PS,(y+40)*PS];
-const Comp={J:J0,on:false,acc:1,sig:'',flash:0,falls:{},tmp:null};
+const Comp={J:J0,on:false,acc:1,sig:'',flash:0,falls:{},tmp:null,motes:[]};
 Comp.attach=function(baseC,armC,rig){const fig=baseC.parentNode;this.fig=fig;this.base=baseC;this.arm=armC;
   this.face={fn:fig.querySelector('.fn'),ff:fig.querySelector('.ff'),fa:fig.querySelector('.fa')};
   this.lU=rig.lU.querySelector(':scope>canvas');this.lF=rig.lU.querySelector('.lF>canvas');this.rU=rig.rU.querySelector(':scope>canvas');this.rF=rig.rU.querySelector('.rF>canvas');
   const c=document.createElement('canvas');c.className='comp';c.width=RIGW;c.height=RIGH;fig.appendChild(c);this.c=c;this.x=c.getContext('2d');
   this.tmp=document.createElement('canvas');this.tmp.width=RIGW;this.tmp.height=RIGH;
-  this.falls={};this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
+  this.falls={};this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
 function outline(c,col){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d'),s=c.getContext('2d').getImageData(0,0,c.width,c.height).data,id=x.createImageData(c.width,c.height),d=id.data,W=c.width;
   const v=parseInt(col.slice(1),16);for(let i=0;i<W*c.height;i++){if(s[i*4+3])continue;const X=i%W;
     if((X>0&&s[(i-1)*4+3])||(X<W-1&&s[(i+1)*4+3])||(i>=W&&s[(i-W)*4+3])||(s[(i+W)*4+3])){d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255}}
@@ -107,7 +115,8 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cur=Pose.cur;
   const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
-  const anim=falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
+  const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
+  const anim=eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
@@ -128,9 +137,15 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
     const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y);
     // the forearm is drawn in its own rest frame, rotated about its elbow, then moved to where the elbow now sits
-    if(noF)return;const b=rotated(F,qF,e[0],e[1],handFlip(qF));x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
+    if(noF)return;const fl=handFlip(qF),b=rotated(F,qF,e[0],e[1],fl),gl=eld&&eldGlow(F);
+    if(gl){const g=rotated(gl.c,qF,e[0],e[1],fl);x.globalAlpha=.55+.25*Math.sin(now/1000*Math.PI*2/1.6);x.drawImage(g.c,Math.round(g.x+ex-e[0]),Math.round(g.y+ey-e[1]));x.globalAlpha=1;  // the eldritch halo, behind the arm, pulsing slowly
+      if(Math.random()<.12&&this.motes.length<(lowFx?3:7)){const[px,py]=gl.pts[Math.floor(Math.random()*gl.pts.length)],u=(fl?-1:1)*(px-e[0]),v=py-e[1],r=qF*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);
+        this.motes.push({x:e[0]+u*cs-v*sn+ex-e[0],y:e[1]+u*sn+v*cs+ey-e[1],t:0,life:1.4+Math.random(),g:Math.random()<.35})}}  // violet and green motes drift up off the blade
+    x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
+  const eld=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2);
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid);
   piece(0);
+  if(this.motes.length){const V=RAMPS.violet,G=RAMPS.verdigris;for(const m of this.motes){const k=m.t/m.life;x.globalAlpha=k<.2?k/.2:1-(k-.2)/.8;x.fillStyle=m.g?G[4]:V[5];x.fillRect(Math.round(m.x),Math.round(m.y-m.t*9),1,1)}x.globalAlpha=1}
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
     for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
       const g=x.createLinearGradient(0,L.y<.5?0:RIGH,0,L.y<.5?RIGH:0);g.addColorStop(0,`rgba(${c},${a.toFixed(3)})`);g.addColorStop(.55,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,RIGW,RIGH)}

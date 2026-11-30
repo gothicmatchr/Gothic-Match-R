@@ -219,6 +219,10 @@ function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.
   const st=Pose.style||'chop',ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // the tears follow the blow: diagonal chop, flat slash, short steep thrust
   for(let i=0;i<n;i++)slashes.push({x:br.left+br.width*(.2+.6*Math.random()),y:br.top+br.height*(.15+.5*Math.random()),a:ang+Math.random()*.4-(st==='chop'?0:.2),len:br.width*(big?.7:.45)*ln,t:-i*.06,w:big?9:6});
 }
+// the eldritch edge (Isolde, August2): its tear is violet with green-lit edges; a ward breaks it into a harmless violet fizzle
+function eldTear(){const br=cv.getBoundingClientRect();for(let i=0;i<2;i++)slashes.push({x:br.left+br.width*(.25+.5*Math.random()),y:br.top+br.height*(.2+.45*Math.random()),a:-.9+Math.random()*.5,len:br.width*.5,t:-.45-i*.08,w:6,v:1})}
+function eldFizzle(){const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#9a72c4','#cdb4ec','#8cc0aa'],lowFx?8:16,cell*2.5);
+  pop('<span style="color:#c89aff">Eldritch edge fizzles</span><small>Your ward broke it</small>','foe');Stat.note('ward broke the eldritch edge')}
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+label+' stopped by your ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);
@@ -237,7 +241,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of your gold!</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe')}
     if(foe.powerAll)power+=(hits+greens+coins)*mult;
-    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if(foe.eblade&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'})}if(!foe.powerAll)power+=reds}
+    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if((foe.eblade||foe.eblade2)&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'});eldTear()}else if((foe.eblade||foe.eblade2)&&w0)eldFizzle();if(!foe.powerAll)power+=reds}
     renderFoe();return}
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
     let g2=0,r2=0,c2=0;for(const g of gs){if(g.t===GREEN||(foe.rageGem!==undefined&&g.t===foe.rageGem))g2++;else if(g.t===RED)r2++;else if(g.t===COIN)c2++}
@@ -1286,8 +1290,8 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     for(let q=0;q<=M;q++){const u=q/M;if(u>k)break;const hw=sl.w*.85*Math.pow(Math.sin(Math.PI*u),.6)*(.55+.9*tr.e[q]),px=sx+ux*L*u,py=sy+uy*L*u,saw=q%2?.45:1;
       top.push([px+nx*hw*saw,py+ny*hw*saw]);bot.push([px-nx*hw*(1.45-saw),py-ny*hw*(1.45-saw)])}
     if(top.length<2)continue;fctx.save();fctx.globalAlpha=fade;fctx.beginPath();fctx.moveTo(top[0][0],top[0][1]);for(const p of top)fctx.lineTo(p[0],p[1]);for(let i=bot.length-1;i>=0;i--)fctx.lineTo(bot[i][0],bot[i][1]);fctx.closePath();
-    fctx.fillStyle='#14050a';fctx.fill();fctx.lineJoin='miter';fctx.strokeStyle='#c8283e';fctx.lineWidth=1.6;fctx.stroke();
-    if(sl.t<.2){fctx.globalAlpha=fade*(1-sl.t/.2);fctx.strokeStyle='#ffd0d0';fctx.lineWidth=1;fctx.beginPath();fctx.moveTo(sx,sy);const e=Math.min(k,1);fctx.lineTo(sx+ux*L*e,sy+uy*L*e);fctx.stroke()}
+    fctx.fillStyle=sl.v?'#140a20':'#14050a';fctx.fill();fctx.lineJoin='miter';fctx.strokeStyle=sl.v?'#9a72c4':'#c8283e';fctx.lineWidth=1.6;fctx.stroke();
+    if(sl.t<.2){fctx.globalAlpha=fade*(1-sl.t/.2);fctx.strokeStyle=sl.v?'#8cc0aa':'#ffd0d0';fctx.lineWidth=1;fctx.beginPath();fctx.moveTo(sx,sy);const e=Math.min(k,1);fctx.lineTo(sx+ux*L*e,sy+uy*L*e);fctx.stroke()}
     fctx.restore();
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#c8283e':'#3a0c14',life:.6+Math.random()*.3})}}}}

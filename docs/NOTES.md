@@ -725,3 +725,9 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
   `healFirst` (always goes for Plus gems), `henchmen` summon (`runHenchmen`: +`HENCH_HEAL`), `riposte` (`RIPOSTE_DMG` 4 each chalice you fire).
   Soundly beaten: Aisling's backstory (a fisherman's daughter, the relic given to her by a higher power) and the Main-Gauche
   keepsake (`gauche`: perfect cleaves cut 5% more). Code-drawn art for now (no Gemini sheet yet).
+- **Eldritch blades** (Jamil, late Nov 2026): Isolde (`eblade`) and August2 (`eblade2`, his off-hand sword, now with the effect
+  as intended) both add the Eldritch edge (a second hit unless your ward is up). Signposts: a pixel halo round the violet blade
+  (`eldGlow` in pixel.js: built once per forearm canvas, drawn behind the arm with a slow 1.6 s alpha pulse; no live blur or
+  filters, the safe stand-in for glow), violet/green motes drifting off it (max 7, 3 on lowFx), a violet tear with green edges
+  when the edge lands (`eldTear`), and a violet fizzle at your HP bar when your ward breaks it (`eldFizzle`). Isolde's imported
+  blade was recoloured violet with green runes to match.
