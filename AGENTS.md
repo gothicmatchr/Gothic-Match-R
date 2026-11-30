@@ -75,8 +75,5 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30 (Claude): Zabulon redesigned (angel in Hell, no armour, sickle) and his fight made an HP burndown: noArmour, take .75, stones summon via runPortal, rage at ZAB_RAGE heals to full + smashes 30% of the board.
 - 2026-11-30 (Claude): Zabulon casts the Undertow every 3rd of his turns (tideEvery, zabN), besides the stones summon.
 - 2026-11-30 (Claude): Zabulon's GPT sheet imported (pxFace); his fist mirrored in img/bodies/Zabulon_arms.png by tools/art/fix_zabulon_fist.py.
-<<<<<<< HEAD
 - 2026-11-30 (Claude): GPT's cathedral nave imported as Zabulon's backdrop (img/bg/cathedral.png, CATH_BG in backdropV2).
-=======
 - 2026-11-30: Added the palette-verified Gothic cathedral battle backdrop to art/raw/cathedral_gpt.png.
->>>>>>> 9ab5086b67495309395eea6686b362fca38cf474
