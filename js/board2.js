@@ -129,7 +129,10 @@ gemArt=function(t){if(cache[t])return cache[t];let c;
   if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);
   return cache[t]=c};
 gemCanvas=function(t,px){const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingEnabled=false;
-  const g=Math.round(px*(t===0?-.02:.05));x.drawImage(gemArt(t),g,g,px-2*g,px-2*g);return o};  // Diamonds drawn a touch larger (Jamil)
+  const old=/[?&]gems=old/.test(location.search),g=Math.round(px*(t===0?-.02:old?.05:.015)),w=px-2*g,a=gemArt(t);
+  if(!old&&px>=32){const u=Math.max(1,Math.round(w/GS)),sh=document.createElement('canvas');sh.width=sh.height=w;const k=sh.getContext('2d');k.imageSmoothingEnabled=false;  // a hard drop shadow one art pixel down-right (Jamil, Royal Match study): grounds the gem, no blur
+    k.drawImage(a,0,0,w,w);k.globalCompositeOperation='source-in';k.fillStyle='#0a080c';k.fillRect(0,0,w,w);x.globalAlpha=.6;x.drawImage(sh,g+u,g+u);x.globalAlpha=1}
+  x.drawImage(a,g,g,w,w);return o};  // Diamonds drawn a touch larger (Jamil); bigger gems, smaller margin (Jamil, 30 Nov 2026); ?gems=old = the old size
 /* ---------- board: one continuous surface, no slab under each gem ----------
    (Jamil: the black carved slabs were hard on the eye and boxed every gem in.) A muted dusk-violet stone with a gothic
    ogee trellis that ignores the cell grid, small quatrefoils where its lines cross, a dim gold thread in a few of them,
