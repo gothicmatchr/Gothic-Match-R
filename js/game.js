@@ -1681,7 +1681,7 @@ function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
       for(const row of grid)for(const g of row)if(g&&g.t===w&&!g.pop&&!shines.some(s=>s.g===g))shines.push({g,t:0})}
     T.step=2}
   else if(T.step===2&&armDur[0]<=0){toast('One piece gone. The rest fall in turn, then him.');learnt('armour');T.step=3;T.at=now}
-  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>3600&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;toast('Hold the cleave. Let go on the gold.')}}
+  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>3600&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;toast('Hold the cleave. Let go on the azure.')}}
 let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
