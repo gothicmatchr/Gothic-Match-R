@@ -150,7 +150,7 @@ function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — 
   const fd=$('feed-'+side);while(fd.children.length>=FEED_MAX)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';
   d.textContent=(/steal|snatch/i.test(txt)&&!/^[+-]/.test(nm[0])?'-':'')+nm[0].trim()+(!tail&&/gold/.test(txt)&&!/gold/.test(nm[0])?' gold':'');if(col)d.style.color=col;fd.prepend(d);
   setTimeout(()=>d.classList.add('gone'),FEED_LIFE*1000);setTimeout(()=>d.remove(),FEED_LIFE*1000+600)}
-const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Second strike|Third strike|Fourth strike|Brutal blow|Chain x\d)/,
+const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Twice\.|Thrice\.|Four times\.|Brutal blow|Chain x\d)/,
   NUM_RX=/(?<![x\d])[+-]?\d+%?(?:\s*(?:gold|HP|armour))?(?!.*\d)/;
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
@@ -305,7 +305,7 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=['','','Second','Third','Fourth'][r.n];pop('<span style="color:#fff3c4">'+ord+' strike!</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord+' strike!',1.6,true);shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=['','','Twice.','Thrice.','Four times.'][r.n];pop('<span style="color:#fff3c4">'+ord+'</span>',r.ph==='enemy'?'foe':'me');strikeBanner(ord,1.6,true);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
