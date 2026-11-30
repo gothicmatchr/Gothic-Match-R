@@ -182,9 +182,10 @@ function bump(x,y,f,rad){rad=rad||2.2;for(const row of grid)for(const g of row){
   const k=f*(1-d/rad),u=d>.01?dx/d:0,v=d>.01?dy/d:-1;g.jvx=(g.jvx||0)+u*k;g.jv=(g.jv||0)+v*k}boardDirty=true}
 
 /* ---------- combat ---------- */
+let fireBoost=1;  // a buffed slingshot's bolt (SLING_BUFF per merged L/T)
 function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   let p=piece();
-  if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m),d=Math.min(dmg,armDur[only]-1);
+  if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak! ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');buzz(25);renderFoe();return true}
   if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4);foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
@@ -193,7 +194,7 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
     buzz(25);renderFoe();return true}
   const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1;
-  let dmg=Math.round(G.dmg*m);const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);armHit(p,dmg,broke);
+  let dmg=Math.round(G.dmg*m*fireBoost);const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);armHit(p,dmg,broke);
   pop(G.atk+' '+dmg+(t===3?' (3 hits)':'')+'<small>'+(m>1?'Weak! ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken!':'')+'</small>');
   if(broke.length){say('armour',true);Sfx.fx('armour_drop')}else if(Math.random()<.4)say('hurt');
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
@@ -367,6 +368,10 @@ function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy
   ctx.globalAlpha=.6+.4*k;ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
   ctx.globalAlpha=.5*k;ctx.fillStyle='#ffd0b0';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
 // a cleave gem's wear: hairline cracks on its last turn before it cracks, frost while a counter has it frozen (whole art pixels)
+// Cross cleave mark: gold arrowheads on its left and right edges (it cleaves sideways too); no text (signposting rule)
+function crossMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0)+.5)*cell),p=Math.sin(performance.now()/260)*.5+.5;
+  ctx.fillStyle='#3a2410';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0)-u,Y-(i+1)*u-u,u*3,(i+1)*2*u+2*u);
+  ctx.fillStyle=p>.5?'#ffd166':'#f5a623';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0),Y-(i+1)*u,u,(i+1)*2*u)}
 function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
   if(g.iced>=myTurnN){ctx.fillStyle='rgba(154,114,196,.38)';ctx.fillRect(X+u*4,Y+u*4,cell-u*8,cell-u*8);ctx.fillStyle='#cdb4ec';
     for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
@@ -1055,7 +1060,9 @@ function step(){
     pop('<span style="color:#ffd166">Chain x'+combo+'!</span>');buzz(20)}
   if(combo>=2)showMult(combo,phase==='enemy');
   hit.forEach(k=>{const r=Math.floor(k/N),c=k%N,t=grid[r][c].t;if(t===SP)return;(byCol[t]=byCol[t]||{n:0,x:0,y:0}).n++;byCol[t].x+=c;byCol[t].y+=r});
-  const mk=new Map();if(phase!=='enemy')for(const a of big){if(a.some(k=>made.has(k)))continue;let k=a.find(k=>grid[Math.floor(k/N)][k%N]===lastMoved);if(k===undefined)k=a[0];made.add(k);mk.set(k,a.shape==='LT'?SL:SP)}
+  const mk=new Map();if(phase!=='enemy')for(const a of big){if(a.some(k=>made.has(k)))continue;let k=a.find(k=>grid[Math.floor(k/N)][k%N]===lastMoved);if(k===undefined)k=a[0];
+    if(a.shape==='LT'&&(slingOnBoard()||[...mk.values()].includes(SL))){slingBuff(k);continue}  // only one slingshot at a time (Jamil): buff it instead
+    made.add(k);mk.set(k,a.shape==='LT'?SL:SP)}
   for(const a of big){if(a.shape!=='LT')continue;const k=a.find(q=>made.has(q));let cx,cy;if(k!==undefined){cx=k%N+.5;cy=Math.floor(k/N)+.5}else{cx=a.reduce((v,q)=>v+q%N,0)/a.length+.5;cy=a.reduce((v,q)=>v+Math.floor(q/N),0)/a.length+.5}
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
@@ -1207,11 +1214,18 @@ function drawHammer(){const h=hammer;if(!h)return;const k=Math.min(1,h.t/.28),e=
   fctx.fillStyle='#8a909a';fctx.beginPath();fctx.moveTo(hx+cell*1.5,hy+cell*.2);fctx.lineTo(hx+cell*1.95,hy+cell*.45);fctx.lineTo(hx+cell*1.5,hy+cell*.7);fctx.fill();
   if(k<1){fctx.globalAlpha=fade*.25;fctx.fillStyle='#d8dde4';fctx.fillRect(hx,hy-cell*.3,cell*1.5,cell*.25)}
   fctx.restore()}
+// Cleave slid onto another cleave (Jamil): the dragged one is spent, the one it lands on becomes a Cross cleave that also clears its row.
+// The player trades a cleave (and its chain link) for reach. Free, like a cleave.
+function crossMerge(D,T){Stat.act('you','cross cleave');T.x2=1;T.sq=.3;freeMove=true;Sfx.forge();Sfx.fx('star');buzz([30,30,60]);
+  forges.push({x:t0(T).x,y:t0(T).y,t:0,sl:false,src:[{x:D.o,y:D.r}]});floats.push({s:'Cross cleave!',x:T.x+.5,y:T.y-.1,life:1.6,col:'#ffd166'});
+  finishBlast(new Set([D.r*N+D.o]),0,D.o+.5,D.r+.5,true,false,true)}
+const t0=g=>({x:g.x,y:g.y});
 function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':ok===false?'cleave (fizzle)':perfect?'cleave (perfect, link '+(chainN+1)+')':'cleave');
   clearLog();if(ok!==false){Sfx.gold(!!perfect,perfect?chainN:0);const b=cv.getBoundingClientRect();fxAnim('cleave',b.left+(c0+.5)*cell,b.top+(r0+.5)*cell)}  // each chain link rings higher
   if(!perfect)chainN=0;
   const cells=new Set([r0*N+c0]);
   for(let r=Math.max(0,r0-rad);r<=Math.min(N-1,r0+rad);r++){const t=grid[r][c0].t;if(r!==r0&&(t>=SP))continue;cells.add(r*N+c0)}
+  if(grid[r0][c0].x2)for(let c=Math.max(0,c0-rad);c<=Math.min(N-1,c0+rad);c++){if(c!==c0&&grid[r0][c].t>=SP)continue;cells.add(r0*N+c)}  // Cross cleave: its row too
   const n=1;freeMove=true;let earned=0;for(let i=0;i<n;i++)earned+=3+Math.floor(Math.random()*3);money+=earned;hud();{const b=cv.getBoundingClientRect();fxAnim('coin',b.left+(c0+.5)*cell,b.top+(r0+.5)*cell)}floats.push({s:'+'+earned+' gold',x:c0+.5,y:r0+.9,life:1.6});
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}
   // the cleave shatters every ordinary gem in its own column within reach (specials are skipped). Diamonds it shatters
@@ -1278,12 +1292,13 @@ function armourHit(x,y,pierce){
 const slingOk=D=>D.py>cell*SLING_MIN_DOWN&&Math.hypot(D.px,D.py)>cell*SLING_MIN_PULL;
 function fireSling(D){Stat.act('you','slingshot');
   const br=cv.getBoundingClientRect(),L=Math.hypot(D.px,D.py),sp=8.5*cell;
-  proj={x:br.left+(D.c+.5)*cell,y:br.top+(D.r+.5)*cell,vx:-D.px/L*sp,vy:-D.py/L*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0};
+  proj={x:br.left+(D.c+.5)*cell,y:br.top+(D.r+.5)*cell,vx:-D.px/L*sp,vy:-D.py/L*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0,lv:D.g.lv||0};
   D.g.dying=0;state='sling';buzz(30);Sfx.sling();if(ammo>0){ammo--;proj.pierce=true;renderMe()}
 }
 function endSling(hit){
   const p=proj;proj=null;
-  if(hit&&p.skin){const d=SLING_SKIN;foeHp=Math.max(0,foeHp-d);power=Math.max(0,power-capOf()*SLING_SKIN_DRAIN);renderFoe();flash($('pwBar').parentNode,'bump');
+  const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
+  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost);foeHp=Math.max(0,foeHp-d);power=Math.max(0,power-capOf()*SLING_SKIN_DRAIN);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a'});logIt('me','Slingshot on bare skin: '+d+' damage, power drained');
     pop('<span style="color:#7ff5e1">Bare skin!</span><small>−'+d+' and his power drains</small>');Stat.note('sling skin');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
   else if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later
@@ -1292,7 +1307,7 @@ function endSling(hit){
   else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit!</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit!</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}
   else floats.push({s:'Miss',x:N/2,y:.6,life:1.2});
-  finishBlast(p.cells,20*p.cells.size+(hit?100:0),N/2,N/2,false,true,true);
+  fireBoost=1;finishBlast(p.cells,20*p.cells.size+(hit?100:0),N/2,N/2,false,true,true);
 }
 // a weak pull: the band goes slack and wobbles back to rest
 let slacks=[];
@@ -1499,7 +1514,7 @@ function frame(now){
   if(state==='popping'){let one=0;for(const row of grid)for(const g of row)if(g&&g.pop&&!g._lit&&g.dying===undefined&&popT>=(g.bAt||0)){g._lit=1;if(!one++)Sfx.match(sfxN);sfxN++}}  // one note per frame: a blast lighting many gems at once was deafening
   if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
   for(const f of flares)f.t+=dt;flares=flares.filter(f=>f.t<FLARE);
-  boxTick(dt);dustTick(dt);for(const f of forges)f.t+=dt;forges=forges.filter(f=>f.t<.95);
+  boxTick(dt);dustTick(dt);for(const f of forges){if(!f.pulled){f.pulled=1;bump(f.x+.5,f.y+.5,-.7,2)}const was=f.t<.32;f.t+=dt;if(was&&f.t>=.32)bump(f.x+.5,f.y+.5,1,2)}forges=forges.filter(f=>f.t<.95);  // neighbours lean in, then snap out as the special forms
   if(state==='crushDrop')crushDropTick(dt);else if(state==='crushAim')aimTick(dt);else if(state==='rage')rageTick(dt);
   else if(state==='enemyAnim')enemyTick(dt);
   else if(state==='lackey'&&arrow)arrowTick(dt);
@@ -1522,6 +1537,10 @@ function frame(now){
 /* slingshot "PULL" cue: a small tag on the gem's own top edge (sits in the gap between gems)
    and a tug every few seconds, where the orb dips on two bands and springs back inside its cell */
 const TUG_EVERY=3.2,TUG_LEN=.75;
+function slingBuff(k){let s=null;for(const row of grid)for(const g of row)if(g&&g.t===SL&&!g.pop)s=g;if(!s)return;const b=cv.getBoundingClientRect();
+  if((s.lv||0)>=SLING_BUFF_MAX){floats.push({s:'Slingshot at full strength',x:s.x+.5,y:s.y-.1,life:1.4,col:'#7ff5e1'});return}
+  s.lv=(s.lv||0)+1;s.sq=.25;Sfx.forge();bump(s.x+.5,s.y+.5,.8,1.6);pixels(s.x+.5,s.y+.5,['#bffff4','#3fd6c0'],12,.7);
+  forges.push({x:s.x,y:s.y,t:0,sl:true,src:[{x:k%N,y:Math.floor(k/N)}]});floats.push({s:'Slingshot +'+Math.round(SLING_BUFF*100*s.lv)+'%',x:s.x+.5,y:s.y-.1,life:1.6,col:'#7ff5e1'})}
 const slingOnBoard=()=>grid&&grid.some(row=>row.some(g=>g&&g.t===SL));
 function tugK(){if(state!=='idle'||locked)return 0;const t=(performance.now()/1000)%TUG_EVERY;if(t>TUG_LEN)return 0;
   const d=.22;return t<d?Math.sin(t/d*Math.PI/2):Math.exp(-(t-d)*7)*Math.cos((t-d)*14)}
@@ -1599,7 +1618,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB(),outer=charge.T*R1,inner=Math.max(0,(charge.T-PB())*R1),mid=(outer+inner)/2;
@@ -1679,6 +1698,7 @@ function release(e){
   if(D.sling){setTarget(false);if(slingOk(D)&&state==='idle')fireSling(D);else slack(D);return}
   if(D.special&&!D.axis){const[x,y]=pos(e);if(!D.cancel&&(D.hold||0)<HOLD&&Math.hypot(x-D.sx,y-D.sy)<cell*.6&&state==='idle'){if(D.crush){D.g.wig=0;buzz(10)}else burstAt(D.r,D.c,1,'tap')}return}
   if(!D.axis)return;const t=Math.max(0,Math.min(N-1,Math.round(D.o+D.d/cell)));if(t===D.o)return;
+  if(D.special&&!D.crush&&D.axis==='h'&&state==='idle'){const T=grid[D.r][t];if(T.t===SP&&!T.x2&&!D.g.x2){crossMerge(D,T);return}}  // cleave onto cleave: a Cross cleave
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
   if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling'}
   else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8)}

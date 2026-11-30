@@ -169,7 +169,7 @@ Combined 6 battles per enemy:
    0.7/1.1/0.5 s lift-slide-hold in `enemyTick`, or tap to fast-forward the slide.
 2. **Gentler option.** DONE 30 Nov: Options > Mode, Story mode (`STORYMODE`, every blow ×`STORY_DMG` .75, marked in the battle log). Was: No difficulty setting; the assist may cover part of this. Ask Jamil.
 3. **Onboarding test.** Watch 3–5 first-time players through Poor Jack (armour order/weakness, chalices, cleave).
-4. **Colour check.** Simulate the gem sheet under protanopia/deuteranopia/tritanopia; Goblet vs Plus first.
+4. **Colour check.** DONE 30 Nov: Square lightened one ramp step (Shield/Square blurred for protan/deutan); Plus/Goblet and Coin/Goblet stay close in colour but differ in shape. Was: Simulate the gem sheet under protanopia/deuteranopia/tritanopia; Goblet vs Plus first.
 5. **Cloud/backup save** for Capacitor (Android Auto Backup or Play Games saved games) before launch.
 6. Defeat screen fits 393×780; check smaller phones.
 
