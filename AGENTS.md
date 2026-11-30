@@ -1,0 +1,53 @@
+# Handoff for GPT / Codex (Claude is away until about 4 Dec 2026)
+
+Read `CLAUDE.md` first: it holds the working rules, file map, game state and URL params, and it applies to you too.
+`docs/NOTES.md` has the full design history and rules for each mechanic. Read only the section your task needs.
+
+## Who and what
+- Jamil builds "Gothic Match R", a gothic match-3 battle game for Android (tests on a Xiaomi 13T).
+- Plain JS/HTML/CSS on a 2D canvas, classic `<script>` tags, no build step and no npm.
+- Live build: https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2 (GitHub Pages deploys `main`).
+- Jamil's budget is limited. Keep replies short, make targeted edits and don't rewrite whole files.
+
+## How to work
+1. Make a small, targeted change. Keep the existing code style: dense one-line functions with comments on why.
+2. Check it: `node --check js/<file>.js`. Load the page if you can (`python3 -m http.server`, then open
+   `localhost:8000/?art=v2&fight=N&noprelude&notitle`) and check the console has no errors.
+3. Commit with a clear message, then `git push origin main`, then give Jamil the live link above.
+4. New `<script>`/`<link>` tags keep `?v=dev`; the Pages workflow stamps the commit SHA onto them.
+5. Ask Jamil before guessing an ambiguous gameplay rule. Don't run balance or stress loops unless he asks.
+
+## Hard rules (Play Store and weak phones)
+- Original IP only, fully offline, no personal data, **no blood** (bruises, cuts and dents only), no rapid flashing.
+- Mali-G57-class phones: no live `shadowBlur`, no CSS or canvas filters, keep particle counts capped.
+- Pixel art uses only the colours in `js/palette.js`, at one pixel size. Never CSS-scale or rotate pixel art.
+- Don't apply scripts that resize or re-cut existing art (that deformed sprites before and had to be reverted).
+- Keep `TEST_SLINGS` off.
+
+## Where things stand (30 Nov 2026)
+- Battle logs: Jamil pastes the in-game report (Options > Debug > Battle log). Read the code before suggesting
+  balance changes. Key constants in `js/config.js`: `TURN_CAP` 45 (most damage one enemy turn can do), `FOE_CHAIN_MAX` 2.
+  Per-enemy stats are in `FOES` in `js/enemies.js` (`hit`, `big`, `cap`, `every`, `arm`).
+  A recent Morwen loss was mostly low player damage (only 3-gem matches) while two of her turns hit the 45 cap.
+  We left three options with Jamil and he hasn't picked one: `hit` 3 to 2, a lower cap on her first turn, or her opening further away.
+- Sound effects: Options > Sounds switches between Original (recorded Kenney foley, `audio/sfx`) and Remix (GPT's
+  synthesised suite, `audio/sfx_gpt`). The choice is saved in localStorage; `?sfx=gpt` forces Remix.
+  `Sfx.fx(name)` plays a Remix-only cue and returns false when Original is on, so callers write
+  `Sfx.fx('eldritch')||Sfx.drain()`. Cues are hooked in `js/game.js`.
+  `curse.ogg` isn't hooked yet: ask Jamil where a curse lands.
+  Once Jamil decides which set wins, make it the default (the `GPT` flag in `js/audio.js`).
+  The prompt that made the suite is `tools/music/gpt_sfx_prompt.txt`.
+- Possible bug, not yet confirmed: in `renderFoe()` (`js/game.js`), the old `#pwBar` width and full/warn updates sit after a `//`
+  comment on the same line, so they never run. Check whether the V2 HUD still uses `#pwBar` before you fix it.
+- Open art: backdrops (a drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road).
+  Character redesigns follow `docs/GEMINI_BRIEF.md` and the "Art rebrand" pipeline in NOTES.md
+  (`tools/art/import_all.py`, `export_refs.js`, `make_sheet.py`).
+- Still to playtest: Varro + Andressa, Lorcan's rubble, August2's mocking heal, the three strike styles,
+  the killing blow (bell, music cut, feathers) and the finale reveal sprite.
+- After that: the pre-launch checklist in NOTES.md (portrait lock, Capacitor API 36, store assets, privacy policy, closed test).
+
+## Leave notes for Claude
+Add a dated line to "Log while Claude was away" below for each change, so Claude can catch up in one read.
+
+## Log while Claude was away
+- (none yet)
