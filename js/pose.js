@@ -29,74 +29,46 @@ const Pose=(()=>{
   // Strike keyframes, relative timing in seconds. 'from' = pose when the strike began.
   // Three strike styles (Jamil: not only overhead chops), picked at random per blow, never the same twice running.
   // wrap: the chop circles on round the shoulder as it recovers; the others swing back the way they came.
+  // Strike keyframes, relative timing in seconds; hit:1 lands the blow. Angles: 0 = hanging, -180 = up, -270 = across the
+  // body; any equivalent (+-360) may be used, recovery takes the short way back. The right shoulder is only ~45 px from the
+  // stage edge, so wind-ups go UP (overhead, or the forearm folded up), never out to the side, and blows come down across
+  // the body (Jamil: weapons left the screen). Each fighter's own set is in PERSONA below.
+  const K=(t,e,p,hit)=>({t,e,p:{lU:20,lF:30,lean:0,ty:0,sc:1,...p},...(hit?{hit:1}:{})});
   const STRIKES={
-    chop:{wrap:1,k:[
-    {t:.20,e:'out',p:{rU:-110,rF:-50,lU:66,lF:126,lean:-4,ty:-4,sc:1.02}},   // wind-up: draw the blade further back
-    {t:.29,e:'lin',p:{rU:-200,rF:105,lU:68,lF:80,lean:0,ty:2,sc:1.06}},           // over the top: the weapon held level above the head, not pointing up (Jamil: blades left the screen)
-    {t:.36,e:'in', p:{rU:-296,rF:14,lU:70,lF:40,lean:4,ty:9,sc:1.12}, hit:1},    // the cut: overhead, then down across the body at the player
-    {t:.52,e:'out',p:{rU:-306,rF:22,lU:74,lF:36,lean:5,ty:11,sc:1.13}},          // follow-through
-  ]},
-    slash:{k:[  // a sweeping side slash: blade held out back on its own side, then swept across the body
-      {t:.22,e:'out',p:{rU:-100,rF:-35,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}},
-      {t:.36,e:'in', p:{rU:70,rF:25,lU:30,lF:40,lean:6,ty:6,sc:1.10}, hit:1},
-      {t:.50,e:'out',p:{rU:84,rF:30,lU:28,lF:36,lean:7,ty:7,sc:1.10}}]},
-    thrust:{k:[  // a lunge: drawn up and back, then driven forward and down at you (the zoom sells the reach)
-      {t:.22,e:'out',p:{rU:-70,rF:-95,lU:40,lF:60,lean:-5,ty:-4,sc:.98}},
-      {t:.32,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
-      {t:.46,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]}};
-  // Aisling (behindBack): the knife comes out from behind her back to the side, held a beat so you see it coming, then the stab
-  STRIKES.backstab={k:[
-    {t:.24,e:'out',p:{rU:-55,rF:-95,lU:40,lF:70,lean:-6,ty:-3,sc:1.0}},
-    {t:.62,e:'lin',p:{rU:-60,rF:-100,lU:42,lF:72,lean:-7,ty:-4,sc:1.01}},
-    {t:.72,e:'in', p:{rU:18,rF:-6,lU:30,lF:50,lean:8,ty:12,sc:1.2}, hit:1},
-    {t:.86,e:'out',p:{rU:20,rF:-4,lU:30,lF:50,lean:8,ty:12,sc:1.2}}]};
-  // Character strikes (Jamil: each fighter swings in their own way). Same keys as above; hit:1 lands the blow.
-  Object.assign(STRIKES,{
-    weary:{k:[  // Morwen: a slow, heavy lift, a low tired cut, and she sags after it
-      {t:.36,e:'io',p:{rU:-60,rF:-80,lU:10,lF:20,lean:-2,ty:1,sc:1}},
-      {t:.50,e:'in',p:{rU:40,rF:10,lU:20,lF:30,lean:5,ty:8,sc:1.08},hit:1},
-      {t:.76,e:'out',p:{rU:50,rF:22,lU:24,lF:34,lean:6,ty:12,sc:1.08}}]},
-    drop:{k:[  // Morwen: the blade lifted point-down and let fall, more gravity than effort
-      {t:.40,e:'io',p:{rU:-35,rF:-150,lU:8,lF:16,lean:-1,ty:-1,sc:1}},
-      {t:.52,e:'in',p:{rU:14,rF:-12,lU:16,lF:26,lean:5,ty:10,sc:1.1},hit:1},
-      {t:.74,e:'out',p:{rU:16,rF:-6,lU:18,lF:28,lean:6,ty:13,sc:1.1}}]},
-    jab:{k:[  // Poor Jack: quick little pokes from a crouch, no reach to speak of
-      {t:.10,e:'out',p:{rU:-30,rF:-90,lU:20,lF:30,lean:-2,ty:2,sc:1}},
-      {t:.17,e:'in',p:{rU:10,rF:-20,lU:24,lF:40,lean:6,ty:7,sc:1.12},hit:1},
-      {t:.27,e:'out',p:{rU:12,rF:-18,lU:24,lF:40,lean:6,ty:7,sc:1.12}}]},
-    hook:{k:[  // brawler's haymaker (Harrow, the grey men, Miguel): wound right back, thrown round with the whole body
-      {t:.18,e:'out',p:{rU:-130,rF:-40,lU:40,lF:60,lean:-8,ty:-2,sc:1}},
-      {t:.28,e:'in',p:{rU:60,rF:-30,lU:20,lF:40,lean:9,ty:6,sc:1.12},hit:1},
-      {t:.44,e:'out',p:{rU:75,rF:-20,lU:18,lF:36,lean:10,ty:7,sc:1.12}}]},
-    flail:{k:[  // Varro: too big, too wild, and he stumbles after it
-      {t:.26,e:'out',p:{rU:-150,rF:-80,lU:60,lF:90,lean:-9,ty:-5,sc:1}},
-      {t:.36,e:'in',p:{rU:80,rF:40,lU:30,lF:40,lean:10,ty:10,sc:1.12},hit:1},
-      {t:.58,e:'out',p:{rU:95,rF:50,lU:26,lF:36,lean:12,ty:14,sc:1.12}}]},
-    flick:{k:[  // August: barely trying, a lazy flick of the wrist
-      {t:.14,e:'out',p:{rU:-50,rF:-60,lU:10,lF:20,lean:-1,ty:0,sc:1}},
-      {t:.21,e:'in',p:{rU:30,rF:-10,lU:12,lF:24,lean:3,ty:4,sc:1.07},hit:1},
-      {t:.34,e:'out',p:{rU:32,rF:-8,lU:12,lF:24,lean:3,ty:4,sc:1.07}}]},
-    hack:{k:[  // Oren, Lorcan: no wasted motion, short and flat
-      {t:.12,e:'out',p:{rU:-80,rF:-60,lU:20,lF:30,lean:-2,ty:0,sc:1}},
-      {t:.20,e:'in',p:{rU:25,rF:0,lU:20,lF:34,lean:4,ty:6,sc:1.1},hit:1},
-      {t:.30,e:'out',p:{rU:26,rF:2,lU:20,lF:34,lean:4,ty:6,sc:1.1}}]},
-    lunge:{k:[  // Isolde, Dask: a precise straight lunge, fast and far
-      {t:.16,e:'out',p:{rU:-40,rF:-120,lU:30,lF:50,lean:-3,ty:-1,sc:.99}},
-      {t:.26,e:'in',p:{rU:12,rF:-4,lU:30,lF:50,lean:9,ty:13,sc:1.22},hit:1},
-      {t:.40,e:'out',p:{rU:14,rF:-2,lU:30,lF:50,lean:9,ty:13,sc:1.22}}]},
-    salute:{k:[  // Dask: the blade raised upright in salute, a beat, then the cut
-      {t:.30,e:'io',p:{rU:-150,rF:-30,lU:10,lF:20,lean:-2,ty:-3,sc:1}},
-      {t:.42,e:'in',p:{rU:20,rF:10,lU:20,lF:30,lean:6,ty:8,sc:1.12},hit:1},
-      {t:.56,e:'out',p:{rU:24,rF:14,lU:20,lF:30,lean:6,ty:8,sc:1.12}}]},
-    arc:{k:[  // a slow graceful arc (Aisling's open strikes)
-      {t:.32,e:'io',p:{rU:-120,rF:-30,lU:30,lF:50,lean:-4,ty:-1,sc:1}},
-      {t:.46,e:'in',p:{rU:60,rF:30,lU:20,lF:40,lean:5,ty:6,sc:1.08},hit:1},
-      {t:.66,e:'out',p:{rU:70,rF:40,lU:20,lF:40,lean:4,ty:5,sc:1.08}}]},
-    reap:{wrap:1,k:[  // Zabulon: the sickle wound up high and brought round in a full furious circle
-      {t:.24,e:'out',p:{rU:-150,rF:-60,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}},
-      {t:.36,e:'lin',p:{rU:-240,rF:40,lU:60,lF:80,lean:0,ty:2,sc:1.06}},
-      {t:.44,e:'in',p:{rU:-330,rF:20,lU:60,lF:60,lean:8,ty:12,sc:1.16},hit:1},
-      {t:.60,e:'out',p:{rU:-338,rF:26,lU:60,lF:60,lean:9,ty:13,sc:1.16}}]}});
+    chop:{k:[K(.20,'out',{rU:-160,rF:-40,lU:66,lF:126,lean:-4,ty:-4,sc:1.02}),   // wind-up: raised high
+      K(.29,'lin',{rU:-215,rF:-15,lU:68,lF:80,ty:2,sc:1.06}),                      // over the top
+      K(.36,'in',{rU:-296,rF:-34,lU:70,lF:40,lean:4,ty:9,sc:1.12},1),              // the cut, down across the body at the player
+      K(.52,'out',{rU:-306,rF:-28,lU:74,lF:36,lean:5,ty:11,sc:1.13})]},
+    slash:{k:[K(.22,'out',{rU:-150,rF:-90,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),    // blade cocked behind the head
+      K(.36,'in',{rU:-290,rF:-20,lean:7,ty:6,sc:1.1},1),K(.50,'out',{rU:-300,rF:-10,lean:8,ty:7,sc:1.1})]},
+    thrust:{k:[K(.22,'out',{rU:-30,rF:-190,lU:40,lF:60,lean:-5,ty:-4,sc:.98}),    // drawn up and back by the shoulder
+      K(.32,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.46,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
+    backstab:{k:[K(.24,'out',{rU:-30,rF:-195,lU:40,lF:70,lean:-6,ty:-3}),         // Aisling: the knife out from behind her, held a beat
+      K(.62,'lin',{rU:-32,rF:-198,lU:42,lF:72,lean:-7,ty:-4,sc:1.01}),
+      K(.72,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.86,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
+    weary:{k:[K(.36,'io',{rU:15,rF:185,lU:10,lF:20,lean:-2,ty:1}),                // Morwen: lifted slowly up across her body
+      K(.50,'in',{rU:30,rF:40,lean:5,ty:8,sc:1.08},1),K(.76,'out',{rU:34,rF:46,lean:6,ty:12,sc:1.08})]},   // a low tired cut, then she sags
+    drop:{k:[K(.40,'io',{rU:10,rF:178,lU:8,lF:16,lean:-1,ty:-1}),                  // Morwen: raised point-down and let fall
+      K(.52,'in',{rU:20,rF:10,lean:5,ty:10,sc:1.1},1),K(.74,'out',{rU:22,rF:16,lean:6,ty:13,sc:1.1})]},
+    jab:{k:[K(.10,'out',{rU:20,rF:150,ty:2,lean:-2}),                               // Poor Jack: fist drawn up to the chest
+      K(.17,'in',{rU:10,rF:-15,lU:24,lF:40,lean:6,ty:7,sc:1.12},1),K(.27,'out',{rU:12,rF:-13,lU:24,lF:40,lean:6,ty:7,sc:1.12})]},
+    hook:{k:[K(.18,'out',{rU:-45,rF:-170,lU:40,lF:60,lean:-8,ty:-2}),               // haymaker: cocked high by the ear
+      K(.28,'in',{rU:40,rF:-300,lean:9,ty:6,sc:1.12},1),K(.44,'out',{rU:50,rF:-305,lU:18,lF:36,lean:10,ty:7,sc:1.12})]},   // thrown flat across
+    flail:{k:[K(.26,'out',{rU:-50,rF:-170,lU:60,lF:90,lean:-9,ty:-5}),              // Varro: too big a wind-up
+      K(.36,'in',{rU:60,rF:-330,lean:10,ty:10,sc:1.12},1),K(.58,'out',{rU:75,rF:-335,lU:26,lF:36,lean:12,ty:14,sc:1.12})]},   // and he stumbles after it
+    flick:{k:[K(.14,'out',{rU:-20,rF:-200,lU:10,lF:20,lean:-1}),                    // August: a lazy flick of the wrist
+      K(.21,'in',{rU:-10,rF:-330,lU:12,lF:24,lean:3,ty:4,sc:1.07},1),K(.34,'out',{rU:-8,rF:-336,lU:12,lF:24,lean:3,ty:4,sc:1.07})]},
+    hack:{k:[K(.12,'out',{rU:-40,rF:-170,lean:-2}),                                  // Oren, Lorcan: short and flat
+      K(.20,'in',{rU:-5,rF:-325,lU:20,lF:34,lean:4,ty:6,sc:1.1},1),K(.30,'out',{rU:-4,rF:-324,lU:20,lF:34,lean:4,ty:6,sc:1.1})]},
+    lunge:{k:[K(.16,'out',{rU:-30,rF:-190,lU:30,lF:50,lean:-3,ty:-1,sc:.99}),       // Isolde, Dask: fast and far
+      K(.26,'in',{rU:5,rF:-345,lU:30,lF:50,lean:9,ty:13,sc:1.22},1),K(.40,'out',{rU:6,rF:-344,lU:30,lF:50,lean:9,ty:13,sc:1.22})]},
+    salute:{k:[K(.30,'io',{rU:-20,rF:-168,lU:10,lF:20,lean:-2,ty:-4}),              // Dask: the blade raised upright, a beat
+      K(.42,'in',{rU:20,rF:-320,lean:6,ty:8,sc:1.12},1),K(.56,'out',{rU:24,rF:-316,lean:6,ty:8,sc:1.12})]},
+    arc:{k:[K(.32,'io',{rU:-40,rF:-200,lU:30,lF:50,lean:-4,ty:-1}),                  // a slow graceful arc
+      K(.46,'in',{rU:50,rF:-320,lean:5,ty:6,sc:1.08},1),K(.66,'out',{rU:60,rF:-315,lean:4,ty:5,sc:1.08})]},
+    reap:{k:[K(.24,'out',{rU:-150,rF:-60,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),       // Zabulon: wound up high, a full furious circle
+      K(.36,'lin',{rU:-240,rF:-10,lU:60,lF:80,ty:2,sc:1.06}),
+      K(.44,'in',{rU:-330,rF:-30,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:-338,rF:-24,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
   // Rest stances (Jamil): elbow by the body, never swung out ("a handbag"); fighters hold the forearm at 12 o'clock,
   // the unskilled (Morwen, Poor Jack's act) let it hang at about 7 o'clock.
   // Each fighter's own resting stance, idle motion (hz; sway sizes in deg/px; jit = a fast tremble) and strike set.
@@ -108,8 +80,8 @@ const Pose=(()=>{
     August2:{rest:{rU:-2,rF:-180,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
     August3:{rest:{rU:-2,rF:-180,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
     Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop']},
-    Oren:{rest:{rU:-3,rF:-177},idle:{hz:.3,ty:.5},styles:['hack']},
-    Dask:{rest:{rU:-5,rF:-175,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
+    Oren:{rest:{rU:-3,rF:-186},idle:{hz:.3,ty:.5},styles:['hack']},
+    Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
     Lorcan:{rest:{rU:-4,rF:-176},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
     Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
     Aisling:{idle:{hz:.4,ty:1,lean:1}},
@@ -125,7 +97,7 @@ const Pose=(()=>{
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc'];
-  function startStrike(cb){pickStyle();strike={t:0,from:{...cur},cb,fired:false,wrap:!!STRIKES[style].wrap}}
+  function startStrike(cb){pickStyle();strike={t:0,from:{...cur},cb,fired:false}}
   function doStrike(cb){if(strike)queue.push(cb);else startStrike(cb)}
   function base(threat){return threat?THREAT:REST}
   function tick(dt,threat){
@@ -135,9 +107,13 @@ const Pose=(()=>{
       for(const k of STRIKE){if(T<k.t){const kk=ease[k.e]((T-prevT)/(k.t-prevT));for(const q of keys)cur[q]=prev[q]+(k.p[q]-prev[q])*kk;done=false;break}
         if(k.hit&&!s.fired){s.fired=true;try{s.cb&&s.cb()}catch(e){}}prevT=k.t;prev=k.p}
       if(done){const last=STRIKE[STRIKE.length-1],k=Math.min(1,(T-last.t)/RECOVER),kk=ease.io(k),b=live(threat);
-        if(s.wrap)b.rU-=360;  // the chop keeps circling the same way: down and back up the sword side, never back across the face
+        for(const q of ['rU','lU'])b[q]+=360*Math.round((last.p[q]-b[q])/360);  // recover the short way round
+        for(const[U,F,out]of[['rU','rF',-90],['lU','lF',90]]){  // and bring the forearm back up the inside, never sweeping out past the stage edge
+          const a0=last.p[U]+last.p[F],c=[-1,0,1].map(n=>b[F]+360*(Math.round((last.p[F]-b[F])/360)+n)),
+            crosses=f=>{const a1=b[U]+f,lo=Math.min(a0,a1),hi=Math.max(a0,a1);return Math.ceil((lo-out)/360)<=Math.floor((hi-out)/360)};
+          c.sort((x,y)=>(crosses(x)-crosses(y))||Math.abs(x-last.p[F])-Math.abs(y-last.p[F]));b[F]=c[0]}
         for(const q of keys)cur[q]=last.p[q]+(b[q]-last.p[q])*kk;
-        if(k>=1){if(s.wrap)cur.rU+=360;strike=null;if(queue.length)startStrike(queue.shift())}}
+        if(k>=1){const b2=live(threat);for(const q of ['rU','rF','lU','lF'])cur[q]-=360*Math.round((cur[q]-b2[q])/360);strike=null;if(queue.length)startStrike(queue.shift())}}
       settled=false;apply();return}
     if(queue.length){startStrike(queue.shift());return}
     tk+=((tired&&!threat?1:0)-tk)*(1-Math.exp(-dt*2.5));
