@@ -103,6 +103,12 @@ Comp.attach=function(baseC,armC,rig){const fig=baseC.parentNode;this.fig=fig;thi
   const c=document.createElement('canvas');c.className='comp';c.width=RIGW;c.height=RIGH;fig.appendChild(c);this.c=c;this.x=c.getContext('2d');
   this.tmp=document.createElement('canvas');this.tmp.width=RIGW;this.tmp.height=RIGH;
   this.falls={};this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
+// imported faces carry a dark outline along their rounded top edge; the helmet hides it, but bare-headed it drew a line
+// across the forehead (Jamil). Each column's top one or two pixels are dropped where they are darker than the skin below.
+function stripBrow(x,X,Y,W,H){const im=x.getImageData(X,Y,W,H),d=im.data,L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
+  for(let c=0;c<W;c++){let y=0;while(y<H&&d[(y*W+c)*4+3]===0)y++;if(y>H*.55)continue;
+    for(let k=0;k<2&&y+3<H;k++,y++){const i=(y*W+c)*4,j=((y+3)*W+c)*4;if(d[j+3]&&L(i)<L(j)-22)d[i+3]=0;else break}}
+  x.putImageData(im,X,Y)}
 function outline(c,col){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d'),s=c.getContext('2d').getImageData(0,0,c.width,c.height).data,id=x.createImageData(c.width,c.height),d=id.data,W=c.width;
   const v=parseInt(col.slice(1),16);for(let i=0;i<W*c.height;i++){if(s[i*4+3])continue;const X=i%W;
     if((X>0&&s[(i-1)*4+3])||(X<W-1&&s[(i+1)*4+3])||(i>=W&&s[(i-W)*4+3])||(s[(i+W)*4+3])){d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255}}
@@ -554,7 +560,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
         x.save();x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);x.restore();c._rot={};c._up=null;c._bb=null});
       if(foe.eblade2)eldritchBlade(rig.lU.querySelector('.lF>canvas'));
       scarVer++;Comp.sig=''})}
-  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);
+  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);stripBrow(x,X,Y,W,H);
     if(AM.body){x.globalCompositeOperation='destination-in';x.drawImage(b,0,0);x.globalCompositeOperation='source-over'}}});Comp.sig=''});  // imported body: the face is clipped to its outline (Oren's stray collar bits)
   if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}
