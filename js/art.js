@@ -188,7 +188,7 @@ function layers(e){
   const sk=e.skin,skL=mix(sk,'#fff4e0',.25),skS=mix(mix(sk,'#5a3050',.25),'#000000',.12),skD=mix(mix(sk,'#3a1a40',.35),'#000000',.2),HL=e.sheen?mix(H,e.sheen,.75):mix(H,'#e8d8c8',.3),HD=mix(H,'#000000',.45),HM=e.sheen?mix(H,e.sheen,.45):mix(H,'#ffffff',.12);
   const lip=mix(sk,e.fem?'#8a1a30':'#9a4a4a',e.fem?.6:.3),lipD=mix(lip,'#000000',.3),lipL=mix(lip,'#ffffff',.3),brow=mix(H,'#000000',.3);
   const cp=e.cape,cpD=mix(cp,'#000000',.45),cpL=mix(cp,'#8a7aa0',.25),ln=e.lining,lnL=mix(ln,'#ffffff',.2),lnD=mix(ln,'#000000',.35);
-  const base=[];
+  const base=[],ZT='M58 100Q100 92 142 100Q146 118 137 136Q130 152 131 170L69 170Q70 152 63 136Q54 118 58 100Z';  // Zabulon: a V-shaped torso, broad chest to a narrow waist
   const zR=(a,y)=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return[c,n,-n,c,100,y]},zHalo=bk=>e.zab?[-15,15].flatMap(a=>[  // Zabulon (Jamil): two gold halo rings crossed diagonally, low round the brow like a crown
     {d:'M-22 0A22 5 0 0 '+(bk?1:0)+' 22 0',s:mix(Tr,'#000000',bk?.45:.15),w:2.2,m:zR(a,41)},{d:'M-22 0A22 5 0 0 '+(bk?1:0)+' 22 0',s:bk?mix(Tr,'#000000',.2):mix(Tr,'#fff2c4',.45),w:.8,m:zR(a,bk?40.4:41.6)}]):[];
   if(e.zab){const W='#141018',WD='#0a080c',WL='#2c2533',WH='#3d3445',fl=[1,0,0,1,0,0],fr=[-1,0,0,1,200,0];  // black wings, raised behind the shoulders
@@ -218,6 +218,8 @@ function layers(e){
   const PET=!!e.petite;if(PET)for(let i=capeAt;i<base.length;i++)base[i].m=[.8,0,0,1,20,0];  // slimmer cloak for a petite frame
   if(e.fur)base.push({d:'M56 104Q70 90 100 92Q130 90 144 104Q130 98 100 100Q70 98 56 104Z',f:e.fur},{d:'M60 101L63 97M68 98L70 93M78 96L79 91M122 96L121 91M132 98L130 93M140 101L137 97',s:mix(e.fur,'#ffffff',.3),w:1.2});
   const headAt=[];  // [from,to) ranges of head items (face, hair, ...), moved down together by e.headDy
+  if(e.style==='wavy')base.push({d:'M80 40Q72 52 76 64Q70 72 76 80Q74 88 82 90Q88 88 90 84L110 84Q112 88 118 90Q126 88 124 80Q130 72 124 64Q128 52 120 40Z',f:HD},  // Zabulon (Jamil): medium-length wavy hair to the jaw
+    {d:'M78 66Q74 74 78 80M122 66Q126 74 122 80',s:H,w:1.2});
   headAt.push([base.length]);if(e.style==='long')base.push({d:'M80 44Q68 84 64 124Q76 132 88 120Q84 90 86 56Z',f:H},{d:'M120 44Q132 84 136 124Q124 132 112 120Q116 90 114 56Z',f:HD},
     {d:'M76 66Q72 96 70 120M82 62Q78 92 78 116',s:HM,w:1.2},{d:'M124 66Q128 96 130 120M118 62Q122 92 122 116',s:H,w:1.2},{d:'M78 58Q74 84 72 104',s:HL,w:1});headAt[headAt.length-1].push(base.length);
   const rarm=[{d:'M140 100Q158 104 163 126L167 170L143 170L139 128Z',f:sk},{d:'M156 110Q163 120 163 130L167 170L158 170Q160 140 156 110Z',f:skS},{d:'M141 128Q143 150 145 170L149 170Q147 148 147 130Z',f:skS},
@@ -227,7 +229,8 @@ function layers(e){
   else if(e.tunic){const T=e.top;base.push({d:E(50,112,12,11),f:T},{d:E(46,110,6,6),f:mix(T,'#ffffff',.15)},{d:E(150,112,12,11),f:T},{d:E(155,114,6,7),f:mix(T,'#000000',.3)},  // Varro: sleeves of his tunic
     {d:'M60 100Q100 92 140 100L135 170L65 170Z',f:T})}
   else base.push({d:E(50,112,12,11),f:sk},{d:E(46,110,6,6),f:skL},{d:E(150,112,12,11),f:sk},{d:E(155,114,6,7),f:skS},
-    {d:'M60 100Q100 92 140 100L135 170L65 170Z',f:sk});
+    {d:e.zab?ZT:'M60 100Q100 92 140 100L135 170L65 170Z',f:sk});
+  const torsoAt=base.length;
   if(PET){const T=e.top,TD=mix(T,'#000000',.4),TL=mix(T,'#ffffff',.18);  // sleeveless gown, plunging neckline, waist belt
     base.push({d:'M70 103Q100 98 130 103Q129 122 120 137Q117 146 123 154Q128 162 128 170L72 170Q72 162 77 154Q83 146 80 137Q71 122 70 103Z',f:T},{d:'M112 101Q128 101 130 103Q129 122 120 137Q117 146 123 154Q128 162 128 170L112 170Z',f:'rgba(0,0,0,.25)'},
       // a modest feminine bust under the gown: two soft curves lit from the upper left, shadowed beneath
@@ -273,6 +276,7 @@ function layers(e){
     {d:'M100 121V152',s:skS,w:1.6},{d:'M89 134H98M102 134H111M90 144H98M102 144H110',s:skS,w:1.4},{d:C(100,154,1.4),f:skD},
     {d:'M76 103Q87 106 96 104M104 104Q113 106 124 103',s:skS,w:1.6},{d:'M128 103Q141 102 139 110L135 170L124 170Q130 140 128 103Z',f:'rgba(30,10,40,.22)'},
     {d:'M73 107Q84 103 94 107',s:skL,w:2},{d:'M80 120Q86 124 92 122',s:skL,w:1.2},{d:'M118 126Q122 140 120 156',s:skD,w:1});
+  if(e.zab){for(let i=torsoAt;i<base.length;i++)if(!base[i].clip)base[i].clip=ZT}
   if(e.zab)base.push({d:'M70 112Q84 130 99 119M101 119Q116 130 130 112',s:skD,w:1.8},{d:'M74 128L80 132M73 136L80 139M126 128L120 132M127 136L120 139',s:skS,w:1.4},  // muscular: heavier pecs, serratus, obliques
     {d:'M80 150Q90 158 98 156M120 150Q110 158 102 156',s:skS,w:1.4},{d:'M88 130H98M102 130H112',s:skS,w:1.2},{d:'M64 104Q60 116 66 126M136 104Q140 116 134 126',s:skS,w:1.6});
   if(e.wraps&&!e.top){  // Poor Jack (Jamil): grubby linen bandages wound round his chest under the armour, so he is never bare
@@ -286,7 +290,7 @@ function layers(e){
       base.push({d:E(cx,112+dy,13-r*1.2,3.6),f:r===2?BM:BL,clip:E(cx,112,12.5,11.5)},{d:`M${cx-12} ${112+dy+3}Q${cx} ${112+dy+5} ${cx+12} ${112+dy+3}`,s:BD,w:.8,clip:E(cx,112,12.5,11.5)});
     base.push({d:'M74 100L132 158L125 162L67 104Z',f:BL,clip:TO},{d:'M100 126L132 158L125 162L96 130Z',f:BM,clip:TO},{d:'M67 104L125 162',s:BD,w:.9,clip:TO},  // a strap across the chest
       {d:'M128 150L136 156L133 160Z',f:BM},{d:'M66 122L60 127L65 129Z',f:BL})}  // loose ends
-  if(!PET)base.push({d:Rc(65,158,70,12),f:e.cloth},{d:Rc(65,158,70,3),f:'rgba(0,0,0,.3)'},...(e.noBuckle?[]:[{d:Rc(95,157,10,9),f:Tr},{d:Rc(97,159,6,4),f:e.cloth},{d:Rc(96,157.5,8,1),f:'rgba(255,255,255,.4)'}]));
+  if(!PET&&!e.zab)base.push({d:Rc(65,158,70,12),f:e.cloth},{d:Rc(65,158,70,3),f:'rgba(0,0,0,.3)'},...(e.noBuckle?[]:[{d:Rc(95,157,10,9),f:Tr},{d:Rc(97,159,6,4),f:e.cloth},{d:Rc(96,157.5,8,1),f:'rgba(255,255,255,.4)'}]));
   if(e.seaCollar){const C0=e.cape,CD=mix(C0,'#000000',.45),CL=mix(C0,'#8fa6c8',.3),Ln=e.lining;  // Oren (Jamil): a sea captain's greatcoat collar, broad and turned down
     base.push({d:'M66 96Q80 84 96 90L92 106Q78 102 64 102Z',f:C0},{d:'M134 96Q120 84 104 90L108 106Q122 102 136 102Z',f:CD},
       {d:'M66 96Q80 84 96 90',s:CL,w:1.4},{d:'M64 102Q78 102 92 106',s:Ln,w:1.6},{d:'M136 102Q122 102 108 106',s:Ln,w:1.6},
@@ -298,8 +302,8 @@ function layers(e){
     {d:'M93 93Q95 108 100 117Q105 108 107 93',s:Tr,w:.9},{d:E(100,121.5,3.4,4.4),f:Tr},{d:E(100,121.5,2.3,3.2),f:e.gem},{d:C(99.2,120.4,.8),f:mix(e.gem,'#ffffff',.7)},{d:'M98.6 126L100 129L101.4 126Z',f:Tr});
   else base.push({d:'M92 72L92 99L108 99L108 72Z',f:sk},{d:'M92 90Q80 97 62 100L138 100Q120 97 108 90Z',f:sk},{d:'M103 74L108 74L108 98L103 98Z',f:skS},
     {d:'M95 82L98 98M105 82L102 98',s:skS,w:1},{d:'M94 100Q100 103 106 100',s:skS,w:1.2},
-    {d:'M84 100Q92 107 100 106Q108 107 116 100',s:Tr,w:1.3},{d:'M85 101Q92 108 100 107',s:'rgba(255,255,255,.3)',w:.6},
-    {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr});
+    ...(e.zab?[]:[{d:'M84 100Q92 107 100 106Q108 107 116 100',s:Tr,w:1.3},{d:'M85 101Q92 108 100 107',s:'rgba(255,255,255,.3)',w:.6},
+    {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr}]));
   // a woman's face (Morwen): widest at the cheekbones, a soft V jaw to a small rounded chin (manhwa-style references
   // from Jamil); men keep the broad, square jaw
   const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L91.6 68.2Q93.4 72.6 100 72.4Q106.6 72.6 108.4 68.2L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M82 49Q82 67 86 75Q91 82 100 82Q109 82 114 75Q118 67 118 49Q118 33 100 32Q82 33 82 49Z';
@@ -343,6 +347,9 @@ function layers(e){
   if(e.style==='crop')base.push({d:'M83 46Q82 30 100 29Q118 30 117 46Q113 37 100 36Q87 37 83 46Z',f:H},{d:'M100 29Q118 30 117 46Q113 37 104 36Z',f:HD},{d:'M88 36Q96 31 106 32',s:HL,w:1},{d:'M86 40L87 36M92 36L93 33M98 35L99 31',s:HM,w:.8});
   if(e.style==='mohawk')base.push({d:'M95 16L105 16L106 40L94 40Z',f:H},{d:'M100 16L105 16L106 40L100 40Z',f:HD},{d:'M97.5 18V38',s:HL,w:.8},{d:'M96 20V36',s:HM,w:.8},
     {d:'M83 46Q84 38 92 37M117 46Q116 38 108 37',s:mix(sk,H,.35),w:2.2},{d:Rc(94,26,12,2),f:Tr},{d:Rc(94,33,12,2),f:Tr});
+  if(e.style==='wavy')base.push({d:'M82 52Q78 32 100 26Q122 32 118 52Q116 44 111 42Q108 37 102 40Q98 36 93 41Q87 40 85 46Q83 48 82 52Z',f:H},{d:'M100 26Q122 32 118 52Q116 44 111 42Q108 37 102 40Z',f:HD},
+    {d:'M83 46Q77 56 81 64Q77 72 82 80Q85 82 86 78Q83 72 86 66Q83 58 86 50Z',f:H},{d:'M117 46Q123 56 119 64Q123 72 118 80Q115 82 114 78Q117 72 114 66Q117 58 114 50Z',f:HD},
+    {d:'M88 33Q95 28 104 29M84 44Q86 38 91 36M82 58Q80 64 83 68',s:HL,w:1},{d:'M96 34Q99 31 103 32M108 34Q112 36 114 40',s:HM,w:.8});
   base.push(...zHalo(0));
   const eye=(cx,wide)=>wide?[{d:E(cx,54,4.6,3.4),f:'#fbf7f2'},{d:C(cx,53.6,1.5),f:e.iris},{d:C(cx,53.6,.8),f:'#0d0806'},{d:Rc(cx-.9,52.4,.9,.9),f:'#fff'},{d:`M${cx-5} 51Q${cx} 49 ${cx+5} 51`,s:'#24160f',w:1}]
     :[{d:`M${cx-4} 54Q${cx} 51.4 ${cx+4} 54Q${cx} 55.8 ${cx-4} 54Z`,f:'#efe8e0'},{d:C(cx+.3,53.8,1.8),f:e.iris},{d:C(cx+.3,54.3,1.2),f:mix(e.iris,'#000000',.35)},{d:C(cx+.3,53.8,.85),f:'#0d0806'},{d:Rc(cx-.6,52.6,.9,.9),f:'#fff'},
@@ -384,8 +391,8 @@ function layers(e){
     {d:'M154.5 197.5L160.8 197.5Q163 220 170.5 238Q173 244 171.5 249Q166 238 160.5 228Q155.5 216 154.5 197.5Z',f:steel},
     {d:'M157.2 200Q158.6 218 165 234',s:'#7d8792',w:1.1},{d:'M160.3 199Q162.4 221 170.2 243',s:'#ffffff',w:.9}];
   // war pick: an ash haft through the fist, a steel spike and a hammer face at the far end (Lorcan)
-  const scythe=[{d:Rc(155.6,176,3.8,60),f:'#2a1c0a'},{d:Rc(156.2,178,1.1,56),f:'#6b4e1e'},{d:Rc(155,188,5,2),f:Tr},{d:Rc(155,201,5,2),f:Tr},  // Zabulon (Jamil): a handheld scythe, short haft, long crescent blade
-    {d:Rc(154.5,231,6,6),f:Tr},{d:'M158 231Q198 220 210 266Q196 242 160 241Z',f:'#2c2533'},{d:'M160 232Q196 223 209 262',s:'#c4d2e6',w:1.1},{d:'M163 238Q190 236 202 254',s:'#0a080c',w:.9},{d:C(157.5,234,1.2),f:e.gem}];
+  const scythe=[{d:Rc(155.6,178,3.8,26),f:'#2a1c0a'},{d:Rc(156.2,180,1.1,22),f:'#6b4e1e'},{d:Rc(155,186,5,2),f:Tr},{d:Rc(155,200,5,3),f:Tr},  // Zabulon (Jamil): a sickle, short haft, a deep hooked crescent blade
+    {d:'M155 202Q150 232 172 239Q194 242 204 216Q194 230 178 230Q162 228 160 202Z',f:'#2c2533'},{d:'M155 203Q150 232 172 239Q194 242 204 216',s:'#c4d2e6',w:1.1},{d:'M160 205Q160 225 176 229',s:'#0a080c',w:.8},{d:C(157.5,203,1.2),f:e.gem}];
   const pick=[{d:Rc(155.6,172,3.8,66),f:'#4a3020'},{d:Rc(156.2,174,1.1,62),f:'#7a5634'},{d:Rc(155,170,5,4),f:'#5a6470'},{d:Rc(155,197,5,2.4),f:Tr},
     {d:Rc(153.5,233,8.5,9),f:'#5a6470'},{d:'M162 234.5L184 240L162 242Z',f:steel},{d:'M162 235.2L183 239.8',s:'#ffffff',w:.8},
     {d:Rc(146.5,234.5,7,7),f:steel},{d:Rc(146.5,234.5,1.4,7),f:'#ffffff'},{d:C(157.7,237.5,1.2),f:e.gem}];
