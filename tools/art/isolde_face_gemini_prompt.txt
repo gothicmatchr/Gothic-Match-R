@@ -1,6 +1,5 @@
 Gemini prompt: Isolde face sheet (attach art/raw/isolde_face_ref.png). Return art/raw/isolde_face.png.
-Import: python3 tools/art/import_face.py art/raw/isolde_face.png ramps.json Isolde art/raw/isolde_face_ref.png
-then put "face":[50,12,80,72] back on Isolde in js/art_manifest.js.
+Import: python3 tools/art/import_face_painted.py <dir with ramps.json>  (import_face.py mis-masks her painted skin)
 ----------------------------------------------------------------------------------------------------
 
 Edit the attached pixel-art sheet. It shows the same woman's head three times on a magenta background. Repaint ONLY her facial expression in each panel. Nothing else changes.
