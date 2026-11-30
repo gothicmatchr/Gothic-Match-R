@@ -133,9 +133,9 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   // hands are painted hanging down (thumb forward, back of the hand to us); a forearm raised past level shows the palm,
   // so it is drawn mirrored about the elbow and the thumb lands on the outside (Jamil: thumbs were on the wrong side)
   const handFlip=q=>!(typeof foe!=='undefined'&&foe&&foe.noHandFlip)&&Math.abs((((q%360)+540)%360)-180)>100;
-  const limb=(U,F,S,E,aU,aF,noF)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
+  const limb=(U,F,S,E,aU,aF,noF,part)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
-    const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y);
+    if(part!=='F'){const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y)}if(part==='U')return;
     // the forearm is drawn in its own rest frame, rotated about its elbow, then moved to where the elbow now sits
     if(noF)return;const fl=handFlip(qF),b=rotated(F,qF,e[0],e[1],fl),gl=eld&&eldGlow(F);
     if(gl){const g=rotated(gl.c,qF,e[0],e[1],fl);x.globalAlpha=.55+.25*Math.sin(now/1000*Math.PI*2/1.6);x.drawImage(g.c,Math.round(g.x+ex-e[0]),Math.round(g.y+ey-e[1]));x.globalAlpha=1;  // the eldritch halo, behind the arm, pulsing slowly
@@ -143,8 +143,10 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
         this.motes.push({x:e[0]+u*cs-v*sn+ex-e[0],y:e[1]+u*sn+v*cs+ey-e[1],t:0,life:1.4+Math.random(),g:Math.random()<.35})}}  // violet and green motes drift up off the blade
     x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
   const eld=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2);
-  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF);limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid);
+  // upper arms, then the pauldrons over them, then the forearms (Jamil: a raised forearm slid behind the pauldron)
+  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'U');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'U');
   piece(0);
+  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F');
   if(this.motes.length){const V=RAMPS.violet,G=RAMPS.verdigris;for(const m of this.motes){const k=m.t/m.life;x.globalAlpha=k<.2?k/.2:1-(k-.2)/.8;x.fillStyle=m.g?G[4]:V[5];x.fillRect(Math.round(m.x),Math.round(m.y-m.t*9),1,1)}x.globalAlpha=1}
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
     for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
