@@ -1228,10 +1228,10 @@ function pixHit(el,x,y){if(!el||el.classList.contains('off'))return false;const 
 function skinHit(x,y){if(piece()>=4)return null;const f=$('foe');for(const p of[0,1,2,3]){if(armDur[p]>0&&pixHit(f.querySelector('.arm[data-p="'+p+'"]'),x,y))return null}
   const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)&&isSkin(b,x,y)){b.dataset.skin=1;return b}}return null}
 // only skin counts (Jamil: Jack's bandage wraps and cloaks said "bare skin"): the body pixel's nearest palette colour is in the skin ramp
-const skinMemo={};
+const skinMemo={},JACK_FACE_END=Math.ceil(85*PS);  // Jack's face starts at base-canvas y=29 and runs to y=85 (FACES is private to pixel.js)
 function isSkin(el,x,y){const r=el.getBoundingClientRect(),W=el.width,px=Math.floor((x-r.left)/r.width*W),py=Math.floor((y-r.top)/r.height*el.height),i=(py*W+px)*4,a=el._a,k=a[i]<<16|a[i+1]<<8|a[i+2];
   // Jack's imported wraps were snapped to warm skin colours; only his face is exposed on the base layer.
-  if(foe&&foe.key==='Jack'&&py>=Math.ceil((FACES.Jack.o[1]+56)*PS))return false;
+  if(foe&&foe.key==='Jack'&&py>=JACK_FACE_END)return false;
   if(k in skinMemo)return skinMemo[k];let best=1e9,fam='';
   for(const f in RAMPS)for(const h of RAMPS[f]){const v=parseInt(h.slice(1),16),d=((v>>16)-a[i])**2+(((v>>8)&255)-a[i+1])**2+((v&255)-a[i+2])**2;if(d<best){best=d;fam=f}}
   return skinMemo[k]=fam==='skin'}
