@@ -123,7 +123,7 @@ const cache={};window.CLEAVE_P=1;
 // without it, or until it loads, the code-drawn gems below are used. The pressed cleave frame reuses the imported cleave.
 const GEMIMG=!/[?&]classic/.test(location.search)?new Image():null;  // imported gems are the default; ?classic = code-drawn
 if(GEMIMG){GEMIMG.onload=()=>{for(const k in cache)delete cache[k];try{resize();for(let t=0;t<6;t++)icons[t]=gemCanvas(t,64).toDataURL();
-  document.querySelectorAll('#gauges .g img').forEach((im,j)=>im.src=icons[ATK[j]])}catch(e){}};GEMIMG.src='img/gems.png?v=dev'}  // V2 has a pressed-pommel cleave frame (gemArt(9))
+  document.querySelectorAll('#gauges .g').forEach((g,j)=>g.querySelectorAll('img').forEach(im=>im.src=icons[ATK[j]]))}catch(e){}};GEMIMG.src='img/gems.png?v=dev'}  // V2 has a pressed-pommel cleave frame (gemArt(9))
 gemArt=function(t){if(cache[t])return cache[t];let c;
   if(GEMIMG&&GEMIMG.complete&&GEMIMG.naturalWidth&&t<=9){c=canvas();c.getContext('2d').drawImage(GEMIMG,(t===9?6:t)*GS,0,GS,GS,0,0,GS,GS);return cache[t]=c}
   if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);

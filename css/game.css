@@ -611,3 +611,16 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 /* title with a journey to continue: Continue, where it picks up, then New journey (two taps) */
 #title .where{margin:.5em 0 0;font:italic 14px Marcellus,serif;color:#c4d2e6;text-shadow:0 2px 0 #0a080c}
 #title #newBtn{margin-top:1em;min-width:150px;font-size:15px}
+/* V2 buckets, streamlined (Jamil, 30 Nov 2026): no chalice; the gem itself is the bucket. A dim gem fills with its
+   full-colour self from the bottom (--f), a thin liquid strip runs along the bottom, and the whole bottom row is shorter. */
+.g .fill{display:none}
+main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:44px!important;background:linear-gradient(#2c2533,#1f1a24 55%,#141018)}
+.art2 .g.full{background:linear-gradient(#6e1a22,#4a1018 55%,#2a0a10)}
+.art2 .g>img,.art2 .g .fill img{position:absolute;left:50%;top:0;width:32px;height:32px;margin:0 0 0 -16px;image-rendering:pixelated}
+.art2 .g>img{opacity:.3;top:-5px}
+.art2 .g .fill img{top:0}
+.art2 .g .fill{display:block;position:absolute;left:0;right:0;top:-5px;height:32px;overflow:hidden;clip-path:inset(calc((1 - var(--f,0))*100%) 0 0 0);transition:clip-path .25s}
+.art2 .g .bar{left:-2px;right:-2px;top:auto;bottom:-3px;width:auto;height:3px;clip-path:none;background:#0a080c}
+.art2 .g .bar i{background:var(--liq2)}
+.art2 .g.full .bar i{background:var(--liq1)}
+.art2 .slot{width:44px;height:44px}.art2 .slot img{width:30px;height:30px}
