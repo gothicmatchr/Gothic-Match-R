@@ -67,9 +67,10 @@ store assets, privacy policy, closed test).
   edits of existing characters). Plan agreed in principle: GPT paints EMPTY hands only (closed fist with a hollow grip
   channel + open hand, side/3-4 views, palette, 3 px/art px, magenta, grid); Claude cleans the knuckles by hand, cuts the
   channel, passes code-drawn weapons through it (like `tools/art/lorcan_warpick.py`), recolours per foe (skin / glove /
-  gauntlet / wrap). Optional wrist joint in the rig (pose.js + pixel.js) once hands are separate pieces. Prompt written:
-  tools/art/hands_gpt_prompt.txt (+ art/raw/hands_ref.png, all current fists at 3x). Waiting on art/raw/hands.png; then
-  write import_hands.py and the first render on Lorcan for Jamil to judge.
+  gauntlet / wrap). Optional wrist joint in the rig (pose.js + pixel.js) once hands are separate pieces. GPT sheet in
+  (prompt tools/art/hands_gpt_prompt.txt): art/raw/hands.png → img/hands.png (import_hands.py, 6x6 48-px cells; its
+  grip-hole fists are messy, use column 4 closed fist with the haft behind it). First use: Lorcan's right fist
+  (lorcan_hand.py, after lorcan_warpick.py). Waiting on Jamil's verdict before other foes.
 - **Play links:** always `https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2&notitle&from=9`
   (`from=N` = fresh journey from FOES[N-1]'s route stop, carries on, skips Vane; he is testing Lorcan = 9). `fight=N` repeats one foe.
 - Done this session: GPT spell atlas (img/spells.png, import_spells.py: portals, knives, stones, eldritch blast, tear, ward,
