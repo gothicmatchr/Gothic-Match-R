@@ -731,3 +731,17 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
   filters, the safe stand-in for glow), violet/green motes drifting off it (max 7, 3 on lowFx), a violet tear with green edges
   when the edge lands (`eldTear`), and a violet fizzle at your HP bar when your ward breaks it (`eldFizzle`). Isolde's imported
   blade was recoloured violet with green runes to match.
+
+## Player fun: resume, how close, bad luck, secret assist (Claude, 30 Nov 2026)
+From the match-3 research doc (players blame luck for losses and credit skill for wins; lost progress is the worst review
+complaint). **Resume**: `Prog.at()` (progress.js, in `gothicmatchr-run`) holds the stop after your last win; the title shows
+Continue + where (foe · journal date) and New journey (second tap confirms). Closed on the route map: Continue shows it again.
+**Defeat screen** (`howClose()`): the foe's HP bar and HP/armour left, plus a "Bad luck" line for an enemy cascade (×N), Oren's
+keg or August's Cross Slash (`killBy` in hurtMe; `crossing` set around Cross Slash's resolve). Jamil turned down open mercy.
+**Secret assist** (Jamil: help only, protect the fun): `assist` 0..`ASSIST_MAX` eases toward a target each of your turns
+(`ASSIST_EASE`): behind the foe by more than `ASSIST_GAP` (foe HP 60% + armour 40% vs your HP), +0.25 after an enemy turn of
+`ASSIST_HEAVY`+ damage, +0.2 on a retried fight. Levers only through luck: refills (`refillGem`: Diamonds rerolled at assist×50%,
+the current piece's weak gem at assist×12%), the foe's move (`bestEnemyMove`: 2nd/3rd best at assist×`ASSIST_MISJUDGE`), chance
+specials (`assisted()`: crack, bomb, cross, freeze, mirror odds ×(1−assist/2)). Never damage, HP, caps or timing windows.
+Off in the finale and with `?noassist` (balance/stress/perf pass it). Logged in the Raw battle log.
+

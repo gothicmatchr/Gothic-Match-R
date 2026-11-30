@@ -1,27 +1,18 @@
 --- game.bak.js
 +++ gs_stress/js/game.js
-@@ -275,7 +275,7 @@
-     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
-     let tries=0;do{pool.sort(()=>Math.random()-.5);slots.forEach(([r,c],i)=>grid[r][c]=pool[i]);if(++tries>60)pool.forEach(g=>g.t=rnd())}while((matchesIn(types(),'all').hit.size||!hasMove())&&tries<400);state='falling'}
- }
--function enemyMove(){wardAtTurn=ward;crossDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
-+function enemyMove(){window.__pt=(window.__pt||0)+1;wardAtTurn=ward;crossDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
+@@ -372,7 +372,7 @@
+     for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
+   if(g.born!==undefined&&myTurnN-g.born>=CLEAVE_LIFE-1){const C=[[7,5],[8,6],[8,7],[9,8],[9,9],[10,10],[11,11],[10,12],[10,13],[20,15],[19,16],[19,17],[18,18],[17,19],[17,20],[16,21],[16,22],[19,7],[20,8],[21,9],[22,10]];
+     ctx.fillStyle='#0e0a12';for(const[a,b]of C)ctx.fillRect(X+(a+1)*u,Y+b*u,u,u);ctx.fillStyle='#eceef2';for(const[a,b]of C)ctx.fillRect(X+a*u,Y+b*u,u,u)}}
+-function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
++function enemyMove(){window.__pt=(window.__pt||0)+1;wardAtTurn=ward;crossDone=false;bombDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
  
-   turnDmg=0;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
+   if(!twinNow)turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
    setTimeout(()=>{
-@@ -336,7 +336,7 @@
-           const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
-         boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
- function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
--function runLackey(){Stat.act('foe','summon: Andressa');
-+function runLackey(){window.__lk=(window.__lk||0)+1;Stat.act('foe','summon: Andressa');
-   state='lackey';say('lackey',true);const L=$('lackey');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(archerArt());L.dataset.who='archer'}
-   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
-   pop('<span style="color:#c8a070">Varro summons '+LACKEY.name+'!</span><small>His lackey, the archer</small>','foe');
-@@ -1201,3 +1201,18 @@
- if(QS.get('fight'))fi=Math.max(0,Math.min(FOES.length-1,(+QS.get('fight')||1)-1));
- battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
- if(fi===0&&!/noprelude/.test(location.search))opening();requestAnimationFrame(frame);
+@@ -1722,3 +1722,18 @@
+   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
+     {cont:()=>{if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(unpicked?'':FOES[ORD()].name+' · ')+journalDateFor(fi)})}
+ else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
 +
 +window.__api={get s(){return {state,phase,turns,hp,foeHp,fi,locked,piece:piece(),gauge:gauge.slice(),money,ward,power,pt:window.__pt||0,lk:window.__lk||0}},
 + act(){if(state==='select'){const c=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(grid[r][k].t<TYPES)c.push([r,k]);const[r,k]=c[Math.floor(Math.random()*c.length)];starPick(grid[r][k].t,r,k);return 'select'}

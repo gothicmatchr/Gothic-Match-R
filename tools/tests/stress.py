@@ -8,7 +8,7 @@ with sync_playwright() as p:
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.add_init_script(path='/tmp/vclock.js')
         pg.add_init_script("try{localStorage.setItem('gothicmatchr-progress',JSON.stringify({owned:['lantern','steward','salt','shuffle','skin','hush','glove','oil'],equipped:['lantern','steward','shuffle'],wins:{Varro:1,Dask:1}}));localStorage.setItem('gothicmatchr-satchel','[\"draught\",\"glass\",\"bell\"]')}catch(e){}")
-        pg.goto('file:///tmp/gs_stress2/index.html?noprelude&art=v2')
+        pg.goto('file:///tmp/gs_stress2/index.html?noprelude&noassist&art=v2')
         pg.evaluate('__tick(50)');pg.evaluate('fi=%d;battle()'%(run%7))
         seen=set();stats={};same=0;last=None;stuck=[];battles=0;actions=0
         for step in range(2500):

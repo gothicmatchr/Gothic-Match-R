@@ -225,10 +225,12 @@ function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.
 function eldTear(){const br=cv.getBoundingClientRect();for(let i=0;i<2;i++)slashes.push({x:br.left+br.width*(.25+.5*Math.random()),y:br.top+br.height*(.2+.45*Math.random()),a:-.9+Math.random()*.5,len:br.width*.5,t:-.45-i*.08,w:6,v:1})}
 function eldFizzle(){const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#9a72c4','#cdb4ec','#8cc0aa'],lowFx?8:16,cell*2.5);
   pop('<span style="color:#c89aff">Eldritch edge fizzles</span><small>Your ward broke it</small>','foe');Stat.note('ward broke the eldritch edge')}
+let killBy=null,crossing=false;
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+label+' stopped by your ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);
-  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
+  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();
+  if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
   if(foe.mockHeal&&hp>0&&hp<=MAXHP*.25&&mockN<MOCK_MAX&&Math.random()<MOCK_CHANCE){mockN++;setTimeout(()=>{if(state==='over'||hp<=0)return;  // August2 (Jamil): he hands you back some life and mocks you
     const h=Math.min(MAXHP-hp,Math.round(MAXHP*MOCK_HEAL));hp+=h;renderMe();const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');
@@ -310,12 +312,12 @@ function afterTurn(){rageHeal=false;
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)};
     const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,mine?300:900)};wait();return}  // the last strike's blows land before the next banner
-  if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<CRACK_CHANCE)return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
-  if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<BOMB_CHANCE)return throwBomb()}  // Oren: now and then a black powder bomb
-  if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<CROSS_CHANCE)return crossSlash()}  // August: Cross Slash, often
+  if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
+  if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
+  if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<assisted(CROSS_CHANCE))return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
-  if(phase==='enemy'){twinNow=false;phase='player';brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<FREEZE_CHANCE)eldritchFreeze();if(foe.mirror&&Math.random()<MIRROR_CHANCE)mirrorHands();Stat.turn('foe')}
+  if(phase==='enemy'){twinNow=false;phase='player';assistStep();brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<assisted(FREEZE_CHANCE))eldritchFreeze();if(foe.mirror&&Math.random()<assisted(MIRROR_CHANCE))mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
     if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
@@ -387,16 +389,40 @@ function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;crackDone=fa
 let mv=null,spellQ=false,wardAtTurn=0,healMode=false,quiet=0,turnDmg=0,crushQ=null,crushFall=null,hammer=null,freeMove=false,aim=null,strikes=[];
 function bestEnemyMove(){
   healMode=foe.healFirst?foeHp<foe.hp:foeHp<foe.hp*HEAL_BELOW&&Math.random()<HEAL_CHANCE;  // Miguel always goes for heals first
-  const T0=types();let best=null,bs=0;
+  const T0=types(),cands=[];let best=null,bs=0;
   for(const axis of['h','v'])for(let i=0;i<N;i++){const L0=lineOf(T0,axis,i);
     for(let o=0;o<N;o++){if(L0[o]>=SP)continue;const[lo,hi]=span(L0,o,axis);
       for(let t=lo;t<=hi;t++){if(t===o)continue;const T=T0.map(r=>r.slice());setLine(T,axis,i,slide(L0,o,t));
         const cnt={};let n=0;matchesIn(T,'all').hit.forEach(k=>{const v=T[Math.floor(k/N)][k%N];cnt[v]=(cnt[v]||0)+1;n++});
         if(!n)continue;const greens=cnt[GREEN]||0,four=Object.values(cnt).some(v=>v>=4),dbl=Object.keys(cnt).length>=2;
         const sc=(healMode&&greens?1e6+greens*1e3:0)+(four?1e4:0)+(dbl?1e3:0)+n+Math.random()*.5;
-        if(sc>bs){bs=sc;best={axis,i,o,t,greens,four,dbl}}}}}
+        if(sc>bs){bs=sc;best={axis,i,o,t,greens,four,dbl}}if(assist)cands.push({sc,m:{axis,i,o,t,greens,four,dbl}})}}}
+  if(assist&&cands.length>1&&Math.random()<assist*ASSIST_MISJUDGE){cands.sort((a,b)=>b.sc-a.sc);const k=1+Math.floor(Math.random()*Math.min(2,cands.length-1));
+    best=cands[k].m;logIt('turn','assist: enemy takes its '+(k===1?'2nd':'3rd')+' best move')}  // the secret assist: now and then the foe misjudges
   return best;
 }
+/* ---------- secret assist (help only; Jamil, Nov 2026) ----------
+   When you fall well behind, the game quietly helps through things players read as luck, never through visible
+   numbers: fewer Diamonds and more of the current piece's weak gem in refills, the foe now and then taking its 2nd or
+   3rd best move, and chance specials (Oren's keg, August's Cross Slash, Lorcan's rubble, Aisling's freeze and mirror)
+   firing less often. `assist` (0..ASSIST_MAX) eases toward its target at the start of each of your turns, so it never
+   switches on or off at once. Off in the finale (you can't lose it) and with ?noassist, which the balance, stress
+   and perf tools pass so their numbers stay honest. Changes show in the Raw battle log. */
+let assist=0,battleRetry=false;
+const ASSIST_OFF=/[?&]noassist/.test(location.search);  // the balance, stress and perf tools load with ?noassist
+function assistTarget(){if(ASSIST_OFF||!foe||foe.key==='August3')return 0;
+  const tot=foe.arm.reduce((a,x)=>a+x[2],0),armF=tot?armDur.reduce((a,d)=>a+Math.max(0,d),0)/tot:0,
+    foeF=foeHp/foe.hp*.6+armF*.4,myF=hp/MAXHP;
+  let t=Math.max(0,(foeF-myF-ASSIST_GAP)/.5);  // how far you are behind the foe, past a fair gap
+  if(turnDmg>=ASSIST_HEAVY)t+=.25;if(battleRetry)t+=.2;  // a heavy enemy turn just landed; a fight retried after cheating death
+  return Math.min(ASSIST_MAX,t)}
+function assistStep(){const was=assist;assist+=(assistTarget()-assist)*ASSIST_EASE;if(assist<.02)assist=0;
+  if(Math.abs(assist-was)>=.05)logIt('turn','assist '+Math.round(assist*100)+'%')}
+const assisted=p=>p*(1-assist*.5);  // a chance special's odds, cut by up to 30% at full assist
+function refillGem(){let t=rnd();if(!assist)return t;
+  if(t===RED&&Math.random()<assist*.5){const n=1+Math.floor(Math.random()*(TYPES-1));if(n!==frozen)t=n}
+  else if(Math.random()<assist*.12){const p=piece();if(p<4&&foe.arm[p]&&foe.arm[p][0]!==frozen)t=foe.arm[p][0]}
+  return t}
 function enemyTick(dt){
   em.time+=dt;const LIFT=.7,SLIDE=1.1,HOLD=.5;
   if(em.time<LIFT)drag.d=0;
@@ -777,10 +803,10 @@ function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.li
   setTimeout(()=>{if(state!=='spell')return;shake();const cells=[];
     for(let i=0;i<N;i++)for(const c of[i,N-1-i]){const g=grid[i][c];if(g&&g.t===SP){vanishCleave(g,true);Stat.note('cross slash cut a cleave gem')}if(g&&g.t<SP&&!cells.includes(g))cells.push(g)}
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
-    phase='enemy';combo=1;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},READ*1000)}
+    phase='enemy';combo=1;crossing=true;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);crossing=false;combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},READ*1000)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
 function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
-  const leave=()=>{state='over';Stat.end('DRIVEN OFF');$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
+  const leave=()=>{state='over';Stat.end('DRIVEN OFF');if(TEST_FOE<0)Prog.at(nextFi());$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
     overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p><p class="q">“Go home, pup.”</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
   if(S&&!/noprelude/.test(location.search)){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(S.lines,'August',leave,{key:foe.key,h:S.h,t:S.t})}else leave()}
 const VANE_IMG=new Image();if(!/[?&]classic/.test(location.search))VANE_IMG.src='img/bodies/Vane_scene.png?v=dev';  // preloaded under the title screen
@@ -832,7 +858,7 @@ function win(){
   winTalked=false;Stat.end('WIN, '+armDur.filter(d=>d<=0).length+'/4 armour destroyed');
   $('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
-  state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();
+  state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
@@ -844,13 +870,22 @@ function riseAgain(){const el=document.createElement('div');el.id='rise';el.inne
 function lose(){
   if(foe.key==='August3'&&Prog.run.revived){state='over';Stat.end('LOSS, risen');riseAgain();return}  // the finale (Jamil): endless lives, never signposted
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();
-  if(!Prog.run.revived)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p><p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
-  else overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p><p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`);
+  const near=howClose();
+  if(!Prog.run.revived)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p>${near}<p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
+  else{Prog.at(0);overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p>${near}<p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`)}
 }
+// the defeat screen shows how close you came (the foe's HP bar and armour left) and, when chance landed the deciding
+// blow (an enemy cascade, Oren's powder keg, August's Cross Slash), says so: a loss to luck reads as "again", not "I can't"
+function howClose(){const pct=Math.max(1,Math.min(100,Math.ceil(foeHp/foe.hp*100))),arm=armDur.filter(d=>d>0).length,k=foe.key;
+  let luck='';if(killBy){if(killBy.cross)luck=`Bad luck: ${k}'s Cross Slash landed the last blow.`;
+    else if(killBy.label==='Black powder')luck='Bad luck: a stray powder keg landed the last blow.';
+    else if(killBy.chain>=2)luck=`Bad luck: the gems fell ${k}'s way, a ×${killBy.chain} cascade.`}
+  return `<div class="near" role="img" aria-label="${k} had ${pct}% of their HP left"><i style="width:${pct}%"></i></div>`+
+    `<p class="nearT">${k}: ${Math.ceil(foeHp)} of ${foe.hp} HP left${arm?' · '+arm+' armour piece'+(arm>1?'s':'')+' left':''}</p>${luck?`<p class="luck">${luck}</p>`:''}`}
 $('over').addEventListener('click',e=>{
   if(state==='intro'){preludeTap(!!e.target.closest('[data-act="fight"]'));return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act==='next'){$('over').classList.remove('shopping');fi=(fi+1)%Prog.order().length;while(Prog.order()[fi]<0)fi=(fi+1)%Prog.order().length;if(fi===0)freshRun();  // skip an extra stop not earned (the island)
+  if(act==='next'){$('over').classList.remove('shopping');fi=nextFi();if(fi===0)freshRun();Prog.at(fi);  // skip an extra stop not earned (the island); saved so a reload can continue here
     const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
   else if(act==='buyrelic'){const R=RELICS[a.dataset.k];if(money<R.price){nudge(a);Sfx.clunk();return}addMoney(-R.price);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
@@ -865,7 +900,9 @@ $('over').addEventListener('click',e=>{
 let satchel=[];try{satchel=JSON.parse(localStorage.getItem('gothicmatchr-satchel')||'[]').filter((k,i,a)=>ITEMS[k]&&a.indexOf(k)===i).slice(0,SATCHEL)}catch(e){}
 const itemIcons={};for(const k in ITEMS)itemIcons[k]=itemArt(k).toDataURL();
 if(!/[?&]classic/.test(location.search))for(const k of['draught','glass','holy','hammer'])itemIcons[k]='img/ui/item_'+k+'.png?v=dev';  // imported item icons (test)
-// a new journey: nothing carries over (a page load, a game over, or after Dask)
+// the next route stop after this fight (skips an extra stop not earned); 0 = the journey is over
+function nextFi(){const n0=Prog.order().length;let n=(fi+1)%n0;while(Prog.order()[n]<0)n=(n+1)%n0;return n}
+// a new journey: nothing carries over (New journey on the title, a game over, or after the finale)
 function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}
 function renderSatchel(){const el=$('satchel');let h='';
@@ -977,7 +1014,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){summonN=0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
+function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&opt.retry);assist=battleRetry?.1:0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
@@ -1093,7 +1130,7 @@ function collapse(){
   for(let c=0;c<N;c++){const fixed=new Set(),keep=[],sl=[];  // slingshots sink to the bottom (Jamil): other specials stay put
     for(let r=N-1;r>=0;r--){const g=grid[r][c];if(!g.pop&&g.t===SL)sl.push(g);else if(!g.pop&&(g.t>=SP))fixed.add(r);else if(!g.pop)keep.push(g)}
     keep.unshift(...sl);
-    let s=0,ki=0;for(let r=N-1;r>=0;r--){if(fixed.has(r))continue;grid[r][c]=keep[ki++]||gem(rnd(),c,-1-(s++))}}
+    let s=0,ki=0;for(let r=N-1;r>=0;r--){if(fixed.has(r))continue;grid[r][c]=keep[ki++]||gem(refillGem(),c,-1-(s++))}}
   state='falling';
 }
 // Star bucket power: tap a gem, then up to 5 random gems of that kind shatter at 1.25x value (free action).
@@ -1669,7 +1706,11 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 // quick-test URL options: ?fight=N starts at fight N (1 = first; past Jack it skips Vane's opening), ?gold=N sets your gold,
 // ?relics=all owns and fills every slot with relics (actives first), ?hp=N starts you at N HP. Combine with &, e.g.
 // ...?art=v2&fight=4&gold=500&relics=all
-freshRun();const QS=new URLSearchParams(location.search);
+// a load continues a journey in progress (Prog.at: the stop after your last win) when it opens on the title screen;
+// test options (?fight, ?notitle, ?noprelude) always start fresh, as before
+const QS=new URLSearchParams(location.search);
+const resumeAt=(()=>{if(QS.has('fight')||QS.has('notitle')||/noprelude/.test(location.search))return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
+if(resumeAt)fi=resumeAt;else freshRun();
 if(!QS.has('release')){const b=document.createElement('button');b.id='testKill';b.type='button';b.textContent='Skip';document.body.appendChild(b);  // playtest build: shown unless ?release;  // ?test: a button that drops the enemy to 1 HP (armour stays) for testing later fights
   b.addEventListener('click',()=>{if(!foe||foeHp<=1||state==='over'||state==='scene')return;foeHp=1;renderFoe();Stat.note('test: foe to 1 HP')})}
 if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
@@ -1677,4 +1718,7 @@ if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.V
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
 if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
-if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
+if(resumeAt){const fo=Prog.forkOpts(fi),unpicked=fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
+  Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
+    {cont:()=>{if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(unpicked?'':FOES[ORD()].name+' · ')+journalDateFor(fi)})}
+else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen

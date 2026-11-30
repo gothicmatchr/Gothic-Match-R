@@ -56,4 +56,4 @@ Then: Jamil's playtest feedback and battle reports; then the pre-launch checklis
 store assets, privacy policy, closed test).
 
 ## Quick test URL params
-`fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle`.
+`fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).

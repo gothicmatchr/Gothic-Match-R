@@ -111,6 +111,10 @@ const POISON_TURNS=3,POISON_HIT=.1;
 const SNATCH_CHANCE=.3,SNATCH_GAP=6;
 // August's Cross Slash: chance on each of his turns, and the weight of the shattered gems as his blows
 const CROSS_CHANCE=.6,CROSS_MULT=.5;
+// Secret assist (help only, game.js): ASSIST_MAX its ceiling (0..1), ASSIST_EASE how far it moves toward its target each of
+// your turns, ASSIST_GAP how far behind the foe you can fall before it starts, ASSIST_HEAVY an enemy turn that counts as
+// heavy, ASSIST_MISJUDGE how often (x assist) the foe takes its 2nd or 3rd best move.
+const ASSIST_MAX=.6,ASSIST_EASE=.35,ASSIST_GAP=.15,ASSIST_HEAVY=25,ASSIST_MISJUDGE=.5;
 // quick-test: ?reset=1 wipes saved progress (relics, run, satchel, gold) before anything loads
 try{if(new URLSearchParams(location.search).get('reset'))for(const k of['gothicmatchr-progress','gothicmatchr-run','gothicmatchr-satchel','gothicmatchr-gold'])localStorage.removeItem(k)}catch(e){}
 const ARM_S=1.25;  // arm size for every figure (enemies may set their own armS); imported arm sheets are scaled to match

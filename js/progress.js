@@ -50,6 +50,7 @@ const Prog=(()=>{
   function finishedRun(){p.runs=(p.runs||0)+1;save()}
   function newRun(){p.owned=[];p.equipped=[];p.wins={};p.trader=false;run={picks:{},next:[],journal:[],allies:[],revived:false};save()}  // nothing outlives a journey (Jamil): relics, wins, the Pedlar, allies
   function revive(){run.revived=true;save()}  // the Envoy's one cheat of death per journey
+  function at(i){if(i===undefined)return run.at||0;run.at=i;save()}  // the route stop to resume at on the next load (0 = no journey to continue)
   // the journey (Jamil: you don't meet everyone in one run): ROUTE slots, three of them forks chosen on the map (run.picks);
   // an unpicked fork shows its first option until the map is answered. ?fight=N plays FOES[N-1] alone (testing).
   function pickOf(i){const s=ROUTE[i];if(typeof s==='string')return s;if(s.extra)return flag(s.flag)?s.extra:null;  // an extra stop only for those who earned it (the island)
@@ -78,7 +79,7 @@ const Prog=(()=>{
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
   function log(entry){run.journal.push(entry);save()}
   function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events (Jack's breastplate)
-  return{on,revive,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
+  return{on,revive,at,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
 // the route: fixed stops and forks. Fork 2 offers Oren or whichever of Varro/Morwen you passed by ('*').
 // ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.
