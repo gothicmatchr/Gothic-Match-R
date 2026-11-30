@@ -1369,6 +1369,8 @@ const SPS=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{sr
 const spOk=()=>SPS&&SPS.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 function spr(c,row,f,x,y,flip){const z=cell/30,w=Math.round(SPW*z),h=Math.round(SPH*z),X=Math.round(x),Y=Math.round(y-h/2);
   if(!flip)return c.drawImage(SPS,f*SPW,row*SPH,SPW,SPH,X-Math.round(w/2),Y,w,h);c.save();c.translate(X,0);c.scale(-1,1);c.drawImage(SPS,f*SPW,row*SPH,SPW,SPH,-Math.round(w/2),Y,w,h);c.restore()}
+function wardIco(){if(!spOk())return icons[1];if(!wardIco.u){const c=document.createElement('canvas');c.width=c.height=38;c.getContext("2d").drawImage(SPS,4*SPW+11,8*SPH+7,34,38,2,0,34,38);  // the ward badge and its flying icon: GPT's ward shield (spell row 8)
+  try{wardIco.u=c.toDataURL()}catch(e){return icons[1]}}return wardIco.u}
 function spellAnim(row,x,y,delay,fps){if(!spOk()||anims.length>=(lowFx?6:14))return false;anims.push({s:1,r:row,n:6,fps:fps||12,x,y,t:-(delay||0)});return true}
 const fxOk=()=>FXS&&FXS.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 function fxAnim(k,x,y,delay){if(!fxOk()||anims.length>=(lowFx?6:14))return;anims.push({r:FXR[k],g:!!FXGROUND[k],x,y,t:-(delay||0)})}
@@ -1762,7 +1764,7 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 
 icons=[0,1,2,3,4,5].map(t=>{try{return gemCanvas(t,64).toDataURL()}catch(e){return ''}});  // (an imported gem sheet opened from file:// taints the canvas)
 $('pwIcon').src=icons[RED];
-$('wardTag').style.setProperty('--ico','url('+icons[1]+')');$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
+$('wardTag').style.setProperty('--ico','url('+wardIco()+')');if(SPS&&!SPS.naturalWidth)SPS.addEventListener('load',()=>$('wardTag').style.setProperty('--ico','url('+wardIco()+')'));$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
 if(ART2){  // V2 has no top bar: HP lives on the board's side bars; Ward/Pierce sit in the stage's bottom-left, gold + merchant bottom-right
   const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
   L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
@@ -1774,7 +1776,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
       if(n<GOBLET_N){nudge(b);Sfx.clunk();buzz(15);pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>Needs '+GOBLET_N+' diamonds on the board</small>');return}}
     Stat.act('you','chalice ('+(t===STAR?'Goblet':GEMS[t].n)+')');gauge[t]=shown[t]=0;gq[t]=[];riposte();if(t===4)startSelect(t);else if(t===STAR)gobletBlast();else{Sfx.bucket();flash(b,'fire')}  // buckets no longer damage the enemy
     // bucket bonuses fly to where they land instead of being described
-    if(t===1){ward=1;Sfx.fx('ward');{const v=$('vbMe').getBoundingClientRect();spellAnim(8,v.left+v.width/2,v.top+v.height/2)}const w=$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,icons[1],1,()=>w.classList.remove('due'))}
+    if(t===1){ward=1;Sfx.fx('ward');const w=$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
