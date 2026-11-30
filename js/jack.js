@@ -79,12 +79,13 @@ const Mutt=(()=>{
 
 const Vial=(()=>{
   let el=null,fl=null;
-  function toss(from,to,onHit){if(!el){el=document.createElement('canvas');el.id='vialfly';el.width=9;el.height=13;el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
-    const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect(),s=r&&r.width?r.width/180:2;el.style.width=9*s+'px';el.style.height=13*s+'px';el.style.display='';
-    fl={from,to,t:0,dur:.75,s,onHit}}
+  function toss(from,to,onHit){if(!el){el=document.createElement('canvas');el.id='vialfly';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
+    const sp=typeof spOk==='function'&&spOk(),W=sp?SPW:9,H=sp?SPH:13;el.width=W;el.height=H;  // GPT's tumbling vial (spell row 15) at the board's pixel size, else Jack's own
+    const f=document.querySelector('#foe .fig'),r=f&&f.getBoundingClientRect(),s=sp?cell/30:r&&r.width?r.width/180:2;el.style.width=W*s+'px';el.style.height=H*s+'px';el.style.display='';
+    fl={from,to,t:0,dur:.75,s,onHit,sp,W,H}}
   function tick(dt){if(!fl)return;fl.t+=dt;const k=Math.min(1,fl.t/fl.dur),x=fl.from[0]+(fl.to[0]-fl.from[0])*k,y=fl.from[1]+(fl.to[1]-fl.from[1])*k-120*Math.sin(Math.PI*k),s=fl.s;
-    const c=el.getContext('2d');c.clearRect(0,0,9,13);c.drawImage(JackArt.vial(Math.floor(fl.t*8)%2===1),0,0);   // tumbling end over end
-    el.style.transform=`translate(${Math.round((x-4.5*s)/s)*s}px,${Math.round((y-6.5*s)/s)*s}px)`;
+    const c=el.getContext('2d');c.clearRect(0,0,fl.W,fl.H);if(fl.sp)c.drawImage(SPS,(Math.floor(fl.t*12)%6)*SPW,15*SPH,SPW,SPH,0,0,SPW,SPH);else c.drawImage(JackArt.vial(Math.floor(fl.t*8)%2===1),0,0);   // tumbling end over end
+    el.style.transform=`translate(${Math.round((x-fl.W/2*s)/s)*s}px,${Math.round((y-fl.H/2*s)/s)*s}px)`;
     if(k>=1){const h=fl.onHit;fl=null;el.style.display='none';h&&h()}}
   return{toss,tick,get busy(){return!!fl}};
 })();

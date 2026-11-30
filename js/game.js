@@ -1429,8 +1429,10 @@ function drawFx(){
   for(const k of slacks){const ox=br.left+(k.c+.5)*cell,oy=br.top+(k.r+.5)*cell,e=Math.exp(-k.t*9)*Math.cos(k.t*34),gx=ox+k.px*e,gy=oy+k.py*e;
     const L=Math.hypot(k.px,k.py),ang=L>2?Math.atan2(-k.py,-k.px):-Math.PI/2;crossbow(fctx,ox,oy-cell*.15,ang,Math.min(1,L/(cell*2.2))*Math.abs(e),gx,gy,1,Math.min(1,(.45-k.t)*6))}
   if(proj){fctx.save();proj.trail.forEach(([x,y],i)=>{const f=i/proj.trail.length;fctx.globalAlpha=f*.8;fctx.fillStyle=i%2?'#ffffff':'#7ff5e1';const z=cell*.42*f;fctx.fillRect(x-z/2,y-z/2,z,z)});fctx.restore();
+    if(spOk()){const fx=proj.vx<0,fy=proj.vy<0,z=cell/30,w=Math.round(SPW*z),h=Math.round(SPH*z);fctx.save();fctx.translate(Math.round(proj.x),Math.round(proj.y));fctx.scale(fx?-1:1,fy?-1:1);  // GPT's slingshot stone, mirrored (never rotated) so its streak trails its flight
+      fctx.drawImage(SPS,(Math.floor(proj.spin/1.6)%4)*SPW,14*SPH,SPW,SPH,-Math.round(w*.6),-Math.round(h/2),w,h);fctx.restore()}else{
     const z=cell*1.3*(proj.hit?1+Math.sin(proj.hold*40)*.12:1);
-    fctx.save();fctx.translate(proj.x,proj.y);fctx.rotate(proj.spin);if(lowFx)fctx.drawImage(im,-z/2,-z/2,z,z);else{const gs=glowSprite(SL,'#7ff5e1',12),gz=z*(1+2*gs.pad/cell);fctx.drawImage(gs,-gz/2,-gz/2,gz,gz)}fctx.restore();
+    fctx.save();fctx.translate(proj.x,proj.y);fctx.rotate(proj.spin);if(lowFx)fctx.drawImage(im,-z/2,-z/2,z,z);else{const gs=glowSprite(SL,'#7ff5e1',12),gz=z*(1+2*gs.pad/cell);fctx.drawImage(gs,-gz/2,-gz/2,gz,gz)}fctx.restore();}
     if(proj.hit){fctx.save();fctx.globalAlpha=Math.min(1,proj.hold*4);fctx.fillStyle='#fff';fctx.beginPath();fctx.arc(proj.x,proj.y,cell*.9,0,Math.PI*2);fctx.fill();fctx.restore()}}
   drawHammer();
   for(const w of wisps){if(w.t<0)continue;const k=w.t/w.dur,e=k*k*(3-2*k),x=w.sx+(w.tx-w.sx)*e+Math.sin(k*Math.PI)*w.w*.3,y=w.sy+(w.ty-w.sy)*e-Math.sin(k*Math.PI)*60;
