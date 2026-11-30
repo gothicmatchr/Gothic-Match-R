@@ -6,7 +6,7 @@ const Pose=(()=>{
   const J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]}; // joints (an enemy's rig may override with rig.J)
   const pct=(x,y)=>((x-RIG.ox)/RIG.w*100)+'% '+((y-RIG.oy)/RIG.h*100)+'%';
   const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1};let REST={...REST0};
-  const THREAT={rU:-12,rF:-168,lU:30,lF:150,lean:-2,ty:-2,sc:1.03};
+  const THREAT={rU:-12,rF:-168,lU:0,lF:0,lean:-2,ty:-2,sc:1.03};
   let el={},cur={...REST},strike=null,queue=[],t=0,face=null,on=false,settled=false,tired=false,tk=0;
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
   // to brace on the frame below. tk eases 0..1 so it settles in; breath() gives the phase for breath puffs.
@@ -95,7 +95,7 @@ const Pose=(()=>{
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
-  const OFF=.35;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
+  const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
   function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
@@ -132,7 +132,7 @@ const Pose=(()=>{
       if(I.jit){b.rF+=Math.sin(t*23)*I.jit;b.rU+=Math.sin(t*17+1)*I.jit*.6}}  // each fighter's own idle: breath, sway, a tremble of fury
     if(limp&&!threat){const ph=(t%2.6)/2.6,dip=ph<.18?Math.sin(ph/.18*Math.PI):0;b.ty+=2+dip*4;b.lean+=-1.2+dip*-2.2}  // a hunch, and the lurch
     if(tk>.01){const k=tk,br=Math.sin(t*2*Math.PI*1.3);  // heavy, quick breathing
-      b.ty+=k*(TIRED.ty+br*2.4);b.lean+=k*TIRED.lean;b.lU+=k*(TIRED.lU-b.lU);b.lF+=k*(TIRED.lF-b.lF);b.rU*=1-.5*k;b.rF*=1-.4*k}
+      b.ty+=k*(TIRED.ty+br*2.4);b.lean+=k*TIRED.lean;b.lU+=k*(TIRED.lU-b.lU);b.lF+=k*(TIRED.lF-b.lF);const tF=b.rF<-90?-345:15;b.rU+=k*(6-b.rU)*.6;b.rF+=k*(tF-b.rF)*.7}  // the weapon arm sags down the inside (scaling it swung the fist out past the stage edge)
     return b}
   function apply(){
     if(typeof ART2!=='undefined'&&ART2){  // V2 art: the compositor draws the arms; the figure only moves in whole art pixels

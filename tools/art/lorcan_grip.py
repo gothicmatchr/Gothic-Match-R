@@ -15,14 +15,14 @@ WOOD = [h(c) for c in ('#2a1a12', '#4a3020', '#6e4a30', '#9a6a44', '#c4945e')]
 STEEL = [h(c) for c in ('#1c1e26', '#2e3240', '#4a505e', '#6e7684', '#9aa2ae', '#c4cad2', '#eceef2')]
 GOLD = [h(c) for c in ('#3a2a10', '#6b4e1e', '#a07a32', '#c9a24a', '#e8d08a')]
 a = np.array(Image.open(P).convert('RGBA'))
-fist = np.asarray(Image.open('img/hands.png').convert('RGBA'))[0:48, 144:192]
+fist = np.asarray(Image.open('img/hands.png').convert('RGBA'))[0:48, 144:192][:, ::-1]   # mirrored: raised, the thumb shows outside
 X0, Y0 = 648, 213
 p = a[:, X0:X0 + 216]; H = p.shape[0]
 p[Y0:] = 0
 SY, DX = 16, 137                       # fist source row at the bracer's edge; x shift centres it under the forearm
 CX, CY = DX + 23.5, Y0 + (30 - SY)     # grip centre: the middle of the curled-finger row
-d = np.array([2, 1]) / 5 ** .5         # along the haft, toward the head (down and out)
-n = np.array([1, -2]) / 5 ** .5        # across it, toward the lit top side
+d = np.array([-2, 1]) / 5 ** .5        # mirrored (the rig keeps raised forearms unmirrored)         # along the haft, toward the head (down and out)
+n = np.array([-1, -2]) / 5 ** .5        # across it, toward the lit top side
 w = np.zeros((H, 216, 4), np.uint8)
 def shade(ramp, t):                    # t 0 (dark) .. 1 (lit), stepped
     return ramp[min(len(ramp) - 1, max(0, int(t * len(ramp))))]

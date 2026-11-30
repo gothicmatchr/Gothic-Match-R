@@ -90,9 +90,9 @@ for key in (sys.argv[1:] or FIG):
     mk = lambda: fist(wd, skin, r=row, src_ramps=src, dst=dst)
     # right (weapon) arm
     p = a[:, 648:864]; p[yR:] = 0
-    fR = mk()
+    fR = mk()[:, ::-1]                                # mirrored: raised, it shows the thumb outside as the rig's old mirroring did
     CY = yR - 1 + round(13 * fR.shape[0] / 32)       # grip line: the curled-finger row
-    w = draw(H, 216, cxR + .5, CY, d, weapon(**wargs))
+    w = draw(H, 216, cxR + .5, CY, (-d[0], d[1]), weapon(**wargs), mirror=True)   # mirrored: the rig keeps raised forearms unmirrored
     m = (w[..., 3] > 0) & (np.arange(H)[:, None] >= (0 if d[1] < 0 else yR - 2))   # a reverse grip lies over the forearm
     p[m] = w[m]
     paste(p, fR, yR - 1, cxR)

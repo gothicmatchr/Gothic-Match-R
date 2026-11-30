@@ -46,10 +46,11 @@ def fist(width, ramp, top=16, r=0, c=3, ink=INK, src_ramps=('skin',), dst=None):
     cols = np.where(o[..., 3].any(0))[0]
     return o[:, cols.min():cols.max() + 1]
 
-def draw(H, W, cx, cy, d, shape, ink=INK):
+def draw(H, W, cx, cy, d, shape, ink=INK, mirror=False):
     """Weapon layer H x W: shape(u, v) -> colour or None, u along unit vector d from (cx, cy), v across (d rotated -90).
+    mirror: the weapon is drawn mirrored left-right (the rig no longer mirrors raised forearms), lit side kept on top.
     Returns the layer with an ink outline."""
-    d = np.array(d, float); d /= np.hypot(*d); n = np.array([d[1], -d[0]])
+    d = np.array(d, float); d /= np.hypot(*d); n = np.array([-d[1], d[0]]) if mirror else np.array([d[1], -d[0]])
     w = np.zeros((H, W, 4), np.uint8)
     for y in range(H):
         for x in range(W):

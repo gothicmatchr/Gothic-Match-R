@@ -16,7 +16,7 @@ a = np.array(Image.open(P).convert('RGBA'))
 X0, Y0 = 648, 214
 p = a[:, X0:X0 + 216]; H = p.shape[0]
 p[Y0:] = 0
-f = fist(17, PALE)
+f = fist(17, PALE)[:, ::-1]                       # mirrored: raised, the thumb shows outside (the rig no longer mirrors)
 FX = 148 - f.shape[1] // 2                          # centred under her sleeve (x 137..156)
 CX, CY = 148.5, Y0 + round(11 * f.shape[0] / 32)  # grip line: the curled-finger row
 def stiletto(u, v):
@@ -27,7 +27,7 @@ def stiletto(u, v):
         half = 1.6 * (1 - (u - 11.5) / 34) + .5
         if abs(v) <= half: return STEEL[6] if v > half - 1 else STEEL[3] if v < -half + 1 else STEEL[4]
     return None
-w = draw(H, 216, CX, CY, (2, 1), stiletto)
+w = draw(H, 216, CX, CY, (-2, 1), stiletto, mirror=True)   # mirrored: the rig keeps raised forearms unmirrored
 m = (w[..., 3] > 0) & (np.arange(H)[:, None] >= Y0)
 p[m] = w[m]
 on = f[..., 3] > 0

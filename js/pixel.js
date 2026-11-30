@@ -147,7 +147,9 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Harrow's shirt is worn over his leather
   // hands are painted hanging down (thumb forward, back of the hand to us); a forearm raised past level shows the palm,
   // so it is drawn mirrored about the elbow and the thumb lands on the outside (Jamil: thumbs were on the wrong side)
-  const handFlip=q=>!(typeof foe!=='undefined'&&foe&&foe.noHandFlip)&&Math.abs((((q%360)+540)%360)-180)>100;
+  // forearm mirroring is off (foe.handFlip turns it on): it flicked across-the-palm weapons to the other side of the fist mid-swing;
+  // the weapons are drawn mirrored in the arm sheets instead (tools/art/regrip.py)
+  const handFlip=q=>!!(typeof foe!=='undefined'&&foe&&foe.handFlip)&&Math.abs((((q%360)+540)%360)-180)>100;
   const limb=(U,F,S,E,aU,aF,noF,part)=>{const s=rp(S),e=rp(E),qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
     if(part!=='F'){const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y)}if(part==='U')return;
@@ -578,15 +580,26 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
  const pt=Pose.tick;Pose.tick=(dt,th)=>{pt(dt,th);Comp.tick(dt)};
  const sa=Scars.attach;Scars.attach=(b,a,rig)=>{sa(b,a,rig);Comp.attach(b,a,rig)};
  const sk=Scars.skin,sr=Scars.armour;Scars.skin=n=>{sk(n);scarVer++;Comp.sig=''};Scars.armour=(p,h)=>{sr(p,h);Comp.sig='';Comp.outl={}}}  // armour dents never touch the arms: keep their rotation cache
-// August2 (Jamil): a second sword in his off hand, tellingly eldritch: a violet blade with green-lit runes and a black guard,
-// drawn hanging from the fist of the left forearm (it turns with the rig like any held weapon)
+// August2 (Jamil): a second sword in his off hand, tellingly eldritch: a violet blade with green-lit runes and a black guard.
+// Held across the palm like every weapon (Jamil: never along the forearm): the grip lies behind the curled fingers, the
+// blade leaves past the thumb at a cocked-wrist 2:1 angle, painted BEHIND the fist (destination-over) with an ink outline.
 function eldritchBlade(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data;let y1=-1,xs=0,n=0;
   for(let y=H-1;y>=0&&y1<0;y--)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]){y1=y;break}if(y1<0)return;
-  for(let y=y1-6;y<=y1;y++)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]){xs+=X;n++}const cx=Math.round(xs/n),V=RAMPS.violet,G=RAMPS.verdigris,O=RAMPS.obsidian,R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
-  const gy=y1-1,L=66;R(O[0],cx-7,gy-1,15,4);R(O[3],cx-6,gy,13,2);R(V[3],cx-6,gy,13,1);R(G[3],cx-7,gy,1,2);R(G[3],cx+7,gy,1,2);   // black guard, green-lit tips
-  for(let k=0;k<L;k++){const y=gy+3+k,w=k>L-8?Math.max(1,Math.round((L-k)/1.6)):5;R(O[0],cx-Math.ceil(w/2)-1,y,w+2,1);R(V[3],cx-Math.ceil(w/2),y,w,1);if(w>=3){R(V[5],cx-1,y,1,1);R(V[4],cx,y,1,1);R(V[2],cx+1,y,2,1)}
-    if(k%7===3&&k<L-8){R(G[4],cx,y,1,1);R(G[3],cx-1,y+1,1,1)}}                                                                 // runes glowing down the fuller
-  R(V[5],cx,gy+4,1,3)}
+  for(let y=y1-6;y<=y1;y++)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]){xs+=X;n++}
+  const V=RAMPS.violet,G=RAMPS.verdigris,O=RAMPS.obsidian,cx=xs/n,cy=y1-8,dx=2/Math.sqrt(5),dy=1/Math.sqrt(5),L=44,col={};
+  const shape=(u,v)=>{if(u>=-12&&u<-9&&Math.abs(v)<=2.6)return G[3];                                   // pommel
+    if(u>=-9&&u<5&&Math.abs(v)<=1.8)return v>.6?O[4]:O[2];                                                  // black grip, in the fist
+    if(u>=5&&u<=7.5&&Math.abs(v)<=5)return Math.abs(v)>4?G[3]:v>1?O[4]:O[2];                                // black guard, green-lit tips
+    if(u>7.5&&u<=7.5+L){const k=(u-7.5)/L,h=2.6*(k<.75?1:Math.max(.15,(1-k)/.25));if(Math.abs(v)>h)return null;
+      if(Math.abs(v)<.7&&Math.round(u)%7===3&&k<.75)return G[4];                                           // runes down the fuller
+      return v>h-1.1?V[5]:v<-h+1.1?V[2]:v>0?V[4]:V[3]}return null};
+  for(let y=Math.max(0,Math.floor(cy-30));y<Math.min(H,cy+40);y++)for(let X=Math.max(0,Math.floor(cx-30));X<Math.min(W,cx+50);X++){
+    const ux=X+.5-cx,uy=y+.5-cy,u=ux*dx+uy*dy,v=ux*dy-uy*dx,k=shape(u,v);if(k)col[y*W+X]=k}
+  const ink={};for(const key in col){const X=key%W,y=(key-X)/W;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=(y+b)*W+X+a;if(!col[q])ink[q]=O[0]}}
+  x.globalCompositeOperation='destination-over';
+  for(const key in col){const X=key%W;x.fillStyle=col[key];x.fillRect(X,(key-X)/W,1,1)}
+  for(const key in ink){const X=key%W;x.fillStyle=ink[key];x.fillRect(X,(key-X)/W,1,1)}
+  x.globalCompositeOperation='source-over'}
 /* ---------- chapel backdrop ---------- */
 const CATH_BG=new Image();CATH_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Zabulon'){bgStatic=backdrop(foe);drawBackdrop(1)}};CATH_BG.src='img/bg/cathedral.png?v=dev';  // GPT's cathedral nave (Zabulon, tools/art/import_cathedral.py)
 const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Vane'){bgStatic=backdrop(foe);drawBackdrop(1)}};VANE_BG.src='img/bg/vane.png?v=dev';  // the opening scene's room
