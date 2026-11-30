@@ -1810,7 +1810,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 // a load continues a journey in progress (Prog.at: the stop after your last win) when it opens on the title screen;
 // test options (?fight, ?notitle, ?noprelude) always start fresh, as before
 const QS=new URLSearchParams(location.search);
-const resumeAt=(()=>{if(QS.has('fight')||QS.has('notitle')||/noprelude/.test(location.search))return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
+const resumeAt=(()=>{if(QS.has('fight')||QS.has('from')||QS.has('notitle')||/noprelude/.test(location.search))return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
 if(resumeAt)fi=resumeAt;else freshRun();
 if(!QS.has('release')){const b=document.createElement('button');b.id='testKill';b.type='button';b.textContent='Skip';document.body.appendChild(b);  // playtest build: shown unless ?release;  // ?test: a button that drops the enemy to 1 HP (armour stays) for testing later fights
   b.addEventListener('click',()=>{if(!foe||foeHp<=1||state==='over'||state==='scene')return;foeHp=1;renderFoe();Stat.note('test: foe to 1 HP')})}
@@ -1818,8 +1818,10 @@ if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.V
   Prog.p.equipped=Object.keys(RELICS).filter(id=>RELICS[id].act).slice(0,3)}
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
 if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
+else if(QS.get('from')){const k=(FOES[+QS.get('from')-1]||{}).key,i=ROUTE.findIndex(s=>s===k||s.extra===k||(s.opts&&s.opts.includes(k)));  // ?from=N: a fresh journey that starts at FOES[N-1]'s route stop and carries on (Jamil)
+  if(i>=0){freshRun();if(typeof ROUTE[i]!=='string'&&!ROUTE[i].extra)Prog.choose(i,k);fi=i}}
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
 if(resumeAt){const fo=Prog.forkOpts(fi),unpicked=fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
     {cont:()=>{if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(unpicked?'':FOES[ORD()].name+' · ')+journalDateFor(fi)})}
-else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
+else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
