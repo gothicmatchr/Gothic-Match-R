@@ -1,0 +1,61 @@
+You are a sound designer for a gothic match-3 battle game on Android (dark-fantasy, Castlevania-era mood: candlelit chapels,
+armoured knights, witches, crows). Make a complete suite of SOUND EFFECTS (no music).
+
+VIBE
+- Physical sounds: weighty, natural, metallic. Real materials: forged steel, plate armour, chain, iron, old oak, stone,
+  leather, gold coins, glass, crystal, bronze bells. Close-miked, dry room, slight stone-chapel reflection. No cartoon,
+  no 8-bit chiptune bleeps, no whooshy "mobile game" sounds.
+- Magic sounds: ethereal. Breathy choir pads, glass harmonica, bowed crystal, reversed bell tails, soft shimmer, airy wind.
+  Tune any pitched tone to D harmonic minor (D E F G A Bb C#) so it sits on top of the music.
+- Hits should feel heavy but short: strong transient, quick decay. They play many times a minute, so they must not tire the ear.
+
+TECH SPECS (every file)
+- OGG Vorbis (or WAV 16-bit if you can't), 44.1 kHz, mono.
+- Peak normalised to -1 dBFS, no clipping, no DC offset. Trim leading silence to under 5 ms; fade out tails cleanly.
+- Length: UI/gem sounds 0.1–0.4 s, hits 0.3–0.8 s, magic 0.8–2.5 s. Nothing over 3 s.
+- Original or CC0 material only (no copyrighted samples). No voices that speak words.
+- Exact file names below (lowercase). Give 2 variations of the most frequent ones (_a, _b) where marked *.
+- If you can't render real audio, write a Python script (numpy + scipy/soundfile only, seeded random) that synthesises
+  each file to these specs, layering noise bursts, resonant filters and inharmonic metal partials, and run it.
+
+PHYSICAL (weighty, natural, metallic)
+1. match.ogg*        three-plus gems clear: a struck crystal / small glass chime, bright, short. Plays rapidly, pitch-stepped by the game.
+2. pop.ogg           a single gem pops: lighter glass tick.
+3. clunk.ogg*        generic UI / countdown / cleave gem cracking: a heavy oak block knocked on stone, dull and short.
+4. snap.ogg          a buckle or latch clicks shut (toggles, snapping into place).
+5. hit.ogg*          the enemy strikes you: leather-gloved punch into plate armour, a thud plus thin plate rattle.
+6. crush.ogg         a heavy blow crumples armour: plate metal bending and buckling, deep and crunchy.
+7. anvil.ogg         armour piece breaks off / a failed challenge: hammer on anvil with a bright ring tail.
+8. boom.ogg          a big combo lands: low wooden-and-stone impact, chest-deep thump, short rumble.
+9. forge.ogg         a special gem is forged: hammer strike plus a short bronze bell ring and a metal latch.
+10. gold.ogg*        coins scooped from a pouch, a handful of heavy gold pieces.
+11. gold_perfect.ogg a bigger coin pour finishing on a soft bell.
+12. bucket.ogg       a chalice empties its power: a metal goblet tipped out, hollow pewter ring.
+13. sling.ogg        a leather sling whirls and releases.
+14. spill.ogg        stones and grit tumble across the board.
+15. vial.ogg         a glass vial thrown and shattering.
+16. bell.ogg         the killing blow: one deep cathedral bell strike in D with a long, clean tail (2.5 s).
+17. armour_drop.ogg  a broken pauldron/helm clatters to a stone floor.
+18. blade_draw.ogg   a sword drawn from a leather scabbard, steel ring at the end.
+19. footstep.ogg*    a heavy armoured step on stone (for the stagger).
+
+MAGIC (ethereal)
+20. drain.ogg        life drawn out of you: an airy downward choir swell with a cold hollow wind.
+21. fizzle.ogg       a spell is smothered / blocked: a soft hiss collapsing into a muffled cloth thump.
+22. ward.ogg         a protective ward rises: bowed crystal swelling up, clear and bright, ending on a soft shimmer.
+23. ward_block.ogg   the ward absorbs a blow: glassy dome ring with a short metallic shimmer.
+24. heal.ogg         you heal: gentle rising glass-harmonica arpeggio (D–F–A), warm, 1 s.
+25. foe_heal.ogg     the enemy heals: the same idea but darker, lower, slightly detuned.
+26. eldritch.ogg     the witch's eldritch blast: dark reversed-choir rush building to a violet burst, then a low ghostly tail (2 s). Menacing, not loud.
+27. freeze.ogg       a gem is frozen: crackling frost forming over glass, high and brittle.
+28. curse.ogg        a curse settles on you: slow descending whisper-pad with a faint bell under it.
+29. power_full.ogg   the enemy's power bar fills (warning): a tense rising shimmer that stops short.
+30. summon.ogg       a familiar or ally is summoned: a smoky swirl, airy sweep with a soft low pulse.
+31. feathers.ogg     angel feathers drift down after the killing blow: very soft airy shimmer with faint distant choir.
+32. star.ogg         a star power is ready to choose: a sparkling crystal twinkle, sustained 1 s.
+33. portal.ogg       a portal opens: a deep resonant hum widening into an airy rush.
+34. wind.ogg         a cold supernatural wind gust over the board.
+
+DELIVERY
+- A zip with every file, plus a short table: file name, length, one-line description.
+- Keep the whole set feeling like one family: same room, same tuning, consistent loudness (match ~-18 LUFS short-term for hits, magic slightly quieter).
