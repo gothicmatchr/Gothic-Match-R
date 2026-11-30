@@ -159,15 +159,15 @@ Combined 6 battles per enemy:
 - Possibly undertuned: **Morwen** (easiest after Jack, clearly below fork partner Varro and stop-5 rival Oren),
   **Dask** (plays like a mid-route fight, easier than Oren before him).
 - About right: Jack (opener), Isolde → Lorcan → Aisling rising, finale.
-- Next step agreed with Jamil: not yet. When asked, run ~10 assist-off battles each for Harrow, Morwen, Varro, Oren, Dask
+- Next step agreed with Jamil: not yet (asked again 30 Nov: skip for now). When asked, run ~10 assist-off battles each for Harrow, Morwen, Varro, Oren, Dask
   (`BOT=human FOE=<index> node tools/tests/balance.js 10`, FOES index: Jack 0, Harrow 1, Varro 2, August 3, Morwen 4,
   Oren 5, Dask 6) before changing any values. To judge the assist: ~10 per enemy each way, comparing only fights where it
   switched on.
 
 ## 6. Still open
-1. **Enemy turn length.** Options to propose to Jamil before coding (keep `READ`): trim `ENEMY_PAUSE` 1.2 s and the
+1. **Enemy turn length.** DONE 30 Nov (Jamil: trim): `ENEMY_PAUSE` .6, lift/slide/hold .4/.7/.3, READ kept. Was: Options to propose to Jamil before coding (keep `READ`): trim `ENEMY_PAUSE` 1.2 s and the
    0.7/1.1/0.5 s lift-slide-hold in `enemyTick`, or tap to fast-forward the slide.
-2. **Gentler option.** No difficulty setting; the assist may cover part of this. Ask Jamil.
+2. **Gentler option.** DONE 30 Nov: Options > Mode, Story mode (`STORYMODE`, every blow ×`STORY_DMG` .75, marked in the battle log). Was: No difficulty setting; the assist may cover part of this. Ask Jamil.
 3. **Onboarding test.** Watch 3–5 first-time players through Poor Jack (armour order/weakness, chalices, cleave).
 4. **Colour check.** Simulate the gem sheet under protanopia/deuteranopia/tritanopia; Goblet vs Plus first.
 5. **Cloud/backup save** for Capacitor (Android Auto Backup or Play Games saved games) before launch.

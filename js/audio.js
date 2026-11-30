@@ -133,5 +133,7 @@ const Sfx=(()=>{
     sfxIn.addEventListener('change',()=>Sfx.match(4))}  // preview the effects level when the slider is let go
   const ss=document.getElementById('sfxSet'),sn=document.getElementById('sfxSetName'),showSet=()=>{if(sn)sn.textContent=Sfx.remix?'Remix':'Original'};
   if(ss)ss.addEventListener('click',()=>{unlock();Sfx.setSet(!Sfx.remix);showSet();setTimeout(()=>Sfx.hit(),400)});showSet();
+  const sb=document.getElementById('storyBtn'),sbn=document.getElementById('storyName'),showStory=()=>{if(sbn)sbn.textContent=STORYMODE?'Story':'Normal'};
+  if(sb)sb.addEventListener('click',()=>{STORYMODE=!STORYMODE;try{localStorage.setItem('gothicmatchr-story',STORYMODE?'1':'0')}catch(e){}showStory()});showStory();
   show();
 })();

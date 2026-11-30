@@ -228,7 +228,7 @@ function eldFizzle(){const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.
 let killBy=null,crossing=false;
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+label+' stopped by your ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
-  if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);
+  if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
   if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);renderMe();
   if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
@@ -424,7 +424,7 @@ function refillGem(){let t=rnd();if(!assist)return t;
   else if(Math.random()<assist*.12){const p=piece();if(p<4&&foe.arm[p]&&foe.arm[p][0]!==frozen)t=foe.arm[p][0]}
   return t}
 function enemyTick(dt){
-  em.time+=dt;const LIFT=.7,SLIDE=1.1,HOLD=.5;
+  em.time+=dt;const LIFT=.4,SLIDE=.7,HOLD=.3;  // was .7/1.1/.5 (Jamil: shorter enemy turns)
   if(em.time<LIFT)drag.d=0;
   else if(em.time<LIFT+SLIDE){const p=(em.time-LIFT)/SLIDE,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;drag.d=(em.t-em.o)*cell*e}
   else if(!em.done){em.done=true;drag=null;firstStep=true;mvSlide=true;setLine(grid,em.axis,em.i,slide(lineOf(grid,em.axis,em.i),em.o,em.t));hl={axis:em.axis,i:em.i,life:1.2};shake();buzz(60)}
@@ -453,7 +453,7 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
     setTimeout(()=>{if(state!=='spell')return;
       if(ward||wardAtTurn){ward=0;wardAtTurn=0;renderMe();flash($('vbMe'),'heal');Sfx.clunk();wardFx();pop('<span style="color:#8fc8ff">Blocked!</span><small>Your ward swallows the blast</small>','foe');
         setTimeout(()=>{if(state==='spell')sayText(foe.lines.nuisance[0])},500)}
-      else{const d=Math.round(MAXHP/3);hp=Math.max(0,hp-d);renderMe();enemyStrikeFx(d);Sfx.hit(true);hitStop=.1;
+      else{const d=storyD(Math.round(MAXHP/3));hp=Math.max(0,hp-d);renderMe();enemyStrikeFx(d);Sfx.hit(true);hitStop=.1;
         const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');pop('<span style="color:#c89aff">Eldritch blast -'+d+'</span>','foe')}
       setTimeout(()=>{if(state!=='spell')return;dark.classList.remove('on');
         for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.spell)continue;  // refill in place, never making a match
@@ -696,7 +696,7 @@ function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';sa
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+(foe.dogs?'The dogs are loosed!':foe.key+' sets Mutt on you!')+'</span>','foe');
   const bite=()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked!</span><small>'+(foe.dogs?'The dogs\' teeth find only your ward':'Mutt\'s teeth find only your ward')+'</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
-      const d=Math.max(0,Math.min(foe.bite||16,TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
+      const d=Math.max(0,Math.min(storyD(foe.bite||16),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
       if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">'+(foe.dogs?'The dogs bite -':'Mutt bites -')+d+'</span>','foe')}};
   // the grey men's dogs (Jamil): a pack that bites three times
   setTimeout(()=>Mutt.run(()=>{bite();if(foe.dogs){setTimeout(bite,320);setTimeout(bite,640)}},
@@ -708,7 +708,7 @@ function throwVial(){Stat.act('foe','vial (poison)');state='spell';const L=foe.l
     burstFx(x,y,['#eceef2','#c4cad2','#9aa2ae'],lowFx?8:14,cell*5);burstFx(x,y,['#4f8a7a','#2f5e55','#6e4a30','#8cc0aa'],lowFx?14:28,cell*6);  // glass, then the murky splash
     poison=poisonTurns();renderMe();pop('<span style="color:#9ab060">Poisoned!</span><small>'+poison+' turns</small>','foe');
     setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)}),READ*1000)}
-function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,Math.round(MAXHP*poisonHit()));hp-=d;poison--;renderMe();flash($('vbMe'),'hurt');Sfx.poison();
+function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,storyD(Math.round(MAXHP*poisonHit())));hp-=d;poison--;renderMe();flash($('vbMe'),'hurt');Sfx.poison();
   const hb=$('vbMe').getBoundingClientRect();fxAnim('rot',hb.left+hb.width/2,hb.top+hb.height/2);burstFx(hb.left+hb.width/2,hb.top+hb.height*(.3+.4*Math.random()),['#4f8a7a','#2f5e55','#8cc0aa'],lowFx?6:12,cell*2.5);
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
 // Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
@@ -759,7 +759,7 @@ function runFamiliar(){Stat.act('foe','summon: Vesper');state='lackey';say('lack
   pop('<span style="color:#c89aff">'+foe.key+' sends Vesper!</span>','foe');
   setTimeout(()=>Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
       if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked!</span><small>Vesper\'s talons find only your ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
-      const d=Math.max(0,Math.min(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1)),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Vesper takes more
+      const d=Math.max(0,Math.min(storyD(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1))),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Vesper takes more
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
       const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?8:16;
       for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120})},

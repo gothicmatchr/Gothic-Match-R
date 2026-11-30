@@ -39,7 +39,7 @@ const Stat=(()=>{
     const by=(xs,f)=>{const m={};for(const a of xs){const k=a.label.split(':')[0].split(' (')[0];const v=f(a);if(v)m[k]=(m[k]||0)+v}return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([k,v])=>k+' '+r0(v)).join(', ')||'0'};
     const ad=a=>sum(a.ad,v=>v),out=[];
     out.push(`=== ${b.foe}${b.retry?' (retry)':''} · HP ${b.max} · acts every ${b.every} · armour ${b.ar0.map(r0).join('/')} ===`);
-    out.push(`relics: ${b.relics.join(', ')||'none'} · edges: ${b.edges.join('; ')||'none'} · start HP ${b.hp0} · gold ${b.g0}`);
+    out.push(`relics: ${b.relics.join(', ')||'none'} · edges: ${b.edges.join('; ')||'none'} · start HP ${b.hp0} · gold ${b.g0}${STORYMODE?' · STORY MODE':''}`);
     let lt=null;for(const a of A){const k=a.ph==='foe'?'E'+a.turn:'P'+a.turn;if(k!==lt){out.push(a.ph==='foe'?`-- enemy turn ${a.turn+1} --`:`-- your turn ${a.turn+1} --`);lt=k}out.push(line(a))}
     const dur=((b.t1||now())-b.t0)/1000;
     out.push(`=== RESULT: ${b.res||'in progress'} · ${b.pturn} of your turns, ${b.eturn} enemy turns, ${Math.floor(dur/60)}m${r0(dur%60)}s · your HP ${b.hp1??hp} (lowest ${b.minHp}) · foe HP ${r0(b.fh1??foeHp)} ===`);

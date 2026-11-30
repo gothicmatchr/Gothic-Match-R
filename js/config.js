@@ -78,7 +78,10 @@ const CRUSH_BARE=.4,RAGE_READ=2,READ=1.4,PUNISH_DMG=4;  // PUNISH_DMG: each of P
 const FOE_DMG=(typeof window!=="undefined"&&window.__FD)||1.3,CLEAVE_LIFE=4;  // __FD: the balance sim tries other values
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
-const ENEMY_PAUSE=1.2;
+const ENEMY_PAUSE=.6;  // was 1.2 (research: don't make players wait; Jamil 30 Nov)
+// Story mode (Options, Jamil): every blow you take is 25% lighter; remembered on the device, marked in the battle log
+const STORY_DMG=.75;let STORYMODE=false;try{STORYMODE=localStorage.getItem('gothicmatchr-story')==='1'}catch(e){}
+const storyD=d=>STORYMODE?Math.round(d*STORY_DMG):d;
 const START_DIAMONDS=5;
 const WRIST_STABS=2,WRIST_DMG=9;  // Harrow's hidden wrist knife (his summon)
 const BOMB_CHANCE=.2,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14;  // Captain Oren: black powder (per move), the cold wind (his summon)
