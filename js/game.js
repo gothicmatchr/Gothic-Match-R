@@ -274,7 +274,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     if(ad>=10)Scars.armour(ap,ad>=24);
     if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken.</span>');say('armour',true);Sfx.fx('armour_drop')}
     if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
-  if(onArmour&&ap<4){if(spill&&foeHp>0){foeHp=Math.max(0,foeHp-spill);strikeFx(spill+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,spill&&foeHp>=0?spill:0,x,y)}
+  if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
   talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*(foe.take||1)):0,x,y);
   if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*(foe.take||1);foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
@@ -465,8 +465,8 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
     const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?10:22;
     for(let i=0;i<n;i++)wisps.push({sx:f.left+f.width*(.4+.2*Math.random()),sy:f.top+f.height*.4,tx:a.left+a.width/2,ty:a.top+a.height*(.25+.5*Math.random()),t:-i*.025,dur:.6,w:(Math.random()-.5)*140});
     for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.t===GREEN){g.dying=0;g.spell=1;pixels(c+.5,r+.5,['#c89aff','#5e3a8a','#f4e8ff'],8,.7)}}
-    setTimeout(()=>{if(state!=='spell')return;
-      if(ward||wardAtTurn){ward=0;wardAtTurn=0;renderMe();flash($('vbMe'),'heal');Sfx.clunk();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>My ward swallows the blast</small>','foe');
+    setTimeout(()=>{if(state!=='spell')return;const blocked=!!(ward||wardAtTurn);
+      if(blocked){ward=0;wardAtTurn=0;renderMe();flash($('vbMe'),'heal');Sfx.clunk();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>My ward swallows the blast</small>','foe');
         setTimeout(()=>{if(state==='spell')sayText(foe.lines.nuisance[0])},500)}
       else{const d=storyD(Math.round(MAXHP/3));hp=Math.max(0,hp-d);renderMe();enemyStrikeFx(d);{const v=$('vbMe').getBoundingClientRect();spellAnim(1,v.left+v.width/2,v.top+v.height/2)}Sfx.hit(true);hitStop=.1;
         const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');pop('<span style="color:#c89aff">Eldritch blast -'+d+'</span>','foe')}
@@ -474,7 +474,7 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
         for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.spell)continue;  // refill in place, never making a match
           const ok=[1,3,4,5,0].sort(()=>Math.random()-.5).find(t=>{grid[r][c]={t};const m=matchesIn(types(),'all').hit.size;return m===0})??1;
           const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
-        boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},ward?1700:1300)},700)},800)}
+        boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},blocked?1700:1300)},700)},800)}
 function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
 // Varro (Jamil): four saved cleave gems on the board and he panics: Andressa shoots one. She can miss (ARCHER_MISS) and hit the gem beside it.
 let archerTurn=-1;
@@ -791,7 +791,7 @@ let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function startRage(){Stat.act('foe','rage');
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
-  if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}  // Zabulon (Jamil): all his HP backbuzz(150);shake();
+  if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
   cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:-RAGE_READ};  // a pause to read the rage line first (Jamil)  // rageAll: Harrow clears the whole board first
 }
@@ -852,7 +852,7 @@ function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([
   setTimeout(()=>Sfx.bell(),350);
   setTimeout(()=>{$('stage').classList.remove('ko');if(rises||!ko)return;try{Pose.setRest({})}catch(e){}$('foe').classList.add('stagger');Sfx.fx('footstep',.9)||Sfx.play('clunk',.7,1)},1200);
   for(let i=0;i<3;i++)setTimeout(()=>{if(!ko)return;if(!i)Sfx.fx('feathers');const s=$('stage').getBoundingClientRect();ko.feathers.push({t0:performance.now(),x:s.left+s.width*(.25+Math.random()*.5),y:s.top+s.height*.22,ph:Math.random()*6})},1300+i*700);
-  setTimeout(()=>{ko=null},7500)}
+  const me=ko;setTimeout(()=>{if(ko===me)ko=null},7500)}
 function drawKO(c){if(!ko)return;const t=(performance.now()-ko.t0)/1000,P=Math.max(2,Math.round(cell/14));
   if(t<1.6){const w=t<.12?t/.12:1,a=t<.9?1:Math.max(0,1-(t-.9)/.7),L=ko.L*(.3+.7*Math.min(1,t/.12)),ang=-.62,ux=Math.cos(ang),uy=Math.sin(ang);
     c.save();c.globalAlpha=a;for(let s=-L/2;s<L/2;s+=P){const k=1-Math.abs(s)/(L/2),hw=Math.max(1,Math.round(k*3*w))*P,x=Math.round((ko.x+ux*s)/P)*P,y=Math.round((ko.y+uy*s)/P)*P;
@@ -1043,12 +1043,12 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
-  Stat.begin(opt&&opt.retry);
-  if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.85));Stat.edge('Vitriol: armour 80%')}
+  const edges=[];  // logged after Stat.begin, so start-of-fight changes aren't counted as my damage
+  if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.85));edges.push('Vitriol: armour 80%')}
   if(foe.noArmour)armDur=[0,0,0,0];  // Zabulon (Jamil): no armour, every blow goes to HP
   if(Prog.on('coif'))ward=1;
   if(Prog.on('flask')){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap/3}renderGauges()}
@@ -1056,7 +1056,8 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
   if(!(opt&&opt.retry))for(const b of Prog.takeNext()){
     if(b==='ward')ward=1;else if(b==='chalice'){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap*.5}renderGauges()}
     else if(b==='foeHurt')foeHp=Math.round(foe.hp*.9);else if(b==='foeSummon')power=capOf()*.5;else if(b==='foeQuick')turns=1;
-    logIt(BOONS[b].good?'me':'foe',BOONS[b].n);Stat.edge(BOONS[b].n)}
+    logIt(BOONS[b].good?'me':'foe',BOONS[b].n);edges.push(BOONS[b].n)}
+  Stat.begin(opt&&opt.retry);edges.forEach(e=>Stat.edge(e));
   Stat.tick();
   renderMe();renderFoe();
   if(pre){Music.setTrack(MUS_VIGIL);prelude()}
