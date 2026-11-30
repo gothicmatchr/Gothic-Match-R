@@ -109,14 +109,14 @@ function outline(c,col){const o=document.createElement('canvas');o.width=c.width
   x.putImageData(id,0,0);return o}
 const Q=a=>Math.round(a/5)*5;
 Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;const f=$('foe'),now=performance.now();
-  const hit=f.classList.contains('hit')||!!this.fig.querySelector('canvas.struck');if(hit&&!this.hit)this.flash=.09;this.hit=hit;
-  if(this.flash>0)this.flash-=dt;
+  const hit=f.classList.contains('hit')||!!this.fig.querySelector('canvas.struck');const rd=Math.min(.05,(now-(this.lastT||now))/1000);this.lastT=now;let fl=false;if(hit&&!this.hit){this.flash=.09;fl=true}this.hit=hit;
+  if(this.flash>0){this.flash-=rd;if(this.flash<=0)fl=true}  // real time: a hit-stop slows dt, and the white frame must never linger
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cur=Pose.cur;
   const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
-  const anim=eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(this.acc<1/15||(sig===this.sig&&!anim))return;this.acc=0;this.sig=sig;this.draw()};
+  const anim=eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
