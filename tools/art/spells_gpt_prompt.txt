@@ -1,0 +1,43 @@
+Attach: js/palette.js and img/fx.png (the existing effects atlas, for style and pixel size). Send this whole prompt.
+Ask for TWO images back: spells_a.png and spells_b.png. Upload them to art/raw/.
+
+Paint two sprite sheets of MAGIC SPELL EFFECTS and PROJECTILES for a gothic pixel-art match-3 battle game (dark fantasy, Castlevania: Symphony of the Night mood, but original). The attached fx.png is the effects already in the game: match its pixel size, outline weight and colour use.
+
+FORMAT (important, both sheets):
+- Portrait, 1024 x 1536 pixels. Pixel art at exactly 3x3 screen pixels per art pixel: every 3x3 block is one flat colour. One pixel size throughout.
+- Background flat magenta #FF00FF (it is keyed out). Never use magenta or pink inside an effect.
+- A grid of 6 columns x 10 rows. Each cell is 144 x 144 pixels (48 x 48 art pixels), separated by 2-pixel dark purple #800080 lines. Leftover space at the right and bottom stays magenta.
+- One effect per ROW, its animation frames left to right. Each frame centred in its cell, nothing touching the cell edges. If a row has fewer than 6 frames, leave the remaining cells empty magenta.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no soft light, no transparency. Shade with hard steps and dithering. "Glow" = a bright core with stepped darker rings.
+- Never draw a projectile pointing a specific direction unless the row says so: the game cannot rotate pixel art, so flying things TUMBLE (spin through the frames) instead.
+- Scale: one gem on the board is 30 x 30 art pixels. Gem-sized effects (freeze, chains) fill about 32 x 32 of the cell.
+- Rules: no blood or red liquid anywhere (embers and hellfire are orange/gold, never dripping red); no text, letters or runes from real alphabets; no skulls; no rapid strobing between frames (smooth steps).
+- No labels on the sheet.
+
+COLOURS: eldritch magic = violet + amethyst + moon (pale lilac core, deep violet edges, near-black obsidian outline). Hellfire = oxblood dark edges, gold + orange flames, pale gold core. Holy ward = sapphire + moon + silver. Water = midnight + obsidian with moon foam. Poison = emerald + osteel greens.
+
+SHEET A (spells_a.png), 10 rows:
+1. ELDRITCH BLAST CHARGE (6 frames): a violet orb gathering in the caster's hand: tiny spark, wisps spiralling in, orb swelling, crackling arcs, brightest, a sharp flare.
+2. ELDRITCH BLAST IMPACT (6): the blast hits the hero: violet burst blooming outward, shards of violet light, ring expanding, fading to a few drifting motes.
+3. ELDRITCH WISP (4, looping): a small violet flame-bolt that flies from the enemy to the hero, about 16 x 16 art px, flickering. Many fly at once.
+4. ELDRITCH PORTAL, OPENING (6): Aisling's door "to somewhere worse": a flat ELLIPSE seen in perspective (about 3x wider than tall, 44 x 15 art px when full), a thin violet slit tearing open into rings of oxblood, violet and a pale lilac core, with ragged edges. The last frame is fully open.
+5. ELDRITCH PORTAL, OPEN LOOP (4): the open portal swirling (rings turning, edge sparks moving). Same size as row 4's last frame.
+6. HELL PORTAL, OPENING (6): Zabulon's door to Hell, same ellipse shape and size as row 4, but a ring of cracked black stone with hellfire inside (oxblood, orange, pale gold core), embers rising.
+7. HELL PORTAL, OPEN LOOP (4): row 6 fully open, flames licking, embers moving up.
+8. ELDRITCH EDGE TEAR (5): a cursed blade cuts the air: a long diagonal slash (bottom-left to top-right) that opens as a violet rip with a dark interior, then seals shut, leaving motes.
+9. WARD RAISE (6): the hero's protective ward: a pale sapphire/silver hexagonal shield of light forming from a point, edges drawing in, full shield, settling to a faint shimmer.
+10. ZABULON'S FIST SMASH (6): a ground shockwave seen from above-front: impact flash, a ring of cracked stone chunks thrown out, orange ember cracks spreading, dust settling. About 46 art px wide at its widest.
+
+SHEET B (spells_b.png), 10 rows:
+1. ELDRITCH KNIFE (6, tumbling): a slim black knife edged in pale lilac with a violet trail spark, spinning end over end through the 6 frames. About 14 art px long.
+2. FLAMING STONE (6, falling): a chunk of black cracked rock with orange glowing cracks, flames trailing UPWARD (it falls down the screen), tumbling. About 14 x 14 art px plus flames.
+3. HELLFIRE IMPACT (6): a flaming stone hits: orange/gold burst, black rock shards, embers, smoke puff in obsidian/grey, fading.
+4. FALLING ARROW (4): a wooden arrow pointing STRAIGHT DOWN with grey fletching, fletching fluttering. About 6 x 22 art px. (Used for an arrow volley raining onto the board.)
+5. SLINGSHOT STONE (4, tumbling): the hero's slingshot shot, a smooth verdigris-green stone with a pale highlight and a short teal motion streak. About 10 x 10 art px.
+6. POISON VIAL (6, tumbling): a small corked glass vial of green liquid spinning end over end. About 10 x 14 art px.
+7. VIAL SHATTER (6): the vial breaks: glass shards, a green splash and green mist puffs (emerald/osteel), fading. Never red.
+8. FROZEN GEM (6, last frame holds): Aisling's "Be still": violet frost creeping over a 30 x 30 gem space: crystals growing from the corners, a frosted lilac crust, the last frame a fully frosted square frame (hollow in the middle so the gem shows through).
+9. BINDING CHAINS (5, last frame holds): black iron chain links with silver highlights wrapping a 30 x 30 gem space in an X and clamping shut with a small padlock. Hollow in the middle so the gem shows through.
+10. UNDERTOW WAVE (6): a crest of black sea water rolling to the RIGHT across the board, midnight and obsidian body with moon-white foam on the crest, rising, curling, crashing, spray falling. About 46 art px wide.
+
+Return the two PNG images only (no scripts, no resizing of existing art).
