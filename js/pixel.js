@@ -113,6 +113,14 @@ function outline(c,col){const o=document.createElement('canvas');o.width=c.width
   const v=parseInt(col.slice(1),16);for(let i=0;i<W*c.height;i++){if(s[i*4+3])continue;const X=i%W;
     if((X>0&&s[(i-1)*4+3])||(X<W-1&&s[(i+1)*4+3])||(i>=W&&s[(i-W)*4+3])||(s[(i+W)*4+3])){d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255}}
   x.putImageData(id,0,0);return o}
+// the inside edge of a piece (its own outermost pixels), so a rim never spills onto the face or anything around it, and
+// whatever is drawn later (arms, pauldrons, weapons) covers it like the piece itself (Jamil: Harrow's rim crossed his chin)
+function inline(c,col,under){const W=c.width,H=c.height,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d'),s=c.getContext('2d').getImageData(0,0,W,H).data,id=x.createImageData(W,H),d=id.data,v=parseInt(col.slice(1),16);
+  const U=(under||[]).filter(Boolean).map(u=>u.getContext('2d').getImageData(0,0,W,H).data),
+    on=i=>s[i*4+3]>40,bare=i=>!on(i)&&!U.some(u=>u[i*4+3]>40);  // only where the piece meets empty air: an edge laid over the face or body is no edge
+  for(let i=0;i<W*H;i++){if(!on(i))continue;const X=i%W;
+    if(X===0||X===W-1||i<W||i>=W*(H-1)||(X>0&&bare(i-1))||bare(i+1)||bare(i-W)||bare(i+W)){d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255}}
+  x.putImageData(id,0,0);return o}
 const Q=a=>Math.round(a/5)*5;
 Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;const f=$('foe'),now=performance.now();
   const hit=f.classList.contains('hit')||!!this.fig.querySelector('canvas.struck');const rd=Math.min(.05,(now-(this.lastT||now))/1000);this.lastT=now;let fl=false;if(hit&&!this.hit){this.flash=.09;fl=true}this.hit=hit;
@@ -127,7 +135,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
-    else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=outline(a,'#e8d08a'));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}};  // the current piece: a still gold rim (no redraw cost)
+    else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=inline(a,'#e8d08a',[this.base,this.face.fn]));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}};  // the current piece: a still gold rim (no redraw cost)
   if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY);  // August's final form: wings and a halo of eyes behind him
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
   if(typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy){const s0=rp(J.rS),e0=rp(J.rE),qU=Q(cur.rU),qF=Q(cur.rU+cur.rF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
@@ -553,7 +561,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
   if(AM&&AM.body){const ak=artKey(key);
     load('img/bodies/'+ak+'.png?v=dev',img=>{for(const q of[0,1,2,3]){const c=fig.querySelector('.arm[data-p="'+q+'"]');if(!c)continue;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
-    load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';
+    load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
     if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
