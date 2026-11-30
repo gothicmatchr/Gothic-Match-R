@@ -24,7 +24,7 @@ scene) is fine as it is: never edit it.
 - **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a
   woman: ordinary people can't tell, so no one genders Raphon (envoy, stranger, city-folk, "thou", "this one").
 - **Factor Hollis Vane**: brisk. Clipped business sentences.
-- **Poor Jack**: cringing, cockney (nothin', don't, ser), **with hidden strength**: the whine slips now and then and
+- **Poor Jack**: cringing, cockney (nothin', don't; never "ser" or "sir": nobody genders Raphon), **with hidden strength**: the whine slips now and then and
   something steady shows (he is really Jack Lorcan, a cult captain; never say so outright).
 - **Jack Lorcan**: an experienced soldier; knows this will be his toughest fight but thinks he can win. Calm, sure,
   professional; thou/thee.
