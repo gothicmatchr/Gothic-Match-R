@@ -60,28 +60,36 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (30 Nov 2026, evening) — start here
+## Session handoff (30 Nov 2026, night) — start here
 - **Prime directive (Jamil):** AI art is fine, but craft must show everywhere so the game never reads as "AI slop". Hands are
   the biggest tell; GPT/Gemini cannot draw hands gripping weapons, so never ask for that.
-- **Next task:** the hands plan. Jamil has GPT Pro + Gemini Pro "for Claude to command" (GPT = strict new sheets; Gemini =
-  edits of existing characters). Plan agreed in principle: GPT paints EMPTY hands only (closed fist with a hollow grip
-  channel + open hand, side/3-4 views, palette, 3 px/art px, magenta, grid); Claude cleans the knuckles by hand, cuts the
-  channel, passes code-drawn weapons through it (like `tools/art/lorcan_warpick.py`), recolours per foe (skin / glove /
-  gauntlet / wrap). Optional wrist joint in the rig (pose.js + pixel.js) once hands are separate pieces. GPT sheet in
-  (prompt tools/art/hands_gpt_prompt.txt): art/raw/hands.png → img/hands.png (import_hands.py, 6x6 48-px cells; its
-  grip-hole fists are messy, use column 4 closed fist with the haft behind it). Done for the whole roster: Lorcan (lorcan_grip.py), Morwen
-  (morwen_grip.py), everyone else (regrip.py: a table of fist rows, materials and code-drawn weapons); helpers in grip.py.
-  Per-fighter stance, idle and strike sets: PERSONA in js/pose.js (rest stances keep the fist at chest height or above). RULE (Jamil): a weapon lies ACROSS the palm, ~60-90 degrees to the forearm, never along it "through the fingers". Waiting on Jamil's verdict before other foes.
-- **Play links:** always `https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2&notitle&from=9`
-  (`from=N` = fresh journey from FOES[N-1]'s route stop, carries on, skips Vane; he is testing Lorcan = 9). `fight=N` repeats one foe.
-- Done this session: GPT spell atlas (img/spells.png, import_spells.py: portals, knives, stones, eldritch blast, tear, ward,
-  frost, chains, arrows, vial, fist smash, undertow, slingshot stone at 2x); GPT strikes (img/strikes.png,
-  import_strikes.py: painted hammer swing + shockwave, spectral greatsword down the cleaved column, cut flashes); cleaved gems
-  split and fall with varied physics; buckets = the gem filling (no chalice), bottom row 44 px; bigger gems + hard shadow,
-  Diamond rim (`?gems=old`); ward badge = GPT shield; Square power renamed **Grow**; multi-strike text = only the per-strike
-  banner (Twice./Thrice./Four times.); on-board text in Raphon's first person; foe hit flash a faint tint; forehead line
-  on bare heads stripped (stripBrow in pixel.js); Lorcan's war pick (claw-hammer head).
-- Waiting on Jamil: playtest of all the above on his phone; whether the slingshot stone at 2x and the 0.8x hit chips read well.
+- **Hands + weapons (done, whole roster):** GPT painted EMPTY hands (prompt tools/art/hands_gpt_prompt.txt; art/raw/hands.png
+  → img/hands.png via import_hands.py; only the closed fist, column 4, is clean; its grip-hole fists and glove row are
+  messy). grip.py re-cuts that fist at any width onto a foe's skin/glove/wrap ramps; weapons are code-drawn per foe:
+  lorcan_grip.py, morwen_grip.py, regrip.py (table: fist rows, material, weapon), aisling_silk.py (after regrip). To redo
+  a figure restore its pre-grip sheet first (`git show e73234b~1:img/bodies/<Key>_arms.png`; Morwen 5615741~1).
+  RULES (Jamil): a weapon lies ACROSS the palm (~60-90 deg to the forearm), never along it "through the fingers"
+  (Aisling alone: ice-pick grip, point down). Weapons and right fists are drawn MIRRORED in the sheets because the rig's
+  forearm mirroring is off (`handFlip` in pixel.js, on only with foe.handFlip): it flicked weapons across mid-swing.
+- **Stances and strikes (pose.js PERSONA):** each fighter has rest / idle / strike set / optional own guard (`threat`) and
+  `offStill`. Idle (Jamil): elbow by the body (no "handbag"), forearm at 12 o'clock; the unskilled (Morwen, Poor Jack)
+  hang at ~7 o'clock (their knives sit below the stage; Jamil not yet asked if he wants 8 o'clock instead). The right
+  shoulder is ~45 px from the stage edge: wind-ups go UP, blows come down across the body, recovery comes back up the
+  inside (any +-360 angle is safe). Enemy-turn guard keeps the free arm by the body. Aisling: behind-the-back knife
+  scrapped; ice-pick grip and a triple psycho stab. Low HP sags the weapon arm down the inside.
+  Off-stage check: a Playwright script measuring weapon pixels outside comp x 18..198 (y<189) per strike frame was clean
+  for all 15 (rebuild it if needed; it lived in the session scratchpad).
+- **Fixed this session:** no enemy swung on a hit since the howClose change (a // comment in hurtMe ate enemyStrikeFx).
+  Texts: "His leather first. I can see its flaws and strength.", "Let go on the azure." (Jamil kept azure), pops
+  "Diamonds burn me". Jamil merged in parallel (another window): first lesson vs Jack (`?teach`), current-armour gold rim,
+  pouch = keepsake loadout, rage once all armour is off, weakness x2, damage tally (`?tally=0`).
+- **Next (offered, not chosen):** Jamil's phone playtest of the new hands/stances/strikes; open decisions below; backdrops
+  (drowned chapel, Miguel's fort, Jack's alley, Varro's road) via GPT prompts; pre-launch checklist.
+- **Play links:** always `https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2&notitle&from=N`
+  (fresh journey from FOES[N-1]'s stop, skips Vane; last tested Aisling = 11; add `&teach` for the Jack lesson). `fight=N` repeats one foe.
+- Earlier (30 Nov): GPT spell atlas (img/spells.png), GPT strikes (img/strikes.png), split cleaved gems, buckets = gem
+  filling, bigger gems (`?gems=old`), ward badge, Square power **Grow**, Twice./Thrice. banners, Raphon first-person board
+  text, stripBrow. Waiting on Jamil: slingshot stone at 2x and 0.8x hit chips.
 
 ## Latest (30 Nov 2026, late)
 - **Zabulon** (hell's lieutenant, fight=15): real finale after August3 at Sunday mass (lore: docs/NOTES.md Story, "Zabulon, the real finale").
