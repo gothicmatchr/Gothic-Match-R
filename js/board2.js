@@ -124,8 +124,17 @@ const cache={};window.CLEAVE_P=1;
 const GEMIMG=!/[?&]classic/.test(location.search)?new Image():null;  // imported gems are the default; ?classic = code-drawn
 if(GEMIMG){GEMIMG.onload=()=>{for(const k in cache)delete cache[k];try{resize();for(let t=0;t<6;t++)icons[t]=gemCanvas(t,64).toDataURL();
   document.querySelectorAll('#gauges .g').forEach((g,j)=>g.querySelectorAll('img').forEach(im=>im.src=icons[ATK[j]]))}catch(e){}};GEMIMG.src='img/gems.png?v=dev'}  // V2 has a pressed-pommel cleave frame (gemArt(9))
+// the Diamond (enemy gem) on the dark board (Jamil, Royal Match study): its obsidian body lifted a step, a pale silver rim
+// lit top-left, then a black outline outside it, so it never reads as an empty tile. ?gems=old keeps it as painted.
+function liftDiamond(c){if(/[?&]gems=old/.test(location.search))return c;const x=c.getContext('2d'),im=x.getImageData(0,0,GS,GS),d=im.data,O=R_.obsidian,UP={};
+  for(let i=1;i<O.length;i++)UP[O[i-1]]=O[i];UP[O[O.length-1]]=R_.silver[3];const hx=i=>'#'+((d[i]<<16)|(d[i+1]<<8)|d[i+2]).toString(16).padStart(6,'0'),on=i=>i>=0&&i<GS*GS&&d[i*4+3]>0,set=(i,h)=>{const v=parseInt(h.slice(1),16);d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255};
+  const was=[...Array(GS*GS)].map((_,i)=>on(i));
+  for(let i=0;i<GS*GS;i++){if(!was[i])continue;const X=i%GS,Y=(i-X)/GS,edge=!(X>0&&was[i-1])||!(X<GS-1&&was[i+1])||!(Y>0&&was[i-GS])||!(Y<GS-1&&was[i+GS]);
+    if(edge)set(i,X+Y<GS?R_.silver[4]:O[5]);else{const h=hx(i*4);if(UP[h])set(i,UP[h])}}
+  for(let i=0;i<GS*GS;i++){if(was[i])continue;const X=i%GS,Y=(i-X)/GS;if((X>0&&was[i-1])||(X<GS-1&&was[i+1])||(Y>0&&was[i-GS])||(Y<GS-1&&was[i+GS]))set(i,O[0])}
+  x.putImageData(im,0,0);return c}
 gemArt=function(t){if(cache[t])return cache[t];let c;
-  if(GEMIMG&&GEMIMG.complete&&GEMIMG.naturalWidth&&t<=9){c=canvas();c.getContext('2d').drawImage(GEMIMG,(t===9?6:t)*GS,0,GS,GS,0,0,GS,GS);return cache[t]=c}
+  if(GEMIMG&&GEMIMG.complete&&GEMIMG.naturalWidth&&t<=9){c=canvas();c.getContext('2d').drawImage(GEMIMG,(t===9?6:t)*GS,0,GS,GS,0,0,GS,GS);return cache[t]=t===0?liftDiamond(c):c}
   if(t>=SP)c=special(t);else if(t===0)c=enemyGem();else if(t===3)c=coin();else if(t===5)c=goblet();else c=jewel(t,SHAPES[t],t===2?.48:.56);
   return cache[t]=c};
 gemCanvas=function(t,px){const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingEnabled=false;
