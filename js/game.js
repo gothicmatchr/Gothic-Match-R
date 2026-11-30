@@ -1280,7 +1280,14 @@ function pixHit(el,x,y){if(!el||el.classList.contains('off'))return false;const 
 // returns the armour canvas that was hit (or null). Piercing shots can hit any intact piece, front-most first.
 // bare skin (Jamil): the bolt strikes the body where no unbroken armour piece covers it (only while some armour is left)
 function skinHit(x,y){if(piece()>=4)return null;const f=$('foe');for(const p of[0,1,2,3]){if(armDur[p]>0&&pixHit(f.querySelector('.arm[data-p="'+p+'"]'),x,y))return null}
-  const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)&&isSkin(b,x,y)){b.dataset.skin=1;return b}}return null}
+  const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)&&isSkin(b,x,y)){
+    // the face inside an intact helmet's outline is the helmet (Jamil: head shots on Jack's hood said "bare skin"): a helm hit if it's the target, else nothing
+    const h=f.querySelector('.arm[data-p="1"]');if(armDur[1]>0&&inBox(h,x,y))return piece()===1&&!h.classList.contains('off')?h:null;
+    b.dataset.skin=1;return b}}return null}
+// is (x,y) inside the bounding box of el's opaque pixels, stretched down to take in the chin? (cached per canvas)
+function inBox(el,x,y){if(!el)return false;if(!el._a)el._a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+  if(!el._bb){let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let j=0;j<el.height;j++)for(let i=0;i<el.width;i++)if(el._a[(j*el.width+i)*4+3]>0){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}el._bb=[x0,y0,x1,y1+Math.round((y1-y0)*.4)]}  // reaches 40% lower: the chin and neck under a hood or helm
+  const r=el.getBoundingClientRect(),px=(x-r.left)/r.width*el.width,py=(y-r.top)/r.height*el.height,B=el._bb;return px>=B[0]&&px<=B[2]&&py>=B[1]&&py<=B[3]}
 // only skin counts (Jamil: Jack's bandage wraps and cloaks said "bare skin"): the body pixel's nearest palette colour is in the skin ramp
 const skinMemo={},JACK_FACE_END=Math.ceil(85*PS);  // Jack's face starts at base-canvas y=29 and runs to y=85 (FACES is private to pixel.js)
 function isSkin(el,x,y){const r=el.getBoundingClientRect(),W=el.width,px=Math.floor((x-r.left)/r.width*W),py=Math.floor((y-r.top)/r.height*el.height),i=(py*W+px)*4,a=el._a,k=a[i]<<16|a[i+1]<<8|a[i+2];
