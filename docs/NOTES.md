@@ -606,6 +606,22 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   beaten foe panting); the parchment preludes stay. Dialogue is Claude's first draft for Jamil to edit. `?noprelude`
   skips the scenes. Music: Vigil during scenes.
 
+- **Zabulon, the real finale** (Jamil, 30 Nov 2026): after August3, hell's lieutenant **Zabulon** is called up anyway at
+  Sunday mass in the cathedral of the twelfth (across the bay, in the city) and is the last fight (13th stop, same day,
+  `ROUTE_DAY` 12). **How**: the glass weeps one drop a night at low tide (its black water has its own "down", toward the
+  sea); for a year it wept on the drowned chapel's altar into the spring that feeds the cathedral's well and font, piped
+  there with the stolen machinery (pumps) and captive hands. "Aisling opens it at mass" was a lie she told her own cult so it
+  would leak to Heaven. The Asperges at Sunday mass is the trigger: the Cardinal's blessing is a calling, and on that water it
+  calls Zabulon. **August's encounters were delays**: he never meant to win, only to make Raphon late; the glass had to weep
+  to the last night, and by the time Raphon breaks it, it is empty. **Rise again in August3 was August sparing Raphon** (each
+  rise bought an hour); it does not carry over to Zabulon (the normal once-per-journey Undying still applies). Aisling
+  watches from the third pew. **Undertow** (his summon, `runUndertow`, `grav`, `packLine`, `tideStep` in game.js): the sea
+  stands up on one side (alternating left/right), washes away that edge column, and gems fall toward it for `TIDE_MOVES` (3)
+  of your moves (refills slide in from the far side; tide strip + pips on that edge). The slide and its cascades are
+  Zabulon's move (they count for him). Below half HP the pull swaps sides after each of your moves. Specials stay put;
+  slingshots sink to the wall. Morwen's candle (`hush`) slows his bar like any summon. Placeholder code-drawn figure until
+  a Gemini sheet; backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.
+
 ## Choices, relics and the Journal (`js/progress.js`)
 - **Replies have effects** (Jamil: most replies; hidden on the buttons, revealed after the answer as a gold line in the
   scene box): `fx` = gold (+/-), an item (sold for half if the satchel is full), a one-fight edge for the next fight

@@ -45,6 +45,14 @@ const FOES=[
   hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,0],[5,1,170]],pieceNames:[,,,'Cuera'],
   skin:'#c8946c',hair:'#14100e',cape:'#1a1418',lining:'#2a2024',gem:'#c9a24a',style:'short',cloth:'#2a2024',armour:'#6a5038',iris:'#3a2a1a',trim:'#b89a5a',
   scene:{win:['#0a1424','#1e3a54','#8aa6b8'],stone:'#262022'},eye:'#1a120c',
+  plea:'',spare:'',kill:''},
+ // Zabulon (Jamil): hell's lieutenant, called up through the cathedral's font at Sunday mass; the real final fight.
+ // Summon: the Undertow (gravity pulls sideways for TIDE_MOVES of your moves). Code-drawn placeholder (hooded, faceless) until a Gemini sheet.
+ {key:'Zabulon',name:'Zabulon',undertow:1,hood:1,faceless:1,robe:1,noCollar:1,powerAll:1,theme:12,rest:{rU:-20,rF:-170},
+  ramps:['obsidian','midnight','moon','oxblood','silver','verdigris','bone','leather','gold'],
+  hp:1200,hit:4,big:30,cap:12,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
+  skin:'#4f8a7a',hair:'#0e1424',cape:'#12241f',lining:'#2f5e55',gem:'#8cc0aa',style:'crop',cloth:'#0e1424',armour:'#1e3a36',iris:'#8cc0aa',trim:'#4f8a7a',
+  scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010',
   plea:'',spare:'',kill:''}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp. I have gutted better than thee... many times."],
@@ -255,6 +263,18 @@ ENEMY_LINES.Miguel={intro:["¿Quién eres? No one comes to this rock uninvited."
   prelude:["(A rocky island off the coast, in the dark. Dask's boat scrapes the shingle below an old fort, and a man in a leather coat stands on the wall, a rapier at his hip.)",
     "Three men, Dask's boat, and thou. If my men see thee, they bind my wounds while I keep thee busy. They are slow, but they are many.",
     "And use thy little tricks if thou must. Every time thou dost, my point will find thee. ¡En garde!"]};
+ENEMY_LINES.Zabulon={intro:["Raphon. They sent Heaven's hound to guard a church. How like Him.","Thy brother bought me every hour I needed. Thou wert so busy killing him."],
+  armour:["Steel. Thou knowest it means nothing to me.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before thy kind had names.","Hm. Thou hittest like a believer."],
+  attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The font is deep. I drink.","Every blessing they ever said over this water, I swallow."],
+  rage:["Enough singing! Let them hear the sea instead.","I will pull this house into the bay, stone by stone."],low:["Thou wouldst drown for them? For these?","Strange. I thought thy kind could not be frightened."],
+  beaten:["The water is clean again. For now."],broken:["Bare. Like the day they threw me down. Thou wert there for that too."],
+  dread:["There it is. What they made thee for.","Ah. Not a soldier. A sword."],
+  lackey:["The sea stands up.","Which way is down, Raphon? I say.","Let the tide decide."],flinch:["Tch."],
+  triumph:["Kneel, then. Everyone kneels here.","Sink, little lieutenant."],taunt:["Thy hymns are running out. My tide is not.","Look at them, Raphon. They think it is part of the mass."],
+  prelude:["(Sunday morning, the twelfth. The cathedral of the twelfth, across the bay. The bells have stopped and the Cardinal lifts the water to bless it.)",
+    "(The font is black to the brim. It does not spill down. It spills sideways, along the nave, toward the sea.)",
+    "Thou brokest the glass, Raphon. An empty glass. Thy brother saw to that, one hour at a time.",
+    "Twelve of thee came down. One of me came up. Shall we see whose down this house remembers?"]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
 // Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)

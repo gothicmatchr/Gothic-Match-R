@@ -316,10 +316,10 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<assisted(CROSS_CHANCE))return crossSlash()}  // August: Cross Slash, often
-  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal)return runPortal();if(foe.wind)return runWind();if(foe.undertow)return runUndertow();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
   if(phase==='enemy'){twinNow=false;phase='player';assistStep();brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<assisted(FREEZE_CHANCE))eldritchFreeze();if(foe.mirror&&Math.random()<assisted(MIRROR_CHANCE))mirrorHands();Stat.turn('foe')}
-  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+  else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
     if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
     if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
@@ -338,8 +338,7 @@ const savedCleaves=()=>{const L=[];if(grid)for(const row of grid)for(const g of 
 function vanishCleave(g,quiet){g.born=undefined;g.iced=-1;g.pop=true;g.burst=true;boardDirty=true;
   pixels(g.x+.5,g.y+.5,['#eceef2','#9aa2ae','#c9a24a'],lowFx?6:12,1.2);bump(g.x+.5,g.y+.5,.5,1.4);if(!quiet){Sfx.clunk(true);buzz(30)}}
 function dropCleave(g){let R=-1,C=-1;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]===g){R=r;C=c}if(R<0)return;vanishCleave(g);
-  const fixed=new Set(),keep=[],sl=[];for(let r=N-1;r>=0;r--){const h=grid[r][C];if(h.pop)continue;if(h.t===SL)sl.push(h);else if(h.t>=SP)fixed.add(r);else keep.push(h)}keep.unshift(...sl);
-  let s=0,ki=0;for(let r=N-1;r>=0;r--){if(fixed.has(r))continue;grid[r][C]=keep[ki++]||gem(rnd(),C,-1-(s++))}}
+  packLine(grav?R:C,rnd)}
 // a fully cracked cleave shatters away (Jamil): the gems above fall into its place (afterTurn pops it, then collapse)
 let crackedNow=false;
 function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){
@@ -1027,7 +1026,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
+  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');snatchT=-1e9;snatched.clear();pendHeal.me=0;pendHeal.foe=0;dmgNums=[];spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -1137,12 +1136,34 @@ function boxTick(dt){for(const p of boxParts){p.life-=dt;if(p.settled)continue;p
 function collapse(){
   {const near=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.pop||g.rubble)continue;for(const[y,x]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&x>=0&&y<N&&x<N&&grid[y][x]&&grid[y][x].rubble&&!grid[y][x].pop)near.push(grid[y][x])}
    for(const h of near){h.pop=true;pixels(h.x+.5,h.y+.5,['#6e7684','#4a505e','#2e3240','#9aa2ae'],lowFx?4:8,1.1)}if(near.length){Sfx.clunk(true);buzz(20)}}  // Lorcan's rubble crumbles when a gem beside it goes
-  for(let c=0;c<N;c++){const fixed=new Set(),keep=[],sl=[];  // slingshots sink to the bottom (Jamil): other specials stay put
-    for(let r=N-1;r>=0;r--){const g=grid[r][c];if(!g.pop&&g.t===SL)sl.push(g);else if(!g.pop&&(g.t>=SP))fixed.add(r);else if(!g.pop)keep.push(g)}
-    keep.unshift(...sl);
-    let s=0,ki=0;for(let r=N-1;r>=0;r--){if(fixed.has(r))continue;grid[r][c]=keep[ki++]||gem(refillGem(),c,-1-(s++))}}
+  for(let k=0;k<N;k++)packLine(k,refillGem);
   state='falling';
 }
+/* ---------- gravity (Zabulon's Undertow, Jamil) ----------
+   grav 0: gems fall down (refills from the top); -1: they fall to the left wall, +1: to the right (refills slide in from the
+   far side). The board never rotates: only the fall direction changes. Specials stay put; slingshots sink to the wall. */
+let grav=0,tide=0,undertowN=0,wash=null;
+const lineCells=k=>[...Array(N)].map((_,i)=>grav<0?[k,i]:grav>0?[k,N-1-i]:[N-1-i,k]);  // line k, from the wall outwards
+function packLine(k,mk){const P=lineCells(k),fixed=new Set(),keep=[],sl=[];
+  P.forEach(([r,c],i)=>{const g=grid[r][c];if(g.pop)return;if(g.t===SL)sl.push(g);else if(g.t>=SP)fixed.add(i);else keep.push(g)});keep.unshift(...sl);
+  let s=0,ki=0;P.forEach(([r,c],i)=>{if(fixed.has(i))return;const o=s;grid[r][c]=keep[ki++]||(s++,grav<0?gem(mk(),N+o,k):grav>0?gem(mk(),-1-o,k):gem(mk(),k,-1-o))})}
+// Undertow (his summon): the sea stands up on one side, takes the gems beside it, and for TIDE_MOVES of your moves gems fall
+// that way. The slide and its cascades are his move (they count for him).
+function runUndertow(){Stat.act('foe','summon: undertow');state='lackey';say('lackey',true);Sfx.fx('wind')||Sfx.hiss();buzz([40,30,40,30,90]);
+  const d=undertowN++%2?1:-1;pop('<span style="color:#8cc0aa">The sea stands up</span><small>Gems fall '+(d<0?'left':'right')+' for '+TIDE_MOVES+' moves</small>','foe');
+  const col=d<0?0:N-1,gs=[];for(let r=0;r<N;r++){const g=grid[r][col];if(g&&g.t<SP)gs.push({g,d:.1+r*.06})}
+  wash={t:-READ,dir:d,g:gs,set:false}}
+function washTick(dt){const W=wash;W.t+=dt;
+  if(!W.set&&W.t>=0){W.set=true;grav=W.dir;tide=TIDE_MOVES;shake('board',true);boardDirty=true}
+  for(const o of W.g){const k=W.t-o.d;if(k>0&&!o.g.pop){o.g.jx=W.dir*k*k*10;if(Math.abs(o.g.jx)>1.2){o.g.pop=true;o.g.burst=true;o.g.jx=0}}}
+  if(W.g.every(o=>o.g.pop)&&W.t>.9){wash=null;popExtra=0;state='popping';popT=0}}
+// after each of your moves in the tide: below half HP the pull swaps sides; after the last, the sea falls
+function tideStep(){if(!tide)return;if(--tide<=0){grav=0;pop('<span style="color:#8cc0aa">The sea falls</span><small>Gems fall down again</small>','foe');boardDirty=true;return}
+  if(foeHp<foe.hp/2){grav=-grav;floats.push({s:grav<0?'← The pull turns':'The pull turns →',x:N/2,y:N/2,life:1.3,title:true,col:'#8cc0aa'});Sfx.fx('wind')}}
+function drawTide(){const u=Math.max(2,Math.round(cell/16)),t=performance.now()/1000,R=RAMPS.verdigris,w=u*3,x0=grav<0?0:size-w;
+  for(let y=0;y<size;y+=u){const k=Math.floor((y/u+t*8)%6);ctx.fillStyle=R[k<2?4:k<4?3:2];ctx.fillRect(x0+(grav<0?0:w-u),y,u,u);
+    if(k%3===0){ctx.fillStyle=R[2];ctx.fillRect(x0+(grav<0?u:u),y,u,u)}}
+  ctx.fillStyle=R[4];for(let i=0;i<tide;i++)ctx.fillRect(grav<0?w+u+i*u*3:size-w-u*3-i*u*3,u,u*2,u*2)}  // one pip per move left
 // Star bucket power: tap a gem, then up to 5 random gems of that kind shatter at 1.25x value (free action).
 let selMode=STAR;  // which chalice power is choosing a gem: STAR (Goblet) or 4 (Square: Granite)
 function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.textContent=selMode===4?'Choose a block':'Choose a gem';ch.classList.add('on');Sfx.fx('star')||Sfx.forge();
@@ -1508,10 +1529,12 @@ function frame(now){
       if(g.y>=ty){g.y=ty;const v=g.vy;if(v>2.2){g.vy=-v*FALL_BOUNCE;g.sq=Math.min(.22,v*.018);const b=r+1<N&&grid[r+1][c];if(b){b.jv=(b.jv||0)+v*.06}}else{g.vy=0}}
       settled=false}
     else if(state!=='falling'||g.y>ty)g.y+=(ty-g.y)*kk;
+    let side=false;if(grav&&state==='falling'&&((tx-g.x)*grav>.002||g.gx)){side=true;g.gx=Math.min(FALL_MAX,(g.gx||0)+FALL_G*dt);g.x+=grav*g.gx*dt;  // Undertow: gems fall sideways
+      if((tx-g.x)*grav<=0){g.x=tx;if(g.gx>2.2)g.sq=Math.min(.22,g.gx*.018);g.gx=0}settled=false}
     if(g.jv||g.jy){g.jv=(g.jv||0)+(-220*(g.jy||0)-14*g.jv)*dt;g.jy=(g.jy||0)+g.jv*dt;if(Math.abs(g.jy)<.003&&Math.abs(g.jv)<.05){g.jy=0;g.jv=0}else settled=false}
     if(g.jvx||g.jx){g.jvx=(g.jvx||0)+(-220*(g.jx||0)-14*g.jvx)*dt;g.jx=(g.jx||0)+g.jvx*dt;if(Math.abs(g.jx)<.003&&Math.abs(g.jvx)<.05){g.jx=0;g.jvx=0}else settled=false}  // sideways spring from bump()
     if(g.sq){g.sq=Math.max(0,g.sq-dt*1.6);if(g.sq)settled=false}
-    g.x+=(tx-g.x)*kk;if(Math.abs(tx-g.x)>.01||Math.abs(ty-g.y)>.01)settled=false;else{g.x=tx;g.y=ty}
+    if(!side)g.x+=(tx-g.x)*kk;if(Math.abs(tx-g.x)>.01||Math.abs(ty-g.y)>.01)settled=false;else{g.x=tx;g.y=ty}
     if(g.wig!==undefined){g.wig+=dt;settled=false;if(g.wig>.35)delete g.wig}
     if(g.grow!==undefined||g.forge!==undefined||g.dying!==undefined||g.shrink!==undefined)settled=false;
     if(g.grow!==undefined){g.grow+=dt;if(g.grow>.3)delete g.grow}
@@ -1534,12 +1557,13 @@ function frame(now){
   else if(state==='bind'&&bind)bindTick(dt);
   else if(state==='spell'&&bomb)bombTick(dt);
   else if(state==='lackey'&&wind)windTick(dt);
+  else if(state==='lackey'&&wash)washTick(dt);
   else if(state==='sling'&&proj)slingTick(dt);
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
   fxTick(dt);
   shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0||anims.length>0));requestAnimationFrame(frame);
@@ -1659,7 +1683,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
-  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();
+  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();if(grav)drawTide();
   for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';

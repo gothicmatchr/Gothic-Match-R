@@ -85,8 +85,8 @@ const Prog=(()=>{
 // ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.
 // Fork 3 (Jamil): the grey men's gang on the bay road, or, only for those who earned it, an unmarked path to Jack Lorcan
 // (soundly beat Poor Jack + feed his dog (flag bread) + hear Dask's hint (flag lorcan) + take the odd path on the map).
-const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask',{extra:'Miguel',flag:'boat'},'August2','Isolde',{fork:3,opts:['Gang','Lorcan'],secret:{Lorcan:'lorcan'}},'Aisling','August3'];
-const ROUTE_DAY=[1,2,4,5,6,7,7,8,9,10,11,12];  // Miguel's island: the night after Dask
+const ROUTE=['Jack','Harrow',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask',{extra:'Miguel',flag:'boat'},'August2','Isolde',{fork:3,opts:['Gang','Lorcan'],secret:{Lorcan:'lorcan'}},'Aisling','August3','Zabulon'];
+const ROUTE_DAY=[1,2,4,5,6,7,7,8,9,10,11,12,12];  // Zabulon: mass, the same Sunday  // Miguel's island: the night after Dask
 const TEST_FOE=(()=>{try{const n=+new URLSearchParams(location.search).get('fight');return n>0?n-1:-1}catch(e){return -1}})();
 const ORD=()=>Prog.order()[fi];
 // Journal dates (Jamil): the Gilt Anchor briefing on 31 July, then one fight a day, so the twelfth falls on 12 August 18xx
