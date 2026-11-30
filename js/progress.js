@@ -102,7 +102,7 @@ const runScale=()=>1;  // was: tougher foes per finished run while relics persis
 // ---------- the Journal: story so far + relics ----------
 const Journal=(()=>{let el=null,tab='story';
   function ensure(){if(el)return;el=document.createElement('div');el.id='journal';el.setAttribute('role','dialog');el.setAttribute('aria-label','Journal');el.hidden=true;
-    el.innerHTML='<div class="jhead"><span>Journal</span><button type="button" data-t="story">Story</button><button type="button" data-t="relics">Keepsakes</button><button type="button" class="jclose" aria-label="Close">✕</button></div><div class="jbody"></div>';
+    el.innerHTML='<div class="jhead"><span></span><button type="button" class="jclose" aria-label="Close">✕</button></div><div class="jbody"></div>';  // Journal = story; the pouch by the gold opens Keepsakes (Jamil)
     document.body.appendChild(el);
     el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('jclose')){el.hidden=true;return}
       if(t.dataset.t){tab=t.dataset.t;render();return}if(t.dataset.r){if(Prog.toggle(t.dataset.r)===false){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');Sfx.clunk()}else{Sfx.clunk(true);if(typeof renderRelics==='function'){const A=RELICS[t.dataset.r].act;if(A&&relicUses[t.dataset.r]===undefined)relicUses[t.dataset.r]=A.uses||0;renderRelics()}}render()}})}  // equipped mid-fight: its button shows on the HUD now
@@ -113,7 +113,7 @@ const Journal=(()=>{let el=null,tab='story';
     else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. You keep every keepsake you earn; any ${relicSlots()===3?'three':'two'} can be active. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
       return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
         :`<div class="relic locked"><i></i><div><b>???</b><small>${r.how}</small></div></div>`}).join('')}}
-  function open(t){ensure();if(t)tab=t;render();el.hidden=false}
+  function open(t){ensure();tab=t||'story';const n=tab==='relics'?'Keepsakes':'Journal';el.querySelector('.jhead span').textContent=n;el.setAttribute('aria-label',n);render();el.hidden=false}
   return{open};
 })();
 

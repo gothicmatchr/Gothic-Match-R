@@ -958,7 +958,7 @@ function useItem(i,el){const k=satchel[i];if(!k)return;
   else if(k==='bcandle'){if(power<=0)ok=false;else{power=0;renderFoe();flash($('pwBar').parentNode,'bump');Sfx.drain()}}
   if(!ok){nudge(el);Sfx.clunk();return}
   satchel.splice(i,1);saveSatchel();renderSatchel();buzz(20)}
-$('merchBtn').addEventListener('click',()=>{if(state!=='idle'||locked){nudge($('merchBtn'));Sfx.clunk(locked);return}shop(true)});
+$('merchBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open('relics')});  // the pouch: keepsake loadout (the merchant is gone)
 $('satchel').addEventListener('click',e=>{const s=e.target.closest('.slot[data-i]');if(s)return useItem(+s.dataset.i,s);
   if(e.target.closest('#shopBtn')){if(state!=='idle'||locked){nudge($('shopBtn'));Sfx.clunk(locked);return}shop(true)}});
 renderSatchel();
