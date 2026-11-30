@@ -6,7 +6,7 @@ const Pose=(()=>{
   const J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]}; // joints (an enemy's rig may override with rig.J)
   const pct=(x,y)=>((x-RIG.ox)/RIG.w*100)+'% '+((y-RIG.oy)/RIG.h*100)+'%';
   const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1};let REST={...REST0};
-  const THREAT={rU:-35,rF:-155,lU:30,lF:150,lean:-2,ty:-2,sc:1.03};
+  const THREAT={rU:-12,rF:-168,lU:30,lF:150,lean:-2,ty:-2,sc:1.03};
   let el={},cur={...REST},strike=null,queue=[],t=0,face=null,on=false,settled=false,tired=false,tk=0;
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
   // to brace on the frame below. tk eases 0..1 so it settles in; breath() gives the phase for breath puffs.
@@ -97,24 +97,25 @@ const Pose=(()=>{
       {t:.36,e:'lin',p:{rU:-240,rF:40,lU:60,lF:80,lean:0,ty:2,sc:1.06}},
       {t:.44,e:'in',p:{rU:-330,rF:20,lU:60,lF:60,lean:8,ty:12,sc:1.16},hit:1},
       {t:.60,e:'out',p:{rU:-338,rF:26,lU:60,lF:60,lean:9,ty:13,sc:1.16}}]}});
-  // Rest stances keep the fist at chest height or above (lower and the weapon leaves the stage).
+  // Rest stances (Jamil): elbow by the body, never swung out ("a handbag"); fighters hold the forearm at 12 o'clock,
+  // the unskilled (Morwen, Poor Jack's act) let it hang at about 7 o'clock.
   // Each fighter's own resting stance, idle motion (hz; sway sizes in deg/px; jit = a fast tremble) and strike set.
   const PERSONA={
-    Jack:{rest:{rU:12,rF:-150,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab']},
-    Harrow:{rest:{lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop']},
-    Varro:{idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
-    August:{rest:{rU:-8,rF:-176,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
-    August2:{idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
-    August3:{rest:{rU:-8,rF:-176,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
-    Morwen:{rest:{rU:2,rF:-140,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop']},
-    Oren:{rest:{rU:-15,rF:-160},idle:{hz:.3,ty:.5},styles:['hack']},
-    Dask:{rest:{rU:-30,rF:-150,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
-    Lorcan:{idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
-    Isolde:{rest:{rU:-35,rF:-140,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
+    Jack:{rest:{rU:4,rF:22,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab']},
+    Harrow:{rest:{rU:-4,rF:-176,lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop']},
+    Varro:{rest:{rU:-4,rF:-176},idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
+    August:{rest:{rU:-2,rF:-180,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
+    August2:{rest:{rU:-2,rF:-180,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
+    August3:{rest:{rU:-2,rF:-180,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
+    Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop']},
+    Oren:{rest:{rU:-3,rF:-177},idle:{hz:.3,ty:.5},styles:['hack']},
+    Dask:{rest:{rU:-5,rF:-175,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
+    Lorcan:{rest:{rU:-4,rF:-176},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
+    Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
     Aisling:{idle:{hz:.4,ty:1,lean:1}},
-    Gang:{rest:{rU:-20,rF:-150,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
-    Miguel:{rest:{rU:-40,rF:-110,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
-    Zabulon:{idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
+    Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
+    Miguel:{rest:{rU:-8,rF:-170,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
+    Zabulon:{rest:{rU:-5,rF:-175},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
