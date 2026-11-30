@@ -18,11 +18,24 @@ Art rules:
 - Solid pure magenta (#FF00FF) background behind everything, with no magenta or pink bleeding into the edges.
 
 ---
-RETRY: right hand with the sickle only (attach art/raw/zabulon_rF_ref.png = the outline, and art/raw/zabulon_rF_example.png = how a hand holding a weapon should look). Return zabulon_rF.png at exactly the same size as zabulon_rF_ref.png, same magenta background.
+RETRY: right hand with the sickle only.
+Attach 3 images: art/raw/zabulon_rF_ref.png (the outline to fill), art/raw/zabulon_fist_diagram.png (the hand's construction), art/raw/zabulon_rF_example.png (a finished hand holding a sword the right way).
+Return zabulon_rF.png at exactly the same size as zabulon_rF_ref.png, on solid #FF00FF magenta.
 
-Repaint only this one piece: Zabulon's right forearm and hand holding his sickle, same style, palette and pixel size as the sheet you already made (marble-pale skin, dark leather bracer with gold bands, black-steel hooked blade with a pale edge, red gem at the joint).
-The last one had the fist upside down. Fix the hand like this:
-- The forearm hangs straight down: elbow at the TOP of the piece, wrist and bracer below it, the fist at the bottom.
-- The fist grips the handle the way you'd hold a sword point-down at your side (see the example): fingers wrapped round the handle and curled toward the viewer, knuckles in a row across the front of the fist, the thumb wrapped over the fingers on the upper side of the fist, near the wrist. No thumb sticking up, no palm showing.
-- The handle comes straight out of the BOTTOM of the fist and runs down; the blade hooks out at the bottom end, curving to the right and back up, inside the outline.
-- Keep the forearm as thick as on the sheet, and keep everything inside the outline.
+Paint ONE piece: Zabulon's right forearm, hand and sickle, in the same style, palette and pixel size as the sheet you made (marble-pale skin, dark leather bracer with gold bands, black-steel hooked blade with a pale edge, small red gem where blade meets handle).
+
+THE HAND IS A CLOSED FIST. Build it exactly like zabulon_fist_diagram.png, top to bottom:
+1. Forearm at the top, then the bracer. Nothing else changes there.
+2. Directly under the bracer: the fist, a solid rounded BLOCK of skin, as wide as the bracer and a little wider than it is tall. It is a closed fist: the hand is squeezed shut around the handle.
+3. On the front of that block: FOUR FINGERS LYING SIDEWAYS, stacked one under the other like four short sausages on a shelf. Each finger is a horizontal band running left to right across the fist, separated by thin dark lines. All four fingers are the same length.
+4. The KNUCKLES are a column of four small bumps down the LEFT edge of the fist, one bump at the end of each finger.
+5. The THUMB is one short band lying across the TOP finger, coming in from the right edge, pressed flat against the fingers.
+6. The HANDLE comes straight down out of the BOTTOM edge of the fist, centred. Below it: a gold ring, the red gem, then the black blade hooking out to the right and back up, inside the outline.
+
+FORBIDDEN (each of these was wrong before):
+- No fingertips pointing down. No finger may be vertical. No separate finger poking out below the fist.
+- No open hand, no palm showing, no hand that looks like a glove hanging from the wrist.
+- No thumb pointing up or sticking out.
+- The handle must not go in from the side or from the fingertips; it comes only out of the bottom of the fist.
+
+Before you answer, check your image against the diagram: block-shaped fist, four horizontal fingers, knuckles on the left, thumb across the top, handle out of the bottom. If any of these is wrong, fix it first.
