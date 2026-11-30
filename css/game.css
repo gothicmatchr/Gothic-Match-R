@@ -428,7 +428,8 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .stage>.cloth::before{content:"";position:absolute;inset:-6px -10px -8px}  /* a bigger tap area */
 .art2 .stage>.cloth:active{transform:translateY(1.6px)}
 .art2 .stage>.mus{display:none}.art2 .stage>.hudL{left:10px}
-.art2 .stage>.volpanel{left:calc(50% - min(125px,36%));top:30px;bottom:auto}
+.art2 .stage>.volpanel{left:calc(50% - min(125px,36%));top:8px;bottom:auto;max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain}  /* fits the stage; scrolls if it still runs long (Battle log row was cut off) */
+.art2 .volpanel .vrow{min-height:38px}
 #logView{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:rgba(10,8,12,.96);color:#d8ccb4;
   padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
 #logView[hidden]{display:none}
