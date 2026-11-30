@@ -1086,9 +1086,9 @@ function talAdd(arm,flesh,x,y,foeSide){if(!TALLY)return;const v=(arm||0)+(flesh|
   plate()}
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
-  const a=$('mult').getBoundingClientRect(),r=$('foe').getBoundingClientRect();
-  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:r.top+r.height*.28,big:v>=40}}
-function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big})}
+  const a=$('mult').getBoundingClientRect(),r=$('foe').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
+  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-72,big:v>=40}}  // lands low, just above the feed text (Jamil)
+function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1})}
   if(!tal)return;tal.show=Math.min(tal.v,tal.show+Math.max(60*dt,(tal.v-tal.show)*dt*9));plate();  // counts up, never jumps
   const idle=(performance.now()-tal.t)/1000>TAL_IDLE&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
   if(tal.show>=tal.v&&(idle||!tal.foe&&phase==='enemy'))talEnd()}
@@ -1494,10 +1494,10 @@ function drawFx(){
   for(const s of strikes)drawStrike(s);
   if(debris.length)drawDebris();
   if(aim)drawAim();
-  if(talFly){const f=talFly,k=f.t/TAL_FLY,e=k*k*(3-2*k),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*40;  // the tally flies to the foe
+  if(talFly){const f=talFly,k=f.t/TAL_FLY,e=k*k*(3-2*k),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*16;  // the tally flies to the foe
     fctx.font='400 '+Math.round(22+8*k)+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';fctx.strokeText(f.v,x,y);fctx.fillStyle='#e8d08a';fctx.fillText(f.v,x,y)}
   for(const d of dmgNums){const k=d.t/1.3,pop=d.t<.12?1+(1-d.t/.12)*.5:1,z=Math.round((d.big?34:26)*pop);fctx.globalAlpha=Math.min(1,(1-k)*3);
-    fctx.font='400 '+z+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';const y=d.y-k*30;
+    fctx.font='400 '+z+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';const y=d.y-k*(d.low?8:30);
     fctx.strokeText(d.s,d.x,y);fctx.fillStyle=d.big?'#fff2c4':'#e8d08a';fctx.fillText(d.s,d.x,y)}fctx.globalAlpha=1;
   for(const v of slivers){fctx.save();fctx.globalAlpha=Math.min(1,v.life*3);fctx.translate(v.x,v.y);fctx.rotate(v.r);fctx.fillStyle=v.c;fctx.beginPath();fctx.moveTo(-v.l/2,0);fctx.lineTo(v.l/2,-v.h);fctx.lineTo(v.l/3,v.h);fctx.closePath();fctx.fill();fctx.restore()}
   for(const p of dust){if(p.delay>0)continue;fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1;
