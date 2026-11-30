@@ -53,3 +53,4 @@ Add a dated line to "Log while Claude was away" below for each change, so Claude
 - 2026-11-30: Added `OUT=balance.csv` export to `tools/tests/balance.js`, including battle stats, bot profile and reproducible seeds; fixed Windows file URL handling for the simulator.
 - 2026-11-30: Restored the summon/power meter fill and full/warn state updates in `renderFoe()`.
 - 2026-11-30: Jack's slingshot skin check now ignores his warm-coloured bandage wraps; refreshed the cleave charge ring and Crush timing slider without changing their timing rules.
+- 2026-11-30: Added visible keyboard focus outlines across game controls, using the current pink and gold themes.
