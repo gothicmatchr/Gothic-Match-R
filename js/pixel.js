@@ -119,14 +119,15 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   if(this.flash>0){this.flash-=rd;if(this.flash<=0)fl=true}  // real time: a hit-stop slows dt, and the white frame must never linger
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
-    tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cur=Pose.cur;
-  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
+    tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
+  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
   const anim=eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
-    if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}};
+    if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
+    else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=outline(a,'#e8d08a'));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}};  // the current piece: a still gold rim (no redraw cost)
   if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY);  // August's final form: wings and a halo of eyes behind him
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
   if(typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy){const s0=rp(J.rS),e0=rp(J.rE),qU=Q(cur.rU),qF=Q(cur.rU+cur.rF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),

@@ -94,6 +94,7 @@ function renderFoe(){if(foe&&foe.noArmour&&!rage&&state!=='over'&&rageDue()){rag
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&Prog.on('glove')){addMoney(12);floats.push({s:'+12 gold',x:N/2,y:1,life:1.5,col:'#e8d08a'})}  // Cutpurse Glove
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
     g.classList.toggle('off',off&&!pendingSmash.has(p))});
+  {const cp=state==='over'?4:piece();$('foe').querySelectorAll('.arm').forEach(a=>a.classList.toggle('cur',+a.dataset.p===cp&&armDur[cp]>0))}  // Comp rims the current piece in gold
   lastDur=armDur.slice();chips();
 }
 const lastV={};
