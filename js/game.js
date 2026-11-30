@@ -74,7 +74,7 @@ function smash(el,p,also){if(p===1&&!also){const bk=$('foe').querySelector('canv
     if(debris.length<60)debris.push({c,x:px,y:py,w:aw*sx,h:ah*sy,vx:dx/L*v*.8+(Math.random()-.5)*cell*2,vy:dy/L*v*.5-cell*(4+Math.random()*3),r:0,vr:(Math.random()-.5)*10,t:0})}
   burstFx(cx,cy,['#eceef2','#c4cad2','#9aa2ae','#e8d08a','#ffffff'],22,cell*5);rings.push({x:cx,y:cy,t:0});
   Sfx.crush(true);shake();buzz([60,30,140]);hitStop=Math.max(hitStop,.06)}
-function debrisTick(dt){for(const b of debris){b.t+=dt;b.vy+=cell*22*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.vr*dt}debris=debris.filter(b=>b.t<1.1&&b.y<innerHeight+80)}
+function debrisTick(dt){for(const b of debris){b.t+=dt;b.vy+=cell*22*(b.g||1)*dt;if(b.drag)b.vx*=Math.max(0,1-b.drag*dt);b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.vr*dt}debris=debris.filter(b=>b.t<1.1&&b.y<innerHeight+80)}
 function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothingEnabled=false;
   for(const b of debris){fctx.save();fctx.globalAlpha=Math.min(1,(1.1-b.t)*3);
     if(px){fctx.drawImage(b.c,Math.round(b.x-b.w/2),Math.round(b.y-b.h/2),b.w,b.h)}  // pixel art never rotates: chunks tumble without spinning
@@ -1294,8 +1294,9 @@ const GOLD_R=RAMPS.gold,SILV_R=RAMPS.silver;
 // a cleaved gem splits down the blade's line: its two halves slide apart and fall (debris layer, never rotated), a pale
 // sliver of light along the cut (gold on a perfect cleave)
 function splitGem(g){const im=sprites[g.t];if(!im||debris.length>56){burstCell(g.x,g.y,g.t,false);return}const br=cv.getBoundingClientRect(),W=im.width,H=im.height,h2=Math.floor(W/2);
+  const kick=.75+Math.random()*.5,lean=(Math.random()-.5)*.6;  // each gem its own blow, and its cut a touch off-centre: one half flies a little further
   for(const sd of[-1,1]){const c=document.createElement('canvas');c.width=h2;c.height=H;c.getContext('2d').drawImage(im,sd<0?0:W-h2,0,h2,H,0,0,h2,H);
-    debris.push({c,x:br.left+(g.x+.5+sd*.25)*cell,y:br.top+(g.y+.5)*cell,w:cell/2,h:cell,vx:sd*cell*(1.2+Math.random()*.8),vy:-cell*(1.5+Math.random()*1.5),r:0,vr:0,t:.25})}
+    debris.push({c,x:br.left+(g.x+.5+sd*.25)*cell,y:br.top+(g.y+.5)*cell,w:cell/2,h:cell,vx:sd*cell*kick*(1+sd*lean)*(1+Math.random()*.5),vy:-cell*kick*(1.2+Math.random()*1.4),g:.85+Math.random()*.3,drag:Math.random()*1.5,r:0,vr:0,t:.25})}
   const col=g.cut>1?[GOLD_R[6],GOLD_R[5]]:[SILV_R[6],SILV_R[5]];for(let i=0;i<3;i++)capPush(parts,{x:g.x+.5,y:g.y+.2+i*.3,vx:0,vy:0,life:.25,s:.06,col:col[i&1]})}
 function pixels(x,y,cols,n,sp){
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(1.5+Math.random()*5)*sp;
