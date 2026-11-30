@@ -62,7 +62,7 @@ store assets, privacy policy, closed test).
 
 ## Latest (30 Nov 2026, late)
 - **Zabulon** (hell's lieutenant, fight=15): real finale after August3 at Sunday mass. Lore + Undertow rules: docs/NOTES.md Story
-  ("Zabulon, the real finale"). Design done (angel in Hell: black wings, crossed low double halo, angry/furious, muscular, wavy medium hair, no armour or clothes (nothing shown), sickle; HP burndown: no armour, takes ×0.75, summon = portal of flaming stones, rage at 30% = full heal + fist smash, Undertow every 3rd turn); GPT sheet imported (re-import: import_all.py then fix_zabulon_fist.py); cathedral nave backdrop: GPT prompt tools/art/cathedral_gpt_prompt.txt, import_cathedral.py (not wired in pixel.js yet); balance (HP 1200, hit 4 untested), playtest.
+  ("Zabulon, the real finale"). Design done (angel in Hell: black wings, crossed low double halo, angry/furious, muscular, wavy medium hair, no armour or clothes (nothing shown), sickle; HP burndown: no armour, takes ×0.75, summon = portal of flaming stones, rage at 30% = full heal + fist smash, Undertow every 3rd turn); GPT sheet imported (re-import: import_all.py then fix_zabulon_fist.py); cathedral nave backdrop: GPT prompt tools/art/cathedral_gpt_prompt.txt, imported (img/bg/cathedral.png, CATH_BG in pixel.js); balance (HP 1200, hit 4 untested), playtest.
 - **Script**: every voice and dialogue rule is in `docs/VOICES.md` (read it before writing any line). Three passes done (trim,
   Jamil's dispositions, elegant/subtle tone). No blood words at all (not even "bloody"); nobody genders Raphon; on-board text
   is Raphon's first-person thoughts ("Blocked.", "my ward"); multi-strike banners "Twice." / "Thrice." / "Four times.".
