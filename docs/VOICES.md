@@ -46,3 +46,8 @@ scene) is fine as it is: never edit it.
 - **Aisling**: soft questions that cut; thou/thee; calls Raphon "angel".
 - **Zabulon**: furious at being summoned, even more so at the sight of an angel; water imagery; thou/thee.
 - **Mutt**: no lines.
+
+## On-board text is Raphon's thoughts (Jamil)
+Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and
+plain, full stops over exclamation marks ("Twice.", "Blocked.", "Staggered."). Never genders August. How-to hints
+(shake the phone, tap three times) stay clear instructions.
