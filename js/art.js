@@ -273,6 +273,8 @@ function layers(e){
     {d:'M100 121V152',s:skS,w:1.6},{d:'M89 134H98M102 134H111M90 144H98M102 144H110',s:skS,w:1.4},{d:C(100,154,1.4),f:skD},
     {d:'M76 103Q87 106 96 104M104 104Q113 106 124 103',s:skS,w:1.6},{d:'M128 103Q141 102 139 110L135 170L124 170Q130 140 128 103Z',f:'rgba(30,10,40,.22)'},
     {d:'M73 107Q84 103 94 107',s:skL,w:2},{d:'M80 120Q86 124 92 122',s:skL,w:1.2},{d:'M118 126Q122 140 120 156',s:skD,w:1});
+  if(e.zab)base.push({d:'M70 112Q84 130 99 119M101 119Q116 130 130 112',s:skD,w:1.8},{d:'M74 128L80 132M73 136L80 139M126 128L120 132M127 136L120 139',s:skS,w:1.4},  // muscular: heavier pecs, serratus, obliques
+    {d:'M80 150Q90 158 98 156M120 150Q110 158 102 156',s:skS,w:1.4},{d:'M88 130H98M102 130H112',s:skS,w:1.2},{d:'M64 104Q60 116 66 126M136 104Q140 116 134 126',s:skS,w:1.6});
   if(e.wraps&&!e.top){  // Poor Jack (Jamil): grubby linen bandages wound round his chest under the armour, so he is never bare
     const BL='#d8ccb4',BM='#a89880',BD='#6a5e4e';
     const TO='M59 99Q100 91 141 99L136 171L64 171Z';  // the bandages wrap the whole torso, edge to edge (Jamil: no bare skin at the sides)
@@ -382,6 +384,8 @@ function layers(e){
     {d:'M154.5 197.5L160.8 197.5Q163 220 170.5 238Q173 244 171.5 249Q166 238 160.5 228Q155.5 216 154.5 197.5Z',f:steel},
     {d:'M157.2 200Q158.6 218 165 234',s:'#7d8792',w:1.1},{d:'M160.3 199Q162.4 221 170.2 243',s:'#ffffff',w:.9}];
   // war pick: an ash haft through the fist, a steel spike and a hammer face at the far end (Lorcan)
+  const scythe=[{d:Rc(155.6,176,3.8,60),f:'#2a1c0a'},{d:Rc(156.2,178,1.1,56),f:'#6b4e1e'},{d:Rc(155,188,5,2),f:Tr},{d:Rc(155,201,5,2),f:Tr},  // Zabulon (Jamil): a handheld scythe, short haft, long crescent blade
+    {d:Rc(154.5,231,6,6),f:Tr},{d:'M158 231Q198 220 210 266Q196 242 160 241Z',f:'#2c2533'},{d:'M160 232Q196 223 209 262',s:'#c4d2e6',w:1.1},{d:'M163 238Q190 236 202 254',s:'#0a080c',w:.9},{d:C(157.5,234,1.2),f:e.gem}];
   const pick=[{d:Rc(155.6,172,3.8,66),f:'#4a3020'},{d:Rc(156.2,174,1.1,62),f:'#7a5634'},{d:Rc(155,170,5,4),f:'#5a6470'},{d:Rc(155,197,5,2.4),f:Tr},
     {d:Rc(153.5,233,8.5,9),f:'#5a6470'},{d:'M162 234.5L184 240L162 242Z',f:steel},{d:'M162 235.2L183 239.8',s:'#ffffff',w:.8},
     {d:Rc(146.5,234.5,7,7),f:steel},{d:Rc(146.5,234.5,1.4,7),f:'#ffffff'},{d:C(157.7,237.5,1.2),f:e.gem}];
@@ -402,7 +406,7 @@ function layers(e){
     rU:[{d:'M139 101Q158 100 164 122L164 147Q157 153 149 150L145 146L140 126Z',f:sk},{d:'M157 110Q164 120 164 132L164 147L158 149Q161 128 157 110Z',f:skS},
       {d:'M146 112Q150 120 150 132',s:skL,w:1.2},{d:'M143 128Q145 138 147 147',s:skS,w:1.2},{d:'M150 147Q156 150 162 147',s:skD,w:1}],
     rF:[{d:'M148 144Q157 139 166 145L165 160L150 160Z',f:sk},{d:'M160 144Q166 147 165 160L160 160Z',f:skS},...bracer(148.5),...fist(157.5),
-      ...(e.unarmed?[]:e.dagger?dagger:e.knife?knife:e.bottle?bottle:e.shamshir?shamshir:e.saxon?saxSword:e.pick?pick:e.cutlass?cutlass:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
+      ...(e.unarmed?[]:e.dagger?dagger:e.knife?knife:e.bottle?bottle:e.shamshir?shamshir:e.saxon?saxSword:e.pick?pick:e.scythe?scythe:e.cutlass?cutlass:[{d:'M146 193Q157.5 190 169 193L169 197Q157.5 194 146 197Z',f:Tr},{d:'M146 193Q157.5 190 169 193',s:'rgba(255,255,255,.45)',w:.9},{d:C(157.5,195,1.6),f:e.gem},
       {d:e.serrated?serr():'M154 197L161 197L160.4 232L157.5 240L154.6 232Z',f:e.eblade?'#b8a8e0':steel},{d:'M157.5 199V231',s:e.eblade?'#7a4ac0':'#7d8792',w:1.4},...(e.eblade?[{d:'M155.5 205L157.5 211L159.5 205M155.5 216L157.5 222L159.5 216',s:'#e8dcff',w:.8}]:[]),{d:'M154.7 198L155.3 231',s:'#ffffff',w:.9},{d:'M160.4 198L160 231',s:'#5a6470',w:.8}])],
     lU:[{d:'M61 101Q42 100 36 122L36 147Q43 153 51 150L55 146L60 126Z',f:sk},{d:'M43 110Q36 120 36 132L36 147L41 148Q39 128 43 110Z',f:skL},
       {d:'M57 128Q55 138 53 147',s:skS,w:1.2},{d:'M50 147Q44 150 38 147',s:skD,w:1}],
@@ -446,7 +450,8 @@ function layers(e){
       {d:E(100,74.5,4,3.2),f:'#3a0d12'},{d:Rc(97.2,71.6,5.6,1.3),f:'#efe8e0'},{d:'M95.5 74Q100 79 104.5 74',s:lip,w:1.2},
       {d:'M120 38q4 7 0 10q-4 -3 0 -10Z',f:'#9fd8ff'},{d:'M120.6 40.5q.6 2 0 3.5',s:'#ffffff',w:.7}],
     arm:armourParts()};
-  function armourParts(){return patchwork(PET?femArmour(A,K,Ad,Al,Tr,e):[
+  function armourParts(){if(e.zab)return[[],[],[],[]];  // Zabulon (Jamil): wears no armour at all
+    return patchwork(PET?femArmour(A,K,Ad,Al,Tr,e):[
      [{d:'M30 118Q32 94 62 96L64 122Q46 126 30 118Z',f:A},{d:'M30 118Q46 128 64 124L63 132Q46 136 32 128Z',f:A},{d:'M34 108Q48 102 62 106',s:K,w:2},{d:'M36 103Q46 98 58 99',s:Al,w:2.5},
       {d:'M30 118Q46 126 64 122',s:Tr,w:2},{d:'M32 128Q46 134 63 131',s:Tr,w:1.5},{d:C(40,112,1.8),f:K},{d:C(54,108,1.8),f:K},{d:'M38 106Q44 102 50 103M40 110L46 106',s:mix(Tr,'#000000',.2),w:.8},
       {d:'M170 118Q168 94 138 96L136 122Q154 126 170 118Z',f:A},{d:'M170 118Q154 128 136 124L137 132Q154 136 168 128Z',f:A},{d:'M150 98Q168 102 170 118Q160 124 150 123Z',f:Ad},{d:'M166 108Q152 102 138 106',s:K,w:2},
