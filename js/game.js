@@ -256,7 +256,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     let g2=0,r2=0,c2=0;for(const g of gs){if(g.t===GREEN||(foe.rageGem!==undefined&&g.t===foe.rageGem))g2++;else if(g.t===RED)r2++;else if(g.t===COIN)c2++}
     if(c2&&foe.rageCoins){const gold=c2*RAGE_COIN_GOLD*mult;addMoney(gold);flyIcon(cv,$('money').parentNode,icons[COIN],Math.min(6,c2),hud);pop('<span style="color:#d4af37">'+foe.key+' showers me with gold +'+gold+'</span><small>She wants me to take it.</small>','foe')}  // her rage coins are a temptation: they pay you
     if(g2){const h=Math.min(g2*3*mult,foe.hp-foeHp,rageLeft);rageLeft-=h;foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
-    if(r2)hurtMe(burnOf(r2),'Diamonds burn you',true);
+    if(r2)hurtMe(burnOf(r2),'Diamonds burn me',true);
     renderFoe();return}
   let pts=bonus,reds=0,greens=0,coins=0;const add=Array(TYPES).fill(0);
   for(const g of gs){const t=g.t;if(t>=SP)continue;
@@ -287,7 +287,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe();if(h)Sfx.fx('heal')}
   }
   if(isMatch&&reds){
-    hurtMe(burnOf(reds,1),'Diamonds burn you',true);power+=reds;
+    hurtMe(burnOf(reds,1),'Diamonds burn me',true);power+=reds;
   }
   if(!noGauge){const ck=1;for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
   renderGauges();renderFoe();hud();
@@ -1276,7 +1276,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   // burn you, as matching them does: the tradeoff (Jamil). (Perfect releases no longer snipe random diamonds elsewhere.)
   const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
-  if(burnt)hurtMe(burnOf(burnt,1),'Diamonds burn you',true);
+  if(burnt)hurtMe(burnOf(burnt,1),'Diamonds burn me',true);
   for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;
   if(ok&&ok!=='tap'&&stkOk()){const b=cv.getBoundingClientRect();blades.push({x:b.left+(c0+.5)*cell,top:b.top-cell*1.5,bot:b.bottom,t:0,gold:!!perfect})}  // the spectral greatsword drops down the column  // cleaved gems split along the cut when they burst (splitGem), instead of popping
   if(ok==='tap'){pixels(c0+.5,r0+.5,[GOLD_R[5],GOLD_R[4]],10,.6);buzz(40)}
@@ -1676,7 +1676,7 @@ const plural=n=>n==='Plus'?'Pluses':n+'s';
 function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
   if(!teach||teach.key!==foe.key)teach={key:foe.key,at:now,step:foe.key==='Jack'&&!TAUGHT.armour?0:3,said:0};const T=teach;
   if(T.step===0&&now-T.at>700){toast('An age since I last fought. Slowly, then.');T.step=1;T.at=now}
-  else if(T.step===1&&now-T.at>2900){const p=piece();if(p<4){const w=foe.arm[p][0];toast('His iron first. '+plural(GEMS[w].n)+' find the seams.');
+  else if(T.step===1&&now-T.at>2900){const p=piece();if(p<4){const w=foe.arm[p][0];toast('His leather first. I can see its flaws and strength.');
       const c=$('chips');c.classList.remove('teach');void c.offsetWidth;c.classList.add('teach');
       for(const row of grid)for(const g of row)if(g&&g.t===w&&!g.pop&&!shines.some(s=>s.g===g))shines.push({g,t:0})}
     T.step=2}
