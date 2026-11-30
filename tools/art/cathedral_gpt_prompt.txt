@@ -1,0 +1,21 @@
+Attach: js/palette.js. Ask for cathedral_gpt.png back. Upload it to art/raw/cathedral_gpt.png.
+
+Paint a battle backdrop for a gothic pixel-art game: the NAVE OF A GREAT GOTHIC CATHEDRAL during Sunday mass, at the moment Hell breaks through its baptismal font. It sits behind the final boss, a black-winged angel who stands in the middle of the picture, so the backdrop is the stage, not the subject.
+
+FORMAT (important):
+- Portrait, exactly 1024 x 1200 pixels, painted as pixel art at 4x4 screen pixels per art pixel (it will be shrunk to 256 x 300). Every 4x4 block is one flat colour. One pixel size throughout.
+- Every colour from js/palette.js (RAMPS) only. No anti-aliasing, no gradients, no blur, no glow, no soft light; shade with hard steps and dithering.
+- The TOP 70% matters most: phones usually show only the top 215 of the 300 rows. Put the floor line at about 65% of the height. The bottom 30% is just floor that may be cut off.
+- Keep the CENTRE of the picture simple and darker (the boss and his wide wings cover the middle and lower centre). Put the interesting details at the top and down both sides.
+
+THE SCENE (one-point perspective, looking straight down the nave toward the altar):
+- Tall clustered stone pillars down both sides, pointed arches, and ribbed vaulting high overhead fading into darkness.
+- At the far end, small and central, the high altar with tall candlesticks, under a large rose window. The window glows with cool morning light in deep blues and soft golds (moon, sapphire and gold ramps), the only bright area. Keep the glass pattern abstract: no figures, no saints, no text.
+- A few tall lancet windows up the side walls throwing pale shafts of light (painted as hard-edged lighter bands, not glow).
+- Empty dark wooden pews running toward the altar on both sides, seen from behind. No people anywhere.
+- Lit candles on iron stands along the sides: small, still flames (gold ramp), no smoke trails.
+- On the LEFT side, near the front, the stone baptismal font: an octagonal carved basin on a pedestal. Its water is BLACK and has risen and spilled over the rim, running across the floor tiles in thin dark rivulets toward the centre. A faint ember-red and dull orange light comes up from inside the basin (oxblood ramp), with a few cracks in the floor stones around it glowing the same way. That is the only red in the scene. It must read as hellfire and black water, never as blood: no red liquid anywhere.
+- Floor: worn stone flagstones in perspective, wet and dark near the font.
+- Mood: holy and grand but going wrong: cold blue daylight from above, hell's ember light from below the font, deep shadow everywhere else. Gothic, Castlevania-era mood, but original: no likeness of any real cathedral, game or artwork.
+
+DO NOT: draw any characters, angels, demons, priests or congregation; any text or symbols; blood or red liquid; lens flares, light rays made of soft gradients, or a glow around anything.
