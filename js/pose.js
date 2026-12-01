@@ -44,8 +44,8 @@ const Pose=(()=>{
       K(.29,'lin',{rU:20,rF:-250,lU:68,lF:80,ty:2,sc:1.06}),                       // over the top, the elbow coming up and in
       K(.36,'in',{rU:64,rF:-350,lU:70,lF:40,lean:4,ty:9,sc:1.12},1),               // the cut, down across the body at the player
       K(.52,'out',{rU:70,rF:-348,lU:74,lF:36,lean:5,ty:11,sc:1.13})]},
-    slash:{k:[K(.22,'out',{rU:-150,rF:-210,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),    // blade cocked behind the head
-      K(.36,'in',{rU:-290,rF:-345,lean:7,ty:6,sc:1.1},1),K(.50,'out',{rU:-300,rF:-340,lean:8,ty:7,sc:1.1})]},
+    slash:{k:[K(.22,'out',{rU:190,rF:0,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),      // arm raised straight overhead, the blade cocked back (Jamil 1 Dec: any elbow bend up here pops the elbow out)
+      K(.36,'in',{rU:62,rF:12,lean:8,ty:8,sc:1.1},1),K(.50,'out',{rU:70,rF:16,lean:9,ty:9,sc:1.1})]},   // brought over and down across the body at the board, the whole arm (Jamil 1 Dec: the smear crosses the body)
     thrust:{k:[K(.22,'out',{rU:-30,rF:-190,lU:40,lF:60,lean:-5,ty:-4,sc:.98}),    // drawn up and back by the shoulder
       K(.32,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.46,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
     backstab:{k:[K(.24,'out',{rU:4,rF:166,lU:0,lF:0,lean:-6,ty:-3}),               // Aisling: the knife out from behind her, raised with the
@@ -61,49 +61,55 @@ const Pose=(()=>{
       K(.28,'in',{rU:40,rF:-300,lean:9,ty:6,sc:1.12},1),K(.44,'out',{rU:50,rF:-305,lU:18,lF:36,lean:10,ty:7,sc:1.12})]},   // thrown flat across
     flail:{k:[K(.26,'out',{rU:-50,rF:-170,lU:60,lF:90,lean:-9,ty:-5}),              // Varro: too big a wind-up
       K(.36,'in',{rU:60,rF:-330,lean:10,ty:10,sc:1.12},1),K(.58,'out',{rU:75,rF:-335,lU:26,lF:36,lean:12,ty:14,sc:1.12})]},   // and he stumbles after it
-    flick:{k:[K(.14,'out',{rU:-20,rF:-200,lU:10,lF:20,lean:-1}),                    // August: a lazy flick of the wrist
-      K(.21,'in',{rU:-10,rF:-330,lU:12,lF:24,lean:3,ty:4,sc:1.07},1),K(.34,'out',{rU:-8,rF:-336,lU:12,lF:24,lean:3,ty:4,sc:1.07})]},
-    hack:{k:[K(.12,'out',{rU:-30,rF:-200,lean:-2}),                                  // Oren, Lorcan: short and flat
-      K(.20,'in',{rU:-5,rF:-325,lU:20,lF:34,lean:4,ty:6,sc:1.1},1),K(.30,'out',{rU:-4,rF:-324,lU:20,lF:34,lean:4,ty:6,sc:1.1})]},
+    flick:{k:[K(.16,'out',{rU:-50,rF:150,lU:10,lF:20,lean:-2,ty:-2}),                 // August: lazy, the fist drawn back across the ribs, elbow out
+      K(.24,'in',{rU:15,rF:20,lU:12,lF:24,lean:5,ty:7,sc:1.07},1),K(.36,'out',{rU:20,rF:24,lU:12,lF:24,lean:5,ty:7,sc:1.07})]},   // flicked down and out at the board (Jamil 1 Dec: blows aim at the board's centre, may leave the stage)
+    hack:{k:[K(.12,'out',{rU:-20,rF:175,lean:-2,ty:-2}),                                // Oren, Lorcan, the grey men: fist up by the shoulder
+      K(.20,'in',{rU:25,rF:10,lU:20,lF:34,lean:6,ty:8,sc:1.1},1),K(.30,'out',{rU:30,rF:12,lU:20,lF:34,lean:6,ty:8,sc:1.1})]},   // shoulder and elbow drive it down at the board together (the old elbow-only cut 'sawed')
     lunge:{k:[K(.16,'out',{rU:-30,rF:-190,lU:30,lF:50,lean:-3,ty:-1,sc:.99}),       // Isolde, Dask: fast and far
       K(.26,'in',{rU:5,rF:-345,lU:30,lF:50,lean:9,ty:13,sc:1.22},1),K(.40,'out',{rU:6,rF:-344,lU:30,lF:50,lean:9,ty:13,sc:1.22})]},
     salute:{k:[K(.30,'io',{rU:-20,rF:-185,lU:10,lF:20,lean:-2,ty:-4}),              // Dask: the blade raised upright, a beat
-      K(.42,'in',{rU:20,rF:-320,lean:6,ty:8,sc:1.12},1),K(.56,'out',{rU:24,rF:-316,lean:6,ty:8,sc:1.12})]},
+      K(.42,'in',{rU:15,rF:8,lean:7,ty:10,sc:1.12},1),K(.56,'out',{rU:20,rF:10,lean:7,ty:10,sc:1.12})]},   // then dropped straight down at the board, arm and shoulder together
     arc:{k:[K(.32,'io',{rU:-40,rF:-200,lU:30,lF:50,lean:-4,ty:-1}),                  // a slow graceful arc
       K(.46,'in',{rU:50,rF:-320,lean:5,ty:6,sc:1.08},1),K(.66,'out',{rU:60,rF:-315,lean:4,ty:5,sc:1.08})]},
     stab:{k:[K(.10,'out',{rU:-8,rF:-196,lean:-2,ty:-3}),                              // Aisling: fist up, point down, then short frantic stabs
       K(.17,'in',{rU:20,rF:-285,lean:5,ty:7,sc:1.1},1),K(.26,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),   // driven down in front of her chest
       K(.33,'in',{rU:22,rF:-290,lean:6,ty:8,sc:1.12}),K(.42,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),
       K(.49,'in',{rU:24,rF:-295,lean:7,ty:9,sc:1.14}),K(.62,'out',{rU:22,rF:-290,lean:6,ty:8,sc:1.12})]},
+    rend:{k:[K(.30,'out',{rU:190,rF:0,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),       // Zabulon (Jamil 1 Dec): the arm raised straight up, sickle high
+      K(.40,'in',{rU:120,rF:20,lU:60,lF:80,lean:3,ty:3,sc:1.07},1),                // hacked in, halfway down: the first hit
+      K(.95,'in',{rU:62,rF:12,lU:60,lF:60,lean:10,ty:12,sc:1.16},1),              // held a beat, hooked in... then ripped down the rest: the second hit, a tear trail
+      K(1.12,'out',{rU:70,rF:16,lU:60,lF:60,lean:11,ty:13,sc:1.16})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
   // Rest stances (Jamil): elbow by the body, never swung out ("a handbag"); fighters hold the forearm at 12 o'clock,
   // the unskilled (Morwen, Poor Jack's act) let it hang at about 7 o'clock.
   // Each fighter's own resting stance, idle motion (hz; sway sizes in deg/px; jit = a fast tremble) and strike set.
+  // slash for everyone but Aisling (Jamil 1 Dec, after the rebuilt overhead slash)
   const PERSONA={
-    Jack:{rest:{rU:4,rF:22,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab']},
-    Harrow:{rest:{rU:-4,rF:-176,lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop']},
+    Jack:{rest:{rU:4,rF:22,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab','slash']},
+    Harrow:{rest:{rU:-4,rF:-176,lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop','slash']},
     Varro:{rest:{rU:-4,rF:-176},idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
     August:{rest:{rU:-2,rF:-180,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
     August2:{rest:{rU:-2,rF:-180,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
     August3:{rest:{rU:-2,rF:-188,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
-    Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop']},
-    Oren:{rest:{rU:-3,rF:-186},idle:{hz:.3,ty:.5},styles:['hack']},
-    Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
-    Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
+    Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop','slash']},
+    Oren:{rest:{rU:-3,rF:-186},idle:{hz:.3,ty:.5},styles:['hack','slash']},
+    Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge','slash']},
+    Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack','slash']},
     Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
     Aisling:{rest:{rU:-4,rF:-186,wr:0},threat:{lU:0,lF:0,wr:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
-    Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
-    Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
-    Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
+    Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack','slash']},
+    Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
+    Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
   for(const[nm,st]of Object.entries(STRIKES)){const h=st.k.findIndex(k=>k.hit);st.k.forEach((k,j)=>{k.p.wr=nm==='stab'||nm==='backstab'?0:j<h?W_UP:j===h?W_DOWN:W_DOWN*.5})}  // wrist per key: cocked, snapped down on the blow, easing back
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
-  function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+  const FORCE=(location.search.match(/[?&]style=(\w+)/)||[])[1];  // ?style=sweep forces one strike style (render checks)
+  function pickStyle(){if(FORCE&&STRIKES[FORCE]){style=FORCE;STRIKE=STRIKES[FORCE].k;return}if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc','wr'];
@@ -117,7 +123,7 @@ const Pose=(()=>{
   function snapTick(dt,threat){const s=strike;s.t+=dt;const T=s.t,K=STRIKE;let i=-1;
     for(let j=0;j<K.length;j++)if(T>=(j===0?.06:K[j].t))i=j;
     if(i!==snapI){if(i>0&&K[i].hit)smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,t0:performance.now()};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
-    for(const k of K)if(k.hit&&!s.fired&&T>=k.t){s.fired=true;try{s.cb&&s.cb()}catch(e){}}
+    {const H=K.filter(k=>k.hit);s.hn=s.hn||0;while(s.hn<H.length&&T>=H[s.hn].t){const j=s.hn++;s.fired=true;try{s.cb&&s.cb(H.length>1?1/H.length:1,s.hn===H.length,j)}catch(e){}}}  // a strike may land more than once (Zabulon's rend): the callback gets its share of the blow, whether it is the last hit, and which hit
     if(T>=K[K.length-1].t+HOLD_END){strike=null;snapI=-1;cur={...live(threat)};if(queue.length)startStrike(queue.shift())}
     else if(i>=0)for(const q of keys)cur[q]=K[i].p[q];
     settled=false;apply()}

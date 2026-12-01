@@ -123,6 +123,10 @@ function inline(c,col,under){const W=c.width,H=c.height,o=document.createElement
   x.putImageData(id,0,0);return o}
 const Q=a=>Math.round(a/5)*5;
 const SMEAR_MS=340,SMEAR_N=6;
+// August3's blows leave a light trail instead of the red smear (Jamil 1 Dec: "impressive light trails"): more afterimages,
+// gold to white-hot along the path, added light ('lighter', no filters), lingering longer
+const SMEAR_FOE={August3:{ms:620,n:11,ramp:'gold',lo:4,hi:6,glow:1}};
+const smearOf=()=>(typeof foe!=='undefined'&&foe&&SMEAR_FOE[foe.key])||{ms:SMEAR_MS,n:SMEAR_N,ramp:'oxblood',lo:4,hi:6};
 // the weapon hand's wrist pivot in the right forearm sheet (x, top of the fist), from tools/art/regrip.py FIG and the
 // Morwen/Lorcan grip scripts; the hand below it turns by Pose.cur.wr. Aisling (ice-pick grip) has none.
 const WRIST={Jack:[161,211],Harrow:[161,209],Varro:[161,213],August:[161,215],Oren:[162,216],Dask:[160,218],Isolde:[147,214],
@@ -130,8 +134,8 @@ const WRIST={Jack:[161,211],Harrow:[161,209],Varro:[161,213],August:[161,215],Or
 const wristOf=()=>typeof foe!=='undefined'&&foe?WRIST[artKey(foe.key)]:null;
 function splitHand(c,wy){if(c._split&&c._splitv===scarVer&&c._splitY===wy)return c._split;const mk=()=>{const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.drawImage(c,0,0);return [o,x]};
   const[a,ax]=mk(),[h,hx]=mk();ax.clearRect(0,wy,c.width,c.height-wy);hx.clearRect(0,0,c.width,wy);c._splitv=scarVer;c._splitY=wy;return c._split={arm:a,hand:h}}  // the blow's red smear (living portraits): how long it lasts, how many afterimages
-function redTint(c,i){const k='_red'+i;if(c[k])return c[k];const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const x=t.getContext('2d');
-  x.drawImage(c,0,0);x.globalCompositeOperation='source-in';x.fillStyle=RAMPS.oxblood[i];x.fillRect(0,0,t.width,t.height);return c[k]=t}
+function redTint(c,i,ramp){ramp=ramp||'oxblood';const k='_'+ramp+i;if(c[k])return c[k];const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const x=t.getContext('2d');
+  x.drawImage(c,0,0);x.globalCompositeOperation='source-in';x.fillStyle=RAMPS[ramp][i];x.fillRect(0,0,t.width,t.height);return c[k]=t}
 Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;const f=$('foe'),now=performance.now();
   const hit=f.classList.contains('hit')||!!this.fig.querySelector('canvas.struck');const rd=Math.min(.05,(now-(this.lastT||now))/1000);this.lastT=now;let fl=false;if(hit&&!this.hit){this.flash=.09;fl=true}this.hit=hit;
   if(this.flash>0){this.flash-=rd;if(this.flash<=0)fl=true}  // real time: a hit-stop slows dt, and the white frame must never linger
@@ -140,7 +144,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
   const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
-  const smA=Pose.smear&&now-Pose.smear.t0<SMEAR_MS;const anim=smA||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
+  const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const anim=smA||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
@@ -181,11 +185,12 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   piece(0);
   if(this.pads&&this.arm[0]&&!this.arm[0].classList.contains('off')&&!this.falls[0])for(const[P,S,aU]of[[this.pads[0],J.lS,cur.lU],[this.pads[1],J.rS,cur.rU]]){  // shoulder guards that ride on the upper arms (Harrow: _pads.png), gone with piece 0
     if(!P)continue;const s=rp(S),g=rotated(P,Q(aU),s[0],s[1]);x.drawImage(g.c,g.x,g.y)}
-  const sm=Pose.smear,sa=sm?1-(now-sm.t0)/SMEAR_MS:0;
+  const sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0;
   if(sa>0&&!hid){const s0=rp(J.rS),e0=rp(J.rE);  // the blow's smear: red afterimages of the forearm and blade along the path it snapped through
-    for(let k=1;k<=SMEAR_N;k++){const u=k/(SMEAR_N+1),aU=sm.fU+(sm.tU-sm.fU)*u,aF=sm.fF+(sm.tF-sm.fF)*u,qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
-        ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,b=rotated(this.rF,qF,e0[0],e0[1]),t=redTint(b.c,u>.5?6:4);
-      x.globalAlpha=sa*(.2+.65*u);x.drawImage(t,Math.round(b.x+ex-e0[0]),Math.round(b.y+ey-e0[1]))}x.globalAlpha=1}
+    if(SM.glow)x.globalCompositeOperation='lighter';
+    for(let k=1;k<=SM.n;k++){const u=k/(SM.n+1),aU=sm.fU+(sm.tU-sm.fU)*u,aF=sm.fF+(sm.tF-sm.fF)*u,qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
+        ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,b=rotated(this.rF,qF,e0[0],e0[1]),t=redTint(b.c,u>.5?SM.hi:SM.lo,SM.ramp);
+      x.globalAlpha=sa*(.2+.65*u)*(SM.glow?.8:1);x.drawImage(t,Math.round(b.x+ex-e0[0]),Math.round(b.y+ey-e0[1]))}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F');
   if(this.motes.length){const V=RAMPS.violet,G=RAMPS.verdigris;for(const m of this.motes){const k=m.t/m.life;x.globalAlpha=k<.2?k/.2:1-(k-.2)/.8;x.fillStyle=m.g?G[4]:V[5];x.fillRect(Math.round(m.x),Math.round(m.y-m.t*9),1,1)}x.globalAlpha=1}
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
@@ -602,7 +607,10 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
   if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
-{const pb=Pose.build;Pose.build=(fig,L)=>{Comp.J=L.rig.J||J0;return pb(fig,L)};
+// per-figure weapon-shoulder nudge (rig units): a painted body narrower than the rig left a gap at the shoulder (Jamil 1 Dec: Dask)
+const SHOULDER={Dask:[-7,0]};
+{const pb=Pose.build;Pose.build=(fig,L)=>{const J=L.rig.J||J0,o=typeof foe!=='undefined'&&foe&&SHOULDER[foe.key];
+  Comp.J=o?{...J,rS:[J.rS[0]+o[0],J.rS[1]+o[1]],rE:[J.rE[0]+o[0],J.rE[1]+o[1]]}:J;return pb(fig,L)};
  const pt=Pose.tick;Pose.tick=(dt,th)=>{pt(dt,th);Comp.tick(dt)};
  const sa=Scars.attach;Scars.attach=(b,a,rig)=>{sa(b,a,rig);Comp.attach(b,a,rig)};
  const sk=Scars.skin,sr=Scars.armour;Scars.skin=n=>{sk(n);scarVer++;Comp.sig=''};Scars.armour=(p,h)=>{sr(p,h);Comp.sig='';Comp.outl={}}}  // armour dents never touch the arms: keep their rotation cache
