@@ -102,7 +102,7 @@ Comp.attach=function(baseC,armC,rig){const fig=baseC.parentNode;this.fig=fig;thi
   this.lU=rig.lU.querySelector(':scope>canvas');this.lF=rig.lU.querySelector('.lF>canvas');this.rU=rig.rU.querySelector(':scope>canvas');this.rF=rig.rU.querySelector('.rF>canvas');
   const c=document.createElement('canvas');c.className='comp';c.width=RIGW;c.height=RIGH;fig.appendChild(c);this.c=c;this.x=c.getContext('2d');
   this.tmp=document.createElement('canvas');this.tmp.width=RIGW;this.tmp.height=RIGH;
-  this.falls={};this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
+  this.falls={};this.pads=null;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
 // imported faces carry a dark outline along their rounded top edge; the helmet hides it, but bare-headed it drew a line
 // across the forehead (Jamil). Each column's top one or two pixels are dropped where they are darker than the skin below.
 function stripBrow(x,X,Y,W,H){const im=x.getImageData(X,Y,W,H),d=im.data,L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
@@ -163,6 +163,8 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   // upper arms, then the pauldrons over them, then the forearms (Jamil: a raised forearm slid behind the pauldron)
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'U');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'U');
   piece(0);
+  if(this.pads&&this.arm[0]&&!this.arm[0].classList.contains('off')&&!this.falls[0])for(const[P,S,aU]of[[this.pads[0],J.lS,cur.lU],[this.pads[1],J.rS,cur.rU]]){  // shoulder guards that ride on the upper arms (Harrow: _pads.png), gone with piece 0
+    if(!P)continue;const s=rp(S),g=rotated(P,Q(aU),s[0],s[1]);x.drawImage(g.c,g.x,g.y)}
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F');
   if(this.motes.length){const V=RAMPS.violet,G=RAMPS.verdigris;for(const m of this.motes){const k=m.t/m.life;x.globalAlpha=k<.2?k/.2:1-(k-.2)/.8;x.fillStyle=m.g?G[4]:V[5];x.fillRect(Math.round(m.x),Math.round(m.y-m.t*9),1,1)}x.globalAlpha=1}
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
@@ -570,6 +572,9 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
         if(!c)return;const x=c.getContext('2d'),k=(foe.armS||ARM_S)/(foe.armsBaked||ARM_S),[sx,sy]=rp(i<2?Comp.J.lS:Comp.J.rS);x.clearRect(0,0,c.width,c.height);  // sheets are baked at ARM_S (Oren at his own armS); any other size is grown about the shoulder
         x.save();x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);x.restore();c._rot={};c._up=null;c._bb=null});
       if(foe.eblade2)eldritchBlade(rig.lU.querySelector('.lF>canvas'));
+      if(AM.pads)load('img/bodies/'+ak+'_pads.png?v=dev',pi=>{const u=[rig.lU.querySelector(':scope>canvas'),rig.rU.querySelector(':scope>canvas')];  // shoulder guards on the upper arms, same layout as _arms.png (panels 0 and 2)
+        Comp.pads=u.map((c,j)=>{if(!c)return null;const p=document.createElement('canvas');p.width=c.width;p.height=c.height;const x=p.getContext('2d'),k=(foe.armS||ARM_S)/(foe.armsBaked||ARM_S),[sx,sy]=rp(j?Comp.J.rS:Comp.J.lS);
+          x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(pi,j*2*c.width,0,c.width,c.height,0,0,c.width,c.height);p._rot={};return p});Comp.sig=''});
       scarVer++;Comp.sig=''})}
   if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);stripBrow(x,X,Y,W,H);
     if(AM.body){x.globalCompositeOperation='destination-in';x.drawImage(b,0,0);x.globalCompositeOperation='source-over'}}});Comp.sig=''});  // imported body: the face is clipped to its outline (Oren's stray collar bits)

@@ -76,4 +76,16 @@ for q in (0, 2):
     cuffline = (np.arange(m.shape[0])[:, None] == y1 - max(3, k // 7)) & m; col[cuffline] = 0
     pn[m, :3] = np.array(BONE)[col[m]]; pn[m & (d <= 1), :3] = INK
 Image.fromarray(ar).save('img/bodies/Harrow_arms.png', optimize=True)
+# shoulder guards that ride on the upper arms (img/bodies/Harrow_pads.png, same layout as the arms sheet; pixel.js draws them
+# rotated with each upper arm while piece 0 stands): GPT's own guard pixels, unscaled, capping the top of each upper arm
+pads = np.zeros_like(ar)
+for q, side in ((0, xx <= 62), (2, xx >= 118)):
+    g = pd & side
+    if not g.any(): continue
+    gy, gx = np.where(g); gy0, gy1, gx0, gx1 = gy.min(), gy.max(), gx.min(), gx.max()
+    m = ar[:, q * PW:(q + 1) * PW, 3] > 0; ys, xs = np.where(m); top = ys.min()
+    cx = int(round(xs[ys < top + 8].mean()))
+    oy, ox = top - 3, cx - (gx1 - gx0 + 1) // 2
+    for y, x in zip(gy, gx): pads[oy + y - gy0, q * PW + ox + x - gx0] = A[y, x]
+Image.fromarray(pads).save('img/bodies/Harrow_pads.png', optimize=True)
 print('pauldrons', int(pd.sum()), 'cap', int(cap.sum()), 'strap', int(st.sum()))
