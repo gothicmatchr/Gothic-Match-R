@@ -1119,7 +1119,7 @@ function step(){
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
-  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(!TAUGHT.cleave&&teach&&teach.step>=2)toast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
@@ -1716,7 +1716,7 @@ function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
       for(const row of grid)for(const g of row)if(g&&g.t===w&&!g.pop&&!shines.some(s=>s.g===g))shines.push({g,t:0})}
     T.step=2}
   else if(T.step===2&&armDur[0]<=0){toast('One piece gone. The rest fall in turn, then him.');learnt('armour');T.step=3;T.at=now}
-  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>3600&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;toast('Hold the cleave. Let go on the azure.')}}
+  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>900&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;toast('Hold the cleave. Let go on the azure.')}}
 let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
