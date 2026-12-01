@@ -61,10 +61,10 @@ const Pose=(()=>{
       K(.28,'in',{rU:40,rF:-300,lean:9,ty:6,sc:1.12},1),K(.44,'out',{rU:50,rF:-305,lU:18,lF:36,lean:10,ty:7,sc:1.12})]},   // thrown flat across
     flail:{k:[K(.26,'out',{rU:-50,rF:-170,lU:60,lF:90,lean:-9,ty:-5}),              // Varro: too big a wind-up
       K(.36,'in',{rU:60,rF:-330,lean:10,ty:10,sc:1.12},1),K(.58,'out',{rU:75,rF:-335,lU:26,lF:36,lean:12,ty:14,sc:1.12})]},   // and he stumbles after it
-    flick:{k:[K(.14,'out',{rU:-20,rF:-200,lU:10,lF:20,lean:-1}),                    // August: a lazy flick of the wrist
-      K(.21,'in',{rU:-10,rF:-330,lU:12,lF:24,lean:3,ty:4,sc:1.07},1),K(.34,'out',{rU:-8,rF:-336,lU:12,lF:24,lean:3,ty:4,sc:1.07})]},
-    hack:{k:[K(.12,'out',{rU:-30,rF:-200,lean:-2}),                                  // Oren, Lorcan: short and flat
-      K(.20,'in',{rU:-5,rF:-325,lU:20,lF:34,lean:4,ty:6,sc:1.1},1),K(.30,'out',{rU:-4,rF:-324,lU:20,lF:34,lean:4,ty:6,sc:1.1})]},
+    flick:{k:[K(.16,'out',{rU:-50,rF:150,lU:10,lF:20,lean:-2,ty:-2}),                 // August: lazy, the fist drawn back across the ribs, elbow out
+      K(.24,'in',{rU:15,rF:20,lU:12,lF:24,lean:5,ty:7,sc:1.07},1),K(.36,'out',{rU:20,rF:24,lU:12,lF:24,lean:5,ty:7,sc:1.07})]},   // flicked down and out at the board (Jamil 1 Dec: blows aim at the board's centre, may leave the stage)
+    hack:{k:[K(.12,'out',{rU:-20,rF:175,lean:-2,ty:-2}),                                // Oren, Lorcan, the grey men: fist up by the shoulder
+      K(.20,'in',{rU:25,rF:10,lU:20,lF:34,lean:6,ty:8,sc:1.1},1),K(.30,'out',{rU:30,rF:12,lU:20,lF:34,lean:6,ty:8,sc:1.1})]},   // shoulder and elbow drive it down at the board together (the old elbow-only cut 'sawed')
     lunge:{k:[K(.16,'out',{rU:-30,rF:-190,lU:30,lF:50,lean:-3,ty:-1,sc:.99}),       // Isolde, Dask: fast and far
       K(.26,'in',{rU:5,rF:-345,lU:30,lF:50,lean:9,ty:13,sc:1.22},1),K(.40,'out',{rU:6,rF:-344,lU:30,lF:50,lean:9,ty:13,sc:1.22})]},
     salute:{k:[K(.30,'io',{rU:-20,rF:-185,lU:10,lF:20,lean:-2,ty:-4}),              // Dask: the blade raised upright, a beat
