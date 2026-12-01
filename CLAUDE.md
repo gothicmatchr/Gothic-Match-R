@@ -61,6 +61,18 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
+## Session handoff (1 Dec 2026, evening) — start here
+- **Done (all live on main):** gauge buckets = power icons; special-gem glow pools breathe; the full timing pass (see
+  "Timing pass" below and the audit page claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX). Jamil: "feels good", "snazzy".
+- **Next (Jamil's choice):** the diamond glut (measure the board's diamond share first, then fewer spawns / more clears / a cap);
+  then score-mode design. Both are in "To do" below.
+- **Waiting on Jamil's phone playtest:** summon hits on impact, quicker gem dust, the 1.4 s summon READ pause (trim if slow),
+  thoughts on the board, foe target outline, rail step-down.
+- **Gotchas:** Pages deploys take ~1 min after a push; if Jamil reports something already fixed, ask him to refresh.
+  The fx canvas skips drawing when idle (drawFx `any`): anything that must draw every frame goes in the frame loop
+  (as drawKindRow does). `settled` is local to frame(); use the global `boardSettled`. Test screenshots go in the scratchpad,
+  never the repo root.
+
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
