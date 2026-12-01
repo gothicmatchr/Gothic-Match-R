@@ -195,7 +195,7 @@ function layers(e){
     const sew=(x0,y0,x1,y1)=>{let d='';const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/3));for(let i=0;i<n;i+=2){const a=i/n,b=Math.min(1,(i+1)/n);d+=`M${x0+(x1-x0)*a} ${y0+(y1-y0)*a}L${x0+(x1-x0)*b} ${y0+(y1-y0)*b}`}return{d,s:th,w:.7}};
     const patch=(x,y,w,h,f)=>[{d:`M${x} ${y+1}L${x+w-1} ${y}L${x+w} ${y+h-1}L${x+1} ${y+h}Z`,f},sew(x,y+1,x+w-1,y),sew(x+w-1,y,x+w,y+h-1),sew(x+w,y+h-1,x+1,y+h),sew(x+1,y+h,x,y+1)];
     arm[0].push(...patch(38,103,13,11,P2),...patch(146,101,12,12,P3),sew(34,120,60,126));
-    {const sc=(it,cx,cy,k)=>({...it,m:[k,0,0,k,(1-k)*cx,(1-k)*cy]});arm[0]=arm[0].map((it,i)=>(i<9||(i>=18&&i<23)||i===28)?sc(it,46,110,1.32):sc(it,154,110,1.32))}  // Jack: big, sagging leather pauldrons over the whole shoulderconst P1=mix(A,'#000000',.32),P2=mix(A,'#d8b080',.28),P3=mix(A,'#4a5a30',.45),th=mix(Tr,'#f0e0c0',.45);
+    {const sc=(it,cx,cy,k)=>({...it,m:[k,0,0,k,(1-k)*cx,(1-k)*cy]});arm[0]=arm[0].map((it,i)=>(i<9||(i>=18&&i<23)||i===28)?sc(it,46,110,1.32):sc(it,154,110,1.32))}  // Jack: big, sagging leather pauldrons over the whole shoulder
     arm[1]=[{d:'M77 60Q74 20 100 17Q126 20 123 60L116 62Q117 33 100 31Q83 33 84 62Z',f:A},{d:'M104 18Q125 22 123 60L116 62Q117 36 104 31Z',f:Ad},
       {d:'M84 62Q83 33 100 31Q117 33 116 62',s:K,w:2},{d:'M82 40Q84 26 96 21',s:Al,w:2},...patch(86,22,10,9,P1),...patch(108,36,8,12,P3),sew(100,17,100,31),sew(80,50,84,62)];  // a patched leather hood
     arm[2].push(...patch(72,139,16,12,P3),...patch(110,148,15,11,P2));

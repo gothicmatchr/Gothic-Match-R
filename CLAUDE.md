@@ -147,7 +147,7 @@ store assets, privacy policy, closed test).
 - **Rules learned this session (Jamil):** a summon frame never encroaches on the foe's head; the frame is one locked size/place
   (Cameo); summons are common (2-3 a fight); one item per win; no hands from GPT (Harrow's wrist knife stays code-only).
 - **Careful:** three bugs this session came from an inline `// comment` swallowing the code after it on the same line. After any
-  edit that appends code behind a comment, re-read the line. Syntax check: `node -e "new Function(require('fs').readFileSync(f,'utf8'))"`.
+  edit that appends code behind a comment, re-read the line, or run `node tools/tests/swallowed_code.js js/*.js` (finds code hidden in // comments). Syntax check: `node -e "new Function(require('fs').readFileSync(f,'utf8'))"`.
 - **Render checks:** `python3 -m http.server 8765` + Playwright (pre-installed); fork stops (fight=3 Varro) open the route map, use fight=10.
 - Open from the audit: curse.ogg unused (off-palette colours and dead `.art2` CSS fixed 1 Dec).
 
