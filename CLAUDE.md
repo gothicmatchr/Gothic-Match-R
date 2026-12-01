@@ -121,7 +121,10 @@ store assets, privacy policy, closed test).
 ## Latest (1 Dec 2026)
 - **Damage tally** (`?tally=0` off): per-match numbers (gold flesh, grey armour), running total in the ×N plate, flies to the
   stage bottom as -N; best move recorded once in the win overlay (Prog.record, `p.bestMove`).
-- **Remix sounds** rebuilt (tools/music/breakcore_sfx.py → audio/sfx_gpt): breakcore kit + low D bell + synth choir, <7 kHz.
+- **Remix sounds** rebuilt again 1 Dec (tools/music/foundry_sfx.py → audio/sfx_gpt; Jamil: synth was "MIDI-like, plinky, boopy"): only real
+  Kenney foley, one material per gem (pop0-5: glass, plate, leather, coins, stone, pewter), shared stone-room reverb, tiered peaks,
+  driven low band on big hits; cascades lean up 3.5%/step, no scale. kenney.nl refuses bot downloads, so only foley_src's 25 clips.
+  Next: Jamil records real material strikes on his phone → foley_src → remap in foundry_sfx.py.
   Original (Kenney foley) is still the default; Jamil dislikes both old sets. Waiting: should Remix be the default.
 - **Music**: every theme loops (`a.loop`); suite fight themes 128 bars (`ext` in make_suite.py: dev section + return);
   new themes Miguel 13, Zabulon 14, Grey Men 15 (moment themes now 16-19). Varro's theme 128 bars / 174 s (1 Dec: make_gothic2.py motif C development, make_breakcore2.py PLAN).

@@ -60,11 +60,11 @@ const Sfx=(()=>{
   const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,caw:.55,bark:.6,vial:.6,poison:.6,drain:.6,boom:.55}; // name: volume
   // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to a fifth
   const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
-  // ?sfx=gpt: the Remix set (audio/sfx_gpt, tools/music/breakcore_sfx.py: breakcore kit, low bell, choir) replaces the recorded set, and the
+  // ?sfx=gpt: the Remix set (audio/sfx_gpt, tools/music/foundry_sfx.py: real foley, one material per gem, shared stone room) replaces the recorded set, and the
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
   let GPT=/[?&]sfx=gpt/.test(location.search);try{if(!GPT)GPT=localStorage.getItem('gothicmatchr-sfxset')==='remix'}catch(e){}
   const BASE=Object.assign({},FILES),TAKES={match:2,clunk:2,hit:2,gold:2,footstep:2};
-  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5};
+  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5};
   if(GPT)Object.assign(FILES,EXTRA);
   let ctx=null,master=null;let buf={};const last={};let voices=0;
   function load(name){if(GPT&&TAKES[name]){for(const k of['_a','_b'])get(name,name+k);return}get(name,name)}
@@ -82,16 +82,17 @@ const Sfx=(()=>{
     if(ctx.state==='suspended')ctx.resume();
     const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf[name][Math.floor(Math.random()*buf[name].length)];s.playbackRate.value=rate;g.gain.value=FILES[name]*vol;
     s.connect(g);g.connect(master);voices++;s.onended=()=>{voices--;g.disconnect()};s.start()}
-  const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12);
+  const st=i=>Math.pow(2,SCALE[Math.min(i,SCALE.length-1)]/12)  // Remix (real foley, tools/music/foundry_sfx.py): no melody, a cascade only leans up a little and never repeats exactly
+  const step=i=>GPT?(1+.035*Math.min(i,5))*(.98+Math.random()*.04):st(i);
   return{init,setVol,setSet,get remix(){return GPT},play,get ctx(){return ctx},get loaded(){return Object.keys(buf).length},
     fx(name,rate=1,vol=1){if(!GPT||!buf[name])return false;play(name,rate,vol,150);return true},  // GPT-only effect; false = caller plays its usual sound
     bell(){if(GPT&&buf.bell){play('bell');return}if(Vol.sfx<=0||!ctx||document.hidden)return;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,f0=73.4;  // the killing blow's toll (synth: a church bell, low D)
       [[.5,.5,7],[1,.9,5.5],[1.19,.35,4],[1.5,.3,3.5],[2,.45,3],[2.74,.18,2],[3,.15,1.8],[4.07,.08,1.2]].forEach(([r,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();
         o.frequency.value=f0*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)})},
-    match:i=>play('match',st(i),1,0),  // struck crystal (recorded foley): each gem in a chain one step up D harmonic minor, up to an octave
-    pop:(t,low)=>play('pop',(low?.5:1)*Math.pow(2,[0,3,7,0,7,3][t%6]/12),.9,22),  // a glass tick on a D minor chord tone per gem kind
+    match:i=>play('match',step(i),1,0),  // struck crystal (recorded foley): each gem in a chain one step up D harmonic minor, up to an octave
+    pop:(t,low)=>GPT&&buf['pop'+t%6]?play('pop'+t%6,(low?.88:1)*(.96+Math.random()*.08),.9,22):play('pop',(low?.5:1)*Math.pow(2,[0,3,7,0,7,3][t%6]/12),.9,22),  // a glass tick on a D minor chord tone per gem kind
     forge:()=>play('forge'),
-    gold:(perfect,link)=>play(perfect?'gold_perfect':'gold',st(Math.min(link||0,4))),
+    gold:(perfect,link)=>play(perfect?'gold_perfect':'gold',step(Math.min(link||0,4))),
     fizzle:()=>play('fizzle'),
     sling:()=>play('sling'),
     bucket:()=>play('bucket',1,1,120),

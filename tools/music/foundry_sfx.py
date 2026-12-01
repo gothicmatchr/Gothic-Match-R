@@ -1,0 +1,109 @@
+"""Remix sound set, rebuilt 1 Dec 2026 ("Foundry"): Jamil found the synth Remix MIDI-like, plinky and boopy.
+Everything here is a real recording (Kenney Impact Sounds + RPG Audio, CC0, tools/music/foley_src), layered and run
+through one shared chain so the set sounds like one room:
+  trim to the transient -> high-pass (120 Hz small sounds, 45 Hz big ones) -> low-pass (no glassy top) ->
+  optional "weight" (low band driven so phone speakers imply bass at 150-300 Hz) -> one short dark stone-room
+  reverb (same impulse for all) -> fade -> peak level by tier (small quiet, big loud).
+Each gem kind has its own material (pop0..pop5: glass, iron plate, leather, coins, stone, pewter), so you hear what
+you matched. No pitched chimes; cascades step up only a little in js/audio.js.
+Writes audio/sfx_gpt/*.ogg (the Remix folder). Run: python3 tools/music/foundry_sfx.py [name ...]
+Jamil plans to record his own material strikes on his phone; drop them in foley_src and map them below."""
+import os, subprocess, sys
+import numpy as np
+from scipy.signal import butter, sosfilt
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SRC = os.path.join(ROOT, 'tools', 'music', 'foley_src')
+OUT = os.path.join(ROOT, 'audio', 'sfx_gpt')
+SR = 44100
+TIER = {'s': -7, 'm': -4, 'b': -1}  # peak dBFS: routine board sounds sit low, hits and specials loud
+
+def load(name, rate):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SRC, name + '.ogg'), '-ac', '1', '-ar', str(int(SR * rate)),
+                          '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)  # resampled at SR*rate, played at SR: pitch and speed x rate
+
+def filt(x, kind, f, order=2): return sosfilt(butter(order, f, kind, fs=SR, output='sos'), x)
+
+def trim(x, th=.02):
+    i = np.argmax(np.abs(x) > th * np.max(np.abs(x))); return x[max(0, i - int(.002 * SR)):]
+
+rng = np.random.default_rng(11)
+_n = int(.55 * SR); IR = filt(rng.uniform(-1, 1, _n), 'lowpass', 2800) * np.exp(-np.arange(_n) / SR * 9)
+IR /= np.sqrt(np.sum(IR ** 2))  # the one stone room every sound shares
+
+# name: (tier, [(source, delay ms, rate, gain dB, keep s or 0)], lowpass Hz, weight, reverb wet)
+R = {
+ 'match_a': ('s', [('impactWood_light_001', 0, 1, 0, 0)], 6000, 0, .14),   # a chess piece set down hard
+ 'match_b': ('s', [('impactWood_heavy_000', 0, 1.25, 0, .22)], 6000, 0, .14),
+ 'pop':     ('s', [('impactWood_light_001', 0, 1.1, 0, 0)], 6000, 0, .12),
+ 'pop0':    ('s', [('impactGlass_heavy_001', 0, .8, 0, .25)], 4500, 0, .14),  # Diamond: a thick glass knock, not a chime
+ 'pop1':    ('s', [('impactPlate_light_000', 0, 1, 0, .25)], 6000, 0, .14),   # Shield: iron plate
+ 'pop2':    ('s', [('impactSoft_medium_001', 0, 1, 0, 0), ('cloth1', 0, 1, -8, .15)], 5000, 0, .12),  # Plus: leather
+ 'pop3':    ('s', [('handleCoins2', 0, 1, 0, .25)], 7000, 0, .12),           # Coin: sovereigns
+ 'pop4':    ('s', [('impactMining_002', 0, 1.1, 0, .3)], 5500, 0, .14),      # Square: masonry
+ 'pop5':    ('s', [('metalPot2', 0, 1.2, 0, .3)], 5000, 0, .14),             # Goblet: pewter
+ 'gold_a':  ('m', [('handleCoins', 0, 1, 0, .5)], 7000, 0, .12),
+ 'gold_b':  ('m', [('handleCoins2', 0, .95, 0, 0)], 7000, 0, .12),
+ 'gold_perfect': ('m', [('handleCoins', 0, 1, 0, 0), ('impactBell_heavy_002', 30, .8, -9, 0)], 6500, 0, .2),
+ 'forge':   ('b', [('impactMetal_heavy_000', 0, 1, 0, 0), ('metalLatch', 40, 1, -4, 0), ('impactPunch_heavy_001', 0, .7, -4, 0)], 6000, .6, .22),
+ 'fizzle':  ('s', [('impactSoft_medium_001', 0, .9, 0, 0), ('cloth1', 0, 1, -6, 0)], 4000, 0, .12),
+ 'sling':   ('m', [('clothBelt', 0, 1, 0, 0)], 6000, 0, .1),
+ 'bucket':  ('m', [('metalPot2', 0, 1, 0, 0), ('impactBell_heavy_001', 60, .7, -10, 0)], 5000, .3, .22),
+ 'clunk_a': ('s', [('impactWood_light_001', 0, .75, 0, 0)], 2500, 0, .12),   # "not yet": a dull latch thud
+ 'clunk_b': ('s', [('impactWood_heavy_000', 0, .9, 0, 0)], 2500, 0, .12),
+ 'snap':    ('s', [('metalLatch', 0, 1, 0, 0)], 6000, 0, .12),
+ 'spill':   ('s', [('impactMining_002', 0, .9, 0, .4)], 5000, 0, .14),
+ 'hit_a':   ('b', [('impactPunch_medium_000', 0, 1, 0, 0), ('impactPlate_light_000', 20, 1, -8, .25)], 6000, .4, .16),
+ 'hit_b':   ('b', [('impactPunch_heavy_001', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 10, 1, -10, 0)], 6000, .4, .16),
+ 'crush':   ('b', [('impactPlate_heavy_000', 0, 1, 0, 0), ('impactMetal_heavy_002', 15, 1, -3, 0), ('impactPunch_heavy_001', 0, .7, -3, 0)], 6000, .7, .2),
+ 'anvil':   ('b', [('impactMetal_heavy_000', 0, 1, 0, 0), ('impactBell_heavy_003', 0, .8, -7, 0)], 5500, .5, .22),
+ 'boom':    ('b', [('impactPunch_heavy_001', 0, .75, 0, 0), ('impactWood_heavy_000', 10, .7, -3, 0), ('impactMining_002', 0, .7, -6, .5)], 4500, .8, .25),
+ 'vial':    ('m', [('impactGlass_heavy_001', 0, .9, 0, 0)], 5500, 0, .16),
+ 'drain':   ('m', [('cloth1', 0, .7, 0, 0), ('metalPot2', 0, .6, -10, 0)], 3500, 0, .25),
+ 'bell':    ('b', [('impactBell_heavy_001', 0, .5, 0, 0), ('impactBell_heavy_000', 15, .5, -4, 0)], 3500, .4, .35),  # low toll
+ 'armour_drop': ('b', [('impactPlate_heavy_000', 0, .95, 0, 0), ('impactMetal_heavy_000', 90, .9, -4, 0), ('clothBelt', 0, 1, -8, 0)], 5500, .4, .2),
+ 'blade_draw':  ('m', [('metalClick', 0, .8, 0, 0), ('clothBelt', 0, 1.2, -8, 0)], 6500, 0, .14),
+ 'curse':   ('m', [('impactBell_heavy_000', 0, .45, 0, 0)], 1500, .3, .35),
+ 'eldritch':('m', [('impactBell_heavy_001', 0, .4, 0, 0), ('cloth1', 0, .6, -6, 0)], 1200, .3, .35),
+ 'feathers':('s', [('cloth1', 0, 1, 0, 0), ('clothBelt', 40, 1.3, -4, 0)], 5000, 0, .14),
+ 'foe_heal':('m', [('impactSoft_medium_001', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .7, -12, 0)], 3500, 0, .25),
+ 'footstep_a': ('s', [('impactWood_heavy_000', 0, .8, 0, 0)], 2000, 0, .14),
+ 'footstep_b': ('s', [('impactPunch_medium_000', 0, .8, -2, 0)], 2000, 0, .14),
+ 'freeze':  ('m', [('impactGlass_light_000', 0, .7, 0, 0), ('impactGlass_heavy_001', 20, .6, -6, 0)], 5000, 0, .22),
+ 'heal':    ('m', [('cloth1', 0, 1, 0, 0), ('impactBell_heavy_002', 0, .8, -14, 0)], 4000, 0, .22),
+ 'portal':  ('b', [('impactMining_002', 0, .6, 0, 0), ('impactBell_heavy_001', 0, .45, -10, 0)], 3500, .5, .3),
+ 'power_full': ('m', [('metalLatch', 0, 1, 0, 0), ('impactBell_heavy_003', 30, .9, -10, 0)], 5500, 0, .18),
+ 'star':    ('s', [('impactGlass_light_002', 0, .8, 0, 0)], 6000, 0, .16),
+ 'summon':  ('m', [('clothBelt', 0, .8, 0, 0), ('impactPunch_heavy_001', 0, .6, -6, 0)], 4500, .3, .2),
+ 'ward':    ('m', [('impactPlate_light_000', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .6, -12, 0)], 4500, 0, .2),
+ 'ward_block': ('m', [('impactPlate_heavy_000', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 0, 1, -6, 0)], 6000, .3, .16),
+ 'wind':    ('m', [('cloth1', 0, .5, 0, 0), ('clothBelt', 80, .5, -3, 0)], 2500, 0, .3),
+}
+
+def build(name, spec):
+    tier, layers, lp, weight, wet = spec
+    parts = []
+    for src, ms, rate, db, keep in layers:
+        x = trim(load(src, rate))
+        if keep: n = int(keep * SR); x = x[:n] * np.r_[np.ones(max(0, n - int(.04 * SR))), np.linspace(1, 0, int(.04 * SR))][:len(x[:n])]
+        parts.append((int(ms / 1000 * SR), x / (np.max(np.abs(x)) + 1e-9) * 10 ** (db / 20)))
+    y = np.zeros(max(i + len(p) for i, p in parts))
+    for i, p in parts: y[i:i + len(p)] += p
+    y = filt(y, 'highpass', 45 if tier == 'b' else 120)
+    y = filt(y, 'lowpass', lp)
+    if weight:  # low band, driven: harmonics a phone speaker can actually play
+        lo = filt(y, 'lowpass', 220); lo = np.tanh(lo / (np.max(np.abs(lo)) + 1e-9) * 3)
+        y = y / np.max(np.abs(y)) + lo * weight * .6
+    y = np.pad(y, (0, len(IR)))
+    y = y + np.convolve(y, IR)[:len(y)] * wet * np.max(np.abs(y)) / (np.max(np.abs(np.convolve(y, IR))) + 1e-9) * 1.5
+    k = np.flatnonzero(np.abs(y) > np.max(np.abs(y)) * 10 ** (-55 / 20)); y = y[:k[-1] + 1]
+    f = min(len(y), int(.03 * SR)); y[-f:] *= np.linspace(1, 0, f)
+    y = y / np.max(np.abs(y)) * 10 ** (TIER[tier] / 20)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libvorbis', '-q:a', '4',
+                    os.path.join(OUT, name + '.ogg')], input=y.astype(np.float32).tobytes(), check=True)
+
+for n, s in R.items():
+    if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
+    build(n, s); print(n, end=' ')
+print()
