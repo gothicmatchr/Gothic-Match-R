@@ -575,13 +575,14 @@ function archerArt(){
 }
 
 // Summon portraits (Jamil, Dec 2026): Jack and Andressa appear in one ornate frame that hangs under the summon bar, always the
-// same size and place (#lackey.cameo in game.css); the portrait is a CAM_W x CAM_H window at the foes' pixel scale, cropped from
-// each summon's art over a dark panel. frame(i) redraws it (Andressa: ready, draw, loose).
-const CAM_W=128,CAM_H=100;
+// same size and place (#lackey.cameo in game.css), never over the foe's head; the portrait is a CAM_W x CAM_H window shown at half
+// the foes' pixel size (2:1), cropped from each summon's art over a dark panel. Jack uses img/jack_portrait.png, his Lorcan figure
+// at 5/8 (re-snapped to his own colours) so he matches Andressa's figure size. frame(i) redraws it (Andressa: ready, draw, loose).
+const CAM_W=86,CAM_H=67,JACK_P=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/jack_portrait.png?v=dev'});
 function cameoArt(kind){const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';const x=c.getContext('2d');x.imageSmoothingEnabled=false;
   const bg=()=>{const g=x.createRadialGradient(CAM_W*.45,CAM_H*.4,4,CAM_W*.5,CAM_H*.5,CAM_W*.8);g.addColorStop(0,'#2c2533');g.addColorStop(1,'#0a080c');x.fillStyle=g;x.fillRect(0,0,CAM_W,CAM_H)};
-  if(kind==='archer'&&ARCH_IMG&&ARCH_IMG.naturalWidth){const W=ARCH_IMG.naturalWidth/3;c.frame=i=>{bg();x.drawImage(ARCH_IMG,i*W,6,104,95,12,5,104,95)};c.frame(0);return c}
-  if(kind==='jack'&&LORC_IMG&&LORC_IMG.naturalWidth){c.frame=()=>{bg();x.drawImage(LORC_IMG,0,50,CAM_W,CAM_H,0,0,CAM_W,CAM_H)};c.frame(0);return c}
+  if(kind==='archer'&&ARCH_IMG&&ARCH_IMG.naturalWidth){const W=ARCH_IMG.naturalWidth/3;c.frame=i=>{bg();x.drawImage(ARCH_IMG,i*W+12,14,CAM_W,CAM_H,0,0,CAM_W,CAM_H)};c.frame(0);return c}
+  if(kind==='jack'&&JACK_P&&JACK_P.naturalWidth){c.frame=()=>{bg();x.drawImage(JACK_P,0,0,CAM_W,CAM_H-3,0,3,CAM_W,CAM_H-3)};c.frame(0);return c}
   return kind==='archer'?archerArt():jackArt()}  // images not loaded yet: the old busts
 // Jack Lorcan as Isolde's summon: his in-game Lorcan figure (painted base, armour, face, rig arm and war pick in his rest
 // pose), captured once from Comp.c into img/jack_summon.png (square, so #lackey doesn't stretch it); ?classic = code-drawn below
