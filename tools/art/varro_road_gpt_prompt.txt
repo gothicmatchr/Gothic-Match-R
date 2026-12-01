@@ -1,0 +1,32 @@
+Attach: art/refs/backdrop_style_ref.png (style), art/refs/varro_road_ref.png (framing: where Varro stands), art/refs/varro_style_ref.png
+(Varro up close: match his level of detail), art/refs/palette.txt.
+Ask for varro_road_gpt.png back. Upload it to art/raw/varro_road_gpt.png, then: python3 tools/art/import_bg.py varro_road ramps.json
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet centre, a little darker and lower in contrast than the character. It is a later scene of the same game.
+
+THE SCENE: a COAST ROAD ALONG THE BEACH AT DUSK, outside the town. It sits behind the third enemy, a highwayman in a bowler hat and scarf mask
+(third attachment) who stands in the middle (see the framing reference: his hat starts about 36% down, his face fills the centre to about 65%,
+his shoulders and chest fill the lower third, his sword fist rises on the right at about 65-75% down).
+- Sky (top 40%): a warm dusk, the sun just gone: deep plum at the top through rose to a low band of orange and gold at the horizon, done in
+  a few broad flat bands with dithered edges. A thin crescent moon and a few first stars, upper left. A couple of long flat clouds.
+- The SEA on the right: a calm grey-blue sea meeting the sky at a low horizon (about 45% down), a few hard-edged gold glints on the water
+  near the horizon. Low waves as simple pale lines on the shore.
+- The BEACH like the dunes and flats near Rye: wide, flat sand dunes with tufts of tall coarse dune grass and weeds growing out of the sand
+  (big spiky clumps, a few shades of olive and straw), some driftwood, a half-buried old wooden groyne or a row of weathered posts running
+  into the sea. Low, wind-blown, open and lonely.
+- The ROAD: a sandy rutted track running along the beach from the left foreground into the distance, curving along the dunes (not pointing
+  straight at the centre).
+- LEFT, big and clear: his stagecoach, parked on the road, about a third of the picture wide, its body at about 40-68% down so it shows
+  beside his head and shoulder: an oxblood red coach with gilt trim, a lit window (gold ramp, hard-edged), luggage strapped on the roof,
+  a small coach lamp lit, big spoked wheels, and a pair of black horses in harness, standing still, heads down.
+- Far off on the right horizon: a small low ruined fort, just a dark silhouette. The centre behind his head stays plain: open sky and flat
+  dunes, darker and quieter.
+- Mood: wind, salt and fading light, lonely and a little ominous. Gothic, Castlevania-era mood, but original: no likeness of any real place,
+  game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (shrunk to about 256 x 300),
+one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any people (no coachman), only the two horses; any text or signs; blood or red liquid; soft light rays or glows;
+anything bright or busy directly in the centre.
