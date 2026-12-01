@@ -33,7 +33,7 @@ const HD=(()=>{
   const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
   const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
   let layer=null,glow=null,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
-  function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H;S=SCENE[fk()]||{};
+  function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0);S=SCENE[fk()]||{};const sy=typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0;if(sy){const m=a=>a&&a.map(q=>{const r=q.slice();r[1]-=sy;return r});S=Object.assign({},S,{light:S.light&&[S.light[0],S.light[1]-sy,S.light[2]],glows:m(S.glows),candles:m(S.candles),fires:m(S.fires),rays:S.rays&&Object.assign({},S.rays,{y:S.rays.y-sy})})}  // the backdrop was cropped from the top by sy
     if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
       fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
     for(const c of[layer,glow,fx]){c.width=W;c.height=H}layer.style.display='none';
@@ -67,7 +67,7 @@ const HD=(()=>{
     r.globalAlpha=1}
   let last=0,drawn=false,flickT=0;
   function tick(t){requestAnimationFrame(tick);if(!on||typeof $!=='function')return;/* game.js (which defines $) may not have run yet on a slow phone */const dt=Math.min(.05,(t-last)/1000||0);last=t;
-    if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height){build();if(!layer)return}
+    if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0)){build();if(!layer)return}
     flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.72+.18*Math.sin(t/170)+.1*Math.sin(t/53)).toFixed(2)}
     rimTick(t);
     if(!shaft&&!motes.length&&!drawn)return;  // nothing moving: leave the fx canvas alone
