@@ -1,25 +1,31 @@
-Attach: art/raw/varro_body_armoured_ref.png (the layout to repaint), art/raw/varro_body_bare.png (his body and face, for consistency) and js/palette.js.
-Ask for varro_body_armoured.png back at exactly 1080x918, same framing. Import: python3 tools/art/import_all.py Varro ramps.json
-(or only tools/art/import_body.py art/raw/varro_body_armoured.png ramps.json Varro art/raw/varro_body_bare.png).
+Varro redesign (Jamil, 1 Dec 2026). Two images, two replies (one picture per reply works best).
+Attach to both: art/raw/varro_body_armoured_ref.png, art/raw/varro_body_bare_ref.png, art/raw/varro_face.png (his painted face, keep it) and js/palette.js,
+plus Jamil's two reference photos (1890s men in plain wool sack coats, waistcoats and bowler hats).
+Ask for varro_body_armoured.png and varro_body_bare.png, each exactly 1080x918, same framing.
+Import: python3 tools/art/import_body.py art/raw/varro_body_armoured.png ramps.json Varro art/raw/varro_body_bare.png
 
-Repaint the ARMOUR on this character as original gothic pixel art (detailed 16-bit-era dark-fantasy sprite, Castlevania-era mood, no likeness of any existing character). Keep the layout exactly: head, helmet, shoulders, torso and skirt stay in the same place, size and outline. Repaint them; don't move, resize or crop anything. Keep his face exactly as it is in the reference (bearded, weary, brown eyes).
+=== Reply 1: varro_body_bare.png (repaint varro_body_bare_ref.png) ===
+Repaint this figure as original gothic pixel art (detailed 16-bit-era dark-fantasy sprite, Castlevania-era mood, no likeness of any existing character). Keep the layout exactly: head, shoulders and torso stay in the same place, size and outline. Repaint them; don't move, resize or crop anything. Keep his face as in varro_face.png (bearded, weary, brown eyes, short dark hair).
 
-Who he is: Varro of Szarronetska, a vain, boastful mercenary captain who is secretly a coward. His armour is good kit he bought to look heroic: well made, a little too fancy for him, scuffed from the road but polished where people will see it.
+Who he is: Varro, a poor road bandit, not a wealthy one. His clothes are simple, worn and plain, like the men in the reference photos: NO adornments at all (no gold, no jewellery, no chains, no gems, no embroidery, no badges).
+- A plain dark charcoal wool sack coat, slightly too big, with narrow lapels, open at the front; worn, a little shiny at the edges, a patch or a frayed seam is fine.
+- Under it a plain, slightly lighter dark-grey wool waistcoat buttoned up with small plain dark buttons.
+- A plain off-white collarless shirt showing as a thin band at the throat.
+- A plain brown leather belt at the bottom with a simple dark iron buckle.
+- The round shapes at the shoulders are the tops of his coat sleeves: same dark wool.
 
-The armour, four parts (they break off one by one in the game, so each must read as its own solid piece):
-1. HELMET: a dark brown leather-and-steel spangenhelm: a rounded steel cap with four riveted bands meeting at the crown, a short steel nasal bar down over the nose, a steel brow band with small rivets. Keep his eyes, cheeks and beard visible exactly where they are now.
-2. PAULDRONS (both shoulder blocks): three overlapping curved steel plates (lames) on each shoulder, each lame with a dark edge line under it and a bright upper rim catching the light, a row of round rivets, and a thin gold edging on the lowest lame.
-3. CUIRASS (the chest and belly block): a polished steel breastplate with a raised ridge down the centre, curved shading that makes it read as a rounded chest, a thin gold trim along the neckline, and one small red gem set at the centre of the chest. Mail shows only at the armpits.
-4. FAULDS (the lower block from the belt down): a wide brown leather belt with a gold buckle, then hanging steel strips (three or four rows of short overlapping lames) over a mail skirt.
+=== Reply 2: varro_body_armoured.png (repaint varro_body_armoured_ref.png) ===
+Same character, same clothes as reply 1, same face, now with his kit on. Keep the layout exactly. Four parts, each a solid piece (they come off one by one in the game):
+1. HAT + BANDANA (one piece): a plain black felt bowler hat (round crown, narrow curled brim, a plain band of the same felt, no ornament), worn a little low; and a faded indigo-blue cotton bandana tied over his nose and mouth, from just under his eyes down past his chin, folds in the cloth, the tip hanging a little below the chin. His eyes and the top of his cheeks show between the brim and the bandana.
+2. MAIL SLEEVES (both shoulder shapes): light, loose mail draped over the coat's shoulders, sagging into soft scalloped folds at the hem.
+3. MAIL SHIRT (the chest and belly shape): a light, LOOSE mail shirt thrown over the coat, hanging in soft vertical folds, open in a V at the neck where the coat collar shows. It looks borrowed or looted: too big, a few broken rings at the hem.
+4. MAIL HEM (the lower shape below the shirt): the mail's lower edge hanging over the belt, uneven and scalloped.
+Mail: clean, readable rings in a regular pattern (rows of small crescent links in 2-3 dull grey steel tones, a small highlight on each ring), never random grey noise or static. Dull and a bit dark, not polished. Folds shown by darker rings in the troughs and lighter rings on the ridges.
 
-Mail, where it shows: clean, readable rings in a regular pattern (rows of small crescent links, 2-3 tones, a highlight on each ring), never random grey noise or static.
-Steel reads as steel by its contrast: dark obsidian/silver shadows, mid silver, a few bright near-white highlights along the top edges where the light from the upper left hits. Large flat areas stay calm; detail goes on edges, rivets and the ridge. Wear: a few scratches and a small dent drawn as dark lines, no rust stains.
-
-Art rules:
-- Every pixel must be a colour from js/palette.js (RAMPS: silver, obsidian, gold, leather, oxblood, bone, ...). No other colours, no anti-aliasing, no gradients, no blur, no glow.
-- One pixel size everywhere (the reference is 180x153 art pixels drawn at 6x: each art pixel is a 6x6 block). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
-- No blood anywhere: damage only as scratches, dents and dark lines.
-- No hands and no weapons on this sheet.
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js (RAMPS: obsidian, silver, midnight, leather, bone, ...). No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere (each reference is 180x153 art pixels drawn at 6x: each art pixel is a 6x6 block). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as tears, scuffs and dark lines.
+- No hands and no weapons.
 - Solid pure magenta (#FF00FF) background behind everything, with no magenta or pink bleeding into the edges.
-
-Before you answer, check: same size and outline as the reference, his face unchanged, four clearly separate armour parts, mail drawn as rings and not as noise, palette colours only.
+Before you answer, check: same size and outline as the reference, his face unchanged, no gold or jewellery anywhere, mail drawn as rings and not noise, palette colours only.

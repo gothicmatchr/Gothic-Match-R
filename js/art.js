@@ -151,6 +151,22 @@ function layers(e){
         {d:'M97 44H103V66Q100 68 97 66Z',f:L0},{d:'M101 45H103V66Q102 67 101 66.6Z',f:LD},{d:'M98 46V64',s:LL,w:.7},
         {d:'M85 45Q92 43 99 45M101 45Q108 43 115 45',s:St,w:.6},{d:C(84,47,1),f:St},{d:C(116,47,1),f:St},
         {d:'M80 50L84 46L86 62L81 60Z',f:L0},{d:'M120 50L116 46L114 62L119 60Z',f:LD}]}
+    if(e.bowler&&arm[1]){const F0=e.bowler,FD=mix(F0,'#000000',.45),FL=mix(F0,'#8fa6c8',.25),B0=e.bandana,BD=mix(B0,'#000000',.4),BL=mix(B0,'#c4d2e6',.3);  // Varro (Jamil, Dec 2026): a plain felt bowler and a bandana over his mouth; both fall together and bare his face
+      arm[1]=[{d:'M81 60Q100 64 119 60L119 70Q117 82 100 90Q83 82 81 70Z',f:B0},{d:'M104 63Q119 62 119 60L119 70Q117 82 104 88Z',f:BD},  // the bandana, nose to chin
+        {d:'M81 60Q100 64 119 60',s:BL,w:1},{d:'M85 69Q100 75 115 69M90 78Q100 83 110 78',s:BD,w:.9},{d:'M84 64Q91 67 98 67',s:BL,w:.8},
+        {d:'M83 45Q81 21 100 19Q119 21 117 45Z',f:F0},{d:'M104 20Q119 23 117 45L104 45Z',f:FD},{d:'M87 36Q88 26 97 22',s:FL,w:1.5},  // crown
+        {d:'M83 39Q100 36 117 39L117 45Q100 42 83 45Z',f:FD},  // plain band
+        {d:'M70 47Q75 41 84 43Q100 41 116 43Q125 41 130 47Q125 51 116 49Q100 47 84 49Q75 51 70 47Z',f:F0},{d:'M100 41Q116 43 125 41Q130 44 130 47Q125 51 116 49Q100 47 100 47Z',f:FD},  // brim, curled at the sides
+        {d:'M70 47Q75 41 84 43Q100 41 116 43',s:FL,w:.9}]}
+    if(e.looseMail){const M=A,MD=mix(A,'#000000',.45),ML=mix(A,'#ffffff',.35),Ft='rgba(0,0,0,.28)';  // Varro (Jamil, Dec 2026): light, loose mail draped over his coat; no plates, no trim
+      let R='',RL='';for(let y=14,r=0;y<172;y+=4.6,r++)for(let x=22+(r&1)*3;x<180;x+=6){R+=`M${x} ${y}q3 3.6 6 0`;RL+=`M${x+1} ${y-.6}q2 -1.6 4 0`}
+      const mail=(d,folds)=>[{d,f:M},{d:R,s:MD,w:1,clip:d},{d:RL,s:ML,w:.6,clip:d},...folds.map(f=>({d:f,s:Ft,w:2.2,clip:d})),{d,s:MD,w:1}];
+      const sh=x=>`M${x(46)} 104Q${x(54)} 95 ${x(70)} 97L${x(75)} 102L${x(73)} 121Q${x(68)} 125 ${x(63)} 121Q${x(58)} 126 ${x(53)} 121Q${x(48)} 124 ${x(45)} 118Q${x(43)} 110 ${x(46)} 104Z`;
+      arm[0]=[...mail(sh(v=>v),['M56 100Q58 112 56 124','M66 99Q66 110 68 122']),...mail(sh(v=>200-v),['M144 100Q142 112 144 124','M134 99Q134 110 132 122']),{d:sh(v=>200-v),f:Ad}];
+      const body='M64 100Q82 94 91 97L100 113L109 97Q118 94 136 100L138 143Q119 147 100 145Q81 147 62 143Z';
+      arm[3]=[...mail(body,['M76 104Q80 124 75 143','M90 112Q92 128 88 145','M112 112Q108 128 112 145','M124 104Q120 124 125 143']),{d:'M100 113L109 97Q118 94 136 100L138 143Q119 147 100 145Z',f:Ad}];
+      const hem='M63 139Q100 145 137 139L139 159Q131 164 123 160Q112 166 100 162Q88 166 77 160Q69 164 61 159Z';
+      arm[2]=[...mail(hem,['M74 142Q76 152 74 162','M100 145V163','M126 142Q124 152 126 162']),{d:'M100 144Q119 145 137 139L139 159Q131 164 123 160Q112 166 100 162Z',f:Ad}]}
     if(e.woodCap&&arm[1]){const F0=e.woodCap,FD=mix(F0,'#000000',.4),FL=mix(F0,'#e0d0a0',.3),Q=mix(Tr,'#f0e0c0',.5),V='#d8ccb4',VD='#8a7a66';  // Isolde (Jamil): a simple woodsman's cap with a feather
       arm[1]=[{d:'M131 12Q126 26 114 38L116 39Q128 28 133 13Z',f:V},{d:'M131 12Q136 24 120 38L117 38Q130 26 131 12Z',f:VD},{d:'M132 12Q124 26 115 39',s:Q,w:.8},  // the feather, tucked in the band
         {d:'M83 42Q82 22 101 21Q118 22 118 40Z',f:F0},{d:'M104 22Q118 24 118 40L104 40Z',f:FD},{d:'M87 34Q89 26 98 24',s:FL,w:1.4},
@@ -302,8 +318,13 @@ function layers(e){
     {d:'M93 93Q95 108 100 117Q105 108 107 93',s:Tr,w:.9},{d:E(100,121.5,3.4,4.4),f:Tr},{d:E(100,121.5,2.3,3.2),f:e.gem},{d:C(99.2,120.4,.8),f:mix(e.gem,'#ffffff',.7)},{d:'M98.6 126L100 129L101.4 126Z',f:Tr});
   else base.push({d:'M92 72L92 99L108 99L108 72Z',f:sk},{d:'M92 90Q80 97 62 100L138 100Q120 97 108 90Z',f:sk},{d:'M103 74L108 74L108 98L103 98Z',f:skS},
     {d:'M95 82L98 98M105 82L102 98',s:skS,w:1},{d:'M94 100Q100 103 106 100',s:skS,w:1.2},
-    ...(e.zab?[]:[{d:'M84 100Q92 107 100 106Q108 107 116 100',s:Tr,w:1.3},{d:'M85 101Q92 108 100 107',s:'rgba(255,255,255,.3)',w:.6},
+    ...(e.zab||e.coat?[]:[{d:'M84 100Q92 107 100 106Q108 107 116 100',s:Tr,w:1.3},{d:'M85 101Q92 108 100 107',s:'rgba(255,255,255,.3)',w:.6},
     {d:C(100,106,4.2),f:Tr},{d:C(100,106,2.8),f:e.gem},{d:C(99,105,1),f:mix(e.gem,'#ffffff',.7)},{d:C(84,100,2),f:Tr},{d:C(116,100,2),f:Tr}]));
+  if(e.coat){const T=e.top,W=e.coat,WD=mix(W,'#000000',.4),TD=mix(T,'#000000',.45),TL=mix(T,'#8fa6c8',.2);  // Varro (Jamil, Dec 2026): a plain wool sack coat over a waistcoat and a collarless shirt, no adornments
+      base.push({d:'M88 92L100 100L112 92L114 99L100 108L86 99Z',f:'#d8ccb4'},{d:'M86 99L100 108L114 99L116 170L84 170Z',f:W},{d:'M100 108L114 99L116 170L100 170Z',f:WD},  // shirt band, waistcoat
+        {d:'M100 108V170',s:WD,w:1},{d:C(102.5,118,1),f:WD},{d:C(102.5,128,1),f:WD},{d:C(102.5,138,1),f:WD},{d:C(102.5,148,1),f:WD},
+        {d:'M82 95L86 99L92 140L84 170L80 170Z',f:T},{d:'M118 95L114 99L108 140L116 170L120 170Z',f:TD},{d:'M82 95L86 99L92 140',s:TL,w:.9},{d:'M118 95L114 99L108 140',s:TD,w:1},  // lapels
+        {d:'M68 104Q72 130 70 168M132 104Q128 130 130 168',s:TD,w:1.2},{d:'M70 106Q78 102 82 100',s:TL,w:1.4})}
   // a woman's face (Morwen): widest at the cheekbones, a soft V jaw to a small rounded chin (manhwa-style references
   // from Jamil); men keep the broad, square jaw
   const face=e.fem?'M86 38L85.8 49Q85.4 56 87 61L91.6 68.2Q93.4 72.6 100 72.4Q106.6 72.6 108.4 68.2L113 61Q114.6 56 114.2 49L114 38Q100 31 86 38Z':'M82 49Q82 67 86 75Q91 82 100 82Q109 82 114 75Q118 67 118 49Q118 33 100 32Q82 33 82 49Z';
