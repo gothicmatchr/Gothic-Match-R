@@ -221,5 +221,10 @@ store assets, privacy policy, closed test).
   follow-through, back to rest); `?tween` = the old swing. The blow leaves a red smear of forearm+blade afterimages along the path
   (Pose.smear, Comp.draw, SMEAR_MS/SMEAR_N, redTint in pixel.js). Jamil liked the red streak: "like a video game or anime".
 
+- **Arm/body match** (Jamil 1 Dec: Harrow's arms "a different colour and stuck on"): tools/art/harmonize_arms.py. Harrow's sleeves
+  re-shaded (light model + creases, quantile-matched to his shirt). Others got `--shift` only (each material moved along its ramp
+  by the mean gap to the body: August, August3, Aisling forearm skin; Isolde, Gang leather; Miguel skin+leather). The full re-shade
+  made the others blotchy: use it only for creased cloth. Re-running an arm import (regrip etc.) undoes this: run the tool again.
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
