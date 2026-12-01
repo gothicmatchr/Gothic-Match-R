@@ -1,0 +1,29 @@
+Attach: art/refs/backdrop_style_ref.png (style), art/refs/august_cliff_ref.png (framing: where August stands), art/refs/august_style_ref.png
+(August up close: match his level of detail), art/refs/palette.txt.
+Ask for august_cliff_gpt.png back. Upload it to art/raw/august_cliff_gpt.png, then: python3 tools/art/import_bg.py august_cliff ramps.json
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet centre, a little darker and lower in contrast than the character. It is a later scene of the same game.
+
+THE SCENE: a NARROW CLIFF TRACK on high SANDSTONE CLIFFS above the sea, on a COLD MOONLIT NIGHT. It sits behind the fourth enemy, a long-haired
+knight in steel plate (third attachment) who stands in the middle (see the framing reference: his head fills the centre from about 38% to 65%
+down, his shoulders and chest fill the lower third, his sword fist rises on the right at about 65-75% down).
+- The cliffs, like the East Hill cliffs of an old English fishing town: soft SANDSTONE in thick horizontal LAYERS (strata), crumbling and
+  undercut, with a few dark cave mouths and ledges, tufts of grass and gorse along the top edges. In moonlight the sandstone reads cold:
+  pale grey-blue on the lit faces, deep blue-black in the shadows, only a hint of its warm ochre in the darkest crevices.
+- LEFT: the cliff face rising tall beside him, its layers stepping back in big blocky shapes.
+- The TRACK: a narrow, worn dirt path cut into the cliff side, climbing from the lower left up and around the cliff toward the upper right,
+  with a few leaning old wooden fence posts and a sagging rope rail along the drop. Keep it to the sides; it passes behind him low and dark.
+- RIGHT: the drop to the sea far below: a dark sea with a long path of hard-edged moonlight glints, and further along the coast more
+  layered cliffs fading into blue haze, a far headland.
+- The MOON high on the RIGHT (upper right, about 25-30% down): full, cold white (moon ramp), hard-edged, with a few flat dark-blue clouds
+  near it. A few stars. No glow or halo, just hard steps of lighter blue in the sky around it.
+- Keep everything important in the middle 75% of the height: phones crop about an eighth off the top and the bottom.
+- The centre behind his head stays plain and dark: night sky and far haze.
+- Mood: cold, high, windy and lonely; a dangerous place to be stopped. Gothic, Castlevania-era mood, but original: no likeness of any real
+  place, game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (shrunk to about 256 x 300),
+one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any people or animals; any text or signs; blood or red liquid; soft light rays or glows; anything bright or busy directly in the centre.
