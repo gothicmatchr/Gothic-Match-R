@@ -67,6 +67,9 @@ store assets, privacy policy, closed test).
 - Gold sparks fly match → foe mark (drawWisp, WISP_LAG/WISP_FLY); erupt once every mark has sat MARK_BEAT. Ghost bars hold GHOST_HOLD.
 - Foe due: board locks at once, counter "Moves now" breathes (foeDue), foe waits for the tally to land, then ENEMY_PAUSE .4.
 - Toasts stay ~60 ms a letter (TOAST_*); "Five." before the thought; failed slide clunks; floats rise from their anchor.
+- Hit spots: each match strikes one cluster (strikeFx `spot`): on the armour piece it cuts, or the chest (figBox scans the figure).
+- Multi-strike sockets (kindRow, drawKindRow, KROW_Y): 4 sockets on the board's top edge light with each kind matched in a move;
+  "Twice." shows at the row, the lit sockets flash, and the extra strike's sparks fly from the row (strikeFromRow).
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

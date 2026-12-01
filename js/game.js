@@ -250,7 +250,7 @@ let mockN=0;
 // One armour piece breaks per strike (Jamil): only a multi-strike's extra strikes break more in a turn; the rest leaves the next piece hanging by a thread
 let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
-function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;strikeFrom=x!==undefined?{x,y}:null;if(isMatch)Stat.kinds(gs);
+function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;strikeFrom=strikeFromRow||(x!==undefined?{x,y}:null);if(isMatch)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
@@ -311,9 +311,10 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true);shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?KROW_Y+1.05:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
-      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
+      if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
+      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow&&r.left<=1)kindRow.end=performance.now()+700;if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
@@ -1097,7 +1098,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
 // the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
 const ORD_HIT=['','','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
-function strikeBanner(s,life,hit){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:N/2,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.58:.36})}
+function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.58:.36})}
 function showMult(n,foeSide){Stat.chain(n);multN=n;multFoe=foeSide;plate(true)}
 function hideMult(){multN=0;plate()}
 /* Damage tally (Jamil): each match shows its own small number where it bursts (pale gold on flesh, steel grey on armour),
@@ -1130,6 +1131,7 @@ function step(){
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
       shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
+    if(kindRow&&!(replay&&replay.ph==='player'))kindRow.end=performance.now();
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
   if(combo>=2&&phase==='player'){  // match chain: a cascade from your own move (it no longer drains the summon bar: damage fills it now)
@@ -1150,7 +1152,7 @@ function step(){
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:mvSlide?kinds:0,gs:ord,bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv){const n0=mv.kinds.size;Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)});
-      const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){Sfx.forge();buzz(20)}}}  // live: counts up as cascades add kinds (Jamil)
+      const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){Sfx.forge();buzz(20)}kindRowSync()}}  // live: counts up as cascades add kinds (Jamil)
   firstStep=false;
   if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
   if(dbl){const hits=Math.min(4,kinds);shake();buzz([30,40,60]);
@@ -1522,7 +1524,7 @@ function drawFx(){
   for(const w of wisps){if(w.t<0)continue;const k=w.t/w.dur,e=k*k*(3-2*k),x=w.sx+(w.tx-w.sx)*e+Math.sin(k*Math.PI)*w.w*.3,y=w.sy+(w.ty-w.sy)*e-Math.sin(k*Math.PI)*60;
     if(spOk()){spr(fctx,2,Math.floor(w.t*14)%6,x,y);continue}fctx.globalAlpha=Math.min(1,(1-k)*3)*.9;const z=cell*.5;fctx.drawImage(halo('#c89aff'),x-z/2,y-z/2,z,z);fctx.fillStyle='#f4e8ff';fctx.fillRect(Math.round(x-1.5),Math.round(y-1.5),3,3);fctx.globalAlpha=1}
   for(const sl of slashes)drawShred(sl);
-  for(const s of strikeQ)drawMark(s);
+  drawKindRow();for(const s of strikeQ)drawMark(s);
   for(const s of strikes)drawStrike(s);
   if(debris.length)drawDebris();
   if(aim)drawAim();
@@ -1579,8 +1581,11 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
 function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*SUMMON_FILL)*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;if(now)killBlow();else killPending=true}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
 const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strikeQ.length){killPending=false;killBlow()}return}const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
   const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
-  for(let i=0;i<n;i++){let x=0,y=0;const onArm=tp&&!tp.classList.contains('off')&&Math.random()<.8,el=onArm?tp:base,R=onArm?tp.getBoundingClientRect():r;
-    for(let k=0;k<40;k++){x=R.left+R.width*(onArm?Math.random():.15+Math.random()*.7);y=R.top+R.height*(onArm?Math.random():.1+Math.random()*.75);if(pixHit(el,x,y))break}
+  // each match strikes one spot (Jamil: they hit all sorts of weird areas): a cluster on the armour piece it cuts, or on the chest
+  const tpOn=tp&&!tp.classList.contains('off'),spot=(el,R,bx)=>{for(let k=0;k<40;k++){const x=R.left+R.width*(bx[0]+Math.random()*bx[1]),y=R.top+R.height*(bx[2]+Math.random()*bx[3]);if(pixHit(el,x,y))return[x,y]}return[R.left+R.width*(bx[0]+bx[1]/2),R.top+R.height*(bx[2]+bx[3]/2)]};
+  const armSpot=tpOn?spot(tp,tp.getBoundingClientRect(),[.2,.6,.2,.6]):null,fleshSpot=(()=>{const B=figBox(base,r);return spot(base,{left:B[0],top:B[1],width:B[2],height:B[3]},[.36,.28,.5,.2])})();
+  for(let i=0;i<n;i++){let x=0,y=0;const onArm=tpOn&&Math.random()<.8,el=onArm?tp:base,A=onArm?armSpot:fleshSpot,rad=cell*.5;
+    for(let k=0;k<30;k++){const a=Math.random()*6.283,q=Math.sqrt(Math.random())*rad;x=A[0]+Math.cos(a)*q;y=A[1]+Math.sin(a)*q;if(pixHit(el,x,y))break;if(k===29){x=A[0];y=A[1]}}
     const arm=arms.some(el=>pixHit(el,x,y)),dir=Math.random()<.5?-1:1;
     const s={x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)};
     if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;if(strikeQ.length<24)strikeQ.push(s)}}
@@ -1604,6 +1609,26 @@ function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWis
   fctx.globalAlpha=pul;fctx.fillStyle='#0a080c';fctx.fillRect(X-L-u,Y-u,2*L+3*u,3*u);fctx.fillRect(X-u,Y-L-u,3*u,2*L+3*u);  // dark outline so it reads on bright armour
   fctx.fillStyle=s.arm?'#e8d08a':'#f4ecdc';fctx.fillRect(X-L,Y,2*L+u,u);fctx.fillRect(X,Y-L,u,2*L+u);
   fctx.fillStyle='#fff6e0';fctx.fillRect(X-u,Y-u,3*u,3*u);fctx.fillStyle='#ffffff';fctx.fillRect(X,Y,u,u);fctx.globalAlpha=1}
+// the figure's opaque box on screen (scanned once per foe and size), so chest hits land on the chest whatever the canvas padding
+let figBoxC={};function figBox(el,r){const k=(foe&&foe.key)+'|'+Math.round(r.width)+'|'+Math.round(r.left)+'|'+Math.round(r.top);if(figBoxC.k===k)return figBoxC.b;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let j=0;j<40;j++)for(let i=0;i<40;i++){const x=r.left+r.width*(i+.5)/40,y=r.top+r.height*(j+.5)/40;if(pixHit(el,x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
+  const b=x1>x0?[x0,y0,x1-x0,y1-y0]:[r.left,r.top,r.width,r.height];figBoxC={k,b};return b}
+// multi-strike sockets (Jamil 1 Dec: "I don't realise a double or triple has made an event happen"): each kind matched in the
+// move lights a socket on the board's top edge, where the sparks pass; with two or more lit, the extra strikes fire from them
+let kindRow=null,strikeFromRow=null;const kGem={};
+function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)kindRow={k:[],at:[],fire:0,n:0,end:0};
+  for(const t of mv.kinds)if(t!==RED&&!kindRow.k.includes(t)&&kindRow.k.length<4){kindRow.k.push(t);kindRow.at.push(performance.now())}}
+function drawKindRow(){const R=kindRow;if(!R||!R.k.length)return;const now=performance.now();let al=1;
+  if(R.end&&now>R.end){al=1-(now-R.end)/400;if(al<=0){kindRow=null;return}}
+  const b=cv.getBoundingClientRect(),c=b.width/N,sz=Math.round(c*.58),gap=Math.round(c*.14),W=4*sz+3*gap,x0=Math.round(b.left+b.width/2-W/2),y0=Math.round(b.top+KROW_Y*c-sz/2),pad=Math.round(c*.1);
+  fctx.globalAlpha=.82*al;fctx.fillStyle='#0a080c';fctx.fillRect(x0-pad,y0-pad,W+2*pad,sz+2*pad);fctx.globalAlpha=al;fctx.fillStyle='#6b4e1e';
+  fctx.fillRect(x0-pad,y0-pad,W+2*pad,2);fctx.fillRect(x0-pad,y0+sz+pad-2,W+2*pad,2);fctx.fillRect(x0-pad,y0-pad,2,sz+2*pad);fctx.fillRect(x0+W+pad-2,y0-pad,2,sz+2*pad);
+  for(let i=0;i<4;i++){const x=x0+i*(sz+gap);fctx.fillStyle='#1f1a24';fctx.fillRect(x,y0,sz,sz);fctx.fillStyle='#3d3445';fctx.fillRect(x,y0,sz,2);
+    const t=R.k[i];if(t===undefined)continue;const age=(now-R.at[i])/1000,pop=age<.12?age/.12*1.3:age<.3?1.3-(age-.12)/.18*.3:1;
+    const fired=R.fire&&i<R.n,fa=fired?(now-R.fire)/1000:9,glow=fa<.6?1-fa/.6:0,s=sz*pop*(1+glow*.25),hz=sz*(1.8+glow);
+    if(age<.5||glow>0){fctx.globalAlpha=al*Math.max(glow,age<.5?1-age/.5:0);fctx.drawImage(halo(glow?'#fff2c4':'#e8d08a'),x+sz/2-hz/2,y0+sz/2-hz/2,hz,hz)}
+    fctx.globalAlpha=al;if(!kGem[t])kGem[t]=gemCanvas(t,64);fctx.drawImage(kGem[t],Math.round(x+sz/2-s/2),Math.round(y0+sz/2-s/2),Math.round(s),Math.round(s))}
+  fctx.globalAlpha=1}
 // a gold spark flies from the match up to the spot on the foe it will cut: the eye follows it from the board to the foe
 function drawWisp(s){const k=1+s.mark/WISP_FLY,e=k*k*(3-2*k),u=Math.max(1,Math.round(cell/30)),dx=s.x-s.ox,bow=Math.min(cell*1.2,Math.abs(dx)*.3+cell*.4)*(s.a>0?1:-1);
   for(let j=3;j>=0;j--){const kk=Math.max(0,e-j*.06),x=s.ox+dx*kk+Math.sin(kk*Math.PI)*bow,y=s.oy+(s.y-s.oy)*kk,X=Math.round(x/u)*u,Y=Math.round(y/u)*u,z=(j?4-j:5)*u;
