@@ -263,14 +263,16 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
   const lit=(X,Y,cx,cy)=>(cx-X)*.6+(cy-Y)*.8;  // >0 toward the upper-left light
   const set=(k,v)=>document.documentElement.style.setProperty(k,v);
   // merchant: a leather coin pouch tied with gold cord, a coin peeking out
-  // options: a strip of crimson cloth wrapped round the stage's top gold rim, knotted in the middle with two short tails
+  // options (Jamil, 1 Dec 2026: "something more on brand, a wrap"): a strip of dark oxblood leather wound tight round the
+  // stage's top gold rim like a sword-grip binding, slanted turns with a gold stitch, its loose end tucked and hanging
   set('--cloth',icon(36,18,(X,Y)=>{const O=R_.oxblood;
-    const tail=(x0,dir)=>{const y=Y-9;if(y<0||y>7)return 0;const l=x0+Math.round(y*.45*dir),w=4-(y>=6?(dir>0?(X-l>=2)!==(y===7)?1:0:0):0);  // forked ends
-      return X>=l&&X<l+4&&!(y===7&&X===l+1)&&!(y===7&&X===l+2)?(X===l?O[2]:X===l+3?O[3]:y%3===0?O[3]:O[4]):0};
-    const t=tail(13,-1)||tail(19,1);if(t)return t;
-    if(X>=15&&X<=20&&Y>=0&&Y<=10){const k=Math.hypot((X-17.5)/3,(Y-5)/5);if(k<=1)return k>.75?O[2]:(X+Y)%4===0?O[3]:X<17&&Y<5?O[6]:O[5]}   // the knot
-    if(X<1||X>34||Y<1||Y>8)return null;if((X===1||X===34)&&(Y===1||Y===8))return null;
-    if(Y===1)return O[5];if(Y===8)return O[2];const w=(X+Y*2)%7;return w===0?O[2]:w===1?O[3]:w===5?O[5]:O[4]}));   // diagonal wraps round the rim
+    if(X>=27&&X<=30&&Y>=9&&Y<=15){const l=27+Math.round((Y-9)*.35);if(X<l||X>l+2||(Y===15&&X!==l+1))return null;return X===l?O[1]:X===l+2?O[2]:Y%3?O[3]:O[2]}  // the tucked end
+    if(X<2||X>33||Y<1||Y>9)return null;if((X===2||X===33)&&(Y===1||Y===9))return null;
+    const u=((X+Y*.8)%7+7)%7;                                         // place inside one slanted turn (7 px wide)
+    if(u<1)return O[0];                                               // the crease between turns
+    if(Y===1)return u>4?O[4]:O[3];if(Y===9)return O[1];
+    if(Y===5&&X%3===0&&u>2&&u<6)return G[3];                          // gold stitch along the middle
+    return u<2.2?O[1]:u<4.6?O[2]:u<6?O[3]:O[4]}));
   set('--pouch',icon(14,14,(X,Y)=>{const L=R_.leather;if(Y>=1&&Y<=3&&Math.abs(X-6.5)<=1.5+(Y===1?1:0))return Y===1?G[5]:L[3];
     if(Y===4&&Math.abs(X-6.5)<=3)return G[4];const r=Math.hypot((X-6.5)/5.6,(Y-9)/4.6);if(r>1||Y<5)return(X>=10&&X<=12&&Y>=2&&Y<=4)?(Y===2?G[6]:G[4]):null;
     const l=lit(X,Y,6.5,8);return l>2?L[5]:l>0?L[4]:l>-2.5?L[3]:L[2]}));
@@ -294,7 +296,7 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
 // imported UI (Jamil's Gemini test, ?ui=img): frames, bow, chalice, HP pip, pouch and armour icons from img/ui/
 // (tools/art/import_icons.py, import_frames.py); the coin and ward stay code-drawn. Off = everything code-drawn.
 if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style,u=n=>'url('+new URL('img/ui/'+n+'.png?v=dev',location.href).href+')';document.documentElement.classList.add('ui-img');  // full URLs: a relative one in a CSS variable resolves against the stylesheet
-  st.setProperty('--frame',u('frame'));st.setProperty('--frameG',u('frame_gem')+' 9');st.setProperty('--cloth',u('bow'));st.setProperty('--chalice',u('chalice'));st.setProperty('--pip',u('pip'));
+  st.setProperty('--frame',u('frame'));st.setProperty('--frameG',u('frame_gem')+' 9');st.setProperty('--chalice',u('chalice'));st.setProperty('--pip',u('pip'));
   st.setProperty('--pouch',u('pouch'));for(const p of[0,1,2,3])st.setProperty('--a'+p,u('a'+p))}
 /* ---------- parchment: a tiling pixel texture (bone ramp, fibres, foxing) for speech, end screens and the prelude ---------- */
 {const W=112,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),B=R_.bone;let seed=21;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
