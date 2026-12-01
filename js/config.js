@@ -37,7 +37,7 @@ const ARCHER_MISS=.3;
 const MOCK_CHANCE=.5,MOCK_MAX=2,MOCK_HEAL=.3;  // August2: at 25% HP or below, a chance he heals you this much of your max HP and mocks you (at most twice)
 const CRACK_CHANCE=.35,CRACK_N=4;  // Jack Lorcan's war pick: chance per move, and how many gems in a column turn to rubble  // Varro's Andressa, shooting at your fourth cleave gem, misses this often and hits the gem beside it
 const SLING_BUFF=.15,SLING_BUFF_MAX=3;  // one slingshot on the board at a time (Jamil): another L/T instead makes it 15% stronger, up to 3 times
-const SLING_SKIN=10,SLING_SKIN_DRAIN=.35;  // a slingshot bolt on bare skin: 10 HP and 35% of the Summon/Power bar (Jamil)
+const SLING_SKIN=10;  // a slingshot bolt on bare skin: 10 HP (it no longer drains the summon bar: Jamil, Dec 2026)
 // Crush aim (golf style): hold the Crush gem and a marker sweeps across a meter while you hold; let go to stop it.
 // CRUSH_SWEEP = seconds for one pass, CRUSH_ZONE = width of the gold zone (share of the meter), CRUSH_NEAR = the band
 // either side of it that still counts as a weak blow. Anywhere else is a glancing blow (CRUSH_CUT.fizzle).

@@ -1381,11 +1381,11 @@ function fireSling(D){Stat.act('you','slingshot');
 function endSling(hit){
   const p=proj;proj=null;
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
-  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);power=Math.max(0,power-capOf()*SLING_SKIN_DRAIN);renderFoe();flash($('pwBar').parentNode,'bump');
+  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a'});logIt('me','Slingshot on bare skin: '+d+' damage, power drained');
     pop('<span style="color:#7ff5e1">Bare skin.</span><small>−'+d+', and the power drains</small>');Stat.note('sling skin');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
-  else if(hit&&piece()>=4){power=0;turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('pwBar').parentNode,'bump');flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): Summon/Power bar emptied, their turn one later
-    pop('<span style="color:#7ff5e1">Staggered.</span><small>'+foe.key+' reels: power drained, turn delayed</small>');floats.push({s:'Staggered.',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
+  else if(hit&&piece()>=4){turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
+    pop('<span style="color:#7ff5e1">Staggered.</span><small>'+foe.key+' reels: turn delayed</small>');floats.push({s:'Staggered.',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}

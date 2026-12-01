@@ -119,7 +119,7 @@ store assets, privacy policy, closed test).
 - Summons Jack + Andressa: one fixed portrait frame (#lackey.cameo, cameoArt in art.js) hanging under the summon bar, 23.89% of
   stage width, never over the foe's head; 86x67 portrait at half the foes' pixel size; Andressa shoots no arrow (gem takes a strike).
   Summon bar (Jamil): fills only from damage dealt to the foe (SUMMON_FILL .33 of HP+armour pool per bar, so 2-3 summons a fight),
-  right to left toward the frame; foe matches, my Diamonds and cascades no longer touch it (slingshot drains and the candle still do).
+  right to left toward the frame; foe matches, my Diamonds and cascades no longer touch it (only the Chapel Candle and the Pedlar's ware still do).
   HUD: Undying icon gone, ward = HP bar frame; keepsakes/tags stay stage bottom-left, gold+pouch bottom-right (Jamil: no extra row).
 - **Sound-win rewards** (Jamil): one item per win, chosen in the scene (one reply = the foe's keepsake, the other = a potion;
   gold and next-fight boons unchanged). No auto keepsake (MILESTONE/KEEP_LINE gone). Chapel Candle and Vitriol now Pedlar wares (350).
