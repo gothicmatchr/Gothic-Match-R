@@ -68,8 +68,9 @@ store assets, privacy policy, closed test).
 - Foe due: board locks at once, counter "Moves now" breathes (foeDue), foe waits for the tally to land, then ENEMY_PAUSE .4.
 - Toasts stay ~60 ms a letter (TOAST_*); "Five." before the thought; failed slide clunks; floats rise from their anchor.
 - Hit spots: each match strikes one cluster (strikeFx `spot`): on the armour piece it cuts, or the chest (figBox scans the figure).
-- Multi-strike sockets (kindRow, drawKindRow, KROW_Y): 4 sockets on the board's top edge light with each kind matched in a move;
-  "Twice." shows at the row, the lit sockets flash, and the extra strike's sparks fly from the row (strikeFromRow).
+- Multi-strike counter = the board's top rail (Jamil): #rail canvas over the frame (drawKindRow, called every frame), 4 segments
+  split by gold lozenge studs; each kind matched in a move warms a segment (gold only, subtle, slow breath); "Twice." shows
+  under the rail, lit segments brighten, the extra strike's sparks rise from the rail (strikeFromRow, KROW_Y).
 - Message strip (toast on the board's top edge) = only what words alone can say: pop() lines matching STRIP_QUIET (strikes!, broken,
   cracks, Five., Free., Good.) skip it (still logged, numbers still in feeds); any line max STRIP_REPEAT (2) a fight (stripOk);
   thoughts and lessons go through the queue so nothing overwrites a line mid-read; "Five." is a board title now.

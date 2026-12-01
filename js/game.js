@@ -317,7 +317,7 @@ function afterTurn(){rageHeal=false;
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?KROW_Y+1.05:undefined);shake();buzz([40,30,80]);
+      Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow&&r.left<=1)kindRow.end=performance.now()+700;if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
@@ -1530,7 +1530,7 @@ function drawFx(){
   for(const w of wisps){if(w.t<0)continue;const k=w.t/w.dur,e=k*k*(3-2*k),x=w.sx+(w.tx-w.sx)*e+Math.sin(k*Math.PI)*w.w*.3,y=w.sy+(w.ty-w.sy)*e-Math.sin(k*Math.PI)*60;
     if(spOk()){spr(fctx,2,Math.floor(w.t*14)%6,x,y);continue}fctx.globalAlpha=Math.min(1,(1-k)*3)*.9;const z=cell*.5;fctx.drawImage(halo('#c89aff'),x-z/2,y-z/2,z,z);fctx.fillStyle='#f4e8ff';fctx.fillRect(Math.round(x-1.5),Math.round(y-1.5),3,3);fctx.globalAlpha=1}
   for(const sl of slashes)drawShred(sl);
-  drawKindRow();for(const s of strikeQ)drawMark(s);
+  for(const s of strikeQ)drawMark(s);
   for(const s of strikes)drawStrike(s);
   if(debris.length)drawDebris();
   if(aim)drawAim();
@@ -1619,22 +1619,35 @@ function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWis
 let figBoxC={};function figBox(el,r){const k=(foe&&foe.key)+'|'+Math.round(r.width)+'|'+Math.round(r.left)+'|'+Math.round(r.top);if(figBoxC.k===k)return figBoxC.b;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let j=0;j<40;j++)for(let i=0;i<40;i++){const x=r.left+r.width*(i+.5)/40,y=r.top+r.height*(j+.5)/40;if(pixHit(el,x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
   const b=x1>x0?[x0,y0,x1-x0,y1-y0]:[r.left,r.top,r.width,r.height];figBoxC={k,b};return b}
-// multi-strike sockets (Jamil 1 Dec: "I don't realise a double or triple has made an event happen"): each kind matched in the
-// move lights a socket on the board's top edge, where the sparks pass; with two or more lit, the extra strikes fire from them
+// multi-strike counter (Jamil 1 Dec: "I don't realise a double or triple has made an event happen"): each kind matched in the
+// move lights a segment of the board's top rail, where the sparks pass; with two or more lit, the extra strikes fire from it
 let kindRow=null,strikeFromRow=null;const kGem={};
 function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)kindRow={k:[],at:[],fire:0,n:0,end:0};
   for(const t of mv.kinds)if(t!==RED&&!kindRow.k.includes(t)&&kindRow.k.length<4){kindRow.k.push(t);kindRow.at.push(performance.now())}}
-function drawKindRow(){const R=kindRow;if(!R||!R.k.length)return;const now=performance.now();let al=1;
-  if(R.end&&now>R.end){al=1-(now-R.end)/400;if(al<=0){kindRow=null;return}}
-  const b=cv.getBoundingClientRect(),c=b.width/N,sz=Math.round(c*.58),gap=Math.round(c*.14),W=4*sz+3*gap,x0=Math.round(b.left+b.width/2-W/2),y0=Math.round(b.top+KROW_Y*c-sz/2),pad=Math.round(c*.1);
-  fctx.globalAlpha=.82*al;fctx.fillStyle='#0a080c';fctx.fillRect(x0-pad,y0-pad,W+2*pad,sz+2*pad);fctx.globalAlpha=al;fctx.fillStyle='#6b4e1e';
-  fctx.fillRect(x0-pad,y0-pad,W+2*pad,2);fctx.fillRect(x0-pad,y0+sz+pad-2,W+2*pad,2);fctx.fillRect(x0-pad,y0-pad,2,sz+2*pad);fctx.fillRect(x0+W+pad-2,y0-pad,2,sz+2*pad);
-  for(let i=0;i<4;i++){const x=x0+i*(sz+gap);fctx.fillStyle='#1f1a24';fctx.fillRect(x,y0,sz,sz);fctx.fillStyle='#3d3445';fctx.fillRect(x,y0,sz,2);
-    const t=R.k[i];if(t===undefined)continue;const age=(now-R.at[i])/1000,pop=age<.12?age/.12*1.3:age<.3?1.3-(age-.12)/.18*.3:1;
-    const fired=R.fire&&i<R.n,fa=fired?(now-R.fire)/1000:9,glow=fa<.6?1-fa/.6:0,s=sz*pop*(1+glow*.25),hz=sz*(1.8+glow);
-    if(age<.5||glow>0){fctx.globalAlpha=al*Math.max(glow,age<.5?1-age/.5:0);fctx.drawImage(halo(glow?'#fff2c4':'#e8d08a'),x+sz/2-hz/2,y0+sz/2-hz/2,hz,hz)}
-    fctx.globalAlpha=al;if(!kGem[t])kGem[t]=gemCanvas(t,64);fctx.drawImage(kGem[t],Math.round(x+sz/2-s/2),Math.round(y0+sz/2-s/2),Math.round(s),Math.round(s))}
-  fctx.globalAlpha=1}
+// the board's top rail is the counter (Jamil): 4 segments split by gold lozenge studs; a segment warms for each kind matched,
+// filling left to right, then breathes very slowly; on the extra strikes the lit ones brighten. Drawn 1 art px per CSS px.
+let railC=null;const RAIL_SPILL=5;
+function drawKindRow(){const R=kindRow,box=cv.parentNode;
+  if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
+  const W=box.clientWidth+8,H=9+RAIL_SPILL;if(railC.width!==W){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC._k=''}
+  const x=railC.getContext('2d'),now=performance.now(),L=9,Wd=W-2*L,seg=Wd/4,G=RAMPS.gold;
+  let al=1;if(R&&R.end&&now>R.end){al=1-(now-R.end)/500;if(al<=0)kindRow=null}
+  const lit=R&&kindRow?R.k.length:0,key=lit?'':'idle';if(key==='idle'&&railC._k==='idle')return;railC._k=key;
+  x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{x.globalAlpha=a;x.fillStyle=c;x.fillRect(X,Y,1,1)};
+  for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
+    const age=(now-R.at[i])/1000,fill=Math.min(1,age/.28),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.7?1-fired/.7:0,
+      br=al*(Math.min(1,age/.12)*.55+.1*Math.sin(now/1000*2.6+i*1.3)+.35*boost+(age<.4?.25*(1-age/.4):0));
+    const xe=x0+(x1-x0)*fill;
+    for(let X=x0;X<xe;X++){const u=(X-x0)/(x1-x0),pr=Math.sin(u*Math.PI)**.6,a=Math.max(0,br*(.45+.55*pr));
+      p(X,3,G[5],a*.8);p(X,4,boost>.3?'#ffffff':G[6],a);p(X,5,G[5],a*.8);
+      for(let k=0;k<RAIL_SPILL;k++){if((X+k)%2&&k>1)continue;p(X,9+k,G[5],a*.22*(1-k/RAIL_SPILL))}}}
+  // studs between the segments, with a hairline cut either side
+  for(let i=1;i<4;i++){const X=Math.round(L+i*seg),on=i<=lit&&lit>0,A=1;
+    for(const d of[-3,3])for(let Y=3;Y<=5;Y++)p(X+d,Y,G[1],A);
+    p(X,2,G[5],A);p(X-1,3,G[3],A);p(X,3,on?G[6]:G[5],A);p(X+1,3,G[3],A);
+    p(X-2,4,G[2],A);p(X-1,4,G[5],A);p(X,4,on?'#ffffff':G[6],A);p(X+1,4,G[5],A);p(X+2,4,G[2],A);
+    p(X-1,5,G[3],A);p(X,5,G[5],A);p(X+1,5,G[3],A);p(X,6,G[3],A)}
+  x.globalAlpha=1}
 // a gold spark flies from the match up to the spot on the foe it will cut: the eye follows it from the board to the foe
 function drawWisp(s){const k=1+s.mark/WISP_FLY,e=k*k*(3-2*k),u=Math.max(1,Math.round(cell/30)),dx=s.x-s.ox,bow=Math.min(cell*1.2,Math.abs(dx)*.3+cell*.4)*(s.a>0?1:-1);
   for(let j=3;j>=0;j--){const kk=Math.max(0,e-j*.06),x=s.ox+dx*kk+Math.sin(kk*Math.PI)*bow,y=s.oy+(s.y-s.oy)*kk,X=Math.round(x/u)*u,Y=Math.round(y/u)*u,z=(j?4-j:5)*u;
@@ -1713,7 +1726,7 @@ function frame(now){
   shineTick(dt);
   const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
-  drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
+  drawKindRow();drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0||anims.length>0));requestAnimationFrame(frame);
 }
 /* slingshot "PULL" cue: a small tag on the gem's own top edge (sits in the gap between gems)

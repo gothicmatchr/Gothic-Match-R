@@ -670,3 +670,4 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 #hdGlow{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none}
 .stage.ko #hdLayer,.stage.ko #hdGlow{opacity:.12!important;transition:opacity .12s}
 .art2 #foe canvas.hdrim{pointer-events:none;opacity:1!important}
+#rail{position:absolute;left:-4px;top:-4px;z-index:4;pointer-events:none;image-rendering:pixelated}  /* the top rail counter (drawKindRow in game.js) */
