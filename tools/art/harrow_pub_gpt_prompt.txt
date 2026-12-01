@@ -1,0 +1,26 @@
+Attach: art/refs/backdrop_style_ref.png (the style to match: Jack's alley, your last backdrop), art/refs/harrow_pub_ref.png (framing: where Harrow stands),
+art/refs/harrow_style_ref.png (Harrow up close: match his level of detail), art/refs/palette.txt.
+Ask for harrow_pub_gpt.png back. Upload it to art/raw/harrow_pub_gpt.png, then: python3 tools/art/import_bg.py harrow_pub ramps.json
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet dark centre, a little darker and lower in contrast than the character. It is the next scene of the same game.
+
+THE SCENE: a FISHERMEN'S LOCAL, the inside of a small, old harbour pub at night. It sits behind the second enemy, a scarred brawler in a white
+shirt (third attachment) who stands in the middle (see the framing reference: his head fills the centre from about 42% to 67% down, his shoulders
+and chest fill the lower third almost edge to edge, and his right fist with a knife rises on the right at about 70% down).
+- Small and cramped: a LOW ceiling with heavy, dark, sagging beams near the top of the picture; uneven walls of old whitewash over stone,
+  stained by smoke, the plaster patched and flaking in a few big shapes.
+- LEFT: a small stone fireplace with a low fire (gold ramp, hard-edged, no glow), set high enough that the flames sit beside his head, at about
+  40-55% down, not at the bottom. A few pewter mugs and a bottle on its mantel.
+- RIGHT: the end of a worn wooden bar counter, and above it a shelf of a few dark bottles. A small oil lamp hanging from a beam (gold ramp).
+- Fishing life, kept to the sides and top: an old net hung in loops from the beams, a couple of glass or cork floats, a lobster pot or a coil
+  of rope in a corner, an oar or a small painted ship's lantern on the wall. Big simple shapes, not fine mesh.
+- One small leaded window high on the left or right showing the night harbour: dark blue, maybe a single mast. No bright moon.
+- Floor: dark worn boards. The centre behind his head stays plain and dark: a shadowed back wall or a dim doorway.
+- Mood: warm, smoky and worn, cosy but rough. Gothic, Castlevania-era mood, but original: no likeness of any real pub, game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (it will be shrunk to about
+256 x 300), one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any characters, people or animals; any text, signs or symbols; blood or red liquid; soft light rays or glows; anything bright or
+busy directly in the centre.
