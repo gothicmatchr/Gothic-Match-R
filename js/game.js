@@ -487,7 +487,8 @@ function assistTarget(){if(ASSIST_OFF||!foe||foe.key==='August3')return 0;
 function assistStep(){const was=assist;assist+=(assistTarget()-assist)*ASSIST_EASE;if(assist<.02)assist=0;
   if(Math.abs(assist-was)>=.05)logIt('turn','assist '+Math.round(assist*100)+'%')}
 const assisted=p=>p*(1-assist*.5);  // a chance special's odds, cut by up to 30% at full assist
-function refillGem(){let t=rnd();if(!assist)return t;
+let diaN=0;  // Diamonds on the board during a refill (DIAMOND_CAP)
+function refillGem(){let t=rnd();if(t===RED&&diaN>=DIAMOND_CAP)t=1+Math.floor(Math.random()*(TYPES-1));if(t===RED)diaN++;if(!assist)return t;
   if(t===RED&&Math.random()<assist*.5){const n=1+Math.floor(Math.random()*(TYPES-1));if(n!==frozen)t=n}
   else if(Math.random()<assist*.12){const p=piece();if(p<4&&foe.arm[p]&&foe.arm[p][0]!==frozen)t=foe.arm[p][0]}
   return t}
@@ -1175,11 +1176,14 @@ function step(){
   const mk=new Map(),gild=new Set();if(phase!=='enemy')for(const a of big){if(a.some(k=>made.has(k)))continue;let k=a.find(k=>grid[Math.floor(k/N)][k%N]===lastMoved);if(k===undefined)k=a[0];
     if(a.shape==='LT'&&(slingOnBoard()||[...mk.values()].includes(SL))){slingBuff(k);think('LTbuff');continue}  // only one slingshot at a time (Jamil): buff it instead
     made.add(k);mk.set(k,a.shape==='LT'?SL:SP);if(a.shape==='LT')think('LT');else if(a.length>=5){gild.add(k);fiveMoment(k)}else if(Math.random()<.4)think('four')}
+  const shat=new Set();if(phase==='player')for(const a of big)if(a.shape!=='LT'&&a.length>=5)for(const k of a){const r=Math.floor(k/N),c=k%N;  // a five in a line shatters the Diamonds beside it, no burn (Jamil 1 Dec)
+    for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const r2=r+dr,c2=c+dc,q=r2*N+c2;if(r2<0||c2<0||r2>=N||c2>=N||hit.has(q))continue;const g=grid[r2][c2];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)shat.add(q)}}
   for(const a of big){if(a.shape!=='LT')continue;const k=a.find(q=>made.has(q));let cx,cy;if(k!==undefined){cx=k%N+.5;cy=Math.floor(k/N)+.5}else{cx=a.reduce((v,q)=>v+q%N,0)/a.length+.5;cy=a.reduce((v,q)=>v+Math.floor(q/N),0)/a.length+.5}
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
   hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  shat.forEach(k=>{grid[Math.floor(k/N)][k%N].pop=true});if(shat.size)Stat.note('five shattered '+shat.size+' diamonds');
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
@@ -1246,6 +1250,7 @@ function boxTick(dt){for(const p of boxParts){p.life-=dt;if(p.settled)continue;p
 function collapse(){
   {const near=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.pop||g.rubble)continue;for(const[y,x]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&x>=0&&y<N&&x<N&&grid[y][x]&&grid[y][x].rubble&&!grid[y][x].pop)near.push(grid[y][x])}
    for(const h of near){h.pop=true;pixels(h.x+.5,h.y+.5,['#6e7684','#4a505e','#2e3240','#9aa2ae'],lowFx?4:8,1.1)}if(near.length){Sfx.clunk(true);buzz(20)}}  // Lorcan's rubble crumbles when a gem beside it goes
+  diaN=0;for(const row of grid)for(const g of row)if(g&&g.t===RED&&!g.pop)diaN++;
   for(let k=0;k<N;k++)packLine(k,refillGem);
   state='falling';
 }

@@ -91,6 +91,7 @@ const ENEMY_PAUSE=.4;  // was 1.2, then .6 (Jamil 30 Nov); .4 since 1 Dec: the f
 const STORY_DMG=.75;let STORYMODE=false;try{STORYMODE=localStorage.getItem('gothicmatchr-story')==='1'}catch(e){}
 const storyD=d=>STORYMODE?Math.round(d*STORY_DMG):d;
 const START_DIAMONDS=5;
+const DIAMOND_CAP=9;  // refills bring no new Diamond while this many sit on the board (Jamil 1 Dec: the diamond glut)
 const WRIST_STABS=2,WRIST_DMG=9;  // Harrow's hidden wrist knife (his summon)
 const BOMB_CHANCE=.2,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14;  // Captain Oren: black powder (per move), the cold wind (his summon)
 const TIDE_MOVES=3;  // Zabulon's Undertow: your moves with sideways gravity (Jamil)

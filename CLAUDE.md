@@ -105,7 +105,8 @@ store assets, privacy policy, closed test).
   Measured 1 Dec (human bot, assist on, Harrow/Oren/Lorcan, 24 fights): player slides can't match diamonds (matchesIn 'p'),
   so they only leave by chance cascades, foe moves, powers. Board diamonds creep ~5.5 -> ~9 over a fight (random board ~8.2);
   late (turn 12+) 21% of boards hold 10+. Legal moves 100 at <=5 diamonds, 73 at 9-11, 54 at 12+; a 4+ match is on offer
-  80% / 59% / 30% of the time. Fix not chosen yet (soft cap on diamond refills is the obvious lever).
+  80% / 59% / 30% of the time. Fixed (Jamil): DIAMOND_CAP 9 (refills bring no Diamond at 9+, refillGem/diaN) and a five
+  in a line shatters the Diamonds beside it, no burn (step `shat`). Sim after: avg 6-7 diamonds, max 9-10, no errors.
 
 ## Timing pass (1 Dec 2026, evening; audit page: claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX)
 - Results wait for causes: foe HP/armour/summon bars hold while strikes are queued (renderFoe `held`), drop at erupt; my HP holds
