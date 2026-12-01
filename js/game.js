@@ -1832,10 +1832,10 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 icons=[0,1,2,3,4,5].map(t=>{try{return gemCanvas(t,64).toDataURL()}catch(e){return ''}});  // (an imported gem sheet opened from file:// taints the canvas)
 $('pwIcon').src=icons[RED];
 $('wardTag').style.setProperty('--ico','url('+wardIco()+')');if(SPS&&!SPS.naturalWidth)SPS.addEventListener('load',()=>$('wardTag').style.setProperty('--ico','url('+wardIco()+')'));$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
-if(ART2){  // V2 has no top bar: HP lives on the board's side bars. Keepsake buttons, Pierce/Poison tags, gold and the pouch sit in a
-  // slim row under the board, above the satchel (Jamil: the stage's bottom stays clear so Jack can sit on the frame); the ward is the HP bar's frame
-  const H=document.createElement('div'),L=document.createElement('div'),R=document.createElement('div');H.className='hudbar';L.className='hudL';R.className='hudR';
-  L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));H.append(L,R);$('main').insertBefore(H,$('gauges'))}
+if(ART2){  // V2 has no top bar: HP lives on the board's side bars; keepsake buttons and Pierce/Poison sit in the stage's bottom-left,
+  // gold + pouch bottom-right (Jamil: a row under the board stole the stage's height); the ward is the HP bar's frame, not a badge
+  const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
+  L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
 $('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===4&&state==='select'&&selMode===t){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}

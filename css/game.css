@@ -639,12 +639,8 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 @keyframes bdmg2{0%,55%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #e8d08a,0 0 0 5px #6e1a22}35%,100%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}}
 @keyframes bheal2{0%,60%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #e8d08a,0 0 0 5px #2e6a44}35%,100%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}}
 
-/* HUD row under the board (Jamil, Dec 2026): keepsake buttons + tags left, gold + pouch right, above the satchel; the ward is
-   the HP bar's frame (a bright steel-blue double rim), not a badge */
-.art2 main{grid-template-rows:minmax(0,1fr) auto auto auto}
-.art2 main>.hudbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:32px;margin:2px 0 4px}
-.art2 .hudbar>.hudL,.art2 .hudbar>.hudR{display:flex;align-items:center;gap:6px}
-.art2 .hudbar #wardTag{display:none}
+/* the ward is the HP bar's frame (a bright steel-blue double rim), not a badge (Jamil, Dec 2026) */
+.art2 .hudL #wardTag{display:none}
 .art2 .vbar.warded{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #8fc8ff,0 0 0 5px #3e6ed0,0 0 0 6px #0a080c}
 /* Summon portrait (Jamil, Dec 2026): Jack and Andressa share one ornate frame, same size and place, hanging on two short chains
    under the summon bar, never over the foe's head (Varro's and Isolde's heads start 130+ px in). Content box = an 86x67 portrait

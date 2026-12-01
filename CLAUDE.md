@@ -116,6 +116,9 @@ store assets, privacy policy, closed test).
   make_suite needs `apt-get install fluidsynth fluid-soundfont-gm` + `pip install mido scipy`.
 - **Isolde face**: Gemini sheet imported with tools/art/import_face_painted.py (import_face.py mis-masks painted skin).
 - Options panel fits the stage and scrolls (Battle log row was cut off).
+- Summons Jack + Andressa: one fixed portrait frame (#lackey.cameo, cameoArt in art.js) hanging under the summon bar, 23.89% of
+  stage width, never over the foe's head; 86x67 portrait at half the foes' pixel size; Andressa shoots no arrow (gem takes a strike).
+  HUD: Undying icon gone, ward = HP bar frame; keepsakes/tags stay stage bottom-left, gold+pouch bottom-right (Jamil: no extra row).
 - **Sound-win rewards** (Jamil): one item per win, chosen in the scene (one reply = the foe's keepsake, the other = a potion;
   gold and next-fight boons unchanged). No auto keepsake (MILESTONE/KEEP_LINE gone). Chapel Candle and Vitriol now Pedlar wares (350).
   Before a split (Harrow, August, Isolde) each reply names one road only.
