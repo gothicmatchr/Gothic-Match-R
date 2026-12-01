@@ -16,7 +16,12 @@ ramps = {k: v for k, v in block('const RAMPS={').items() if k not in ('sapphire'
 ramps.update(block('const SCENE_RAMPS={'))
 cols = [(k, i, c) for k in ramps for i, c in enumerate(ramps[k])]
 P = np.array([[int(c[j:j + 2], 16) for j in (1, 3, 5)] for _, _, c in cols], float)
-rm = np.asarray(Image.open(f'art/raw/{name}_gpt.png').convert('RGB').resize((256, 300), Image.BOX), float)
+im = Image.open(f'art/raw/{name}_gpt.png').convert('RGB')
+w, h = im.size; t = 256 / 300  # GPT may return another shape: crop evenly to 256:300 first, never stretch
+if abs(w / h - t) > .01:
+    if w / h > t: nw = round(h * t); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else: nh = round(w / t); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+rm = np.asarray(im.resize((256, 300), Image.BOX), float)
 idx = ((rm[:, :, None, :] - P[None, None]) ** 2).sum(-1).argmin(-1)
 if '--calm' in sys.argv:
     H, W = idx.shape
