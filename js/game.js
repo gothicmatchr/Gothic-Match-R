@@ -1686,7 +1686,7 @@ function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)
 let railC=null;const RAIL_UP=14;let RAIL_SPILL=40;
 function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
-  RAIL_SPILL=Math.round(cell*.55);/* Jamil: the glow reached too far into the gems; halved */if(railC._sz!==size){railC._sz=size;railC._bw=box.clientWidth}const W=railC._bw+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
+  RAIL_SPILL=Math.round(cell*.55);/* Jamil: the glow reached too far into the gems; halved */if(railC._sz!==size||!railC._bw){railC._sz=size;railC._bw=box.clientWidth}  /* re-measure while 0: the board is hidden during the pre-fight scene */const W=railC._bw+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
   const x=railC.getContext('2d'),now=performance.now(),L=9,Wd=W-2*L,seg=Wd/4,G=RAMPS.gold,O=RAIL_UP;
   if(R&&!R.end&&!mv&&!replay&&!railOnErupt&&!strikeQ.length&&!['replay','replayWait','falling','popping'].includes(state))R.end=now;  // safety: the move is over
   let al=1;if(R&&R.end&&now>R.end){al=1-(now-R.end)/500;if(al<=0)kindRow=null}

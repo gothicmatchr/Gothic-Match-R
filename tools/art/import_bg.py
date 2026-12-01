@@ -1,11 +1,26 @@
-"""Import a GPT backdrop (art/raw/<name>_gpt.png) into img/bg/<name>.png: 256 x 300, box-averaged, palette-snapped.
-Usage: python3 tools/art/import_bg.py <name> ramps.json
+"""Import a GPT backdrop (art/raw/<name>_gpt.png) into img/bg/<name>.png: 256 x 300, box-averaged, palette-snapped,
+then calmed so the foe reads first (Jamil 1 Dec, option B): lone specks cleaned twice, every colour one step darker on its
+ramp except gold (lamps, lit windows). --raw skips the calming.
+Usage: python3 tools/art/import_bg.py <name> ramps.json [--raw]
 """
 import sys, json
 import numpy as np
+from collections import Counter
 from PIL import Image
 name, ramps = sys.argv[1], json.load(open(sys.argv[2]))
-P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in ramps[k]], float)
+cols = [(k, i, c) for k in ramps for i, c in enumerate(ramps[k])]
+P = np.array([[int(c[j:j + 2], 16) for j in (1, 3, 5)] for _, _, c in cols], float)
 rm = np.asarray(Image.open(f'art/raw/{name}_gpt.png').convert('RGB').resize((256, 300), Image.BOX), float)
 idx = ((rm[:, :, None, :] - P[None, None]) ** 2).sum(-1).argmin(-1)
+if '--raw' not in sys.argv:
+    H, W = idx.shape
+    for _ in range(2):  # a pixel unlike all four neighbours takes their most common colour
+        a = idx.copy()
+        for y in range(1, H - 1):
+            for x in range(1, W - 1):
+                n = [a[y - 1, x], a[y + 1, x], a[y, x - 1], a[y, x + 1]]
+                if a[y, x] not in n: idx[y, x] = Counter(n).most_common(1)[0][0]
+    pos = {(k, i): n for n, (k, i, _) in enumerate(cols)}
+    down = np.array([n if k == 'gold' else pos[(k, max(0, i - 1))] for n, (k, i, _) in enumerate(cols)])
+    idx = down[idx]
 Image.fromarray(P[idx].astype(np.uint8)).save(f'img/bg/{name}.png'); print(name, '256 300')
