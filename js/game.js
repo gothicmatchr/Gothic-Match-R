@@ -748,7 +748,7 @@ const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, I rise again from death.')+'</small>');return}
       const b=e.target.closest('button[data-r]');if(b)useRelic(b.dataset.r,b)})}
-  bar.innerHTML=`<button type="button" class="relicbtn undying${Prog.run.revived?' spent':''}" data-u="1" aria-label="Undying: once each journey you may cheat death"></button>`+Prog.p.equipped.filter(id=>RELICS[id].act).map(id=>{const r=RELICS[id],left=r.act.cd?(lanternCd?lanternCd:''):relicUses[id],spent=r.act.cd?lanternCd>0:!relicUses[id];
+  bar.innerHTML=Prog.p.equipped.filter(id=>RELICS[id].act).map(id=>{const r=RELICS[id],left=r.act.cd?(lanternCd?lanternCd:''):relicUses[id],spent=r.act.cd?lanternCd>0:!relicUses[id];
     return`<button type="button" class="relicbtn${spent?' spent':''}" data-r="${id}" style="--c:${r.col}" aria-label="${r.n}" data-n="${left||''}"></button>`}).join('')}
 function bestPlayerMove(){const T0=types();let best=null,bs=0;
   for(const axis of['h','v'])for(let i=0;i<N;i++){const L0=lineOf(T0,axis,i);for(let o=0;o<N;o++){if(L0[o]>=SP)continue;
@@ -1834,9 +1834,10 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 icons=[0,1,2,3,4,5].map(t=>{try{return gemCanvas(t,64).toDataURL()}catch(e){return ''}});  // (an imported gem sheet opened from file:// taints the canvas)
 $('pwIcon').src=icons[RED];
 $('wardTag').style.setProperty('--ico','url('+wardIco()+')');if(SPS&&!SPS.naturalWidth)SPS.addEventListener('load',()=>$('wardTag').style.setProperty('--ico','url('+wardIco()+')'));$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
-if(ART2){  // V2 has no top bar: HP lives on the board's side bars; Ward/Pierce sit in the stage's bottom-left, gold + merchant bottom-right
-  const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
-  L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
+if(ART2){  // V2 has no top bar: HP lives on the board's side bars. Keepsake buttons, Pierce/Poison tags, gold and the pouch sit in a
+  // slim row under the board, above the satchel (Jamil: the stage's bottom stays clear so Jack can sit on the frame); the ward is the HP bar's frame
+  const H=document.createElement('div'),L=document.createElement('div'),R=document.createElement('div');H.className='hudbar';L.className='hudL';R.className='hudR';
+  L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));H.append(L,R);$('main').insertBefore(H,$('gauges'))}
 $('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===4&&state==='select'&&selMode===t){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}
@@ -1845,7 +1846,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
       if(n<GOBLET_N){nudge(b);Sfx.clunk();buzz(15);pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>Needs '+GOBLET_N+' diamonds on the board</small>');return}}
     Stat.act('you','chalice ('+(t===STAR?'Goblet':GEMS[t].n)+')');gauge[t]=shown[t]=0;gq[t]=[];riposte();if(t===4)startSelect(t);else if(t===STAR)gobletBlast();else{Sfx.bucket();flash(b,'fire')}  // buckets no longer damage the enemy
     // bucket bonuses fly to where they land instead of being described
-    if(t===1){ward=1;Sfx.fx('ward');const w=$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}
+    if(t===1){ward=1;Sfx.fx('ward');const w=ART2?$('vbMe'):$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
