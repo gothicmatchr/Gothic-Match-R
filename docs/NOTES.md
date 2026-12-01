@@ -182,7 +182,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   lands (`pendHeal` in game.js: the heal still on its way; caught up after 1.5 s if no dust arrives).
 - Your green matches never heal the enemy.
 - **Fight order** (FOES in enemies.js, Jamil): Poor Jack, Varro, August, Sister Morwen, Captain Oren, August (again, key `August2`),
-  Warlord Dask. Story: Jack (Hastinges' alleys) sends you to Varro (salt-marsh road), who points you up the cliff road to
+  Warlord Dask. Story: Jack (Hastinges' alleys) sends you to Varro (coast road by the dunes), who points you up the cliff road to
   Morwen's chapel; his route reply "I'll go to the garrison first." puts Oren before Morwen.
 - Enemy acts every 2 of your turns (Morwen every 3: `every:3` in FOES), and always after at most 3 (`QUIET_MAX`) whatever delays are
   stacked. Making specials no longer delays him; force gem use still does (+1, capped at 2).

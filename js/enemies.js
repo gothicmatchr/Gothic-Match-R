@@ -100,8 +100,8 @@ Object.assign(ENEMY_LINES.Dask,{
   taunt:["Take thy time. I so enjoy watching a mind at work.","Thinking? Good. Think on my offer while thou art at it.","My archers grow bored, envoy. Bored archers are careless."]});
 // prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
-  "(The salt-marsh road at dusk. A painted coach lies on its side in the reeds, and a man in a plumed hat stands on it as if it were a stage.) Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road!",
-  "(Half-hidden in the reeds, a young woman with a bow watches you with tired eyes. Andressa. She does not look as if she chose this road either.)",
+  "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road!",
+  "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She does not look as if she chose this road either.)",
   "Turn out thy purse, or run. ...Running is fine. Varro is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
