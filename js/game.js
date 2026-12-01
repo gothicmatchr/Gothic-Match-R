@@ -157,7 +157,7 @@ function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — 
   const one=html.split('<small>')[0],txt=one.replace(/<[^>]+>/g,'').trim();if(BANNER_RX.test(txt))return;
   const nm=txt.match(NUM_RX),tail=nm&&/^[\s!.)]*$/.test(txt.slice(nm.index+nm[0].length));  // a number mid-sentence stays in the action
   const act=(tail?txt.replace(nm[0],''):txt).replace(/\s+[-—·:]?\s*$/,'').replace(/\s{2,}/g,' ').trim();
-  if(act&&stripOk(act))foeToast(act);if(!nm)return;
+  if(act&&stripOk(act))foeToast(act);if(!nm)return;if(side==='foe'&&TALLY)return;  // the foe feed is gone (Jamil 1 Dec): its damage already shows on my bar, the red -d float and the red tally
   const col=(one.match(/color:\s*(#[0-9a-fA-F]{3,6})/)||[])[1];
   const fd=$('feed-'+side);while(fd.children.length>=FEED_MAX)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';
   d.textContent=(/steal|snatch/i.test(txt)&&!/^[+-]/.test(nm[0])?'-':'')+nm[0].trim()+(!tail&&/gold/.test(txt)&&!/gold/.test(nm[0])?' gold':'');if(col)d.style.color=col;fd.prepend(d);
@@ -1906,7 +1906,10 @@ function draw(){
     ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
     ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
-  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?f.tsz||.44:.62))+'px Marcellus,system-ui,sans-serif';if(f.l0===undefined)f.l0=Math.max(1,f.life);const y=Math.max(cell*.4,(f.y-(f.l0-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
+  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?f.tsz||.44:.62))+'px Marcellus,system-ui,sans-serif';if(f.l0===undefined){f.l0=Math.max(1,f.life);f.dy=0;const w=ctx.measureText(f.s).width/cell+.2,h=(f.big||f.title?.62:.42)+.06;
+    for(let k=0;k<6;k++){const hit=floats.some(o=>o!==f&&o._b&&Math.abs(o._b[0]-f.x)<(o._b[2]+w)/2&&Math.abs(o._b[1]-(f.y+f.dy))<(o._b[3]+h)/2);if(!hit)break;f.dy-=h}
+    f._b=[f.x,f.y+f.dy,w,h]}  // no two lines of board text overlap (Jamil: two cleave gems' labels did)
+  if(f._b)f._b[1]=f.y+f.dy-(f.l0-f.life)*.8;const y=Math.max(cell*.4,(f.y+f.dy-(f.l0-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
 }
 
 /* ---------- input ---------- */

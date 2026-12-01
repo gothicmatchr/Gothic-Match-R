@@ -86,6 +86,8 @@ store assets, privacy policy, closed test).
 - Strip = ticker (toast: lines slide in right, out left). Lines from my move wait while the board is busy (boardBusy) and play
   in the plan phase; dropped if a new move or the foe's turn starts first; the foe's turn runs live; duplicates collapse.
 - Rail light is one merged glow over the whole lit span (gradient ends), not one per segment.
+- Board text floats never overlap (first draw steps a float up until clear, f.dy kept). Foe feed (stage right numbers) removed
+  with TALLY on: its damage shows on my bar, the red -d float and the red tally. Left feed (my gains) stays.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)
