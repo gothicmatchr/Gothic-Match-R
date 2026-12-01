@@ -44,8 +44,8 @@ const Pose=(()=>{
       K(.29,'lin',{rU:20,rF:-250,lU:68,lF:80,ty:2,sc:1.06}),                       // over the top, the elbow coming up and in
       K(.36,'in',{rU:64,rF:-350,lU:70,lF:40,lean:4,ty:9,sc:1.12},1),               // the cut, down across the body at the player
       K(.52,'out',{rU:70,rF:-348,lU:74,lF:36,lean:5,ty:11,sc:1.13})]},
-    slash:{k:[K(.22,'out',{rU:-150,rF:-210,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),    // blade cocked behind the head
-      K(.36,'in',{rU:-290,rF:-345,lean:7,ty:6,sc:1.1},1),K(.50,'out',{rU:-300,rF:-340,lean:8,ty:7,sc:1.1})]},
+    slash:{k:[K(.22,'out',{rU:-170,rF:40,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),      // arm raised high overhead, the blade cocked back past the stage edge
+      K(.36,'in',{rU:28,rF:14,lean:8,ty:8,sc:1.1},1),K(.50,'out',{rU:34,rF:18,lean:9,ty:9,sc:1.1})]},   // brought over and down at the board, the whole arm (Jamil 1 Dec)
     thrust:{k:[K(.22,'out',{rU:-30,rF:-190,lU:40,lF:60,lean:-5,ty:-4,sc:.98}),    // drawn up and back by the shoulder
       K(.32,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.46,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
     backstab:{k:[K(.24,'out',{rU:4,rF:166,lU:0,lF:0,lean:-6,ty:-3}),               // Aisling: the knife out from behind her, raised with the
@@ -68,7 +68,7 @@ const Pose=(()=>{
     lunge:{k:[K(.16,'out',{rU:-30,rF:-190,lU:30,lF:50,lean:-3,ty:-1,sc:.99}),       // Isolde, Dask: fast and far
       K(.26,'in',{rU:5,rF:-345,lU:30,lF:50,lean:9,ty:13,sc:1.22},1),K(.40,'out',{rU:6,rF:-344,lU:30,lF:50,lean:9,ty:13,sc:1.22})]},
     salute:{k:[K(.30,'io',{rU:-20,rF:-185,lU:10,lF:20,lean:-2,ty:-4}),              // Dask: the blade raised upright, a beat
-      K(.42,'in',{rU:20,rF:-320,lean:6,ty:8,sc:1.12},1),K(.56,'out',{rU:24,rF:-316,lean:6,ty:8,sc:1.12})]},
+      K(.42,'in',{rU:15,rF:8,lean:7,ty:10,sc:1.12},1),K(.56,'out',{rU:20,rF:10,lean:7,ty:10,sc:1.12})]},   // then dropped straight down at the board, arm and shoulder together
     arc:{k:[K(.32,'io',{rU:-40,rF:-200,lU:30,lF:50,lean:-4,ty:-1}),                  // a slow graceful arc
       K(.46,'in',{rU:50,rF:-320,lean:5,ty:6,sc:1.08},1),K(.66,'out',{rU:60,rF:-315,lean:4,ty:5,sc:1.08})]},
     stab:{k:[K(.10,'out',{rU:-8,rF:-196,lean:-2,ty:-3}),                              // Aisling: fist up, point down, then short frantic stabs
