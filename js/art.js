@@ -161,12 +161,12 @@ function layers(e){
     if(e.looseMail){const M=A,MD=mix(A,'#000000',.45),ML=mix(A,'#ffffff',.35),Ft='rgba(0,0,0,.28)';  // Varro (Jamil, Dec 2026): light, loose mail draped over his coat; no plates, no trim
       let R='',RL='';for(let y=14,r=0;y<172;y+=4.6,r++)for(let x=22+(r&1)*3;x<180;x+=6){R+=`M${x} ${y}q3 3.6 6 0`;RL+=`M${x+1} ${y-.6}q2 -1.6 4 0`}
       const mail=(d,folds)=>[{d,f:M},{d:R,s:MD,w:1,clip:d},{d:RL,s:ML,w:.6,clip:d},...folds.map(f=>({d:f,s:Ft,w:2.2,clip:d})),{d,s:MD,w:1}];
-      const sh=x=>`M${x(46)} 104Q${x(54)} 95 ${x(70)} 97L${x(75)} 102L${x(73)} 121Q${x(68)} 125 ${x(63)} 121Q${x(58)} 126 ${x(53)} 121Q${x(48)} 124 ${x(45)} 118Q${x(43)} 110 ${x(46)} 104Z`;
-      arm[0]=[...mail(sh(v=>v),['M56 100Q58 112 56 124','M66 99Q66 110 68 122']),...mail(sh(v=>200-v),['M144 100Q142 112 144 124','M134 99Q134 110 132 122']),{d:sh(v=>200-v),f:Ad}];
+      const sh0=x=>`M${x(46)} 104Q${x(54)} 95 ${x(70)} 97L${x(75)} 102L${x(73)} 121Q${x(68)} 125 ${x(63)} 121Q${x(58)} 126 ${x(53)} 121Q${x(48)} 124 ${x(45)} 118Q${x(43)} 110 ${x(46)} 104Z`;
+      arm[0]=[];  // no shoulder piece (Jamil): only the hat and the mail shirt
       const body='M64 100Q82 94 91 97L100 113L109 97Q118 94 136 100L138 143Q119 147 100 145Q81 147 62 143Z';
       arm[3]=[...mail(body,['M76 104Q80 124 75 143','M90 112Q92 128 88 145','M112 112Q108 128 112 145','M124 104Q120 124 125 143']),{d:'M100 113L109 97Q118 94 136 100L138 143Q119 147 100 145Z',f:Ad}];
       const hem='M63 139Q100 145 137 139L139 159Q131 164 123 160Q112 166 100 162Q88 166 77 160Q69 164 61 159Z';
-      arm[2]=[...mail(hem,['M74 142Q76 152 74 162','M100 145V163','M126 142Q124 152 126 162']),{d:'M100 144Q119 145 137 139L139 159Q131 164 123 160Q112 166 100 162Z',f:Ad}]}
+      arm[3]=[...mail(hem,['M74 142Q76 152 74 162','M100 145V163','M126 142Q124 152 126 162']),{d:'M100 144Q119 145 137 139L139 159Q131 164 123 160Q112 166 100 162Z',f:Ad},...arm[3]];arm[2]=[]}  // the hem is part of the shirt
     if(e.woodCap&&arm[1]){const F0=e.woodCap,FD=mix(F0,'#000000',.4),FL=mix(F0,'#e0d0a0',.3),Q=mix(Tr,'#f0e0c0',.5),V='#d8ccb4',VD='#8a7a66';  // Isolde (Jamil): a simple woodsman's cap with a feather
       arm[1]=[{d:'M131 12Q126 26 114 38L116 39Q128 28 133 13Z',f:V},{d:'M131 12Q136 24 120 38L117 38Q130 26 131 12Z',f:VD},{d:'M132 12Q124 26 115 39',s:Q,w:.8},  // the feather, tucked in the band
         {d:'M83 42Q82 22 101 21Q118 22 118 40Z',f:F0},{d:'M104 22Q118 24 118 40L104 40Z',f:FD},{d:'M87 34Q89 26 98 24',s:FL,w:1.4},
