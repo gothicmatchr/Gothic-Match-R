@@ -80,7 +80,8 @@ const Prog=(()=>{
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
   function log(entry){run.journal.push(entry);save()}
   function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events (Jack's breastplate)
-  return{on,record,revive,at,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
+  function five(){p.fives=(p.fives||0)+1;save();return p.fives}  // lifetime fives in a line (ten gild the board's edge)
+  return{on,record,five,revive,at,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
 // the route: fixed stops and forks. Fork 2 offers Oren or whichever of Varro/Morwen you passed by ('*').
 // ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.

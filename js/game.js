@@ -372,6 +372,26 @@ function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy
 // buffed slingshot: one teal pip per merged L/T (up to SLING_BUFF_MAX) along its bottom edge, like the cleave chain pips
 function slingPips(g){const u=Math.max(1,Math.round(cell/30)),n=g.lv,X=Math.round((g.x+(g.jx||0)+.5)*cell),Y=Math.round((g.y+(g.jy||0)+1)*cell)-u*5,w=u*3,gap=u*2,x0=X-Math.round((n*w+(n-1)*gap)/2);
   for(let i=0;i<n;i++){const x=x0+i*(w+gap);ctx.fillStyle='#0e2a2a';ctx.fillRect(x-u,Y-u,w+2*u,w+2*u);ctx.fillStyle='#3fd6c0';ctx.fillRect(x,Y,w,w);ctx.fillStyle='#bffff4';ctx.fillRect(x,Y,u,u)}}
+/* Five in a line (Jamil): no extra power, so the balance holds. A beat of stillness, a bell, a gold banner, one of Raphon's
+   thoughts, and the cleave it forges is gilded (gold corners; plays exactly like any cleave). Counted per fight (win screen,
+   battle report) and for life (Prog.p.fives); ten lifetime fives gild the board's edge for good. L and T matches get a thought. */
+// Raphon enjoys the fight (Jamil): an age away from it, and the bigger blows bring a quiet, cold relish. Still plain, full stops.
+const THOUGHTS={five:['Five. I had missed this.','Five. Yes.','Five in a line. That was a pleasure.','Clean. Again.','Five. Sweet work.'],
+  four:['Good.','That felt right.','Yes. A cleave.','Better.'],
+  LT:['Two lines meet. A stone for my sling.','A corner. I like that.','Crossed. Satisfying.'],LTbuff:['Another corner. A heavier stone.','The stone grows. Good.']};
+let thoughtAt=0;
+function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k];toast(L[Math.floor(Math.random()*L.length)])}
+let fightFives=0;const GILD_BOARD=10;
+function fiveMoment(k){fightFives++;Stat.note('five in a line');Prog.five();
+  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);thoughtAt=0;think('five');
+  pop('<span style="color:#e8d08a">Five.</span>');if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
+function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
+  for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
+    ctx.fillStyle='#3a2a10';ctx.fillRect(cx-(dx<0?(n-1)*u:0)-u*dx*0,cy-(dy<0?u:0)+dy*u,n*u,u);ctx.fillRect(cx-(dx<0?u:0)+dx*u,cy-(dy<0?(n-1)*u:0),u,n*u);  // dark backing
+    ctx.fillStyle=G;ctx.fillRect(cx-(dx<0?(n-1)*u:0),cy,n*u,u);ctx.fillRect(cx,cy-(dy<0?(n-1)*u:0),u,n*u)}}
+function gildBoard(){if((Prog.p.fives||0)<GILD_BOARD)return;const u=Math.max(1,Math.round(cell/30));
+  ctx.fillStyle='#a07a32';ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size);
+  ctx.fillStyle='#e8d08a';for(const[x,y]of[[0,0],[size-4*u,0],[0,size-u],[size-4*u,size-u]])ctx.fillRect(x,y,4*u,u);for(const[x,y]of[[0,0],[size-u,0],[0,size-4*u],[size-u,size-4*u]])ctx.fillRect(x,y,u,4*u)}
 function crossMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0)+.5)*cell),p=Math.sin(performance.now()/260)*.5+.5;
   ctx.fillStyle='#3a2410';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0)-u,Y-(i+1)*u-u,u*3,(i+1)*2*u+2*u);
   ctx.fillStyle=p>.5?'#ffd166':'#f5a623';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0),Y-(i+1)*u,u,(i+1)*2*u)}
@@ -888,7 +908,7 @@ function win(){
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
-  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
+  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
 let riseN=0;  // August breaks the fourth wall each time you rise (his `risen` lines, in order)
@@ -1048,7 +1068,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
+  ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -1112,14 +1132,14 @@ function step(){
     pop('<span style="color:#ffd166">Chain x'+combo+'</span>');buzz(20)}
   if(combo>=2)showMult(combo,phase==='enemy');
   hit.forEach(k=>{const r=Math.floor(k/N),c=k%N,t=grid[r][c].t;if(t===SP)return;(byCol[t]=byCol[t]||{n:0,x:0,y:0}).n++;byCol[t].x+=c;byCol[t].y+=r});
-  const mk=new Map();if(phase!=='enemy')for(const a of big){if(a.some(k=>made.has(k)))continue;let k=a.find(k=>grid[Math.floor(k/N)][k%N]===lastMoved);if(k===undefined)k=a[0];
-    if(a.shape==='LT'&&(slingOnBoard()||[...mk.values()].includes(SL))){slingBuff(k);continue}  // only one slingshot at a time (Jamil): buff it instead
-    made.add(k);mk.set(k,a.shape==='LT'?SL:SP)}
+  const mk=new Map(),gild=new Set();if(phase!=='enemy')for(const a of big){if(a.some(k=>made.has(k)))continue;let k=a.find(k=>grid[Math.floor(k/N)][k%N]===lastMoved);if(k===undefined)k=a[0];
+    if(a.shape==='LT'&&(slingOnBoard()||[...mk.values()].includes(SL))){slingBuff(k);think('LTbuff');continue}  // only one slingshot at a time (Jamil): buff it instead
+    made.add(k);mk.set(k,a.shape==='LT'?SL:SP);if(a.shape==='LT')think('LT');else if(a.length>=5){gild.add(k);fiveMoment(k)}else if(Math.random()<.4)think('four')}
   for(const a of big){if(a.shape!=='LT')continue;const k=a.find(q=>made.has(q));let cx,cy;if(k!==undefined){cx=k%N+.5;cy=Math.floor(k/N)+.5}else{cx=a.reduce((v,q)=>v+q%N,0)/a.length+.5;cy=a.reduce((v,q)=>v+Math.floor(q/N),0)/a.length+.5}
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
-  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(!TAUGHT.cleave&&teach&&teach.step>=2)toast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2)toast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
@@ -1723,7 +1743,7 @@ function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shi
     if(g&&g.t!==RED&&g.t<TYPES&&!g.pop&&g.dying===undefined&&!shines.some(s=>s.g===g))shines.push({g,t:0})}}
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
-  if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}
+  if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}gildBoard();
   if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,.3)':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
   if(hl){ctx.fillStyle='rgba(255,77,94,'+Math.min(.35,hl.life*.5)+')';hl.axis==='h'?ctx.fillRect(0,hl.i*cell,size,cell):ctx.fillRect(hl.i*cell,0,cell,size)}
   if(charge&&state==='charging'&&!charge.crush){const rad=burstSize(charge.f);ctx.fillStyle='rgba(255,209,102,.2)';
@@ -1754,7 +1774,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.gild&&g.t===SP&&s===1)gildMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB(),outer=charge.T*R1,inner=Math.max(0,(charge.T-PB())*R1),mid=(outer+inner)/2;

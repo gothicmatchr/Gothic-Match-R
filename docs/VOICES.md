@@ -51,3 +51,5 @@ scene) is fine as it is: never edit it.
 Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and
 plain, full stops over exclamation marks ("Twice.", "Blocked.", "Staggered."). Never genders August. How-to hints
 (shake the phone, tap three times) stay clear instructions.
+Raphon enjoys combat (Jamil, 1 Dec 2026): big matches (fives, fours, L/T) get a quiet, cold relish ("Five. I had missed this.",
+"A corner. I like that."), never gushing. Lines live in THOUGHTS (game.js).
