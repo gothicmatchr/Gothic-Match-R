@@ -75,6 +75,10 @@ const Pose=(()=>{
       K(.17,'in',{rU:20,rF:-285,lean:5,ty:7,sc:1.1},1),K(.26,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),   // driven down in front of her chest
       K(.33,'in',{rU:22,rF:-290,lean:6,ty:8,sc:1.12}),K(.42,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),
       K(.49,'in',{rU:24,rF:-295,lean:7,ty:9,sc:1.14}),K(.62,'out',{rU:22,rF:-290,lean:6,ty:8,sc:1.12})]},
+    rend:{k:[K(.30,'out',{rU:190,rF:0,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),       // Zabulon (Jamil 1 Dec): the arm raised straight up, sickle high
+      K(.40,'in',{rU:120,rF:20,lU:60,lF:80,lean:3,ty:3,sc:1.07},1),                // hacked in, halfway down: the first hit
+      K(.95,'in',{rU:62,rF:12,lU:60,lF:60,lean:10,ty:12,sc:1.16},1),              // held a beat, hooked in... then ripped down the rest: the second hit, a tear trail
+      K(1.12,'out',{rU:70,rF:16,lU:60,lF:60,lean:11,ty:13,sc:1.16})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -97,7 +101,7 @@ const Pose=(()=>{
     Aisling:{rest:{rU:-4,rF:-186,wr:0},threat:{lU:0,lF:0,wr:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
     Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack','slash']},
     Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
-    Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
+    Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
@@ -119,7 +123,7 @@ const Pose=(()=>{
   function snapTick(dt,threat){const s=strike;s.t+=dt;const T=s.t,K=STRIKE;let i=-1;
     for(let j=0;j<K.length;j++)if(T>=(j===0?.06:K[j].t))i=j;
     if(i!==snapI){if(i>0&&K[i].hit)smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,t0:performance.now()};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
-    for(const k of K)if(k.hit&&!s.fired&&T>=k.t){s.fired=true;try{s.cb&&s.cb()}catch(e){}}
+    {const H=K.filter(k=>k.hit);s.hn=s.hn||0;while(s.hn<H.length&&T>=H[s.hn].t){const j=s.hn++;s.fired=true;try{s.cb&&s.cb(H.length>1?1/H.length:1,s.hn===H.length,j)}catch(e){}}}  // a strike may land more than once (Zabulon's rend): the callback gets its share of the blow, whether it is the last hit, and which hit
     if(T>=K[K.length-1].t+HOLD_END){strike=null;snapI=-1;cur={...live(threat)};if(queue.length)startStrike(queue.shift())}
     else if(i>=0)for(const q of keys)cur[q]=K[i].p[q];
     settled=false;apply()}

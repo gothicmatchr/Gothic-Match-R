@@ -227,7 +227,8 @@ let slashes=[];
 let swingT;
 // Zabulon's blows bring dread (Jamil 1 Dec): the cathedral's light sinks while he swings at you, back once the blow has landed
 let zDreadN=0,zDreadT=null;function zDread(on){const st=$('stage');zDreadN=Math.max(0,zDreadN+(on?1:-1));st.classList.toggle('dread',zDreadN>0);clearTimeout(zDreadT);if(zDreadN>0)zDreadT=setTimeout(()=>{zDreadN=0;st.classList.remove('dread')},4000)}
-function enemyStrikeFx(d){const z=foe&&foe.key==='Zabulon';if(z)zDread(true);Pose.strike(()=>{slashLand(d);if(z)setTimeout(()=>zDread(false),650)})}
+function enemyStrikeFx(d){const z=foe&&foe.key==='Zabulon';if(z)zDread(true);let got=0;
+  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j);if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
 // the blow lands: impact sound, a red damage number by your HP bar, a heavier slam and a short hit-stop for big hits
 let hitStop=0,triumphSaid=false,flares=[];const FLARE=.42;
 // the enemy taunts now and then if you sit idle on your turn
@@ -235,13 +236,17 @@ let lastAct=performance.now(),tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];
 addEventListener('pointerdown',()=>{lastAct=performance.now()},true);
 function idleTaunt(now){if(state!=='idle'||locked||phase==='enemy'){lastAct=now;return}
   if(now-lastAct>tauntAt*1000){lastAct=now;tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];if(Math.random()<.7)say('taunt',true)}}
-function slashLand(d){{const i=heldQ.findIndex(h=>h.d===d);if(i>=0){heldQ.splice(i,1);renderMe()}}const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
+function slashLand(d0,part,hitI){const d=part===undefined?d0:part;{const i=heldQ.findIndex(h=>h.d0===d0);if(i>=0){const h=heldQ[i];if(h.d<=d)heldQ.splice(i,1);else h.d-=d;renderMe()}}const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
   if(d>0)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#ff5a6a',big});
   if(big){hitStop=.09;shake('board',true);bump(N/2,N/2,1.2,5);buzz([90,40,180]);if(!triumphSaid){triumphSaid=true;say('triumph',true)}}else shake();
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
   const br=cv.getBoundingClientRect();const n=big?5:3;
-  const st=Pose.style||'chop',ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // the tears follow the blow: diagonal chop, flat slash, short steep thrust
+  const st=Pose.style||'chop',ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;
+  if(st==='rend'){  // Zabulon's rend: the hack bites in short and steep; the rip drags a long tear trail down the board
+    const rip=hitI>0,cx=br.left+br.width*(.4+.2*Math.random());
+    for(let i=0;i<(rip?3:2);i++)slashes.push({x:cx+(i-1)*br.width*.06,y:br.top+br.height*(rip?.5:.22),a:-1.5+Math.random()*.08,len:br.height*(rip?.85:.3),t:-i*.05,w:rip?11:7});
+    return}  // the tears follow the blow: diagonal chop, flat slash, short steep thrust
   for(let i=0;i<n;i++)slashes.push({x:br.left+br.width*(.2+.6*Math.random()),y:br.top+br.height*(.15+.5*Math.random()),a:ang+Math.random()*.4-(st==='chop'?0:.2),len:br.width*(big?.7:.45)*ln,t:-i*.06,w:big?9:6});
 }
 // the eldritch edge (Isolde, August2): its tear is violet with green-lit edges; a ward breaks it into a harmless violet fizzle
@@ -254,7 +259,7 @@ const OWN_IMPACT=/^(Arrow barrage|Jack stabs|Eldritch knife|Flaming stone|Black 
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
-  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);const own=OWN_IMPACT.test(label);if(!backlash&&!own){const h={d};heldQ.push(h);setTimeout(()=>{const i=heldQ.indexOf(h);if(i>=0){heldQ.splice(i,1);renderMe()}},5000)}renderMe();
+  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);const own=OWN_IMPACT.test(label);if(!backlash&&!own){const h={d,d0:d};heldQ.push(h);setTimeout(()=>{const i=heldQ.indexOf(h);if(i>=0){heldQ.splice(i,1);renderMe()}},5000)}renderMe();
   if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)
   if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else if(own)slashLand(d);else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
