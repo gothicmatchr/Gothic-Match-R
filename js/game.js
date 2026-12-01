@@ -207,17 +207,17 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   let p=piece();
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak. ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
-    const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');buzz(25);renderFoe();return true}
+    const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince();buzz(25);renderFoe();return true}
   if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*(foe.take||1));foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
     pop((src||G.atk)+' '+dmg+'<small>No armour left. My blow lands, softened.</small>');
-    const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
+    const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40);
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
     buzz(25);renderFoe();return true}
   const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1;
   let dmg=Math.round(G.dmg*m*fireBoost);const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);armHit(p,dmg,broke);
   pop(G.atk+' '+dmg+(t===3?' (3 hits)':'')+'<small>'+(m>1?'Weak. ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken.':'')+'</small>');
   if(broke.length){say('armour',true);Sfx.fx('armour_drop')}else if(Math.random()<.4)say('hurt');
-  const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
+  const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40||broke.length>0);
   const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire');
   buzz(broke.length?70:25);if(broke.length)shake();
   if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
@@ -1401,7 +1401,9 @@ function pixels(x,y,cols,n,sp){
 function breathPuff(){if(lowFx)return;const f=document.querySelector('#foe .fig');if(!f)return;const r=f.getBoundingClientRect(),s=r.width/180;
   const mx=r.left+r.width*.5,my=r.top+r.height*((78+(foe.headDy||0)+7)/170);
   for(let i=0;i<5;i++){if(fxp.length>=PCAP())break;fxp.push({x:mx+(Math.random()-.5)*s*3,y:my,vx:-s*(4+Math.random()*8),vy:-s*(6+Math.random()*6),life:.55+Math.random()*.35,s:Math.round(s*(1+Math.random())),col:'rgba(232,226,240,.55)',puff:1})}}
-function flinch(){if(Math.random()<.6)say('flinch');Crow.fluster();const f=$('foe');if(f.classList.contains('down'))return;f.classList.remove('flinch');void f.offsetWidth;f.classList.add('flinch');clearTimeout(flT);flT=setTimeout(()=>f.classList.remove('flinch'),1300)}
+function flinch(big){if(Math.random()<.6)say('flinch');Crow.fluster();wince(big)}
+// every blow that lands on the foe: the wince face and a shove; a big blow (big) makes them reel back further and longer (Jamil 1 Dec)
+function wince(big){const f=$('foe');if(f.classList.contains('down'))return;f.classList.remove('flinch','reel');void f.offsetWidth;f.classList.add('flinch');if(big)f.classList.add('reel');clearTimeout(flT);flT=setTimeout(()=>f.classList.remove('flinch','reel'),big?1500:1100)}
 /* ---------- slingshot ---------- */
 const fx=document.getElementById('fx'),fctx=fx.getContext('2d');let proj=null,fxp=[],rings=[],fxDrawn=true;
 function sizeFx(){const d=Math.min(window.devicePixelRatio||1,FX_DPR());fxDrawn=true;fx.width=innerWidth*d;fx.height=innerHeight*d;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';fctx.setTransform(d,0,0,d,0,0)}
@@ -1617,7 +1619,7 @@ const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strik
     if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;if(strikeQ.length<24)strikeQ.push(s)}}
   if(!now){quietT=0;if(strikeQ.length===n)holdT=0}}
 // the held blows go off: all at once in a rapid burst, then he reels; armour they broke smashes off after the last one
-function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;
+function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;wince(qDmg>=Math.max(40,foe.hp*.06)||q.length>=6);
   if(qDmg>0){const r=$('foe').getBoundingClientRect();if(!TALLY)dmgNums.push({x:r.left+r.width*(.42+Math.random()*.16),y:r.top+r.height*.28,t:0,s:'-'+Math.round(qDmg),big:qDmg>=40});logIt('me','Blows land: '+Math.round(qDmg)+' damage')}qDmg=0;
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
   L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6));
@@ -1631,7 +1633,7 @@ function strikeTick(dt){
     if(s.arm)Sfx.play('anvil',1.6+Math.random()*.15,.14,30);else Sfx.play('hit',1.45+Math.random()*.15,.16,30)}}
   strikes=strikes.filter(s=>s.t<.28)}
 // a mark where a held blow will land: a small pixel glint that pops in and throbs while he stands still
-function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWisp(s);return}const u=Math.max(1,Math.round(cell/30)),X=Math.round(s.x/u)*u,Y=Math.round(s.y/u)*u,k=Math.min(1,s.mark/.08),L=Math.round(1+3*k)*u,pul=.7+.3*Math.sin(s.mark*18);
+function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWisp(s);return}const u=Math.max(1,Math.round(cell/30)),X=Math.round(s.x/u)*u,Y=Math.round(s.y/u)*u,k=Math.min(1,s.mark/.08),L=Math.round(1+3*k)*u,pul=.88+.12*Math.sin(s.mark*5);
   fctx.globalAlpha=pul;fctx.fillStyle='#0a080c';fctx.fillRect(X-L-u,Y-u,2*L+3*u,3*u);fctx.fillRect(X-u,Y-L-u,3*u,2*L+3*u);  // dark outline so it reads on bright armour
   fctx.fillStyle=s.arm?'#e8d08a':'#f4ecdc';fctx.fillRect(X-L,Y,2*L+u,u);fctx.fillRect(X,Y-L,u,2*L+u);
   fctx.fillStyle='#fff6e0';fctx.fillRect(X-u,Y-u,3*u,3*u);fctx.fillStyle='#ffffff';fctx.fillRect(X,Y,u,u);fctx.globalAlpha=1}
