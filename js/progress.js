@@ -7,20 +7,20 @@
 //  - actives have limited uses (once per fight, or a cooldown in your turns), passives are modest;
 //  - relics persist, so every completed run (Dask beaten) makes enemies RUN_SCALE tougher (HP), up to RUN_SCALE_MAX.
 const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
-// Keepsakes (Jamil: no supernatural relics): real period items a soundly beaten foe hands over (MILESTONE in story.js),
-// or won with one reply. Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
+// Keepsakes (Jamil: no supernatural relics): real period items a soundly beaten foe hands over when you pick that reply
+// (the other reply gives a potion: one item per win), or sold by the Pale Pedlar (price). Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
 const RELICS={
   skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:"Beat Smilin' Harrow soundly.",col:'#7a5a3a',from:"Smilin' Harrow"},
-  pistols:{n:'Brace of Flintlock Pistols',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly.',col:'#9aa2ae',from:'Varro'},
-  lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Sister Morwen soundly.',col:'#e8d08a',act:{cd:3},from:'Sister Morwen'},
-  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Something Morwen might give, if asked kindly.',col:'#5e3a8a'},
-  steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
-  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'Someone below the fort needs you.',col:'#4f8a7a'},
-  shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat Warlord Dask soundly.',col:'#c24a44',act:{uses:1},from:'Warlord Dask'},
-  flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly.',col:'#b0a2c8',from:'Jack Lorcan'},
-  coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly.',col:'#6e7684',from:'Isolde'},
-  salts:{n:'Smelling Salts',d:'Once a fight: restore 25 HP and clear poison.',how:'Beat Aisling soundly.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
-  gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly.',col:'#c9a24a',from:'Miguel'},
+  pistols:{n:'Brace of Flintlock Pistols',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly, and choose it.',col:'#9aa2ae',from:'Varro'},
+  lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Sister Morwen soundly, and choose it.',col:'#e8d08a',act:{cd:3},from:'Sister Morwen'},
+  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Sold by the Pale Pedlar, at a price.',col:'#5e3a8a',price:350},
+  steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly, and choose it.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
+  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'Sold by the Pale Pedlar, at a price.',col:'#4f8a7a',price:350},
+  shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat Warlord Dask soundly, and choose it.',col:'#c24a44',act:{uses:1},from:'Warlord Dask'},
+  flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly, and choose it.',col:'#b0a2c8',from:'Jack Lorcan'},
+  coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly, and choose it.',col:'#6e7684',from:'Isolde'},
+  salts:{n:'Smelling Salts',d:'Once a fight: restore 25 HP and clear poison.',how:'Beat Aisling soundly, and choose it.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
+  gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly, and choose it.',col:'#c9a24a',from:'Miguel'},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400}};
 const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)

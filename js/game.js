@@ -867,8 +867,8 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
   setTimeout(()=>{if(state==='finale')b.classList.add('on')},900)}
 function win(){
   if(!finaleShown){finaleShown=true;return finale()}
-  if(!winTalked){winTalked=true;const extra=[],m=MILESTONE[foe.key],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits and the relic
-    Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});if(sound&&m&&!Prog.p.owned.includes(m)){if(KEEP_LINE[foe.key])extra.push({s:'npc',t:KEEP_LINE[foe.key]});extra.push({fx:{relic:m}})}
+  if(!winTalked){winTalked=true;const extra=[],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
+    Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});
     if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
@@ -935,8 +935,8 @@ function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle
   overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(Prog.p.trader?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
 // the Pale Pedlar (unlocked in the story): rarer wares, after a victory only
-function pedlar(){let rows='';if(!Prog.p.owned.includes('salt')){const R=RELICS.salt,can=money>=R.price;
-    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="salt" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
+function pedlar(){let rows='';for(const rk in RELICS){const R=RELICS[rk];if(!R.price||Prog.p.owned.includes(rk))continue;const can=money>=R.price;  // keepsakes with a price: the salt, Morwen's candle, Oren's vitriol
+    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="${rk}" ${can?'':'disabled'}>${R.price}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=it.p,can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}

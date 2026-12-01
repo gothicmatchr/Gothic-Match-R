@@ -116,6 +116,9 @@ store assets, privacy policy, closed test).
   make_suite needs `apt-get install fluidsynth fluid-soundfont-gm` + `pip install mido scipy`.
 - **Isolde face**: Gemini sheet imported with tools/art/import_face_painted.py (import_face.py mis-masks painted skin).
 - Options panel fits the stage and scrolls (Battle log row was cut off).
+- **Sound-win rewards** (Jamil): one item per win, chosen in the scene (one reply = the foe's keepsake, the other = a potion;
+  gold and next-fight boons unchanged). No auto keepsake (MILESTONE/KEEP_LINE gone). Chapel Candle and Vitriol now Pedlar wares (350).
+  Before a split (Harrow, August, Isolde) each reply names one road only.
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
