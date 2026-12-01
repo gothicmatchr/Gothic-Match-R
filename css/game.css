@@ -638,4 +638,8 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 .art2 .vbar.dmg{animation:bdmg2 .9s}.art2 .vbar.heal{animation:bheal2 1s}
 @keyframes bdmg2{0%,55%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #e8d08a,0 0 0 5px #6e1a22}35%,100%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}}
 @keyframes bheal2{0%,60%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #e8d08a,0 0 0 5px #2e6a44}35%,100%{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #6b4e1e,0 0 0 4px #0a080c}}
-#lackey.jack.on{left:-9%}  /* Jack (Isolde's summon) at full figure scale: further left so he doesn't crowd her */
+/* Jack (Isolde's summon, Jamil): sits on the board frame at the stage's left edge, fades in and out (no slide), and his
+   stab lunges down-left at my HP bar; translate only (pixel art is never CSS-scaled) */
+#lackey.jack{left:0;opacity:0;transition:opacity .45s}  /* the capture is mirrored: his pick on the outside, clear of her face */#lackey.jack.on{left:0;opacity:1}
+#lackey.jack.pounce canvas{animation:jstab .55s cubic-bezier(.3,.1,.3,1)}
+@keyframes jstab{30%{transform:translate(3%,-5%)}55%{transform:translate(-7%,14%)}100%{transform:none}}
