@@ -1067,6 +1067,7 @@ function hasMove(skip=-1){  // skip: a gem kind you can't pick up (Aisling's fre
 }
 function fill(){
   do{grid=[];let nd=0;for(let r=0;r<N;r++){grid.push([]);for(let c=0;c<N;c++){let t;do{t=rnd()}while((c>1&&grid[r][c-1].t===t&&grid[r][c-2].t===t)||(r>1&&grid[r-1][c].t===t&&grid[r-2][c].t===t)||(t===RED&&nd>=START_DIAMONDS));if(t===RED)nd++;grid[r].push(gem(t,c,r-N-1))}}}while(!hasMove()&&Math.random()<.999);
+  if(new URLSearchParams(location.search).has('five'))[[1,2,3,5,1,2,3],[5,3,1,2,5,3,1],[0,0,5,0,0,1,2],[4,4,2,4,4,5,3],[0,0,4,0,0,2,5],[3,1,2,5,3,1,2],[2,5,3,1,2,5,3]].forEach((row,r)=>row.forEach((t,c)=>grid[r][c]=gem(t,c,r-N-1)));  // test (?five): slide the Square in column 3 up one for a five in a line with 8 Diamonds beside it
 }
 /* ---------- prelude ----------
    Before each new fight (not on a retry) the board is hidden and the enemy speaks on parchment: who they are, then

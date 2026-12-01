@@ -265,4 +265,4 @@ store assets, privacy policy, closed test).
   then tools/art/clean_specks.py (removes the reddish magenta fringe imports leave on outlines; 518 cleared 1 Dec).
 
 ## Quick test URL params
-`fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
+`fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `five` (a ready five in a line beside 8 Diamonds: slide column 3's Square up one) · `noassist` (turns the secret assist off; the test tools pass it).
