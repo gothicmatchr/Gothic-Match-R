@@ -92,6 +92,9 @@ store assets, privacy policy, closed test).
   with TALLY on: its damage shows on my bar, the red -d float and the red tally. Left feed (my gains) stays.
 - Foe turn: its target line shows at once (enemyMove picks the move at the start; red band + pulsing outline over the gems,
   drag.t0), LIFT drops to .12 after that wind-up; the tally flies as soon as the foe is due; no "Enemy's turn" plate.
+- Refill is the board's moment (Jamil): cuts on the foe don't erupt while the board falls (boardSettled), per-match numbers
+  fade in TAL_FLOAT (.75 s) before the fall, no "A cleave gem."/"A slingshot." labels. Thoughts sit ON the board
+  (THOUGHT_AT .3 of its height): off it they read as the foe's words.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

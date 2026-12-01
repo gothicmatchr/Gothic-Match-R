@@ -60,7 +60,7 @@ const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&
 function chips(){const p=piece(),a=foe.arm[p];
   $('segs').innerHTML=armDur.map((d,i)=>'<i class="'+(i===p?'cur':'')+'"><b style="width:'+(d/(foe.arm[i][2]||1)*100)+'%"></b></i>').join('');
   $('chips').innerHTML=foe.unbreak&&p>=4&&armDur.some(d=>d>0)?'Unyielding armour':a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
-let qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
+let boardSettled=true,qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
 let debris=[],blades=[];
@@ -406,7 +406,7 @@ function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoug
 let thoughtPend=null,moveN=0,thoughtT=0;
 function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thoughtPend=null;return}
   if(state!=='idle'||phase!=='player'||locked||strikeQ.length||talFly||tal||replay||toastQ.length||$('toast').querySelector('.tk:not(.out)'))return;  // the strip's spot, only when the strip is empty
-  thoughtPend=null;logIt('sys',P.t);const el=$('thought'),b=cv.parentNode.getBoundingClientRect();el.textContent=P.t;el.style.top=(b.top-THOUGHT_LIFT)+'px';
+  thoughtPend=null;logIt('sys',P.t);const el=$('thought'),b=cv.parentNode.getBoundingClientRect();el.textContent=P.t;el.style.top=(b.top+b.height*THOUGHT_AT)+'px';  // on the board: board text is Raphon's voice (Jamil: off the stage, it read as the foe's)
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(thoughtT);thoughtT=setTimeout(()=>el.classList.remove('on'),THOUGHT_LIFE*1000)}
 function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
 let fightFives=0;const GILD_BOARD=10;
@@ -1138,8 +1138,8 @@ function talAdd(arm,flesh,x,y,foeSide){if(!TALLY||foeSide)return;  // the foe's 
   if(tal&&tal.foe!==!!foeSide)talEnd();
   if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.t=performance.now();tal.lv=Math.max(tal.lv,combo||1);
   if(x!==undefined){const two=arm>=1&&flesh>=1;  // one small number per match, where it bursts
-    if(flesh>=1)floats.push({s:String(Math.round(flesh)),x:x-(two?.3:0),y:y-.15,life:1,col:foeSide?'#e07a60':'#e8d08a',tal:1});
-    if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:1,col:'#aeb6c2',tal:1})}
+    if(flesh>=1)floats.push({s:String(Math.round(flesh)),x:x-(two?.3:0),y:y-.15,life:TAL_FLOAT,col:foeSide?'#e07a60':'#e8d08a',tal:1});
+    if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:TAL_FLOAT,col:'#aeb6c2',tal:1})}
   plate()}
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
@@ -1181,7 +1181,7 @@ function step(){
   if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
   if(dbl){const hits=Math.min(4,kinds);shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
-  made.forEach(k=>{const r=Math.floor(k/N),c=k%N;floats.push({s:mk.get(k)===SL?'A slingshot.':'A cleave gem.',x:c+.5,y:r+.1,life:1.6})});
+  // (no "A cleave gem." / "A slingshot." label: Jamil 1 Dec, we watch it form)
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
   if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length));const k0=[...hit][0],t0=grid[Math.floor(k0/N)][k0%N];L8(t0&&COLORS[t0.t]?COLORS[t0.t][0]:'#e8d08a',.5,1.02,.75,.6,.35+.1*Math.min(4,combo))}
   if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);
@@ -1622,7 +1622,7 @@ function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
   smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
-  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)erupt()}
+  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if((quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+1.2))erupt()}  // not while the board refills (Jamil: watch the fill)
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
   for(const s of strikes){s.t+=dt;if(s.t>=0&&!s.fired){s.fired=1;
     burstFx(s.x,s.y,s.arm?['#eceef2','#c4cad2','#e8d08a','#ffffff']:['#f4ecdc','#d8ccb4','#a89880'],s.arm?6:4,cell*3);fxAnim('strike',s.x,s.y);
@@ -1755,7 +1755,7 @@ function frame(now){
   else if(state==='lackey'&&wash)washTick(dt);
   else if(state==='sling'&&proj)slingTick(dt);
   else if(state==='hammer'&&hammer)hammerTick(dt);
-  else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();
+  else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();boardSettled=settled;
   fxTick(dt);
   shineTick(dt);
   const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
