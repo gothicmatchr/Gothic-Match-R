@@ -307,29 +307,28 @@ if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style
   document.documentElement.style.setProperty('--parch',!/[?&]classic/.test(location.search)?'url('+new URL('img/parchment.png?v=dev',location.href).href+')':'url('+c.toDataURL()+')')}  // ?ui=img: Jamil's imported parchment tile (64 px, art/raw/ui_parchment.jpg)
 })();
 
-/* ---------- gauge trunks (Jamil, 1 Dec 2026) ----------
-   The buckets are small domed travel trunks, no gem icons: each trunk's straps, corners, lock and studs are in its gem's
-   own jewel colour, so the colour says what it holds. A band of 6 studs across the front lights up left to right as it
-   fills; when full the lid lifts and the colour's light spills from the gap (static, no flashing). 26x18 art px, 2px blocks. */
+/* ---------- gauge icons (Jamil, 1 Dec 2026; replaced the domed trunks) ----------
+   Each bucket is an icon of its power: Shield = heater shield, Coin = spilling purse, Square = 3x3 block (Grow),
+   Goblet = a diamond splitting (it shatters diamonds). The gem-metal parts are iron until filled; the gem's colour
+   rises from the bottom as it fills; when full the outline turns the gem's colour (static, no flashing).
+   16x16 art px + outline, 2px blocks. Masks: g gem, G gem bright, h gem dark, s/S iron, l leather, k dark detail. */
 const CHEST_RAMP={1:'sapphire',3:'gold',4:'amethyst',5:'garnet'},chestCache={};
-function chestArt(t,f,full){const n=full?6:Math.max(0,Math.min(6,Math.floor(f*6+.001))),key=t+'|'+n+'|'+(full?1:0);
+const GAUGE_ICON={
+ 1:["................",".ggggggssgggggg.",".ggggggssgggggg.",".ggggggssgggggg.",".ssssssssssssss.",".ssssssssssssss.",".ggggggssgggggg.",".ggggggssgggggg.","..gggggssggggg..","..gggggssggggg..","...ggggssgggg...","....gggssggg....",".....ggssgg.....","......gssg......",".......ss.......","................"],
+ 3:["................","....l....l......",".....llll.......","....gggggg......",".....llll.......","....llllll......","..llllllllll....",".llllllllllll...",".llllllllllll...",".lllllllllllGG..",".llllllllllGGGG.","..lllllllllGGGG.","...lllllllhGGGh.","....llll...hhh..","................","................"],
+ 4:null,
+ 5:["......G..G......","...gggg..gggg...","..gGGGg..gGGGg..",".gGGGGg.GgGGGGg.",".gggggg..gggggg.",".ggggg...ggggg..","..gggg..G.gggg..","...ggg....ggg...","....gg....gg....",".....g....g.....","................","..G..........G..",".GG....GG....GG.","................","................","................"]};
+{const m=[];for(let y=0;y<16;y++){let r='';for(let x=0;x<16;x++){if(x<1||y<1||x>14||y>14){r+='.';continue}
+  const bx=Math.floor((x-1)/(14/3)),by=Math.floor((y-1)/(14/3)),lx=(x-1)-bx*(14/3),ly=(y-1)-by*(14/3);
+  r+=lx<.7||ly<.7?'.':bx===1&&by===1?'G':'g'}m.push(r)}GAUGE_ICON[4]=m}
+function chestArt(t,f,full){const S=16,lv=full?S:Math.max(0,Math.min(S,Math.floor(f*S+.001))),key=t+'|'+lv+'|'+(full?1:0);
   if(chestCache[key])return chestCache[key];
-  const W=26,H=18,U=2,c=document.createElement('canvas');c.width=W*U;c.height=H*U;const x=c.getContext('2d');
-  const J=RAMPS[CHEST_RAMP[t]]||RAMPS.gold,Wd=RAMPS.leather,Fe=RAMPS.silver,O=RAMPS.obsidian[0],p=(X,Y,col)=>{x.fillStyle=col;x.fillRect(X*U,Y*U,U,U)};
-  const top=full?0:2;  // lid rows top..top+5; body rows 8..17
-  // domed lid: planks running across, outlined, lit from the top
-  for(let Y=0;Y<6;Y++){const a=Y===0?4:Y===1?2:1,b=W-1-a;for(let X=a;X<=b;X++){const edge=X===a||X===b||Y===0;
-    p(X,top+Y,edge?O:Y===5?Wd[1]:Y===1?Wd[4]:Y===3?Wd[2]:Wd[3])}}
-  for(let X=2;X<=W-3;X++)p(X,top+4,J[2]);  // the lid's gem-metal rim
-  // body: horizontal planks with dark seams
-  for(let Y=8;Y<=17;Y++)for(let X=1;X<=W-2;X++){const edge=X===1||X===W-2||Y===17;p(X,Y,edge?O:Y===8?Wd[1]:Y===11||Y===15?Wd[1]:Y%2?Wd[3]:Wd[2])}
-  if(full){for(let X=2;X<=W-3;X++){p(X,6,J[5]);p(X,7,X%3?J[4]:J[6])}}  // light spills from under the lifted lid
-  else{p(1,7,O);p(W-2,7,O);for(let X=2;X<=W-3;X++)p(X,7,Wd[0])}
-  // gem-metal corner straps on body and lid
-  for(const B of[3,W-4]){for(let Y=8;Y<=16;Y++)p(B,Y,J[Y===8?4:3]);for(let Y=top+1;Y<=top+4;Y++)p(B,Y,J[Y===top+1?4:3])}
-  // front band with 6 studs: dark iron until filled, then the gem's colour
-  for(let X=2;X<=W-3;X++){p(X,13,J[1]);p(X,14,J[2])}
-  for(let i=0;i<6;i++){const X=4+i*3+(i>2?1:0);const lit=i<n;p(X,13,lit?J[6]:Fe[3]);p(X+1,13,lit?J[5]:Fe[2]);p(X,14,lit?J[4]:Fe[2]);p(X+1,14,lit?J[3]:Fe[1])}
-  // lock hasp hanging from the lid onto the body
-  const LX=12;for(let Y=full?5:7;Y<=10;Y++){p(LX,Y,J[4]);p(LX+1,Y,J[3])}p(LX,10,J[5]);p(LX+1,10,J[2]);p(LX,9,O);
+  const U=2,c=document.createElement('canvas');c.width=c.height=(S+2)*U;const x=c.getContext('2d');
+  const J=RAMPS[CHEST_RAMP[t]]||RAMPS.gold,Fe=RAMPS.silver,L=RAMPS.leather,M=GAUGE_ICON[t]||GAUGE_ICON[1];
+  const at=(X,Y)=>(X<0||Y<0||X>=S||Y>=S)?'.':M[Y][X],p=(X,Y,col)=>{x.fillStyle=col;x.fillRect((X+1)*U,(Y+1)*U,U,U)},lit=Y=>S-1-Y<lv;
+  for(let Y=-1;Y<=S;Y++)for(let X=-1;X<=S;X++)if(at(X,Y)==='.')for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const m=at(X+a,Y+b);if(m!=='.'&&m!=='k'){p(X,Y,full?J[2]:RAMPS.obsidian[0]);break}}
+  for(let Y=0;Y<S;Y++)for(let X=0;X<S;X++){const m=at(X,Y);if(m==='.')continue;if(m==='k'){p(X,Y,RAMPS.obsidian[2]);continue}
+    const up=at(X,Y-1)==='.'||at(X-1,Y)==='.',dn=at(X,Y+1)==='.'||at(X+1,Y)==='.';let R,b;
+    if('gGh'.includes(m)){const on=lit(Y);R=on?J:Fe;b=(m==='G'?3:m==='h'?1:2)+(on?1:0)}else if(m==='l'){R=L;b=3}else{R=Fe;b=m==='S'?5:3}
+    p(X,Y,R[Math.max(0,Math.min(R.length-1,b+(up?1:0)-(dn?1:0)))])}
   chestCache[key]=c;return c}

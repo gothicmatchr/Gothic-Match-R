@@ -65,7 +65,7 @@ store assets, privacy policy, closed test).
 - **Done this session (all live on main):** Remix = the only sound set (real Kenney foley, gem materials, liquid plop for Plus,
   drag shove, landing clacks); BGM/SFX sliders start at 100 (BGM_FULL/SFX_FULL in audio.js, storage key gothicmatchr-vol2);
   cleave lesson said on forge; fives (pause, bell, "Five.", gilded cleave, counts, 10 lifetime = gilded board edge, Prog.five);
-  Raphon relishes big matches (THOUGHTS in game.js, VOICES.md rule); gauge buckets = domed trunks (chestArt in board2.js, 6 studs);
+  Raphon relishes big matches (THOUGHTS in game.js, VOICES.md rule); gauge buckets = power icons (chestArt/GAUGE_ICON in board2.js: heater shield, spilling purse, 3x3 block, splitting diamond; gem colour rises as they fill);
   Options button = leather wrap (code-drawn --cloth, img/ui/bow.png unused); August3 face fixed (old beard baked into helm/cuirass
   sheet cleared, full beard grafted); HD-2D light for every stage (see "HD-2D light" below). Jamil: "all seems fine".
 - **Rejected/parked:** reliquary caskets and slimmer gauge layouts (mockups shown; Jamil keeps trunks in the bottom row for now).
