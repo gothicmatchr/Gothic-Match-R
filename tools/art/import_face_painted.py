@@ -79,6 +79,9 @@ for i in range(3):
   Mi=M
   if KEY in FACEBOX:Mi=M&ndimage.binary_dilation(ndimage.binary_opening(np.abs(q-B[...,:3]).sum(-1)>30),iterations=1) if (i or KEY in FIT) else M&False
   out[:,i*80:i*80+80][Mi]=np.concatenate([q,np.full(q.shape[:2]+(1,),255)],-1)[Mi].astype(np.uint8)
+if KEY=='Varro':  # Jamil 1 Dec: shrunk to 80 px, GPT's eyes lose their whites and read as shut (he idled looking hurt):
+  for i in (0,2):  # calm and threat get his painted open-eye row back (white, iris, pupil); the wince keeps them shut
+    for x in list(range(31,37))+list(range(43,49)):out[49,i*80+x]=B[49,x].astype(np.uint8)
 Image.fromarray(out,'RGBA').save('img/faces/'+KEY+'.png')
 prev=Image.new('RGBA',(250,FH),'#333')
 for i in range(3):
