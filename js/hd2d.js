@@ -19,7 +19,7 @@ const HD=(()=>{
     Harrow:{light:[45,181,'warm'],fires:[[45,181,22]],candles:[[205,88]]},
     Varro:{light:[200,125,'warm'],glows:[[200,125,50,'gold',.35]],candles:[[64,130]]},
     August:{light:[224,65,'cool'],rays:{x:224,y:65,beams:[[-.38,7,.13],[-.62,5,.09]]},glows:[[224,65,20,'moon',.4]]},
-    Morwen:{light:[205,100,'rose'],rays:{x:205,y:100,beams:[[-.25,10,.22],[-.45,7,.16]]},candles:[[42,120]]},
+    Morwen:{light:[29,99,'cool'],rays:{x:29,y:99,beams:[[.35,7,.14]]},glows:[[235,100,14,'moon',.4]],candles:[[81,113],[61,145],[21,152],[65,170],[179,99],[178,152],[198,181],[247,197]]},
     Oren:{light:[208,60,'cool'],rays:{x:208,y:60,beams:[[-.4,7,.13],[-.62,5,.09]]},glows:[[208,60,18,'moon',.5]],candles:[[246,157]]},
     Dask:{light:[128,40,'warm'],candles:[[44,128],[210,128]]},
     August2:{light:[214,72,'cool'],rays:{x:214,y:72,beams:[[-.4,7,.13]]},glows:[[214,72,18,'moon',.5],[192,190,26,'verdigris',.4]]},
