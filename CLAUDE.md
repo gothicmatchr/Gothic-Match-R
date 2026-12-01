@@ -95,8 +95,6 @@ store assets, privacy policy, closed test).
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
-- Slingshot full audit (Jamil 1 Dec playtest): with armour on, shots miss completely; shots land on the first armour piece
-  (not the one aimed at); shots hit the hat when there is armour. Check aim -> hit test (armourHit/skinHit, pierce, hitP) end to end.
 - Damage number colours (Jamil 1 Dec): every damage number takes its source's colour (each gem kind, cleave, crush, sling,
   summons, spells, the foe's own blows), not one shared colour. Audit every float/tally/feed number first.
 - Diamond glut (Jamil playtest, 1 Dec): diamonds pile up and crowd the board, too few good ways to clear them, so good
@@ -258,6 +256,14 @@ store assets, privacy policy, closed test).
   Pose.cur.wr: 0 (square) at idle (Jamil 1 Dec; blades may run off stage), W_UP -45 at guard/wind-up (blade stands up like the photo), W_DOWN +15 on the blow, half on follow-through.
   Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above),
   then tools/art/clean_specks.py (removes the reddish magenta fringe imports leave on outlines; 518 cleared 1 Dec).
+
+## Slingshot (audit, 1 Dec 2026 late)
+- Old bug: the stone flew up the screen and only the CURRENT piece or bare skin counted, so it passed through everything else
+  (misses, landing on the first piece, carrying on to the hat). Now (Jamil): the pull sets how far up the stage it flies
+  (slingLand: angle = direction, pull = distance, full pull ~80% up the stage), the aim draws a crosshair there (teal = armour,
+  amber = body, grey = nothing) and the stone hits what is under it (slingHit: any intact piece front-most first, the face
+  inside an intact helmet = the helmet, any other body pixel = "Body hit." 10 HP). Out-of-order pieces take the blast but
+  stop at 1 (break order kept, fire() `only`); August's plates past the pauldrons ring off ("Unyielding."). Pierce ammo is dead code.
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).

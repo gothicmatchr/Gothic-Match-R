@@ -1417,19 +1417,20 @@ function sizeFx(){const d=Math.min(window.devicePixelRatio||1,FX_DPR());fxDrawn=
 addEventListener('resize',sizeFx);
 const target=()=>piece()>=4?$('foe').querySelector('.fig .basec')||$('foe').querySelector('.fig canvas:not([class])'):$('foe').querySelector('.arm[data-p="'+piece()+'"]');
 function setTarget(on){$('foe').querySelectorAll('.arm').forEach(a=>a.classList.remove('target'));if(!on)return;
-  if(ammo>0&&piece()<4){$('foe').querySelectorAll('.arm').forEach(a=>{if(armDur[a.dataset.p]>0)a.classList.add('target')});return}
+  if(piece()<4){$('foe').querySelectorAll('.arm').forEach(a=>{if(armDur[a.dataset.p]>0)a.classList.add('target')});return}
   const t=target();if(t)t.classList.add('target')}
 function pixHit(el,x,y){if(!el||el.classList.contains('off'))return false;const r=el.getBoundingClientRect();
   if(x<r.left||x>r.right||y<r.top||y>r.bottom)return false;
   if(!el._a)el._a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
   const px=Math.floor((x-r.left)/r.width*el.width),py=Math.floor((y-r.top)/r.height*el.height);return el._a[(py*el.width+px)*4+3]>0}
-// returns the armour canvas that was hit (or null). Piercing shots can hit any intact piece, front-most first.
-// bare skin (Jamil): the bolt strikes the body where no unbroken armour piece covers it (only while some armour is left)
-function skinHit(x,y){if(piece()>=4)return null;const f=$('foe');for(const p of[0,1,2,3]){if(armDur[p]>0&&pixHit(f.querySelector('.arm[data-p="'+p+'"]'),x,y))return null}
-  const b=f.querySelector('.fig .basec');if(b){if(pixHit(b,x,y)&&isSkin(b,x,y)){
-    // the face inside an intact helmet's outline is the helmet (Jamil: head shots on Jack's hood said "bare skin"): a helm hit if it's the target, else nothing
-    const h=f.querySelector('.arm[data-p="1"]');if(armDur[1]>0&&inBox(h,x,y))return piece()===1&&!h.classList.contains('off')?h:null;
-    b.dataset.skin=1;return b}}return null}
+// the slingshot stone stops at the first thing on the figure it reaches (Jamil 1 Dec audit: it used to fly through every piece
+// but the current one, so shots missed, landed on the first piece, or carried on up to the hat): any intact armour piece,
+// front-most first, is hit where it is; the face inside an intact helmet's outline is the helmet; anything else on the body
+// (skin, cloth, hair) is a body hit. The rig's arms aren't solid.
+function slingHit(x,y){const f=$('foe');for(const p of(foe&&foe.shirtOver?[0,1,2,3]:[0,1,3,2])){if(armDur[p]<=0)continue;const el=f.querySelector('.arm[data-p="'+p+'"]');if(pixHit(el,x,y))return el}
+  const b=f.querySelector('.fig .basec');if(!b||!pixHit(b,x,y))return null;
+  const h=f.querySelector('.arm[data-p="1"]');if(armDur[1]>0&&h&&!h.classList.contains('off')&&inBox(h,x,y))return h;
+  if(piece()<4)b.dataset.skin=1;return b}
 // is (x,y) inside the bounding box of el's opaque pixels, stretched down to take in the chin? (cached per canvas)
 function inBox(el,x,y){if(!el)return false;if(!el._a)el._a=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
   if(!el._bb){let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let j=0;j<el.height;j++)for(let i=0;i<el.width;i++)if(el._a[(j*el.width+i)*4+3]>0){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}el._bb=[x0,y0,x1,y1+Math.round((y1-y0)*.4)]}  // reaches 40% lower: the chin and neck under a hood or helm
@@ -1442,13 +1443,17 @@ function isSkin(el,x,y){const r=el.getBoundingClientRect(),W=el.width,px=Math.fl
   if(k in skinMemo)return skinMemo[k];let best=1e9,fam='';
   for(const f in RAMPS)for(const h of RAMPS[f]){const v=parseInt(h.slice(1),16),d=((v>>16)-a[i])**2+(((v>>8)&255)-a[i+1])**2+((v&255)-a[i+2])**2;if(d<best){best=d;fam=f}}
   return skinMemo[k]=fam==='skin'}
-function armourHit(x,y,pierce){
-  if(pierce&&piece()<4){for(const p of[0,1,3,2]){if(armDur[p]<=0)continue;const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(pixHit(el,x,y))return el}return null}
-  const el=target();return pixHit(el,x,y)?el:null}
+// where the stone will land (Jamil 1 Dec): the angle sets the direction, the pull how far up the stage it flies (a weak pull drops
+// it just above the board, a full pull reaches the top); the aim shows a crosshair there and the stone hits what is under it
+function slingLand(D){const br=cv.getBoundingClientRect(),st=$('stage').getBoundingClientRect(),L=Math.hypot(D.px,D.py)||1,ux=-D.px/L,uy=-D.py/L,
+    ox=br.left+(D.c+.5)*cell,oy=br.top+(D.r+.5)*cell,p0=SLING_MIN_PULL/2.2,pl=Math.min(1,L/(cell*2.2)),f=.05+.75*Math.max(0,(pl-p0)/(1-p0)),
+    y=br.top-f*(br.top-st.top),t=(oy-y)/Math.max(.05,-uy);
+  return {x:Math.max(st.left+2,Math.min(st.right-2,ox+ux*t)),y}}
 const slingOk=D=>D.py>cell*SLING_MIN_DOWN&&Math.hypot(D.px,D.py)>cell*SLING_MIN_PULL;
 function fireSling(D){Stat.act('you','slingshot');
   const br=cv.getBoundingClientRect(),L=Math.hypot(D.px,D.py),sp=8.5*cell;
-  proj={x:br.left+(D.c+.5)*cell,y:br.top+(D.r+.5)*cell,vx:-D.px/L*sp,vy:-D.py/L*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0,lv:D.g.lv||0};
+  const land=slingLand(D),ox0=br.left+(D.c+.5)*cell,oy0=br.top+(D.r+.5)*cell,LL=Math.hypot(land.x-ox0,land.y-oy0)||1;
+  proj={tx:land.x,ty:land.y,x:ox0,y:oy0,vx:(land.x-ox0)/LL*sp,vy:(land.y-oy0)/LL*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0,lv:D.g.lv||0};
   D.g.dying=0;state='sling';buzz(30);Sfx.sling();if(ammo>0){ammo--;proj.pierce=true;renderMe()}
 }
 function endSling(hit){
@@ -1456,11 +1461,12 @@ function endSling(hit){
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
   if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a'});logIt('me','Slingshot on bare skin: '+d+' damage');
-    pop('<span style="color:#7ff5e1">Bare skin.</span><small>−'+d+'</small>');Stat.note('sling skin');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
+    pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
+  else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give
   else if(hit&&piece()>=4){turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
     pop('<span style="color:#7ff5e1">Staggered.</span><small>'+foe.key+' reels: turn delayed</small>');floats.push({s:'Staggered.',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
-  else if(hit&&p.hitP!==undefined&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Piercing hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
+  else if(hit&&p.hitP!==undefined&&p.hitP<4&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}
   else floats.push({s:'Missed.',x:N/2,y:.6,life:1.2});
   fireBoost=1;finishBlast(p.cells,20*p.cells.size+(hit?100:0),N/2,N/2,false,true,true);
@@ -1513,7 +1519,7 @@ function slingTick(dt){
         proj.cells.forEach(q=>{const qr=Math.floor(q/N),qc=q%N,dd=Math.hypot(qr-r,qc-c);if(dd<bd){bd=dd;bk=q}});
         if(bk>=0){const qr=Math.floor(bk/N),qc=bk%N,hole=grid[qr][qc];grid[qr][qc]=g;grid[r][c]=hole;proj.cells.delete(bk);proj.cells.add(k);proj.pushed.add(g);floats.push({s:'Pushed back.',x:qc+.5,y:qr+.3,life:1});buzz(12)}}
       if(g&&g.t<SP&&!proj.cells.has(k)&&Math.hypot(bx-c-.5,by-r-.5)<.55){proj.cells.add(k);g.dying=0;g.burst=true;Sfx.pop(g.t);if(g.t<TYPES)burstCell(c,r,g.t,false);buzz(8)}}
-    else if(by<0){const hel=armourHit(proj.x,proj.y,proj.pierce)||skinHit(proj.x,proj.y);if(hel){proj.hit=true;proj.hold=.35;const el=hel;proj.hitP=el.dataset.p===undefined?4:+el.dataset.p;if(el.dataset.skin){delete el.dataset.skin;proj.skin=true}
+    else if(by<0&&proj.y<=proj.ty){proj.x=proj.tx;proj.y=proj.ty;const hel=slingHit(proj.x,proj.y);if(!hel)return endSling(false);if(hel){proj.hit=true;proj.hold=.35;const el=hel;proj.hitP=el.dataset.p===undefined?4:+el.dataset.p;if(el.dataset.skin){delete el.dataset.skin;proj.skin=true}
         el.classList.remove('struck');void el.offsetWidth;el.classList.add('struck');setTimeout(()=>el.classList.remove('struck'),550);
         burstFx(proj.x,proj.y,['#ffffff','#7ff5e1','#3fd6c0',foe.armour,'#ffd166'],46,cell*9);rings.push({x:proj.x,y:proj.y,t:0});buzz(60);return}
       if(proj.y<st.top){burstFx(proj.x,st.top+4,['#7ff5e1','#ffffff'],12,cell*4);return endSling(false)}
@@ -1542,8 +1548,11 @@ function drawFx(){
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
   if(drag&&drag.sling){const ox=br.left+(drag.c+.5)*cell,oy=br.top+(drag.r+.5)*cell,gx=ox+drag.px,gy=oy+drag.py,L=Math.hypot(drag.px,drag.py),ok=slingOk(drag);
-    if(ok){const ux=-drag.px/L,uy=-drag.py/L,len=(oy-br.top)/Math.max(.2,uy);fctx.save();fctx.setLineDash([4,7]);fctx.lineWidth=3;fctx.strokeStyle='rgba(127,245,225,.9)';
-      fctx.beginPath();fctx.moveTo(ox,oy);const al=Math.min(len,N*cell/3);fctx.lineTo(ox+ux*al,oy+uy*al);fctx.stroke();fctx.restore()}
+    if(ok){const T=slingLand(drag),h=slingHit(T.x,T.y),col=!h?'rgba(190,190,200,.7)':h.dataset.p!==undefined?'#7ff5e1':'#ffb070';if(h&&h.dataset.skin)delete h.dataset.skin;
+      fctx.save();fctx.setLineDash([4,7]);fctx.lineWidth=3;fctx.strokeStyle='rgba(127,245,225,.55)';fctx.beginPath();fctx.moveTo(ox,oy);fctx.lineTo(T.x,T.y);fctx.stroke();fctx.restore();
+      const u=Math.max(2,Math.round(cell/16)),X=Math.round(T.x),Y=Math.round(T.y),R=u*4;  // the crosshair: teal on armour, amber on the body, grey on nothing
+      fctx.fillStyle='#0a080c';fctx.fillRect(X-R-u,Y-u,2*R+2*u+u,3*u);fctx.fillRect(X-u,Y-R-u,3*u,2*R+3*u);
+      fctx.fillStyle=col;fctx.fillRect(X-R,Y,R-u,u);fctx.fillRect(X+2*u,Y,R-u,u);fctx.fillRect(X,Y-R,u,R-u);fctx.fillRect(X,Y+2*u,u,R-u)}
     const pl=Math.min(1,L/(cell*2.2)),ang=L>2?Math.atan2(-drag.py,-drag.px):-Math.PI/2;crossbow(fctx,ox,oy-cell*.15,ang,pl,gx,gy,1,1);
     fctx.drawImage(im,gx-cell/2,gy-cell/2,cell,cell)}
   for(const k of slacks){const ox=br.left+(k.c+.5)*cell,oy=br.top+(k.r+.5)*cell,e=Math.exp(-k.t*9)*Math.cos(k.t*34),gx=ox+k.px*e,gy=oy+k.py*e;
