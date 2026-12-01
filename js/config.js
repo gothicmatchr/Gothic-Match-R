@@ -92,6 +92,10 @@ const STORY_DMG=.75;let STORYMODE=false;try{STORYMODE=localStorage.getItem('goth
 const storyD=d=>STORYMODE?Math.round(d*STORY_DMG):d;
 const START_DIAMONDS=5;
 const DIAMOND_CAP=9;  // refills bring no new Diamond while this many sit on the board (Jamil 1 Dec: the diamond glut)
+// The cap rises along the road (Jamil 1 Dec: subtly harder): early boards stay clean, late boards crowd unless cleared
+// (perfect cleaves, Grow, fives). Per foe so fight=N tests match the journey; fork foes take the middle of their stops.
+const DIAMOND_CAPS={Jack:7,Harrow:7,Varro:8,Morwen:8,August:9,Oren:9,Dask:10,Miguel:10,August2:10,Isolde:11,Gang:11,Lorcan:11,Aisling:12,August3:12,Zabulon:12};
+const diaCap=()=>foe&&DIAMOND_CAPS[foe.key]||DIAMOND_CAP;
 const WRIST_STABS=2,WRIST_DMG=9;  // Harrow's hidden wrist knife (his summon)
 const BOMB_CHANCE=.2,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14;  // Captain Oren: black powder (per move), the cold wind (his summon)
 const TIDE_MOVES=3;  // Zabulon's Undertow: your moves with sideways gravity (Jamil)
