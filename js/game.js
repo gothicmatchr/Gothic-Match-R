@@ -1636,9 +1636,10 @@ function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWis
   fctx.fillStyle=s.arm?'#e8d08a':'#f4ecdc';fctx.fillRect(X-L,Y,2*L+u,u);fctx.fillRect(X,Y-L,u,2*L+u);
   fctx.fillStyle='#fff6e0';fctx.fillRect(X-u,Y-u,3*u,3*u);fctx.fillStyle='#ffffff';fctx.fillRect(X,Y,u,u);fctx.globalAlpha=1}
 // the figure's opaque box on screen (scanned once per foe and size), so chest hits land on the chest whatever the canvas padding
-let figBoxC={};function figBox(el,r){const k=(foe&&foe.key)+'|'+Math.round(r.width)+'|'+Math.round(r.left)+'|'+Math.round(r.top);if(figBoxC.k===k)return figBoxC.b;
-  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let j=0;j<40;j++)for(let i=0;i<40;i++){const x=r.left+r.width*(i+.5)/40,y=r.top+r.height*(j+.5)/40;if(pixHit(el,x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
-  const b=x1>x0?[x0,y0,x1-x0,y1-y0]:[r.left,r.top,r.width,r.height];figBoxC={k,b};return b}
+let figBoxC={};function figBox(el,r){const k=(foe&&foe.key)+'|'+Math.round(r.width)+'x'+Math.round(r.height);  // the box is kept as fractions of r: the figure sways, its shape doesn't
+  if(figBoxC.k!==k){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let j=0;j<40;j++)for(let i=0;i<40;i++){const fx=(i+.5)/40,fy=(j+.5)/40;if(pixHit(el,r.left+r.width*fx,r.top+r.height*fy)){x0=Math.min(x0,fx);x1=Math.max(x1,fx);y0=Math.min(y0,fy);y1=Math.max(y1,fy)}}
+    figBoxC={k,f:x1>x0?[x0,y0,x1-x0,y1-y0]:[0,0,1,1]}}
+  const f=figBoxC.f;return[r.left+r.width*f[0],r.top+r.height*f[1],r.width*f[2],r.height*f[3]]}
 // multi-strike counter (Jamil 1 Dec: "I don't realise a double or triple has made an event happen"): each kind matched in the
 // move lights a segment of the board's top rail, where the sparks pass; with two or more lit, the extra strikes fire from it
 let kindRow=null,strikeFromRow=null;const kGem={};
@@ -1653,11 +1654,13 @@ function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)
 let railC=null;const RAIL_UP=14;let RAIL_SPILL=40;
 function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
-  RAIL_SPILL=Math.round(cell*.55);/* Jamil: the glow reached too far into the gems; halved */const W=box.clientWidth+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
+  RAIL_SPILL=Math.round(cell*.55);/* Jamil: the glow reached too far into the gems; halved */if(railC._sz!==size){railC._sz=size;railC._bw=box.clientWidth}const W=railC._bw+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
   const x=railC.getContext('2d'),now=performance.now(),L=9,Wd=W-2*L,seg=Wd/4,G=RAMPS.gold,O=RAIL_UP;
   if(R&&!R.end&&!mv&&!replay&&!railOnErupt&&!strikeQ.length&&!['replay','replayWait','falling','popping'].includes(state))R.end=now;  // safety: the move is over
   let al=1;if(R&&R.end&&now>R.end){al=1-(now-R.end)/500;if(al<=0)kindRow=null}
-  const lit=R&&kindRow?R.k.length:0,key=lit?'':'idle';if(key==='idle'&&railC._k==='idle')return;railC._k=key;
+  const lit=R&&kindRow?R.k.length:0;let key='idle';
+  if(lit){const moving=al<1||(R.fire&&now-R.fire<800)||R.at.some(t=>now-t<850)||(R.off||[]).some(t=>t&&now-t<450);key=moving?'':'lit'+lit+'|'+(R.off||[]).filter(Boolean).length}
+  if(key&&railC._k===key)return;railC._k=key;  // steady: nothing to redraw (each redraw re-uploads the canvas)
   x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle=c;x.fillRect(X,Y+O,1,1)};
   // one light for the whole lit span (Jamil: the segments' lights must merge): above the rail and a shaft into the top row, soft ends
   const sa=i=>R.off&&R.off[i]?Math.max(0,1-(now-R.off[i])/450):1;
@@ -1670,7 +1673,7 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
     for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*.58*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
-      burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*sa(i)*Math.min(1,.92+.08*Math.sin(now/1000*2.6+i*1.3)),xe=x0+(x1-x0)*fill;if(br<=0)continue;
+      burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*sa(i),xe=x0+(x1-x0)*fill;if(br<=0)continue;
     for(let X=x0;X<xe;X++){const hot=boost>.2||burst>.2;
       p(X,0,G[6],br);p(X,1,G[6],br);p(X,2,G[5],br);p(X,3,'#fff6e0',br);p(X,4,'#ffffff',br);p(X,5,'#fff6e0',br);p(X,6,G[5],br);p(X,7,G[6],br*.9);p(X,8,G[5],br*.7)}
     // the flare that runs along the segment as it lights, then the head bursts at the end

@@ -66,7 +66,7 @@ const HD=(()=>{
     for(let Y=0;Y<h*.72;Y++)for(let X=0;X<w;X++){if(A(X,Y)<200)continue;if((up&&A(X,Y-1)<40)||(side&&A(X+side,Y)<40))r.fillRect(X,Y,1,1)}
     r.globalAlpha=1}
   let last=0,drawn=false,flickT=0;
-  function tick(t){requestAnimationFrame(tick);if(!on)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  function tick(t){requestAnimationFrame(tick);if(!on||typeof $!=='function')return;/* game.js (which defines $) may not have run yet on a slow phone */const dt=Math.min(.05,(t-last)/1000||0);last=t;
     if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height){build();if(!layer)return}
     flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.72+.18*Math.sin(t/170)+.1*Math.sin(t/53)).toFixed(2)}
     rimTick(t);

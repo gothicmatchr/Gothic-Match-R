@@ -82,6 +82,11 @@ store assets, privacy policy, closed test).
   cannot see GPU overdraw; real check = Chrome remote debugging on Jamil's phone. tools/tests/perf.js still loads file:// without
   img/, which taints V2 canvases: fix it before trusting it for V2.
 
+- Busy-frame profile (CDP profile + trace, x4/x6, V2 Isolde): JS is ~25% of busy time; the main cost is Commit (~15 ms/frame
+  here, no GPU in the cloud browser), i.e. ~19 canvas resources produced per frame. Fixed: figBox cached by figure size, not
+  position (its 1600-pixel scan re-ran as the foe swayed); the rail canvas redraws only while it animates (each redraw is an
+  upload); hd2d's rAF waits for game.js's $ (slow phones threw "$ is not defined"). Next if needed: fewer canvases changing per frame.
+
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
