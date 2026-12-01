@@ -2,7 +2,7 @@ Varro redesign (Jamil, 1 Dec 2026). Two images, two replies (one picture per rep
 Attach to both: art/raw/style_ref_gpt.png (finished game art: Miguel, Oren; THE style to match), art/raw/varro_body_armoured_ref.png, art/raw/varro_body_bare_ref.png, art/raw/varro_face.png (his painted face, keep it) and js/palette.js,
 plus Jamil's two reference photos (1890s men in plain wool sack coats, waistcoats and bowler hats).
 Ask for varro_body_armoured.png and varro_body_bare.png, each exactly 1080x918, same framing.
-Import: python3 tools/art/import_body.py art/raw/varro_body_armoured.png ramps.json Varro art/raw/varro_body_bare.png
+Import: GAPS=1 python3 tools/art/import_body.py art/raw/varro_body_armoured.png ramps.json Varro art/raw/varro_body_bare.png && python3 tools/art/varro_fix.py
 
 === Reply 1: varro_body_bare.png (repaint varro_body_bare_ref.png) ===
 Repaint this figure as original gothic pixel art (detailed 16-bit-era dark-fantasy sprite, Castlevania-era mood, no likeness of any existing character). Keep the layout exactly: head, shoulders and torso stay in the same place, size and outline. Repaint them; don't move, resize or crop anything. Keep his face as in varro_face.png (bearded, weary, brown eyes, short dark hair).
