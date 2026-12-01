@@ -1826,6 +1826,7 @@ cv.addEventListener('pointermove',e=>{
   if(drag.sling){const L=Math.hypot(dx,dy),m=cell*2.2,k=L>m?m/L:1;drag.px=dx*k;drag.py=dy*k;return}
   if(!drag.axis){if(Math.hypot(dx,dy)<8)return;drag.axis=Math.abs(dx)>Math.abs(dy)?'h':'v';drag.o=drag.axis==='h'?drag.c:drag.r;drag.i=drag.axis==='h'?drag.r:drag.c;if(drag.special&&drag.axis==='v'){drag.cancel=true;drag.axis=null;return}[drag.lo,drag.hi]=span(lineOf(grid,drag.axis,drag.i),drag.o,drag.axis)}
   const d=(drag.axis==='h'?dx:dy)*(mirrorTurn?-1:1);drag.d=Math.max((drag.lo-drag.o)*cell,Math.min((drag.hi-drag.o)*cell,d));
+  const at=Math.round(drag.o+drag.d/cell);if(drag.at!==undefined&&at!==drag.at)Sfx.nudge();drag.at=at;  // each cell the gem pushes into: a soft shove
 });
 function release(e){
   if(state==='crushAim'&&aim&&aim.stop<0){if(drag&&e.pointerId!==drag.id)return;drag=null;stopAim();return}  // let go to stop the Crush marker

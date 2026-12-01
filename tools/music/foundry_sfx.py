@@ -41,7 +41,9 @@ R = {
  'pop':     ('s', [('impactWood_light_001', 0, 1.1, 0, 0)], 6000, 0, .12),
  'pop0':    takes('s', ['impactGlass_medium_000', 'impactGlass_medium_001', 'impactGlass_medium_002'], .85, 4500, .14, .25),  # Diamond: thick glass
  'pop1':    takes('s', ['impactPlate_medium_000', 'impactPlate_medium_001', 'impactPlate_medium_002'], 1, 6000, .14, .25),    # Shield: iron plate
- 'pop2':    takes('s', ['dropLeather', 'handleSmallLeather', 'impactSoft_heavy_000'], 1, 5000, .12, .25),                      # Plus: leather
+ 'pop2':    [('s', [('~impactSoft_medium_001', 0, r, 0, 0), ('~impactSoft_heavy_000', 25, r * 1.2, -7, 0), ('impactGlass_light_001', 0, .9, -10, 0)], 4500, 0, .2)
+             for r in (1, .9, 1.12)],  # Plus (health): liquid, a potion plopping in a glass vial (stand-in until a real recording)
+ 'nudge':   takes('s', ['chip-lay-1', 'chip-lay-2', 'chip-lay-3'], .8, 3500, .1, .15),  # a dragged gem shoves its neighbour one cell
  'pop3':    takes('s', ['handleCoins2', 'chips-collide-1', 'chips-stack-2'], .9, 7000, .12, .25),                              # Coin: coins
  'pop4':    takes('s', ['impactMining_000', 'impactMining_001', 'impactMining_002'], 1.1, 5500, .14, .3),                      # Square: masonry
  'pop5':    takes('s', ['impactTin_medium_000', 'impactTin_medium_001', 'impactTin_medium_002'], .9, 5500, .14, .3),           # Goblet: pewter
@@ -81,11 +83,21 @@ R = {
  'wind':    ('m', [('cloth1', 0, .5, 0, 0), ('clothBelt', 80, .5, -3, 0)], 2500, 0, .3),
 }
 
+def plop(x, f0=380, f1=1150, ms=70, q=9):
+    """A water drop from a real soft impact: a resonant band-pass whose centre rises fast (the bubble's note), as foley designers do."""
+    y = np.zeros_like(x); z1 = z2 = 0.0
+    for n in range(len(x)):
+        f = f0 * (f1 / f0) ** min(1, n / (ms / 1000 * SR)); w = 2 * np.pi * f / SR; al = np.sin(w) / (2 * q); a0 = 1 + al
+        b0, b2, a1, a2 = al / a0, -al / a0, -2 * np.cos(w) / a0, (1 - al) / a0
+        v = x[n] - a1 * z1 - a2 * z2; y[n] = b0 * v + b2 * z2; z2, z1 = z1, v
+    return y
+
 def build(name, spec):
     tier, layers, lp, weight, wet = spec
     parts = []
     for src, ms, rate, db, keep in layers:
-        x = trim(load(src, rate))
+        x = trim(load(src.lstrip('~'), rate))
+        if src[0] == '~': x = plop(x)  # ~source: turned into a liquid plop
         if keep: n = int(keep * SR); x = x[:n] * np.r_[np.ones(max(0, n - int(.04 * SR))), np.linspace(1, 0, int(.04 * SR))][:len(x[:n])]
         parts.append((int(ms / 1000 * SR), x / (np.max(np.abs(x)) + 1e-9) * 10 ** (db / 20)))
     y = np.zeros(max(i + len(p) for i, p in parts))

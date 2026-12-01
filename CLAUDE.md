@@ -123,7 +123,8 @@ store assets, privacy policy, closed test).
   stage bottom as -N; best move recorded once in the win overlay (Prog.record, `p.bestMove`).
 - **Remix sounds** rebuilt again 1 Dec (tools/music/foundry_sfx.py → audio/sfx_gpt; Jamil: synth was "MIDI-like, plinky, boopy"): only real
   Kenney foley, one material per gem (pop0-5: glass, plate, leather, coins, stone, pewter), shared stone-room reverb, tiered peaks,
-  driven low band on big hits; cascades lean up 3.5%/step, no scale. Kenney Impact/RPG/Casino/Interface packs (Jamil uploaded the zips; only used clips copied into foley_src); 3 takes per gem.
+  driven low band on big hits; cascades lean up 3.5%/step, no scale. Kenney Impact/RPG/Casino/Interface packs (Jamil uploaded the zips; only used clips copied into foley_src); 3 takes per gem. Plus gem = liquid plop (plop() sweeps a
+  real soft impact; stand-in until Jamil records liquid). Drag shove: Sfx.nudge per cell crossed (Remix only).
   Next: Jamil records real material strikes on his phone → foley_src → remap in foundry_sfx.py.
   Original (Kenney foley) is still the default; Jamil dislikes both old sets. Waiting: should Remix be the default.
 - **Music**: every theme loops (`a.loop`); suite fight themes 128 bars (`ext` in make_suite.py: dev section + return);
