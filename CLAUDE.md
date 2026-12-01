@@ -60,7 +60,20 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (30 Nov 2026, night) — start here
+## Session handoff (1 Dec 2026) — start here
+- **Waiting on Jamil:** phone playtest of everything in "Latest (1 Dec)" below (tally, summon frame + portraits, summon bar from
+  damage, one-item sound wins, road hints, HUD/ward frame, looping themes, Remix sounds); whether Remix becomes the default;
+  Jack Lorcan's GPT portrait redraw (send GPT a crop of img/jack_summon.png as the reference; row 1 of img/summons.png, re-run
+  tools/art/import_summons.py, then map 'jack' in SUMMON_ROW in art.js); maybe brighten the hounds row (very dark).
+- **Rules learned this session (Jamil):** a summon frame never encroaches on the foe's head; the frame is one locked size/place
+  (Cameo); summons are common (2-3 a fight); one item per win; no hands from GPT (Harrow's wrist knife stays code-only).
+- **Careful:** three bugs this session came from an inline `// comment` swallowing the code after it on the same line. After any
+  edit that appends code behind a comment, re-read the line. Syntax check: `node -e "new Function(require('fs').readFileSync(f,'utf8'))"`.
+- **Render checks:** `python3 -m http.server 8765` + Playwright (pre-installed); fork stops (fight=3 Varro) open the route map, use fight=10.
+- Open from the audit: off-palette colours in board2.js parchment speckle, crow.js and jack.js; stacked duplicate `.art2` CSS rules
+  (needs a render check before merging); Varro's theme still 65 s; curse.ogg unused.
+
+## Session handoff (30 Nov 2026, night)
 - **Prime directive (Jamil):** AI art is fine, but craft must show everywhere so the game never reads as "AI slop". Hands are
   the biggest tell; GPT/Gemini cannot draw hands gripping weapons, so never ask for that.
 - **Hands + weapons (done, whole roster):** GPT painted EMPTY hands (prompt tools/art/hands_gpt_prompt.txt; art/raw/hands.png
