@@ -83,7 +83,7 @@ const Pose=(()=>{
     August:{rest:{rU:-2,rF:-180,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
     August2:{rest:{rU:-2,rF:-180,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
     August3:{rest:{rU:-2,rF:-188,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
-    Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop'],poses:1},
+    Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop']},
     Oren:{rest:{rU:-3,rF:-186},idle:{hz:.3,ty:.5},styles:['hack']},
     Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
     Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
@@ -104,20 +104,21 @@ const Pose=(()=>{
   function startStrike(cb){pickStyle();strike={t:0,from:{...cur},cb,fired:false}}
   function doStrike(cb){if(strike)queue.push(cb);else startStrike(cb)}
   function base(threat){return threat?(PER.threat?{...THREAT,...PER.threat}:THREAT):REST}  // a fighter may keep their own guard
-  // Living-portrait prototype (Jamil, 1 Dec 2026, ?poses, Morwen only): no in-between swing. A strike is held key poses that snap:
+  // Living portraits (Jamil, 1 Dec 2026; every foe, ?tween = the old swing): no in-between swing. A strike is held key poses that snap:
   // wind-up (held), the blow (snaps in exactly on the hit), follow-through, then straight back to rest. The motion is sold
   // by the snap, the hit-stop, shake and slash effects, the way match-3 RPGs do it, instead of a tweened arm.
-  const SNAP=/[?&]poses/.test(location.search),HOLD_END=.3;
+  const SNAP=!/[?&]tween/.test(location.search),HOLD_END=.3;let smear=null,snapI=-1;  // snapped poses for every foe (Jamil 1 Dec; ?tween = the old swing)
   function snapTick(dt,threat){const s=strike;s.t+=dt;const T=s.t,K=STRIKE;let i=-1;
     for(let j=0;j<K.length;j++)if(T>=(j===0?.06:K[j].t))i=j;
+    if(i!==snapI){if(i>0&&K[i].hit)smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,t0:performance.now()};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
     for(const k of K)if(k.hit&&!s.fired&&T>=k.t){s.fired=true;try{s.cb&&s.cb()}catch(e){}}
-    if(T>=K[K.length-1].t+HOLD_END){strike=null;cur={...live(threat)};if(queue.length)startStrike(queue.shift())}
+    if(T>=K[K.length-1].t+HOLD_END){strike=null;snapI=-1;cur={...live(threat)};if(queue.length)startStrike(queue.shift())}
     else if(i>=0)for(const q of keys)cur[q]=K[i].p[q];
     settled=false;apply()}
   function tick(dt,threat){
     t+=dt;on=threat;
     if(!el.rU)return;
-    if(strike&&SNAP&&PER.poses){snapTick(dt,threat);return}
+    if(strike&&SNAP){snapTick(dt,threat);return}
     if(strike){strike.t+=dt;const s=strike,T=s.t;let prevT=0,prev=s.from,done=true;
       for(const k of STRIKE){if(T<k.t){const kk=ease[k.e]((T-prevT)/(k.t-prevT));for(const q of keys)cur[q]=prev[q]+(k.p[q]-prev[q])*kk;done=false;break}
         if(k.hit&&!s.fired){s.fired=true;try{s.cb&&s.cb()}catch(e){}}prevT=k.t;prev=k.p}
@@ -159,5 +160,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur}};
+  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
 })();

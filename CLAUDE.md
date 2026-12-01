@@ -217,5 +217,9 @@ store assets, privacy policy, closed test).
   below the HUD (kills, fives, summons); board corner shade, pools under specials, five sweep. lowFx: no motes/rim, slow flicker.
   Gotcha: `.stage > :not(...)` rule forces relative/z1 on new stage children, hence `!important` on #hdLayer/#hdGlow/#hdFx.
 
+- **Living portraits** (Jamil 1 Dec): every foe's strike is snapped key poses (pose.js snapTick: wind-up held, blow snaps in on the hit,
+  follow-through, back to rest); `?tween` = the old swing. The blow leaves a red smear of forearm+blade afterimages along the path
+  (Pose.smear, Comp.draw, SMEAR_MS/SMEAR_N, redTint in pixel.js). Jamil liked the red streak: "like a video game or anime".
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
