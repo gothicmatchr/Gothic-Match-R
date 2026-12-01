@@ -3,7 +3,7 @@
 // art-pixel steps of Jack's own pixel size. game.js calls Mutt.run(onBite,onDone) from runMutt(), Vial.toss(from,to,onHit)
 // from throwVial(), and uses Vial.icon for the poison badge.
 const JackArt=(()=>{
-  const L=RAMPS.leather,B=RAMPS.bone,O=RAMPS.obsidian,V=RAMPS.verdigris,INK='#050407';
+  const L=RAMPS.leather,B=RAMPS.bone,O=RAMPS.obsidian,V=RAMPS.verdigris,INK=O[0];
   const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
   const inEll=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
   // draw a W x H sprite from a painter fn(P1,fill) and outline it; returns a canvas
@@ -39,9 +39,9 @@ const JackArt=(()=>{
       const jaw=pose==='bite'?2:0;
       fill((X,Y)=>inPoly(X,Y,[[5,6+oy],[1,7+oy],[1,9+oy],[5,9+oy]]),(X,Y)=>Y<7+oy?L[4]:L[3]);                   // muzzle
       fill((X,Y)=>inPoly(X,Y,[[5,9+oy+jaw*.5],[2,10+oy+jaw],[2,11+oy+jaw],[6,10+oy]]),()=>L[2]);                 // lower jaw
-      if(jaw){P(2,9+oy,B[3]);P(3,9+oy,B[3]);P(2,10+oy,'#3a0a10');P(3,10+oy,'#3a0a10')}                         // teeth, open mouth
+      if(jaw){P(2,9+oy,B[3]);P(3,9+oy,B[3]);P(2,10+oy,RAMPS.oxblood[1]);P(3,10+oy,RAMPS.oxblood[1])}                         // teeth, open mouth
       P(0,7+oy,O[0]);P(1,7+oy,O[0]);                                                                             // nose
-      P(7,6+oy,'#f4e8c8');P(6,6+oy,O[0]);                                                                        // eye
+      P(7,6+oy,B[3]);P(6,6+oy,O[0]);                                                                        // eye
       fill((X,Y)=>inPoly(X,Y,[[8,4+oy],[10,0+oy],[11,4+oy]]),()=>L[2]);                                           // the ear that stands
       fill((X,Y)=>inPoly(X,Y,[[9,4+oy],[13,5+oy],[12,8+oy]]),()=>L[1]);                                           // the ear that flops
     },MK)}
@@ -52,7 +52,7 @@ const JackArt=(()=>{
       for(let x=3;x<=5;x++){P(x,Y(1),L[3]);P(x,Y(2),L[2])}                                                      // cork
       for(let y=3;y<=5;y++){P(3,Y(y),B[2]);P(4,Y(y),B[3]);P(5,Y(y),B[1])}                                       // neck
       fill((X,Yy)=>inEll(X,flip?12-Yy+1:Yy,4.5,8.5,3.6,3.4),(X,Yy)=>{const yy=flip?12-Yy:Yy;return yy<7?B[2]:(X+yy)%4===0?V[2]:yy>9?V[0]:V[1]});
-      P(2,Y(7),'#ffffff')})}
+      P(2,Y(7),RAMPS.gold[6])})}
   return{dog,vial,icon:()=>vial(false).toDataURL()};
 })();
 

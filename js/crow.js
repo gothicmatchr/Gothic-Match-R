@@ -7,7 +7,7 @@ const Crow=(()=>{
   const K=1.5,W=36,H=30,FEET=[18,28];        // drawn on a 24x20 design grid scaled by K into a 36x30 art-pixel frame (about head-sized); FEET: where it stands
   const SHOULDER=[64,101];                    // Morwen's right shoulder (viewer's left), in body units (fig box is 200x170)
   const O=['#0a080c','#141018','#1f1a24','#2c2533','#3d3445','#544a5c'],M=['#0e1424','#1a2540','#2c3d63','#4a6290'];
-  const EYE='#c89aff',BEAK=['#2c2533','#544a5c','#6e7684'],INK='#050407';
+  const EYE=RAMPS.violet[5],BEAK=['#2c2533','#544a5c','#6e7684'],INK=O[0];
   const cache={};
   // polygon / ellipse helpers on a small pixel grid
   const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
@@ -40,7 +40,7 @@ const Crow=(()=>{
     P(hx,hy-1,BEAK[2]);P(hx-1,hy-1,BEAK[2]);P(hx-1,hy,BEAK[1]);P(hx-2,hy,BEAK[1]);P(hx,hy,BEAK[1]);P(hx-3,hy,BEAK[0]);
     if(pose==='caw'){P(hx-1,hy+1,BEAK[0]);P(hx-2,hy+1,BEAK[0]);P(hx,hy+1,BEAK[1])}
     const ex=Math.round(head[0])-1,ey=Math.round(head[1])-1;
-    const EX=Math.floor(ex*K),EY=Math.floor(ey*K);if(pose==='blink'){P1(EX,EY+1,O[0]);P1(EX+1,EY+1,O[0])}else{const ec=red?'#e0403a':EYE;P1(EX,EY,red?'#ffd0b0':'#f4e8ff');P1(EX+1,EY,ec);P1(EX,EY+1,ec);P1(EX+1,EY+1,O[0])}
+    const EX=Math.floor(ex*K),EY=Math.floor(ey*K);if(pose==='blink'){P1(EX,EY+1,O[0]);P1(EX+1,EY+1,O[0])}else{const ec=red?RAMPS.oxblood[5]:EYE;P1(EX,EY,red?RAMPS.skin[6]:RAMPS.moon[3]);P1(EX+1,EY,ec);P1(EX,EY+1,ec);P1(EX+1,EY+1,O[0])}
     P(Math.round(head[0])+1,Math.round(head[1])-head[2]+1,M[2]);   // sheen on the crown
     // write pixels, then a dark outline and a moonlit rim on the right
     const on=k=>px[k]!==undefined;

@@ -299,8 +299,8 @@ if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style
 /* ---------- parchment: a tiling pixel texture (bone ramp, fibres, foxing) for speech, end screens and the prelude ---------- */
 {const W=112,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),B=R_.bone;let seed=21;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   x.fillStyle=B[2];x.fillRect(0,0,W,W);
-  for(let i=0;i<900;i++){x.fillStyle=rnd()<.6?'#ddd2bc':'#d0c3a7';x.fillRect(Math.floor(rnd()*W),Math.floor(rnd()*W),1+Math.floor(rnd()*2),1)}  // speckle
-  for(let i=0;i<40;i++){const y=Math.floor(rnd()*W),x0=Math.floor(rnd()*W),l=4+Math.floor(rnd()*10);x.fillStyle=rnd()<.5?'#cfc1a3':'#e2d8c4';x.fillRect(x0,y,l,1)}  // fibres
-  for(let i=0;i<9;i++){const cx=rnd()*W,cy=rnd()*W,r=1+rnd()*2.5;for(let Y=-3;Y<=3;Y++)for(let X=-3;X<=3;X++)if(X*X+Y*Y<=r*r&&((X+Y)&1)){x.fillStyle='#b8a47e';x.fillRect(((cx+X)|0+W)%W,((cy+Y)|0+W)%W,1,1)}}  // foxing
+  for(let i=0;i<900;i++){x.fillStyle=rnd()<.8?B[3]:B[1];x.fillRect(Math.floor(rnd()*W),Math.floor(rnd()*W),1+Math.floor(rnd()*2),1)}  // speckle
+  for(let i=0;i<40;i++){const y=Math.floor(rnd()*W),x0=Math.floor(rnd()*W),l=4+Math.floor(rnd()*10);x.fillStyle=rnd()<.7?B[3]:B[1];x.fillRect(x0,y,l,1)}  // fibres
+  for(let i=0;i<9;i++){const cx=rnd()*W,cy=rnd()*W,r=1+rnd()*2.5;for(let Y=-3;Y<=3;Y++)for(let X=-3;X<=3;X++)if(X*X+Y*Y<=r*r&&((X+Y)&1)){x.fillStyle=B[1];x.fillRect(((cx+X)|0+W)%W,((cy+Y)|0+W)%W,1,1)}}  // foxing
   document.documentElement.style.setProperty('--parch',!/[?&]classic/.test(location.search)?'url('+new URL('img/parchment.png?v=dev',location.href).href+')':'url('+c.toDataURL()+')')}  // ?ui=img: Jamil's imported parchment tile (64 px, art/raw/ui_parchment.jpg)
 })();
