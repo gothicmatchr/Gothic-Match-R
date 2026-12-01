@@ -249,8 +249,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
-    if(foe.powerAll)power+=(hits+greens+coins)*mult;
-    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if((foe.eblade||foe.eblade2)&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'});eldTear()}else if((foe.eblade||foe.eblade2)&&w0)eldFizzle();if(!foe.powerAll)power+=reds}
+    const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if((foe.eblade||foe.eblade2)&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'});eldTear()}else if((foe.eblade||foe.eblade2)&&w0)eldFizzle()}
     renderFoe();return}
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
     let g2=0,r2=0,c2=0;for(const g of gs){if(g.t===GREEN||(foe.rageGem!==undefined&&g.t===foe.rageGem))g2++;else if(g.t===RED)r2++;else if(g.t===COIN)c2++}
@@ -284,7 +283,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
     else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe();if(h)Sfx.fx('heal')}
   }
   if(isMatch&&reds){
-    hurtMe(burnOf(reds,1),'Diamonds burn me',true);power+=reds;
+    hurtMe(burnOf(reds,1),'Diamonds burn me',true);
   }
   if(!noGauge){const ck=1;for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
   renderGauges();renderFoe();hud();
@@ -839,7 +838,7 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
 // the killing blow (Jamil): the music cuts and the stage goes dark but for the foe; one white-gold stroke across them; a bell
 // tolls; the board ripples; then the weapon arm goes slack with a clang and the foe staggers; a few white feathers drift
 // down while they speak (the one tell of what the Envoy is). Real-time timers: the hit-stop slows the game clock.
-let ko=null;
+let ko=null,foePool=1;
 function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(2);
   try{Music.hush(1.4,2)}catch(e){}$('stage').classList.add('ko');bump(N/2,N/2,2.4,8);
   const r=$('foe').getBoundingClientRect(),now=performance.now(),rises=foe.revive&&!augRisen;
@@ -1052,6 +1051,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
     if(b==='ward')ward=1;else if(b==='chalice'){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap*.5}renderGauges()}
     else if(b==='foeHurt')foeHp=Math.round(foe.hp*.9);else if(b==='foeSummon')power=capOf()*.5;else if(b==='foeQuick')turns=1;
     logIt(BOONS[b].good?'me':'foe',BOONS[b].n);edges.push(BOONS[b].n)}
+  foePool=Math.max(1,foeHp+armDur.reduce((t,d)=>t+Math.max(0,d),0));  // what the summon bar measures damage against
   Stat.begin(opt&&opt.retry);edges.forEach(e=>Stat.edge(e));
   Stat.tick();
   renderMe();renderFoe();
@@ -1096,8 +1096,8 @@ function step(){
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
-  if(combo>=2&&phase==='player'){  // match chain: a cascade from your own move. Each link knocks 1/5 off the enemy's summon/power bar
-    const cut=capOf()/5,had=power;power=Math.max(0,power-cut);renderFoe();
+  if(combo>=2&&phase==='player'){  // match chain: a cascade from your own move (it no longer drains the summon bar: damage fills it now)
+    renderFoe();
     pop('<span style="color:#ffd166">Chain x'+combo+'</span>');buzz(20)}
   if(combo>=2)showMult(combo,phase==='enemy');
   hit.forEach(k=>{const r=Math.floor(k/N),c=k%N,t=grid[r][c].t;if(t===SP)return;(byCol[t]=byCol[t]||{n:0,x:0,y:0}).n++;byCol[t].x+=c;byCol[t].y+=r});
@@ -1539,7 +1539,7 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
   S(pin-2*u,y0+H+u,4*u,u,'#0a080c')}
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
-function strikeFx(d,p,now){if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;killBlow()}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
+function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*SUMMON_FILL)*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;killBlow()}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
 const base=$('foe').querySelector('.basec');if(!base||!d)return;const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
   const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
   for(let i=0;i<n;i++){let x=0,y=0;const onArm=tp&&!tp.classList.contains('off')&&Math.random()<.8,el=onArm?tp:base,R=onArm?tp.getBoundingClientRect():r;

@@ -658,3 +658,5 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 /* the summon's speech hangs below its portrait frame, tail pointing up at it (it covered the portrait) */
 .art2 #stage:has(#lackey.cameo.on) .speech.lspeech{left:12px;top:calc(96px + 18.6vw);width:calc(23.89% + 18px)}
 .art2 #stage:has(#lackey.cameo.on) .speech.lspeech::before{top:-9px;bottom:auto;border:7px solid transparent;border-bottom:10px solid #d8ccb4;border-top:0}
+/* the summon bar fills from right to left, toward the portrait frame that hangs under its left end (Jamil) */
+.art2 .pw .bar i{margin-left:auto}

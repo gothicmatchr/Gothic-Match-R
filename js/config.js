@@ -54,6 +54,9 @@ const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.3;
 const FREE_KINDS=3;
 // The enemy's Summon/Power bar pulses as a warning once it is this full.
 const SUMMON_WARN=.75;
+// Summon bar (Jamil, Dec 2026): it fills only as the foe takes damage (armour or HP); dealing SUMMON_FILL of the foe's whole
+// pool (HP + armour at the start of the fight) fills it once, so a fight sees a summon 2-3 times. They call for help because they need it.
+const SUMMON_FILL=.33;
 // Force gem charge: hold time to start, full charge seconds, perfect window size, diamonds cleared on a perfect, chain strike limits.
 // Perfect cleave: the current armour piece loses FORCE_CUT[0]..FORCE_CUT[1] % of its strength (+4% per chain link);
 // any excess carries to the next piece. (Was 12-16% off every piece at once: too strong with cascades.)
