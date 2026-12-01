@@ -1,11 +1,11 @@
-Attach: js/palette.js, art/refs/jack_alley_jack_ref.png (framing: where Jack stands), art/refs/jack_alley_houses_photo.jpg (house style).
+Attach: art/refs/palette.txt, art/refs/jack_alley_jack_ref.png (framing: where Jack stands), art/refs/jack_alley_houses_photo.jpg (house style).
 Ask for jack_alley_gpt.png back. Upload it to art/raw/jack_alley_gpt.png, then: python3 tools/art/import_bg.py jack_alley ramps.json
 
 Paint a battle backdrop for a gothic pixel-art game: a NARROW BACK ALLEY in a poor quarter of an old port town, at night. It sits behind the first enemy, a ragged thief in patched leather who stands in the middle of the picture (see the framing reference: his head fills the centre from about 36% down, his shoulders and chest fill the lower 35% almost edge to edge). The backdrop is the stage, not the subject.
 
 FORMAT (important):
 - Portrait, exactly 1024 x 1200 pixels, painted as pixel art at 4x4 screen pixels per art pixel (it will be shrunk to 256 x 300). Every 4x4 block is one flat colour. One pixel size throughout.
-- Every colour from js/palette.js (RAMPS) only. No anti-aliasing, no gradients, no blur, no glow, no soft light; shade with hard steps and dithering.
+- Every colour from palette.txt only. No anti-aliasing, no gradients, no blur, no glow, no soft light; shade with hard steps and dithering.
 - Keep the CENTRE of the picture plain and darker behind his head (a dim far end of the alley). Put the interesting details at the top and down both sides, above his shoulders.
 
 THE SCENE (one-point perspective, looking down the alley, same framing as the reference):
