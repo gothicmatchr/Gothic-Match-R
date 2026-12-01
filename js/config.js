@@ -61,12 +61,12 @@ const SUMMON_WARN=.75;
 // Summon bar (Jamil, Dec 2026): it fills only as the foe takes damage (armour or HP); dealing SUMMON_FILL of the foe's whole
 // pool (HP + armour at the start of the fight) fills it once, so a fight sees a summon 2-3 times. They call for help because they need it.
 const SUMMON_FILL=.33;
-// Force gem charge: hold time to start, full charge seconds, perfect window size, diamonds cleared on a perfect, chain strike limits.
+// Force gem charge: hold time to start, full charge seconds, perfect window size, chain strike limits (a perfect cleave cuts Diamonds without a burn).
 // Perfect cleave: the current armour piece loses FORCE_CUT[0]..FORCE_CUT[1] % of its strength (+4% per chain link);
 // any excess carries to the next piece. (Was 12-16% off every piece at once: too strong with cascades.)
 const FORCE_CUT=[20,26];  // was 24-32 (playtest: cleaves a bit strong)
 // BRUTAL BLOW (the CHAIN_MAX-th perfect Cleave in a row): a big visual moment only (was MAX CHAIN: armour torn off + gold); the chain then resets
-const CHAIN_MAX=5,CHAIN_SPEEDUP=.06,HOLD=.28,CHARGE=1.6,VR=3.4,PERFECT=.08,PERFECT_REDS=5;
+const CHAIN_MAX=5,CHAIN_SPEEDUP=.06,HOLD=.28,CHARGE=1.6,VR=3.4,PERFECT=.08;
 // Falling gems: gravity (cells/s^2), top speed (cells/s), bounce kept on landing (0-1).
 const FALL_G=30,FALL_MAX=13,FALL_BOUNCE=.28;
 // Most moves the enemy's counter can be delayed to. Raise later to allow stacking delays.

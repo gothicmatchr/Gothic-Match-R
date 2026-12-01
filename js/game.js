@@ -1380,10 +1380,10 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   const n=1;freeMove=true;let earned=0;for(let i=0;i<n;i++)earned+=3+Math.floor(Math.random()*3);money+=earned;hud();{const b=cv.getBoundingClientRect();fxAnim('coin',b.left+(c0+.5)*cell,b.top+(r0+.5)*cell)}floats.push({s:'+'+earned+' gold',x:c0+.5,y:r0+.9,life:1.6});
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}
   // the cleave shatters every ordinary gem in its own column within reach (specials are skipped). Diamonds it shatters
-  // burn you, as matching them does: the tradeoff (Jamil). (Perfect releases no longer snipe random diamonds elsewhere.)
+  // burn you, as matching them does: the tradeoff (Jamil); a perfect release cuts them clean. (Perfect releases no longer snipe random diamonds elsewhere.)
   const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
-  if(burnt)hurtMe(burnOf(burnt,1),'Diamonds burn me',true);
+  if(burnt&&!perfect)hurtMe(burnOf(burnt,1),'Diamonds burn me',true);  // a perfect cleave cuts Diamonds clean, no burn (Jamil 1 Dec: chains are the way through a crowded board)
   for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;
   if(ok&&ok!=='tap'&&stkOk()){const b=cv.getBoundingClientRect();blades.push({x:b.left+(c0+.5)*cell,top:b.top-cell*1.5,bot:b.bottom,t:0,gold:!!perfect})}  // the spectral greatsword drops down the column  // cleaved gems split along the cut when they burst (splitGem), instead of popping
   if(ok==='tap'){pixels(c0+.5,r0+.5,[GOLD_R[5],GOLD_R[4]],10,.6);buzz(40)}
