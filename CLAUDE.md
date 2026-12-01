@@ -90,6 +90,8 @@ store assets, privacy policy, closed test).
   Twice./Thrice. hit lands (railOnErupt); the glow's end retreats with it.
 - Board text floats never overlap (first draw steps a float up until clear, f.dy kept). Foe feed (stage right numbers) removed
   with TALLY on: its damage shows on my bar, the red -d float and the red tally. Left feed (my gains) stays.
+- Foe turn: its target line shows at once (enemyMove picks the move at the start; red band + pulsing outline over the gems,
+  drag.t0), LIFT drops to .12 after that wind-up; the tally flies as soon as the foe is due; no "Enemy's turn" plate.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

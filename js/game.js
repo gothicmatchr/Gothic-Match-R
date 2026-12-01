@@ -430,14 +430,16 @@ function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x
 function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;tideDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   if(!twinNow)turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
+  // the band shows at once where the foe will strike (timing pass): the eye goes to that line while the foe winds up
+  const m0=bestEnemyMove();if(m0){const[lo,hi]=span(lineOf(grid,m0.axis,m0.i),m0.o,m0.axis);drag={axis:m0.axis,i:m0.i,o:m0.o,d:0,lo,hi,g:m0.axis==='h'?grid[m0.i][m0.o]:grid[m0.o][m0.i],enemy:true,t0:performance.now()}}
   setTimeout(()=>{
     if(state!=='enemy')return;
-    const m=bestEnemyMove();phase='enemy';
+    const m=m0;phase='enemy';
     if(m)say(healMode&&m.greens?'heal':'attack',true);
     if(m)Stat.note(healMode&&m.greens?'went for a heal':m.four?'4 of a kind':m.dbl?'double':'plain');
     if(m)foeToast(foe.key+(healMode&&m.greens?' reaches for a heal':m.four?' lines up four of a kind':m.dbl?' goes for a double hit':' attacks'));
     if(m){const[lo,hi]=span(lineOf(grid,m.axis,m.i),m.o,m.axis);
-      drag={axis:m.axis,i:m.i,o:m.o,d:0,lo,hi,g:m.axis==='h'?grid[m.i][m.o]:grid[m.o][m.i],enemy:true};em={...m,time:0,done:false};state='enemyAnim'}
+      drag={axis:m.axis,i:m.i,o:m.o,d:0,lo,hi,g:m.axis==='h'?grid[m.i][m.o]:grid[m.o][m.i],enemy:true,t0:drag&&drag.t0};em={...m,time:0,done:false,pre:!!(drag&&drag.t0)};state='enemyAnim'}
     else{hurtMe(foe.hit*2,foe.key+' lunges!');state='idle';afterTurn()}
   },900);
 }
@@ -481,7 +483,7 @@ function refillGem(){let t=rnd();if(!assist)return t;
   else if(Math.random()<assist*.12){const p=piece();if(p<4&&foe.arm[p]&&foe.arm[p][0]!==frozen)t=foe.arm[p][0]}
   return t}
 function enemyTick(dt){
-  em.time+=dt;const LIFT=.4,SLIDE=.7,HOLD=.3;  // was .7/1.1/.5 (Jamil: shorter enemy turns)
+  em.time+=dt;const LIFT=em.pre?.12:.4,SLIDE=.7,HOLD=.3;  // the band already showed during the wind-up  // was .7/1.1/.5 (Jamil: shorter enemy turns)
   if(em.time<LIFT)drag.d=0;
   else if(em.time<LIFT+SLIDE){const p=(em.time-LIFT)/SLIDE,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;drag.d=(em.t-em.o)*cell*e}
   else if(!em.done){em.done=true;drag=null;firstStep=true;mvSlide=true;setLine(grid,em.axis,em.i,slide(lineOf(grid,em.axis,em.i),em.o,em.t));hl={axis:em.axis,i:em.i,life:1.2};shake();buzz(60)}
@@ -1145,7 +1147,7 @@ function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-72,big:v>=40}}  // lands low, just above the feed text (Jamil)
 function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1})}
   if(!tal)return;tal.show=Math.min(tal.v,tal.show+Math.max(60*dt,(tal.v-tal.show)*dt*9));plate();  // counts up, never jumps
-  const idle=(performance.now()-tal.t)/1000>TAL_IDLE&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
+  const idle=((performance.now()-tal.t)/1000>TAL_IDLE||state==='enemyWait')&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
   if(tal.show>=tal.v&&(idle||!tal.foe&&phase==='enemy'))talEnd()}
 function step(){
   const{hit,bonus,big}=matchesIn(types(),'all');
@@ -1831,7 +1833,7 @@ function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shi
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
   if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}gildBoard();HD.under(ctx,cell,size,grid);
-  if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,'+(em&&em.time<.4?.08+.55*em.time:.3).toFixed(2)+')':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
+  if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,'+(drag.t0?Math.min(.3,.06+.4*(performance.now()-drag.t0)/1000):em&&em.time<.4?.08+.55*em.time:.3).toFixed(2)+')':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
   if(hl){ctx.fillStyle='rgba(255,77,94,'+Math.min(.35,hl.life*.5)+')';hl.axis==='h'?ctx.fillRect(0,hl.i*cell,size,cell):ctx.fillRect(hl.i*cell,0,cell,size)}
   if(charge&&state==='charging'&&!charge.crush){const rad=burstSize(charge.f);ctx.fillStyle='rgba(255,209,102,.2)';
     for(let r=Math.max(0,charge.r-rad);r<=Math.min(N-1,charge.r+rad);r++)ctx.fillRect(charge.c*cell+1,r*cell+1,cell-2,cell-2)}
@@ -1912,6 +1914,9 @@ function draw(){
     ctx.save();ctx.globalAlpha=.55+.45*pl;ctx.strokeStyle='#fff2c4';ctx.lineWidth=Math.max(2,cell*.07);ctx.strokeRect(sx*cell+3,sy*cell+3,cell-6,cell-6);
     ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
     ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}
+  if(drag&&drag.enemy&&drag.axis&&drag.t0){const k=Math.min(1,(performance.now()-drag.t0)/350),pl=.75+.25*Math.sin(performance.now()/1000*5),lw=Math.max(2,Math.round(cell*.06));  // the foe's target line, outlined over the gems
+    ctx.save();ctx.globalAlpha=k*pl;ctx.strokeStyle='#ff5a6a';ctx.lineWidth=lw;const a=drag.lo*cell+lw/2,L=(drag.hi-drag.lo+1)*cell-lw;
+    drag.axis==='h'?ctx.strokeRect(a,drag.i*cell+lw/2,L,cell-lw):ctx.strokeRect(drag.i*cell+lw/2,a,cell-lw,L);ctx.restore()}
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
   for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?f.tsz||.44:.62))+'px Marcellus,system-ui,sans-serif';if(f.l0===undefined){f.l0=Math.max(1,f.life);f.dy=0;const w=ctx.measureText(f.s).width/cell+.2,h=(f.big||f.title?.62:.42)+.06;
     for(let k=0;k<6;k++){const hit=floats.some(o=>o!==f&&o._b&&Math.abs(o._b[0]-f.x)<(o._b[2]+w)/2&&Math.abs(o._b[1]-(f.y+f.dy))<(o._b[3]+h)/2);if(!hit)break;f.dy-=h}

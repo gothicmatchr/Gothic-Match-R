@@ -683,3 +683,4 @@ body.scening .thought{display:none!important}
 @keyframes tkIn{from{transform:translateX(48px);opacity:0}}
 @keyframes tkOut{to{transform:translateX(-48px);opacity:0}}
 .art2 .toast:not(:has(.tk:not(.out))){background:none;box-shadow:none}  /* the last line slides out without its box */
+.art2 .box.locked::after{display:none}  /* no 'Enemy's turn' plate (Jamil 1 Dec): 'Moves now', the dimmed board and the foe's target line say it */
