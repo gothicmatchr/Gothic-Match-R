@@ -252,7 +252,8 @@ store assets, privacy policy, closed test).
   crossguard flat along the top of the fist), drawn at dir (4,1) in tools/art/regrip.py FIG and morwen_grip.py; never at a slant.
   The wrist is a joint: pixel.js WRIST (pivot at the top of the fist per foe; Lorcan and Aisling have none) turns the hand by
   Pose.cur.wr: 0 (square) at idle (Jamil 1 Dec; blades may run off stage), W_UP -45 at guard/wind-up (blade stands up like the photo), W_DOWN +15 on the blow, half on follow-through.
-  Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above).
+  Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above),
+  then tools/art/clean_specks.py (removes the reddish magenta fringe imports leave on outlines; 518 cleared 1 Dec).
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
