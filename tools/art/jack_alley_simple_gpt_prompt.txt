@@ -1,0 +1,20 @@
+Attach: art/raw/jack_alley_gpt.png (your last alley), art/refs/jack_style_ref.png (the enemy who stands in front of it), art/refs/palette.txt.
+Ask for jack_alley_simple_gpt.png back. Upload it to art/raw/jack_alley_simple_gpt.png, then: python3 tools/art/import_bg.py jack_alley_simple ramps.json
+
+Repaint your alley backdrop (first attachment): the SAME scene, layout, perspective and lights, but SIMPLER, so it sits behind the enemy (second attachment) instead of competing with him.
+
+The problem: the alley has far more small detail than the enemy. He is shaded in broad, chunky blocks of 3-6 shades per material with clear big shapes; the alley is full of fine cracks, thin beams, small diamond panes and noisy cobbles, so it looks busier and sharper than the character standing in front of it.
+
+Match the enemy's level of detail:
+- Big, flat shapes. Paint each surface (plaster panel, beam, roof, barrel) as 2-4 flat shades with hard edges, like the enemy's leather.
+- Fewer, thicker timber beams: keep only the main frame of each house (posts, floor beams, a few braces). Drop the small decorative ones.
+- Plaster: mostly plain, a few large cracks or stains only. No crazing all over.
+- Windows: keep the lit one on the left and the lantern on the right; show the other windows as simple dark shapes with only a hint of leading.
+- Roof tiles as a few broad bands, not individual tiles. Cobbles as a loose pattern of big stones, darker and quieter toward the centre.
+- Keep the dilapidated barrels, crates and spilled sack, simplified the same way.
+- Keep the washing line and rags, the slice of night sky, stars and crescent moon.
+- Overall a little darker and lower in contrast than the enemy, so he reads first. The centre stays dark and plain.
+
+FORMAT (same as before): portrait 1024 x 1200 (or the same size as your last one), pixel art at 4x4 screen pixels per art pixel (shrunk to 256 x 300), one pixel size, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any characters, people or animals; any text or signs; blood or red liquid; soft light rays or glows.
