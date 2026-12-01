@@ -14,15 +14,19 @@ Panel 1 (left), CALM: leave it exactly as it is.
 Panel 2 (middle), HURT: he has just taken a hard hit. Eyes squeezed shut or nearly shut, brows crushed down and together, deep creases at the bridge of the nose, jaw clenched with the teeth bared in a pained grimace, head still facing forward. A faint darker bruise on one cheekbone. No blood, no red marks, no cuts.
 Panel 3 (right), THREAT: he is about to swing. Eyes wide and glaring straight ahead, brows hard down at the centre, nostrils flared, a wide nasty grin showing his teeth, pulling the scar up with it.
 
-=== VARRO ===
+=== VARRO === (v2, 1 Dec: v1 came back flat and cartoony, copying his flat base face)
+Attach TWO images: art/raw/varro_face_ref.png (Varro, the layout to keep) and art/raw/harrow_face.png (STYLE reference only).
+Save GPT's answer at full size (download the image, not a screenshot). The import takes all three of Varro's panels, calm included.
 
-Edit the attached pixel-art sheet. It shows the same man's head three times on a magenta background. Repaint ONLY his facial expression in panels 2 and 3. Nothing else changes.
+Image 1 is the layout: the same man's head three times on a magenta background. Image 2 is a STYLE reference only (a different man, Harrow): match its rendering, not its face.
 
-Who he is: Varro, a bandit leader in his thirties with a dark beard and a bruise on one cheek. Blustering and in over his head: his bravado keeps cracking. (In the game a bowler hat and a bandana cover his hair and lower face; paint the whole face anyway, the mouth shows when the bandana is knocked off.)
+Repaint the face in all three panels of image 1 as realistic, painterly pixel art at the same level of detail as image 2: real facial anatomy, cheekbones, eye sockets, lids with thickness, nose with a bridge and nostrils, skin shaded in several tones with clusters of pixels for light and shadow, dark stubble and beard rendered strand by strand, deep shadows in the creases. It must not look flat, cartoony or like an emoji: no single-pixel line eyes, no outline-drawn features.
 
-Panel 1 (left), CALM: leave it exactly as it is.
-Panel 2 (middle), HURT: he has just been struck and it shows. Eyes squeezed tight, brows pulled up and together in the middle (more shocked than tough), mouth open in a gasp or a wince with teeth showing inside the beard. No blood, no red marks, no tears.
-Panel 3 (right), THREAT: false bravado. Brows down hard, eyes narrowed in a glare that is trying too hard, a sneer lifting one side of the mouth inside the beard.
+Who he is: Varro, a bandit leader in his thirties, pale-skinned, dark brown hair and a full dark beard, a fading bruise on his left cheek (viewer's right). Blustering and in over his head: his bravado keeps cracking. Same head shape, size and position as image 1.
+
+Panel 1 (left), CALM: wary, tired eyes under heavy lids, brows level, mouth shut inside the beard.
+Panel 2 (middle), HURT: he has just been punched and it shows. Eyes squeezed tight with creases fanning out at the corners, brows pulled up and together in the middle, forehead lines, nose wrinkled, mouth open in a pained gasp with teeth showing inside the beard. No blood, no red marks, no tears.
+Panel 3 (right), THREAT: false bravado. Brows driven down hard toward the nose, eyes narrowed into a glare that is trying too hard, nostrils flared, a sneer lifting one side of the mouth inside the beard.
 
 === RULES (paste under each prompt) ===
 
