@@ -98,6 +98,10 @@ store assets, privacy policy, closed test).
 - Diamond glut (Jamil playtest, 1 Dec): diamonds pile up and crowd the board, too few good ways to clear them, so good
   player matches get scarce. Look at diamond spawn rate (refillGem/assist), clearing tools (Holy water, Goblet power) and
   maybe a cap or decay. Measure first (board diamond share over a fight in balance.js).
+  Measured 1 Dec (human bot, assist on, Harrow/Oren/Lorcan, 24 fights): player slides can't match diamonds (matchesIn 'p'),
+  so they only leave by chance cascades, foe moves, powers. Board diamonds creep ~5.5 -> ~9 over a fight (random board ~8.2);
+  late (turn 12+) 21% of boards hold 10+. Legal moves 100 at <=5 diamonds, 73 at 9-11, 54 at 12+; a 4+ match is on offer
+  80% / 59% / 30% of the time. Fix not chosen yet (soft cap on diamond refills is the obvious lever).
 
 ## Timing pass (1 Dec 2026, evening; audit page: claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX)
 - Results wait for causes: foe HP/armour/summon bars hold while strikes are queued (renderFoe `held`), drop at erupt; my HP holds
