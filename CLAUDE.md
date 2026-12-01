@@ -64,6 +64,9 @@ store assets, privacy policy, closed test).
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
+- Diamond glut (Jamil playtest, 1 Dec): diamonds pile up and crowd the board, too few good ways to clear them, so good
+  player matches get scarce. Look at diamond spawn rate (refillGem/assist), clearing tools (Holy water, Goblet power) and
+  maybe a cap or decay. Measure first (board diamond share over a fight in balance.js).
 
 ## Timing pass (1 Dec 2026, evening; audit page: claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX)
 - Results wait for causes: foe HP/armour/summon bars hold while strikes are queued (renderFoe `held`), drop at erupt; my HP holds
