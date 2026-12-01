@@ -1,5 +1,6 @@
 """Second battle theme, melody and harmony only (drums are synthesised in make_breakcore2.py).
-Gothic atmospheric lofi breakcore, D harmonic minor, 176 BPM. 48 bars = 6 sections of 8 bars,
+Gothic atmospheric lofi breakcore, D harmonic minor, 176 BPM. 128 bars = 16 sections of 8 bars (bars 0-47 the original
+tune; 48-111 a development on a new hook, motif C; 112-127 the peak and outro return; Dec 2026, loop fatigue),
 one chord per bar: Dm | C#dim7 | Dm/F | Gm | Bb | Gm6 | Asus4 | A7, so the loop always turns back into Dm.
 Colour: church organ, a fast baroque harpsichord, celesta, a lofi violin lead and a choir."""
 import os
@@ -37,6 +38,12 @@ B = [('A4', .5), ('Bb4', .5), ('C#5', 1), ('D5', 1), ('E5', 1),  ('F5', 2), ('E5
      ('A4', 1), ('D5', 1), ('F5', 1), ('A5', 1),                ('G5', 1.5), ('F5', .5), ('E5', 1), ('D5', 1),
      ('D5', 1), ('F5', 1), ('Bb5', 2),                          ('G5', 1), ('E5', 1), ('D5', 1), ('Bb4', 1),
      ('A4', 1), ('D5', 1), ('E5', 2),                           ('C#5', 1), ('E5', 1), ('A5', 2)]
+
+# C = the development hook (Dec 2026): rises where A falls, chord tones on every downbeat
+C = [('A4', 1), ('D5', .5), ('E5', .5), ('F5', 2),   ('E5', 1), ('C#5', 1), ('Bb4', 1), ('G4', 1),
+     ('A4', 1.5), ('F4', .5), ('A4', 1), ('D5', 1),  ('D5', 1), ('Bb4', 1), ('G4', 2),
+     ('F5', 1.5), ('D5', .5), ('Bb4', 1), ('F5', 1), ('E5', 2), ('D5', 1), ('Bb4', 1),
+     ('D5', 1), ('E5', 1), ('A4', 2),                ('C#5', 2), ('E5', 1), ('G5', 1)]
 
 def mel(bar0, motif, name, vel, octave=0, sparse=False, legato=.92):
     t = bar0 * BAR
@@ -89,5 +96,27 @@ organ(32, vel=48); bass(32, busy=True, vel=96); harpsi(32, vel=50); choir(32, ve
 mel(32, B, 'Celesta', 46, octave=1, sparse=True)
 # 6. Outro (40-47): thins to organ + celesta hook, lands on A7 so the loop returns to Dm
 organ(40, vel=40); bass(40, bars=4, vel=80); mel(40, A, 'Celesta', 54, octave=1, sparse=True); strings(44, bars=4, vel=40)
+
+# --- development (48-111) ---
+# 7. Low chamber (48-55): organ, bass, 8th harpsichord, violin states the new hook C
+organ(48, vel=40); bass(48); harpsi(48, sixteenths=False, vel=42); mel(48, C, 'Violin', 72)
+# 8. Think groove on C (56-63): busy bass, 16th harpsichord, choir, celesta C up an octave
+bass(56, busy=True); harpsi(56); choir(56, vel=40); mel(56, C, 'Celesta', 60, octave=1)
+# 9. Call and response (64-71): violin hook A, celesta answers with C (sparse)
+organ(64, vel=44); bass(64, busy=True, vel=94); harpsi(64, vel=46); mel(64, A, 'Violin', 78); mel(64, C, 'Celesta', 44, octave=1, sparse=True)
+# 10. Second breakdown (72-79): strings + choir alone, celesta C sparse, organ swells in at the end
+strings(72, vel=46); choir(72, vel=44); mel(72, C, 'Celesta', 52, octave=1, sparse=True, legato=1.1); organ(78, bars=2, vel=54)
+# 11. Build (80-87): organ, busy bass, 8ths then 16ths harpsichord, violin C
+organ(80, vel=44); bass(80, busy=True); harpsi(80, bars=4, sixteenths=False); harpsi(84, bars=4); mel(80, C, 'Violin', 80)
+# 12-13. Second peak (88-103): everything; violin C then B, celesta doubles
+for b0, m1, m2 in ((88, C, B), (96, B, C)):
+    organ(b0, vel=48); bass(b0, busy=True, vel=96); harpsi(b0, vel=50); choir(b0, vel=44); strings(b0, vel=40)
+    mel(b0, m1, 'Violin', 86); mel(b0, m2, 'Celesta', 46, octave=1, sparse=True)
+# 14. Pull back (104-111): organ + strings, celesta A, bass on the turnaround leading home
+organ(104, vel=42); strings(104, vel=42); mel(104, A, 'Celesta', 56, octave=1); bass(108, bars=4, vel=84)
+# --- return (112-127): the peak and the outro again, outro lands on A7 back into the intro ---
+organ(112, vel=48); bass(112, busy=True, vel=96); harpsi(112, vel=50); choir(112, vel=44); mel(112, B, 'Violin', 84)
+mel(112, B, 'Celesta', 46, octave=1, sparse=True)
+organ(120, vel=40); bass(120, bars=4, vel=80); mel(120, A, 'Celesta', 54, octave=1, sparse=True); strings(124, bars=4, vel=40)
 
 print(round(s.save(OUT), 1), 's ->', OUT)

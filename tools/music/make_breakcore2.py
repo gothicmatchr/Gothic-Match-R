@@ -3,7 +3,8 @@ Renders make_gothic2.py / make_rage2.py MIDI with fluidsynth and a synthesised d
 classic patterns (no samples): an Amen-style 4-bar break and a Think-style funk break, cut up with the
 standard breakcore edits: 3-3-2 regrouped chops, machine-gun 32nd snares, snare rushes rising to 64ths,
 reversed hits into the downbeat, half-speed pitched drops, bitcrush, and gabber 4/4 kicks under amen
-chops at the peak. Writes audio/battle_theme2.ogg and audio/battle_theme2_rage.ogg (seamless 48-bar loops).
+chops at the peak. Writes audio/battle_theme2.ogg and audio/battle_theme2_rage.ogg (seamless 128-bar loops: the original
+48 bars, a development on make_gothic2.py's motif C, then the peak and outro return; PLAN below).
 Needs: numpy, scipy, mido, fluidsynth, ffmpeg, a GM soundfont (fluid-soundfont-gm)."""
 import os, wave, subprocess
 import numpy as np, mido
@@ -12,7 +13,11 @@ from scipy.signal import butter, sosfilt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 BUILD = os.path.join(HERE, 'build'); os.makedirs(BUILD, exist_ok=True)
 SF2 = next(p for p in ('/usr/share/sounds/sf2/FluidR3_GM.sf2', '/usr/share/sounds/sf2/default-GM.sf2') if os.path.exists(p))
-SR, BPM, BARS = 44100, 176, 48
+SR, BPM, BARS = 44100, 176, 128
+# drum section per 8 bars (0 intro, 1 amen, 2 think, 3 breakdown, 4 peak, 5 outro; dev: 6 think chops, 7 amen/think trade,
+# 8 second breakdown on think, 9 build, 10 pull back)
+PLAN = [0, 1, 2, 3, 4, 5, 6, 2, 7, 8, 9, 4, 4, 10, 4, 5]
+CRASH = (8, 16, 32, 48, 64, 88, 96, 112)
 BAR = 4 * 60 / BPM; S16 = BAR / 16; L = int(round(BARS * BAR * SR))
 rng = np.random.default_rng(176)
 
@@ -128,7 +133,7 @@ def render_bar(events, gain=1.0):
 def build_drums(rage=False):
     out = np.zeros(L + 4 * SR)
     for bar in range(BARS):
-        sec, r = bar // 8, bar % 8; ev = []; post = None; g = 1.0; gab = False
+        sec, r = PLAN[bar // 8], bar % 8; ev = []; post = None; g = 1.0; gab = False
         if sec == 0:  # intro
             if rage:
                 ev = [(0, gabber(.8)), (6, gabber(.5)), (8, gabber(.8))] + (rush(12, 4) if r == 7 else [])
@@ -167,6 +172,35 @@ def build_drums(rage=False):
             if r == 5: ev = reverse_into(ev)
             if r == 7: ev = ev[:8] + rush(8, 8)
             gab = True
+        elif sec == 6:  # think chops: 3-3-2 regroupings and stutters
+            ev = three32('think') if r % 2 == 0 else chop('think')
+            if r == 3: ev = ev[:12] + machinegun(12, 1, 'think', 4)
+            if r == 7: ev = ev[:8] + rush(8, 8, 'think', 4)
+            gab = rage and r % 4 == 0
+        elif sec == 7:  # amen and think trade bars, half-bar swaps at the turnarounds
+            k = 'amen' if r % 2 == 0 else 'think'; ev = straight(k, bar)
+            if r in (2, 6): ev = ev[:8] + [(st, x) for st, x in straight('think' if k == 'amen' else 'amen', bar) if st >= 8]
+            if r == 5: ev = ev[:12] + machinegun(12, 1)
+            if r == 7: ev = reverse_into(ev)
+            gab = rage
+        elif sec == 8:  # second breakdown: half-speed think (rage: double-time think)
+            if rage:
+                ev = doubletime('think', bar); post = lambda x: crush(x, 7, 2) * .8 + x * .4
+            elif r < 4:
+                ev = halfspeed('think', bar); post = lambda x: filt(x, 'lowpass', 1800); g = .85
+            else:
+                ev = [(st, ride(.45, bell=st % 8 == 0)) for st in range(0, 16, 2)] + ([(0, kick(.8)), (10, kick(.6))] if r >= 5 else [])
+                if r == 7: ev = [e for e in ev if e[0] < 8] + rush(8, 8, 'think', 4)
+        elif sec == 9:  # build: the filter opens bar by bar, snare rushes at the end
+            ev = straight('amen', bar) if r < 6 else chop('amen')
+            f = [900, 1400, 2200, 3400, 5000, 7500, 10000, 10000][r]; post = lambda x, f=f: filt(x, 'lowpass', f); g = .7 + .04 * r
+            if r == 3: ev = ev[:12] + machinegun(12, 1)
+            if r == 7: ev = rush(0, 16)
+            gab = rage and r >= 4
+        elif sec == 10:  # pull back before the return: think under a closing filter, rush into the peak
+            ev = straight('think', bar) if r % 2 == 0 else chop('think')
+            fc = max(900, 8000 * .6 ** r); post = lambda x, fc=fc: filt(x, 'lowpass', fc); g = .9 - .04 * r
+            if r == 7: ev = ev[:8] + rush(8, 8); post = None; g = .9
         else:  # outro: amen sinking under a closing filter, ride alone at the end
             if r < 6 or rage:
                 ev = straight('amen', bar) if r % 2 == 0 else chop('amen')
@@ -179,7 +213,7 @@ def build_drums(rage=False):
         if gab:
             for q in range(4): place(x, gabber(.75 if not rage else .85), q * 4 * S16)
         place(out, x, bar * BAR)
-        if bar in (8, 16, 32) or (rage and bar % 8 == 0 and bar > 0): place(out, crash(.9), bar * BAR)
+        if bar in CRASH or (rage and bar % 8 == 0 and bar > 0): place(out, crash(.9), bar * BAR)
     return drive(filt(out, 'lowpass', 10500), 1.4)  # lofi drum bus
 
 # ---------- melody stems + mix (same chain as theme 1) ----------

@@ -70,7 +70,7 @@ store assets, privacy policy, closed test).
 - **Careful:** three bugs this session came from an inline `// comment` swallowing the code after it on the same line. After any
   edit that appends code behind a comment, re-read the line. Syntax check: `node -e "new Function(require('fs').readFileSync(f,'utf8'))"`.
 - **Render checks:** `python3 -m http.server 8765` + Playwright (pre-installed); fork stops (fight=3 Varro) open the route map, use fight=10.
-- Open from the audit: Varro's theme still 65 s; curse.ogg unused (off-palette colours and dead `.art2` CSS fixed 1 Dec).
+- Open from the audit: curse.ogg unused (off-palette colours and dead `.art2` CSS fixed 1 Dec).
 
 ## Session handoff (30 Nov 2026, night)
 - **Prime directive (Jamil):** AI art is fine, but craft must show everywhere so the game never reads as "AI slop". Hands are
@@ -124,7 +124,7 @@ store assets, privacy policy, closed test).
 - **Remix sounds** rebuilt (tools/music/breakcore_sfx.py → audio/sfx_gpt): breakcore kit + low D bell + synth choir, <7 kHz.
   Original (Kenney foley) is still the default; Jamil dislikes both old sets. Waiting: should Remix be the default.
 - **Music**: every theme loops (`a.loop`); suite fight themes 128 bars (`ext` in make_suite.py: dev section + return);
-  new themes Miguel 13, Zabulon 14, Grey Men 15 (moment themes now 16-19). Varro's theme (65 s, make_breakcore2.py) still short.
+  new themes Miguel 13, Zabulon 14, Grey Men 15 (moment themes now 16-19). Varro's theme 128 bars / 174 s (1 Dec: make_gothic2.py motif C development, make_breakcore2.py PLAN).
   make_suite needs `apt-get install fluidsynth fluid-soundfont-gm` + `pip install mido scipy`.
 - **Isolde face**: Gemini sheet imported with tools/art/import_face_painted.py (import_face.py mis-masks painted skin).
 - Options panel fits the stage and scrolls (Battle log row was cut off).
