@@ -21,7 +21,7 @@ const HD=(()=>{
     August:{light:[224,65,'cool'],rays:{x:224,y:65,beams:[[-.38,7,.13],[-.62,5,.09]]},glows:[[224,65,20,'moon',.4]]},
     Morwen:{light:[29,99,'cool'],rays:{x:29,y:99,beams:[[.35,7,.14]]},glows:[[235,100,14,'moon',.4]],candles:[[81,113],[61,145],[21,152],[65,170],[179,99],[178,152],[198,181],[247,197]]},
     Oren:{light:[78,18,'cool'],rays:{x:78,y:18,beams:[[.35,7,.13],[.6,5,.09]]},glows:[[78,18,16,'moon',.45]],candles:[[24,122],[250,146]]},
-    Dask:{light:[128,40,'warm'],candles:[[44,128],[210,128]]},
+    Dask:{light:[188,95,'warm'],glows:[[45,54,10,'moon',.35]],candles:[[69,37],[188,95],[14,157]]},
     August2:{light:[214,72,'cool'],rays:{x:214,y:72,beams:[[-.4,7,.13]]},glows:[[214,72,18,'moon',.5],[192,190,26,'verdigris',.4]]},
     Lorcan:{light:[214,72,'cool'],rays:{x:214,y:72,beams:[[-.4,7,.13],[-.6,4,.09]]},glows:[[214,72,18,'moon',.5]]},
     Isolde:{light:[214,192,'green'],glows:[[214,192,42,'verdigris',.45]]},
