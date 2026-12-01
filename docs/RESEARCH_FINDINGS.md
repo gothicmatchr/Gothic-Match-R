@@ -164,6 +164,14 @@ Combined 6 battles per enemy:
   Oren 5, Dask 6) before changing any values. To judge the assist: ~10 per enemy each way, comparing only fights where it
   switched on.
 
+### Sound-win audit (BOT=human, assist off, 1 Dec 2026)
+Sound wins / all wins (10 battles each for stops 1-6 and August2, 8 for the rest; not repeatable, so rough):
+Jack 2/10, Harrow 10/10, Varro 10/10, Morwen 2/9, August 0/10 and August2 0/7 (impossible: unbreak), Oren 7/10, Dask 5/8,
+Lorcan 4/7, Isolde 4/7, Aisling 6/6, August3 4/4, Grey Men 3/8, Miguel 8/8, Zabulon always (noArmour).
+- Cause: matches hit the current piece and HP at once, so low-HP foes (Jack, Morwen) fall in 7-14 turns with the cuirass on.
+- Mid-route keepsakes are a coin flip (57-70%); Dask's 63% gates the Miguel route. The bot does not aim at armour.
+- Fix not chosen (Jamil: log only). Levers: cap HP damage while armour stands, or tougher armour on the easy foes.
+
 ## 6. Still open
 1. **Enemy turn length.** DONE 30 Nov (Jamil: trim): `ENEMY_PAUSE` .6, lift/slide/hold .4/.7/.3, READ kept. Was: Options to propose to Jamil before coding (keep `READ`): trim `ENEMY_PAUSE` 1.2 s and the
    0.7/1.1/0.5 s lift-slide-hold in `enemyTick`, or tap to fast-forward the slide.
