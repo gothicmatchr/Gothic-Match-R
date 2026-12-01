@@ -2,10 +2,12 @@
 // short effects are decoded once into Web Audio buffers.
 // Everything starts after the first tap and stops when the game is hidden.
 // The ♪ button opens a panel with Music and Effects volume sliders (remembered).
-const Vol=(()=>{let bgm=.28,sfx=.8;  // music default 28% (Jamil, 1 Dec 2026: he turned it down to 25-30)
-  try{const v=JSON.parse(localStorage.getItem('gothicmatchr-vol')||'null');
+// Both sliders start at 100 (Jamil, 1 Dec 2026). 100 on BGM = 20% under the old 28% default he settled on; 100 on SFX = the old 80%.
+const BGM_FULL=.224,SFX_FULL=.8;
+const Vol=(()=>{let bgm=1,sfx=1;
+  try{const v=JSON.parse(localStorage.getItem('gothicmatchr-vol2')||'null');
     if(v){bgm=+v.bgm;sfx=+v.sfx}else if(localStorage.getItem('gothicmatchr-music')==='off'){bgm=0;sfx=0}}catch(e){}
-  const save=()=>{try{localStorage.setItem('gothicmatchr-vol',JSON.stringify({bgm,sfx}))}catch(e){}};
+  const save=()=>{try{localStorage.setItem('gothicmatchr-vol2',JSON.stringify({bgm,sfx}))}catch(e){}};
   return{get bgm(){return bgm},get sfx(){return sfx},set bgm(v){bgm=v;save()},set sfx(v){sfx=v;save()}};
 })();
 let audioUnlocked=false;
@@ -31,7 +33,7 @@ const Music=(()=>{
   const on=()=>Vol.bgm>0&&audioUnlocked&&!document.hidden;
   let duck=1,duckT=null;  // the killing blow cuts the music, then it comes back (hush)
   function hush(hold,back){clearInterval(duckT);duck=0;apply();const t0=performance.now()+hold*1000;duckT=setInterval(()=>{const k=(performance.now()-t0)/(back*1000);if(k<0)return;duck=Math.min(1,k);apply();if(k>=1){clearInterval(duckT);duckT=null}},60)}
-  function apply(){const v=VOL*Vol.bgm*duck;calm.volume=v*(1-mixT);rageEl.volume=v*mixT}
+  function apply(){const v=VOL*Vol.bgm*BGM_FULL*duck;calm.volume=v*(1-mixT);rageEl.volume=v*mixT}
   function play(){if(!on()){if(Vol.bgm<=0)stop();return}
     for(const a of (mixT>0&&mixT<1)?[calm,rageEl]:[cur]){const p=a.play();if(p&&p.catch)p.catch(()=>{})}apply()}
   function stop(){calm.pause();rageEl.pause()}
@@ -71,11 +73,11 @@ const Sfx=(()=>{
   function get(name,file){const B=buf,x=new XMLHttpRequest();x.open('GET','audio/'+(GPT&&!/^(caw|bark|hiss|poison)$/.test(name)?'sfx_gpt/':'sfx/')+file+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
     x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>(B[name]=B[name]||[]).push(b),()=>{})};x.send()}
   function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    ctx=new AC();master=ctx.createGain();master.gain.value=Vol.sfx;master.connect(ctx.destination);Object.keys(FILES).forEach(load)}
+    ctx=new AC();master=ctx.createGain();master.gain.value=Vol.sfx*SFX_FULL;master.connect(ctx.destination);Object.keys(FILES).forEach(load)}
   // Options > Sounds: Original (recorded foley) or Remix (GPT suite + extra cues); swaps live and is remembered
   function setSet(remix){GPT=!!remix;try{localStorage.setItem('gothicmatchr-sfxset',GPT?'remix':'original')}catch(e){}
     for(const k in FILES)delete FILES[k];Object.assign(FILES,BASE,GPT?EXTRA:{});buf={};if(ctx)Object.keys(FILES).forEach(load)}
-  function setVol(v){if(master)master.gain.value=v}
+  function setVol(v){if(master)master.gain.value=v*SFX_FULL}
   function play(name,rate=1,vol=1,gap=0){
     if(Vol.sfx<=0||!ctx||document.hidden||!buf[name])return;
     const now=performance.now();if(gap&&last[name]&&now-last[name]<gap)return;if(voices>=12)return;last[name]=now;
