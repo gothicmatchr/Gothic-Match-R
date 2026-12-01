@@ -104,6 +104,22 @@ store assets, privacy policy, closed test).
   position (its 1600-pixel scan re-ran as the foe swayed); the rail canvas redraws only while it animates (each redraw is an
   upload); hd2d's rAF waits for game.js's $ (slow phones threw "$ is not defined"). Next if needed: fewer canvases changing per frame.
 
+## Main flowchart (Jamil 1 Dec 2026, from Claude's honest benchmark vs premium phone puzzle games)
+Strong already: gems/board (premium), audio + feel (near premium), identity (armour-breaking story fights), no ads/timers.
+Work in this order:
+1. **Backdrops, one pixel size** (NOW, in route order): only Vane and Zabulon (cathedral) are GPT; the rest are code-drawn
+   (pixel.js alleyV2/pubV2/outdoorV2/cliffV2/roseV2 chapel/coveV2/hallV2/bayV2/stepsV2). Soft painted textures next to crisp
+   foes and gems read as "AI slop". Status: Jack alley ▶ Harrow pub ▶ Varro road ▶ August cliff ▶ Morwen chapel ▶ Oren cove ▶
+   Dask hall ▶ August2 bay ▶ Lorcan town ▶ Isolde steps ▶ Aisling chapel ▶ August3 ▶ Gang fog ▶ Miguel fort.
+2. **Hands/arms read**: Isolde's fist reads as a waving hand, weapons float; foes cropped at the chest, keepsake box covers the weapon arm.
+3. **HUD for phones**: ~10 px texts (weak/resists, Summon, Moves in) too small; player HP = thin rails, no number; 2 empty bottom
+   slots look unfinished; power icons unlabeled; hide Skip in release.
+4. **New-player test** (3-5 people, watch silently), then **stagger systems** (hold half the mechanics for later fights).
+5. **Diamonds rethink**: an unmatchable gem fights the genre's core habit; consider a readable way to clear them.
+6. **Pacing**: trim holds (READ 1.4 s, ENEMY_PAUSE, KILL_HOLD) so waiting never reads as lag.
+7. **Replay/length**: score mode (below); ~12 fights is short for a paid game.
+8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
+
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
