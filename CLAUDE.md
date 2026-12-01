@@ -64,6 +64,11 @@ store assets, privacy policy, closed test).
 ## Session handoff (1 Dec 2026, evening) — start here
 - **Done (all live on main):** gauge buckets = power icons; special-gem glow pools breathe; the full timing pass (see
   "Timing pass" below and the audit page claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX). Jamil: "feels good", "snazzy".
+- **Also done (late):** overdraw cuts and a busy-frame profile (see "Overdraw pass" below); swallowed-code checker
+  (tools/tests/swallowed_code.js) found and removed one dead leftover in art.js. Other sessions pushed living portraits,
+  elbow/grip/wrist and arm colour work in parallel (all merged; see the sections at the end).
+- **Open perf idea (offered, not chosen):** fewer canvases changing per frame (light pools/corner shade only when the board
+  changes, rail into the fx layer); ask whether Jamil's phone ever stutters first.
 - **Next (Jamil's choice):** the diamond glut (measure the board's diamond share first, then fewer spawns / more clears / a cap);
   then score-mode design. Both are in "To do" below.
 - **Waiting on Jamil's phone playtest:** summon hits on impact, quicker gem dust, the 1.4 s summon READ pause (trim if slow),
