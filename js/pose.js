@@ -30,17 +30,18 @@ const Pose=(()=>{
   // Three strike styles (Jamil: not only overhead chops), picked at random per blow, never the same twice running.
   // wrap: the chop circles on round the shoulder as it recovers; the others swing back the way they came.
   // Strike keyframes, relative timing in seconds; hit:1 lands the blow. Angles: 0 = hanging, -180 = up, -270 = across the
-  // body; any equivalent (+-360) may be used, recovery takes the short way back. The right shoulder is only ~45 px from the
+  // body; any equivalent (+-360) may be used, recovery takes the short way back. ELBOW RULE (Jamil, 1 Dec: "broken arm"):
+  // the right elbow only bends one way: rF normalised to -180..180 must be >= 0 (0 = straight); a negative value bends it backwards. The right shoulder is only ~45 px from the
   // stage edge, so wind-ups go UP (overhead, or the forearm folded up), never out to the side, and blows come down across
   // the body (Jamil: weapons left the screen). Each fighter's own set is in PERSONA below.
   const K=(t,e,p,hit)=>({t,e,p:{lU:20,lF:30,lean:0,ty:0,sc:1,...p},...(hit?{hit:1}:{})});
   const STRIKES={
     chop:{k:[K(.20,'out',{rU:-30,rF:-200,lU:66,lF:126,lean:-4,ty:-4,sc:1.02}),    // wind-up: blade cocked up behind the shoulder
       K(.29,'lin',{rU:20,rF:-250,lU:68,lF:80,ty:2,sc:1.06}),                       // over the top, the elbow coming up and in
-      K(.36,'in',{rU:64,rF:-394,lU:70,lF:40,lean:4,ty:9,sc:1.12},1),               // the cut, down across the body at the player
-      K(.52,'out',{rU:70,rF:-394,lU:74,lF:36,lean:5,ty:11,sc:1.13})]},
-    slash:{k:[K(.22,'out',{rU:-150,rF:-90,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),    // blade cocked behind the head
-      K(.36,'in',{rU:-290,rF:-20,lean:7,ty:6,sc:1.1},1),K(.50,'out',{rU:-300,rF:-10,lean:8,ty:7,sc:1.1})]},
+      K(.36,'in',{rU:64,rF:-350,lU:70,lF:40,lean:4,ty:9,sc:1.12},1),               // the cut, down across the body at the player
+      K(.52,'out',{rU:70,rF:-348,lU:74,lF:36,lean:5,ty:11,sc:1.13})]},
+    slash:{k:[K(.22,'out',{rU:-150,rF:-210,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),    // blade cocked behind the head
+      K(.36,'in',{rU:-290,rF:-345,lean:7,ty:6,sc:1.1},1),K(.50,'out',{rU:-300,rF:-340,lean:8,ty:7,sc:1.1})]},
     thrust:{k:[K(.22,'out',{rU:-30,rF:-190,lU:40,lF:60,lean:-5,ty:-4,sc:.98}),    // drawn up and back by the shoulder
       K(.32,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.46,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
     backstab:{k:[K(.24,'out',{rU:4,rF:166,lU:0,lF:0,lean:-6,ty:-3}),               // Aisling: the knife out from behind her, raised with the
@@ -51,7 +52,7 @@ const Pose=(()=>{
     drop:{k:[K(.40,'io',{rU:10,rF:178,lU:8,lF:16,lean:-1,ty:-1}),                  // Morwen: raised point-down and let fall
       K(.52,'in',{rU:20,rF:10,lean:5,ty:10,sc:1.1},1),K(.74,'out',{rU:22,rF:16,lean:6,ty:13,sc:1.1})]},
     jab:{k:[K(.10,'out',{rU:20,rF:150,ty:2,lean:-2}),                               // Poor Jack: fist drawn up to the chest
-      K(.17,'in',{rU:10,rF:-15,lU:24,lF:40,lean:6,ty:7,sc:1.12},1),K(.27,'out',{rU:12,rF:-13,lU:24,lF:40,lean:6,ty:7,sc:1.12})]},
+      K(.17,'in',{rU:10,rF:4,lU:24,lF:40,lean:6,ty:7,sc:1.12},1),K(.27,'out',{rU:12,rF:6,lU:24,lF:40,lean:6,ty:7,sc:1.12})]},
     hook:{k:[K(.18,'out',{rU:-45,rF:-170,lU:40,lF:60,lean:-8,ty:-2}),               // haymaker: cocked high by the ear
       K(.28,'in',{rU:40,rF:-300,lean:9,ty:6,sc:1.12},1),K(.44,'out',{rU:50,rF:-305,lU:18,lF:36,lean:10,ty:7,sc:1.12})]},   // thrown flat across
     flail:{k:[K(.26,'out',{rU:-50,rF:-170,lU:60,lF:90,lean:-9,ty:-5}),              // Varro: too big a wind-up
@@ -72,7 +73,7 @@ const Pose=(()=>{
       K(.49,'in',{rU:24,rF:-295,lean:7,ty:9,sc:1.14}),K(.62,'out',{rU:22,rF:-290,lean:6,ty:8,sc:1.12})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
-      K(.44,'in',{rU:70,rF:-400,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-400,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
+      K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
   // Rest stances (Jamil): elbow by the body, never swung out ("a handbag"); fighters hold the forearm at 12 o'clock,
   // the unskilled (Morwen, Poor Jack's act) let it hang at about 7 o'clock.
   // Each fighter's own resting stance, idle motion (hz; sway sizes in deg/px; jit = a fast tremble) and strike set.

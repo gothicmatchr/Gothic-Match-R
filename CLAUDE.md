@@ -226,5 +226,8 @@ store assets, privacy policy, closed test).
   by the mean gap to the body: August, August3, Aisling forearm skin; Isolde, Gang leather; Miguel skin+leather). The full re-shade
   made the others blotchy: use it only for creased cloth. Re-running an arm import (regrip etc.) undoes this: run the tool again.
 
+- **Elbow rule** (Jamil 1 Dec: "broken arm" look): the right elbow bends one way only. In every STRIKES/PERSONA pose, rF normalised
+  to -180..180 must be >= 0 (0 = straight; ~ +-180 = fully folded is fine). Fixed: chop and reap blows, all slash keys, jab.
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
