@@ -12,7 +12,8 @@ When back: read the "Log while Claude was away" section at the end of `AGENTS.md
 - Play compliance: original IP only, offline, no personal data, **no blood** (bruises/cuts/dents), no rapid flashing.
 - Weak phones (Mali-G57 class): no live shadowBlur, no CSS/canvas filters, capped particles, music streamed via `<audio>`.
 - Art: gothic SotN-inspired pixel art, palette-only (`js/palette.js`), one pixel size, never CSS-scale/rotate pixel art.
-- Audio: gothic lofi breakcore, D harmonic minor; sound effects are recorded foley (Kenney CC0, `tools/music/foley_sfx.py`); caw/bark/hiss/poison/drain still synth. Options > Sounds switches Original/Remix (GPT synth suite, audio/sfx_gpt; `?sfx=gpt` forces Remix) + 16 extra cues via `Sfx.fx()`.
+- Audio: gothic lofi breakcore, D harmonic minor; sound effects = the one Remix set (real Kenney CC0 foley, `tools/music/foundry_sfx.py` → audio/sfx_gpt;
+  old Original set and its switch deleted 1 Dec); caw/bark/hiss/poison still synth in audio/sfx. Falling gems clack in their own material on landing (Sfx.land).
 - Visual signposting over text tutorials. `TEST_SLINGS` stays off.
 
 ## File map (classic scripts, load order = index.html)
@@ -126,7 +127,6 @@ store assets, privacy policy, closed test).
   driven low band on big hits; cascades lean up 3.5%/step, no scale. Kenney Impact/RPG/Casino/Interface packs (Jamil uploaded the zips; only used clips copied into foley_src); 3 takes per gem. Plus gem = liquid plop (plop() sweeps a
   real soft impact; stand-in until Jamil records liquid). Drag shove: Sfx.nudge per cell crossed (Remix only).
   Next: Jamil records real material strikes on his phone → foley_src → remap in foundry_sfx.py.
-  Original (Kenney foley) is still the default; Jamil dislikes both old sets. Waiting: should Remix be the default.
 - **Music**: every theme loops (`a.loop`); suite fight themes 128 bars (`ext` in make_suite.py: dev section + return);
   new themes Miguel 13, Zabulon 14, Grey Men 15 (moment themes now 16-19). Varro's theme 128 bars / 174 s (1 Dec: make_gothic2.py motif C development, make_breakcore2.py PLAN).
   make_suite needs `apt-get install fluidsynth fluid-soundfont-gm` + `pip install mido scipy`.

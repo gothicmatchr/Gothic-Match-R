@@ -60,9 +60,9 @@ const Sfx=(()=>{
   const FILES={match:.45,pop:.5,forge:.5,gold:.6,gold_perfect:.7,fizzle:.45,sling:.5,bucket:.65,clunk:.55,snap:.5,spill:.35,hit:.8,crush:.9,anvil:.8,hiss:.5,caw:.55,bark:.6,vial:.6,poison:.6,drain:.6,boom:.55}; // name: volume
   // D harmonic minor, in semitones from D: each gem in a match chain rings one step higher, up to a fifth
   const SCALE=[0,2,3,5,7];  // tops out a fifth up (Jamil: higher notes got too shrill)
-  // ?sfx=gpt: the Remix set (audio/sfx_gpt, tools/music/foundry_sfx.py: real foley, one material per gem, shared stone room) replaces the recorded set, and the
+  // The Remix set (audio/sfx_gpt, tools/music/foundry_sfx.py: real foley, one material per gem, shared stone room) replaces the recorded set, and the
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
-  let GPT=/[?&]sfx=gpt/.test(location.search);try{if(!GPT)GPT=localStorage.getItem('gothicmatchr-sfxset')==='remix'}catch(e){}
+  let GPT=true;  // 1 Dec 2026 (Jamil): Remix is the only set; the old foley set and the Original/Remix switch are gone
   const BASE=Object.assign({},FILES),TAKES={match:3,clunk:2,hit:3,gold:2,footstep:2,pop0:3,pop1:3,pop2:3,pop3:3,pop4:3,pop5:3,nudge:3};
   const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5};
   if(GPT)Object.assign(FILES,EXTRA);
@@ -93,6 +93,8 @@ const Sfx=(()=>{
     pop:(t,low)=>GPT&&buf['pop'+t%6]?play('pop'+t%6,(low?.88:1)*(.96+Math.random()*.08),.9,22):play('pop',(low?.5:1)*Math.pow(2,[0,3,7,0,7,3][t%6]/12),.9,22),  // a glass tick on a D minor chord tone per gem kind
     forge:()=>play('forge'),
     gold:(perfect,link)=>play(perfect?'gold_perfect':'gold',step(Math.min(link||0,4))),
+    land:(t,v)=>{const now=performance.now();if(now-(last.land||0)<32)return;last.land=now;  // a falling gem lands: it clacks in its own material, harder the faster it fell
+      play(t<6&&buf['pop'+t]?'pop'+t:'nudge',.78+Math.random()*.1,Math.min(.6,.12+v*.035))},
     fizzle:()=>play('fizzle'),
     nudge:()=>play('nudge',.94+Math.random()*.12,1,45),  // Remix only: a dragged gem shoves its neighbour
     sling:()=>play('sling'),
@@ -133,8 +135,6 @@ const Sfx=(()=>{
   setInterval(showTrack,1000);  // battle starts change the track too
   if(sfxIn){sfxIn.addEventListener('input',()=>{Vol.sfx=sfxIn.value/100;Sfx.setVol(Vol.sfx);show()});
     sfxIn.addEventListener('change',()=>Sfx.match(4))}  // preview the effects level when the slider is let go
-  const ss=document.getElementById('sfxSet'),sn=document.getElementById('sfxSetName'),showSet=()=>{if(sn)sn.textContent=Sfx.remix?'Remix':'Original'};
-  if(ss)ss.addEventListener('click',()=>{unlock();Sfx.setSet(!Sfx.remix);showSet();setTimeout(()=>Sfx.hit(),400)});showSet();
   const sb=document.getElementById('storyBtn'),sbn=document.getElementById('storyName'),showStory=()=>{if(sbn)sbn.textContent=STORYMODE?'Story':'Normal'};
   if(sb)sb.addEventListener('click',()=>{STORYMODE=!STORYMODE;try{localStorage.setItem('gothicmatchr-story',STORYMODE?'1':'0')}catch(e){}showStory()});showStory();
   show();

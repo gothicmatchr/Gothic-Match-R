@@ -88,7 +88,7 @@ function renderFoe(){if(foe&&foe.noArmour&&!rage&&state!=='over'&&rageDue()){rag
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills
   $('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
-  {const w=!foe.noSummon&&power>=capOf()*SUMMON_WARN;if(w&&!renderFoe.w)Sfx.fx('power_full');renderFoe.w=w}  // ?sfx=gpt: warning shimmer as the Summon bar nears full
+  {const w=!foe.noSummon&&power>=capOf()*SUMMON_WARN;if(w&&!renderFoe.w)Sfx.fx('power_full');renderFoe.w=w}  // warning shimmer as the Summon bar nears full
   const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>(foe.every||EVERY));
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&Prog.on('glove')){addMoney(12);floats.push({s:'+12 gold',x:N/2,y:1,life:1.5,col:'#e8d08a'})}  // Cutpurse Glove
@@ -1613,7 +1613,7 @@ function frame(now){
     const g=grid[r][c];if(!g||holdGems)continue;const[tx,ty]=tg[r][c];
     if(drag&&drag.g===g&&drag.axis){g.x=tx;g.y=ty;continue}
     if(state==='falling'&&(ty-g.y>.002||g.vy)){g.vy=Math.min(FALL_MAX,(g.vy||0)+FALL_G*dt);g.y+=g.vy*dt;
-      if(g.y>=ty){g.y=ty;const v=g.vy;if(v>2.2){g.vy=-v*FALL_BOUNCE;g.sq=Math.min(.22,v*.018);const b=r+1<N&&grid[r+1][c];if(b){b.jv=(b.jv||0)+v*.06}}else{g.vy=0}}
+      if(g.y>=ty){g.y=ty;const v=g.vy;if(v>2.2){Sfx.land(g.t,v);g.vy=-v*FALL_BOUNCE;g.sq=Math.min(.22,v*.018);const b=r+1<N&&grid[r+1][c];if(b){b.jv=(b.jv||0)+v*.06}}else{g.vy=0}}
       settled=false}
     else if(state!=='falling'||g.y>ty)g.y+=(ty-g.y)*kk;
     let side=false;if(grav&&state==='falling'&&((tx-g.x)*grav>.002||g.gx)){side=true;g.gx=Math.min(FALL_MAX,(g.gx||0)+FALL_G*dt);g.x+=grav*g.gx*dt;  // Undertow: gems fall sideways
