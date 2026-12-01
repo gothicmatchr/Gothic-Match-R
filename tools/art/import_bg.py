@@ -1,7 +1,7 @@
 """Import a GPT backdrop (art/raw/<name>_gpt.png) into img/bg/<name>.png: 256 x 300, box-averaged, palette-snapped,
-then calmed so the foe reads first (Jamil 1 Dec, option B): lone specks cleaned twice, every colour one step darker on its
-ramp except gold (lamps, lit windows). --raw skips the calming.
-Usage: python3 tools/art/import_bg.py <name> ramps.json [--raw]
+as painted. Jamil 1 Dec: ask GPT for SIMPLE shapes matched to the foe (tools/art/jack_alley_simple_gpt_prompt.txt) and import
+it raw. --calm cleans lone specks twice and puts every colour one step darker except gold (a fallback for busy paintings).
+Usage: python3 tools/art/import_bg.py <name> ramps.json [--calm]
 """
 import sys, json
 import numpy as np
@@ -12,7 +12,7 @@ cols = [(k, i, c) for k in ramps for i, c in enumerate(ramps[k])]
 P = np.array([[int(c[j:j + 2], 16) for j in (1, 3, 5)] for _, _, c in cols], float)
 rm = np.asarray(Image.open(f'art/raw/{name}_gpt.png').convert('RGB').resize((256, 300), Image.BOX), float)
 idx = ((rm[:, :, None, :] - P[None, None]) ** 2).sum(-1).argmin(-1)
-if '--raw' not in sys.argv:
+if '--calm' in sys.argv:
     H, W = idx.shape
     for _ in range(2):  # a pixel unlike all four neighbours takes their most common colour
         a = idx.copy()

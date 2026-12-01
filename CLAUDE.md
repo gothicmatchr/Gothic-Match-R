@@ -111,7 +111,7 @@ Strong already: gems/board (premium), audio + feel (near premium), identity (arm
 Work in this order:
 1. **Backdrops, one pixel size** (NOW, in route order): only Vane and Zabulon (cathedral) are GPT; the rest are code-drawn
    (pixel.js alleyV2/pubV2/outdoorV2/cliffV2/roseV2 chapel/coveV2/hallV2/bayV2/stepsV2). Soft painted textures next to crisp
-   foes and gems read as "AI slop". Status: Jack alley (GPT, done 1 Dec) ▶ Harrow pub ▶ Varro road ▶ August cliff ▶ Morwen chapel ▶ Oren cove ▶
+   foes and gems read as "AI slop". Status: Jack alley (GPT, done 1 Dec: simple-shapes repaint, raw import; recipe = jack_alley_simple_gpt_prompt.txt + import_bg.py) ▶ Harrow pub ▶ Varro road ▶ August cliff ▶ Morwen chapel ▶ Oren cove ▶
    Dask hall ▶ August2 bay ▶ Lorcan town ▶ Isolde steps ▶ Aisling chapel ▶ August3 ▶ Gang fog ▶ Miguel fort.
 2. **Hands/arms read**: Isolde's fist reads as a waving hand, weapons float; foes cropped at the chest, keepsake box covers the weapon arm.
 3. **HUD for phones**: ~10 px texts (weak/resists, Summon, Moves in) too small; player HP = thin rails, no number; 2 empty bottom
