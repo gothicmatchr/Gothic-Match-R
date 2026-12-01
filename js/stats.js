@@ -10,7 +10,7 @@ const Stat=(()=>{
   const now=()=>performance.now();
   function take(){return{fh:foeHp,ar:armDur?armDur.slice():[],hp,g:money}}
   function begin(retry){if(B&&B.acts.length)end('abandoned');
-    B={foe:foe.name,key:foe.key,max:foe.hp,every:foe.every||EVERY,retry:!!retry,t0:now(),hp0:hp,g0:money,ar0:armDur.slice(),
+    B={foe:foe.name,key:foe.key,pn:[0,1,2,3].map(i=>PIECES[i]),max:foe.hp,every:foe.every||EVERY,retry:!!retry,t0:now(),hp0:hp,g0:money,ar0:armDur.slice(),
        relics:Prog.p.equipped.slice(),edges:[],acts:[],pturn:0,eturn:0,minHp:hp,res:null};cur=null;snap=take()}
   function edge(n){if(B)B.edges.push(n)}
   // start a new labelled action (who: 'you' | 'foe' | 'sys')
@@ -30,8 +30,8 @@ const Stat=(()=>{
     B.minHp=Math.min(B.minHp,s.hp);snap=s}
   function end(res){if(!B)return;tick();B.res=res;B.t1=now();B.hp1=hp;B.fh1=foeHp;B.g1=money;all.push(B);if(all.length>8)all.shift();B=null;cur=null}
   const sum=(xs,f)=>xs.reduce((a,x)=>a+f(x),0),r0=v=>Math.round(v);
-  function line(a){const K=Object.entries(a.kinds).map(([k,n])=>KN[k]+'×'+n).join(' '),ad=sum(a.ad,v=>v),bits=[];
-    if(a.fd)bits.push('foe −'+r0(a.fd)+' HP');if(ad)bits.push('armour −'+r0(ad)+' ('+a.ad.map((v,i)=>v?PIECES[i].split(' ')[0]+' '+r0(v):'').filter(Boolean).join(', ')+')');
+  function line(a,pn){pn=pn||PIECES;const K=Object.entries(a.kinds).map(([k,n])=>KN[k]+'×'+n).join(' '),ad=sum(a.ad,v=>v),bits=[];
+    if(a.fd)bits.push('foe −'+r0(a.fd)+' HP');if(ad)bits.push('armour −'+r0(ad)+' ('+a.ad.map((v,i)=>v?pn[i].split(' ')[0]+' '+r0(v):'').filter(Boolean).join(', ')+')');
     if(a.fh)bits.push('foe +'+r0(a.fh)+' HP');if(a.md)bits.push('you −'+r0(a.md));if(a.mh)bits.push('you +'+r0(a.mh));if(a.gold)bits.push((a.gold>0?'+':'')+a.gold+' gold');
     const extra=[K,a.chain>1?'chain x'+a.chain:'',a.multi?'multi x'+a.multi:'',...a.notes].filter(Boolean).join(' · ');
     return`${a.t.toFixed(0).padStart(4)}s ${a.who==='you'?'YOU ':a.who==='foe'?'FOE ':'    '} ${a.label}${extra?' ['+extra+']':''}${bits.length?' → '+bits.join(', '):''}`}
@@ -40,7 +40,7 @@ const Stat=(()=>{
     const ad=a=>sum(a.ad,v=>v),out=[];
     out.push(`=== ${b.foe}${b.retry?' (retry)':''} · HP ${b.max} · acts every ${b.every} · armour ${b.ar0.map(r0).join('/')} ===`);
     out.push(`relics: ${b.relics.join(', ')||'none'} · edges: ${b.edges.join('; ')||'none'} · start HP ${b.hp0} · gold ${b.g0}${STORYMODE?' · STORY MODE':''}`);
-    let lt=null;for(const a of A){const k=a.ph==='foe'?'E'+a.turn:'P'+a.turn;if(k!==lt){out.push(a.ph==='foe'?`-- enemy turn ${a.turn+1} --`:`-- your turn ${a.turn+1} --`);lt=k}out.push(line(a))}
+    let lt=null;for(const a of A){const k=a.ph==='foe'?'E'+a.turn:'P'+a.turn;if(k!==lt){out.push(a.ph==='foe'?`-- enemy turn ${a.turn+1} --`:`-- your turn ${a.turn+1} --`);lt=k}out.push(line(a,b.pn))}
     const dur=((b.t1||now())-b.t0)/1000;
     out.push(`=== RESULT: ${b.res||'in progress'} · ${b.pturn} of your turns, ${b.eturn} enemy turns, ${Math.floor(dur/60)}m${r0(dur%60)}s · your HP ${b.hp1??hp} (lowest ${b.minHp}) · foe HP ${r0(b.fh1??foeHp)} ===`);
     out.push(`dealt: HP ${r0(sum(A,a=>a.fd))} [${by(you,a=>a.fd)}] · armour ${r0(sum(A,ad))} [${by(you,ad)}]`);
