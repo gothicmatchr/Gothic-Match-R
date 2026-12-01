@@ -47,12 +47,33 @@ out[:, 3 * GW:][st] = B[st]
 base = B.copy(); base[st] = A[st]
 Image.fromarray(out, 'RGBA').save('img/bodies/Harrow.png', optimize=True)
 Image.fromarray(base, 'RGBA').save('img/bodies/Harrow_base.png', optimize=True)
-# his upper-arm art had a studded leather cap over the sleeve (old armour): repaint it as the shirt sleeve, by brightness
+# his upper arms: clean shirt sleeves painted from each upper arm's outline (the old art had studded leather caps over the
+# sleeve, the old armour), lit from the upper left like the body: outline, highlight edge, shadow side, two folds, a rolled cuff
 ar = np.array(Image.open('img/bodies/Harrow_arms.png').convert('RGBA')); PW = ar.shape[1] // 4
-BONE = [np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) for c in ramps['bone']]
+from collections import Counter  # the shirt's own four commonest light tones on the new body, dark to light
+sh = Counter(tuple(c) for c in base[(base[..., 3] > 0) & (lum(base) > 110) & (yy > 90)][:, :3].tolist()).most_common(6)
+BONE = sorted([np.array(c) for c, _ in sh[:4]], key=lambda c: c @ [.3, .59, .11]); INK = np.array([int(ramps['obsidian'][0][i:i + 2], 16) for i in (1, 3, 5)])
+from scipy.ndimage import distance_transform_edt
 for q in (0, 2):
-    pn = ar[:, q * PW:(q + 1) * PW]; L = lum(pn); r, g, b = (pn[..., i].astype(int) for i in range(3))
-    sel = (pn[..., 3] > 0) & (L >= 22) & (L < 110) & (r >= g) & (g >= b - 4)
-    for y, x in zip(*np.where(sel)): pn[y, x, :3] = BONE[1 + min(2, int((L[y, x] - 22) / 30))]
+    pn = ar[:, q * PW:(q + 1) * PW]; m = pn[..., 3] > 0
+    if not m.any(): continue
+    ys, xs = np.where(m); y0, y1 = ys.min(), ys.max(); cx = xs.mean()
+    d = distance_transform_edt(m); col = np.zeros(m.shape, int) + 2
+    for y in range(y0, y1 + 1):
+        row = np.where(m[y])[0]
+        if not len(row): continue
+        a, b = row.min(), row.max(); w = max(1, b - a)
+        for x in row:
+            t = (x - a) / w
+            col[y, x] = 3 if t < .2 else 1 if t > .72 else 2
+    k = y1 - y0
+    for fy, fx in ((.35, .45), (.6, .55)):  # folds: short diagonal creases
+        for n in range(max(2, k // 8)):
+            y = int(y0 + fy * k) + n; x = int(cx + (fx - .5) * 8) + n // 2
+            if 0 <= y < m.shape[0] and 0 <= x < m.shape[1] and m[y, x]: col[y, x] = 1
+    cuff = (np.arange(m.shape[0])[:, None] >= y1 - max(3, k // 7)) & m
+    col[cuff] = np.where(col[cuff] == 3, 2, 1)
+    cuffline = (np.arange(m.shape[0])[:, None] == y1 - max(3, k // 7)) & m; col[cuffline] = 0
+    pn[m, :3] = np.array(BONE)[col[m]]; pn[m & (d <= 1), :3] = INK
 Image.fromarray(ar).save('img/bodies/Harrow_arms.png', optimize=True)
 print('pauldrons', int(pd.sum()), 'cap', int(cap.sum()), 'strap', int(st.sum()))
