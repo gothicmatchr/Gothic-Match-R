@@ -478,7 +478,7 @@ function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.leng
   if(Math.random()<ARCHER_MISS){const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&x>=0&&y<N&&x<N&&grid[y][x].t<TYPES);if(nb.length){const[y,x]=nb[Math.floor(Math.random()*nb.length)];return{r:y,c:x,cleaveShot:true,miss:true}}}
   return{r,c,cleaveShot:true,miss:false}}
 function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave shot)':''));const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
-  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');L.classList.remove('jack');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
+  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');L.classList.remove('jack');L.classList.add('archer');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
   const AC=L.firstChild;if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
   pop('<span style="color:#c8a070">'+(forced?'Varro panics: '+LACKEY.name+'.</span><small>Four cleave gems. He fears what comes':cult?foe.name+' calls '+LACKEY.name+'.</span><small>Varro\'s archer, shooting for his life':'Varro calls '+LACKEY.name+'.</span><small>His archer')+'</small>','foe');
@@ -487,14 +487,13 @@ function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave s
   if(tgt){}else if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
   else{const row=[];for(let c=0;c<N;c++){const t=grid[N-1][c].t;if(t<SP)row.push(c)}tgt={r:N-1,c:row.length?row[Math.floor(Math.random()*row.length)]:0,special:false}}
   setTimeout(()=>{if(state!=='lackey')return;const Q=tgt.cleaveShot?LACKEY.aim:tgt.special?LL.special:LL.none;sayL(Q[Math.floor(Math.random()*Q.length)])},900);
-  setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');if(AC&&AC.frame)AC.frame(2);const tp=AC&&AC.tip||[.85,.54];
-    const a=L.getBoundingClientRect(),br=cv.getBoundingClientRect(),sx=a.left+a.width*tp[0],sy=a.top+a.height*tp[1],tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
-    arrow={x:sx,y:sy,sx,sy,tx,ty,t:0,dur:.6,tgt}},1900);
+  setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');if(AC&&AC.frame)AC.frame(2);Sfx.snap();  // she looses: no arrow flies (Jamil), the gem just takes the strike
+    const br=cv.getBoundingClientRect(),tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
+    setTimeout(()=>{if(state==='lackey')archerHit({tx,ty,tgt})},160)},1900);
 }
 let arrow=null;
-function arrowTick(dt){const A=arrow;A.t+=dt;const k=Math.min(1,A.t/A.dur);A.x=A.sx+(A.tx-A.sx)*k;A.y=A.sy+(A.ty-A.sy)*k;
-  if(k<1)return;
-  arrow=null;$('lackey').classList.remove('on','shoot');const T=A.tgt,cells=[[T.r,T.c]];
+function archerHit(A){fxAnim('strike',A.tx,A.ty);Sfx.hit(false);
+  setTimeout(()=>$('lackey').classList.remove('on','shoot'),450);const T=A.tgt,cells=[[T.r,T.c]];  // she fades out once the gem breaks
   if(T.cleaveShot){const g=grid[T.r][T.c];rings.push({x:A.tx,y:A.ty,t:0});shake('board');buzz([40,30,100]);
     if(!T.miss&&g.t===SP){vanishCleave(g,true);burstFx(A.tx,A.ty,['#ffffff','#eceef2','#c9a24a','#7a5a3a'],40,cell*7);Sfx.clunk(true);
       pop('<span style="color:#c8a070">'+LACKEY.name+' shatters a cleave gem.</span>','foe');setTimeout(()=>say('relief',true),500)}
@@ -539,7 +538,7 @@ function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=
     ctx.fillStyle='#eceef2';ctx.fillRect(x-u,y,u*2,u*2);ctx.fillRect(x-u/2,y+u*2,u,u)}}                 // head
 // Isolde's summon: Jack Lorcan slides in beside her and stabs you, again and again (JACK_STABS blows of foe.stab; a ward stops one)
 function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',true);
-  const L=$('lackey');if(L.dataset.who!=='jack'){L.innerHTML='';L.appendChild(jackArt());L.dataset.who='jack'}L.classList.add('jack');
+  const L=$('lackey');if(L.dataset.who!=='jack'){L.innerHTML='';L.appendChild(jackArt());L.dataset.who='jack'}L.style.aspectRatio='1';L.classList.remove('archer');L.classList.add('jack');
   L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');
   pop('<span style="color:#c8a070">'+foe.key+' calls Jack.</span><small>A dagger, coming for me</small>','foe');
   setTimeout(()=>{if(state==='lackey')sayL(JACK_LINES[Math.floor(Math.random()*JACK_LINES.length)])},700);
@@ -1626,7 +1625,6 @@ function frame(now){
   boxTick(dt);dustTick(dt);for(const f of forges){if(!f.pulled){f.pulled=1;bump(f.x+.5,f.y+.5,-.7,2)}const was=f.t<.32;f.t+=dt;if(was&&f.t>=.32)bump(f.x+.5,f.y+.5,1,2)}forges=forges.filter(f=>f.t<.95);  // neighbours lean in, then snap out as the special forms
   if(state==='crushDrop')crushDropTick(dt);else if(state==='crushAim')aimTick(dt);else if(state==='rage')rageTick(dt);
   else if(state==='enemyAnim')enemyTick(dt);
-  else if(state==='lackey'&&arrow)arrowTick(dt);
   else if(state==='lackey'&&volley)volleyTick(dt);
   else if(state==='lackey'&&knives)knivesTick(dt);
   else if(state==='lackey'&&stillT)stillTick(dt);
