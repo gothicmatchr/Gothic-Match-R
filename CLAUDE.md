@@ -70,8 +70,7 @@ store assets, privacy policy, closed test).
 - **Careful:** three bugs this session came from an inline `// comment` swallowing the code after it on the same line. After any
   edit that appends code behind a comment, re-read the line. Syntax check: `node -e "new Function(require('fs').readFileSync(f,'utf8'))"`.
 - **Render checks:** `python3 -m http.server 8765` + Playwright (pre-installed); fork stops (fight=3 Varro) open the route map, use fight=10.
-- Open from the audit: off-palette colours in board2.js parchment speckle, crow.js and jack.js; stacked duplicate `.art2` CSS rules
-  (needs a render check before merging); Varro's theme still 65 s; curse.ogg unused.
+- Open from the audit: Varro's theme still 65 s; curse.ogg unused (off-palette colours and dead `.art2` CSS fixed 1 Dec).
 
 ## Session handoff (30 Nov 2026, night)
 - **Prime directive (Jamil):** AI art is fine, but craft must show everywhere so the game never reads as "AI slop". Hands are
