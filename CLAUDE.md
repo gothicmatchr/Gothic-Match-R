@@ -61,7 +61,20 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (1 Dec 2026) — start here
+## Session handoff (1 Dec 2026, afternoon) — start here
+- **Done this session (all live on main):** Remix = the only sound set (real Kenney foley, gem materials, liquid plop for Plus,
+  drag shove, landing clacks); BGM/SFX sliders start at 100 (BGM_FULL/SFX_FULL in audio.js, storage key gothicmatchr-vol2);
+  cleave lesson said on forge; fives (pause, bell, "Five.", gilded cleave, counts, 10 lifetime = gilded board edge, Prog.five);
+  Raphon relishes big matches (THOUGHTS in game.js, VOICES.md rule); gauge buckets = domed trunks (chestArt in board2.js, 6 studs);
+  Options button = leather wrap (code-drawn --cloth, img/ui/bow.png unused); August3 face fixed (old beard baked into helm/cuirass
+  sheet cleared, full beard grafted); HD-2D light for every stage (see "HD-2D light" below). Jamil: "all seems fine".
+- **Rejected/parked:** reliquary caskets and slimmer gauge layouts (mockups shown; Jamil keeps trunks in the bottom row for now).
+- **Waiting on Jamil:** phone liquid recordings (bottle slosh, drips, pour) → foley_src → foundry_sfx.py pop2; maybe stronger rim light.
+- **Open:** August3's grey crown piece floats above his head (helm armour layer); new HD-2D scenes need a SCENE entry in hd2d.js.
+- **Env:** this repo has a personal cloud environment allowing kenney.nl, but kenney.nl refuses automated downloads: Jamil
+  downloads packs and uploads the zips (only used clips go into tools/music/foley_src). Fresh container: `pip install scipy`.
+
+## Session handoff (1 Dec 2026, morning)
 - **Waiting on Jamil:** phone playtest of everything in "Latest (1 Dec)" below (tally, summon frame + portraits, summon bar from
   damage, one-item sound wins, road hints, HUD/ward frame, looping themes, Remix sounds); whether Remix becomes the default;
   Jack Lorcan's GPT portrait redraw (send GPT a crop of img/jack_summon.png as the reference; row 1 of img/summons.png, re-run
