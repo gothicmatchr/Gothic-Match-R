@@ -60,19 +60,19 @@ def weapon(grip_len=11, grip_w=2.2, grip_ramp='leather', pommel='gold', guard='g
 SKIN = (0, ('skin',), None); WRAP = (2, ('skin', 'bone'), None)
 GLOVE = lambda leather, stitch: (1, ('leather', 'bone'), [RAMPS[leather], RAMPS[stitch]])
 FIG = {
-    'Jack':   (212, 161, 22, WRAP, (2, 1), dict(grip_len=10, grip_w=2, grip_ramp='leather', pommel='leather', guard='obsidian', guard_half=2.5, guard_t=1.5, blade=20, blade_w=5, fuller=False), 214, 55),
-    'Harrow': (210, 161, 22, SKIN, (2, 1), dict(grip_len=10, grip_w=2.2, grip_ramp='leather', pommel='obsidian', guard='obsidian', guard_half=4, guard_t=2, blade=24, blade_w=6, blade_ramp='obsidian', fuller=False, serrate=True), 214, 55),
-    'Varro':  (214, 161, 22, SKIN, (1, 1), dict(grip_len=11, grip_w=2.4, guard_half=9, guard_t=3, blade=38, blade_w=9), 214, 55),
-    'August': (216, 161, 22, SKIN, (1, 1), dict(grip_len=11, grip_w=2.2, guard_half=9, blade=42, blade_w=8), 216, 55),
-    'Oren':   (217, 162, 22, GLOVE('obsidian', 'leather'), (2, 1), dict(grip_len=11, grip_w=2.4, guard_half=6, guard_t=3, blade=34, blade_w=9, curve=.18, bow=True), 228, 56),
-    'Dask':   (219, 160, 22, SKIN, (1, 1), dict(grip_len=11, grip_w=2.2, guard_half=8, blade=40, blade_w=9, curve=.2), 223, 55),
-    'Isolde': (215, 147, 18, SKIN, (1, 1), dict(grip_len=10, grip_w=2, guard='leather', pommel='violet', guard_half=7, blade=38, blade_w=9, blade_ramp='violet'), 216, 67),
+    'Jack':   (212, 161, 22, WRAP, (4, 1), dict(grip_len=10, grip_w=2, grip_ramp='leather', pommel='leather', guard='obsidian', guard_half=2.5, guard_t=1.5, blade=20, blade_w=5, fuller=False), 214, 55),
+    'Harrow': (210, 161, 22, SKIN, (4, 1), dict(grip_len=10, grip_w=2.2, grip_ramp='leather', pommel='obsidian', guard='obsidian', guard_half=4, guard_t=2, blade=24, blade_w=6, blade_ramp='obsidian', fuller=False, serrate=True), 214, 55),
+    'Varro':  (214, 161, 22, SKIN, (4, 1), dict(grip_len=11, grip_w=2.4, guard_half=9, guard_t=3, blade=38, blade_w=9), 214, 55),
+    'August': (216, 161, 22, SKIN, (4, 1), dict(grip_len=11, grip_w=2.2, guard_half=9, blade=42, blade_w=8), 216, 55),
+    'Oren':   (217, 162, 22, GLOVE('obsidian', 'leather'), (4, 1), dict(grip_len=11, grip_w=2.4, guard_half=6, guard_t=3, blade=34, blade_w=9, curve=.18, bow=True), 228, 56),
+    'Dask':   (219, 160, 22, SKIN, (4, 1), dict(grip_len=11, grip_w=2.2, guard_half=8, blade=40, blade_w=9, curve=.2), 223, 55),
+    'Isolde': (215, 147, 18, SKIN, (4, 1), dict(grip_len=10, grip_w=2, guard='leather', pommel='violet', guard_half=7, blade=38, blade_w=9, blade_ramp='violet'), 216, 67),
     # Aisling (Jamil): not a trained fighter, an ice-pick grip: the blade out of the little-finger side, lying in front of the
     # forearm, so from her raised fist it points down
     'Aisling':(215, 147, 18, SKIN, (-1, -1), dict(grip_len=8, grip_w=1.8, guard_half=4, blade=26, blade_w=5), 215, 67),
-    'August3':(212, 162, 22, GLOVE('bone', 'gold'), (1, 1), dict(grip_len=11, grip_w=2.2, guard='oxblood', pommel='oxblood', guard_half=9, blade=42, blade_w=8), 214, 54),
-    'Gang':   (216, 161, 22, WRAP, (2, 1), dict(grip_len=10, grip_w=2.2, grip_ramp='obsidian', pommel='obsidian', guard='obsidian', guard_half=3, guard_t=1.5, blade=24, blade_w=8, fuller=False), 216, 55),
-    'Miguel': (213, 162, 22, (0, ('skin',), [RAMPS['leather']]), (1, 1), dict(grip_len=10, grip_w=1.8, guard='silver', pommel='silver', guard_half=7, guard_t=1.5, blade=46, blade_w=3, cup=4.5, fuller=False), 218, 55),
+    'August3':(212, 162, 22, GLOVE('bone', 'gold'), (4, 1), dict(grip_len=11, grip_w=2.2, guard='oxblood', pommel='oxblood', guard_half=9, blade=42, blade_w=8), 214, 54),
+    'Gang':   (216, 161, 22, WRAP, (4, 1), dict(grip_len=10, grip_w=2.2, grip_ramp='obsidian', pommel='obsidian', guard='obsidian', guard_half=3, guard_t=1.5, blade=24, blade_w=8, fuller=False), 216, 55),
+    'Miguel': (213, 162, 22, (0, ('skin',), [RAMPS['leather']]), (4, 1), dict(grip_len=10, grip_w=1.8, guard='silver', pommel='silver', guard_half=7, guard_t=1.5, blade=46, blade_w=3, cup=4.5, fuller=False), 218, 55),
     'Zabulon':(217, 162, 22, (0, ('skin',), [RAMPS['midnight'][1:] + RAMPS['moon']]), (2, 1), dict(grip_len=8, grip_w=2.2, grip_ramp='oxblood', guard='gold', sickle=(26, 21, 7), blade_ramp='obsidian'), 217, 55),
 }
 

@@ -122,7 +122,14 @@ function inline(c,col,under){const W=c.width,H=c.height,o=document.createElement
     if(X===0||X===W-1||i<W||i>=W*(H-1)||(X>0&&bare(i-1))||bare(i+1)||bare(i-W)||bare(i+W)){d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255}}
   x.putImageData(id,0,0);return o}
 const Q=a=>Math.round(a/5)*5;
-const SMEAR_MS=340,SMEAR_N=6;  // the blow's red smear (living portraits): how long it lasts, how many afterimages
+const SMEAR_MS=340,SMEAR_N=6;
+// the weapon hand's wrist pivot in the right forearm sheet (x, top of the fist), from tools/art/regrip.py FIG and the
+// Morwen/Lorcan grip scripts; the hand below it turns by Pose.cur.wr. Aisling (ice-pick grip) has none.
+const WRIST={Jack:[161,211],Harrow:[161,209],Varro:[161,213],August:[161,215],Oren:[162,216],Dask:[160,218],Isolde:[147,214],
+  August3:[162,211],Gang:[161,215],Miguel:[162,212],Zabulon:[162,216],Morwen:[148,213]};  // Lorcan: no wrist (a hammer, no crossguard; cocked, its head met his face)
+const wristOf=()=>typeof foe!=='undefined'&&foe?WRIST[artKey(foe.key)]:null;
+function splitHand(c,wy){if(c._split&&c._splitv===scarVer&&c._splitY===wy)return c._split;const mk=()=>{const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.drawImage(c,0,0);return [o,x]};
+  const[a,ax]=mk(),[h,hx]=mk();ax.clearRect(0,wy,c.width,c.height-wy);hx.clearRect(0,0,c.width,wy);c._splitv=scarVer;c._splitY=wy;return c._split={arm:a,hand:h}}  // the blow's red smear (living portraits): how long it lasts, how many afterimages
 function redTint(c,i){const k='_red'+i;if(c[k])return c[k];const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const x=t.getContext('2d');
   x.drawImage(c,0,0);x.globalCompositeOperation='source-in';x.fillStyle=RAMPS.oxblood[i];x.fillRect(0,0,t.width,t.height);return c[k]=t}
 Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;const f=$('foe'),now=performance.now();
@@ -131,7 +138,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
-  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
+  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
   const smA=Pose.smear&&now-Pose.smear.t0<SMEAR_MS;const anim=smA||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
@@ -157,7 +164,13 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
       ex=s[0]+(e[0]-s[0])*cs-(e[1]-s[1])*sn,ey=s[1]+(e[0]-s[0])*sn+(e[1]-s[1])*cs;
     if(part!=='F'){const a=rotated(U,qU,s[0],s[1]);x.drawImage(a.c,a.x,a.y)}if(part==='U')return;
     // the forearm is drawn in its own rest frame, rotated about its elbow, then moved to where the elbow now sits
-    if(noF)return;const fl=handFlip(qF),b=rotated(F,qF,e[0],e[1],fl),gl=eld&&eldGlow(F);
+    if(noF)return;
+    const wp=F===this.rF&&wristOf(),wa=wp?Q(cur.wr||0):0;
+    if(wp&&wa){const sp=splitHand(F,wp[1]),A=rotated(sp.arm,qF,e[0],e[1]),r2=qF*Math.PI/180,c2=Math.cos(r2),s2=Math.sin(r2),  // the wrist: the hand turns on its own
+        wx=e[0]+(wp[0]-e[0])*c2-(wp[1]-e[1])*s2+ex-e[0],wy=e[1]+(wp[0]-e[0])*s2+(wp[1]-e[1])*c2+ey-e[1],hd=rotated(sp.hand,qF+wa,wp[0],wp[1]),g2=eld&&eldGlow(F);
+      if(g2){const g=rotated(g2.c,qF+wa,wp[0],wp[1]);x.globalAlpha=.55+.25*Math.sin(now/1000*Math.PI*2/1.6);x.drawImage(g.c,Math.round(g.x+wx-wp[0]),Math.round(g.y+wy-wp[1]));x.globalAlpha=1}
+      x.drawImage(A.c,Math.round(A.x+ex-e[0]),Math.round(A.y+ey-e[1]));x.drawImage(hd.c,Math.round(hd.x+wx-wp[0]),Math.round(hd.y+wy-wp[1]));return}
+    const fl=handFlip(qF),b=rotated(F,qF,e[0],e[1],fl),gl=eld&&eldGlow(F);
     if(gl){const g=rotated(gl.c,qF,e[0],e[1],fl);x.globalAlpha=.55+.25*Math.sin(now/1000*Math.PI*2/1.6);x.drawImage(g.c,Math.round(g.x+ex-e[0]),Math.round(g.y+ey-e[1]));x.globalAlpha=1;  // the eldritch halo, behind the arm, pulsing slowly
       if(Math.random()<.12&&this.motes.length<(lowFx?3:7)){const[px,py]=gl.pts[Math.floor(Math.random()*gl.pts.length)],u=(fl?-1:1)*(px-e[0]),v=py-e[1],r=qF*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);
         this.motes.push({x:e[0]+u*cs-v*sn+ex-e[0],y:e[1]+u*sn+v*cs+ey-e[1],t:0,life:1.4+Math.random(),g:Math.random()<.35})}}  // violet and green motes drift up off the blade

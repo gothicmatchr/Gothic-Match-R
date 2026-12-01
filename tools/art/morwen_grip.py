@@ -27,7 +27,7 @@ def stiletto(u, v):
         half = 1.6 * (1 - (u - 11.5) / 34) + .5
         if abs(v) <= half: return STEEL[6] if v > half - 1 else STEEL[3] if v < -half + 1 else STEEL[4]
     return None
-w = draw(H, 216, CX, CY, (-2, 1), stiletto, mirror=True)   # mirrored: the rig keeps raised forearms unmirrored
+w = draw(H, 216, CX, CY, (-4, 1), stiletto, mirror=True)   # mirrored: the rig keeps raised forearms unmirrored
 m = (w[..., 3] > 0) & (np.arange(H)[:, None] >= Y0)
 p[m] = w[m]
 on = f[..., 3] > 0

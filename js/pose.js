@@ -5,8 +5,12 @@ const Pose=(()=>{
   const RIG={w:240,h:330,ox:-20,oy:-40,tr:1};               // canvas frame for rig parts (body coords)
   const J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]}; // joints (an enemy's rig may override with rig.J)
   const pct=(x,y)=>((x-RIG.ox)/RIG.w*100)+'% '+((y-RIG.oy)/RIG.h*100)+'%';
-  const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1};let REST={...REST0};
-  const THREAT={rU:-12,rF:-168,lU:0,lF:0,lean:-2,ty:-2,sc:1.03};
+  // wrist (Jamil, 1 Dec, from a reference photo): the blade sits square across the fist in the arm sheets; the wrist (wr, deg,
+  // the hand turned about the top of the fist; pixel.js WRIST) cocks it up toward the forearm line at rest and in the wind-up,
+  // bends the fist down through the blow, then comes back. Negative = cocked up.
+  const W_UP=-45,W_DOWN=15;
+  const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1,wr:W_UP};let REST={...REST0};
+  const THREAT={rU:-12,rF:-168,lU:0,lF:0,lean:-2,ty:-2,sc:1.03,wr:W_UP};
   let el={},cur={...REST},strike=null,queue=[],t=0,face=null,on=false,settled=false,tired=false,tk=0;
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
   // to brace on the frame below. tk eases 0..1 so it settles in; breath() gives the phase for breath puffs.
@@ -34,7 +38,7 @@ const Pose=(()=>{
   // the right elbow only bends one way: rF normalised to -180..180 must be >= 0 (0 = straight); a negative value bends it backwards. The right shoulder is only ~45 px from the
   // stage edge, so wind-ups go UP (overhead, or the forearm folded up), never out to the side, and blows come down across
   // the body (Jamil: weapons left the screen). Each fighter's own set is in PERSONA below.
-  const K=(t,e,p,hit)=>({t,e,p:{lU:20,lF:30,lean:0,ty:0,sc:1,...p},...(hit?{hit:1}:{})});
+  const K=(t,e,p,hit)=>({t,e,p:{lU:20,lF:30,lean:0,ty:0,sc:1,wr:0,...p},...(hit?{hit:1}:{})});
   const STRIKES={
     chop:{k:[K(.20,'out',{rU:-30,rF:-200,lU:66,lF:126,lean:-4,ty:-4,sc:1.02}),    // wind-up: blade cocked up behind the shoulder
       K(.29,'lin',{rU:20,rF:-250,lU:68,lF:80,ty:2,sc:1.06}),                       // over the top, the elbow coming up and in
@@ -89,19 +93,20 @@ const Pose=(()=>{
     Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge']},
     Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack']},
     Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
-    Aisling:{rest:{rU:-4,rF:-186},threat:{lU:0,lF:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
+    Aisling:{rest:{rU:-4,rF:-186,wr:0},threat:{lU:0,lF:0,wr:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
     Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack']},
     Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust']},
     Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop']}};
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
+  for(const[nm,st]of Object.entries(STRIKES)){const h=st.k.findIndex(k=>k.hit);st.k.forEach((k,j)=>{k.p.wr=nm==='stab'||nm==='backstab'?0:j<h?W_UP:j===h?W_DOWN:W_DOWN*.5})}  // wrist per key: cocked, snapped down on the blow, easing back
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
   function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
-  const keys=['rU','rF','lU','lF','lean','ty','sc'];
+  const keys=['rU','rF','lU','lF','lean','ty','sc','wr'];
   function startStrike(cb){pickStyle();strike={t:0,from:{...cur},cb,fired:false}}
   function doStrike(cb){if(strike)queue.push(cb);else startStrike(cb)}
   function base(threat){return threat?(PER.threat?{...THREAT,...PER.threat}:THREAT):REST}  // a fighter may keep their own guard

@@ -229,5 +229,11 @@ store assets, privacy policy, closed test).
 - **Elbow rule** (Jamil 1 Dec: "broken arm" look): the right elbow bends one way only. In every STRIKES/PERSONA pose, rF normalised
   to -180..180 must be >= 0 (0 = straight; ~ +-180 = fully folded is fine). Fixed: chop and reap blows, all slash keys, jab.
 
+- **Grip + wrist** (Jamil 1 Dec, from a reference photo): a guarded weapon sits square across the fist (blade out of the thumb side,
+  crossguard flat along the top of the fist), drawn at dir (4,1) in tools/art/regrip.py FIG and morwen_grip.py; never at a slant.
+  The wrist is a joint: pixel.js WRIST (pivot at the top of the fist per foe; Lorcan and Aisling have none) turns the hand by
+  Pose.cur.wr: W_UP -45 at rest/guard/wind-up (blade stands up like the photo), W_DOWN +15 on the blow, half on follow-through.
+  Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above).
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
