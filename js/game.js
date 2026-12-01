@@ -263,7 +263,7 @@ function hurtMe(d,label,backlash){
 let mockN=0;
 // One armour piece breaks per strike (Jamil): only a multi-strike's extra strikes break more in a turn; the rest leaves the next piece hanging by a thread
 let brkN=0,brkCap=1;
-function armHit(p,left,broke){while(left>0&&p<4){let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
+function armHit(p,left,broke){while(left>0&&p<4){if(armDur[p]<=0){p++;continue}let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;strikeFrom=strikeFromRow||(x!==undefined?{x,y}:null);if(isMatch)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
@@ -1372,7 +1372,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
     if(perfect){
       chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+4*(chainN-1)+(Prog.on('gauche')?5:0);
       let tot=0;const broke=[],ap=piece();if(ap<4){let left=Math.round(foe.arm[ap][2]*pct/100),i=ap;Scars.armour(ap,false);  // only the current piece is cut (Jamil); what's left over carries to the next
-        while(left>0&&i<4&&!(foe.unbreak&&i>=1)){let d=Math.min(left,armDur[i]);if(d>=armDur[i]&&brkN>=brkCap)d=armDur[i]-1;armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);brkN++;i++}else break}}
+        while(left>0&&i<4&&!(foe.unbreak&&i>=1)){if(armDur[i]<=0){i++;continue}let d=Math.min(left,armDur[i]);if(d>=armDur[i]&&brkN>=brkCap)d=armDur[i]-1;armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);brkN++;i++}else break}}
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // BRUTAL BLOW (the 5th perfect cleave in a row): a show, not a reward (Jamil): no extra armour or gold
         floats.push({s:'Brutal blow.',x:N/2,y:N*.3,life:2.4,title:true,col:'#ffd166'});say('flinch',true);sparks(4);
         hitStop=.22;shake('foe',true);bump(N/2,N/2,1.4,4);Sfx.boom(4);Sfx.anvil();L8('#ffd166',.5,.5,1.1,1.1,.6);buzz([80,40,80,40,200]);
