@@ -86,6 +86,11 @@ for q, side in ((0, xx <= 62), (2, xx >= 118)):
     m = ar[:, q * PW:(q + 1) * PW, 3] > 0; ys, xs = np.where(m); top = ys.min()
     cx = int(round(xs[ys < top + 8].mean()))
     oy, ox = top - 3, cx - (gx1 - gx0 + 1) // 2
+    # a second lame under the guard (Jamil: a tad bigger): the guard's lower band, 4 px lower and 1 px wider each side,
+    # drawn first so the guard overlaps it; same pixels, never scaled
+    lo = g & (yy >= gy1 - 6)
+    for dx in (-1, 0, 1):
+        for y, x in zip(*np.where(lo)): pads[oy + y - gy0 + 4, q * PW + ox + x - gx0 + dx] = A[y, x]
     for y, x in zip(gy, gx): pads[oy + y - gy0, q * PW + ox + x - gx0] = A[y, x]
 Image.fromarray(pads).save('img/bodies/Harrow_pads.png', optimize=True)
 print('pauldrons', int(pd.sum()), 'cap', int(cap.sum()), 'strap', int(st.sum()))
