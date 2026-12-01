@@ -1,5 +1,5 @@
 Varro redesign (Jamil, 1 Dec 2026). Two images, two replies (one picture per reply works best).
-Attach to both: art/raw/varro_body_armoured_ref.png, art/raw/varro_body_bare_ref.png, art/raw/varro_face.png (his painted face, keep it) and js/palette.js,
+Attach to both: art/raw/style_ref_gpt.png (finished game art: Miguel, Oren, Harrow; THE style to match), art/raw/varro_body_armoured_ref.png, art/raw/varro_body_bare_ref.png, art/raw/varro_face.png (his painted face, keep it) and js/palette.js,
 plus Jamil's two reference photos (1890s men in plain wool sack coats, waistcoats and bowler hats).
 Ask for varro_body_armoured.png and varro_body_bare.png, each exactly 1080x918, same framing.
 Import: python3 tools/art/import_body.py art/raw/varro_body_armoured.png ramps.json Varro art/raw/varro_body_bare.png
@@ -22,10 +22,14 @@ Same character, same clothes as reply 1, same face, now with his kit on. Keep th
 4. MAIL HEM (the lower shape below the shirt): the mail's lower edge hanging over the belt, uneven and scalloped.
 Mail: clean, readable rings in a regular pattern (rows of small crescent links in 2-3 dull grey steel tones, a small highlight on each ring), never random grey noise or static. Dull and a bit dark, not polished. Folds shown by darker rings in the troughs and lighter rings on the ridges.
 
+=== Style (both) ===
+Match art/raw/style_ref_gpt.png exactly: the same detailed, painterly pixel art as those finished characters, not flat cel shading or simple vector-like shapes.
+Cloth gets 4-5 tones per colour with soft folds, creases and worn edges; dark outlines; light from the upper left; texture in the wool (no random symbols or squiggles).
+
 === Art rules (both) ===
 - Every pixel must be a colour from js/palette.js (RAMPS: obsidian, silver, midnight, leather, bone, ...). No other colours, no anti-aliasing, no gradients, no blur, no glow.
 - One pixel size everywhere (each reference is 180x153 art pixels drawn at 6x: each art pixel is a 6x6 block). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
 - No blood anywhere: damage only as tears, scuffs and dark lines.
 - No hands and no weapons.
-- Solid pure magenta (#FF00FF) background behind everything, with no magenta or pink bleeding into the edges.
+- Solid pure magenta (#FF00FF, exactly 255,0,255; not purple or lilac) background behind everything, with no magenta or pink bleeding into the edges.
 Before you answer, check: same size and outline as the reference, his face unchanged, no gold or jewellery anywhere, mail drawn as rings and not noise, palette colours only.
