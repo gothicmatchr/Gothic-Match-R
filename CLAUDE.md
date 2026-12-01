@@ -61,7 +61,20 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (1 Dec 2026, evening) — start here
+## Session handoff (1 Dec 2026, night) — start here
+- **Done (live on main):** armour bug (an unworn piece, durability 0, was "restored" to 1 when the break cap hit: armHit and
+  the perfect-cleave loop now skip it); battle log keeps each fight's piece names (B.pn in stats.js); diamond glut fixed
+  (DIAMOND_CAP 9 + five in a line shatters adjacent Diamonds, no burn; numbers in "To do" below); test board `?five`.
+- **Balance reads (Jamil's logs):** Harrow loss = rare roll (sim 45 fights: 0 losses, 3 doubles never seen); Jamil: leave
+  Harrow as is. Dask loss = 12 plain 3-matches from a from=N start with no keepsakes, not a bug.
+- **Test boards (Jamil's rule):** a URL param fills a fixed board at the end of fill(); link = `fight=N&<param>&fresh=N`
+  (bump fresh each link: his phone caches the page ~10 min after a deploy and showed random boards without it).
+- **Sim probe:** diamond/moves probe lived in the scratchpad (wraps __botAct; counts diamonds, legal 'p' slides, 4+ options);
+  rebuild if needed. The player can't match Diamonds (matchesIn 'p'); they leave by cascades, foe moves, powers, fives.
+- **Waiting on Jamil:** phone check of the five-shatter animation; whether shattered Diamonds should burn.
+- **Next (Jamil's list):** score-mode design; earlier open items below still stand.
+
+## Session handoff (1 Dec 2026, evening)
 - **Done (all live on main):** gauge buckets = power icons; special-gem glow pools breathe; the full timing pass (see
   "Timing pass" below and the audit page claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX). Jamil: "feels good", "snazzy".
 - **Also done (late):** overdraw cuts and a busy-frame profile (see "Overdraw pass" below); swallowed-code checker
@@ -69,8 +82,7 @@ store assets, privacy policy, closed test).
   elbow/grip/wrist and arm colour work in parallel (all merged; see the sections at the end).
 - **Open perf idea (offered, not chosen):** fewer canvases changing per frame (light pools/corner shade only when the board
   changes, rail into the fx layer); ask whether Jamil's phone ever stutters first.
-- **Next (Jamil's choice):** the diamond glut (measure the board's diamond share first, then fewer spawns / more clears / a cap);
-  then score-mode design. Both are in "To do" below.
+- **Next (Jamil's choice):** the diamond glut (done 1 Dec night); then score-mode design ("To do" below).
 - **Waiting on Jamil's phone playtest:** summon hits on impact, quicker gem dust, the 1.4 s summon READ pause (trim if slow),
   thoughts on the board, foe target outline, rail step-down.
 - **Gotchas:** Pages deploys take ~1 min after a push; if Jamil reports something already fixed, ask him to refresh.
