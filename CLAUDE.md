@@ -95,6 +95,9 @@ store assets, privacy policy, closed test).
 - Refill is the board's moment (Jamil): cuts on the foe don't erupt while the board falls (boardSettled), per-match numbers
   fade in TAL_FLOAT (.75 s) before the fall, no "A cleave gem."/"A slingshot." labels. Thoughts sit ON the board
   (THOUGHT_AT .3 of its height): off it they read as the foe's words.
+- Summon/spell hits with their own impact (OWN_IMPACT: arrows, knives, stones, powder, wind, Jack's stab, Punish) land at once
+  (slashLand, no foe swing, no held bar); the foe's own blows keep the swing. Gem dust flies faster and thinner (DUST_G, DUST_N)
+  so it is mostly home before the refill. Crush and sling already apply damage on impact.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

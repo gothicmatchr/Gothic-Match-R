@@ -247,12 +247,14 @@ function eldTear(){const br=cv.getBoundingClientRect();if(spOk()){for(let i=0;i<
 function eldFizzle(){const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#9a72c4','#cdb4ec','#8cc0aa'],lowFx?8:16,cell*2.5);
   pop('<span style="color:#c89aff">Eldritch edge fizzles.</span><small>My ward broke it</small>','foe');Stat.note('ward broke the eldritch edge')}
 let killBy=null,crossing=false;
+// hits that bring their own impact (a summon's knife, an arrow, the wind...) land as they hit: no foe swing, no held bar
+const OWN_IMPACT=/^(Arrow barrage|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
-  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);if(!backlash){const h={d};heldQ.push(h);setTimeout(()=>{const i=heldQ.indexOf(h);if(i>=0){heldQ.splice(i,1);renderMe()}},5000)}renderMe();
+  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);const own=OWN_IMPACT.test(label);if(!backlash&&!own){const h={d};heldQ.push(h);setTimeout(()=>{const i=heldQ.indexOf(h);if(i>=0){heldQ.splice(i,1);renderMe()}},5000)}renderMe();
   if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)
-  if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
+  if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else if(own)slashLand(d);else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
   if(foe.mockHeal&&hp>0&&hp<=MAXHP*.25&&mockN<MOCK_MAX&&Math.random()<MOCK_CHANCE){mockN++;setTimeout(()=>{if(state==='over'||hp<=0)return;  // August2 (Jamil): he hands you back some life and mocks you
     const h=Math.min(MAXHP-hp,Math.round(MAXHP*MOCK_HEAL));hp+=h;renderMe();const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');
@@ -1201,7 +1203,7 @@ const popEnd=()=>popExtra*2+(LIGHT_HOLD+SWELL+POST)*pk();
 let boxParts=[];
 let dust=[];
 function burstCell(gx,gy,t,big,noBucket,blast){
-  const br=cv.getBoundingClientRect(),sx=br.left+(gx+.5)*cell,sy=br.top+(gy+.5)*cell,col=COLORS[t],n=Math.round((blast?38:big?30:24)*(lowFx?.5:1)),gv=!noBucket&&phase!=='enemy'&&gq[t]&&gq[t].length?gq[t].shift():0;
+  const br=cv.getBoundingClientRect(),sx=br.left+(gx+.5)*cell,sy=br.top+(gy+.5)*cell,col=COLORS[t],n=Math.round((blast?38:big?30:24)*DUST_N*(lowFx?.5:1)),gv=!noBucket&&phase!=='enemy'&&gq[t]&&gq[t].length?gq[t].shift():0;
   let tx,ty,bucket=null;
   let bar=null;
   if(!noBucket&&phase!=='enemy'&&ATK.includes(t)){bucket=$('gauges').children[ATK.indexOf(t)];const r=bucket.getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height*.55}
@@ -1215,10 +1217,10 @@ function burstCell(gx,gy,t,big,noBucket,blast){
       const a=Math.atan2(dy/L,dx/L)+(Math.random()-.5)*(L<2?6.28:1.3),v=cell*(7+Math.random()*8);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v-cell*2;p.delay=Math.random()*.04;p.free=.3+Math.random()*.15;p.life=3.4}}
 }
 function dustTick(dt){
-  const g=cell*16,fly=Array(TYPES).fill(0),hfly={me:0,foe:0};let gd=false,hd=false;for(const p of dust){if(p.bucket&&p.life>0)fly[p.bt]++;if(p.bar&&p.life>0)hfly[p.bar]++}
+  const g=cell*DUST_G,fly=Array(TYPES).fill(0),hfly={me:0,foe:0};let gd=false,hd=false;for(const p of dust){if(p.bucket&&p.life>0)fly[p.bt]++;if(p.bar&&p.life>0)hfly[p.bar]++}
   for(const p of dust){if(p.delay>0){p.delay-=dt;continue}p.life-=dt;if(p.settled){continue}
     if(p.free>0){p.free-=dt;p.vy+=g*.3*dt;const dr=Math.exp(-dt*3);p.vx*=dr;p.vy*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;continue}
-    p.vy+=g*dt;p.vx+=((p.tx-p.x)*6-p.vx*2.2)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    p.vy+=g*dt;p.vx+=((p.tx-p.x)*10-p.vx*3)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(p.y>=p.ty&&p.bar){p.life=0;const k=p.bar;if(pendHeal[k]>0){pendHeal[k]-=pendHeal[k]/Math.max(1,hfly[k]);if(pendHeal[k]<.5)pendHeal[k]=0;hd=true}hfly[k]--;continue}
     if(p.y>=p.ty){if(p.bucket){p.life=0;const t=p.bt;if(shown[t]>=GEMS[t].cap){const bk=p.bucket,nw=performance.now();if(!bk._sp||nw-bk._sp>60){bk._sp=nw;burstFx(p.x,p.ty-cell*.15,['#fff3c4','#ffd166','#ffffff'],lowFx?3:5,cell*3.2);Sfx.spill()}}
       else if(shown[t]<gauge[t]){shown[t]+=p.v||(gauge[t]-shown[t])/Math.max(1,fly[t]);gd=true}fly[t]--;if(!p.bucket._sip||performance.now()-p.bucket._sip>120){p.bucket._sip=performance.now();p.bucket.classList.remove('sip');void p.bucket.offsetWidth;p.bucket.classList.add('sip')}}
