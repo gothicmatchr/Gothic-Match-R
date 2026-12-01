@@ -15,8 +15,8 @@ const HD=(()=>{
   // Each scene: its main light (x,y in backdrop px; tone), rays fanning down from a source (angle from vertical, width, strength),
   // candles (flickering pools), fires (big flickering pools) and glows (steady pools: moon halos, portals, a lit window).
   const SCENE={
-    Jack:{light:[218,104,'warm'],candles:[[218,104]],glows:[[22,71,14,'gold',.5]]},
-    Harrow:{light:[40,262,'warm'],fires:[[40,262,46]],candles:[[15,130],[58,130]]},
+    Jack:{light:[221,91,'warm'],candles:[[221,91]],glows:[[22,68,14,'gold',.5]]},
+    Harrow:{light:[45,181,'warm'],fires:[[45,181,22]],candles:[[205,88]]},
     Varro:{light:[48,142,'warm'],glows:[[48,142,70,'gold',.45]],candles:[[58,147]]},
     August:{light:[212,100,'cool'],rays:{x:212,y:100,beams:[[-.38,7,.13],[-.62,5,.09]]},glows:[[212,100,22,'moon',.5]]},
     Morwen:{light:[205,100,'rose'],rays:{x:205,y:100,beams:[[-.25,10,.22],[-.45,7,.16]]},candles:[[42,120]]},

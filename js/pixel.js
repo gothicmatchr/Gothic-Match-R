@@ -636,13 +636,14 @@ function eldritchBlade(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.
   x.globalCompositeOperation='source-over'}
 /* ---------- chapel backdrop ---------- */
 const CATH_BG=new Image();CATH_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Zabulon'){bgStatic=backdrop(foe);drawBackdrop(1)}};CATH_BG.src='img/bg/cathedral.png?v=dev';  // GPT's cathedral nave (Zabulon, tools/art/import_cathedral.py)
-const ALLEY_BG=new Image();ALLEY_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Jack'){bgStatic=backdrop(foe);drawBackdrop(1)}};ALLEY_BG.src='img/bg/jack_alley.png?v=dev';  // GPT's timber-framed alley (Jack, tools/art/import_bg.py)
+const BG_ART={Jack:'jack_alley',Harrow:'harrow_pub'},BG_IMG={};  // GPT backdrops in the alley style (tools/art/import_bg.py)
+for(const k in BG_ART){const im=new Image();im.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key===k){bgStatic=backdrop(foe);drawBackdrop(1)}};im.src='img/bg/'+BG_ART[k]+'.png?v=dev';BG_IMG[k]=im}
 const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Vane'){bgStatic=backdrop(foe);drawBackdrop(1)}};VANE_BG.src='img/bg/vane.png?v=dev';  // the opening scene's room
 const BGW=256;
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
   if(e.key==='Zabulon'&&CATH_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(CATH_BG,0,0);c.noFlame=1;return c}
-  if(e.key==='Jack'&&ALLEY_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(ALLEY_BG,0,0);c.noFlame=1;return c}
+  if(BG_IMG[e.key]&&BG_IMG[e.key].naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(BG_IMG[e.key],0,0);c.noFlame=1;return c}
   if(e.key==='Vane'&&VANE_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;  // GPT's counting room (tools/art/import_vane.py)
     const x=c.getContext('2d');x.imageSmoothingEnabled=false;const D=40;x.drawImage(VANE_BG,0,0,BGW-D,H,D,0,BGW-D,H);x.save();x.scale(-1,1);x.drawImage(VANE_BG,0,0,D,H,-D,0,D,H);x.restore();c.noFlame=1;return c}  // shifted right D px (Jamil: more sphere, less window); the gap mirrors the shelves
   if(e.scene.outdoor)return outdoorV2(e,H);
