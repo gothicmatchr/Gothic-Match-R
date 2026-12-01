@@ -560,7 +560,7 @@ function catArt(){const B='#16121c',B2='#221a2a',hl='#3a2e48',eye='#c89aff';
 const ARCH_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/andressa.png?v=dev'});
 function archerArt(){
   if(ARCH_IMG&&ARCH_IMG.complete&&ARCH_IMG.naturalWidth){const W=ARCH_IMG.naturalWidth/3,H=ARCH_IMG.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
-    c.frame=i=>{const x=c.getContext('2d');x.clearRect(0,0,W,H);x.drawImage(ARCH_IMG,i*W,0,W,H,0,27,W,H)};c.frame(0);c.tip=[.93,.48];return c}  // 3 bow frames: ready, full draw, loosed; drawn 27 px low so her torso rests on the board frame and the bow's lower limb tucks below it
+    c.frame=i=>{const x=c.getContext('2d');x.clearRect(0,0,W,H);x.drawImage(ARCH_IMG,i*W,0,W,H,0,0,W,H)};c.frame(0);c.tip=[.93,.48];return c}  // 3 bow frames: ready, full draw, loosed
   const sk='#e2b896',skS=mix(sk,'#5a3050',.25),hr='#8a3a1a',hrD=mix(hr,'#000000',.4),jk='#6a4426',jkD=mix(jk,'#000000',.4),jkL=mix(jk,'#ffffff',.18),bow='#4a2a12',str='#e8dcc0',K='#2a1a10';
   const it=[{d:'M40 120Q40 96 46 86L74 86Q80 96 80 120Z',f:'#3a2a1a'},
     {d:'M44 64Q40 76 42 92L48 92L50 66Z',f:sk},{d:'M76 64Q86 70 96 66L98 72Q86 78 74 72Z',f:sk},
@@ -574,6 +574,15 @@ function archerArt(){
   return raster(it,true,{w:130,h:130,ox:-200,oy:0});
 }
 
+// Summon portraits (Jamil, Dec 2026): Jack and Andressa appear in one ornate frame that hangs under the summon bar, always the
+// same size and place (#lackey.cameo in game.css); the portrait is a CAM_W x CAM_H window at the foes' pixel scale, cropped from
+// each summon's art over a dark panel. frame(i) redraws it (Andressa: ready, draw, loose).
+const CAM_W=128,CAM_H=100;
+function cameoArt(kind){const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  const bg=()=>{const g=x.createRadialGradient(CAM_W*.45,CAM_H*.4,4,CAM_W*.5,CAM_H*.5,CAM_W*.8);g.addColorStop(0,'#2c2533');g.addColorStop(1,'#0a080c');x.fillStyle=g;x.fillRect(0,0,CAM_W,CAM_H)};
+  if(kind==='archer'&&ARCH_IMG&&ARCH_IMG.naturalWidth){const W=ARCH_IMG.naturalWidth/3;c.frame=i=>{bg();x.drawImage(ARCH_IMG,i*W,6,104,95,12,5,104,95)};c.frame(0);return c}
+  if(kind==='jack'&&LORC_IMG&&LORC_IMG.naturalWidth){c.frame=()=>{bg();x.drawImage(LORC_IMG,0,50,CAM_W,CAM_H,0,0,CAM_W,CAM_H)};c.frame(0);return c}
+  return kind==='archer'?archerArt():jackArt()}  // images not loaded yet: the old busts
 // Jack Lorcan as Isolde's summon: his in-game Lorcan figure (painted base, armour, face, rig arm and war pick in his rest
 // pose), captured once from Comp.c into img/jack_summon.png (square, so #lackey doesn't stretch it); ?classic = code-drawn below
 const LORC_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/jack_summon.png?v=dev'});

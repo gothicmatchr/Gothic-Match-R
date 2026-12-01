@@ -478,7 +478,7 @@ function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.leng
   if(Math.random()<ARCHER_MISS){const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&x>=0&&y<N&&x<N&&grid[y][x].t<TYPES);if(nb.length){const[y,x]=nb[Math.floor(Math.random()*nb.length)];return{r:y,c:x,cleaveShot:true,miss:true}}}
   return{r,c,cleaveShot:true,miss:false}}
 function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave shot)':''));const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
-  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');L.classList.remove('jack');L.classList.add('archer');if(L.dataset.who!=='archer'){L.innerHTML='';const c=archerArt();L.style.aspectRatio=c.width+'/'+c.height;L.appendChild(c);L.dataset.who='archer'}
+  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(cameoArt('archer'));L.dataset.who='archer'}
   const AC=L.firstChild;if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
   L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
   pop('<span style="color:#c8a070">'+(forced?'Varro panics: '+LACKEY.name+'.</span><small>Four cleave gems. He fears what comes':cult?foe.name+' calls '+LACKEY.name+'.</span><small>Varro\'s archer, shooting for his life':'Varro calls '+LACKEY.name+'.</span><small>His archer')+'</small>','foe');
@@ -538,7 +538,7 @@ function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=
     ctx.fillStyle='#eceef2';ctx.fillRect(x-u,y,u*2,u*2);ctx.fillRect(x-u/2,y+u*2,u,u)}}                 // head
 // Isolde's summon: Jack Lorcan slides in beside her and stabs you, again and again (JACK_STABS blows of foe.stab; a ward stops one)
 function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',true);
-  const L=$('lackey');if(L.dataset.who!=='jack'){L.innerHTML='';L.appendChild(jackArt());L.dataset.who='jack'}L.style.aspectRatio='1';L.classList.remove('archer');L.classList.add('jack');
+  const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!=='jack'){L.innerHTML='';L.appendChild(cameoArt('jack'));L.dataset.who='jack'}
   L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');
   pop('<span style="color:#c8a070">'+foe.key+' calls Jack.</span><small>A dagger, coming for me</small>','foe');
   setTimeout(()=>{if(state==='lackey')sayL(JACK_LINES[Math.floor(Math.random()*JACK_LINES.length)])},700);
