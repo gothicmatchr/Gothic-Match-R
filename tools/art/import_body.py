@@ -13,6 +13,7 @@ from PIL import Image
 
 src, ramps, key = sys.argv[1], json.load(open(sys.argv[2])), sys.argv[3]
 low = key.lower()
+GAPS = os.environ.get('GAPS') == '1'
 GW, GH, REF_S = 180, 153, 6
 FAM = ['obsidian', 'midnight', 'moon', 'oxblood', 'gold', 'verdigris', 'skin', 'leather', 'bone', 'silver']
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in FAM for c in ramps[k]], float)
@@ -30,6 +31,7 @@ for p in range(4):
         if not len(blk):
             continue
         col = np.median(blk, 0)
+        if GAPS and col[0] > 180 and col[2] > 180 and col[1] < 110: continue  # GAPS=1: leave a hole where the new art paints nothing (Varro's loose mail is narrower than the plate shapes)
         out[ay, p * GW + ax] = [*P[((P - col) ** 2).sum(1).argmin()].astype(int), 255]
 OX = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramps['oxblood']])
 def defringe(o):  # magenta bleed snaps to oxblood/salmon on the silhouette's edge (dotted red rim in game): make it the dark outline
