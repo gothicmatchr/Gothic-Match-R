@@ -317,7 +317,7 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.tideEvery&&!tideDone){tideDone=true;if(++zabN%foe.tideEvery===0&&!tide)return runUndertow()}  // Zabulon (Jamil): every few of his turns the sea pulls sideways
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<assisted(CROSS_CHANCE))return crossSlash()}  // August: Cross Slash, often
-  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal||foe.stones)return runPortal();if(foe.wind)return runWind();if(foe.undertow)return runUndertow();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
+  if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');HD.moment();if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal||foe.stones)return runPortal();if(foe.wind)return runWind();if(foe.undertow)return runUndertow();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
   if(phase==='enemy'){twinNow=false;phase='player';assistStep();brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<assisted(FREEZE_CHANCE))eldritchFreeze();if(foe.mirror&&Math.random()<assisted(MIRROR_CHANCE))mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
@@ -382,7 +382,7 @@ const THOUGHTS={five:['Five. I had missed this.','Five. Yes.','Five in a line. T
 let thoughtAt=0;
 function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k];toast(L[Math.floor(Math.random()*L.length)])}
 let fightFives=0;const GILD_BOARD=10;
-function fiveMoment(k){fightFives++;Stat.note('five in a line');Prog.five();
+function fiveMoment(k){fightFives++;HD.five();Stat.note('five in a line');Prog.five();
   hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);thoughtAt=0;think('five');
   pop('<span style="color:#e8d08a">Five.</span>');if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
@@ -870,7 +870,7 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
 // tolls; the board ripples; then the weapon arm goes slack with a clang and the foe staggers; a few white feathers drift
 // down while they speak (the one tell of what the Envoy is). Real-time timers: the hit-stop slows the game clock.
 let ko=null,foePool=1;
-function killBlow(){hitStop=Math.max(hitStop,1.1);Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(2);
+function killBlow(){hitStop=Math.max(hitStop,1.1);HD.moment();Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(2);
   try{Music.hush(1.4,2)}catch(e){}$('stage').classList.add('ko');bump(N/2,N/2,2.4,8);
   const r=$('foe').getBoundingClientRect(),now=performance.now(),rises=foe.revive&&!augRisen;
   ko={t0:now,x:r.left+r.width*.5,y:r.top+r.height*.55,L:Math.min(innerWidth,r.width)*.75,feathers:[]};
@@ -1743,7 +1743,7 @@ function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shi
     if(g&&g.t!==RED&&g.t<TYPES&&!g.pop&&g.dying===undefined&&!shines.some(s=>s.g===g))shines.push({g,t:0})}}
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
-  if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}gildBoard();
+  if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}gildBoard();HD.under(ctx,cell,size,grid);
   if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,.3)':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
   if(hl){ctx.fillStyle='rgba(255,77,94,'+Math.min(.35,hl.life*.5)+')';hl.axis==='h'?ctx.fillRect(0,hl.i*cell,size,cell):ctx.fillRect(hl.i*cell,0,cell,size)}
   if(charge&&state==='charging'&&!charge.crush){const rad=burstSize(charge.f);ctx.fillStyle='rgba(255,209,102,.2)';
@@ -1775,6 +1775,7 @@ function draw(){
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
     if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.gild&&g.t===SP&&s===1)gildMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+  HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
     const inZone=state==='charging'&&charge.f>=charge.T-PB(),outer=charge.T*R1,inner=Math.max(0,(charge.T-PB())*R1),mid=(outer+inner)/2;

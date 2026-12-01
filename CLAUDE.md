@@ -147,5 +147,10 @@ store assets, privacy policy, closed test).
   gold and next-fight boons unchanged). No auto keepsake (MILESTONE/KEEP_LINE gone). Chapel Candle and Vitriol now Pedlar wares (350).
   Before a split (Harrow, August, Isolde) each reply names one road only.
 
+- **v3 HD-2D light trial** (`&v3`, remembered; `&v3=0` off; js/hd2d.js): light layer above the backdrop (shadowed sides/floor, floor fog,
+  per-scene rays/candles in SCENE), motes, moment shaft (killBlow, fives, summons); board corner shade, light pools under specials,
+  sweep on fives. Stepped alpha bands (dither read as noise; bends palette-only: Jamil to judge). Gotcha: `.stage > :not(...)` rule
+  forces relative/z1 on new stage children, hence `!important` on #hdLayer/#hdFx.
+
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).
