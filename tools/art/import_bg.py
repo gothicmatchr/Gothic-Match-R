@@ -1,13 +1,19 @@
 """Import a GPT backdrop (art/raw/<name>_gpt.png) into img/bg/<name>.png: 256 x 300, box-averaged, palette-snapped,
 as painted. Jamil 1 Dec: ask GPT for SIMPLE shapes matched to the foe (tools/art/jack_alley_simple_gpt_prompt.txt) and import
 it raw. --calm cleans lone specks twice and puts every colour one step darker except gold (a fallback for busy paintings).
-Usage: python3 tools/art/import_bg.py <name> ramps.json [--calm]
+Palette: read straight from js/palette.js: the world ramps (no gem jewels, no enemy-only ramps) plus SCENE_RAMPS.
+Usage: python3 tools/art/import_bg.py <name> [ramps.json, ignored] [--calm]
 """
 import sys, json
 import numpy as np
 from collections import Counter
 from PIL import Image
-name, ramps = sys.argv[1], json.load(open(sys.argv[2]))
+import re
+name = sys.argv[1]
+src = open('js/palette.js').read()
+def block(tag): return {k: re.findall(r"'(#[0-9a-f]{6})'", v) for k, v in re.findall(r"(\w+):\[([^\]]*)\]", src.split(tag, 1)[1].split('};', 1)[0])}
+ramps = {k: v for k, v in block('const RAMPS={').items() if k not in ('sapphire', 'emerald', 'amethyst', 'garnet', 'pale', 'vsteel', 'osteel', 'flush')}
+ramps.update(block('const SCENE_RAMPS={'))
 cols = [(k, i, c) for k in ramps for i, c in enumerate(ramps[k])]
 P = np.array([[int(c[j:j + 2], 16) for j in (1, 3, 5)] for _, _, c in cols], float)
 rm = np.asarray(Image.open(f'art/raw/{name}_gpt.png').convert('RGB').resize((256, 300), Image.BOX), float)

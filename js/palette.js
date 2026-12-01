@@ -29,6 +29,11 @@ const RAMPS={
   osteel:['#14170f','#232a1c','#36402c','#4c5840','#66725a','#8a9478','#bcc2ac'], // olive-blackened garrison plate (Oren)
   flush:['#6e3a4c','#9a5a6c','#c4848e','#e2aab0','#f4ccce']};                       // blush, lids, lips (Morwen)
 const ENEMY_ONLY={pale:1,vsteel:1,osteel:1,flush:1};
+// backdrop-only ramps (Jamil 1 Dec): GPT backdrops snap to the world ramps plus these (tools/art/import_bg.py); never in PAL,
+// so characters never snap to them. crimson = painted wood, coach, rags; plaster = warm whitewash and lime greys.
+const SCENE_RAMPS={
+  crimson:['#24100f','#3e1a18','#5a2622','#7a322a','#9e4232','#c05a3e'],
+  plaster:['#2a2622','#3e3832','#565048','#726a5e','#908676','#b0a694','#d0c8b6','#ece6d8']};
 // flat lookup: PAL[i] = {r,g,b,ramp,idx}
 const JEWELS={sapphire:1,emerald:1,amethyst:1,garnet:1};  // gem-only ramps stay out of PAL, so enemy art never snaps to them
 const PAL=[];const RAMPKEYS=Object.keys(RAMPS).filter(k=>!JEWELS[k]);
