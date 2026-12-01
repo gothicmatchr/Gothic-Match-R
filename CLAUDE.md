@@ -70,6 +70,9 @@ store assets, privacy policy, closed test).
 - Hit spots: each match strikes one cluster (strikeFx `spot`): on the armour piece it cuts, or the chest (figBox scans the figure).
 - Multi-strike sockets (kindRow, drawKindRow, KROW_Y): 4 sockets on the board's top edge light with each kind matched in a move;
   "Twice." shows at the row, the lit sockets flash, and the extra strike's sparks fly from the row (strikeFromRow).
+- Message strip (toast on the board's top edge) = only what words alone can say: pop() lines matching STRIP_QUIET (strikes!, broken,
+  cracks, Five., Free., Good.) skip it (still logged, numbers still in feeds); any line max STRIP_REPEAT (2) a fight (stripOk);
+  thoughts and lessons go through the queue so nothing overwrites a line mid-read; "Five." is a board title now.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

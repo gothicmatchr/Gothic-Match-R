@@ -153,11 +153,17 @@ function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — 
   const one=html.split('<small>')[0],txt=one.replace(/<[^>]+>/g,'').trim();if(BANNER_RX.test(txt))return;
   const nm=txt.match(NUM_RX),tail=nm&&/^[\s!.)]*$/.test(txt.slice(nm.index+nm[0].length));  // a number mid-sentence stays in the action
   const act=(tail?txt.replace(nm[0],''):txt).replace(/\s+[-—·:]?\s*$/,'').replace(/\s{2,}/g,' ').trim();
-  if(act)foeToast(act);if(!nm)return;
+  if(act&&stripOk(act))foeToast(act);if(!nm)return;
   const col=(one.match(/color:\s*(#[0-9a-fA-F]{3,6})/)||[])[1];
   const fd=$('feed-'+side);while(fd.children.length>=FEED_MAX)fd.lastChild.remove();const d=document.createElement('div');d.className='pop';
   d.textContent=(/steal|snatch/i.test(txt)&&!/^[+-]/.test(nm[0])?'-':'')+nm[0].trim()+(!tail&&/gold/.test(txt)&&!/gold/.test(nm[0])?' gold':'');if(col)d.style.color=col;fd.prepend(d);
   setTimeout(()=>d.classList.add('gone'),FEED_LIFE*1000);setTimeout(()=>d.remove(),FEED_LIFE*1000+600)}
+// the message strip on the board's top edge sits on the sparks' path, so it only carries what words alone can say (Jamil 1 Dec:
+// "I can't help reading the centre box"): lines that narrate what you already see stay in the log, and any line shows at most
+// STRIP_REPEAT times a fight
+const STRIP_QUIET=/(strikes!|broken\.?|cracks?|^Five\.|^Free\.|^Good\.)$/,STRIP_REPEAT=2;let stripSeen={k:'',n:{}};
+function stripOk(t){const k=foe?foe.key+'|'+fi:'';if(stripSeen.k!==k)stripSeen={k,n:{}};if(STRIP_QUIET.test(t))return false;
+  const n=stripSeen.n[t]=(stripSeen.n[t]||0)+1;return n<=STRIP_REPEAT}
 const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Twice\.|Thrice\.|Four times\.|Brutal blow|Chain x\d)/,
   NUM_RX=/(?<![x\d])[+-]?\d+%?(?:\s*(?:gold|HP|armour))?(?!.*\d)/;
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
@@ -387,10 +393,10 @@ const THOUGHTS={five:['Five. I had missed this.','Five. Yes.','Five in a line. T
   four:['Good.','That felt right.','Yes. A cleave.','Better.'],
   LT:['Two lines meet. A stone for my sling.','A corner. I like that.','Crossed. Satisfying.'],LTbuff:['Another corner. A heavier stone.','The stone grows. Good.']};
 let thoughtAt=0;
-function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k];toast(L[Math.floor(Math.random()*L.length)])}
+function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k],t=L[Math.floor(Math.random()*L.length)];if(stripOk(t))foeToast(t)}
 let fightFives=0;const GILD_BOARD=10;
 function fiveMoment(k){fightFives++;HD.five();Stat.note('five in a line');Prog.five();
-  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');setTimeout(()=>{thoughtAt=0;think('five')},1300);if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
+  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});setTimeout(()=>{thoughtAt=0;think('five')},1300);if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
   for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
     ctx.fillStyle='#3a2a10';ctx.fillRect(cx-(dx<0?(n-1)*u:0)-u*dx*0,cy-(dy<0?u:0)+dy*u,n*u,u);ctx.fillRect(cx-(dx<0?u:0)+dx*u,cy-(dy<0?(n-1)*u:0),u,n*u);  // dark backing
@@ -1146,7 +1152,7 @@ function step(){
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
-  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2)toast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
@@ -1772,7 +1778,7 @@ function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
       for(const row of grid)for(const g of row)if(g&&g.t===w&&!g.pop&&!shines.some(s=>s.g===g))shines.push({g,t:0})}
     T.step=2}
   else if(T.step===2&&armDur[0]<=0){toast('One piece gone. The rest fall in turn, then him.');learnt('armour');T.step=3;T.at=now}
-  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>900&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;toast('Hold the cleave. Let go on the azure.')}}
+  if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>900&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;if(stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}}
 let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
