@@ -661,7 +661,9 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 .art2 .g.chest,.art2 .g.chest.full{background:linear-gradient(#2c2533,#1f1a24 55%,#141018)}
 .art2 .g.chest .ch{position:absolute;left:50%;top:50%;width:52px;height:36px;margin:-18px 0 0 -26px;image-rendering:pixelated}
 .art2 .g.chest .bar{display:none}
-/* v3 HD-2D light trial (?v3, js/hd2d.js): a light layer just above the backdrop, motes and moment shafts above the foe */
+/* HD-2D light (js/hd2d.js): light layer + flickering candle layer just above the backdrop, motes and moment shafts above the foe, rim light on the foe */
 #hdLayer{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none;transition:opacity .5s}
 #hdFx{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:2!important;object-fit:cover;pointer-events:none}
-.stage.ko #hdLayer{opacity:.12;transition:opacity .12s}
+#hdGlow{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none}
+.stage.ko #hdLayer,.stage.ko #hdGlow{opacity:.12!important;transition:opacity .12s}
+.art2 #foe canvas.hdrim{pointer-events:none;opacity:1!important}

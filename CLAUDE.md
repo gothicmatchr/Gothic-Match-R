@@ -147,11 +147,11 @@ store assets, privacy policy, closed test).
   gold and next-fight boons unchanged). No auto keepsake (MILESTONE/KEEP_LINE gone). Chapel Candle and Vitriol now Pedlar wares (350).
   Before a split (Harrow, August, Isolde) each reply names one road only.
 
-- **HD-2D light** (js/hd2d.js): every V2 stage has shadowed sides/floor behind the foe + the moment shaft (kills, fives, summons; Jamil 1 Dec).
-  **v3 extras** (`&v3`, remembered; `&v3=0` off): floor fog,
-  per-scene rays/candles in SCENE), motes, moment shaft (killBlow, fives, summons); board corner shade, light pools under specials,
-  sweep on fives. Stepped alpha bands (dither read as noise; bends palette-only: Jamil to judge). Gotcha: `.stage > :not(...)` rule
-  forces relative/z1 on new stage children, hence `!important` on #hdLayer/#hdFx.
+- **HD-2D light** (js/hd2d.js, all on for V2; `&v3=0` turns it off, remembered; Jamil 1 Dec: translucent light OK, "all the additions"):
+  stage shadow + floor fog, per-scene light in SCENE (light source + tone, rays, glows, candles/fires on a flickering #hdGlow layer),
+  rim light on the foe from the scene light (#foe canvas.comp.hdrim, rebuilt every 140 ms), motes, moment shaft from the scene light
+  below the HUD (kills, fives, summons); board corner shade, pools under specials, five sweep. lowFx: no motes/rim, slow flicker.
+  Gotcha: `.stage > :not(...)` rule forces relative/z1 on new stage children, hence `!important` on #hdLayer/#hdGlow/#hdFx.
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `noassist` (turns the secret assist off; the test tools pass it).

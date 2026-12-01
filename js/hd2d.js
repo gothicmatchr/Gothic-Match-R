@@ -1,42 +1,82 @@
-/* ---------- HD-2D light (Jamil, 1 Dec 2026) ----------
-   Every V2 stage: shadowed sides + floor behind the foe, and the moment shaft (killing blow, fives, summons).
-   The rest is the v3 trial, only with ?v3 (remembered; ?v3=0 turns it off): window rays, candles, floor fog, motes, board light. Borrowed from HD-2D: light you can see, not 3D or blur.
-   Stage: a static light layer just above the backdrop (shadowed sides and floor, a cool floor fog, per-scene window rays
-   and candle pools), drifting dust motes, and a "moment" shaft of warm light on the foe (killing blow, fives, summons).
-   Board: special gems throw a pool of their colour onto the stone, the slab's corners sit in shadow, and a five sweeps
-   light across the board. Light is drawn in a few stepped alpha bands at the backdrop's own pixel size (dithering read
-   as noise on painted art). Prebuilt canvases + plain drawImage: no filters, no shadowBlur. */
+/* ---------- HD-2D light (Jamil, 1 Dec 2026: translucent light approved, "all the additions") ----------
+   Borrowed from HD-2D: light you can see, not 3D or blur. On for every V2 stage; ?v3=0 turns it all off (remembered).
+   Stage, behind the foe: shadowed sides + floor, a cool floor fog, each scene's own light (window/moon rays, glows) and its
+   candles and fires on a separate layer that flickers (CSS opacity only, no redraw).
+   On the foe: a rim of the scene's light along the edges that face it (rebuilt a few times a second from the comp canvas).
+   Over the foe: dust motes, and the moment shaft (killing blow, fives, summons) falling from the scene's light onto the foe,
+   starting below the HUD. Board: shadowed slab corners, a pool of colour under special gems, a light sweep on fives.
+   Light is drawn in a few stepped alpha bands at the backdrop's pixel size (256x300). Prebuilt canvases + drawImage only:
+   no filters, no shadowBlur. Weak phones (lowFx): no motes, no rim, slower flicker. */
 const HD=(()=>{
-  const fk=()=>typeof foe!=='undefined'&&foe?foe.key:'';
-  let on=false;const base=ART2;try{const q=new URLSearchParams(location.search).get('v3');if(q!==null)localStorage.setItem('gothicmatchr-v3',q==='0'?'0':'1');on=ART2&&localStorage.getItem('gothicmatchr-v3')==='1'}catch(e){}
+  const fk=()=>typeof foe!=='undefined'&&foe?foe.key:'',low=()=>typeof lowFx!=='undefined'&&lowFx;
+  let on=ART2;try{const q=new URLSearchParams(location.search).get('v3');if(q!==null)localStorage.setItem('gothicmatchr-v3',q==='0'?'0':'1');if(localStorage.getItem('gothicmatchr-v3')==='0')on=false}catch(e){}
   const band=v=>v<.08?0:v<.2?.12:v<.34?.24:v<.5?.36:.5;
   function paint(x,W,H,fn){for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const r=fn(X,Y);if(!r)continue;const a=band(r[1]);if(!a)continue;x.globalAlpha=a;x.fillStyle=r[0];x.fillRect(X,Y,1,1)}x.globalAlpha=1}
-  // per-scene light (backdrop pixels, 256x300 stage): window rays and candle pools; every scene gets shadow + fog
-  const SCENE={Zabulon:{rays:{x:128,y:34,beams:[[.22,9,.3],[.42,6,.22],[.05,5,.16],[-.16,7,.13]]},candles:[[18,162],[238,162],[88,154],[168,154]]},
-    August3:{rays:{x:128,y:40,beams:[[.2,8,.24],[-.2,8,.2]]}},Aisling:{rays:{x:128,y:40,beams:[[.2,8,.24],[-.2,8,.2]]}},Morwen:{candles:[[40,220],[216,220]]}};
-  let layer=null,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0;
-  function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H;
-    if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';bg.after(layer);fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
-    layer.width=fx.width=W;layer.height=fx.height=H;const x=layer.getContext('2d'),S=on?SCENE[fk()]||{}:{},M=RAMPS.moon,Gd=RAMPS.gold;
+  // Each scene: its main light (x,y in backdrop px; tone), rays fanning down from a source (angle from vertical, width, strength),
+  // candles (flickering pools), fires (big flickering pools) and glows (steady pools: moon halos, portals, a lit window).
+  const SCENE={
+    Jack:{light:[233,104,'warm'],candles:[[233,104]],glows:[[28,92,14,'gold',.5]]},
+    Harrow:{light:[40,262,'warm'],fires:[[40,262,46]],candles:[[15,130],[58,130]]},
+    Varro:{light:[48,142,'warm'],glows:[[48,142,70,'gold',.45]],candles:[[58,147]]},
+    August:{light:[212,100,'cool'],rays:{x:212,y:100,beams:[[-.38,7,.13],[-.62,5,.09]]},glows:[[212,100,22,'moon',.5]]},
+    Morwen:{light:[205,100,'rose'],rays:{x:205,y:100,beams:[[-.25,10,.22],[-.45,7,.16]]},candles:[[42,120]]},
+    Oren:{light:[208,60,'cool'],rays:{x:208,y:60,beams:[[-.4,7,.13],[-.62,5,.09]]},glows:[[208,60,18,'moon',.5]],candles:[[246,157]]},
+    Dask:{light:[128,40,'warm'],candles:[[44,128],[210,128]]},
+    August2:{light:[214,72,'cool'],rays:{x:214,y:72,beams:[[-.4,7,.13]]},glows:[[214,72,18,'moon',.5],[192,190,26,'verdigris',.4]]},
+    Lorcan:{light:[214,72,'cool'],rays:{x:214,y:72,beams:[[-.4,7,.13],[-.6,4,.09]]},glows:[[214,72,18,'moon',.5]]},
+    Isolde:{light:[214,192,'green'],glows:[[214,192,42,'verdigris',.45]]},
+    Aisling:{light:[204,97,'rose'],rays:{x:204,y:97,beams:[[-.25,10,.24],[-.45,7,.16]]},candles:[[42,122]]},
+    August3:{light:[132,40,'cool'],rays:{x:132,y:40,beams:[[.2,8,.24],[-.2,8,.2],[0,10,.16]]},candles:[[42,122]]},
+    Gang:{light:[128,30,'cool']},
+    Miguel:{light:[127,40,'cool'],rays:{x:127,y:40,beams:[[.2,8,.22],[-.2,8,.18]]},candles:[[42,120]]},
+    Zabulon:{light:[128,34,'cool'],rays:{x:128,y:34,beams:[[.22,9,.3],[.42,6,.22],[.05,5,.16],[-.16,7,.13]]},candles:[[18,162],[238,162],[88,154],[168,154]]}};
+  const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
+  const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
+  let layer=null,glow=null,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
+  function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H;S=SCENE[fk()]||{};
+    if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
+      fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
+    for(const c of[layer,glow,fx]){c.width=W;c.height=H}
+    const x=layer.getContext('2d'),M=RAMPS.moon,Gd=RAMPS.gold;
     paint(x,W,H,(X,Y)=>{const ex=Math.min(X,W-1-X)/W,v=(Math.max(0,.3-ex)*2.2+Math.max(0,Y/H-.66)*1.4)*1.3;return v>.08?[RAMPS.obsidian[0],Math.min(1.1,v)]:null});
-    if(S.rays)for(const[ang,wid,str]of S.rays.beams)paint(x,W,H,(X,Y)=>{const d=Y-S.rays.y;if(d<0||Y>H*.86)return null;const cx=S.rays.x+Math.tan(ang)*d,w=wid+d*.12,e=1-Math.abs(X-cx)/w;return e>0?[M[2],str*e*Math.max(0,1-d/(H*.95))*1.2]:null});
-    for(const[cx,cy]of S.candles||[]){paint(x,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.5,Y-cy)/13;return d<1?[Gd[4],(1-d)*.8]:null});
-      for(const[dy,c]of[[-3,Gd[6]],[-2,Gd[5]],[-1,Gd[4]]]){x.fillStyle=c;x.fillRect(cx,cy+dy,1,1)}}
-    if(on)paint(x,W,H,(X,Y)=>{const v=(Y/H-.7)*1.4*(.7+.3*Math.sin(X*.05+Y*.11));return v>0?[RAMPS.midnight[3],v]:null});
-    // the moment shaft, prebuilt once per size
-    shaftCv=document.createElement('canvas');shaftCv.width=W;shaftCv.height=H;const sx=shaftCv.getContext('2d'),c0=W*.5;
-    paint(sx,W,H,(X,Y)=>{if(Y>H*.8)return null;const w=18+Y*.22,e=1-Math.abs(X-c0)/w;return e>0?[Gd[5],e*.6*(1-Y/H)]:null});
-    const src=S.rays||{x:W/2,y:30};motes=[];if(on)for(let i=0;i<26;i++)motes.push({x:src.x+(Math.random()-.5)*W*.5,y:src.y+Math.random()*H*.7,v:2+Math.random()*3,p:Math.random()*6})}
-  let last=0,drawn=false;
-  function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    if(S.rays){const col=TONE[S.light[2]]();for(const[ang,wid,str]of S.rays.beams)paint(x,W,H,(X,Y)=>{const d=Y-S.rays.y;if(d<0||Y>H*.86)return null;const cx=S.rays.x+Math.tan(ang)*d,w=wid+d*.12,e=1-Math.abs(X-cx)/w;return e>0?[col,str*e*Math.max(0,1-d/(H*.95))*1.2]:null})}
+    for(const[cx,cy,r,ramp,str]of S.glows||[]){const R=RAMPS[ramp],col=R[Math.min(R.length-1,4)];paint(x,W,H,(X,Y)=>{const d=Math.hypot(X-cx,Y-cy)/r;return d<1?[col,(1-d)*(str||.5)*1.6]:null})}
+    paint(x,W,H,(X,Y)=>{const v=(Y/H-.7)*1.4*(.7+.3*Math.sin(X*.05+Y*.11));return v>0?[RAMPS.midnight[3],v]:null});
+    // candles and fires on their own layer, which flickers
+    const g=glow.getContext('2d');g.clearRect(0,0,W,H);
+    for(const[cx,cy]of S.candles||[]){paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.4,(Y-cy)*1.2)/10;return d<1?[Gd[4],(1-d)*(1-d)*.7]:null})}
+    for(const[cx,cy,r]of S.fires||[]){paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.3,(Y-cy)*1.1)/r;return d<1?[d<.4?Gd[5]:RAMPS.oxblood[5],(1-d)*.9]:null})}
+    glow.style.display=(S.candles||S.fires)?'':'none';
+    // the moment shaft: from the scene's light, pulled toward the foe, starting below the HUD
+    shaftCv=document.createElement('canvas');shaftCv.width=W;shaftCv.height=H;const sx=shaftCv.getContext('2d');
+    const lx=S.light?S.light[0]:W/2,x0=W/2+(lx-W/2)*.35,x1=W/2,y1=H*.8;
+    paint(sx,W,H,(X,Y)=>{if(Y<HUD_Y||Y>y1)return null;const t=(Y-HUD_Y)/(y1-HUD_Y),cx=x0+(x1-x0)*t,w=16+t*38,e=1-Math.abs(X-cx)/w;return e>0?[Gd[5],e*.6*(1-t*.6)*Math.min(1,(Y-HUD_Y)/12)]:null});
+    const src=S.rays||{x:S.light?S.light[0]:W/2,y:S.light?S.light[1]:30};motes=[];if(!low())for(let i=0;i<22;i++)motes.push({x:src.x+(Math.random()-.5)*W*.5,y:src.y+Math.random()*H*.7,v:2+Math.random()*3,p:Math.random()*6});
+    rimBuilt=null}
+  // rim light: edges of the foe that face the scene's light catch its colour
+  let rim=null,rimAt=0,rimBuilt=null;
+  function rimTick(now){if(low()||!S.light)return;const comp=document.querySelector('#foe .comp');if(!comp)return;
+    if(!rim||rim.parentNode!==comp.parentNode){if(rim)rim.remove();rim=document.createElement('canvas');rim.className='comp hdrim';comp.after(rim)}
+    if(rim.width!==comp.width||rim.height!==comp.height){rim.width=comp.width;rim.height=comp.height}
+    rim.classList.toggle('twin',comp.classList.contains('twin'));
+    if(now-rimAt<140)return;rimAt=now;
+    const w=comp.width,h=comp.height,a=comp.getContext('2d').getImageData(0,0,w,h).data,r=rim.getContext('2d');r.clearRect(0,0,w,h);
+    const side=S.light[0]<W*.42?-1:S.light[0]>W*.58?1:0,up=S.light[1]<H*.6,col=TONE[S.light[2]]();r.fillStyle=col;r.globalAlpha=.5;
+    const A=(X,Y)=>X<0||Y<0||X>=w||Y>=h?0:a[(Y*w+X)*4+3];
+    for(let Y=0;Y<h*.72;Y++)for(let X=0;X<w;X++){if(A(X,Y)<200)continue;if((up&&A(X,Y-1)<40)||(side&&A(X+side,Y)<40))r.fillRect(X,Y,1,1)}
+    r.globalAlpha=1}
+  let last=0,drawn=false,flickT=0;
+  function tick(t){requestAnimationFrame(tick);if(!on)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
     if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height){build();if(!layer)return}
-    if(!shaft&&!motes.length&&!drawn)return;  // nothing moving: leave the fx canvas alone (weak phones)
+    flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.72+.18*Math.sin(t/170)+.1*Math.sin(t/53)).toFixed(2)}
+    rimTick(t);
+    if(!shaft&&!motes.length&&!drawn)return;  // nothing moving: leave the fx canvas alone
     const x=fx.getContext('2d');x.clearRect(0,0,W,H);drawn=shaft>0;
     if(shaft>0){shaft=Math.max(0,shaft-dt/1.6);x.globalAlpha=Math.min(1,shaft*1.6);x.drawImage(shaftCv,0,0);x.globalAlpha=1}
     for(const m of motes){m.y+=m.v*dt;m.p+=dt;if(m.y>H*.82){m.y=H*.08;m.x=W*.25+Math.random()*W*.5}
       const tw=.5+.5*Math.sin(m.p*1.7);x.globalAlpha=tw>.66?.9:tw>.33?.5:.2;x.fillStyle=m.v>4?RAMPS.gold[5]:RAMPS.moon[3];x.fillRect(Math.round(m.x+Math.sin(m.p)*2),Math.round(m.y),1,1)}x.globalAlpha=1}
-  if(on)document.documentElement.classList.add('v3');if(base)requestAnimationFrame(tick);
-  // board: pools of light under special gems, shadowed slab corners, a sweep on fives
+  if(on){document.documentElement.classList.add('hd2d');requestAnimationFrame(tick)}
+  // board: shadowed slab corners, pools of light under special gems, a sweep on fives
   const pools={};let sweep=0,corner=null;
   function pool(t,cell){const k=t+'|'+cell;if(pools[k])return pools[k];const u=Math.max(1,Math.round(cell/30)),n=Math.ceil(cell*2/u),c=document.createElement('canvas');c.width=c.height=n;
     const col=t===SP?RAMPS.sapphire[4]:t===CR?RAMPS.gold[4]:RAMPS.verdigris[4];paint(c.getContext('2d'),n,n,(X,Y)=>{const d=Math.hypot(X-n/2,Y-n/2)/(n/2);return d<1?[col,(1-d)*.7]:null});return pools[k]=c}
@@ -46,6 +86,6 @@ const HD=(()=>{
     ctx.imageSmoothingEnabled=false;ctx.drawImage(corner,0,0,size,size);
     for(const row of grid)for(const g of row)if(g&&(g.t===SP||g.t===CR||g.t===SL)&&!g.pop){const p=pool(g.t,cell);ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}}
   function over(ctx,size,dt){if(!on||sweep<=0)return;sweep=Math.max(0,sweep-dt/0.7);const X=(1-sweep)*size*1.6-size*.3,w=size*.18;
-    ctx.globalAlpha=.24;ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
-  return{get on(){return on},moment(){if(base)shaft=1},five(){if(base)shaft=Math.max(shaft,.7);if(on)sweep=1},under,over}
+    ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
+  return{get on(){return on},moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
 })();
