@@ -139,6 +139,9 @@ button.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8860b}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #turns.bump{animation:tbump .7s}
 @keyframes tbump{30%{transform:scale(1.18);box-shadow:0 0 0 2px #8fc8ff,0 0 14px #5a8ac8}}
+#turns.now{color:#ffb3a8;animation:tnow 1.4s ease-in-out infinite}
+#turns.now b{color:#ff8a7a}
+@keyframes tnow{50%{transform:scale(1.1)}}  /* the foe is due: the counter reads "Moves now" and breathes (timing pass, 1 Dec 2026) */
 .speech.lspeech{left:3%;right:auto;width:42%;top:96px;bottom:auto}
 .speech.lspeech::before{left:22px;top:auto;bottom:-9px;border:7px solid transparent;border-top:10px solid #e6d5ab;border-bottom:0}
 

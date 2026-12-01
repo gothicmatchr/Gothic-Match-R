@@ -48,7 +48,11 @@ const STRIKE_HP=10,STRIKE_MAX=10,STRIKE_GAP=.045;
 // Delayed impact: a move's strikes are held while he stands for a beat (small glints mark where each blow will land),
 // then they all go off in a rapid burst. They erupt STRIKE_DELAY s after the last damage of the move (cascades keep
 // adding), but never later than STRIKE_WAIT_MAX s after the first. Armour they break smashes off after the last blow.
-const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.3;
+const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.6;
+// timing pass (1 Dec 2026): a gold spark leaves each match as it bursts (WISP_LAG) and flies WISP_FLY s to its mark on the foe;
+// the blows erupt once every mark has sat MARK_BEAT s. Bar ghosts hold GHOST_HOLD s after the last hit; the win waits KILL_HOLD s
+// after the killing blow; toasts stay ~60 ms a letter (TOAST_CH) between TOAST_MIN and TOAST_MAX ms.
+const WISP_LAG=.35,WISP_FLY=.3,MARK_BEAT=.15,GHOST_HOLD=.9,KILL_HOLD=1.5,TOAST_CH=60,TOAST_MIN=1100,TOAST_MAX=2400;
 // Matching this many different kinds of gem in one move makes it a free move (the enemy's counter doesn't go down).
 // 2 made fights ~30% easier in balance runs; 3 keeps it a rarer reward.
 const FREE_KINDS=3;
@@ -82,7 +86,7 @@ const CRUSH_BARE=.4,RAGE_READ=2,READ=1.4,PUNISH_DMG=4;  // PUNISH_DMG: each of P
 const FOE_DMG=(typeof window!=="undefined"&&window.__FD)||1.3,CLEAVE_LIFE=4;  // __FD: the balance sim tries other values
 // An enemy blow this big gets the heavy slam, hit-stop and a triumphant shout (once per enemy turn).
 const BIG_HIT=18;
-const ENEMY_PAUSE=.6;  // was 1.2 (research: don't make players wait; Jamil 30 Nov)
+const ENEMY_PAUSE=.4;  // was 1.2, then .6 (Jamil 30 Nov); .4 since 1 Dec: the foe now also waits for the tally to land, which is its own beat
 // Story mode (Options, Jamil): every blow you take is 25% lighter; remembered on the device, marked in the battle log
 const STORY_DMG=.75;let STORYMODE=false;try{STORYMODE=localStorage.getItem('gothicmatchr-story')==='1'}catch(e){}
 const storyD=d=>STORYMODE?Math.round(d*STORY_DMG):d;
