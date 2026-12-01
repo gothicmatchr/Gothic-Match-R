@@ -326,7 +326,7 @@ function afterTurn(){rageHeal=false;
       Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
-      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow&&r.left<=1)kindRow.end=performance.now()+700;if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
+      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
@@ -1153,7 +1153,7 @@ function step(){
     if(mv&&phase==='player'&&mv.kinds.size>=2){const hits=Math.min(4,mv.kinds.size);  // your multi-strike: every kind matched in the move, cascades included
       shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
-    if(kindRow&&!(replay&&replay.ph==='player'))kindRow.end=performance.now();
+    if(kindRow){if(replay&&replay.ph==='player')railStep();else kindRow.end=performance.now()}
     mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
   if(combo>=2&&phase==='player'){  // match chain: a cascade from your own move (it no longer drains the summon bar: damage fills it now)
@@ -1618,7 +1618,7 @@ function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
   L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6));
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
-  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(killPending){killPending=false;killBlow()}}
+  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
   if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)erupt()}
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
@@ -1638,6 +1638,10 @@ let figBoxC={};function figBox(el,r){const k=(foe&&foe.key)+'|'+Math.round(r.wid
 // multi-strike counter (Jamil 1 Dec: "I don't realise a double or triple has made an event happen"): each kind matched in the
 // move lights a segment of the board's top rail, where the sparks pass; with two or more lit, the extra strikes fire from it
 let kindRow=null,strikeFromRow=null;const kGem={};
+// lit segments = strikes still to land (Jamil): one steps down (right to left) as my move ends, then one as each Twice./Thrice. hit lands
+let railOnErupt=false;
+function railStep(){const R=kindRow;if(!R)return;R.off=R.off||[];const now=performance.now();
+  for(let i=R.k.length-1;i>=0;i--)if(!R.off[i]){R.off[i]=now;break}if(R.k.every((_,i)=>R.off[i]))R.end=now+450}
 function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)kindRow={k:[],at:[],fire:0,n:0,end:0};
   for(const t of mv.kinds)if(t!==RED&&!kindRow.k.includes(t)&&kindRow.k.length<4){kindRow.k.push(t);kindRow.at.push(performance.now())}}
 // the board's top rail is the counter (Jamil): 4 segments split by gold lozenge studs; a segment warms for each kind matched,
@@ -1647,20 +1651,22 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
   RAIL_SPILL=Math.round(cell*1.1);const W=box.clientWidth+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
   const x=railC.getContext('2d'),now=performance.now(),L=9,Wd=W-2*L,seg=Wd/4,G=RAMPS.gold,O=RAIL_UP;
+  if(R&&!R.end&&!mv&&!replay&&!railOnErupt&&!strikeQ.length&&!['replay','replayWait','falling','popping'].includes(state))R.end=now;  // safety: the move is over
   let al=1;if(R&&R.end&&now>R.end){al=1-(now-R.end)/500;if(al<=0)kindRow=null}
   const lit=R&&kindRow?R.k.length:0,key=lit?'':'idle';if(key==='idle'&&railC._k==='idle')return;railC._k=key;
   x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle=c;x.fillRect(X,Y+O,1,1)};
   // one light for the whole lit span (Jamil: the segments' lights must merge): above the rail and a shaft into the top row, soft ends
-  if(lit){let ex=0,gl=1;for(let i=0;i<lit;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3,age=(now-R.at[i])/1000,
+  const sa=i=>R.off&&R.off[i]?Math.max(0,1-(now-R.off[i])/450):1;
+  if(lit){let ex=0,gl=1;for(let i=0;i<lit;i++){if(!sa(i))continue;const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3,age=(now-R.at[i])/1000,
       fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,burst=age>=.35&&age<.85?1-(age-.35)/.5:0;
-      ex=Math.max(ex,x0+(x1-x0)*Math.min(1,age/.35));gl=Math.max(gl,1+.3*Math.max(burst,boost))}
+      ex=Math.max(ex,x0-6+(x1-x0+6)*Math.min(1,age/.35)*sa(i));gl=Math.max(gl,1+.3*Math.max(burst,boost))}
     const sx=L-2,w=Math.max(1,ex+4-sx),f=Math.min(.45,10/w),gr=x.createLinearGradient(sx,0,sx+w,0),c=G[5];
     gr.addColorStop(0,glowA(c,0));gr.addColorStop(f,glowA(c,1));gr.addColorStop(1-f,glowA(c,1));gr.addColorStop(1,glowA(c,0));x.fillStyle=gr;
     for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*.75*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
     for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*.58*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
-      burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*Math.min(1,.92+.08*Math.sin(now/1000*2.6+i*1.3)),xe=x0+(x1-x0)*fill;
+      burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*sa(i)*Math.min(1,.92+.08*Math.sin(now/1000*2.6+i*1.3)),xe=x0+(x1-x0)*fill;if(br<=0)continue;
     for(let X=x0;X<xe;X++){const hot=boost>.2||burst>.2;
       p(X,0,G[6],br);p(X,1,G[6],br);p(X,2,G[5],br);p(X,3,'#fff6e0',br);p(X,4,'#ffffff',br);p(X,5,'#fff6e0',br);p(X,6,G[5],br);p(X,7,G[6],br*.9);p(X,8,G[5],br*.7)}
     // the flare that runs along the segment as it lights, then the head bursts at the end
@@ -1668,7 +1674,7 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
       x.globalAlpha=al*ha;x.drawImage(halo('#fff2c4'),Math.round(hx-hz/2),Math.round(O+4-hz/2),Math.round(hz),Math.round(hz));
       if(age<.35){x.globalAlpha=al;x.fillStyle='#ffffff';x.fillRect(Math.round(hx)-2,O+2,4,5)}}}
   // studs between the segments, with a hairline cut either side
-  for(let i=1;i<4;i++){const X=Math.round(L+i*seg),on=i<=lit&&lit>0,A=1;
+  for(let i=1;i<4;i++){const X=Math.round(L+i*seg),on=i<=lit&&lit>0&&sa(i-1)>.5,A=1;
     for(const d of[-3,3])for(let Y=3;Y<=5;Y++)p(X+d,Y,G[1],A);
     p(X,2,G[5],A);p(X-1,3,G[3],A);p(X,3,on?G[6]:G[5],A);p(X+1,3,G[3],A);
     p(X-2,4,G[2],A);p(X-1,4,G[5],A);p(X,4,on?'#ffffff':G[6],A);p(X+1,4,G[5],A);p(X+2,4,G[2],A);
