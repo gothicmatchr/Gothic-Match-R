@@ -125,8 +125,12 @@ function addMoney(d){money=Math.max(0,money+d);hud();try{localStorage.setItem('g
 function hud(){$('money').textContent=money}
 // Every enemy action also goes to the toast, queued so quick ones (gold stolen + heal + strike) each stay readable.
 let toastQ=[],toastQT=0;
-function foeToast(s){toastQ.push(s);if(toastQ.length>4)toastQ.splice(0,toastQ.length-4);if(!toastQT)toastPump()}
-function toastPump(){if(!toastQ.length){toastQT=0;return}const t=toastQ.shift();toast(t);toastQT=setTimeout(toastPump,Math.max(TOAST_MIN,Math.min(TOAST_MAX,600+TOAST_CH*String(t).replace(/<[^>]*>/g,'').length)))}  // long enough to read (~60 ms a letter)
+function foeToast(s){if(toastQ.some(e=>e.s===s))return;toastQ.push({s,mv:moveN,foe:phase==='enemy'||['enemy','enemyAnim','enemyWait','lackey'].includes(state)});if(toastQ.length>4)toastQ.splice(0,toastQ.length-4);if(!toastQT)toastPump()}
+// lines wait while my move plays out (Jamil: read them in the plan phase); the foe's turn runs live
+const boardBusy=()=>phase==='player'&&(['falling','popping','replay','replayWait','charging','crushAim'].includes(state)||strikeQ.length>0||!!talFly);
+function toastPump(){if(!toastQ.length){toastQT=0;return}if(boardBusy()){toastQT=setTimeout(toastPump,150);return}const e=toastQ.shift();
+  if(!e.foe&&(e.mv!==moveN||phase==='enemy'||['enemy','enemyAnim'].includes(state))){toastPump();return}  // a line from my move the moment has passed for: dropped
+  const t=e.s;toast(t);toastQT=setTimeout(toastPump,Math.max(TOAST_MIN,Math.min(TOAST_MAX,600+TOAST_CH*String(t).replace(/<[^>]*>/g,'').length)))}  // long enough to read (~60 ms a letter)
 /* ---------- full battle log (Options > Battle log, for debugging) ----------
    Every log line, toast, turn change and burst of damage, with the time and both HPs and the armour left. Copy puts it
    on the clipboard so it can be pasted into a bug report. Kept across battles (last 1000 lines). */
@@ -183,8 +187,10 @@ function flyIcon(from,to,src,n,done){const a=from.getBoundingClientRect(),z=22;l
     const an=im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.45}px,${dy*.45+lift}px) scale(1.35)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.7)`}],
       {duration:620,delay:i*70,easing:'cubic-bezier(.4,0,.6,1)',fill:'backwards'});
     an.onfinish=()=>{im.remove();flash(to,'bump');if(--left===0&&done)done()}}}
-function toast(s){logIt('sys',s);$('toast').textContent=s;{const b=cv.parentNode.getBoundingClientRect();$('toast').style.top=(b.top-4)+'px'}  // V2: sits on the board's top edge
-  clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',3500)}
+// the strip is a ticker (Jamil): each line slides in from the right and pushes the last one out to the left
+function toast(s){logIt('sys',s);const T=$('toast');{const b=cv.parentNode.getBoundingClientRect();T.style.top=(b.top-4)+'px'}
+  const out=()=>{const c=T.querySelector('.tk:not(.out)');if(c){c.classList.add('out');setTimeout(()=>c.remove(),380)}};out();
+  const sp=document.createElement('span');sp.className='tk';sp.textContent=s;T.appendChild(sp);clearTimeout(toastT);toastT=setTimeout(out,3500)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 const _ga={};function glowA(h,a){let c=_ga[h];if(!c){const n=parseInt(h.slice(1),16);c=_ga[h]=[n>>16&255,n>>8&255,n&255]}return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
 // Local shakes: the enemy's stage and your board shake separately, so a hit is felt where it lands. shake() with no
@@ -1643,14 +1649,17 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
   let al=1;if(R&&R.end&&now>R.end){al=1-(now-R.end)/500;if(al<=0)kindRow=null}
   const lit=R&&kindRow?R.k.length:0,key=lit?'':'idle';if(key==='idle'&&railC._k==='idle')return;railC._k=key;
   x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle=c;x.fillRect(X,Y+O,1,1)};
+  // one light for the whole lit span (Jamil: the segments' lights must merge): above the rail and a shaft into the top row, soft ends
+  if(lit){let ex=0,gl=1;for(let i=0;i<lit;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3,age=(now-R.at[i])/1000,
+      fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,burst=age>=.35&&age<.85?1-(age-.35)/.5:0;
+      ex=Math.max(ex,x0+(x1-x0)*Math.min(1,age/.35));gl=Math.max(gl,1+.3*Math.max(burst,boost))}
+    const sx=L-2,w=Math.max(1,ex+4-sx),f=Math.min(.45,10/w),gr=x.createLinearGradient(sx,0,sx+w,0),c=G[5];
+    gr.addColorStop(0,glowA(c,0));gr.addColorStop(f,glowA(c,1));gr.addColorStop(1-f,glowA(c,1));gr.addColorStop(1,glowA(c,0));x.fillStyle=gr;
+    for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*.9*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
+    for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*.7*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
       burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*Math.min(1,.92+.08*Math.sin(now/1000*2.6+i*1.3)),xe=x0+(x1-x0)*fill;
-    // glow above and below the rail first, dithered pixels fading out
-    const gl=Math.min(1.3,1+.3*Math.max(burst,boost));
-    {const gx=x0-2,gw=Math.max(0,Math.min(xe+2,x1+3)-gx);if(gw){x.fillStyle=G[5];
-      for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,br*gl*.9*(1-k/RAIL_UP)**1.3);x.fillRect(gx,O+1-k,gw,1)}  // light above the rail
-      for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,br*gl*.7*(1-k/RAIL_SPILL)**1.2);x.fillRect(gx,O+9+k,gw,1)}}}  // a shaft of light into the board's top row
     for(let X=x0;X<xe;X++){const hot=boost>.2||burst>.2;
       p(X,0,G[6],br);p(X,1,G[6],br);p(X,2,G[5],br);p(X,3,'#fff6e0',br);p(X,4,'#ffffff',br);p(X,5,'#fff6e0',br);p(X,6,G[5],br);p(X,7,G[6],br*.9);p(X,8,G[5],br*.7)}
     // the flare that runs along the segment as it lights, then the head bursts at the end

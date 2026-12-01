@@ -80,6 +80,9 @@ store assets, privacy policy, closed test).
   thoughts and lessons go through the queue so nothing overwrites a line mid-read; "Five." is a board title now.
 - Raphon's thoughts (think) no longer use the boxed strip: #thought, box-less italic, shown only in the quiet after the move
   (thoughtTick: idle, blows landed, tally gone), dropped if a new move starts (moveN), fades on the next board touch.
+- Strip = ticker (toast: lines slide in right, out left). Lines from my move wait while the board is busy (boardBusy) and play
+  in the plan phase; dropped if a new move or the foe's turn starts first; the foe's turn runs live; duplicates collapse.
+- Rail light is one merged glow over the whole lit span (gradient ends), not one per segment.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

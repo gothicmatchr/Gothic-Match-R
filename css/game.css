@@ -677,3 +677,9 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
   opacity:0;transition:opacity .35s}
 .thought.on{opacity:.92;transition:opacity .9s}
 body.scening .thought{display:none!important}
+/* the strip as a ticker (toast in game.js): lines slide in from the right, the last one slides out left */
+.toast .tk{display:inline-block;animation:tkIn .38s ease-out}
+.toast .tk.out{position:absolute;left:10px;top:2px;animation:tkOut .38s ease-in forwards}
+@keyframes tkIn{from{transform:translateX(48px);opacity:0}}
+@keyframes tkOut{to{transform:translateX(-48px);opacity:0}}
+.art2 .toast:not(:has(.tk:not(.out))){background:none;box-shadow:none}  /* the last line slides out without its box */
