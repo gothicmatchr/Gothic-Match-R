@@ -206,16 +206,16 @@ let fireBoost=1;  // a buffed slingshot's bolt (SLING_BUFF per merged L/T)
 function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   let p=piece();
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
-    armDur[only]-=d;Scars.armour(only,m>1);pop(G.atk+' '+d+'<small>'+(m>1?'Weak. ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
+    armDur[only]-=d;Scars.armour(only,m>1);pop('<span style="color:'+DMG_TINT[t]+'">'+G.atk+' '+d+'</span><small>'+(m>1?'Weak. ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince();buzz(25);renderFoe();return true}
   if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*(foe.take||1));foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
-    pop((src||G.atk)+' '+dmg+'<small>No armour left. My blow lands, softened.</small>');
+    pop('<span style="color:'+DMG_TINT[t]+'">'+(src||G.atk)+' '+dmg+'</span><small>No armour left. My blow lands, softened.</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40);
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
     buzz(25);renderFoe();return true}
   const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1;
   let dmg=Math.round(G.dmg*m*fireBoost);const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);armHit(p,dmg,broke);
-  pop(G.atk+' '+dmg+(t===3?' (3 hits)':'')+'<small>'+(m>1?'Weak. ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken.':'')+'</small>');
+  pop('<span style="color:'+DMG_TINT[t]+'">'+G.atk+' '+dmg+(t===3?' (3 hits)':'')+'</span><small>'+(m>1?'Weak. ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken.':'')+'</small>');
   if(broke.length){say('armour',true);Sfx.fx('armour_drop')}else if(Math.random()<.4)say('hurt');
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40||broke.length>0);
   const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire');
@@ -227,8 +227,8 @@ let slashes=[];
 let swingT;
 // Zabulon's blows bring dread (Jamil 1 Dec): the cathedral's light sinks while he swings at you, back once the blow has landed
 let zDreadN=0,zDreadT=null;function zDread(on){const st=$('stage');zDreadN=Math.max(0,zDreadN+(on?1:-1));st.classList.toggle('dread',zDreadN>0);clearTimeout(zDreadT);if(zDreadN>0)zDreadT=setTimeout(()=>{zDreadN=0;st.classList.remove('dread')},4000)}
-function enemyStrikeFx(d){const z=foe&&foe.key==='Zabulon';if(z)zDread(true);let got=0;
-  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j);if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
+function enemyStrikeFx(d,col){const z=foe&&foe.key==='Zabulon';if(z)zDread(true);let got=0;
+  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j,col);if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
 // the blow lands: impact sound, a red damage number by your HP bar, a heavier slam and a short hit-stop for big hits
 let hitStop=0,triumphSaid=false,flares=[];const FLARE=.42;
 // the enemy taunts now and then if you sit idle on your turn
@@ -236,8 +236,8 @@ let lastAct=performance.now(),tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];
 addEventListener('pointerdown',()=>{lastAct=performance.now()},true);
 function idleTaunt(now){if(state!=='idle'||locked||phase==='enemy'){lastAct=now;return}
   if(now-lastAct>tauntAt*1000){lastAct=now;tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];if(Math.random()<.7)say('taunt',true)}}
-function slashLand(d0,part,hitI){const d=part===undefined?d0:part;{const i=heldQ.findIndex(h=>h.d0===d0);if(i>=0){const h=heldQ[i];if(h.d<=d)heldQ.splice(i,1);else h.d-=d;renderMe()}}const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
-  if(d>0)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#ff5a6a',big});
+function slashLand(d0,part,hitI,col){const d=part===undefined?d0:part;{const i=heldQ.findIndex(h=>h.d0===d0);if(i>=0){const h=heldQ[i];if(h.d<=d)heldQ.splice(i,1);else h.d-=d;renderMe()}}const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
+  if(d>0)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:col||'#ff5a6a',big});
   if(big){hitStop=.09;shake('board',true);bump(N/2,N/2,1.2,5);buzz([90,40,180]);if(!triumphSaid){triumphSaid=true;say('triumph',true)}}else shake();
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
@@ -255,14 +255,20 @@ function eldFizzle(){const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.
   pop('<span style="color:#c89aff">Eldritch edge fizzles.</span><small>My ward broke it</small>','foe');Stat.note('ward broke the eldritch edge')}
 let killBy=null,crossing=false;
 // hits that bring their own impact (a summon's knife, an arrow, the wind...) land as they hit: no foe swing, no held bar
+// damage numbers wear their source's colour (Jamil 1 Dec): my matches in the gem's colour (armour numbers a greyer shade of it),
+// the slingshot teal, the crush bronze; the foe's blows red, each summon/spell its own (arrows wood, knives steel, stones fire...)
+const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLING_COL='#7ff5e1',CRUSH_COL='#e0a050';
+const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],
+  [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs|Wrist knife/,'#ff8a6a']];
+const hitCol=l=>{for(const[r,c]of HIT_COL)if(r.test(l||''))return c;return '#ff5a6a'};  // the foe's own blows: red
 const OWN_IMPACT=/^(Arrow barrage|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
   if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);const own=OWN_IMPACT.test(label);if(!backlash&&!own){const h={d,d0:d};heldQ.push(h);setTimeout(()=>{const i=heldQ.indexOf(h);if(i>=0){heldQ.splice(i,1);renderMe()}},5000)}renderMe();
   if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)
-  if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else if(own)slashLand(d);else enemyStrikeFx(d);
-  pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
+  if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else if(own)slashLand(d,undefined,undefined,hitCol(label));else enemyStrikeFx(d,hitCol(label));
+  pop('<span style="color:'+hitCol(label)+'">'+label+' -'+d+'</span>','foe');
   if(foe.mockHeal&&hp>0&&hp<=MAXHP*.25&&mockN<MOCK_MAX&&Math.random()<MOCK_CHANCE){mockN++;setTimeout(()=>{if(state==='over'||hp<=0)return;  // August2 (Jamil): he hands you back some life and mocks you
     const h=Math.min(MAXHP-hp,Math.round(MAXHP*MOCK_HEAL));hp+=h;renderMe();const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');
     say('mock',true);pop('<span style="color:#9a72c4">August hands it back.</span><small>+'+h+' HP. August wants me standing</small>','foe');Stat.note('August2 mock heal '+h);Sfx.drain()},1300)}
@@ -299,9 +305,10 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     if(ad>=10)Scars.armour(ap,ad>=24);
     if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken.</span>');say('armour',true);Sfx.fx('armour_drop')}
     if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
-  if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y)}
+  const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();  // the match's gem kind
+  if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y,false,kt)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
-  talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*(foe.take||1)):0,x,y);
+  talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*(foe.take||1)):0,x,y,false,kt);
   if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*(foe.take||1);foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
@@ -1144,19 +1151,19 @@ let multN=0,multFoe=false,tal=null,talFly=null,fightBest=0,fightBestChain=0,plat
 function plate(kick){const m=$('mult'),t=tal&&tal.foe===multFoe||tal&&!multN?Math.round(tal.show):0,ch=multN>=2?'×'+multN:'';
   const foeSide=multN?multFoe:tal&&tal.foe,txt=foeSide?'':ch&&t?ch+' · '+t:ch||(t?String(t):'');
   if(txt!==plateTxt||kick){plateTxt=txt;if(txt)m.textContent=txt;m.className='mult'+(txt?' on':'')+(foeSide?' foe':'')+' l'+Math.min(Math.max(multN,tal?tal.lv:1),5);if(kick)flash(m,'kick')}}
-function talAdd(arm,flesh,x,y,foeSide){if(!TALLY||foeSide)return;  // the foe's red tally is gone (Jamil 1 Dec): its blows show on my bar and the -d floats
+function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe's red tally is gone (Jamil 1 Dec): its blows show on my bar and the -d floats
   const v=(arm||0)+(flesh||0);if(v<=0)return;
   if(tal&&tal.foe!==!!foeSide)talEnd();
-  if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.t=performance.now();tal.lv=Math.max(tal.lv,combo||1);
+  if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.t=performance.now();tal.kinds=tal.kinds||new Set();tal.kinds.add(kt===undefined?-1:kt);tal.lv=Math.max(tal.lv,combo||1);
   if(x!==undefined){const two=arm>=1&&flesh>=1;  // one small number per match, where it bursts
-    if(flesh>=1)floats.push({s:String(Math.round(flesh)),x:x-(two?.3:0),y:y-.15,life:TAL_FLOAT,col:foeSide?'#e07a60':'#e8d08a',tal:1});
-    if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:TAL_FLOAT,col:'#aeb6c2',tal:1})}
+    if(flesh>=1)floats.push({s:String(Math.round(flesh)),x:x-(two?.3:0),y:y-.15,life:TAL_FLOAT,col:kt!==undefined&&kt>=0?DMG_TINT[kt]:'#e8d08a',tal:1});
+    if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:TAL_FLOAT,col:kt!==undefined&&kt>=0?mix(DMG_TINT[kt],'#aeb6c2',.45):'#aeb6c2',tal:1})}
   plate()}
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
   const a=$('mult').getBoundingClientRect(),r=$('foe').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
-  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-72,big:v>=40}}  // lands low, just above the feed text (Jamil)
-function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1})}
+  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-72,big:v>=40,col:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // lands low, just above the feed text (Jamil)
+function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1,col:f.col})}
   if(!tal)return;tal.show=Math.min(tal.v,tal.show+Math.max(60*dt,(tal.v-tal.show)*dt*9));plate();  // counts up, never jumps
   const idle=((performance.now()-tal.t)/1000>TAL_IDLE||state==='enemyWait')&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
   if(tal.show>=tal.v&&(idle||!tal.foe&&phase==='enemy'))talEnd()}
@@ -1337,7 +1344,7 @@ function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
     burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#6e7684'],h.kind==='perfect'?50:24,cell*8);if(!stkAnim(1,6,h.x,h.y,24,28,14)){fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1)}else fxAnim('strike',h.x,h.y);rings.push({x:h.x,y:h.y,t:0});
     if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*(foe.take||1));  // August: his unyielding plates (999) aren't a measure; his pauldrons are
-    foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a',big:h.kind==='perfect'})}
+    foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:CRUSH_COL,big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
       floats.push({s:(h.kind==='perfect'?'Crushed. ':'')+'-'+d,x:N/2,y:.6,life:1.5,big:h.kind==='perfect'});
@@ -1466,7 +1473,7 @@ function endSling(hit){
   const p=proj;proj=null;
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
   if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
-    strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:'#ff8a8a'});logIt('me','Slingshot on bare skin: '+d+' damage');
+    strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:SLING_COL});logIt('me','Slingshot on bare skin: '+d+' damage');
     pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
   else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give
   else if(hit&&piece()>=4){turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
@@ -1583,7 +1590,7 @@ function drawFx(){
     fctx.font='400 '+Math.round(22+8*k)+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';fctx.strokeText(f.v,x,y);fctx.fillStyle='#e8d08a';fctx.fillText(f.v,x,y)}
   for(const d of dmgNums){const k=d.t/1.3,pop=d.t<.12?1+(1-d.t/.12)*.5:1,z=Math.round((d.big?34:26)*pop);fctx.globalAlpha=Math.min(1,(1-k)*3);
     fctx.font='400 '+z+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';const y=d.y-k*(d.low?8:30);
-    fctx.strokeText(d.s,d.x,y);fctx.fillStyle=d.big?'#fff2c4':'#e8d08a';fctx.fillText(d.s,d.x,y)}fctx.globalAlpha=1;
+    fctx.strokeText(d.s,d.x,y);fctx.fillStyle=d.col||(d.big?'#fff2c4':'#e8d08a');fctx.fillText(d.s,d.x,y)}fctx.globalAlpha=1;
   for(const v of slivers){fctx.save();fctx.globalAlpha=Math.min(1,v.life*3);fctx.translate(v.x,v.y);fctx.rotate(v.r);fctx.fillStyle=v.c;fctx.beginPath();fctx.moveTo(-v.l/2,0);fctx.lineTo(v.l/2,-v.h);fctx.lineTo(v.l/3,v.h);fctx.closePath();fctx.fill();fctx.restore()}
   for(const p of dust){if(p.delay>0)continue;fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1;
   if(arrow){const ang=Math.atan2(arrow.ty-arrow.sy,arrow.tx-arrow.sx);fctx.save();fctx.translate(arrow.x,arrow.y);fctx.rotate(ang);
