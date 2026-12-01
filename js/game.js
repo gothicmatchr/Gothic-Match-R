@@ -496,7 +496,7 @@ function assistStep(){const was=assist;assist+=(assistTarget()-assist)*ASSIST_EA
   if(Math.abs(assist-was)>=.05)logIt('turn','assist '+Math.round(assist*100)+'%')}
 const assisted=p=>p*(1-assist*.5);  // a chance special's odds, cut by up to 30% at full assist
 let diaN=0;  // Diamonds on the board during a refill (DIAMOND_CAP)
-function refillGem(){let t=rnd();if(t===RED&&diaN>=DIAMOND_CAP)t=1+Math.floor(Math.random()*(TYPES-1));if(t===RED)diaN++;if(!assist)return t;
+function refillGem(){let t=rnd();if(t===RED&&diaN>=diaCap())t=1+Math.floor(Math.random()*(TYPES-1));if(t===RED)diaN++;if(!assist)return t;
   if(t===RED&&Math.random()<assist*.5){const n=1+Math.floor(Math.random()*(TYPES-1));if(n!==frozen)t=n}
   else if(Math.random()<assist*.12){const p=piece();if(p<4&&foe.arm[p]&&foe.arm[p][0]!==frozen)t=foe.arm[p][0]}
   return t}
