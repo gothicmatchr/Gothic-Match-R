@@ -61,7 +61,15 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (1 Dec 2026, afternoon) — start here
+## Timing pass (1 Dec 2026, evening; audit page: claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX)
+- Results wait for causes: foe HP/armour/summon bars hold while strikes are queued (renderFoe `held`), drop at erupt; my HP holds
+  until the foe's blow lands (heldQ, slashLand); killBlow fires at erupt (killPending); afterTurn waits KILL_HOLD before the win.
+- Gold sparks fly match → foe mark (drawWisp, WISP_LAG/WISP_FLY); erupt once every mark has sat MARK_BEAT. Ghost bars hold GHOST_HOLD.
+- Foe due: board locks at once, counter "Moves now" breathes (foeDue), foe waits for the tally to land, then ENEMY_PAUSE .4.
+- Toasts stay ~60 ms a letter (TOAST_*); "Five." before the thought; failed slide clunks; floats rise from their anchor.
+- Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
+
+## Session handoff (1 Dec 2026, afternoon)
 - **Done this session (all live on main):** Remix = the only sound set (real Kenney foley, gem materials, liquid plop for Plus,
   drag shove, landing clacks); BGM/SFX sliders start at 100 (BGM_FULL/SFX_FULL in audio.js, storage key gothicmatchr-vol2);
   cleave lesson said on forge; fives (pause, bell, "Five.", gilded cleave, counts, 10 lifetime = gilded board edge, Prog.five);

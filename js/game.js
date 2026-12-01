@@ -60,7 +60,7 @@ const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&
 function chips(){const p=piece(),a=foe.arm[p];
   $('segs').innerHTML=armDur.map((d,i)=>'<i class="'+(i===p?'cur':'')+'"><b style="width:'+(d/(foe.arm[i][2]||1)*100)+'%"></b></i>').join('');
   $('chips').innerHTML=foe.unbreak&&p>=4&&armDur.some(d=>d>0)?'Unyielding armour':a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
-let qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1;const pendingSmash=new Set();
+let qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
 let debris=[],blades=[];
@@ -84,19 +84,23 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     fctx.restore()}}
 function renderFoe(){if(foe&&foe.noArmour&&!rage&&state!=='over'&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
   $('foeName').textContent=foe.name+(rage?' · Rage':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley||foe.portal?'Summon':'Power';
-  {const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeGhost').style.height=pct+'%';barPulse('vbFoe',Math.round(v),'lf')}
-  $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp;
+  const held=strikeQ.length>0;  // the bars wait for the held blows: they drop when the cuts land (erupt calls renderFoe)
+  if(!held){const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';ghostLater('foeGhost',pct);barPulse('vbFoe',Math.round(v),'lf');
+  $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp}
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills
-  $('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
+  if(!held)$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   {const w=!foe.noSummon&&power>=capOf()*SUMMON_WARN;if(w&&!renderFoe.w)Sfx.fx('power_full');renderFoe.w=w}  // warning shimmer as the Summon bar nears full
-  const tb=$('turns');tb.innerHTML='Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',turns>(foe.every||EVERY));
+  const tb=$('turns');tb.innerHTML=foeDue?'Moves <b>now</b>':'Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',!foeDue&&turns>(foe.every||EVERY));tb.classList.toggle('now',foeDue);
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&Prog.on('glove')){addMoney(12);floats.push({s:'+12 gold',x:N/2,y:1,life:1.5,col:'#e8d08a'})}  // Cutpurse Glove
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
     g.classList.toggle('off',off&&!pendingSmash.has(p))});
   {const cp=state==='over'?4:piece();$('foe').querySelectorAll('.arm').forEach(a=>a.classList.toggle('cur',+a.dataset.p===cp&&armDur[cp]>0))}  // Comp rims the current piece in gold
-  lastDur=armDur.slice();chips();
+  lastDur=armDur.slice();if(!held)chips();
 }
+// the pale ghost behind a bar holds while blows keep coming, so a whole chain reads as one block of loss, then drains
+let ghostT={};function ghostLater(id,pct){const g=$(id),cur=parseFloat(g.style.height);clearTimeout(ghostT[id]);
+  if(!(cur>pct)){g.style.height=pct+'%';return}ghostT[id]=setTimeout(()=>{g.style.height=pct+'%'},GHOST_HOLD*1000)}
 const lastV={};
 function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key]=v;return}const el=$(id),cls=v<lastV[key]?'dmg':'heal';lastV[key]=v;
   if(cls==='heal'){const r=el.getBoundingClientRect();fxAnim('heal',r.left+r.width/2,r.top+r.height/2)}
@@ -104,8 +108,9 @@ function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key
 // Heals from green matches fill the HP bar only as their green dust lands in it (pendHeal: amount still on the way)
 const pendHeal={me:0,foe:0};let healWait={me:0,foe:0};
 function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;{const pt=$('poisonTag');pt.hidden=!poison;pt.dataset.n=poison}$('vbMe').classList.toggle('poisoned',poison>0);
-  {const v=Math.max(0,hp-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';$('meGhost').style.height=pct+'%';barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hp+' / '+MAXHP;
-  const f=hp/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
+  const hs=Math.min(MAXHP,hp+heldQ.reduce((a,h)=>a+h.d,0));  // a foe's blow shows on my bar when it lands (slashLand), not when the match is found
+  {const v=Math.max(0,hs-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';ghostLater('meGhost',pct);barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hs+' / '+MAXHP;
+  const f=hs/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
 }
 // gauge[] is the bucket's true total (set when a match scores); shown[] is what the bar shows and fills only
 // as gem dust lands in the bucket. A bucket can be fired once its bar is visibly full.
@@ -121,7 +126,7 @@ function hud(){$('money').textContent=money}
 // Every enemy action also goes to the toast, queued so quick ones (gold stolen + heal + strike) each stay readable.
 let toastQ=[],toastQT=0;
 function foeToast(s){toastQ.push(s);if(toastQ.length>4)toastQ.splice(0,toastQ.length-4);if(!toastQT)toastPump()}
-function toastPump(){if(!toastQ.length){toastQT=0;return}toast(toastQ.shift());toastQT=setTimeout(toastPump,900)}
+function toastPump(){if(!toastQ.length){toastQT=0;return}const t=toastQ.shift();toast(t);toastQT=setTimeout(toastPump,Math.max(TOAST_MIN,Math.min(TOAST_MAX,600+TOAST_CH*String(t).replace(/<[^>]*>/g,'').length)))}  // long enough to read (~60 ms a letter)
 /* ---------- full battle log (Options > Battle log, for debugging) ----------
    Every log line, toast, turn change and burst of damage, with the time and both HPs and the armour left. Copy puts it
    on the clipboard so it can be pasted into a bug report. Kept across battles (last 1000 lines). */
@@ -216,7 +221,7 @@ let lastAct=performance.now(),tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];
 addEventListener('pointerdown',()=>{lastAct=performance.now()},true);
 function idleTaunt(now){if(state!=='idle'||locked||phase==='enemy'){lastAct=now;return}
   if(now-lastAct>tauntAt*1000){lastAct=now;tauntAt=IDLE_TAUNT[0]+Math.random()*IDLE_TAUNT[1];if(Math.random()<.7)say('taunt',true)}}
-function slashLand(d){const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
+function slashLand(d){{const i=heldQ.findIndex(h=>h.d===d);if(i>=0){heldQ.splice(i,1);renderMe()}}const big=d>=BIG_HIT;Sfx.hit(big);L8("#c24a44",.5,.15,.9,.45,big?.5:.3);
   if(d>0)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#ff5a6a',big});
   if(big){hitStop=.09;shake('board',true);bump(N/2,N/2,1.2,5);buzz([90,40,180]);if(!triumphSaid){triumphSaid=true;say('triumph',true)}}else shake();
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -233,7 +238,7 @@ let killBy=null,crossing=false;
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
-  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);renderMe();
+  if(curseNow)d=Math.round(d/2);if(!backlash){d=Math.max(0,Math.min(d,TURN_CAP-turnDmg));turnDmg+=d;if(!d)return}hp=Math.max(0,hp-d);if(!backlash&&phase==='enemy')talAdd(0,d,undefined,undefined,true);if(!backlash){const h={d};heldQ.push(h);setTimeout(()=>{const i=heldQ.indexOf(h);if(i>=0){heldQ.splice(i,1);renderMe()}},5000)}renderMe();
   if(hp<=0&&!killBy)killBy={label,chain:!backlash&&phase==='enemy'&&combo>=2?combo:0,cross:crossing};  // what landed the deciding blow (howClose)
   if(backlash){buzz(90);shake('board');const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}else enemyStrikeFx(d);
   pop('<span style="color:#ff4d5e">'+label+' -'+d+'</span>','foe');
@@ -245,7 +250,7 @@ let mockN=0;
 // One armour piece breaks per strike (Jamil): only a multi-strike's extra strikes break more in a turn; the rest leaves the next piece hanging by a thread
 let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
-function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(isMatch)Stat.kinds(gs);
+function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;strikeFrom=x!==undefined?{x,y}:null;if(isMatch)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
@@ -291,6 +296,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;if(
 let rageHeal=false,rageLeft=0;  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
 function afterTurn(){rageHeal=false;
   if(foe.flees&&foeHp<foe.hp*DANGER)return driveOff();  // August withdraws rather than fall
+  if((foeHp<=0&&(killPending||strikeQ.length||performance.now()-killAt<KILL_HOLD*1000))||(hp<=0&&heldQ.length)){state='replayWait';return setTimeout(afterTurn,100)}  // the finisher lands before the win (or the last blow before the loss)
   if(foeHp<=0&&foe.revive&&!augRisen)return augustRises();
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
@@ -319,11 +325,11 @@ function afterTurn(){rageHeal=false;
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<assisted(CROSS_CHANCE))return crossSlash()}  // August: Cross Slash, often
   if(phase==='enemy'&&!foe.noSummon&&power>=capOf()&&!summoned){summoned=true;power-=capOf();renderFoe();Sfx.fx('summon');HD.moment();if(foe.henchmen)return runHenchmen();if(foe.lackey)return runLackey();if(foe.familiar)return runFamiliar();if(foe.mutt)return runMutt();if(foe.jackSummon)return foe.andressa&&(summonN++)%2?runLackey():runJack();if(foe.wristKnife)return runWristKnife();if(foe.portal||foe.stones)return runPortal();if(foe.wind)return runWind();if(foe.undertow)return runUndertow();if(foe.fourth)return (fourthN++%2?bindChains():holdStill());if(foe.volley)return runVolley();hurtMe(foe.big,'Power attack!')}
   if(phase==='enemy'&&foe.twin&&!twinNow&&hp>0&&foeHp>0&&state!=='over'){twinNow=true;state='enemyWait';foeToast('The second man steps in…');const L=foe.lines.twin;if(L)sayText(L[Math.floor(Math.random()*L.length)]);setTimeout(()=>{if(state==='enemyWait')enemyMove()},READ*1000);return}  // the grey men: two attack in turn
-  if(phase==='enemy'){twinNow=false;phase='player';assistStep();brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<assisted(FREEZE_CHANCE))eldritchFreeze();if(foe.mirror&&Math.random()<assisted(MIRROR_CHANCE))mirrorHands();Stat.turn('foe')}
+  if(phase==='enemy'){twinNow=false;phase='player';foeDue=false;assistStep();brkN=0;brkCap=1;curseNow=false;summoned=false;logIt('turn','—— Your turn ——');frozen=-1;mirrorTurn=false;if(foe.freeze&&Math.random()<assisted(FREEZE_CHANCE))eldritchFreeze();if(foe.mirror&&Math.random()<assisted(MIRROR_CHANCE))mirrorHands();Stat.turn('foe')}
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
     if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
-    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;renderFoe();state='enemyWait';setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000);return}}  // a breath before the enemy acts
+    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle.',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
@@ -383,8 +389,7 @@ let thoughtAt=0;
 function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k];toast(L[Math.floor(Math.random()*L.length)])}
 let fightFives=0;const GILD_BOARD=10;
 function fiveMoment(k){fightFives++;HD.five();Stat.note('five in a line');Prog.five();
-  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);thoughtAt=0;think('five');
-  pop('<span style="color:#e8d08a">Five.</span>');if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
+  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');setTimeout(()=>{thoughtAt=0;think('five')},1300);if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
   for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
     ctx.fillStyle='#3a2a10';ctx.fillRect(cx-(dx<0?(n-1)*u:0)-u*dx*0,cy-(dy<0?u:0)+dy*u,n*u,u);ctx.fillRect(cx-(dx<0?u:0)+dx*u,cy-(dy<0?(n-1)*u:0),u,n*u);  // dark backing
@@ -870,7 +875,7 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
 // tolls; the board ripples; then the weapon arm goes slack with a clang and the foe staggers; a few white feathers drift
 // down while they speak (the one tell of what the Envoy is). Real-time timers: the hit-stop slows the game clock.
 let ko=null,foePool=1;
-function killBlow(){hitStop=Math.max(hitStop,1.1);HD.moment();Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(2);
+function killBlow(){killAt=performance.now();hitStop=Math.max(hitStop,1.1);HD.moment();Sfx.boom(4);Sfx.anvil();buzz([120,60,240]);shake('foe',true);sparks(2);
   try{Music.hush(1.4,2)}catch(e){}$('stage').classList.add('ko');bump(N/2,N/2,2.4,8);
   const r=$('foe').getBoundingClientRect(),now=performance.now(),rises=foe.revive&&!augRisen;
   ko={t0:now,x:r.left+r.width*.5,y:r.top+r.height*.55,L:Math.min(innerWidth,r.width)*.75,feathers:[]};
@@ -1571,14 +1576,14 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
   S(pin-2*u,y0+H+u,4*u,u,'#0a080c')}
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
-function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*SUMMON_FILL)*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;killBlow()}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
-const base=$('foe').querySelector('.basec');if(!base||!d)return;const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
+function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*SUMMON_FILL)*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;if(now)killBlow();else killPending=true}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
+const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strikeQ.length){killPending=false;killBlow()}return}const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
   const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
   for(let i=0;i<n;i++){let x=0,y=0;const onArm=tp&&!tp.classList.contains('off')&&Math.random()<.8,el=onArm?tp:base,R=onArm?tp.getBoundingClientRect():r;
     for(let k=0;k<40;k++){x=R.left+R.width*(onArm?Math.random():.15+Math.random()*.7);y=R.top+R.height*(onArm?Math.random():.1+Math.random()*.75);if(pixHit(el,x,y))break}
     const arm=arms.some(el=>pixHit(el,x,y)),dir=Math.random()<.5?-1:1;
     const s={x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)};
-    if(now)strikes.push(s);else{s.mark=-(strikeQ.length%10)*.05;if(strikeQ.length<24)strikeQ.push(s)}}
+    if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;if(strikeQ.length<24)strikeQ.push(s)}}
   if(!now){quietT=0;if(strikeQ.length===n)holdT=0}}
 // the held blows go off: all at once in a rapid burst, then he reels; armour they broke smashes off after the last one
 function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;
@@ -1586,19 +1591,25 @@ function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
   L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6));
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
-  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1}
+  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
-  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(quietT>=STRIKE_DELAY||holdT>=STRIKE_WAIT_MAX)erupt()}
+  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)erupt()}
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
   for(const s of strikes){s.t+=dt;if(s.t>=0&&!s.fired){s.fired=1;
     burstFx(s.x,s.y,s.arm?['#eceef2','#c4cad2','#e8d08a','#ffffff']:['#f4ecdc','#d8ccb4','#a89880'],s.arm?6:4,cell*3);fxAnim('strike',s.x,s.y);
     if(s.arm)Sfx.play('anvil',1.6+Math.random()*.15,.14,30);else Sfx.play('hit',1.45+Math.random()*.15,.16,30)}}
   strikes=strikes.filter(s=>s.t<.28)}
 // a mark where a held blow will land: a small pixel glint that pops in and throbs while he stands still
-function drawMark(s){if(s.mark<0)return;const u=Math.max(1,Math.round(cell/30)),X=Math.round(s.x/u)*u,Y=Math.round(s.y/u)*u,k=Math.min(1,s.mark/.08),L=Math.round(1+3*k)*u,pul=.7+.3*Math.sin(s.mark*18);
+function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWisp(s);return}const u=Math.max(1,Math.round(cell/30)),X=Math.round(s.x/u)*u,Y=Math.round(s.y/u)*u,k=Math.min(1,s.mark/.08),L=Math.round(1+3*k)*u,pul=.7+.3*Math.sin(s.mark*18);
   fctx.globalAlpha=pul;fctx.fillStyle='#0a080c';fctx.fillRect(X-L-u,Y-u,2*L+3*u,3*u);fctx.fillRect(X-u,Y-L-u,3*u,2*L+3*u);  // dark outline so it reads on bright armour
   fctx.fillStyle=s.arm?'#e8d08a':'#f4ecdc';fctx.fillRect(X-L,Y,2*L+u,u);fctx.fillRect(X,Y-L,u,2*L+u);
   fctx.fillStyle='#fff6e0';fctx.fillRect(X-u,Y-u,3*u,3*u);fctx.fillStyle='#ffffff';fctx.fillRect(X,Y,u,u);fctx.globalAlpha=1}
+// a gold spark flies from the match up to the spot on the foe it will cut: the eye follows it from the board to the foe
+function drawWisp(s){const k=1+s.mark/WISP_FLY,e=k*k*(3-2*k),u=Math.max(1,Math.round(cell/30)),dx=s.x-s.ox,bow=Math.min(cell*1.2,Math.abs(dx)*.3+cell*.4)*(s.a>0?1:-1);
+  for(let j=3;j>=0;j--){const kk=Math.max(0,e-j*.06),x=s.ox+dx*kk+Math.sin(kk*Math.PI)*bow,y=s.oy+(s.y-s.oy)*kk,X=Math.round(x/u)*u,Y=Math.round(y/u)*u,z=(j?4-j:5)*u;
+    if(!j){const hz=cell*.9;fctx.globalAlpha=.8;fctx.drawImage(halo('#e8d08a'),X-hz/2,Y-hz/2,hz,hz)}
+    fctx.globalAlpha=j?.7-j*.15:1;fctx.fillStyle=j?'#e8d08a':'#fff6e0';fctx.fillRect(X-z/2,Y-z/2,z,z);if(!j){fctx.fillStyle='#ffffff';fctx.fillRect(X-u/2,Y-u/2,u,u)}}
+  fctx.globalAlpha=1}
 // a strike: a quick diagonal cut drawn in whole pixels, white-hot core with a steel or pale edge, opening then fading
 function drawStrike(s){if(s.t<0)return;const k=s.t/.28,ext=Math.min(1,s.t/.06),fade=1-Math.max(0,(k-.35)/.65),u=Math.max(1,Math.round(cell/30)),ux=Math.cos(s.a),uy=Math.sin(s.a),L=s.len*ext;
   fctx.globalAlpha=fade;const steps=Math.ceil(L/u);
@@ -1650,7 +1661,7 @@ function frame(now){
   }
   if(hl&&(hl.life-=dt)<=0)hl=null;
   chargeTick(dt);Pose.tick(dt,(locked||state==='rage'||state==='enemy'||state==='enemyAnim')&&state!=='over');
-  const lk=state==='enemy'||state==='enemyAnim'||state==='lackey'||(phase==='enemy'&&state!=='over');if(lk!==locked){locked=lk;cv.parentNode.classList.toggle('locked',lk)}
+  const lk=state==='enemy'||state==='enemyAnim'||state==='enemyWait'||state==='lackey'||(phase==='enemy'&&state!=='over');if(lk!==locked){locked=lk;cv.parentNode.classList.toggle('locked',lk)}
   if(state==='popping'){let one=0;for(const row of grid)for(const g of row)if(g&&g.pop&&!g._lit&&g.dying===undefined&&popT>=(g.bAt||0)){g._lit=1;if(!one++)Sfx.match(sfxN);sfxN++}}  // one note per frame: a blast lighting many gems at once was deafening
   if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);if(!g.cut)flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}if(g.cut)splitGem(g);else burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
   for(const f of flares)f.t+=dt;flares=flares.filter(f=>f.t<FLARE);
@@ -1744,7 +1755,7 @@ function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shi
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
   if(window.boardTile)ctx.drawImage(boardTile(),0,0,size,size);else for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#1a141d':'#221a26';ctx.fillRect(c*cell,r*cell,cell+.5,cell+.5)}gildBoard();HD.under(ctx,cell,size,grid);
-  if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,.3)':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
+  if(drag&&drag.axis){ctx.fillStyle=drag.enemy?'rgba(255,77,94,'+(em&&em.time<.4?.08+.55*em.time:.3).toFixed(2)+')':'rgba(255,95,162,.16)';drag.axis==='h'?ctx.fillRect(drag.lo*cell,drag.i*cell,(drag.hi-drag.lo+1)*cell,cell):ctx.fillRect(drag.i*cell,drag.lo*cell,cell,(drag.hi-drag.lo+1)*cell)}
   if(hl){ctx.fillStyle='rgba(255,77,94,'+Math.min(.35,hl.life*.5)+')';hl.axis==='h'?ctx.fillRect(0,hl.i*cell,size,cell):ctx.fillRect(hl.i*cell,0,cell,size)}
   if(charge&&state==='charging'&&!charge.crush){const rad=burstSize(charge.f);ctx.fillStyle='rgba(255,209,102,.2)';
     for(let r=Math.max(0,charge.r-rad);r<=Math.min(N-1,charge.r+rad);r++)ctx.fillRect(charge.c*cell+1,r*cell+1,cell-2,cell-2)}
@@ -1826,7 +1837,7 @@ function draw(){
     ctx.setLineDash([cell*.12,cell*.1]);ctx.strokeStyle='#e8d08a';ctx.strokeRect(tx*cell+5,ty*cell+5,cell-10,cell-10);ctx.setLineDash([]);
     ctx.beginPath();ctx.moveTo((sx+.5)*cell,(sy+.5)*cell);ctx.lineTo((tx+.5)*cell,(ty+.5)*cell);ctx.lineWidth=Math.max(2,cell*.05);ctx.stroke();ctx.restore();boardDirty=true}
   ctx.textAlign='center';ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif';
-  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?f.tsz||.44:.62))+'px Marcellus,system-ui,sans-serif';const y=Math.max(cell*.4,(f.y-(1-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
+  for(const f of floats){if(f.big||f.title)ctx.font='400 '+Math.round(cell*(f.title?f.tsz||.44:.62))+'px Marcellus,system-ui,sans-serif';if(f.l0===undefined)f.l0=Math.max(1,f.life);const y=Math.max(cell*.4,(f.y-(f.l0-f.life)*.8)*cell),hw=ctx.measureText(f.s).width/2+4,fx=Math.min(size-hw,Math.max(hw,f.x*cell));ctx.globalAlpha=Math.min(1,f.life*2);ctx.lineWidth=5;ctx.strokeStyle='#2a0d22';ctx.strokeText(f.s,fx,y);ctx.fillStyle=f.col||'#ffd166';ctx.fillText(f.s,fx,y);ctx.globalAlpha=1;if(f.big||f.title)ctx.font='400 '+Math.round(cell*.36)+'px Marcellus,system-ui,sans-serif'}
 }
 
 /* ---------- input ---------- */
@@ -1859,7 +1870,7 @@ function release(e){
   if(D.special&&!D.crush&&D.axis==='h'&&state==='idle'){const T=grid[D.r][t];if(T.t===SP&&!T.x2&&!D.g.x2){crossMerge(D,T);return}}  // cleave onto cleave: a Cross cleave
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
   if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling'}
-  else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8)}
+  else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8);Sfx.clunk(true)}
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>{if(drag&&drag.sling&&e.pointerId===drag.id&&!slingOk(drag)){setTarget(false);slack(drag);drag=null;return}release(e)});cv.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)release(e)});
 
