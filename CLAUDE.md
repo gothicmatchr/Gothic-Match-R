@@ -61,6 +61,10 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
+## To do (Jamil)
+- Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
+  aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
+
 ## Timing pass (1 Dec 2026, evening; audit page: claude.ai/artifact/5nrsVQWfXnWXAZaJmhChGX)
 - Results wait for causes: foe HP/armour/summon bars hold while strikes are queued (renderFoe `held`), drop at erupt; my HP holds
   until the foe's blow lands (heldQ, slashLand); killBlow fires at erupt (killPending); afterTurn waits KILL_HOLD before the win.
