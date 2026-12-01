@@ -657,3 +657,7 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 .art2 #stage:has(#lackey.cameo.on) .speech.lspeech::before{top:-9px;bottom:auto;border:7px solid transparent;border-bottom:10px solid #d8ccb4;border-top:0}
 /* the summon bar fills from right to left, toward the portrait frame that hangs under its left end (Jamil) */
 .art2 .pw .bar i{margin-left:auto}
+/* gauge chests (Jamil, 1 Dec 2026): no gem icons; the chest's gem-coloured fittings and window say what it holds (chestArt in board2.js) */
+.art2 .g.chest,.art2 .g.chest.full{background:linear-gradient(#2c2533,#1f1a24 55%,#141018)}
+.art2 .g.chest .ch{position:absolute;left:50%;top:50%;width:44px;height:36px;margin:-18px 0 0 -22px;image-rendering:pixelated}
+.art2 .g.chest .bar{display:none}

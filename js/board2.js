@@ -304,3 +304,30 @@ if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style
   for(let i=0;i<9;i++){const cx=rnd()*W,cy=rnd()*W,r=1+rnd()*2.5;for(let Y=-3;Y<=3;Y++)for(let X=-3;X<=3;X++)if(X*X+Y*Y<=r*r&&((X+Y)&1)){x.fillStyle=B[1];x.fillRect(((cx+X)|0+W)%W,((cy+Y)|0+W)%W,1,1)}}  // foxing
   document.documentElement.style.setProperty('--parch',!/[?&]classic/.test(location.search)?'url('+new URL('img/parchment.png?v=dev',location.href).href+')':'url('+c.toDataURL()+')')}  // ?ui=img: Jamil's imported parchment tile (64 px, art/raw/ui_parchment.jpg)
 })();
+
+/* ---------- gauge chests (Jamil, 1 Dec 2026) ----------
+   The buckets are small iron-bound chests, no gem icons: each chest's fittings (bands, corners, lock) are in its gem's own
+   jewel colour, so the colour says what it holds. The front window fills with that colour row by row (7 rows); when full
+   the lid lifts and the colour's light spills from the gap (static, no flashing). 22x18 art px drawn in 2px blocks. */
+const CHEST_RAMP={1:'sapphire',3:'gold',4:'amethyst',5:'garnet'},chestCache={};
+function chestArt(t,f,full){const rows=full?7:Math.max(0,Math.min(7,Math.floor(f*7+.001))),key=t+'|'+rows+'|'+(full?1:0);
+  if(chestCache[key])return chestCache[key];
+  const W=22,H=18,U=2,c=document.createElement('canvas');c.width=W*U;c.height=H*U;const x=c.getContext('2d');
+  const J=RAMPS[CHEST_RAMP[t]]||RAMPS.gold,Wd=RAMPS.leather,O=RAMPS.obsidian[0],p=(X,Y,col)=>{x.fillStyle=col;x.fillRect(X*U,Y*U,U,U)};
+  const lift=full?2:0,top=2-lift;  // lid rows top..top+4, body rows 7..16
+  // lid: a rounded top, wood planks with a gem-coloured band along its lip
+  for(let Y=0;Y<5;Y++){const a=Y===0?3:Y===1?2:1,b=W-1-a;for(let X=a;X<=b;X++){const edge=X===a||X===b||Y===0;
+    p(X,top+Y,edge?O:Y===4?J[2]:(Y===1?Wd[4]:Y===2?Wd[3]:Wd[2]))}}
+  for(let X=3;X<=18;X++)p(X,top+3,J[X%5===0?4:3]);  // the lid's gem-metal band
+  // body: wood with dark seams, outlined
+  for(let Y=7;Y<=16;Y++)for(let X=1;X<=20;X++){const edge=X===1||X===20||Y===16;p(X,Y,edge?O:Y===7?Wd[1]:(Y%3===0?Wd[1]:Wd[2]))}
+  if(full)for(let X=2;X<=19;X++){p(X,top+5,J[5]);p(X,top+6,X%3?J[4]:J[6])}  // light spills from under the lifted lid
+  // vertical gem-metal bands and corner caps
+  for(const B of[3,18])for(let Y=7;Y<=15;Y++)p(B,Y,Y===7?J[4]:J[2+(Y%2)]);
+  for(const[X,Y]of[[2,8],[19,8],[2,15],[19,15]])p(X,Y,J[3]);
+  // front window: dark inside, filling with the gem's colour from the bottom
+  for(let Y=9;Y<=15;Y++)for(let X=6;X<=15;X++){const fillRow=Y>15-rows;p(X,Y,fillRow?(Y===16-rows?J[5]:X===6?J[2]:J[3+((X+Y)%2)]):RAMPS.obsidian[1])}
+  for(let X=5;X<=16;X++){p(X,8,J[2]);p(X,16,O)}for(let Y=9;Y<=15;Y++){p(5,Y,J[2]);p(16,Y,J[2])}  // the window's gem-metal frame
+  // lock plate on the lid's lip
+  for(const[X,Y,k]of[[10,6,4],[11,6,4],[10,7,3],[11,7,2]])p(X,Y-lift*0,J[k]);p(10,7,O);
+  chestCache[key]=c;return c}

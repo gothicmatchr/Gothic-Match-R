@@ -114,7 +114,7 @@ const ready=t=>shown[t]>=GEMS[t].cap;
 // a full chalice left untapped for 2 of your turns bounces harder (Jamil, after the sim: a player who never taps them dies fast)
 let myTurnN=0,fullAt={};
 function renderGauges(){for(const t of ATK){if(shown[t]>gauge[t])shown[t]=gauge[t];if(!ready(t))delete fullAt[t];else if(fullAt[t]===undefined)fullAt[t]=myTurnN}
-  $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t));b.classList.toggle('nudge',ready(t)&&myTurnN-fullAt[t]>=2)})}
+  $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t));const cc=b.querySelector('canvas.ch');if(cc){const a=chestArt(t,Math.min(1,shown[t]/GEMS[t].cap),ready(t));if(cc._a!==a){cc._a=a;cc.width=a.width;cc.height=a.height;cc.getContext('2d').drawImage(a,0,0)}}b.classList.toggle('nudge',ready(t)&&myTurnN-fullAt[t]>=2)})}
 function wardFx(){Sfx.fx('ward_block');const r=$('vbMe').getBoundingClientRect();fxAnim('block',r.left+r.width/2,r.top+r.height/2)}
 function addMoney(d){money=Math.max(0,money+d);hud();try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}}
 function hud(){$('money').textContent=money}
@@ -1869,7 +1869,7 @@ if(ART2){  // V2 has no top bar: HP lives on the board's side bars; keepsake but
   // gold + pouch bottom-right (Jamil: a row under the board stole the stage's height); the ward is the HP bar's frame, not a badge
   const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
   L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
-$('gauges').innerHTML=ATK.map(t=>`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
+$('gauges').innerHTML=ATK.map(t=>ART2&&window.chestArt?`<button class="g chest" aria-label="${GEMS[t].n} chest"><canvas class="ch"></canvas><div class="bar"><i></i></div></button>`:`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===4&&state==='select'&&selMode===t){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}
     if(!(ready(t)&&state==='idle'&&!locked)){nudge(b);Sfx.clunk(locked);buzz(15);return}  // not yet: the bucket shakes and clunks
