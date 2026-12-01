@@ -1,0 +1,29 @@
+Harrow body repaint (Jamil, 1 Dec 2026: "his body looks squished"). Two images, one per reply.
+Attach to both: art/raw/style_ref_gpt.png (finished game art: THE style to match), art/raw/harrow_body_bare.png (the current
+painting: keep its design), art/raw/harrow_body_bare_ref.png, art/raw/harrow_body_armoured_ref.png, art/raw/harrow_face.png, js/palette.js.
+Ask for harrow_body_bare.png and harrow_body_armoured.png, each exactly 1080x918.
+Import: python3 tools/art/import_body.py art/raw/harrow_body_armoured.png ramps.json Harrow art/raw/harrow_body_bare.png
+then python3 tools/art/fit_head.py Harrow ramps.json (refits his three expressions onto the new head).
+
+=== Reply 1: harrow_body_bare.png ===
+Repaint Smilin' Harrow, a street boss who runs a tavern gang: original gothic pixel art in exactly the style of style_ref_gpt.png (detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+Keep his design from harrow_body_bare.png and harrow_face.png: bald head, heavy brow, small hard eyes, flattened nose, coarse dark stubble, a pale scar from the corner of his mouth to his ear; a loose off-white linen shirt open at the throat, a leather strap across the chest, a dark studded belt.
+What was wrong, fix these:
+- His body looked squashed under his head. Paint him as a big, heavy brawler: a THICK NECK clearly visible between jaw and collar, broad sloping trapezius muscles, wide heavy shoulders, a barrel chest. The torso fills the full width of the torso shape in harrow_body_bare_ref.png (not narrower); the round shapes at the sides are his shoulders, part of the body.
+- His head was enlarged by stretching pixels, so it looked blocky. Paint the head fresh at the SAME pixel size as the rest of the body (one pixel size everywhere), a little large for his body but in proportion, with the jaw sitting above the neck, not on the shoulders.
+- Keep the head in the same place as in harrow_body_bare_ref.png.
+
+=== Reply 2: harrow_body_armoured.png ===
+Same man, same body, neck, shoulders and clothes as reply 1, now with his kit on, laid out exactly like harrow_body_armoured_ref.png. Each part is a solid piece (they come off one by one in the game):
+1. HOOD: a dark worn cloth hood over his head, his face showing in it.
+2. PAULDRONS: heavy scuffed brown leather shoulder guards with rivets, sitting ON his broad shoulders.
+3. SHIRT: the off-white linen shirt worn OVER a leather jerkin, open at the throat.
+4. The leather jerkin and the studded belt below.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere (each reference is 180x153 art pixels drawn at 6x: each art pixel is a 6x6 block). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as cuts drawn as dark lines, bruises and torn cloth.
+- No hands and no weapons.
+- Solid pure magenta (#FF00FF, exactly 255,0,255; not purple or lilac) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas size and framing as the reference, a visible thick neck, broad shoulders filling the shape, the head at the same pixel size as the body, palette colours only.
