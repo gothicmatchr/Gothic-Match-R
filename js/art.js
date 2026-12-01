@@ -574,13 +574,12 @@ function archerArt(){
   return raster(it,true,{w:130,h:130,ox:-200,oy:0});
 }
 
-// Jack Lorcan as Isolde's summon: his painted Lorcan figure (base + armour + calm face, as in his own fight) as a bust
-// on a square canvas (Jamil: the old code-drawn bust stood out); ?classic or images not loaded yet = the code-drawn bust below
-const LORC_IMG=/[?&]classic/.test(location.search)?null:['img/bodies/Lorcan_base.png','img/bodies/Lorcan.png','img/faces/Lorcan.png'].map(u=>Object.assign(new Image(),{src:u+'?v=dev'}));
+// Jack Lorcan as Isolde's summon: his in-game Lorcan figure (painted base, armour, face, rig arm and war pick in his rest
+// pose), captured once from Comp.c into img/jack_summon.png (square, so #lackey doesn't stretch it); ?classic = code-drawn below
+const LORC_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/jack_summon.png?v=dev'});
 function jackArt(){
-  if(LORC_IMG&&LORC_IMG.every(im=>im.complete&&im.naturalWidth)){const[b,a,f]=LORC_IMG,c=document.createElement('canvas');c.width=c.height=153;
-    const x=c.getContext('2d'),X=-14;x.imageSmoothingEnabled=false;x.drawImage(b,X,0);for(let q=0;q<4;q++)x.drawImage(a,q*180,0,180,153,X,0,180,153);
-    const fc=(typeof ART_IMPORTED!=='undefined'&&ART_IMPORTED.Lorcan&&ART_IMPORTED.Lorcan.face)||[50,7,80,72];x.drawImage(f,0,0,fc[2],fc[3],X+fc[0],fc[1],fc[2],fc[3]);return c}
+  if(LORC_IMG&&LORC_IMG.complete&&LORC_IMG.naturalWidth){const c=document.createElement('canvas');c.width=LORC_IMG.naturalWidth;c.height=LORC_IMG.naturalHeight;
+    const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(LORC_IMG,0,0);return c}
   const sk='#c8a088',skS=mix(sk,'#5a3050',.25),hr='#4a3a2a',st='#6a707c',stD=mix(st,'#000000',.4),stL=mix(st,'#ffffff',.25),lt='#2a2420',stb=mix(sk,'#4a3a2a',.45);
   const it=[{d:'M40 120Q40 96 46 86L74 86Q80 96 80 120Z',f:lt},
     {d:'M44 64Q40 76 42 92L48 92L50 66Z',f:lt},
