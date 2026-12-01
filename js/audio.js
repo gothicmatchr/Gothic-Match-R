@@ -63,11 +63,11 @@ const Sfx=(()=>{
   // ?sfx=gpt: the Remix set (audio/sfx_gpt, tools/music/foundry_sfx.py: real foley, one material per gem, shared stone room) replaces the recorded set, and the
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
   let GPT=/[?&]sfx=gpt/.test(location.search);try{if(!GPT)GPT=localStorage.getItem('gothicmatchr-sfxset')==='remix'}catch(e){}
-  const BASE=Object.assign({},FILES),TAKES={match:2,clunk:2,hit:2,gold:2,footstep:2};
+  const BASE=Object.assign({},FILES),TAKES={match:3,clunk:2,hit:3,gold:2,footstep:2,pop0:3,pop1:3,pop2:3,pop3:3,pop4:3,pop5:3};
   const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5};
   if(GPT)Object.assign(FILES,EXTRA);
   let ctx=null,master=null;let buf={};const last={};let voices=0;
-  function load(name){if(GPT&&TAKES[name]){for(const k of['_a','_b'])get(name,name+k);return}get(name,name)}
+  function load(name){if(GPT&&TAKES[name]){for(let i=0;i<TAKES[name];i++)get(name,name+'_'+'abcde'[i]);return}get(name,name)}
   function get(name,file){const B=buf,x=new XMLHttpRequest();x.open('GET','audio/'+(GPT&&!/^(caw|bark|hiss|poison)$/.test(name)?'sfx_gpt/':'sfx/')+file+'.ogg'+((document.querySelector('meta[name=build]')||{}).content?'?v='+document.querySelector('meta[name=build]').content:''));x.responseType='arraybuffer';
     x.onload=()=>{if(x.response)ctx.decodeAudioData(x.response,b=>(B[name]=B[name]||[]).push(b),()=>{})};x.send()}
   function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;

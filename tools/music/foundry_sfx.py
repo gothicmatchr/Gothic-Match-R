@@ -1,10 +1,10 @@
 """Remix sound set, rebuilt 1 Dec 2026 ("Foundry"): Jamil found the synth Remix MIDI-like, plinky and boopy.
-Everything here is a real recording (Kenney Impact Sounds + RPG Audio, CC0, tools/music/foley_src), layered and run
+Everything here is a real recording (Kenney Impact Sounds, RPG Audio, Casino Audio, CC0, tools/music/foley_src), layered and run
 through one shared chain so the set sounds like one room:
   trim to the transient -> high-pass (120 Hz small sounds, 45 Hz big ones) -> low-pass (no glassy top) ->
   optional "weight" (low band driven so phone speakers imply bass at 150-300 Hz) -> one short dark stone-room
   reverb (same impulse for all) -> fade -> peak level by tier (small quiet, big loud).
-Each gem kind has its own material (pop0..pop5: glass, iron plate, leather, coins, stone, pewter), so you hear what
+Each gem kind has its own material (pop0..pop5: glass, iron plate, leather, coins, stone, pewter; 3 takes each), so you hear what
 you matched. No pitched chimes; cascades step up only a little in js/audio.js.
 Writes audio/sfx_gpt/*.ogg (the Remix folder). Run: python3 tools/music/foundry_sfx.py [name ...]
 Jamil plans to record his own material strikes on his phone; drop them in foley_src and map them below."""
@@ -33,50 +33,50 @@ _n = int(.55 * SR); IR = filt(rng.uniform(-1, 1, _n), 'lowpass', 2800) * np.exp(
 IR /= np.sqrt(np.sum(IR ** 2))  # the one stone room every sound shares
 
 # name: (tier, [(source, delay ms, rate, gain dB, keep s or 0)], lowpass Hz, weight, reverb wet)
+# A list of specs = takes: written as name_a, name_b, ... (js/audio.js TAKES picks one at random, so repeats never match)
+def takes(tier, srcs, rate, lp, wet, keep=0, extra=()):
+    return [(tier, [(s, 0, rate, 0, keep)] + list(extra), lp, 0, wet) for s in srcs]
 R = {
- 'match_a': ('s', [('impactWood_light_001', 0, 1, 0, 0)], 6000, 0, .14),   # a chess piece set down hard
- 'match_b': ('s', [('impactWood_heavy_000', 0, 1.25, 0, .22)], 6000, 0, .14),
+ 'match':   takes('s', ['impactWood_medium_000', 'impactWood_medium_001', 'impactWood_medium_002'], 1, 6000, .14, .25),  # a chess piece set down hard
  'pop':     ('s', [('impactWood_light_001', 0, 1.1, 0, 0)], 6000, 0, .12),
- 'pop0':    ('s', [('impactGlass_heavy_001', 0, .8, 0, .25)], 4500, 0, .14),  # Diamond: a thick glass knock, not a chime
- 'pop1':    ('s', [('impactPlate_light_000', 0, 1, 0, .25)], 6000, 0, .14),   # Shield: iron plate
- 'pop2':    ('s', [('impactSoft_medium_001', 0, 1, 0, 0), ('cloth1', 0, 1, -8, .15)], 5000, 0, .12),  # Plus: leather
- 'pop3':    ('s', [('handleCoins2', 0, 1, 0, .25)], 7000, 0, .12),           # Coin: sovereigns
- 'pop4':    ('s', [('impactMining_002', 0, 1.1, 0, .3)], 5500, 0, .14),      # Square: masonry
- 'pop5':    ('s', [('metalPot2', 0, 1.2, 0, .3)], 5000, 0, .14),             # Goblet: pewter
- 'gold_a':  ('m', [('handleCoins', 0, 1, 0, .5)], 7000, 0, .12),
- 'gold_b':  ('m', [('handleCoins2', 0, .95, 0, 0)], 7000, 0, .12),
- 'gold_perfect': ('m', [('handleCoins', 0, 1, 0, 0), ('impactBell_heavy_002', 30, .8, -9, 0)], 6500, 0, .2),
- 'forge':   ('b', [('impactMetal_heavy_000', 0, 1, 0, 0), ('metalLatch', 40, 1, -4, 0), ('impactPunch_heavy_001', 0, .7, -4, 0)], 6000, .6, .22),
+ 'pop0':    takes('s', ['impactGlass_medium_000', 'impactGlass_medium_001', 'impactGlass_medium_002'], .85, 4500, .14, .25),  # Diamond: thick glass
+ 'pop1':    takes('s', ['impactPlate_medium_000', 'impactPlate_medium_001', 'impactPlate_medium_002'], 1, 6000, .14, .25),    # Shield: iron plate
+ 'pop2':    takes('s', ['dropLeather', 'handleSmallLeather', 'impactSoft_heavy_000'], 1, 5000, .12, .25),                      # Plus: leather
+ 'pop3':    takes('s', ['handleCoins2', 'chips-collide-1', 'chips-stack-2'], .9, 7000, .12, .25),                              # Coin: coins
+ 'pop4':    takes('s', ['impactMining_000', 'impactMining_001', 'impactMining_002'], 1.1, 5500, .14, .3),                      # Square: masonry
+ 'pop5':    takes('s', ['impactTin_medium_000', 'impactTin_medium_001', 'impactTin_medium_002'], .9, 5500, .14, .3),           # Goblet: pewter
+ 'gold':    takes('m', ['handleCoins', 'handleCoins2'], 1, 7000, .12, .5),
+ 'gold_perfect': ('m', [('handleCoins', 0, 1, 0, 0), ('chips-stack-4', 60, .9, -4, 0), ('impactBell_heavy_002', 30, .8, -9, 0)], 6500, 0, .2),
+ 'forge':   ('b', [('impactMetal_medium_000', 0, .9, 0, 0), ('metalLatch', 40, 1, -4, 0), ('impactPunch_heavy_001', 0, .7, -4, 0)], 6000, .6, .22),
  'fizzle':  ('s', [('impactSoft_medium_001', 0, .9, 0, 0), ('cloth1', 0, 1, -6, 0)], 4000, 0, .12),
- 'sling':   ('m', [('clothBelt', 0, 1, 0, 0)], 6000, 0, .1),
+ 'sling':   ('m', [('beltHandle1', 0, 1, 0, 0)], 6000, 0, .1),
  'bucket':  ('m', [('metalPot2', 0, 1, 0, 0), ('impactBell_heavy_001', 60, .7, -10, 0)], 5000, .3, .22),
- 'clunk_a': ('s', [('impactWood_light_001', 0, .75, 0, 0)], 2500, 0, .12),   # "not yet": a dull latch thud
- 'clunk_b': ('s', [('impactWood_heavy_000', 0, .9, 0, 0)], 2500, 0, .12),
+ 'clunk':   takes('s', ['impactPlank_medium_000', 'impactPlank_medium_001'], .85, 2500, .12, .3),  # "not yet": a dull muffled thud
  'snap':    ('s', [('metalLatch', 0, 1, 0, 0)], 6000, 0, .12),
- 'spill':   ('s', [('impactMining_002', 0, .9, 0, .4)], 5000, 0, .14),
- 'hit_a':   ('b', [('impactPunch_medium_000', 0, 1, 0, 0), ('impactPlate_light_000', 20, 1, -8, .25)], 6000, .4, .16),
- 'hit_b':   ('b', [('impactPunch_heavy_001', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 10, 1, -10, 0)], 6000, .4, .16),
+ 'spill':   ('s', [('impactMining_003', 0, .9, 0, .4)], 5000, 0, .14),
+ 'hit':     [('b', [('impactPunch_medium_000', 0, 1, 0, 0), ('impactPlate_light_000', 20, 1, -8, .25)], 6000, .4, .16),
+             ('b', [('impactPunch_heavy_001', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 10, 1, -10, 0)], 6000, .4, .16),
+             ('b', [('impactPunch_heavy_003', 0, 1, 0, 0), ('impactPlate_light_002', 15, 1, -9, .25)], 6000, .4, .16)],
  'crush':   ('b', [('impactPlate_heavy_000', 0, 1, 0, 0), ('impactMetal_heavy_002', 15, 1, -3, 0), ('impactPunch_heavy_001', 0, .7, -3, 0)], 6000, .7, .2),
  'anvil':   ('b', [('impactMetal_heavy_000', 0, 1, 0, 0), ('impactBell_heavy_003', 0, .8, -7, 0)], 5500, .5, .22),
  'boom':    ('b', [('impactPunch_heavy_001', 0, .75, 0, 0), ('impactWood_heavy_000', 10, .7, -3, 0), ('impactMining_002', 0, .7, -6, .5)], 4500, .8, .25),
  'vial':    ('m', [('impactGlass_heavy_001', 0, .9, 0, 0)], 5500, 0, .16),
  'drain':   ('m', [('cloth1', 0, .7, 0, 0), ('metalPot2', 0, .6, -10, 0)], 3500, 0, .25),
  'bell':    ('b', [('impactBell_heavy_001', 0, .5, 0, 0), ('impactBell_heavy_000', 15, .5, -4, 0)], 3500, .4, .35),  # low toll
- 'armour_drop': ('b', [('impactPlate_heavy_000', 0, .95, 0, 0), ('impactMetal_heavy_000', 90, .9, -4, 0), ('clothBelt', 0, 1, -8, 0)], 5500, .4, .2),
- 'blade_draw':  ('m', [('metalClick', 0, .8, 0, 0), ('clothBelt', 0, 1.2, -8, 0)], 6500, 0, .14),
+ 'armour_drop': ('b', [('impactPlate_heavy_002', 0, .95, 0, 0), ('impactMetal_heavy_000', 90, .9, -4, 0), ('dropLeather', 40, .9, -6, 0)], 5500, .4, .2),
+ 'blade_draw':  ('m', [('drawKnife1', 0, .9, 0, 0)], 6500, 0, .14),
  'curse':   ('m', [('impactBell_heavy_000', 0, .45, 0, 0)], 1500, .3, .35),
  'eldritch':('m', [('impactBell_heavy_001', 0, .4, 0, 0), ('cloth1', 0, .6, -6, 0)], 1200, .3, .35),
- 'feathers':('s', [('cloth1', 0, 1, 0, 0), ('clothBelt', 40, 1.3, -4, 0)], 5000, 0, .14),
+ 'feathers':('s', [('cloth1', 0, 1, 0, 0), ('bookFlip1', 40, 1.2, -4, 0)], 5000, 0, .14),
  'foe_heal':('m', [('impactSoft_medium_001', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .7, -12, 0)], 3500, 0, .25),
- 'footstep_a': ('s', [('impactWood_heavy_000', 0, .8, 0, 0)], 2000, 0, .14),
- 'footstep_b': ('s', [('impactPunch_medium_000', 0, .8, -2, 0)], 2000, 0, .14),
+ 'footstep':takes('s', ['footstep_concrete_000', 'footstep_concrete_002'], .85, 3000, .14),
  'freeze':  ('m', [('impactGlass_light_000', 0, .7, 0, 0), ('impactGlass_heavy_001', 20, .6, -6, 0)], 5000, 0, .22),
  'heal':    ('m', [('cloth1', 0, 1, 0, 0), ('impactBell_heavy_002', 0, .8, -14, 0)], 4000, 0, .22),
  'portal':  ('b', [('impactMining_002', 0, .6, 0, 0), ('impactBell_heavy_001', 0, .45, -10, 0)], 3500, .5, .3),
  'power_full': ('m', [('metalLatch', 0, 1, 0, 0), ('impactBell_heavy_003', 30, .9, -10, 0)], 5500, 0, .18),
  'star':    ('s', [('impactGlass_light_002', 0, .8, 0, 0)], 6000, 0, .16),
  'summon':  ('m', [('clothBelt', 0, .8, 0, 0), ('impactPunch_heavy_001', 0, .6, -6, 0)], 4500, .3, .2),
- 'ward':    ('m', [('impactPlate_light_000', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .6, -12, 0)], 4500, 0, .2),
+ 'ward':    ('m', [('impactPlate_medium_003', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .6, -12, 0)], 4500, 0, .2),
  'ward_block': ('m', [('impactPlate_heavy_000', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 0, 1, -6, 0)], 6000, .3, .16),
  'wind':    ('m', [('cloth1', 0, .5, 0, 0), ('clothBelt', 80, .5, -3, 0)], 2500, 0, .3),
 }
@@ -105,5 +105,8 @@ def build(name, spec):
 
 for n, s in R.items():
     if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
-    build(n, s); print(n, end=' ')
+    if isinstance(s, list):
+        for i, t in enumerate(s): build(n + '_' + 'abcde'[i], t)
+    else: build(n, s)
+    print(n, end=' ')
 print()
