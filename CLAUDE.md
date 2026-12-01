@@ -251,7 +251,7 @@ store assets, privacy policy, closed test).
 - **Grip + wrist** (Jamil 1 Dec, from a reference photo): a guarded weapon sits square across the fist (blade out of the thumb side,
   crossguard flat along the top of the fist), drawn at dir (4,1) in tools/art/regrip.py FIG and morwen_grip.py; never at a slant.
   The wrist is a joint: pixel.js WRIST (pivot at the top of the fist per foe; Lorcan and Aisling have none) turns the hand by
-  Pose.cur.wr: W_UP -45 at rest/guard/wind-up (blade stands up like the photo), W_DOWN +15 on the blow, half on follow-through.
+  Pose.cur.wr: 0 (square) at idle (Jamil 1 Dec; blades may run off stage), W_UP -45 at guard/wind-up (blade stands up like the photo), W_DOWN +15 on the blow, half on follow-through.
   Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above).
 
 ## Quick test URL params
