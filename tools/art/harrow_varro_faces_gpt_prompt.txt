@@ -37,3 +37,23 @@ Strict rules:
 - Pixel art at the same chunky pixel size as the reference (each art pixel is an 8x8 block). Hard edges: no anti-aliasing, no blur, no gradients, no glow, no new colours. Reuse the colours already in the reference (keep his skin tone exactly).
 - No blood, no red speckles on the skin, no tears.
 - Don't let magenta bleed into the edges.
+
+=== GANG (the Grey Men) === (1 Dec: their old face overlay, painted for an earlier body, sat streaky over the new base; calm cleared)
+Attach art/raw/gang_face_ref.png (layout) and art/raw/harrow_face.png (STYLE reference only). Save as art/raw/gang_face.png, full size.
+Import: add Gang to FIT and FACEBOX (about (24,30,58,72)) in import_face_painted.py; calm panel = GPT's calm or keep the base (judge renders).
+
+Image 1 is the layout: the same hooded man three times on a magenta background. Image 2 is a STYLE reference only (a different man): match its rendering, not its face.
+
+Repaint the face inside the hood in all three panels of image 1 as realistic, painterly pixel art at the level of detail of image 2: real anatomy, cheekbones, eye sockets, a hard thin mouth, stubble, skin shaded in several tones with clean clusters of pixels. The hood's brim casts a soft natural shadow over the forehead and eyes (graded, darkest at the top), not a flat stripe. No streaks.
+
+Who he is: one of the Grey Men, anonymous cult thugs, a mocking chorus. Lean, weathered man in his forties, short dark hair hidden by the hood, cold pale eyes that catch a little light inside the shadow. Same head shape, size and position as image 1. The hood itself stays exactly as in image 1.
+
+Panel 1 (left), CALM: cold, flat stare, mouth shut, unreadable.
+Panel 2 (middle), HURT: just struck. Eyes squeezed shut, brows knotted, nose wrinkled, teeth clenched and bared in a grimace. No blood, no red marks.
+Panel 3 (right), THREAT: a mocking sneer, one corner of the mouth pulled up, eyes narrowed and amused.
+
+Strict rules:
+- Keep image 1's exact canvas size, the three panel positions and the magenta (#FF00FF) background. Do not move, resize, crop, stretch or rotate anything.
+- The hood, its outline and the neck stay where they are in image 1; only the face inside the hood is repainted.
+- Pixel art with chunky pixels (each art pixel is an 8x8 block). Hard edges: no anti-aliasing, no blur, no glow.
+- No blood, no red speckles on the skin, no tears. Don't let magenta bleed into the edges.

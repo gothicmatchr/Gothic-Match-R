@@ -9,7 +9,7 @@ const Pose=(()=>{
   // the hand turned about the top of the fist; pixel.js WRIST) cocks it up toward the forearm line at rest and in the wind-up,
   // bends the fist down through the blow, then comes back. Negative = cocked up.
   const W_UP=-45,W_DOWN=15;
-  const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1,wr:W_UP};let REST={...REST0};
+  const REST0={rU:0,rF:0,lU:0,lF:0,lean:0,ty:0,sc:1,wr:0};let REST={...REST0};  // idle: the fist sits square, blade flat (Jamil 1 Dec: the cocked wrist is for wind-ups and blows; a blade may leave the stage)
   const THREAT={rU:-12,rF:-168,lU:0,lF:0,lean:-2,ty:-2,sc:1.03,wr:W_UP};
   let el={},cur={...REST},strike=null,queue=[],t=0,face=null,on=false,settled=false,tired=false,tk=0;
   // danger state (low HP): the figure sags and heaves for breath, the weapon arm droops and the free hand reaches down
