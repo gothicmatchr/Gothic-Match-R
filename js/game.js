@@ -476,10 +476,17 @@ let archerTurn=-1;
 function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.length)];let r=-1,c=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(grid[y][x]===g){r=y;c=x}
   if(Math.random()<ARCHER_MISS){const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&x>=0&&y<N&&x<N&&grid[y][x].t<TYPES);if(nb.length){const[y,x]=nb[Math.floor(Math.random()*nb.length)];return{r:y,c:x,cleaveShot:true,miss:true}}}
   return{r,c,cleaveShot:true,miss:false}}
+/* Cameo (Jamil, Dec 2026): THE summon frame. Every summon except Vesper appears in this one frame, always the same size and place
+   (#lackey.cameo in game.css: left 12px, top 66px under the summon bar, 23.89% of the stage width, an 86x67 portrait window at
+   half the foes' pixel size; never over a foe's head). Portraits face right; spells start inside it and fly out of its right
+   edge to the board (Cameo.origin). show(canvas,who) swaps the portrait and fades the frame in; hide() fades it out. */
+const Cameo={show(c,who){const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!==who||!L.firstChild){L.innerHTML='';L.appendChild(c);L.dataset.who=who}
+    L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');return L.firstChild},
+  hide(){$('lackey').classList.remove('on','pounce','shoot')},
+  origin(){const r=$('lackey').getBoundingClientRect();return{x:r.right-9,y:r.top+r.height/2,rect:r}}};  // where a spell leaves the frame
 function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave shot)':''));const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
-  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!=='archer'){L.innerHTML='';L.appendChild(cameoArt('archer'));L.dataset.who='archer'}
-  const AC=L.firstChild;if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
-  L.classList.remove('on','shoot');void L.offsetWidth;L.classList.add('on');
+  state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');
+  const AC=Cameo.show(cameoArt('archer'),'archer');if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
   pop('<span style="color:#c8a070">'+(forced?'Varro panics: '+LACKEY.name+'.</span><small>Four cleave gems. He fears what comes':cult?foe.name+' calls '+LACKEY.name+'.</span><small>Varro\'s archer, shooting for his life':'Varro calls '+LACKEY.name+'.</span><small>His archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
   let tgt=forced;
@@ -537,8 +544,7 @@ function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=
     ctx.fillStyle='#eceef2';ctx.fillRect(x-u,y,u*2,u*2);ctx.fillRect(x-u/2,y+u*2,u,u)}}                 // head
 // Isolde's summon: Jack Lorcan slides in beside her and stabs you, again and again (JACK_STABS blows of foe.stab; a ward stops one)
 function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',true);
-  const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!=='jack'){L.innerHTML='';L.appendChild(cameoArt('jack'));L.dataset.who='jack'}
-  L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');
+  const L=$('lackey');Cameo.show(cameoArt('jack'),'jack');
   pop('<span style="color:#c8a070">'+foe.key+' calls Jack.</span><small>A dagger, coming for me</small>','foe');
   setTimeout(()=>{if(state==='lackey')sayL(JACK_LINES[Math.floor(Math.random()*JACK_LINES.length)])},700);
   let n=0;const stab=()=>{if(state!=='lackey')return;L.classList.remove('pounce');void L.offsetWidth;L.classList.add('pounce');

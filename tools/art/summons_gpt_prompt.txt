@@ -1,0 +1,62 @@
+Attach: js/palette.js, img/bodies/Lorcan.png and img/andressa.png (for style, colours and the two characters' looks).
+Send this whole prompt. Ask for TWO images back: summons_a.png and summons_b.png. Upload them to art/raw/.
+Import: Claude cuts each cell to an 86 x 67 portrait (Cameo frame in game.js; tools/art/import_summons.py, to be written).
+
+Paint two sheets of SUMMON PORTRAITS for a gothic pixel-art match-3 battle game (dark fantasy, Castlevania: Symphony of the Night
+mood, but original). Each portrait is shown in a small ornate gold picture frame at the top-left of the battle stage while that
+helper acts. The frame is drawn by the game: do NOT paint any frame or border.
+
+FORMAT (important, both sheets):
+- Portrait sheet, 1024 x 1536 pixels. Pixel art at exactly 3 x 3 screen pixels per art pixel: every 3 x 3 block is one flat colour.
+  One pixel size throughout.
+- A grid of 3 columns x 7 rows. Each cell is 258 x 201 pixels (86 x 67 art pixels), separated by 2-pixel dark purple #800080
+  lines. Leftover space at the right and bottom is flat magenta #FF00FF.
+- Every cell is a COMPLETE little painting edge to edge: the subject plus a dim, dark background scene that fills the whole cell
+  (no magenta inside a cell). Keep backgrounds low in contrast and dark so the subject reads at a glance.
+- One subject per ROW, its 3 frames left to right: (1) idle, (2) wind-up, (3) strike/release. The camera, framing and background
+  stay identical across a row; only the subject moves.
+- EVERY SUBJECT FACES RIGHT, in profile or three-quarter view toward the right edge (the game board is to their right). They
+  never look at the viewer.
+- Close framing: head and shoulders (animals: head and chest). We never need full bodies.
+- HANDS: keep them out of sight wherever you can (below the bottom edge, behind the subject, inside sleeves). Where a hand must
+  show, it is a simple closed fist or a gloved shape with no separate fingers. Weapons rest on the shoulder or point right with
+  the grip below the bottom edge.
+- Colours from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no soft light,
+  no transparency. Shade with hard steps and dithering. Light from the upper left.
+- Rules: no blood or red liquid anywhere (bruises, dents and torn cloth only); no text, letters or runes from real alphabets;
+  no skulls; no rapid strobing between frames.
+- No labels on the sheet.
+
+SHEET A (summons_a.png), 6 rows:
+1. MUTT, a scruffy brown-and-grey street mongrel, one torn ear, a rope collar. Night alley behind. (1) alert, ears up; (2) head
+   low, hackles up, lips curled; (3) lunging right, jaws open (teeth white, no red).
+2. JACK LORCAN, a lean man of about 40 with a short brown beard, a steel helmet with a gold-trimmed brow band and steel
+   pauldrons (match img/bodies/Lorcan.png). A war pick with a claw-hammer head rests on his right shoulder, its handle going
+   down out of frame. Stone cellar wall behind, a guttering candle. (1) steady, watchful; (2) pick lifted off the shoulder,
+   leaning right; (3) lunging right, pick swinging forward.
+3. ANDRESSA, a young woman archer in a mossy green hood and brown leather (match img/andressa.png), dark hair under the hood,
+   longbow held out to the right. Marsh road at dusk behind. (1) arrow nocked, bow low; (2) full draw, string at her cheek
+   (draw hand = a simple leather-gloved fist); (3) the loose: string straight, arrow gone, a faint motion streak going right.
+4. HARROW'S WRIST KNIFE: a pub brawler's thick forearm in a rolled grey shirt sleeve and a leather bracer, seen from the side,
+   reaching right; the hand is NOT shown (it ends at the right side of the bracer, cut by darkness). A tavern's warm dark
+   interior behind. (1) sleeve still; (2) a narrow spring blade sliding out from under the bracer; (3) the blade thrust right.
+5. OREN'S COLD WIND: a stormy sky over a black sea, the clouds forming a gaunt old face in profile facing right. (1) clouds
+   gathering; (2) cheeks drawing in; (3) blowing hard to the right: pale streaks of wind and sea spray.
+6. DASK'S ARCHERS: two hooded archers on a stone wall's battlements, side-on, facing right, longbows raised to the sky. Smoky
+   dusk behind. (1) arrows nocked; (2) full draw, aimed high; (3) the loose: strings straight, arrows gone.
+
+SHEET B (summons_b.png), 4 rows:
+1. AISLING'S PORTAL: inside a drowned chapel's dark stonework, a door "to somewhere worse" tearing open in the air, seen from
+   the side (a flat ellipse, violet and pale lilac with ragged edges, a dark centre). (1) a thin violet slit; (2) wide open,
+   swirling; (3) three slim black knives edged in lilac flying out of it to the right.
+2. THE GREY MEN'S HOUNDS: two black hounds, too many teeth, eyes a dull gold, heads and shoulders, one behind the other,
+   facing right. Reeds and fog at night. (1) growling; (2) crouched to spring; (3) lunging right, jaws open (no red).
+3. MIGUEL'S SOLDIERS: a Spanish fort soldier of the 1700s, a steel morion helmet and breastplate over a dark doublet, a
+   halberd upright on his far side with the shaft going down out of frame; a second soldier half hidden behind him. A torchlit
+   stone fort wall behind. (1) on guard; (2) halberd lowered, leaning right; (3) thrusting right.
+4. ZABULON'S HELL PORTAL: a ring of cracked black stone hanging in the air, hellfire inside it (oxblood edges, orange and pale
+   gold flames), embers rising. Cathedral darkness behind. (1) the ring cracks open; (2) fully burning; (3) a flaming black
+   stone hurled out of it to the right.
+
+COLOURS: eldritch = violet + amethyst + moon; hellfire = oxblood edges, gold and orange flames, pale gold core; night skies =
+midnight + obsidian; skin = the skin ramp; steel = silver + vsteel.

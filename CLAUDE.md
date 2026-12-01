@@ -118,6 +118,8 @@ store assets, privacy policy, closed test).
 - Options panel fits the stage and scrolls (Battle log row was cut off).
 - Summons Jack + Andressa: one fixed portrait frame (#lackey.cameo, cameoArt in art.js) hanging under the summon bar, 23.89% of
   stage width, never over the foe's head; 86x67 portrait at half the foes' pixel size; Andressa shoots no arrow (gem takes a strike).
+  Cameo (game.js) is THE summon frame, locked size/place; every summon but Vesper will move into it (Jamil), portraits face
+  right, spells start in it and leave its right edge (Cameo.origin). GPT portraits: tools/art/summons_gpt_prompt.txt (waiting).
   Summon bar (Jamil): fills only from damage dealt to the foe (SUMMON_FILL .33 of HP+armour pool per bar, so 2-3 summons a fight),
   right to left toward the frame; foe matches, my Diamonds and cascades no longer touch it (only the Chapel Candle and the Pedlar's ware still do).
   HUD: Undying icon gone, ward = HP bar frame; keepsakes/tags stay stage bottom-left, gold+pouch bottom-right (Jamil: no extra row).
