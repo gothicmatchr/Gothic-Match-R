@@ -1626,21 +1626,28 @@ function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)
   for(const t of mv.kinds)if(t!==RED&&!kindRow.k.includes(t)&&kindRow.k.length<4){kindRow.k.push(t);kindRow.at.push(performance.now())}}
 // the board's top rail is the counter (Jamil): 4 segments split by gold lozenge studs; a segment warms for each kind matched,
 // filling left to right, then breathes very slowly; on the extra strikes the lit ones brighten. Drawn 1 art px per CSS px.
-let railC=null;const RAIL_SPILL=7;
+let railC=null;const RAIL_UP=14;let RAIL_SPILL=40;
 function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
-  const W=box.clientWidth+8,H=9+RAIL_SPILL;if(railC.width!==W){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC._k=''}
-  const x=railC.getContext('2d'),now=performance.now(),L=9,Wd=W-2*L,seg=Wd/4,G=RAMPS.gold;
+  RAIL_SPILL=Math.round(cell*1.1);const W=box.clientWidth+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
+  const x=railC.getContext('2d'),now=performance.now(),L=9,Wd=W-2*L,seg=Wd/4,G=RAMPS.gold,O=RAIL_UP;
   let al=1;if(R&&R.end&&now>R.end){al=1-(now-R.end)/500;if(al<=0)kindRow=null}
   const lit=R&&kindRow?R.k.length:0,key=lit?'':'idle';if(key==='idle'&&railC._k==='idle')return;railC._k=key;
-  x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{x.globalAlpha=a;x.fillStyle=c;x.fillRect(X,Y,1,1)};
+  x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle=c;x.fillRect(X,Y+O,1,1)};
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
-    const age=(now-R.at[i])/1000,fill=Math.min(1,age/.28),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.7?1-fired/.7:0,
-      br=Math.min(1,al*(Math.min(1,age/.12)*.88+.07*Math.sin(now/1000*2.6+i*1.3)+.3*boost+(age<.4?.3*(1-age/.4):0)));
-    const xe=x0+(x1-x0)*fill;
-    for(let X=x0;X<xe;X++){const u=(X-x0)/(x1-x0),pr=Math.sin(u*Math.PI)**.35,a=Math.max(0,br*(.6+.4*pr)),hot=boost>.3||pr>.75;
-      p(X,1,G[6],a*.9);p(X,2,G[4],a);p(X,3,G[6],a);p(X,4,hot?'#ffffff':'#fff6e0',a);p(X,5,G[6],a);p(X,6,G[4],a);p(X,7,G[5],a*.7);
-      for(let k=0;k<RAIL_SPILL;k++){if((X+k)%2&&k>2)continue;p(X,9+k,G[5],a*.55*(1-k/RAIL_SPILL))}}}
+    const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
+      burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*Math.min(1,.92+.08*Math.sin(now/1000*2.6+i*1.3)),xe=x0+(x1-x0)*fill;
+    // glow above and below the rail first, dithered pixels fading out
+    const gl=Math.min(1.3,1+.3*Math.max(burst,boost));
+    {const gx=x0-2,gw=Math.max(0,Math.min(xe+2,x1+3)-gx);if(gw){x.fillStyle=G[5];
+      for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,br*gl*.9*(1-k/RAIL_UP)**1.3);x.fillRect(gx,O+1-k,gw,1)}  // light above the rail
+      for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,br*gl*.7*(1-k/RAIL_SPILL)**1.2);x.fillRect(gx,O+9+k,gw,1)}}}  // a shaft of light into the board's top row
+    for(let X=x0;X<xe;X++){const hot=boost>.2||burst>.2;
+      p(X,0,G[6],br);p(X,1,G[6],br);p(X,2,G[5],br);p(X,3,'#fff6e0',br);p(X,4,'#ffffff',br);p(X,5,'#fff6e0',br);p(X,6,G[5],br);p(X,7,G[6],br*.9);p(X,8,G[5],br*.7)}
+    // the flare that runs along the segment as it lights, then the head bursts at the end
+    if(age<.85||boost>0){const hx=age<.35?xe:(x0+x1)/2,hz=age<.35?64:30+(x1-x0)*1.2*(boost>0?boost:burst),ha=age<.35?1:Math.max(burst,boost);
+      x.globalAlpha=al*ha;x.drawImage(halo('#fff2c4'),Math.round(hx-hz/2),Math.round(O+4-hz/2),Math.round(hz),Math.round(hz));
+      if(age<.35){x.globalAlpha=al;x.fillStyle='#ffffff';x.fillRect(Math.round(hx)-2,O+2,4,5)}}}
   // studs between the segments, with a hairline cut either side
   for(let i=1;i<4;i++){const X=Math.round(L+i*seg),on=i<=lit&&lit>0,A=1;
     for(const d of[-3,3])for(let Y=3;Y<=5;Y++)p(X+d,Y,G[1],A);
