@@ -188,7 +188,7 @@ function flyIcon(from,to,src,n,done){const a=from.getBoundingClientRect(),z=22;l
       {duration:620,delay:i*70,easing:'cubic-bezier(.4,0,.6,1)',fill:'backwards'});
     an.onfinish=()=>{im.remove();flash(to,'bump');if(--left===0&&done)done()}}}
 // the strip is a ticker (Jamil): each line slides in from the right and pushes the last one out to the left
-function toast(s){logIt('sys',s);const T=$('toast');{const b=cv.parentNode.getBoundingClientRect();T.style.top=(b.top-4)+'px'}
+function toast(s){logIt('sys',s);thoughtHide();const T=$('toast');{const b=cv.parentNode.getBoundingClientRect();T.style.top=(b.top-4)+'px'}
   const out=()=>{const c=T.querySelector('.tk:not(.out)');if(c){c.classList.add('out');setTimeout(()=>c.remove(),380)}};out();
   const sp=document.createElement('span');sp.className='tk';sp.textContent=s;T.appendChild(sp);clearTimeout(toastT);toastT=setTimeout(out,3500)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
@@ -405,7 +405,7 @@ function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoug
 // if you start another move first it is dropped. The boxed strip keeps the foe's intent and lessons.
 let thoughtPend=null,moveN=0,thoughtT=0;
 function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thoughtPend=null;return}
-  if(state!=='idle'||phase!=='player'||locked||strikeQ.length||talFly||tal||replay)return;
+  if(state!=='idle'||phase!=='player'||locked||strikeQ.length||talFly||tal||replay||toastQ.length||$('toast').querySelector('.tk:not(.out)'))return;  // the strip's spot, only when the strip is empty
   thoughtPend=null;logIt('sys',P.t);const el=$('thought'),b=cv.parentNode.getBoundingClientRect();el.textContent=P.t;el.style.top=(b.top-THOUGHT_LIFT)+'px';
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(thoughtT);thoughtT=setTimeout(()=>el.classList.remove('on'),THOUGHT_LIFE*1000)}
 function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
@@ -1129,9 +1129,10 @@ function hideMult(){multN=0;plate()}
 const TALLY=!/[?&]tally=0/.test(location.search),TAL_IDLE=.9,TAL_FLY=.45;
 let multN=0,multFoe=false,tal=null,talFly=null,fightBest=0,fightBestChain=0,plateTxt='';
 function plate(kick){const m=$('mult'),t=tal&&tal.foe===multFoe||tal&&!multN?Math.round(tal.show):0,ch=multN>=2?'×'+multN:'';
-  const txt=ch&&t?ch+' · '+t:ch||(t?String(t):''),foeSide=multN?multFoe:tal&&tal.foe;
+  const foeSide=multN?multFoe:tal&&tal.foe,txt=foeSide?'':ch&&t?ch+' · '+t:ch||(t?String(t):'');
   if(txt!==plateTxt||kick){plateTxt=txt;if(txt)m.textContent=txt;m.className='mult'+(txt?' on':'')+(foeSide?' foe':'')+' l'+Math.min(Math.max(multN,tal?tal.lv:1),5);if(kick)flash(m,'kick')}}
-function talAdd(arm,flesh,x,y,foeSide){if(!TALLY)return;const v=(arm||0)+(flesh||0);if(v<=0)return;
+function talAdd(arm,flesh,x,y,foeSide){if(!TALLY||foeSide)return;  // the foe's red tally is gone (Jamil 1 Dec): its blows show on my bar and the -d floats
+  const v=(arm||0)+(flesh||0);if(v<=0)return;
   if(tal&&tal.foe!==!!foeSide)talEnd();
   if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.t=performance.now();tal.lv=Math.max(tal.lv,combo||1);
   if(x!==undefined){const two=arm>=1&&flesh>=1;  // one small number per match, where it bursts
@@ -1655,8 +1656,8 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
       ex=Math.max(ex,x0+(x1-x0)*Math.min(1,age/.35));gl=Math.max(gl,1+.3*Math.max(burst,boost))}
     const sx=L-2,w=Math.max(1,ex+4-sx),f=Math.min(.45,10/w),gr=x.createLinearGradient(sx,0,sx+w,0),c=G[5];
     gr.addColorStop(0,glowA(c,0));gr.addColorStop(f,glowA(c,1));gr.addColorStop(1-f,glowA(c,1));gr.addColorStop(1,glowA(c,0));x.fillStyle=gr;
-    for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*.9*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
-    for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*.7*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
+    for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*.75*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
+    for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*.58*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
       burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*Math.min(1,.92+.08*Math.sin(now/1000*2.6+i*1.3)),xe=x0+(x1-x0)*fill;

@@ -52,7 +52,7 @@ const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.6;
 // timing pass (1 Dec 2026): a gold spark leaves each match as it bursts (WISP_LAG) and flies WISP_FLY s to its mark on the foe;
 // the blows erupt once every mark has sat MARK_BEAT s. Bar ghosts hold GHOST_HOLD s after the last hit; the win waits KILL_HOLD s
 // after the killing blow; toasts stay ~60 ms a letter (TOAST_CH) between TOAST_MIN and TOAST_MAX ms.
-const THOUGHT_LIFT=34,THOUGHT_LIFE=4.2,KROW_Y=-.1,WISP_LAG=.35,WISP_FLY=.3,MARK_BEAT=.15,GHOST_HOLD=.9,KILL_HOLD=1.5,TOAST_CH=60,TOAST_MIN=1100,TOAST_MAX=2400;
+const THOUGHT_LIFT=4,THOUGHT_LIFE=4.2,KROW_Y=-.1,WISP_LAG=.35,WISP_FLY=.3,MARK_BEAT=.15,GHOST_HOLD=.9,KILL_HOLD=1.5,TOAST_CH=60,TOAST_MIN=1100,TOAST_MAX=2400;
 // Matching this many different kinds of gem in one move makes it a free move (the enemy's counter doesn't go down).
 // 2 made fights ~30% easier in balance runs; 3 keeps it a rarer reward.
 const FREE_KINDS=3;
