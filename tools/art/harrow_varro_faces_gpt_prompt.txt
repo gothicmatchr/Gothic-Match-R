@@ -1,0 +1,35 @@
+GPT prompts: Harrow and Varro face sheets (hurt + threat expressions). One prompt per character, one chat each.
+Attach art/raw/harrow_face_ref.png / art/raw/varro_face_ref.png. Save GPT's answer as art/raw/harrow_face.png / art/raw/varro_face.png
+(replaces the old pre-repaint sheets). Import: python3 tools/art/import_face_painted.py <dir with ramps.json> Harrow   (or Varro)
+The import keeps only the pixels GPT changed inside each face box (FACEBOX in the script); calm = the painted body as is.
+----------------------------------------------------------------------------------------------------
+
+=== HARROW ===
+
+Edit the attached pixel-art sheet. It shows the same man's head and shoulders three times on a magenta background. Repaint ONLY his facial expression in panels 2 and 3. Nothing else changes.
+
+Who he is: Smilin' Harrow, a heavy, bald street brawler in his forties, rude and punchy. He has a pale old scar running from the corner of his mouth up his cheek (someone cut him from behind long ago). He is proud and hates to show pain.
+
+Panel 1 (left), CALM: leave it exactly as it is.
+Panel 2 (middle), HURT: he has just taken a hard hit. Eyes squeezed shut or nearly shut, brows crushed down and together, deep creases at the bridge of the nose, jaw clenched with the teeth bared in a pained grimace, head still facing forward. A faint darker bruise on one cheekbone. No blood, no red marks, no cuts.
+Panel 3 (right), THREAT: he is about to swing. Eyes wide and glaring straight ahead, brows hard down at the centre, nostrils flared, a wide nasty grin showing his teeth, pulling the scar up with it.
+
+=== VARRO ===
+
+Edit the attached pixel-art sheet. It shows the same man's head three times on a magenta background. Repaint ONLY his facial expression in panels 2 and 3. Nothing else changes.
+
+Who he is: Varro, a bandit leader in his thirties with a dark beard and a bruise on one cheek. Blustering and in over his head: his bravado keeps cracking. (In the game a bowler hat and a bandana cover his hair and lower face; paint the whole face anyway, the mouth shows when the bandana is knocked off.)
+
+Panel 1 (left), CALM: leave it exactly as it is.
+Panel 2 (middle), HURT: he has just been struck and it shows. Eyes squeezed tight, brows pulled up and together in the middle (more shocked than tough), mouth open in a gasp or a wince with teeth showing inside the beard. No blood, no red marks, no tears.
+Panel 3 (right), THREAT: false bravado. Brows down hard, eyes narrowed in a glare that is trying too hard, a sneer lifting one side of the mouth inside the beard.
+
+=== RULES (paste under each prompt) ===
+
+Strict rules:
+- Keep the exact canvas size, the three panel positions and the magenta (#FF00FF) background. Do not move, resize, crop, stretch or rotate anything.
+- Change only the pixels inside the face: eyes, eyelids, brows, forehead and nose creases, mouth, teeth, cheeks. The head outline, ears, hair, beard outline, neck, collar and shoulders stay pixel-for-pixel identical to the reference.
+- The face stays the same size and in the same place in all three panels; only the expression changes.
+- Pixel art at the same chunky pixel size as the reference (each art pixel is an 8x8 block). Hard edges: no anti-aliasing, no blur, no gradients, no glow, no new colours. Reuse the colours already in the reference (keep his skin tone exactly).
+- No blood, no red speckles on the skin, no tears.
+- Don't let magenta bleed into the edges.
