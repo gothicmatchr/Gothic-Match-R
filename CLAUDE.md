@@ -72,6 +72,8 @@ store assets, privacy policy, closed test).
 - **Sim probe:** diamond/moves probe lived in the scratchpad (wraps __botAct; counts diamonds, legal 'p' slides, 4+ options);
   rebuild if needed. The player can't match Diamonds (matchesIn 'p'); they leave by cascades, foe moves, powers, fives.
 - **Waiting on Jamil:** phone check of the five-shatter animation; whether shattered Diamonds should burn.
+- **Subtle difficulty (Jamil 1 Dec, late):** DIAMOND_CAPS per foe (7 Jack/Harrow up to 12 Aisling/August3/Zabulon); a perfect
+  cleave cuts Diamonds without a burn. Grow refund for converted Diamonds offered and declined. Sound-win audit in RESEARCH_FINDINGS.
 - **Next (Jamil's list):** score-mode design; earlier open items below still stand.
 
 ## Session handoff (1 Dec 2026, evening)
