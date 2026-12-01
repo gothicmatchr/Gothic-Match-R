@@ -1626,7 +1626,7 @@ function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)
   for(const t of mv.kinds)if(t!==RED&&!kindRow.k.includes(t)&&kindRow.k.length<4){kindRow.k.push(t);kindRow.at.push(performance.now())}}
 // the board's top rail is the counter (Jamil): 4 segments split by gold lozenge studs; a segment warms for each kind matched,
 // filling left to right, then breathes very slowly; on the extra strikes the lit ones brighten. Drawn 1 art px per CSS px.
-let railC=null;const RAIL_SPILL=5;
+let railC=null;const RAIL_SPILL=7;
 function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
   const W=box.clientWidth+8,H=9+RAIL_SPILL;if(railC.width!==W){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC._k=''}
@@ -1636,11 +1636,11 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
   x.clearRect(0,0,W,H);const p=(X,Y,c,a)=>{x.globalAlpha=a;x.fillStyle=c;x.fillRect(X,Y,1,1)};
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.28),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.7?1-fired/.7:0,
-      br=al*(Math.min(1,age/.12)*.55+.1*Math.sin(now/1000*2.6+i*1.3)+.35*boost+(age<.4?.25*(1-age/.4):0));
+      br=Math.min(1,al*(Math.min(1,age/.12)*.88+.07*Math.sin(now/1000*2.6+i*1.3)+.3*boost+(age<.4?.3*(1-age/.4):0)));
     const xe=x0+(x1-x0)*fill;
-    for(let X=x0;X<xe;X++){const u=(X-x0)/(x1-x0),pr=Math.sin(u*Math.PI)**.6,a=Math.max(0,br*(.45+.55*pr));
-      p(X,3,G[5],a*.8);p(X,4,boost>.3?'#ffffff':G[6],a);p(X,5,G[5],a*.8);
-      for(let k=0;k<RAIL_SPILL;k++){if((X+k)%2&&k>1)continue;p(X,9+k,G[5],a*.22*(1-k/RAIL_SPILL))}}}
+    for(let X=x0;X<xe;X++){const u=(X-x0)/(x1-x0),pr=Math.sin(u*Math.PI)**.35,a=Math.max(0,br*(.6+.4*pr)),hot=boost>.3||pr>.75;
+      p(X,1,G[6],a*.9);p(X,2,G[4],a);p(X,3,G[6],a);p(X,4,hot?'#ffffff':'#fff6e0',a);p(X,5,G[6],a);p(X,6,G[4],a);p(X,7,G[5],a*.7);
+      for(let k=0;k<RAIL_SPILL;k++){if((X+k)%2&&k>2)continue;p(X,9+k,G[5],a*.55*(1-k/RAIL_SPILL))}}}
   // studs between the segments, with a hairline cut either side
   for(let i=1;i<4;i++){const X=Math.round(L+i*seg),on=i<=lit&&lit>0,A=1;
     for(const d of[-3,3])for(let Y=3;Y<=5;Y++)p(X+d,Y,G[1],A);
