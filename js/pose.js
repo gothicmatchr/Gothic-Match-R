@@ -44,7 +44,7 @@ const Pose=(()=>{
       K(.29,'lin',{rU:20,rF:-250,lU:68,lF:80,ty:2,sc:1.06}),                       // over the top, the elbow coming up and in
       K(.36,'in',{rU:64,rF:-350,lU:70,lF:40,lean:4,ty:9,sc:1.12},1),               // the cut, down across the body at the player
       K(.52,'out',{rU:70,rF:-348,lU:74,lF:36,lean:5,ty:11,sc:1.13})]},
-    slash:{k:[K(.22,'out',{rU:190,rF:40,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),      // arm raised high overhead, the blade cocked back past the stage edge
+    slash:{k:[K(.22,'out',{rU:190,rF:0,lU:50,lF:90,lean:-6,ty:-2,sc:1.02}),      // arm raised straight overhead, the blade cocked back (Jamil 1 Dec: any elbow bend up here pops the elbow out)
       K(.36,'in',{rU:62,rF:12,lean:8,ty:8,sc:1.1},1),K(.50,'out',{rU:70,rF:16,lean:9,ty:9,sc:1.1})]},   // brought over and down across the body at the board, the whole arm (Jamil 1 Dec: the smear crosses the body)
     thrust:{k:[K(.22,'out',{rU:-30,rF:-190,lU:40,lF:60,lean:-5,ty:-4,sc:.98}),    // drawn up and back by the shoulder
       K(.32,'in',{rU:5,rF:-345,lU:30,lF:50,lean:8,ty:12,sc:1.2},1),K(.46,'out',{rU:6,rF:-344,lU:30,lF:50,lean:8,ty:12,sc:1.2})]},
