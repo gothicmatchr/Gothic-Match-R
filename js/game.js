@@ -168,7 +168,7 @@ function pop(html,side){side=side||'me';logIt(side,html.replace(/<small>/,' — 
 const STRIP_QUIET=/(strikes!|broken\.?|cracks?|^Five\.|^Free\.|^Good\.)$/,STRIP_REPEAT=2;let stripSeen={k:'',n:{}};
 function stripOk(t){const k=foe?foe.key+'|'+fi:'';if(stripSeen.k!==k)stripSeen={k,n:{}};if(STRIP_QUIET.test(t))return false;
   const n=stripSeen.n[t]=(stripSeen.n[t]||0)+1;return n<=STRIP_REPEAT}
-const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Twice\.|Thrice\.|Four times\.|Brutal blow|Chain x\d)/,
+const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Once\.|Twice\.|Thrice\.|Four times\.|Brutal blow|Chain x\d)/,
   NUM_RX=/(?<![x\d])[+-]?\d+%?(?:\s*(?:gold|HP|armour))?(?!.*\d)/;
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
@@ -338,6 +338,7 @@ function afterTurn(){rageHeal=false;
   if(lackeyQ){lackeyQ=false;return runLackey()}
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
+    if(r.n===2){strikeBanner(ORD_HIT[1],1.4,true,mine&&kindRow?1.1:undefined);r.onceAt=performance.now()}  // a multi-strike counts from "Once." (Jamil 1 Dec): shown while the first blows land, so it costs no time
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
       Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
@@ -347,7 +348,7 @@ function afterTurn(){rageHeal=false;
       if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)};
-    const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,mine?300:900)};wait();return}  // the last strike's blows land before the next banner
+    const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,Math.max(mine?300:900,r.onceAt?600-(performance.now()-r.onceAt):0))};wait();return}  // the last strike's blows land before the next banner
   if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.tideEvery&&!tideDone){tideDone=true;if(++zabN%foe.tideEvery===0&&!tide)return runUndertow()}  // Zabulon (Jamil): every few of his turns the sea pulls sideways
@@ -1138,7 +1139,7 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
 // the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
-const ORD_HIT=['','','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
+const ORD_HIT=['','Once.','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
 function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.58:.36})}
 function showMult(n,foeSide){Stat.chain(n);multN=n;multFoe=foeSide;plate(true)}
 function hideMult(){multN=0;plate()}

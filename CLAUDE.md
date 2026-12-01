@@ -126,6 +126,7 @@ store assets, privacy policy, closed test).
 - Multi-strike counter = the board's top rail (Jamil): #rail canvas over the frame (drawKindRow, called every frame), 4 segments
   split by gold lozenge studs; each kind matched in a move warms a segment (gold only, subtle, slow breath); "Twice." shows
   under the rail, lit segments brighten, the extra strike's sparks rise from the rail (strikeFromRow, KROW_Y).
+  A multi-strike counts from "Once." (Jamil 1 Dec): shown as the replay starts, while the first blows land; "Twice." waits until it has had 0.6 s.
 - Message strip (toast on the board's top edge) = only what words alone can say: pop() lines matching STRIP_QUIET (strikes!, broken,
   cracks, Five., Free., Good.) skip it (still logged, numbers still in feeds); any line max STRIP_REPEAT (2) a fight (stripOk);
   thoughts and lessons go through the queue so nothing overwrites a line mid-read; "Five." is a board title now.
