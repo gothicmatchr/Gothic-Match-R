@@ -26,9 +26,10 @@ def weapon(grip_len=11, grip_w=2.2, grip_ramp='leather', pommel='gold', guard='g
     def f(u, v):
         if sickle:                     # Zabulon: a long haft and a crescent blade hooking back
             hl, rad, th = sickle
-            if -grip_len <= u <= hl and abs(v) <= grip_w: return sh(G, .25 + (v + grip_w) / (2 * grip_w + 1.5))
-            if hl - 2 <= u <= hl + 1 and abs(v) <= grip_w + 1: return sh(GU, .3 + (v + 3) / 8)
             cu, cv = hl - rad * .3, -rad * .2
+            he = cu + np.sqrt(rad * rad - cv * cv) - th * .5   # the haft runs on into the blade's back (a big crescent left it floating, Jamil 1 Dec)
+            if -grip_len <= u <= he and abs(v) <= grip_w: return sh(G, .25 + (v + grip_w) / (2 * grip_w + 1.5))
+            if he - 3 <= u <= he and abs(v) <= grip_w + 1: return sh(GU, .3 + (v + 3) / 8)   # gold collar where haft meets blade
             d1 = np.hypot(u - cu, v - cv); d2 = np.hypot(u - (cu - th * .9), v - (cv - th * .7))
             if d1 <= rad and d2 > rad - th * .2 and u > hl - 1 and v < 2:
                 return BL[-1] if d1 > rad - 1.2 else BL[1] if d2 < rad - th * .2 + 1.2 else BL[3]

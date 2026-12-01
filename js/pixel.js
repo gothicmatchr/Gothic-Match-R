@@ -607,7 +607,10 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
   if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}
 // hooks: capture the enemy's joints, attach the compositor after the enemy is built, redraw after every pose tick
-{const pb=Pose.build;Pose.build=(fig,L)=>{Comp.J=L.rig.J||J0;return pb(fig,L)};
+// per-figure weapon-shoulder nudge (rig units): a painted body narrower than the rig left a gap at the shoulder (Jamil 1 Dec: Dask)
+const SHOULDER={Dask:[-7,0]};
+{const pb=Pose.build;Pose.build=(fig,L)=>{const J=L.rig.J||J0,o=typeof foe!=='undefined'&&foe&&SHOULDER[foe.key];
+  Comp.J=o?{...J,rS:[J.rS[0]+o[0],J.rS[1]+o[1]],rE:[J.rE[0]+o[0],J.rE[1]+o[1]]}:J;return pb(fig,L)};
  const pt=Pose.tick;Pose.tick=(dt,th)=>{pt(dt,th);Comp.tick(dt)};
  const sa=Scars.attach;Scars.attach=(b,a,rig)=>{sa(b,a,rig);Comp.attach(b,a,rig)};
  const sk=Scars.skin,sr=Scars.armour;Scars.skin=n=>{sk(n);scarVer++;Comp.sig=''};Scars.armour=(p,h)=>{sr(p,h);Comp.sig='';Comp.outl={}}}  // armour dents never touch the arms: keep their rotation cache
