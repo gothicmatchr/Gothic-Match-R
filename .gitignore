@@ -12,3 +12,4 @@ www/
 dist/
 build/
 *.map
+ramps.json
