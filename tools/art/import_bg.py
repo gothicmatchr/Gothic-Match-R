@@ -34,4 +34,33 @@ if '--calm' in sys.argv:
     pos = {(k, i): n for n, (k, i, _) in enumerate(cols)}
     down = np.array([n if k == 'gold' else pos[(k, max(0, i - 1))] for n, (k, i, _) in enumerate(cols)])
     idx = down[idx]
-Image.fromarray(P[idx].astype(np.uint8)).save(f'img/bg/{name}.png'); print(name, '256 300')
+out = P[idx].astype(np.uint8)
+# The moon waxes along the journey (Jamil 1 Dec): thin crescent on 1 August, full on the 12th, lit on the RIGHT (waxing).
+# name: (cx, cy, r, lit fraction, redraw). The dark side takes the sky colour around the moon on its row. redraw=1: the
+# painted moon (a crescent lit on the wrong side) is cleared and redrawn from the moon ramp; 0: GPT's painted disc keeps
+# its texture on the lit side.
+MOONS = {'jack_alley_simple': (141, 11, 6, .17, 1), 'varro_road': (44, 21.5, 7, .25, 1),   # 1st, 4th
+         'august_cliff': (223.5, 64.5, 11.5, .3, 0),                                     # 5th
+         'morwen_chapel': (234, 101, 7, .4, 0), 'oren_cove': (74.5, 13, 9, .4, 0)}       # 6th
+if name in MOONS and '--nomoon' not in sys.argv:
+    from collections import Counter as _C
+    cx, cy, r, f, redraw = MOONS[name]
+    pad = 3 if redraw else 0
+    x0, x1, y0, y1 = max(0, int(cx - r - 3 - pad)), min(256, int(cx + r + 2 + pad)), max(0, int(cy - r - 3 - pad)), int(cy + r + 3 + pad)
+    def sky_at(y):  # most common colour on this row in a ring just outside the moon (both sides)
+        row = [tuple(out[yy, x]) for yy in range(max(0, y - 3), min(out.shape[0], y + 4)) for x in list(range(max(0, x0 - 6), x0)) + list(range(x1, min(256, x1 + 6)))]  # 7 rows: a star or dither speck can't win
+        return np.array(_C(row).most_common(1)[0][0])
+    M = [np.array([int(c[j:j + 2], 16) for j in (1, 3, 5)]) for c in ramps['moon']]
+    for y in range(y0, y1):
+        sk = sky_at(y)
+        for x in range(x0, x1):
+            dx, dy = x + .5 - cx, y + .5 - cy; d2 = dx * dx + dy * dy
+            if redraw and d2 > r * r: out[y, x] = sk; continue
+            if d2 > r * r:
+                if dx < 0 and d2 <= (r + 2) ** 2: out[y, x] = sk  # GPT's rim/halo on the dark side goes too
+                continue
+            w = (r * r - dy * dy) ** .5; t = w * (1 - 2 * f)
+            if dx <= t: out[y, x] = sk; continue
+            if redraw:  # rim brightest, terminator dimmer
+                out[y, x] = M[3] if d2 > (r - 1.2) ** 2 else (M[1] if dx - t < 1.2 else M[2])
+Image.fromarray(out).save(f'img/bg/{name}.png' if name != 'jack_alley_simple' else 'img/bg/jack_alley.png')  # Jamil chose the simple repaint for Jack; print(name, '256 300')
