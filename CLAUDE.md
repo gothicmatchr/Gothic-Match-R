@@ -119,7 +119,11 @@ store assets, privacy policy, closed test).
 - Summons Jack + Andressa: one fixed portrait frame (#lackey.cameo, cameoArt in art.js) hanging under the summon bar, 23.89% of
   stage width, never over the foe's head; 86x67 portrait at half the foes' pixel size; Andressa shoots no arrow (gem takes a strike).
   Cameo (game.js) is THE summon frame, locked size/place; every summon but Vesper will move into it (Jamil), portraits face
-  right, spells start in it and leave its right edge (Cameo.origin). GPT portraits: tools/art/summons_gpt_prompt.txt (waiting).
+  right, spells start in it and leave its right edge (Cameo.origin). GPT portraits imported: img/summons.png
+  (tools/art/import_summons.py; 5 frames each: idle, breath, wind-up, strike, follow; Cameo.act(i), Cameo.jolt()). In the frame now:
+  Mutt, the Grey Men's hounds, Dask's archers, Aisling's + Zabulon's portals (knives/stones fly from the frame to my HP bar on the
+  fx canvas), Miguel's soldiers, Andressa, Jack (old Lorcan crop until a GPT redraw matching his model). Not in the frame: Vesper,
+  Oren's wind (blows across the board), Harrow's wrist knife (GPT can't do the hand).
   Summon bar (Jamil): fills only from damage dealt to the foe (SUMMON_FILL .33 of HP+armour pool per bar, so 2-3 summons a fight),
   right to left toward the frame; foe matches, my Diamonds and cascades no longer touch it (only the Chapel Candle and the Pedlar's ware still do).
   HUD: Undying icon gone, ward = HP bar frame; keepsakes/tags stay stage bottom-left, gold+pouch bottom-right (Jamil: no extra row).

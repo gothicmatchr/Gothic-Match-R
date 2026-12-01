@@ -480,26 +480,30 @@ function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.leng
    (#lackey.cameo in game.css: left 12px, top 66px under the summon bar, 23.89% of the stage width, an 86x67 portrait window at
    half the foes' pixel size; never over a foe's head). Portraits face right; spells start inside it and fly out of its right
    edge to the board (Cameo.origin). show(canvas,who) swaps the portrait and fades the frame in; hide() fades it out. */
-const Cameo={show(c,who){const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!==who||!L.firstChild){L.innerHTML='';L.appendChild(c);L.dataset.who=who}
-    L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');return L.firstChild},
-  hide(){$('lackey').classList.remove('on','pounce','shoot')},
+const Cameo={idleT:null,
+  show(c,who){const L=$('lackey');L.classList.add('cameo');if(L.dataset.who!==who||!L.firstChild){L.innerHTML='';L.appendChild(c);L.dataset.who=who}
+    L.classList.remove('on','pounce','shoot');void L.offsetWidth;L.classList.add('on');const C=L.firstChild;clearInterval(this.idleT);
+    if(C&&C.frame){let n=0;C.frame(0);this.idleT=setInterval(()=>{if(L.classList.contains('on'))C.frame((++n)%2)},650)}return C},  // idle and breath, while it waits
+  act(i){clearInterval(this.idleT);const C=$('lackey').firstChild;if(C&&C.frame)C.frame(i)},  // 2 wind-up, 3 strike, 4 follow-through
+  jolt(){const L=$('lackey');L.classList.remove('pounce');void L.offsetWidth;L.classList.add('pounce')},
+  hide(){clearInterval(this.idleT);$('lackey').classList.remove('on','pounce','shoot')},
   origin(){const r=$('lackey').getBoundingClientRect();return{x:r.right-9,y:r.top+r.height/2,rect:r}}};  // where a spell leaves the frame
 function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave shot)':''));const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
   state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');
-  const AC=Cameo.show(cameoArt('archer'),'archer');if(AC&&AC.frame){AC.frame(0);setTimeout(()=>{if(state==='lackey')AC.frame(1)},1300)}  // she nocks, draws (1.3 s), and looses with the shot
+  Cameo.show(cameoArt('archer'),'archer');setTimeout(()=>{if(state==='lackey')Cameo.act(2)},1300);  // she waits (idle), draws (1.3 s), and looses with the shot
   pop('<span style="color:#c8a070">'+(forced?'Varro panics: '+LACKEY.name+'.</span><small>Four cleave gems. He fears what comes':cult?foe.name+' calls '+LACKEY.name+'.</span><small>Varro\'s archer, shooting for his life':'Varro calls '+LACKEY.name+'.</span><small>His archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
   let tgt=forced;
   if(tgt){}else if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}
   else{const row=[];for(let c=0;c<N;c++){const t=grid[N-1][c].t;if(t<SP)row.push(c)}tgt={r:N-1,c:row.length?row[Math.floor(Math.random()*row.length)]:0,special:false}}
   setTimeout(()=>{if(state!=='lackey')return;const Q=tgt.cleaveShot?LACKEY.aim:tgt.special?LL.special:LL.none;sayL(Q[Math.floor(Math.random()*Q.length)])},900);
-  setTimeout(()=>{if(state!=='lackey')return;L.classList.add('shoot');if(AC&&AC.frame)AC.frame(2);Sfx.snap();  // she looses: no arrow flies (Jamil), the gem just takes the strike
+  setTimeout(()=>{if(state!=='lackey')return;Cameo.act(3);Sfx.snap();  // she looses: no arrow flies (Jamil), the gem just takes the strike
     const br=cv.getBoundingClientRect(),tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
     setTimeout(()=>{if(state==='lackey')archerHit({tx,ty,tgt})},160)},1900);
 }
 let arrow=null;
 function archerHit(A){fxAnim('strike',A.tx,A.ty);Sfx.hit(false);
-  setTimeout(()=>$('lackey').classList.remove('on','shoot'),450);const T=A.tgt,cells=[[T.r,T.c]];  // she fades out once the gem breaks
+  setTimeout(()=>Cameo.act(4),250);setTimeout(()=>Cameo.hide(),700);const T=A.tgt,cells=[[T.r,T.c]];  // follow-through, then she fades out
   if(T.cleaveShot){const g=grid[T.r][T.c];rings.push({x:A.tx,y:A.ty,t:0});shake('board');buzz([40,30,100]);
     if(!T.miss&&g.t===SP){vanishCleave(g,true);burstFx(A.tx,A.ty,['#ffffff','#eceef2','#c9a24a','#7a5a3a'],40,cell*7);Sfx.clunk(true);
       pop('<span style="color:#c8a070">'+LACKEY.name+' shatters a cleave gem.</span>','foe');setTimeout(()=>say('relief',true),500)}
@@ -529,13 +533,14 @@ function runVolley(){Stat.act('foe','summon: arrow barrage');state='lackey';say(
   const first=savedCleaves().slice(0,2).map(g=>g.y*N+g.x);  // the first arrows find saved cleave gems
   const ks=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t<TYPES&&!first.includes(r*N+c))ks.push(r*N+c);
   for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.unshift(...first);
-  volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-READ-i*.09,hit:false}))}}
+  volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-READ-i*.09,hit:false}))};
+  Cameo.show(cameoArt('archers'),'archers');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley)Cameo.act(3)},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
 function volleyTick(dt){const V=volley;V.t+=dt;let one=0;
   for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();if(g.t===SP)vanishCleave(g,true);else{g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true)}
     burstFx(br.left+(a.c+.5)*cell,br.top+(a.r+.5)*cell,['#ffffff','#c8a070','#7a5a3a'],8,cell*3);bump(a.c+.5,a.r+.5,1.2,1.8);if(!one++)Sfx.hit(false);buzz(10)}}
   if(!V.hurt&&V.a.every(a=>a.hit)){V.hurt=true;hurtMe(foe.volleyDmg||20,'Arrow barrage');flash($('vbMe'),'hurt');shake();
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#ffffff','#c8a070'],14,r.width*.04)}
-  if(V.hurt&&V.t>V.a.length*.09+VOLLEY_FALL+.6){volley=null;popExtra=0;state='popping';popT=0}}
+  if(V.hurt&&V.t>V.a.length*.09+VOLLEY_FALL+.6){volley=null;Cameo.hide();popExtra=0;state='popping';popT=0}}
 function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=a.t/VOLLEY_FALL,u=Math.max(2,Math.round(cell/20)),x=Math.round((a.c+.5)*cell+(1-k)*cell*.8),y=Math.round((a.r+.5)*cell-(1-k)*cell*4),L=Math.round(cell*.9);
     if(spOk()){spr(ctx,13,Math.floor(a.t*12)%4,x,y-L/2);continue}
     ctx.fillStyle='#0a080c';ctx.fillRect(x-u*2,y-L-u,u*4,L+u*4);                                     // dark outline so it reads over any gem
@@ -557,20 +562,18 @@ function runJack(){Stat.act('foe','summon: Jack');state='lackey';say('lackey',tr
 let knives=null;
 function runPortal(){Stat.act('foe','summon: eldritch knives');state='lackey';say('lackey',true);Sfx.fx('portal');buzz(40);
   pop(foe.stones?'<span style="color:#e8a04a">A door to Hell opens</span><small>flaming stones</small>':'<span style="color:#c89aff">'+foe.key+' opens a door to somewhere worse</span>','foe');
-  knives={t:0,stone:!!foe.stones,a:Array.from({length:foe.stones?STONES:KNIVES},(_,i)=>({t:-READ-i*.16,hit:false,dx:(Math.random()-.5)*1.6}))}}
+  knives={t:0,stone:!!foe.stones,a:Array.from({length:foe.stones?STONES:KNIVES},(_,i)=>({t:-READ-i*.16,hit:false,dx:(Math.random()-.5)*1.6}))};
+  Cameo.show(cameoArt(foe.stones?'hell':'portal'),'portal');Cameo.act(0);setTimeout(()=>{if(knives)Cameo.act(1)},READ*400);setTimeout(()=>{if(knives)Cameo.act(2)},READ*750);setTimeout(()=>{if(knives)Cameo.act(3)},READ*1000)}  // the door opens in the frame; what comes through flies out of its edge
 function knivesTick(dt){const K=knives;K.t+=dt;let one=0;
   for(const a of K.a){a.t+=dt;if(!a.hit&&a.t>=.42){a.hit=true;hurtMe(K.stone?STONE_DMG:KNIFE_DMG,K.stone?'Flaming stone':'Eldritch knife');if(!one++)Sfx.hit(false);buzz(20);
     const r=$('vbMe').getBoundingClientRect();if(one===1)spellAnim(K.stone?12:1,r.left+r.width/2,r.top+r.height/2);burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),K.stone?['#e8d08a','#e07a60','#3d3445']:['#cdb4ec','#9a72c4','#ffffff'],8,r.width*.04)}}
+  if(K.a.every(a=>a.hit)&&K.t>K.a.length*.16+.4&&!K.closing){K.closing=1;Cameo.act(4);setTimeout(()=>Cameo.hide(),500)}
   if(K.a.every(a=>a.hit)&&K.t>K.a.length*.16+1.3){knives=null;state='idle';afterTurn()}}
-function drawKnives(){const K=knives,px=N/2*cell,py=cell*2.3,u=Math.max(2,Math.round(cell/20)),open=Math.min(1,K.t/.5)*(K.a.every(a=>a.hit)?Math.max(0,1-(K.t-K.a.length*.16-.9)/.4):1);
-  if(spOk()){if(open>0)spr(ctx,K.stone?(open<1?5:6):(open<1?3:4),open<1?Math.min(5,Math.floor(open*6)):Math.floor(K.t*8)%6,px,py);  // GPT's portal opens, swirls, and closes by playing its opening backwards
-    for(const a of K.a){if(a.hit||a.t<0)continue;const k=a.t/.42;spr(ctx,K.stone?11:10,Math.floor(a.t*16)%6,px+(a.dx*cell)*(1-k)+(-cell*1.2-px)*k*k,py+(N*cell*.55-py)*k)}return}
-  if(open>0){const R=cell*1.7*open;for(let k=3;k>=0;k--){ctx.fillStyle=(K.stone?['#1e060a','#6e1a22','#e07a60','#fff2c4']:['#1e060a','#4a1018','#5e3a8a','#cdb4ec'])[k];const rr=R*(1-k*.2);  // the portal: rings of oxblood and violet, a pale core
-      for(let i=0;i<40;i++){const an=i/40*Math.PI*2+K.t*(k%2?2:-2);ctx.fillRect(Math.round(px+Math.cos(an)*rr-u),Math.round(py+Math.sin(an)*rr*.45-u),u*2,u*2)}}}
-  for(const a of K.a){if(a.hit||a.t<0)continue;const k=a.t/.42,x=px+(a.dx*cell)*(1-k)+(-cell*1.2-px)*k*k,y=py+(N*cell*.55-py)*k;  // curving off the board's left edge, to your HP bar
-    if(K.stone){ctx.fillStyle='#e07a60';ctx.fillRect(Math.round(x-u),Math.round(y-u*6),u*4,u*3);ctx.fillStyle='#e8d08a';ctx.fillRect(Math.round(x),Math.round(y-u*4),u*2,u*2);  // a flame trail above
-      ctx.fillStyle='#1f1a24';ctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*5);ctx.fillStyle='#544a5c';ctx.fillRect(Math.round(x-u),Math.round(y-u),u*3,u*2);ctx.fillStyle='#c9a24a';ctx.fillRect(Math.round(x+u*2),Math.round(y+u),u*2,u*2);continue}
-    ctx.fillStyle='#0a080c';ctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*4);ctx.fillStyle='#cdb4ec';ctx.fillRect(Math.round(x-u),Math.round(y-u),u*4,u*2);ctx.fillStyle='#5e3a8a';ctx.fillRect(Math.round(x+u*3),Math.round(y-u),u*2,u*2)}}
+// knives / flaming stones fly from the summon frame's edge (the portal is in the frame) to my HP bar, on the fx canvas
+function drawKnives(){const K=knives,o=Cameo.origin(),v=$('vbMe').getBoundingClientRect(),tx=v.left+v.width/2,ty=v.top+v.height*.4,u=Math.max(2,Math.round(cell/20));
+  for(const a of K.a){if(a.hit||a.t<0)continue;const k=a.t/.42,x=o.x+(tx-o.x)*k+a.dx*cell*.4*Math.sin(k*Math.PI),y=o.y+(ty-o.y)*k-Math.sin(k*Math.PI)*cell*.5;
+    if(spOk()){spr(fctx,K.stone?11:10,Math.floor(a.t*16)%6,x,y);continue}
+    fctx.fillStyle=K.stone?'#1f1a24':'#0a080c';fctx.fillRect(Math.round(x-u*2),Math.round(y-u*2),u*6,u*4);fctx.fillStyle=K.stone?'#e07a60':'#cdb4ec';fctx.fillRect(Math.round(x-u),Math.round(y-u),u*4,u*2)}}
 // Aisling's eldritch freeze: "Be still." One gem kind (never diamonds) can't be picked up this turn; frosted violet on the board.
 let frozen=-1,frozenAt=0;
 function eldritchFreeze(){const kinds=[1,2,3,4,5].filter(t=>grid.some(row=>row.some(g=>g&&g.t===t))&&hasMove(t));if(!kinds.length)return;frozen=kinds[Math.floor(Math.random()*kinds.length)];frozenAt=performance.now();  // never a kind that would leave you no move
@@ -689,7 +692,7 @@ function drawBomb(){const B=bomb;if(B.boom)return;const u=Math.max(2,Math.round(
 // Oren's summon, the cold wind off the sea (Jamil): WIND_N random gems are blown off the board sideways, and it hurts you
 let wind=null;
 // Miguel's henchmen (Jamil): a few cultists run in and bind his wounds, a modest heal
-function runHenchmen(){Stat.act('foe','summon: henchmen');state='lackey';say('lackey',true);buzz([30,40,30]);
+function runHenchmen(){Stat.act('foe','summon: henchmen');state='lackey';say('lackey',true);buzz([30,40,30]);Cameo.show(cameoArt('soldiers'),'soldiers');setTimeout(()=>Cameo.hide(),READ*1000+400);
   const h=Math.min(HENCH_HEAL,foe.hp-foeHp);pop('<span style="color:#5fdc7a">His men bind his wounds +'+h+'</span><small>Cultists from the fort</small>','foe');
   setTimeout(()=>{if(state!=='lackey')return;foeHp+=h;pendHeal.foe+=h;renderFoe();Sfx.bucket();const f=$('foe');flash(f,'heal');state='idle';afterTurn()},READ*1000)}
 // Miguel's riposte: each chalice you fire, his rapier answers (Jamil)
@@ -721,8 +724,10 @@ function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',tr
       const d=Math.max(0,Math.min(storyD(foe.bite||16),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
       if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">'+(foe.dogs?'The dogs bite -':'Mutt bites -')+d+'</span>','foe')}};
   // the grey men's dogs (Jamil): a pack that bites three times
-  setTimeout(()=>Mutt.run(()=>{bite();if(foe.dogs){setTimeout(bite,320);setTimeout(bite,640)}},
-    ()=>{setTimeout(()=>{if(state!=='lackey')return;state='idle';afterTurn()},foe.dogs?700:0)}),READ*1000)}
+  Cameo.show(cameoArt(foe.dogs?'hounds':'mutt'),foe.dogs?'hounds':'mutt');  // in the summon frame now (Jamil), lunging at my HP bar
+  const n=foe.dogs?3:1;setTimeout(()=>{if(state!=='lackey')return;Cameo.act(2);
+    for(let i=0;i<n;i++)setTimeout(()=>{if(state!=='lackey')return;Cameo.act(3);Cameo.jolt();bite()},300+i*320);
+    setTimeout(()=>{Cameo.act(4);setTimeout(()=>Cameo.hide(),450);setTimeout(()=>{if(state!=='lackey')return;state='idle';afterTurn()},700)},300+n*320+200)},READ*1000-300)}
 function throwVial(){Stat.act('foe','vial (poison)');state='spell';const L=foe.lines.vial;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#9ab060">'+foe.key+' throws a vial.</span>','foe');
   const f=$('foe').getBoundingClientRect(),hb=$('vbMe').getBoundingClientRect();
   setTimeout(()=>Vial.toss([f.left+f.width*.3,f.top+f.height*.55],[hb.left+hb.width/2,hb.top+hb.height*.3],()=>{if(state!=='spell')return;
@@ -1470,7 +1475,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#5e3a8a':'#1e1030',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=ko||xslash||talFly||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
+  const any=ko||xslash||talFly||knives||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -1496,6 +1501,7 @@ function drawFx(){
   for(const s of strikes)drawStrike(s);
   if(debris.length)drawDebris();
   if(aim)drawAim();
+  if(knives)drawKnives();
   if(talFly){const f=talFly,k=f.t/TAL_FLY,e=k*k*(3-2*k),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*16;  // the tally flies to the foe
     fctx.font='400 '+Math.round(22+8*k)+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';fctx.strokeText(f.v,x,y);fctx.fillStyle='#e8d08a';fctx.fillText(f.v,x,y)}
   for(const d of dmgNums){const k=d.t/1.3,pop=d.t<.12?1+(1-d.t/.12)*.5:1,z=Math.round((d.big?34:26)*pop);fctx.globalAlpha=Math.min(1,(1-k)*3);
@@ -1779,7 +1785,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
-  if(volley)drawVolley();if(knives)drawKnives();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();if(grav)drawTide();if(wash)drawWash();
+  if(volley)drawVolley();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();if(grav)drawTide();if(wash)drawWash();
   for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';

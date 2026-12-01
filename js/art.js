@@ -579,7 +579,13 @@ function archerArt(){
 // the foes' pixel size (2:1), cropped from each summon's art over a dark panel. Jack uses img/jack_portrait.png, his Lorcan figure
 // at 5/8 (re-snapped to his own colours) so he matches Andressa's figure size. frame(i) redraws it (Andressa: ready, draw, loose).
 const CAM_W=86,CAM_H=67,JACK_P=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/jack_portrait.png?v=dev'});
-function cameoArt(kind){const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+// GPT summon portraits (img/summons.png, tools/art/import_summons.py): one row per summon, 5 frames of 86x67 (idle, breath,
+// wind-up, strike, follow-through). Jack keeps the Lorcan crop until his GPT portrait is redrawn to match his model.
+const SUMMON_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/summons.png?v=dev'}),
+  SUMMON_ROW={mutt:0,archer:2,archers:3,portal:4,hounds:5,soldiers:6,hell:7};
+function cameoArt(kind){if(SUMMON_IMG&&SUMMON_IMG.naturalWidth&&SUMMON_ROW[kind]!==undefined){const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';
+    const x=c.getContext('2d'),R=SUMMON_ROW[kind];c.frame=i=>{x.clearRect(0,0,CAM_W,CAM_H);x.drawImage(SUMMON_IMG,i*CAM_W,R*CAM_H,CAM_W,CAM_H,0,0,CAM_W,CAM_H)};c.frame(0);return c}
+const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';const x=c.getContext('2d');x.imageSmoothingEnabled=false;
   const bg=()=>{const g=x.createRadialGradient(CAM_W*.45,CAM_H*.4,4,CAM_W*.5,CAM_H*.5,CAM_W*.8);g.addColorStop(0,'#2c2533');g.addColorStop(1,'#0a080c');x.fillStyle=g;x.fillRect(0,0,CAM_W,CAM_H)};
   if(kind==='archer'&&ARCH_IMG&&ARCH_IMG.naturalWidth){const W=ARCH_IMG.naturalWidth/3;c.frame=i=>{bg();x.drawImage(ARCH_IMG,i*W+6,14,CAM_W,CAM_H,0,0,CAM_W,CAM_H)};c.frame(0);return c}
   if(kind==='jack'&&JACK_P&&JACK_P.naturalWidth){c.frame=()=>{bg();x.drawImage(JACK_P,0,0,CAM_W,CAM_H-3,0,3,CAM_W,CAM_H-3)};c.frame(0);return c}
