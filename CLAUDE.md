@@ -74,6 +74,8 @@ store assets, privacy policy, closed test).
 - Message strip (toast on the board's top edge) = only what words alone can say: pop() lines matching STRIP_QUIET (strikes!, broken,
   cracks, Five., Free., Good.) skip it (still logged, numbers still in feeds); any line max STRIP_REPEAT (2) a fight (stripOk);
   thoughts and lessons go through the queue so nothing overwrites a line mid-read; "Five." is a board title now.
+- Raphon's thoughts (think) no longer use the boxed strip: #thought, box-less italic, shown only in the quiet after the move
+  (thoughtTick: idle, blows landed, tally gone), dropped if a new move starts (moveN), fades on the next board touch.
 - Jamil: overlaps are fine where they build bombast; fix order and lead the eye, don't make it laborious.
 
 ## Session handoff (1 Dec 2026, afternoon)

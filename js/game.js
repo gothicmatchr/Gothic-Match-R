@@ -393,7 +393,16 @@ const THOUGHTS={five:['Five. I had missed this.','Five. Yes.','Five in a line. T
   four:['Good.','That felt right.','Yes. A cleave.','Better.'],
   LT:['Two lines meet. A stone for my sling.','A corner. I like that.','Crossed. Satisfying.'],LTbuff:['Another corner. A heavier stone.','The stone grows. Good.']};
 let thoughtAt=0;
-function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k],t=L[Math.floor(Math.random()*L.length)];if(stripOk(t))foeToast(t)}
+function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k],t=L[Math.floor(Math.random()*L.length)];if(stripOk(t))thoughtPend={t,mv:moveN}}
+// Raphon's thoughts (Jamil 1 Dec: the boxed strip pulled the eye off the board all the time): a thought waits for the quiet after
+// the move (board still, blows landed, tally gone) and shows as soft italic text with no box, fading out at the next touch;
+// if you start another move first it is dropped. The boxed strip keeps the foe's intent and lessons.
+let thoughtPend=null,moveN=0,thoughtT=0;
+function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thoughtPend=null;return}
+  if(state!=='idle'||phase!=='player'||locked||strikeQ.length||talFly||tal||replay)return;
+  thoughtPend=null;logIt('sys',P.t);const el=$('thought'),b=cv.parentNode.getBoundingClientRect();el.textContent=P.t;el.style.top=(b.top-THOUGHT_LIFT)+'px';
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(thoughtT);thoughtT=setTimeout(()=>el.classList.remove('on'),THOUGHT_LIFE*1000)}
+function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
 let fightFives=0;const GILD_BOARD=10;
 function fiveMoment(k){fightFives++;HD.five();Stat.note('five in a line');Prog.five();
   hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});setTimeout(()=>{thoughtAt=0;think('five')},1300);if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
@@ -1733,7 +1742,7 @@ function frame(now){
   shineTick(dt);
   const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
-  drawKindRow();drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
+  drawKindRow();thoughtTick();drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0||anims.length>0));requestAnimationFrame(frame);
 }
 /* slingshot "PULL" cue: a small tag on the gem's own top edge (sits in the gap between gems)
@@ -1893,7 +1902,7 @@ function draw(){
 
 /* ---------- input ---------- */
 function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener('pointerdown',e=>{
+cv.addEventListener('pointerdown',e=>{thoughtHide();
   if(state==='bind'){bindShake(.5);return}
   if(locked){Sfx.clunk(true);nudge(cv.parentNode);buzz(20);return}
   if(state==='select'){const[x,y]=pos(e),c=Math.floor(x/cell),r=Math.floor(y/cell);if(c<0||r<0||c>=N||r>=N)return;const g=grid[r][c];if(!g||g.t>=TYPES){if(g)g.wig=0;Sfx.clunk();buzz(15);return}if(selMode===4){if(g.t===RED){g.wig=0;Sfx.clunk();buzz(15);return}masonPick(r,c)}else starPick(g.t,r,c);return}  // Granite won't build a block of diamonds (they would burn you)
@@ -1920,7 +1929,7 @@ function release(e){
   if(!D.axis)return;const t=Math.max(0,Math.min(N-1,Math.round(D.o+D.d/cell)));if(t===D.o)return;
   if(D.special&&!D.crush&&D.axis==='h'&&state==='idle'){const T=grid[D.r][t];if(T.t===SP&&!T.x2&&!D.g.x2){crossMerge(D,T);return}}  // cleave onto cleave: a Cross cleave
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
-  if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling'}
+  if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling';moveN++}
   else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8);Sfx.clunk(true)}
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>{if(drag&&drag.sling&&e.pointerId===drag.id&&!slingOk(drag)){setTarget(false);slack(drag);drag=null;return}release(e)});cv.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)release(e)});
