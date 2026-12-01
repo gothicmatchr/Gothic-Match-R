@@ -78,13 +78,18 @@ const HD=(()=>{
   if(on){document.documentElement.classList.add('hd2d');requestAnimationFrame(tick)}
   // board: shadowed slab corners, pools of light under special gems, a sweep on fives
   const pools={};let sweep=0,corner=null;
-  function pool(t,cell){const k=t+'|'+cell;if(pools[k])return pools[k];const u=Math.max(1,Math.round(cell/30)),n=Math.ceil(cell*2/u),c=document.createElement('canvas');c.width=c.height=n;
-    const col=t===SP?RAMPS.sapphire[4]:t===CR?RAMPS.gold[4]:RAMPS.verdigris[4];paint(c.getContext('2d'),n,n,(X,Y)=>{const d=Math.hypot(X-n/2,Y-n/2)/(n/2);return d<1?[col,(1-d)*.7]:null});return pools[k]=c}
+  function pool(t,cell,rf){const k=t+'|'+cell+'|'+rf;if(pools[k])return pools[k];const u=Math.max(1,Math.round(cell/30)),n=Math.ceil(cell*2/u),c=document.createElement('canvas');c.width=c.height=n;
+    const col=t===SP?RAMPS.sapphire[4]:t===CR?RAMPS.gold[4]:RAMPS.verdigris[4];paint(c.getContext('2d'),n,n,(X,Y)=>{const d=Math.hypot(X-n/2,Y-n/2)/(n/2);const e=d/rf;return e<1?[col,(1-e)*.7]:null});return pools[k]=c}
+  // the pools breathe (Jamil): slow swell and fade, each special out of step with the others; crush slow and heavy, sling quicker.
+  // Size moves in 3 baked steps (keeps the pixel blocks whole); a ~2-3 s cycle, never a flash.
+  const BREATH={[SP]:2.4,[CR]:3.2,[SL]:1.8},RF=[.8,.9,1];
   function under(ctx,cell,size,grid){if(!on||!grid)return;
     if(!corner||corner.width!==Math.round(size/4)){const n=Math.round(size/4);corner=document.createElement('canvas');corner.width=corner.height=n;
       paint(corner.getContext('2d'),n,n,(X,Y)=>{const dx=Math.abs(X-n/2)/(n/2),dy=Math.abs(Y-n/2)/(n/2),v=Math.max(0,Math.max(dx,dy)-.72)*1.6+Math.max(0,Math.hypot(dx,dy)-.95)*.8;return v>0?[RAMPS.obsidian[0],v]:null})}
     ctx.imageSmoothingEnabled=false;ctx.drawImage(corner,0,0,size,size);
-    for(const row of grid)for(const g of row)if(g&&(g.t===SP||g.t===CR||g.t===SL)&&!g.pop){const p=pool(g.t,cell);ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}}
+    const now=performance.now()/1000;
+    for(const row of grid)for(const g of row)if(g&&(g.t===SP||g.t===CR||g.t===SL)&&!g.pop){const w=.5+.5*Math.sin((now/BREATH[g.t]+(g.x*.37+g.y*.61))*Math.PI*2);
+      const p=pool(g.t,cell,RF[Math.min(2,Math.floor(w*3))]);ctx.globalAlpha=.6+.4*w;ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}ctx.globalAlpha=1}
   function over(ctx,size,dt){if(!on||sweep<=0)return;sweep=Math.max(0,sweep-dt/0.7);const X=(1-sweep)*size*1.6-size*.3,w=size*.18;
     ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
   return{get on(){return on},moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
