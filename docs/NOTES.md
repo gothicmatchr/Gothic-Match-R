@@ -775,3 +775,8 @@ Off in the finale and with `?noassist` (balance/stress/perf pass it). Logged in 
   Twice./Thrice./Four times. +25/+60/+120. Never scored: raw damage, gold (both grow by dragging a fight out).
 - Local top 10 (score, furthest stop, date); best score on the title. Values are first guesses: tune after playtest
   (a strong pass ~25-35k).
+- Gallery (Jamil 1 Dec): opens on the title after the first Long Night clear. Each clear (first included) unlocks the next
+  card in story order; a card = the character's portrait over their backdrop (allies: the stage where they appear) plus a
+  backstory page (who they were before the story; Claude drafts per docs/VOICES.md, Jamil approves). Proposed order (18):
+  Vane, Jack, Vesper, Harrow, Varro, Andressa, Morwen, August (all three fights), Oren, Dask, Miguel, Isolde, Mutt,
+  the Grey Men, Lorcan, Aisling, Zabulon, Raphon last. Locked cards show a dark silhouette and "Clear the Long Night".
