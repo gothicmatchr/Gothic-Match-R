@@ -1,0 +1,20 @@
+Attach: js/palette.js, art/refs/jack_alley_jack_ref.png (framing: where Jack stands), art/refs/jack_alley_houses_photo.jpg (house style).
+Ask for jack_alley_gpt.png back. Upload it to art/raw/jack_alley_gpt.png, then: python3 tools/art/import_bg.py jack_alley ramps.json
+
+Paint a battle backdrop for a gothic pixel-art game: a NARROW BACK ALLEY in a poor quarter of an old port town, at night. It sits behind the first enemy, a ragged thief in patched leather who stands in the middle of the picture (see the framing reference: his head fills the centre from about 36% down, his shoulders and chest fill the lower 35% almost edge to edge). The backdrop is the stage, not the subject.
+
+FORMAT (important):
+- Portrait, exactly 1024 x 1200 pixels, painted as pixel art at 4x4 screen pixels per art pixel (it will be shrunk to 256 x 300). Every 4x4 block is one flat colour. One pixel size throughout.
+- Every colour from js/palette.js (RAMPS) only. No anti-aliasing, no gradients, no blur, no glow, no soft light; shade with hard steps and dithering.
+- Keep the CENTRE of the picture plain and darker behind his head (a dim far end of the alley). Put the interesting details at the top and down both sides, above his shoulders.
+
+THE SCENE (one-point perspective, looking down the alley, same framing as the reference):
+- One or two old TIMBER-FRAMED HOUSES lining the alley, in the style of the house photo: dark oak beams in an irregular grid over pale lime plaster that is cracked, stained and flaking; upper floors jutting out over the lane (jettied) so they lean in overhead; steep, sagging clay-tile roofs with a brick chimney; small leaded windows with diamond panes. Make them older, poorer and more neglected than the photo: warped beams, missing tiles, a boarded pane.
+- One upper window on the LEFT lit warm from inside (gold ramp, hard-edged, no glow). The rest dark.
+- An iron wall lantern on the RIGHT with a small still flame (gold ramp), its light painted as a few hard lighter steps on the plaster around it.
+- A slice of night sky at the top between the leaning roofs: deep blue, a few stars, a thin crescent moon. A washing line strung across the alley high up with a few faded rags.
+- Wet uneven cobbles in perspective, a puddle or two catching the lantern.
+- Down the sides near the bottom: DILAPIDATED barrels and crates: split staves, sprung iron hoops, a caved-in crate with broken slats, rotting planks, a torn sack spilling straw. Keep them low, at the outer edges.
+- Mood: cold, damp and poor, but lived in. Gothic, Castlevania-era mood, but original: no likeness of any real street, game or artwork. No modern items (no road markings, signs, drainpipes, street lamps on posts, cars, wires).
+
+DO NOT: draw any characters, people or animals; any text, signs or symbols; blood or red liquid; lens flares, soft light rays or a glow around anything; anything bright or busy directly in the centre.
