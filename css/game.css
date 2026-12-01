@@ -230,44 +230,42 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .vbar i.ghost{background:#f4ecdc!important}
 .art2 .vbar::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;bottom:-6px;pointer-events:none;
   background:linear-gradient(#e8d08a 0 1px,#a07a32 1px 4px,#3a2a10 4px 6px) top/100% 6px no-repeat,linear-gradient(#3a2a10 0 2px,#a07a32 2px 5px,#6b4e1e 5px 6px) bottom/100% 6px no-repeat}
-.art2 .g{background:linear-gradient(#2c2533,#1f1a24 55%,#141018);border-radius:0;border:7px solid transparent;border-image:var(--frame) 6 / 7px round;image-rendering:pixelated;box-shadow:0 3px 6px rgba(0,0,0,.6);padding:3px 3px 4px}
+.art2 .g{border-radius:0;border:7px solid transparent;border-image:var(--frame) 6 / 7px round;image-rendering:pixelated;box-shadow:0 3px 6px rgba(0,0,0,.6)}
 .art2 .g::before{display:none}
 .art2 .g img,.art2 .chips img,.art2 .pw img{image-rendering:pixelated}
-.art2 .g .bar{border-radius:0;background:#0a080c;box-shadow:inset 0 0 0 1px #2c2533}
-.art2 .g .bar i{border-radius:0;background:linear-gradient(#e8d08a 0 1px,#c9a24a 1px 4px,#a07a32 4px)}
-.art2 .g.full{background:linear-gradient(#6e1a22,#4a1018 55%,#2a0a10);box-shadow:0 0 12px rgba(201,162,74,.55)}
+.art2 .g .bar{border-radius:0}
+.art2 .g .bar i{border-radius:0}
+.art2 .g.full{box-shadow:0 0 12px rgba(201,162,74,.55)}
 .art2 .g.full::after{border-radius:0;box-shadow:0 0 0 2px #e8d08a,0 0 18px rgba(232,208,138,.8);inset:-7px}
-.art2 .g.full .bar i{background:linear-gradient(#fff2c4 0 1px,#e8d08a 1px 4px,#c9a24a 4px)}
-.art2 .segs i{border-radius:0;background:#0a080c;box-shadow:inset 0 0 0 1px #2c2533}
-.art2 .segs i b{background:linear-gradient(#eceef2 0 1px,#9aa2ae 1px 5px,#6e7684 5px)}
-.art2 .segs i.cur{box-shadow:0 0 0 1px #0a080c,0 0 0 2px #c9a24a}
+
+.art2 .segs i{border-radius:0}
+
+
 .art2 .bar,.art2 .bar i{border-radius:0}
 .art2 .slot{border-radius:0;background:#141018;box-shadow:none;border:6px solid transparent;border-image:var(--frame) 6 / 6px round;image-rendering:pixelated}
-.art2 .shopbtn{border-radius:0;background:linear-gradient(#fff2c4 0 2px,#e8d08a 2px 6px,#c9a24a 6px 70%,#a07a32 70%);box-shadow:0 0 0 1px #3a2a10,0 3px 0 #3a2a10;color:#2a1c0a}
+
 .art2 button.btn{border-radius:0;background:linear-gradient(#fff2c4 0 2px,#e8d08a 2px 6px,#c9a24a 6px 65%,#a07a32 65%);color:#2a1c0a;box-shadow:0 0 0 2px #3a2a10,0 4px 0 2px #3a2a10}
 .art2 button.btn.alt{background:linear-gradient(#cdb4ec 0 2px,#9a72c4 2px 65%,#5e3a8a 65%);color:#140a20}
 .art2 button.btn.red{background:linear-gradient(#e07a60 0 2px,#9a2a2e 2px 65%,#6e1a22 65%);color:#fbe6d2}
 .art2 button.btn:active{transform:translateY(2px);box-shadow:0 0 0 2px #3a2a10,0 2px 0 2px #3a2a10}
-.art2 .over{border-radius:0;background:rgba(20,16,24,.94);box-shadow:inset 0 0 0 1px #6b4e1e}
-.art2 .over h3{color:#e8d08a}
+
+
 .art2 .mult,.art2 .choose,.art2 .turns,.art2 .pop,.art2 .ward,.art2 .volpanel{border-radius:0}
 .art2 .mult{background:rgba(20,16,24,.92);box-shadow:inset 0 0 0 1px #c9a24a;color:#e8d08a}.art2 .mult.foe{box-shadow:inset 0 0 0 1px #9a2a2e;color:#e07a60}
-.art2 .coin::before{border-radius:0;width:8px;height:8px;background:linear-gradient(#fff2c4 0 2px,#c9a24a 2px 6px,#6b4e1e 6px)}
+
 .art2 body,.art2{background:#0a080c}
 .art2 body{background:radial-gradient(120% 70% at 50% 0%,#1f1a24 0%,#0a080c 65%)}
 .art2 .box.locked::after{border-radius:0;background:#4a1018;color:#fbe6d2;box-shadow:0 0 0 1px #0a080c,0 0 0 2px #9a2a2e,0 0 0 3px #0a080c,0 2px 8px rgba(0,0,0,.5)}
 /* V2 chalice buckets: the gem icon on the left, a gold chalice (--chalice, 25x24 art px at 1.6x) that fills from the bottom */
-.art2 .g{display:block;position:relative;height:60px;min-height:0;padding:0;
-  background:var(--chalice) no-repeat calc(50% + 13px) 50%/40px 38.4px,linear-gradient(#2c2533,#1f1a24 55%,#141018)}
-.art2 .g.full{background:var(--chalice) no-repeat calc(50% + 13px) 50%/40px 38.4px,linear-gradient(#6e1a22,#4a1018 55%,#2a0a10)}
-.art2 .g img{position:absolute;left:3px;top:50%;width:24px;height:24px;margin-top:-12px}
-.art2 .g .bar{position:absolute;left:calc(50% - 3.8px);top:calc(50% - 14.4px);width:28.8px;height:14.4px;margin:0;background:none;box-shadow:none;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
-.art2 .g .bar i{position:absolute;left:0;right:0;bottom:0;width:auto!important;height:calc(var(--f,0)*100%);transition:height .25s;
-  background:linear-gradient(90deg,#fff6e0 0 2px,transparent 2px),linear-gradient(var(--liq1) 0 2px,var(--liq2) 2px)}
+.art2 .g{display:block;position:relative;min-height:0;padding:0}
+
+.art2 .g img{position:absolute;margin-top:-12px}
+.art2 .g .bar{position:absolute;margin:0;box-shadow:none}
+.art2 .g .bar i{position:absolute;left:0;right:0;bottom:0;width:auto!important;height:calc(var(--f,0)*100%);transition:height .25s}
 .art2 .g:nth-child(1){--liq1:#b0d0f8;--liq2:#3e6ed0}.art2 .g:nth-child(2){--liq1:#fff2c4;--liq2:#c9a24a}
 .art2 .g:nth-child(3){--liq1:#dcc4f8;--liq2:#8048c4}.art2 .g:nth-child(4){--liq1:#fcd0e0;--liq2:#d84a80}
-.art2 .g.full .bar i{background:linear-gradient(90deg,#fff6e0 0 2px,transparent 2px),linear-gradient(#fff6e0 0 2px,var(--liq1) 2px)}
-.art2 .slot{width:44px;height:44px}.art2 .slot img,.art2 .item img,.art2 .over.shopping .item img{width:32px;height:32px;image-rendering:pixelated}
+
+.art2 .slot img,.art2 .item img,.art2 .over.shopping .item img{width:32px;height:32px;image-rendering:pixelated}
 .art2 .shopbtn{width:40px;height:40px;line-height:38px;font-size:24px;border-radius:0;color:#2a1c0a;text-shadow:0 1px 0 #fff2c4;
   background:radial-gradient(circle at 50% 50%,#e8d08a 0 9px,transparent 9.5px),linear-gradient(#fff2c4 0 2px,#c9a24a 2px 70%,#a07a32 70%);
   box-shadow:0 0 0 2px #3a2a10,0 0 0 3px #0a080c,0 3px 0 3px #0a080c}
@@ -277,11 +275,11 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .score{color:#a89880}.art2 .score b{color:#e8d08a}
 .art2 .coin::before{width:16px;height:16px;border-radius:0;background:var(--coin) center/100% 100%;image-rendering:pixelated;vertical-align:-2px;margin-right:5px}
 .art2 .pips span{clip-path:none;width:14px;height:16px;background:var(--pip) center/100% 100%;image-rendering:pixelated}
-.art2 .ward{background:#1a2a6e;color:#b0d0f8;box-shadow:inset 0 0 0 1px #3e6ed0,0 0 0 1px #0a080c}
-.art2 .ward.pierce{background:#34145e;color:#dcc4f8;box-shadow:inset 0 0 0 1px #8048c4,0 0 0 1px #0a080c}
-.art2 .vbar.warded{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #3e6ed0,0 0 0 4px #0a080c,0 0 10px #3e6ed0}
+.art2 .ward{color:#b0d0f8;box-shadow:inset 0 0 0 1px #3e6ed0,0 0 0 1px #0a080c}
+.art2 .ward.pierce{color:#dcc4f8;box-shadow:inset 0 0 0 1px #8048c4,0 0 0 1px #0a080c}
+
 .art2 .foehead h2{color:#e8d08a;letter-spacing:.03em;text-shadow:0 2px 0 #0a080c,0 0 8px rgba(10,8,12,.8)}
-.art2 .turns{border-radius:0;background:#141018;color:#d8ccb4;box-shadow:inset 0 0 0 1px #6b4e1e,0 0 0 1px #0a080c;padding:3px 10px}
+.art2 .turns{border-radius:0;background:#141018;color:#d8ccb4;box-shadow:inset 0 0 0 1px #6b4e1e,0 0 0 1px #0a080c}
 .art2 .turns b{color:#e07a60}.art2 .turns.frozen b{color:#b0d0f8}
 .art2 .pw,.art2 .armrow{color:#a89880;text-shadow:0 1px 0 #0a080c}
 .art2 .pw img{image-rendering:pixelated}
@@ -298,15 +296,15 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .segs i b{inset:auto auto 1px 1px;height:3px;max-width:calc(100% - 2px);background:linear-gradient(#e8d08a 0 1px,#c9a24a 1px)}
 .art2 .segs i.cur{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 2px #e8d08a}
 .art2 .segs i:has(b[style="width:0%"])::before{opacity:.22}
-.art2 .chips{color:#d8ccb4}.art2 .chips img{width:16px;height:16px}
+.art2 .chips{color:#d8ccb4}
 .art2 .stage>.mus{border-radius:0;background:rgba(10,8,12,.7);box-shadow:inset 0 0 0 1px #6b4e1e;color:#e8d08a}
 .art2 .pop{border-radius:0;background:rgba(10,8,12,.86);box-shadow:inset 0 0 0 1px #6b4e1e;color:#e8d08a;text-shadow:0 2px 0 #0a080c}
 .art2 .top{grid-template-columns:auto 1fr auto;gap:8px}.art2 .score{text-align:center}
 .art2 .coin{font-size:0;white-space:nowrap}.art2 .coin b{font-size:18px}
 .art2 .hpme{gap:5px;white-space:nowrap}.art2 .hpme b,.art2 .hpfoe b{white-space:nowrap}
-.art2 .ward{white-space:nowrap;font-size:11px;line-height:1.35;padding:0 4px}
+.art2 .ward{white-space:nowrap;line-height:1.35}
 .art2 .pips{gap:2px}
-.art2 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;row-gap:2px}.art2 .score{flex:1 0 auto}
+.art2 .top{display:flex;justify-content:space-between;align-items:center;row-gap:2px}.art2 .score{flex:1 0 auto}
 .art2 .hpfoe{margin-left:auto}
 /* merchant button in the top bar (both art styles) */
 .merch{all:unset;box-sizing:border-box;cursor:pointer;margin-left:8px;vertical-align:middle;font-size:12px;line-height:1;color:#2a0d22;background:var(--gold);border-radius:999px;padding:5px 9px;box-shadow:0 2px 0 #8a6a10}
@@ -318,10 +316,9 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 /* the Summon bar pulses as a warning once it is 75% full (slow opacity pulse, not a rapid flash) */
 .pw .bar.warn i{animation:pwwarn 1s ease-in-out infinite}@keyframes pwwarn{50%{opacity:.35}}
 .art2 .pw .bar.warn{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #c24a44}
-.art2 .g{height:54px}
+
 /* V2 parchment: speech bubble, end screens (win / defeat / spared / slain), merchant, prelude */
-.art2 .speech .paper{background:var(--parch) 0 0/179.2px 179.2px;image-rendering:pixelated;color:#2a1608;font-style:italic;
-  box-shadow:inset 0 0 0 2px #a89880,inset 0 0 14px rgba(110,74,48,.55)}
+.art2 .speech .paper{background:var(--parch) 0 0/179.2px 179.2px;image-rendering:pixelated;color:#2a1608;font-style:italic}
 .art2 .speech .paper::first-letter{color:#6e1a22}
 .art2 .speech::before{border-right-color:#d8ccb4}.art2 .speech.lspeech::before{border-top-color:#d8ccb4}
 .art2 .over{inset:2px;border-radius:0;border:9px solid transparent;border-image:var(--frameG,var(--frame) 6) / 9px round;
@@ -370,11 +367,11 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 /* ---------- V2 layout: claim space for the characters ----------
    The page is one screen tall (grid): top bar / enemy stage (takes all the height left) / board / chalices + satchel.
    The enemy header floats over the backdrop in two compact lines, and the character fills the stage beneath it. */
-.art2 main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;
+.art2 main{display:grid;grid-template-columns:minmax(0,1fr) auto;
   height:100dvh;padding-bottom:max(6px,env(safe-area-inset-bottom));gap:6px}
 .art2 main>.top,.art2 main>.stage,.art2 main>.arena{grid-column:1/-1}
 .art2 main>.gauges{grid-column:1}.art2 main>.satchel{grid-column:2;margin:0;gap:4px}
-.art2 .toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;min-height:0;pointer-events:none;
+.art2 .toast{position:fixed;left:50%;z-index:20;min-height:0;pointer-events:none;
   background:rgba(10,8,12,.86);padding:2px 10px;box-shadow:inset 0 0 0 1px #6b4e1e}.art2 .toast:empty{display:none}
 .art2 .stage{min-height:200px;padding:0}
 .art2 .foehead{position:absolute;top:8px;left:12px;right:12px;z-index:2}
@@ -387,13 +384,13 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 /* the figure keeps its art's own shape (200:170): it fits the stage's height or width, whichever runs out first (Jamil: on tall
    phones height:100% with max-width:100% stretched every enemy ~24% taller) */
 .art2 #foe .fig{height:auto;width:min(100cqw,calc(100cqh*200/170));max-width:none;aspect-ratio:200/170}
-.art2 .speech{top:74px}.art2 .feed{top:76px}
+.art2 .speech{top:74px}
 /* chalices beside the satchel: narrower chalice cells with the gem icon tucked in the corner */
 .art2 .gauges{gap:4px}
-.art2 .g{height:54px;background-position:50% 60%,0 0}.art2 .g.full{background-position:50% 60%,0 0}
+.art2 .g{background-position:50% 60%,0 0}.art2 .g.full{background-position:50% 60%,0 0}
 .art2 .g img{left:2px;top:2px;margin:0;width:16px;height:16px}
-.art2 .g .bar{left:calc(50% - 14.4px);top:calc(60% - 14.4px)}
-.art2 .slot{width:40px;height:40px;border-width:5px}.art2 .slot img{width:26px;height:26px}
+
+.art2 .slot{border-width:5px}
 .art2 .shopbtn{display:none}  /* the merchant pouch in the top bar does this */
 .art2 .stage>.foehead,.art2 .stage>.pw,.art2 .stage>.armrow{position:absolute!important;z-index:2}
 .art2 .foehead h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -414,7 +411,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 main>.top{display:none}
 .art2 main{grid-template-rows:minmax(0,1fr) auto auto;padding-top:max(6px,env(safe-area-inset-top))}
 .art2 .stage>.hudL,.art2 .stage>.hudR{position:absolute!important;bottom:8px;z-index:4!important;display:flex;align-items:center;gap:6px;pointer-events:none}
-.art2 .stage>.hudL{left:54px}.art2 .stage>.hudR{right:10px}
+.art2 .stage>.hudR{right:10px}
 .art2 .hudR .score{gap:0;background:rgba(10,8,12,.7);box-shadow:inset 0 0 0 1px #6b4e1e;padding:3px 3px 3px 8px;pointer-events:auto}
 .ui-img.art2 .hudR .score{box-shadow:none;border:6px solid transparent;border-image:var(--frame) 6 / 6px round;image-rendering:pixelated;background-clip:padding-box;padding:0 0 0 4px}  /* the gold box wears the imported gem-cornered frame */
 .art2 .hudR .coin b{font-size:16px;text-shadow:0 2px 0 #0a080c;font-variant-numeric:tabular-nums}
@@ -618,7 +615,7 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 .g .fill{display:none}
 main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:44px!important;background:linear-gradient(#2c2533,#1f1a24 55%,#141018)}
 .art2 .g.full{background:linear-gradient(#6e1a22,#4a1018 55%,#2a0a10)}
-.art2 .g>img,.art2 .g .fill img{position:absolute;left:50%;top:0;width:32px;height:32px;margin:0 0 0 -16px;image-rendering:pixelated}
+.art2 .g>img,.art2 .g .fill img{position:absolute;left:50%;width:32px;height:32px;margin:0 0 0 -16px;image-rendering:pixelated}
 .art2 .g>img{opacity:.3;top:-5px}
 .art2 .g .fill img{top:0}
 .art2 .g .fill{display:block;position:absolute;left:0;right:0;top:-5px;height:32px;overflow:hidden;clip-path:inset(calc((1 - var(--f,0))*100%) 0 0 0);transition:clip-path .25s}
