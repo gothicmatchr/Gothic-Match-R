@@ -338,7 +338,7 @@ function afterTurn(){rageHeal=false;
   if(lackeyQ){lackeyQ=false;return runLackey()}
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
-    if(r.n===2){strikeBanner(ORD_HIT[1],1.4,true,mine&&kindRow?1.1:undefined);r.onceAt=performance.now()}  // a multi-strike counts from "Once." (Jamil 1 Dec): shown while the first blows land, so it costs no time
+    if(r.n===2){strikeBanner(ORD_HIT[1],5,true,mine&&kindRow?1.1:undefined);r.onceAt=performance.now()}  // a multi-strike counts from "Once." (Jamil 1 Dec): shown while the first blows land, so it costs no time; it stays until "Twice." replaces it (a long cascade outlasted a short life)
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
       Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
