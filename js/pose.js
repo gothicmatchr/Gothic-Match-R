@@ -75,6 +75,9 @@ const Pose=(()=>{
       K(.17,'in',{rU:20,rF:-285,lean:5,ty:7,sc:1.1},1),K(.26,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),   // driven down in front of her chest
       K(.33,'in',{rU:22,rF:-290,lean:6,ty:8,sc:1.12}),K(.42,'out',{rU:-6,rF:-196,lean:1,ty:0,sc:1.04}),
       K(.49,'in',{rU:24,rF:-295,lean:7,ty:9,sc:1.14}),K(.62,'out',{rU:22,rF:-290,lean:6,ty:8,sc:1.12})]},
+    sweep:{ownWr:1,k:[K(.22,'out',{rU:-40,rF:170,lU:30,lF:50,lean:-4,ty:-2,sc:1.02,wr:60}),   // a flat cut from the shoulder (Jamil 1 Dec: elbow-only cuts 'saw'): fist cocked by the right shoulder, blade trailing back
+      K(.32,'in',{rU:70,rF:30,lean:9,ty:5,sc:1.1,wr:80},1),                                       // snaps through: arm across the chest, the blade flat under the chin
+      K(.48,'out',{rU:84,rF:24,lean:10,ty:6,sc:1.1,wr:74})]},                                    // carried on round, the body turned after it
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -100,10 +103,11 @@ const Pose=(()=>{
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
-  for(const[nm,st]of Object.entries(STRIKES)){const h=st.k.findIndex(k=>k.hit);st.k.forEach((k,j)=>{k.p.wr=nm==='stab'||nm==='backstab'?0:j<h?W_UP:j===h?W_DOWN:W_DOWN*.5})}  // wrist per key: cocked, snapped down on the blow, easing back
+  for(const[nm,st]of Object.entries(STRIKES)){if(st.ownWr)continue;const h=st.k.findIndex(k=>k.hit);st.k.forEach((k,j)=>{k.p.wr=nm==='stab'||nm==='backstab'?0:j<h?W_UP:j===h?W_DOWN:W_DOWN*.5})}  // wrist per key: cocked, snapped down on the blow, easing back
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
-  function pickStyle(){if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+  const FORCE=(location.search.match(/[?&]style=(\w+)/)||[])[1];  // ?style=sweep forces one strike style (render checks)
+  function pickStyle(){if(FORCE&&STRIKES[FORCE]){style=FORCE;STRIKE=STRIKES[FORCE].k;return}if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc','wr'];
