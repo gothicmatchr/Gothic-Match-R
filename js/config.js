@@ -113,8 +113,6 @@ const DANGER=.25;
 const DANGER_STEAL=1.5;
 // Poor Jack's vial: poisoned for POISON_TURNS of your turns, each ending with POISON_HIT of max HP lost (no ward stops it)
 const POISON_TURNS=3,POISON_HIT=.1;
-// Poor Jack sometimes takes the heal from your Plus matches for himself: chance per heal, at most once per SNATCH_GAP seconds
-const SNATCH_CHANCE=.3,SNATCH_GAP=6;
 // August's Cross Slash: chance on each of his turns, and the weight of the shattered gems as his blows
 const CROSS_CHANCE=.6,CROSS_MULT=.5;
 // Secret assist (help only, game.js): ASSIST_MAX its ceiling (0..1), ASSIST_EASE how far it moves toward its target each of
