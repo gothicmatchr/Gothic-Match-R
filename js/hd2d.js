@@ -36,7 +36,7 @@ const HD=(()=>{
   function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H;S=SCENE[fk()]||{};
     if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
       fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
-    for(const c of[layer,glow,fx]){c.width=W;c.height=H}
+    for(const c of[layer,glow,fx]){c.width=W;c.height=H}layer.style.display='none';
     const x=layer.getContext('2d'),M=RAMPS.moon,Gd=RAMPS.gold;
     paint(x,W,H,(X,Y)=>{const ex=Math.min(X,W-1-X)/W,v=(Math.max(0,.3-ex)*2.2+Math.max(0,Y/H-.66)*1.4)*1.3;return v>.08?[RAMPS.obsidian[0],Math.min(1.1,v)]:null});
     if(S.rays){const col=TONE[S.light[2]]();for(const[ang,wid,str]of S.rays.beams)paint(x,W,H,(X,Y)=>{const d=Y-S.rays.y;if(d<0||Y>H*.86)return null;const cx=S.rays.x+Math.tan(ang)*d,w=wid+d*.12,e=1-Math.abs(X-cx)/w;return e>0?[col,str*e*Math.max(0,1-d/(H*.95))*1.2]:null})}
@@ -92,5 +92,7 @@ const HD=(()=>{
       const p=pool(g.t,cell,RF[Math.min(2,Math.floor(w*3))]);ctx.globalAlpha=.6+.4*w;ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}ctx.globalAlpha=1}
   function over(ctx,size,dt){if(!on||sweep<=0)return;sweep=Math.max(0,sweep-dt/0.7);const X=(1-sweep)*size*1.6-size*.3,w=size*.18;
     ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
-  return{get on(){return on},moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
+  // bake: drawBackdrop draws the static light layer into #bg (one stage layer fewer; #hdLayer itself stays hidden)
+  function bake(x){if(on&&layer&&layer.width===x.canvas.width&&layer.height===x.canvas.height)x.drawImage(layer,0,0)}
+  return{get on(){return on},bake,moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
 })();

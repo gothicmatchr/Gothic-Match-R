@@ -1047,7 +1047,8 @@ drawBackdrop=function(dt){const bg=$('bg');if(!bgStatic||!bg)return;bgT+=dt;bgA+
       g.addColorStop(0,`rgba(${c},${a.toFixed(3)})`);g.addColorStop(.45,`rgba(${c},${(a*.45).toFixed(3)})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)};
     if(raging)glow('#c24a44',W/2,H*1.08,W*.75,.16+.08*Math.sin(bgT*2.4));
     for(const L of lights){const k=L.t/L.dur,a=L.a*(k<.12?k/.12:1-(k-.12)/.88)**1.4;glow(L.col,L.x*W,L.y*H,L.r*W*(1+.15*k),a)}
-    x.globalCompositeOperation='source-over'}};
+    x.globalCompositeOperation='source-over'}
+  if(window.HD&&HD.bake)HD.bake(x)};  // the static HD-2D light is drawn into the backdrop, not stacked as its own layer (overdraw)
 let aura=[];
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(typeof foe!=='undefined'&&foe){bgStatic=backdropV2(foe);drawBackdrop(1)}},200)});
 })();

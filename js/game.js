@@ -1529,7 +1529,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#5e3a8a':'#1e1030',life:.6+Math.random()*.3})}}}}
 function drawFx(){
   const any=ko||xslash||talFly||knives||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
-  if(!any&&!fxDrawn)return;fxDrawn=!!any;
+  if(!any&&!fxDrawn)return;fxDrawn=!!any;fx.style.visibility=any?'':'hidden';  // an empty full-screen layer is not composited
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
   if(drag&&drag.sling){const ox=br.left+(drag.c+.5)*cell,oy=br.top+(drag.r+.5)*cell,gx=ox+drag.px,gy=oy+drag.py,L=Math.hypot(drag.px,drag.py),ok=slingOk(drag);

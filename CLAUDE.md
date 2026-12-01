@@ -73,6 +73,15 @@ store assets, privacy policy, closed test).
   (as drawKindRow does). `settled` is local to frame(); use the global `boardSettled`. Test screenshots go in the scratchpad,
   never the repo root.
 
+## Overdraw pass (1 Dec 2026, late)
+- Stage layers cut: the static HD-2D light is baked into #bg by drawBackdrop (HD.bake; #hdLayer hidden), the V2 CSS rig layers
+  are display:none (the compositor draws arms into .comp), the full-screen #fx canvas hides when empty. The rim light stays a
+  layer (folding it into .comp would mean a pixel read every comp redraw).
+- Perf test (scratchpad copy of tools/tests/perf.js served over http with img/, V2, Isolde): noise between identical runs is large
+  (busy x4 17.7-30.6 ms); after the cuts busy stays within that spread, idle at x6 went 17.9-22.1 -> 16.7 ms. The CPU-throttle test
+  cannot see GPU overdraw; real check = Chrome remote debugging on Jamil's phone. tools/tests/perf.js still loads file:// without
+  img/, which taints V2 canvases: fix it before trusting it for V2.
+
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
