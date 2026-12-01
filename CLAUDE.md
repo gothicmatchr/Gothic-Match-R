@@ -124,7 +124,7 @@ Work in this order:
 
 ## To do (Jamil)
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
-  aiming for the highest score. Design not started (scoring rules, unlock, leaderboard offline only).
+  aiming for the highest score. Designed 1 Dec (docs/NOTES.md "Score mode"), not built.
 - Diamond glut (Jamil playtest, 1 Dec): diamonds pile up and crowd the board, too few good ways to clear them, so good
   player matches get scarce. Look at diamond spawn rate (refillGem/assist), clearing tools (Holy water, Goblet power) and
   maybe a cap or decay. Measure first (board diamond share over a fight in balance.js).

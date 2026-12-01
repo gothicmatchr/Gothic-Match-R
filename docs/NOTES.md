@@ -762,3 +762,21 @@ the current piece's weak gem at assist×12%), the foe's move (`bestEnemyMove`: 2
 specials (`assisted()`: crack, bomb, cross, freeze, mirror odds ×(1−assist/2)). Never damage, HP, caps or timing windows.
 Off in the finale and with `?noassist` (balance/stress/perf pass it). Logged in the Raw battle log.
 
+
+## Score mode (design agreed with Jamil, 1 Dec 2026; not built)
+- Unlocks on the title once Zabulon is beaten. One pass of the story road, no scenes; assist and Story mode off.
+- Same route map: player picks forks (Varro/Morwen, Oren/the other, Gang/Lorcan); Miguel and Lorcan only if earned as in
+  the story. Full journey economy (gold, merchant, potions, keepsake replies). HP carries between fights with a small heal;
+  the first fall ends the run (no cheat-death retry).
+- Score per fight, shown on a line-by-line tally after each win (no live HUD counter):
+  win 100 x stop number (Jack 100 ... Zabulon 1300; secret fights Miguel/Lorcan x1.5) · sound beat +50% of the win ·
+  speed +20 per turn under the foe's par (par = bot average turns, to measure) · +2 per HP left ·
+  perfect cleave chain +10/+20/+30... per link · Diamond cut clean (perfect cleave or five) +5 · five +50 ·
+  Twice./Thrice./Four times. +25/+60/+120. Never scored: raw damage, gold (both grow by dragging a fight out).
+- Local top 10 (score, furthest stop, date); best score on the title. Values are first guesses: tune after playtest
+  (a strong pass ~25-35k).
+- Gallery (Jamil 1 Dec): opens on the title after the first Long Night clear. Each clear (first included) unlocks the next
+  card in story order; a card = the character's portrait over their backdrop (allies: the stage where they appear) plus a
+  backstory page (who they were before the story; Claude drafts per docs/VOICES.md, Jamil approves). Proposed order (18):
+  Vane, Jack, Vesper, Harrow, Varro, Andressa, Morwen, August (all three fights), Oren, Dask, Miguel, Isolde, Mutt,
+  the Grey Men, Lorcan, Aisling, Zabulon, Raphon last. Locked cards show a dark silhouette and "Clear the Long Night".
