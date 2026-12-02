@@ -1,0 +1,87 @@
+KELL: two GPT conversations. Conversation A = the character (3 replies). Conversation B = his backdrop (1 reply).
+Send me (Claude) all four images back with the names below.
+
+########## CONVERSATION A: KELL ##########
+Attach to every reply: layout_bare_ref.png, layout_armoured_ref.png, kell_design_ref.png, style_ref_gpt.png, palette.js
+(and for reply 3 also faces_layout_ref.png). Save the replies as kell_body_bare_gpt.png, kell_body_armoured_gpt.png, kell_faces_gpt.png.
+
+WHO: Kell, a city company clerk in his thirties who was taken off the coast road by a cult and worked like a mule for six weeks.
+Tonight they have put a club in his hands and made him guard their carts. He is not a fighter: thin, tired, frightened, decent.
+Original gothic pixel art in exactly the style of style_ref_gpt.png, no likeness of any existing character.
+kell_design_ref.png is a rough in-game mock-up of him: keep the idea (felt cap, open-necked shirt, rusty breastplate), paint him fresh with real craft.
+
+=== Reply 1 (kell_body_bare_gpt.png, exactly 1080x918) ===
+Kell WITHOUT armour. Face: a narrow, gaunt, clean-cut clerk's face gone rough: six weeks of brown stubble, hollow cheeks, tired
+grey-brown eyes with dark rings under them, short untidy brown hair, a faded bruise on one cheekbone (a bruise only, no cut, no blood).
+Skin only from the palette's skin ramp, pale city skin with a little sunburn.
+Clothes: a once-good off-white linen shirt, grubby, collar open and torn at one side, sleeves rolled; a worn brown waistcoat with two
+small dull gold buttons (the last thing left of his company livery); braces. Bareheaded (short untidy hair).
+Lay him out EXACTLY like layout_bare_ref.png (a different man, the same canvas and framing): head, neck, shoulders and torso in the same
+places and sizes.
+
+=== Reply 2 (kell_body_armoured_gpt.png, exactly 1080x918) ===
+The SAME man, the same face, hair and clothes as reply 1, pixel for pixel where nothing covers them, now in his armour, laid out
+exactly like layout_armoured_ref.png. He wears only two pieces (they come off one by one in the game):
+1. CAP: a battered brown felt cap with a short brim, pulled down a little. It must not cover his eyes.
+2. BREASTPLATE: a common old iron breastplate, too big for him, heavily RUSTED (flat rust-brown and dull iron patches, no glow),
+   dented, on worn leather straps over the shirt and waistcoat. Leave the shoulders and the lower belly as cloth (no shoulder plates,
+   no tassets).
+Worn, cheap and ill-fitting, nothing shiny.
+
+=== Reply 3 (kell_faces_gpt.png) ===
+Three copies of his head from reply 1 (bareheaded, exactly as reply 1), laid out exactly like faces_layout_ref.png: same canvas size,
+three panels in the same places, each head the same size and position, magenta between them. Change ONLY the expression (eyes, brows,
+the skin around them, the mouth); hair, head shape, ears, jaw, neck and outline stay exactly as in reply 1.
+1. LEFT, calm: exactly his face from reply 1 (tired, wary).
+2. MIDDLE, hurt: he has just taken a heavy blow: a wince of real pain, eyes squeezed shut, brows knotted, teeth gritted. No blood, no wounds, no tears.
+3. RIGHT, angry: desperate, not brave: brows down, eyes wide and fixed, teeth bared, a frightened man forcing himself to swing.
+
+=== Art rules (all replies) ===
+- Hand-made pixel art, not a rendered illustration: flat colour blocking, simplified shapes, unblended colours. Each material gets
+  3-4 tones (dark, mid, light, a rare highlight) laid in clean clusters with hard edges between them.
+- Matte finish: cloth, skin and leather are matte; metal is dull and worn, with one small clear highlight, never a glossy sheen.
+- Plain, even light from the upper left. No cinematic lighting: no rim light, no glow, no dramatic backlight, no bloom, no deep
+  shadows hiding the form.
+- No grain, no speckle, no noise texture, no fine scratches all over the metal, no photo-like wrinkles or skin pores.
+- Hair and beards as a few big clumps (3-5 locks), each with one light edge; never individual strands.
+- Faces simplified like a game sprite: at most two lines on the forehead and one under each eye; slightly stronger brows and darker
+  eye sockets so the face reads at small size.
+- Metal: no diagonal glare streaks, no white reflections; light shows as one soft lighter area on the side facing the light.
+- Curves and edges step evenly (1-1-2-2 pixels), no ragged stair-steps.
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel one 6x6 block). Clean, hard outlines
+  in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as dents, scratches and torn cloth.
+- No hands, no arms below the shoulders, no weapons (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas size and framing as the layout reference, the same face in every reply, one pixel size,
+flat clean shading with no grain, no hands, no club, palette colours only.
+
+########## CONVERSATION B: THE ROPEWALK (backdrop) ##########
+Attach: backdrop_style_ref.png (style), kell_ropewalk_ref.png (framing: where Kell stands; ignore the game's text and boxes), palette.txt.
+Save the reply as kell_ropewalk_gpt.png.
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet centre, a little darker and lower in contrast than the characters. It is a later scene of the same game.
+
+THE SCENE: inside an old ROPEWALK at the edge of a small 1880s English fishing town, at night: a very long, low, narrow timber shed
+running straight away from us into darkness, so the far end vanishes in a dark point in the centre. It sits behind Kell, who stands in the
+middle (see the framing reference: his cap starts about 15% down, his face fills about 20-45%, his shoulders and chest fill the lower half).
+- The SHED: tarred black timber walls and a low pitched roof on rough posts, repeating in perspective down the length; a few small
+  shuttered windows along one side with moonlight leaking through the slats as hard pale stripes on the floor.
+- ROPE: long pale hemp ropes stretched taut down the whole length at waist height on wooden stakes and hooks, converging on the far end;
+  coils of rope and a big wooden rope-twisting wheel near the front on one side.
+- STOLEN CARGO: a stack of wooden crates and two barrels near the front on the other side, each crate stamped with a simple gold anchor
+  mark; one crate broken open with cloth spilling out. A handcart beside them.
+- GREY COATS: three long grey hooded coats hanging on pegs on a post (empty, no people), a hint the cult is near.
+- LIGHT: one small oil LAMP hanging from a post at the side, a small warm circle of light (hard-edged, a few flat steps, no glow); the
+  rest cold, dark blue-black. Through one window gap high up, a thin WAXING CRESCENT MOON (about 20% lit, lit on the RIGHT side), hard-edged.
+- Keep everything important in the middle 70% of the height: phones crop about 15% off the top and bottom.
+- Mood: long, dark, lonely, a place of forced work at night. Gothic, Castlevania-era mood, but original: no likeness of any real place,
+  game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (shrunk to about 256 x 300),
+one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any people; any text or letters (the anchor mark only); blood or red liquid; soft light rays or glows; anything bright or busy
+directly behind Kell's head.

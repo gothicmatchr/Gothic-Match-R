@@ -31,7 +31,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - `money` gold · `satchel[2]` items (SATCHEL) (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
-- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, [Gang|secret Lorcan], Isolde (Jamil 2 Dec: the bay road before the sea-caves), Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; flaming-stone portal, full-heal rage; docs/NOTES.md Story): 12 fights, both finales on 12 August.
+- Route (ROUTE in progress.js): Jack, Harrow, Kell (3 Aug, fight=16), [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, [Gang|secret Lorcan], Isolde (Jamil 2 Dec: the bay road before the sea-caves), Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; flaming-stone portal, full-heal rage; docs/NOTES.md Story): 13 fights, both finales on 12 August.
 
 ## Current milestone
 Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
@@ -61,6 +61,16 @@ THREAT still holds the blade upright by the shoulder so it stays on stage (stage
 rubble, August2's mocking heal, the three strike styles, the new killing blow (bell, music cut) and the finale reveal sprite.
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
+
+## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
+- Vane's lost agent, a captive "hand" guarding the cult's carts at the ropewalk (FOES last entry = fight=16, so other fight numbers stay).
+  Felt cap + rusty breastplate (300, double), studded club (art.js `club`); summon `diaFly` (every Diamond flies at my HP bar, DIA_FLY_DMG 2;
+  none on the board = a plain power blow); `smash` (SMASH_CHANCE .25 a turn: a dashed 3x3 wind-up, then gone, no damage, no gain).
+  LEARN_AT Kell 2 (Varro/Morwen 2.5, so their chains don't drop twice). Harrow's scene now points to the ropewalk; the two roads moved
+  to Kell's scene. Keepsake `credit` (merchant + Pedlar 20% less). Script follows VOICES.md (says you).
+- Still code-drawn on Jack's alley + theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
+  framing). Import when back: body like `import_varro_gpt.py --key Kell` (may need a manifest entry first), faces import_faces3.py,
+  backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
 - **Pivot (2 Dec, late): "still bust" prototype on Isolde (live on main; `&bust=0` = the painted pose frames).** Jamil judged
