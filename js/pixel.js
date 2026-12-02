@@ -636,7 +636,7 @@ function eldritchBlade(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.
   x.globalCompositeOperation='source-over'}
 /* ---------- chapel backdrop ---------- */
 const CATH_BG=new Image();CATH_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Zabulon'){bgStatic=backdrop(foe);drawBackdrop(1)}};CATH_BG.src='img/bg/cathedral.png?v=dev';  // GPT's cathedral nave (Zabulon, tools/art/import_cathedral.py)
-const BG_ART={Jack:'jack_alley',Harrow:'harrow_pub',Varro:'varro_road',August:'august_cliff',Morwen:'morwen_chapel',Oren:'oren_cove',Dask:'dask_hall',August2:'august2_bay',Lorcan:'lorcan_town',Isolde:'isolde_cave',Aisling:'aisling_chapel'},BG_IMG={},BG_FOCUS={August:0,Lorcan:0};  // BG_FOCUS: where a short stage crops (0 = keep the top, .5 = even); August's moon sits high  // GPT backdrops in the alley style (tools/art/import_bg.py)
+const BG_ART={Jack:'jack_alley',Harrow:'harrow_pub',Varro:'varro_road',August:'august_cliff',Morwen:'morwen_chapel',Oren:'oren_cove',Dask:'dask_hall',August2:'august2_bay',Lorcan:'lorcan_town',Isolde:'isolde_cave',Aisling:'aisling_chapel',August3:'august3_altar'},BG_IMG={},BG_FOCUS={August:0,Lorcan:0};  // BG_FOCUS: where a short stage crops (0 = keep the top, .5 = even); August's moon sits high  // GPT backdrops in the alley style (tools/art/import_bg.py)
 for(const k in BG_ART){const im=new Image();im.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key===k){bgStatic=backdrop(foe);drawBackdrop(1)}};im.src='img/bg/'+BG_ART[k]+'.png?v=dev';BG_IMG[k]=im}
 const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Vane'){bgStatic=backdrop(foe);drawBackdrop(1)}};VANE_BG.src='img/bg/vane.png?v=dev';  // the opening scene's room
 const BGW=256;
