@@ -33,11 +33,12 @@ const HD=(()=>{
   const CANDLE_R=18;
   const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
   const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
-  let layer=null,glow=null,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
+  let layer=null,glow=null,fl=null,flames=null,flTry=0,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
   function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0);S=SCENE[fk()]||{};const sy=typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0;if(sy){const m=a=>a&&a.map(q=>{const r=q.slice();r[1]-=sy;return r});S=Object.assign({},S,{light:S.light&&[S.light[0],S.light[1]-sy,S.light[2]],glows:m(S.glows),candles:m(S.candles),fires:m(S.fires),rays:S.rays&&Object.assign({},S.rays,{y:S.rays.y-sy})})}  // the backdrop was cropped from the top by sy
     if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
-      fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
-    for(const c of[layer,glow,fx]){c.width=W;c.height=H}layer.style.display='none';
+      fl=document.createElement('canvas');fl.id='hdFlame';glow.after(fl);fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
+    flames=null;flTry=0;fl.getContext('2d').clearRect(0,0,W,H);
+    for(const c of[layer,glow,fl,fx]){c.width=W;c.height=H}layer.style.display='none';
     const x=layer.getContext('2d'),M=RAMPS.moon,Gd=RAMPS.gold;
     paint(x,W,H,(X,Y)=>{const ex=Math.min(X,W-1-X)/W,v=(Math.max(0,.3-ex)*2.2+Math.max(0,Y/H-.66)*1.4)*1.3;return v>.08?[RAMPS.obsidian[0],Math.min(1.1,v)]:null});
     if(S.rays){const col=TONE[S.light[2]]();for(const[ang,wid,str]of S.rays.beams)paint(x,W,H,(X,Y)=>{const d=Y-S.rays.y;if(d<0||Y>H*.86)return null;const cx=S.rays.x+Math.tan(ang)*d,w=wid+d*.12,e=1-Math.abs(X-cx)/w;return e>0?[col,str*e*Math.max(0,1-d/(H*.95))*1.2]:null})}
@@ -45,8 +46,8 @@ const HD=(()=>{
     paint(x,W,H,(X,Y)=>{const v=(Y/H-.7)*1.4*(.7+.3*Math.sin(X*.05+Y*.11));return v>0?[RAMPS.midnight[3],v]:null});
     // candles and fires on their own layer, which flickers
     const g=glow.getContext('2d');g.clearRect(0,0,W,H);
-    for(const[cx,cy,cr]of S.candles||[]){const r=cr||CANDLE_R;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.25,(Y-cy)*1.1)/r;return d<1?[d<.35?Gd[5]:Gd[3],(1-d)**1.4*.95]:null})}  // Jamil 2 Dec: the lights must read on the painted backdrops (was r 10, too faint)
-    for(const[cx,cy,r0]of S.fires||[]){const r=r0*1.7;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.3,(Y-cy)*1.1)/r;return d<1?[d<.3?Gd[5]:d<.6?Gd[3]:RAMPS.oxblood[5],(1-d)**1.2*1.05]:null})}
+    for(const[cx,cy,cr]of S.candles||[]){const r=cr||CANDLE_R;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.25,(Y-cy)*1.1)/r;return d<1?[d<.3?Gd[6]:d<.6?Gd[5]:Gd[4],(1-d)**1.3*1.1]:null})}  // Jamil 2 Dec: the lights must read on the painted backdrops (was r 10, too faint)
+    for(const[cx,cy,r0]of S.fires||[]){const r=r0*1.7;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.3,(Y-cy)*1.1)/r;return d<1?[d<.3?Gd[6]:d<.6?Gd[5]:RAMPS.oxblood[5],(1-d)**1.2*1.15]:null})}
     glow.style.display=(S.candles||S.fires)?'':'none';
     // the moment shaft: from the scene's light, pulled toward the foe, starting below the HUD
     shaftCv=document.createElement('canvas');shaftCv.width=W;shaftCv.height=H;const sx=shaftCv.getContext('2d');
@@ -66,10 +67,22 @@ const HD=(()=>{
     const A=(X,Y)=>X<0||Y<0||X>=w||Y>=h?0:a[(Y*w+X)*4+3];
     for(let Y=0;Y<h*.72;Y++)for(let X=0;X<w;X++){if(A(X,Y)<200)continue;if((up&&A(X,Y-1)<40)||(side&&A(X+side,Y)<40))r.fillRect(X,Y,1,1)}
     r.globalAlpha=1}
+  // living flames (Jamil 2 Dec: "the lamps don't move"): the painted flame pixels of every candle/fire shimmer through the gold ramp
+  // and their tips flick up a pixel or two; one small canvas, redrawn only on the flicker beat (palette cycling, no scaling)
+  function flameFind(){const bg=$('bg');if(!bg||!S)return;let d;try{d=bg.getContext('2d').getImageData(0,0,W,H).data}catch(e){flames=[];return}
+    const src=[...(S.candles||[]).map(c=>[c[0],c[1],Math.max(4,(c[2]||CANDLE_R)*.35)]),...(S.fires||[]).map(f=>[f[0],f[1],f[2]*.8])];flames=[];
+    for(const[cx,cy,r]of src){const px=[],top={};for(let Y=Math.round(cy-r*1.3);Y<=cy+r*.6;Y++)for(let X=Math.round(cx-r);X<=cx+r;X++){if(X<0||Y<0||X>=W||Y>=H)continue;
+        const i=(Y*W+X)*4,R=d[i],G=d[i+1],B=d[i+2];if(R>170&&G>95&&R-B>60){px.push([X,Y,R+G]);if(top[X]===undefined||Y<top[X])top[X]=Y}}
+      if(px.length)flames.push({px,top:Object.entries(top).map(([X,Y])=>[+X,Y])})}
+    if(!flames.length&&++flTry<20)flames=null}  // the painted backdrop may not have loaded yet: look again on the next beats
+  function flameTick(){if(!fl)return;if(!flames)flameFind();const x=fl.getContext('2d');x.clearRect(0,0,W,H);if(!flames||!flames.length)return;const Gd=RAMPS.gold;
+    for(const f of flames){const k=Math.random();
+      for(const[X,Y,v]of f.px){const r=Math.random();if(r<.28){x.fillStyle=v>420?Gd[6]:Gd[5];x.fillRect(X,Y,1,1)}else if(r>.86){x.fillStyle=Gd[3];x.fillRect(X,Y,1,1)}}
+      for(const[X,Y]of f.top){const r=Math.random();if(r<.3+k*.2){x.fillStyle=Gd[5];x.fillRect(X,Y-1,1,1);if(r<.1){x.fillStyle=Gd[4];x.fillRect(X,Y-2,1,1)}}}}}
   let last=0,drawn=false,flickT=0;
   function tick(t){requestAnimationFrame(tick);if(!on||typeof $!=='function')return;/* game.js (which defines $) may not have run yet on a slow phone */const dt=Math.min(.05,(t-last)/1000||0);last=t;
     if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0)){build();if(!layer)return}
-    flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.72+.18*Math.sin(t/170)+.1*Math.sin(t/53)).toFixed(2)}
+    flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.62+.24*Math.sin(t/170)+.14*Math.sin(t/53)).toFixed(2);flameTick()}
     rimTick(t);
     if(!shaft&&!motes.length&&!drawn)return;  // nothing moving: leave the fx canvas alone
     const x=fx.getContext('2d');x.clearRect(0,0,W,H);drawn=shaft>0;

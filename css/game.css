@@ -62,7 +62,7 @@ main.hurt{animation:hurt .4s}
 #foe.hit .fig{animation:hit .35s}
 @keyframes hit{0%{filter:brightness(2.2)}30%{transform:translateX(8px)}60%{transform:translateX(-6px)}100%{filter:none;transform:none}}
 #bg{transition:opacity .5s}.stage.ko #bg{opacity:.12;transition:opacity .12s}
-.stage.dread #bg,.stage.dread #hdGlow{opacity:.32;transition:opacity .25s}#hdGlow{transition:opacity .7s}  /* Zabulon's dread: the light sinks while he swings (game.js dread) */main>.arena{transition:opacity .5s}body:has(.stage.ko) main>.arena{opacity:.35;transition:opacity .12s}
+.stage.dread #bg,.stage.dread #hdGlow,.stage.dread #hdFlame{opacity:.32;transition:opacity .25s}#hdGlow{transition:opacity .7s}  /* Zabulon's dread: the light sinks while he swings (game.js dread) */main>.arena{transition:opacity .5s}body:has(.stage.ko) main>.arena{opacity:.35;transition:opacity .12s}
 #foe.stagger .fig{transform:translateY(10px)}
 #foe.down .fig{filter:grayscale(.6) brightness(.8);transform:translateY(8px) rotate(-4deg)}
 #foe.killed .fig{opacity:0;transform:translateY(40px) scale(.8)}
@@ -670,8 +670,8 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 /* HD-2D light (js/hd2d.js): light layer + flickering candle layer just above the backdrop, motes and moment shafts above the foe, rim light on the foe */
 #hdLayer{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none;transition:opacity .5s}
 #hdFx{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:2!important;object-fit:cover;pointer-events:none}
-#hdGlow{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none}
-.stage.ko #hdLayer,.stage.ko #hdGlow{opacity:.12!important;transition:opacity .12s}
+#hdGlow,#hdFlame{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none}
+.stage.ko #hdLayer,.stage.ko #hdGlow,.stage.ko #hdFlame{opacity:.12!important;transition:opacity .12s}
 .art2 #foe canvas.hdrim{pointer-events:none;opacity:1!important}
 #rail{position:absolute;left:-4px;top:-4px;z-index:4;pointer-events:none;image-rendering:pixelated}  /* the top rail counter (drawKindRow in game.js) */
 /* Raphon's thoughts: no box, soft italic, slow fade (thoughtTick in game.js); sits above the board's top edge in the quiet after a move */
