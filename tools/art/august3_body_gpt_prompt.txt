@@ -1,0 +1,30 @@
+August3 full repaint (Jamil, 2 Dec 2026: "start him again"; his face kept reading as split after grafts and patches).
+Two images, one per reply. Attach to both: art/raw/august3_body_armoured_ref.png and art/raw/august3_body_bare_ref.png (THE layout:
+shapes and places of every part), art/raw/august3_now.png (how he looks in the game now: keep this design and colours),
+art/raw/august3_head_gpt.png (his face: keep this likeness), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Ask for august3_body_bare_gpt.png and august3_body_armoured_gpt.png, each exactly 1080x918.
+Import: python3 tools/art/import_body.py art/raw/august3_body_armoured_gpt.png ramps.json August3 art/raw/august3_body_bare_gpt.png
+(then the expression layer is switched off for him: one painted face). Wings, halo and sword stay as they are (separate layers).
+
+=== Reply 1: august3_body_bare_gpt.png ===
+Paint August, a knight who has become an angel at the end of his story: original gothic pixel art in exactly the style of style_ref_gpt.png (detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+Face from august3_head_gpt.png: long straight dark-brown hair parted in the middle, falling past his shoulders; a full dark-brown beard and moustache; grey-blue eyes; a calm, stern, noble face. Nothing on his head: no crown, no circlet, no helmet.
+Body without armour: a white quilted arming jacket (diamond quilting) with a steel-grey mail collar, a dark leather belt with a brass buckle, a deep blue cloak falling behind both shoulders.
+Lay him out exactly like august3_body_bare_ref.png: same canvas, same framing, his head, neck, shoulders and torso in the same places and sizes.
+Paint the whole figure fresh at ONE pixel size, face included: smooth shading from forehead to cheeks to beard, no line or step across the face.
+
+=== Reply 2: august3_body_armoured_gpt.png ===
+The same man, same face, hair, body and cloak as reply 1, now in his armour, laid out exactly like august3_body_armoured_ref.png (each part in the same place and shape; they come off one by one in the game):
+1. PAULDRONS: large rounded gilded steel shoulder plates, warm pale gold with bright highlights, engraved edges.
+2. GORGET: a gilded steel collar plate around the neck, under the beard.
+3. CUIRASS: a gilded steel breastplate with engraved scrollwork, the white quilted jacket showing at the sides.
+4. FAULDS: the gilded lames below the breastplate, over the belt.
+Colours and feel as in august3_now.png: gilded, holy, a little worn, not shiny new. His face exactly as in reply 1.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel is a 6x6 block). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as dents, scratches and torn cloth.
+- No hands, no arms below the shoulders, no weapons, no wings, no halo (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas size and framing as the reference, one pixel size across the whole face, no crown or circlet, no hands, palette colours only.
