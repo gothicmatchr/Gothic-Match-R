@@ -7,8 +7,9 @@ const Title=(()=>{
   const art=new Image();art.src='img/title.png?v=dev';
   function paint(cv){const dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);cv.width=W;cv.height=H;
     const x=cv.getContext('2d');x.fillStyle='#0a080c';x.fillRect(0,0,W,H);if(!art.complete||!art.naturalWidth){art.onload=()=>paint(cv);return}
-    const s=Math.max(W/art.naturalWidth,H/art.naturalHeight),dw=Math.round(art.naturalWidth*s),dh=Math.round(art.naturalHeight*s);  // exact cover (a whole-number scale cropped the lettering off the top on tall phones; at 2+ device px per art pixel the rounding doesn't show)
-    x.imageSmoothingEnabled=false;x.drawImage(art,Math.round((W-dw)/2),Math.round(Math.min(0,(H-dh)*.15)),dw,dh)}  // any vertical crop comes off the bottom: the title stays
+    const pr=document.createElement('div');pr.style.cssText='position:fixed;height:var(--sat);width:1px;visibility:hidden';document.body.appendChild(pr);const T=Math.round(pr.offsetHeight*dpr);pr.remove();  // the status bar/camera: the art starts below it
+    const s=Math.max(W/art.naturalWidth,(H-T)/art.naturalHeight),dw=Math.round(art.naturalWidth*s),dh=Math.round(art.naturalHeight*s);  // exact cover (a whole-number scale cropped the lettering off the top on tall phones; at 2+ device px per art pixel the rounding doesn't show)
+    x.imageSmoothingEnabled=false;x.drawImage(art,Math.round((W-dw)/2),T+Math.round(Math.min(0,(H-T-dh)*.15)),dw,dh)}  // any vertical crop comes off the bottom: the title stays
   // o.cont: a journey is in progress (Prog.at), so the title offers Continue (o.cont) and New journey (then, after a
   // second tap, since it wipes the journey); o.where names the fight you return to
   // the Continue/Begin plaque (Jamil 2 Dec, mock A): code-drawn pixel art at the key art's own pixel size, coffin-pointed ends,
