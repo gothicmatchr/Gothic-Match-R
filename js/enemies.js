@@ -122,7 +122,7 @@ ENEMY_LINES.August2={...ENEMY_LINES.August,...AUGUST_LATER,mock:["Up you get. I'
   "Down there is the drowned chapel, and in it something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. You'd notice if I stopped holding back."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[
-  "(The smugglers' cove below the cliffs. A black-hulled ship rides at anchor, and on the shingle, a man with a beard like tar and a cutlass already drawn.) Captain Oren. The Eleanor. Your Company's wares be in my hold. Were.",
+  "(The smugglers' cove below the cliffs. A black-hulled ship rides at anchor, and on the shingle, a man with a beard like tar and a cutlass already drawn.) Captain Oren. The Eleanor. Yer Company's wares be in my hold. Were.",
   "(Behind him, crates with Gilt Anchor seals, stove in and empty. He doesn't look at them. He looks at you.)",
   "Don't talk. I don't."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
@@ -161,7 +161,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for thee.","Stay. Good."],
   low:["Thou couldst stop. No one in Heaven is watching.","Why fight for them? They never once asked what thou wanted."],
   flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now thou knowest how we feel.","I told thee I'd be gentle. I lied."],
-  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited centuries for thee."],
+  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited all my life for thee."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Thou art beautiful angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
   prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the face of the Mother's faithful.",
@@ -170,7 +170,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
 // August's finale: he talks to the person holding the phone. {hour}/{mins} are filled from the phone's own clock (nothing leaves it).
 ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. And hello to you. Yes, you, holding it.","Twelfth of August. I've counted every day of it. Every hour, today."],
   mirror:["Your hands are mine now.","Left is right. Up is down. How does it feel?","Let me hold it for a while."],
-  chains:["Stay. Both of you.","Iron for the envoy. Iron for the one behind the glass.","Shake, if you like. I'm in no... hurry."],
+  chains:["Stay. Both of you.","Iron for the envoy. Iron for the hand that holds it.","Shake, if you like. I'm in no... hurry."],
   still:["Don't move.","Hold very still. I'll know.","Not a breath. Not a twitch."],
   rise:["Not yet, pup. I've died before. It didn't take."],
   taunt:["{hour}. Good. Keep holding the envoy up for me.","{mins} minutes you've given me tonight. A few more, pup.","Put it down. Go to sleep. I'll still be here."],
@@ -180,7 +180,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   punish:["That's for her.","Every piece you took off her. Count them.","You broke her. Now hold still."],
   risen:["His will, then. Again, and for eternity.","You, holding it. He won't even let you lose. Where's your choice now?","Again. I'll keep dying for a freedom you'll never be allowed.","Put it down, if you like. He'll only pick you back up."],
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth. Hear the tide?",
-    "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
+    "Twelve of us came down. I mean to be the first who walks away. Break the Church, and Heaven's chain breaks with it.",
     "And you, holding the envoy up to the light. What is it, {hour}? Don't you want to see what happens when no one holds the strings?"]};
 // Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
 ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to the bay.","Dogs first. Then the knives."],
@@ -192,7 +192,7 @@ ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to t
   hoard:["It's saving something. Dogs, sniff it out."],chain:["What is that? What is it doing?!"],
   prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes.)",
     "We know the face. The Mother showed us. Turn round, or the dogs eat well tonight."]};
-ENEMY_LINES.Harrow={intro:["You. I hate your face already. Get over here so I can fix it.","Jack sent you, city rat? I'll skin him after."],
+ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack sent you, city rat? I'll skin him after."],
   armour:["My shirt! That was clean on Sunday, you mangy cur!","Didn't think I'd come soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
   attack:["Bottle, you git!","Chair leg! Eat it!","Have the poker, then, you filth!","Here, a kiss, you ugly sod."],heal:["Hold on. Thirsty.","Ahh. Better. Still hate you."],
@@ -248,8 +248,8 @@ ENEMY_LINES.Miguel={intro:["¿Qué? ¿Quién eres? Nobody comes to my rock! Nobo
   triumph:["¿Ves? That is for landing on my rock!","Touché, as the French say."],taunt:["Well? Thou camest all this way. Fight!","Every flourish of thine, I answer."],
   riposte:["¡Riposte!","Thy trick opens thy guard.","Too slow."],
   prelude:["(A rocky island off the coast, the next afternoon, under a grey sky. Dask's boat scrapes the shingle below an old fort; braziers smoke on the wall, and a man in a leather coat stands among them, a rapier at his hip.)",
-    "Dask's boat? And thou in it? ¡Hombres! All three of you! Bind my wounds while I keep this one busy. Slow, but many.",
-    "Tricks? Use them, then. Each time, my point finds thee. ¡En garde!"]};
+    "¡Hombres! To the wall! A visitor on my rock, in Dask's boat.",
+    "Thou wilt leave the way thou camest, extranjero. Over the wall. ¡En garde!"]};
 ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the first face I see is Heaven's hound!","Thou wert so busy killing thine own kin. I needed every hour of it."],
   armour:["Steel! Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before thy kind had names.","Curse thee! Thou hittest like a believer."],
   attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The font is deep. I drink.","Every blessing they ever said over this water, I swallow."],
@@ -261,7 +261,7 @@ ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the firs
   prelude:["(Sunday morning, the twelfth. The cathedral of the twelfth, across the bay. The bells have stopped and the Cardinal lifts the water to bless it.)",
     "(The font is black to the brim. It does not spill down. It spills sideways, along the nave, toward the sea.)",
     "Thou brokest the glass, Raphon. An empty glass. Thy kin saw to that, one hour at a time.",
-    "Twelve of thee came down. One of me was dragged up! Whose down does this house remember?"]};
+    "Twelve of thee came down. One of me was dragged up!"]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
 // Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)
