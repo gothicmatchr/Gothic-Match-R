@@ -3,15 +3,18 @@
 // green silhouette, the arms (and pauldrons) in colour. 2x2 grid of the stage view (comp x 18..198, y 30..189) at 4x.
 // Writes art/refs/<key>_pose_ref.png (with pauldrons) and art/refs/<key>_pose_ref_bare.png (pauldrons off),
 // plus art/refs/<key>_pose_now.png (the full-colour figure at rest, for the look).
-// Usage: python3 -m http.server 8765 &   node tools/art/pose_refs.js Isolde 10
+// Usage: python3 -m http.server 8765 &   node tools/art/pose_refs.js Isolde 10   (add 2 for the second sheet, frames 4-7)
 const {chromium}=require('playwright'),fs=require('fs');
 const KEY=process.argv[2]||'Isolde',FIGHT=process.argv[3]||10;
+const SET2=process.argv[4]==='2';  // second sheet (frames 4-7): no weapon arm in any panel, the prompt describes the poses; files <key>_pose2_ref*
 const POSES=[  // rest, guard, pulled back, stab (the rig cannot foreshorten: the stab panel shows no weapon arm, the prompt describes it)
   {rU:5,rF:80,wr:0},{rU:-12,rF:-168,wr:-45},{rU:-30,rF:-190,lU:6,lF:10,wr:-45},{rU:5,rF:-345,lU:6,lF:10,wr:15,noR:1}];
+if(SET2)POSES.splice(0,4,...[0,1,2,3].map(()=>({rU:5,rF:80,wr:0,noR:1})));
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:393,height:736}});
   await p.goto(`http://localhost:8765/?art=v2&notitle&fight=${FIGHT}&noprelude&noassist&fresh=${Date.now()}`);await p.waitForTimeout(6000);
   const out=await p.evaluate(POSES=>{const C=Comp,cur=Pose.cur,S=4,W=180,Y0=30,H=159,G=16;
     Comp.on=false;  // stop the frame loop redrawing under us
+    C.frames=null;  // the rig body, not the painted pose frames (a foe that already has frames)
     const blank=c=>{const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o._rot={};return o};
     const keep={lU:C.lU,lF:C.lF,rU:C.rU,rF:C.rF};
     const grab=()=>C.x.getImageData(18,Y0,W,H).data.slice();
@@ -33,5 +36,5 @@ armpx=!blade&&full[k+3]&&(full[k]!==body[k]||full[k+1]!==body[k+1]||full[k+2]!==
     const n=document.createElement('canvas');n.width=W*S;n.height=H*S;const nx=n.getContext('2d');nx.fillStyle='#ff00ff';nx.fillRect(0,0,n.width,n.height);nx.imageSmoothingEnabled=false;nx.drawImage(C.c,18,Y0,W,H,0,0,W*S,H*S);
     return [a,bb,n.toDataURL()]},POSES);
   const k=KEY.toLowerCase(),w=(f,d)=>fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));
-  w(`art/refs/${k}_pose_ref.png`,out[0]);w(`art/refs/${k}_pose_ref_bare.png`,out[1]);w(`art/refs/${k}_pose_now.png`,out[2]);
-  console.log('wrote art/refs/'+k+'_pose_ref(.png,_bare.png,_now.png)');await b.close()})();
+  const n=SET2?'pose2':'pose';w(`art/refs/${k}_${n}_ref.png`,out[0]);w(`art/refs/${k}_${n}_ref_bare.png`,out[1]);if(!SET2)w(`art/refs/${k}_pose_now.png`,out[2]);
+  console.log('wrote art/refs/'+k+(SET2?'_pose2_ref(.png,_bare.png)':'_pose_ref(.png,_bare.png,_now.png)'));await b.close()})();

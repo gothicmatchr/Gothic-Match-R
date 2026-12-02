@@ -601,7 +601,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
-    if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[0,1,2,3].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
+    if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[...Array(Math.round(pi.width/180)).keys()].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
         c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true);Comp.sig=''});
     if(AM.cloak)load('img/bodies/'+ak+'_cloak.png?v=dev',ci=>{Comp.cloak=ci;Comp.sig=''});
     if(AM.bare)load('img/bodies/'+ak+'_bare.png?v=dev',bi=>{Comp.bare=bi;Comp.sig=''});  // tools/art/strip_cloak.py

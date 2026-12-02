@@ -16,7 +16,8 @@ TINT = {'Lorcan', 'Oren', 'Isolde'}
 QMATCH = {'Isolde'}
 HEADBOX = {}  # fraction of the panel's height that is head (above the shoulders)
 LANDMARK = {'Oren': (8.6, 10, -43), 'Isolde': (8.55, -6, -20)}  # GPT px per art px, GPT x/y of the face rect's (0,0) in panel 1 (panels = width/3 apart)
-FULL = {'Dask', 'Morwen', 'Varro', 'Jack', 'Lorcan', 'Oren', 'Isolde'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
+FULL = {'Dask', 'Morwen', 'Varro', 'Jack', 'Lorcan', 'Oren'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
+INNER = {'Isolde': (40, 55, 12, 13, 66)}  # cx, cy, rx, ry, last row of an oval over brows, eyes, mouth (Jamil 2 Dec: her jaw deformed, hair edge cut)
 (X, Y, W, H), FM = FIG[KEY]; low = KEY.lower()
 RAMPS = json.loads(subprocess.check_output(['node', '-e', "const vm=require('vm'),fs=require('fs');const c={};vm.createContext(c);"
   "vm.runInContext(fs.readFileSync('js/palette.js','utf8').replace(/\\bconst RAMPS\\b/,'RAMPS'),c);console.log(JSON.stringify(c.RAMPS))"], cwd=ROOT))
@@ -62,6 +63,9 @@ for i in (1, 2):
   e, m = grid(*g[i]); d = (np.abs(e - calm).sum(-1) > 40) & m & face
   d = ndimage.binary_closing(d, np.ones((2, 2))) & face & m
   if KEY in FULL: d = face & m
+  if KEY in INNER:  # an oval over brows, eyes and mouth: GPT's jaw and hair edge never replace the sprite's
+    cx, cy, rx, ry, ymax = INNER[KEY]; yy, xx = np.mgrid[:H, :W]
+    d = (((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1) & (yy <= ymax) & m
   # skin never lighter than the body's own lightest step (Dask 2 Dec: GPT's cheek light snapped to a salmon step he doesn't use)
   SK = np.array([[int(h[i:i+2], 16) for i in (1, 3, 5)] for h in RAMPS['skin']]); bi = [j for j in range(len(SK)) if ((base[..., :3] == SK[j]).all(-1) & (base[..., 3] > 0)).sum() > 20]
   if bi:

@@ -242,7 +242,7 @@ function slashLand(d0,part,hitI,col){const d=part===undefined?d0:part;{const i=h
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
   const br=cv.getBoundingClientRect();const n=big?5:3;
-  const st=Pose.style||'chop',ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;
+  const st0=Pose.style||'chop',st=st0==='pstab'||st0==='pfeint'?'thrust':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
   if(st==='rend'){  // Zabulon's rend: the hack bites in short and steep; the rip drags a long tear trail down the board
     const rip=hitI>0,cx=br.left+br.width*(.4+.2*Math.random());
     for(let i=0;i<(rip?3:2);i++)slashes.push({x:cx+(i-1)*br.width*.06,y:br.top+br.height*(rip?.5:.22),a:-1.5+Math.random()*.08,len:br.height*(rip?.85:.3),t:-i*.05,w:rip?11:7});

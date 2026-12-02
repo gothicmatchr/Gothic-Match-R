@@ -1,0 +1,55 @@
+Attach: isolde_pose_now.png, isolde_poses_painted.png, isolde_pose2_ref.png, palette.js. Paste this (reply 1). Then send
+isolde_pose2_ref_bare.png with the line at the bottom (reply 2). Best in the same chat that painted the first four poses.
+
+---
+
+isolde_poses_painted.png shows the four arm poses you painted for Isolde: rest, guard, pulled back, stab. They work in the
+game. Now I need FOUR MORE poses of the same arms, so she has a small suite of elegant knife attacks: precise, close to the
+body, like a trained duellist. No big swings, nothing raised above her head.
+
+isolde_pose2_ref.png is a 2x2 grid. In every panel her body is a flat green silhouette, the background magenta, and only her
+other arm (image left) is drawn. Paint her WEAPON arm (image right, with its shoulder plate) in these poses, and repaint the
+other arm with small changes for balance:
+
+1. top left, CROSS LOAD: the weapon fist drawn across her body to the image-LEFT shoulder, near her collarbone below the
+   chin; elbow forward across her chest, forearm level. Coiled for a backhand cut. The face stays clear.
+2. top right, CROSS CUT: the cut has just passed. The arm swept out and down to image RIGHT, almost straight, the fist low by
+   her hip and a little out beyond her body, knuckles up.
+3. bottom left, LOW COIL: the weapon fist drawn back low at her image-right hip, elbow behind her, forearm pointing forward.
+   Coiled for a rising thrust.
+4. bottom right, RISING THRUST: from the hip she drives the arm forward and a little up, straight at the viewer. The forearm
+   strongly FORESHORTENED (short and wide), the closed fist large, knuckles down, in the lower middle of the panel at her
+   chest height.
+
+Rules:
+- Exactly the same arms as isolde_poses_painted.png: same sleeve, same leather bracer, same shoulder plate, same skin, same
+  pixel size. Match their colours and materials.
+- The SHOULDER PLATES (pauldrons) belong to the arms: paint each one on its shoulder, turning with the arm.
+- Every fist stays fully inside its panel, never in the bottom fifth (my stage crops there).
+- Closed EMPTY fists: fingers curled tight, no weapon, nothing in the hand (the knife is drawn in by code later).
+- Do NOT paint the body, the face or the background: leave the green silhouette exactly flat pure green (#00FF00) and the
+  background exactly flat pure magenta (#FF00FF). I cut both out, so any pixel of shading on them ruins the cut. The arm may
+  cover the green wherever it lies in front of her body.
+- Same panel layout and size as isolde_pose2_ref.png: four panels, 2x2, magenta gaps between them. Each art pixel is a 4x4 block.
+- Hand-made pixel art, not a rendered illustration: flat colour blocking, simplified shapes, unblended colours. Each material
+  gets 3-4 tones (dark, mid, light, a rare highlight) in clean clusters with hard edges.
+- Matte: cloth, skin and leather are matte; metal dull and worn with one small highlight, no glossy sheen, no glare streaks.
+- Plain, even light from the upper left. No rim light, no glow, no bloom, no deep shadows.
+- No grain, no speckle, no noise texture, no fine scratches, no skin pores or photo wrinkles.
+- Curves and edges step evenly (1-1-2-2 pixels), no ragged stair-steps. Clean hard outlines in the darkest obsidian tones.
+- Every pixel a colour from palette.js. No anti-aliasing, no gradients, no blur.
+- No blood anywhere.
+
+---
+
+Reply 2 (attach isolde_pose2_ref_bare.png):
+
+Now the same four poses, identical in every way, but her shoulder plates are broken off: paint the bare leather sleeve
+shoulders instead, exactly like the bottom row of your earlier bare sheet. Same rules: flat green body, flat magenta
+background, empty closed fists.
+
+---
+
+Save GPT's replies as art/raw/isolde_poses2_gpt.png and art/raw/isolde_poses2_bare_gpt.png, then:
+python3 tools/art/import_poses.py ramps.json Isolde 2 && (add frames 4-7 to SW in pose_swords.py) python3 tools/art/pose_swords.py ramps.json Isolde
+Strikes in js/pose.js: pcross 4 -> 5 (+ a return 5 -> 4 as a second hit), prise 6 -> 7.

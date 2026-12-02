@@ -80,7 +80,10 @@ const Pose=(()=>{
       K(.95,'in',{rU:62,rF:12,lU:60,lF:60,lean:10,ty:12,sc:1.16},1),              // held a beat, hooked in... then ripped down the rest: the second hit, a tear trail
       K(1.12,'out',{rU:70,rF:16,lU:60,lF:60,lean:11,ty:13,sc:1.16})]},
     // pose frames (Jamil 2 Dec): painted key frames swapped whole, no rotation. p.f = frame (0 rest, 1 guard, 2 pulled back, 3 stab)
-    pstab:{k:[K(.24,'out',{lean:-3,ty:-1,sc:.99,f:2}),K(.34,'in',{lean:8,ty:10,sc:1.12,f:3},1),K(.56,'out',{lean:8,ty:10,sc:1.12,f:3})]},
+    pstab:{k:[K(.24,'out',{lean:-3,ty:-1,sc:.99,f:2}),K(.34,'in',{lean:7,ty:4,sc:1.1,f:3},1),K(.56,'out',{lean:7,ty:4,sc:1.1,f:3})]},
+    // the double stab (Jamil 2 Dec: a second strike): a quick first thrust, snapped back to the coil, then the real one; two hits
+    pfeint:{k:[K(.20,'out',{lean:-3,ty:-1,sc:.99,f:2}),K(.28,'in',{lean:4,ty:2,sc:1.05,f:3},1),K(.42,'out',{lean:-4,ty:-1,sc:.99,f:2}),
+      K(.52,'in',{lean:8,ty:4,sc:1.11,f:3},1),K(.74,'out',{lean:8,ty:4,sc:1.11,f:3})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -106,8 +109,8 @@ const Pose=(()=>{
     Miguel:{rest:{rU:5,rF:80,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
     Zabulon:{rest:{rU:5,rF:80},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
   let PER={};
-  let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab
-  function useFrames(v){FRM=!!v;if(FRM)PER={...PER,styles:['pstab']}}
+  let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab / pfeint
+  function useFrames(v){FRM=!!v;if(FRM)PER={...PER,styles:['pstab','pfeint']}}
   function frame(){if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
   function setFoe(key){FRM=false;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down

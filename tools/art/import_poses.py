@@ -3,12 +3,14 @@
 art/refs/<key>_pose_ref(.png,_bare.png): 2x2 panels, body flat green, background magenta. Each panel is snapped to the
 art grid (180x159 = the stage view, comp x 18..198, y 30..189) on the foe's own ramps; green and magenta are cut out.
 -> img/bodies/<Key>_poses.png: 4 frames x 2 rows (with pauldrons, without), 720x318. Set "poses":1 in js/art_manifest.js.
-Usage: python3 tools/art/import_poses.py ramps.json Isolde   (reads art/raw/<key>_poses_gpt.png, <key>_poses_bare_gpt.png)"""
-import json, sys, re
+Usage: python3 tools/art/import_poses.py ramps.json Isolde [2]   (reads art/raw/<key>_poses(2)_gpt.png, <key>_poses(2)_bare_gpt.png;
+2 = the second sheet, frames 4-7)"""
+import json, sys, re, os
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 R = json.load(open(sys.argv[1])); KEY = sys.argv[2]; low = KEY.lower(); W, H = 180, 159
+SET2 = len(sys.argv) > 3 and sys.argv[3] == '2'; NM = 'poses2' if SET2 else 'poses'  # second sheet = frames 4-7, appended
 src = open('js/enemies.js').read(); m = re.search(r"key:'%s'[^\n]*?ramps:\[([^\]]*)\]" % KEY, src)
 fams = [f.strip(" '") for f in m.group(1).split(',')] if m else list(R)
 P = np.array([[int(h[i:i+2], 16) for i in (1, 3, 5)] for f in fams for h in R[f]], float)
@@ -28,16 +30,20 @@ def marks(g):
   # and the middle of the head 40% of the way down
   ys = np.nonzero(g.any(1))[0]; t, b = ys[0], ys[-1] + 1; r = int(t + (b - t) * .4); xs = np.nonzero(g[r])[0]
   return t, b, (xs[0] + xs[-1] + 1) / 2, r
-REF = np.asarray(Image.open(f'art/refs/{low}_pose_ref.png').convert('RGB'), float)
+REF = np.asarray(Image.open(f'art/refs/{low}_pose{"2" if SET2 else ""}_ref.png').convert('RGB'), float)
 RM = []
 for i in range(4):
   pn = REF[(i // 2) * (H * 4 + 16):(i // 2) * (H * 4 + 16) + H * 4:4, (i % 2) * (W * 4 + 16):(i % 2) * (W * 4 + 16) + W * 4:4]; RM.append(marks(green(pn)))
-def snap(p, i):
-  rt, rb, rc, rr = RM[i]; gt, gb, gc, gr = marks(green(p)); k = (gb - gt) / (rb - rt)  # GPT px per art px
+# frames whose arm is pulled up toward the shoulder (Jamil 2 Dec: the stab's fist sat below his stage): rows under y0 are
+# sampled from GPT's painting stretched by 1/f, so the forearm foreshortens more and the fist rises (clean, no pixel squash)
+LIFT = {'Isolde': {(0, 3): (84, .72, 76), (1, 3): (90, .64, 76)}}  # (row, frame): (y0, f, x from which the weapon arm starts)
+def snap(p, i, row):
+  rt, rb, rc, rr = RM[i]; lf = LIFT.get(KEY, {}).get((row, i + 4 * SET2)); gt, gb, gc, gr = marks(green(p)); k = (gb - gt) / (rb - rt)  # GPT px per art px
   o = np.zeros((H, W, 4), np.uint8)
   for y in range(H):
     for x in range(W):
-      cx, cy = gc + (x + .5 - rc) * k, gt + (y + .5 - rt) * k
+      ya = y + .5 if not lf or y < lf[0] or x < lf[2] else lf[0] + (y + .5 - lf[0]) / lf[1]
+      cx, cy = gc + (x + .5 - rc) * k, gt + (ya - rt) * k
       if cx < 0 or cy < 0 or cx >= p.shape[1] or cy >= p.shape[0]: continue  # outside GPT's panel (negative slices wrapped round)
       blk = p[max(0, int(cy - k * .2)):int(cy + k * .2) + 1, max(0, int(cx - k * .2)):int(cx + k * .2) + 1].reshape(-1, 3)
       if not len(blk): continue
@@ -49,6 +55,11 @@ def snap(p, i):
     if sz[i] < 12: o[lab == i + 1] = 0  # keyed-edge crumbs
   return o
 out = np.zeros((2 * H, 4 * W, 4), np.uint8)
-for r, f in enumerate([f'art/raw/{low}_poses_gpt.png', f'art/raw/{low}_poses_bare_gpt.png']):
-  for i, p in enumerate(panels(f)): out[r * H:(r + 1) * H, i * W:(i + 1) * W] = snap(p, i)
+for r, f in enumerate([f'art/raw/{low}_{NM}_gpt.png', f'art/raw/{low}_{NM}_bare_gpt.png']):
+  for i, p in enumerate(panels(f)): out[r * H:(r + 1) * H, i * W:(i + 1) * W] = snap(p, i, r)
+if SET2:  # keep frames 0-3 of the sheet, put 4-7 after them (re-run pose_swords.py after either sheet)
+  old = np.array(Image.open(f'img/bodies/{KEY}_poses.png').convert('RGBA'))[:, :4 * W]; out = np.concatenate([old, out], 1)
+elif os.path.exists(f'img/bodies/{KEY}_poses.png'):
+  old = np.array(Image.open(f'img/bodies/{KEY}_poses.png').convert('RGBA'))
+  if old.shape[1] > 4 * W: out = np.concatenate([out, old[:, 4 * W:]], 1)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{KEY}_poses.png', optimize=True); print('saved img/bodies/%s_poses.png' % KEY)
