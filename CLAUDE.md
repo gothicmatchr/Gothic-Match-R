@@ -31,7 +31,7 @@ css/game.css (`.art2` V2 rules at the end) · audio/ · fonts/ · tools/tests (b
 - `money` gold · `satchel[2]` items (SATCHEL) (`gothicmatchr-satchel`) · `relicUses`, `lanternCd`.
 - `Prog.p` permanent {owned, equipped, wins, runs, trader} (`gothicmatchr-progress`);
   `Prog.run` {order, next boons, journal} (`gothicmatchr-run`).
-- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, Isolde, [Gang|secret Lorcan], Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; flaming-stone portal, full-heal rage; docs/NOTES.md Story): 12 fights, both finales on 12 August.
+- Route (ROUTE in progress.js): Jack, Harrow, [Varro|Morwen], August, [Oren|the other], Dask, [secret island: Miguel, if Dask is soundly beaten and paid 960 gold], August2, [Gang|secret Lorcan], Isolde (Jamil 2 Dec: the bay road before the sea-caves), Aisling, August3, Zabulon (hell's lieutenant, the real finale at Sunday mass; flaming-stone portal, full-heal rage; docs/NOTES.md Story): 12 fights, both finales on 12 August.
 
 ## Current milestone
 Playtest build: 3-turn rhythm, cleave chains + per-enemy counters, branching route map (secret Lorcan, grey-men filler),
