@@ -25,7 +25,7 @@ const HD=(()=>{
     August2:{light:[220,146,'cool'],glows:[[220,146,20,'verdigris',.45],[60,15,14,'moon',.35]]},
     Lorcan:{light:[217,22,'cool'],rays:{x:217,y:22,beams:[[-.4,7,.13],[-.6,4,.09]]},glows:[[217,22,16,'moon',.4],[68,130,22,'gold',.3]]},
     Isolde:{light:[235,121,'green'],glows:[[235,124,26,'verdigris',.45],[24,30,14,'moon',.3]],candles:[[78,71]]},
-    Aisling:{light:[204,97,'rose'],rays:{x:204,y:97,beams:[[-.25,10,.24],[-.45,7,.16]]},candles:[[42,122]]},
+    Aisling:{light:[45,120,'green'],glows:[[45,120,18,'verdigris',.45],[233,133,14,'verdigris',.35]],candles:[[14,112],[24,154],[85,159],[83,206],[197,226],[249,187],[216,201]]},
     August3:{light:[132,40,'cool'],rays:{x:132,y:40,beams:[[.2,8,.24],[-.2,8,.2],[0,10,.16]]},candles:[[42,122]]},
     Gang:{light:[128,30,'cool']},
     Miguel:{light:[127,40,'cool'],rays:{x:127,y:40,beams:[[.2,8,.22],[-.2,8,.18]]},candles:[[42,120]]},
