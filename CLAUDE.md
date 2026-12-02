@@ -75,6 +75,9 @@ store assets, privacy policy, closed test).
 - **Morwen GPT repaint (2 Dec):** `FAM=violet,vsteel import_body.py art/raw/morwen_body_armoured_gpt.png ramps.json Morwen
   art/raw/morwen_body_bare_gpt.png` (FAM env adds ramps), GPT's face kept (Jamil preferred it to her old one); hurt/angry = `import_faces3.py Morwen`
   (GPT, FULL mode) + 3 stray pixels by the angry mouth hand-fixed (x 44,42,46 / y 58,60,60 in panel 3). Prompt tools/art/morwen_body_gpt_prompt.txt. Arms/fists unchanged.
+- **Varro GPT repaint (2 Dec):** `python3 tools/art/import_varro_gpt.py ramps.json` (snaps both GPT paintings on their own alpha;
+  pieces = armoured minus bare: Hat = hat+bandana, Mail = the rest). img/faces/Varro.png blank until GPT faces (varro_faces_gpt_prompt.txt).
+  Rig sleeves are still the old navy coat (his new coat is brown): offered a recolour.
 - **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)
