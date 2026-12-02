@@ -13,3 +13,5 @@ dist/
 build/
 *.map
 ramps.json
+art/gpt_pack/
+art/gpt_pack.zip
