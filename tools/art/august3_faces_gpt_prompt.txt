@@ -1,0 +1,20 @@
+August3 hurt and angry faces (Jamil, 2 Dec 2026). One image. Attach: art/raw/august3_faces_ref.png (three copies of his
+current head, 80x66 art px each at 8x, 40 px gaps), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Save as art/raw/august3_faces_gpt.png. Import (to write when it arrives): the three panels go to img/faces/August3.png as the
+calm / hurt / angry expression layers at base-canvas rect (50,30,80,66); only the face and beard are taken, hair stays his own.
+
+=== Prompt ===
+Repaint this sheet of three heads of the same man, keeping the exact layout of august3_faces_ref.png: same canvas size, three panels in the same places, each head the same size and position, magenta between them.
+Original gothic pixel art in exactly the style of style_ref_gpt.png and of the reference heads themselves (same pixel size, same colours, same hair, same beard), no likeness of any existing character.
+He is a knight who has become an angel: long brown hair parted in the middle, a full brown beard, grey-blue eyes.
+Change ONLY his expression (eyes, brows, the skin around them, the mouth inside the beard). Hair, head shape, beard outline and outline stay exactly as in the reference.
+1. LEFT, calm: keep it exactly as in the reference.
+2. MIDDLE, hurt: he has just taken a heavy blow. Eyes squeezed half shut, brows pulled up and together in pain, a wince, mouth slightly open with teeth set. No blood, no wounds.
+3. RIGHT, angry: righteous fury. Brows pulled hard down and together, eyes wide and fierce, a deep crease between the brows, mouth open in a shout showing the upper teeth inside the beard.
+
+=== Art rules ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere, the same as the reference (each art pixel is an 8x8 block). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- No blood. No hands, no weapons, nothing on his head.
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same layout and sizes as the reference, only the expressions changed, one pixel size, palette colours only.
