@@ -55,13 +55,26 @@ shorter enemy turns, Story mode (Options > Mode, blows ×0.75), one slingshot at
 (cleave slid onto cleave also clears its row, gold side arrows), special-forming lean-in, Square gem lightened (colour-blind check),
 helmet covers the face for slingshot skin hits. Waiting on Jamil: Morwen balance, Original vs Remix sound default, where curse.ogg plays.
 Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road).
-Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rest guards and THREAT hold
-the blade upright by the shoulder so it stays on stage (stage shows comp x 18..198, y <189). Harrow's head grown 1.3x. To playtest: Varro + Andressa, Lorcan's
+Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rests now lower the arm across the chest (2 Dec),
+THREAT still holds the blade upright by the shoulder so it stays on stage (stage shows comp x 18..198, y <189). Harrow's head grown 1.3x. To playtest: Varro + Andressa, Lorcan's
 rubble, August2's mocking heal, the three strike styles, the new killing blow (bell, music cut) and the finale reveal sprite.
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (2 Dec 2026, late night) — start here
+## Session handoff (2 Dec 2026, night 2) — start here
+- **Done (all live on main):** multi-strike callout smaller (strikeBanner tsz .46) and rail glow ends rounded; foes REST with the
+  weapon arm across the chest (pose.js PERSONA rest rU 5 / rF 80; Harrow 18/108; Dask arms folded; Aisling, Jack, Morwen unchanged;
+  THREAT guard and wind-ups still raise the blade upright: offered to lower, not asked); Harrow pauldrons padS 1.22 (enemies.js, pixel.js).
+- **Backdrop light (hd2d.js):** candle/fire halos bigger + two-tone (CANDLE_R 18, per-light radius as 3rd value), new lights mapped
+  (Varro coach window, Lorcan windows + hut lantern, Isolde floor lantern, August2 town, Harrow window). Living flames: #hdFlame
+  canvas, the painted flame pixels brighten in a rising lick + tip flicks on the flicker beat (flameFind/flameTick; never darken:
+  Jamil saw dancing black pixels). August cliff and Gang fog have no painted light sources.
+- **Dask GPT repaint (done, Jamil: arms ok):** see "Re-run order" in Grip + wrist below; cloak = separate layer (Jamil's idea,
+  manifest `cloak`), hurt/angry faces via import_faces3.py Dask. Fists match body skin roster-wide (tools/art/match_fists.py).
+  Recipe to reuse for other foes: <key>_now.png + skin swatch + no-cloak/cloak refs from the sprite -> 3 GPT replies -> import.
+- **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (see "To do").
+
+## Session handoff (2 Dec 2026, late night)
 - **Done (all live on main):** chaos test (Playwright touch monkey: mashing, multi-touch, palm, holds, cancels, rotate, background;
   no crashes or stuck states) found one bug: a double-tap fell through Continue -> Next battle -> a road. Fix: uiArm() (fresh
   screens' buttons dimmed + untouchable .35 s). Scene parchment one fixed height game-wide (Story fit(), longest line in STORY).
