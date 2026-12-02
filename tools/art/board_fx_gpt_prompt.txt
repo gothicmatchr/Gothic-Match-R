@@ -1,0 +1,23 @@
+Attach: js/palette.js and art/raw/spells_a.png (your earlier spell sheet: match its style, pixel size and outline weight exactly). Send this whole prompt.
+Ask for ONE image back: board_fx.png. Upload it to art/raw/.
+
+Paint one sprite sheet of BOARD EFFECTS for the same gothic pixel-art match-3 battle game (dark fantasy, Castlevania: Symphony of the Night mood, but original). These play ON TOP of the gem board when an enemy attacks it, so they must read big, sharp and dramatic over busy gems.
+
+FORMAT (same as spells_a.png):
+- Square, 1024 x 1024 pixels. Pixel art at exactly 3x3 screen pixels per art pixel: every 3x3 block is one flat colour. One pixel size throughout.
+- Background flat magenta #FF00FF (keyed out). Never use magenta or pink inside an effect.
+- A grid of 6 columns x 6 rows. Each cell is 144 x 144 pixels (48 x 48 art pixels), separated by 2-pixel dark purple #800080 lines. Leftover space at the right and bottom stays magenta.
+- One effect per ROW, its 6 animation frames left to right.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no transparency. "Glow" = a bright core with stepped darker rings.
+- The game cannot rotate pixel art, so every direction below is painted INTO the frames exactly as described.
+- Scale: one gem on the board is 30 x 30 art pixels.
+- Rules: no blood or red liquid anywhere; no text, letters or runes; no skulls; no rapid strobing between frames (smooth steps).
+- No labels on the sheet.
+
+SHEET (board_fx.png), 6 rows:
+1. SWORD CUT, TILE (6 frames). A great sword's cut through the air, painted as a straight DIAGONAL streak running exactly from the BOTTOM-LEFT corner of the cell to the TOP-RIGHT corner, touching both corners, so cells laid corner to corner make one long unbroken cut across the whole board. Steel and ice: white-hot core line, moon + silver edges, a thin cold sapphire wake on the lower side. Frames: (1) a hair-thin bright glint, (2) full white-hot edge 2 px thick with a short wake, (3) the widest moment: a crescent wake 6-8 px thick, a few silver sparks flicking off the edge, (4) wake thinning and drifting down, (5) faint pale afterglow line, (6) almost gone, a few dim specks.
+2. SWORD CUT, TIP (6 frames). The leading point of the same cut, for the front end of the streak: the streak enters from the BOTTOM-LEFT corner and ends at the cell centre in a sharp bright point with a small star-shaped glint and sparks spraying forward toward the top-right. Same colours and the same 6 timing steps as row 1.
+3. CUT SCAR (6 frames). What the cut leaves in the board for a moment: the same bottom-left to top-right diagonal, corner to corner, as a dark sliced line (obsidian) with a pale icy edge on one side, like a slash in dark cloth. Frames fade from crisp to gone.
+4. SEA GUST, TILE (6 frames, a seamless loop). A cold gust of sea wind blowing LEFT TO RIGHT across the cell: two or three curling ribbons of pale wind (moon + silver, midnight shadow underneath) with flecks of salt spray, flowing horizontally. The left and right edges of every frame must join seamlessly so cells laid side by side make one long gust; frame 6 flows back into frame 1.
+5. SPRAY BURST (6 frames). Sea spray bursting off a gem as the wind tears it away to the right: a small puff of white foam and droplets (moon, silver, midnight) blooming, streaking to the right, breaking into flecks, gone.
+6. CHAIN LASH (6 frames). An iron chain whipping down onto a gem: frame 1 a few links streaking in from the top-left, frames 2-3 the chain snapping across the cell diagonally with motion streaks, frame 4 it wraps tight in a ring of links with a padlock clamped at the bottom, frames 5-6 a small dust puff and a silver glint as it settles. Dark iron (obsidian outline, silver ramp links, moon highlights). Keep the centre of the cell open after frame 4 so the gem shows through the ring.
