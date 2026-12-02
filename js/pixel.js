@@ -601,7 +601,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
         x.save();x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(ai,i*c.width,0,c.width,c.height,0,0,c.width,c.height);x.restore();c._rot={};c._up=null;c._bb=null});
       if(foe.eblade2)eldritchBlade(rig.lU.querySelector('.lF>canvas'));
       if(AM.pads)load('img/bodies/'+ak+'_pads.png?v=dev',pi=>{const u=[rig.lU.querySelector(':scope>canvas'),rig.rU.querySelector(':scope>canvas')];  // shoulder guards on the upper arms, same layout as _arms.png (panels 0 and 2)
-        Comp.pads=u.map((c,j)=>{if(!c)return null;const p=document.createElement('canvas');p.width=c.width;p.height=c.height;const x=p.getContext('2d'),k=(foe.armS||ARM_S)/(foe.armsBaked||ARM_S),[sx,sy]=rp(j?Comp.J.rS:Comp.J.lS);
+        Comp.pads=u.map((c,j)=>{if(!c)return null;const p=document.createElement('canvas');p.width=c.width;p.height=c.height;const x=p.getContext('2d'),k=(foe.armS||ARM_S)/(foe.armsBaked||ARM_S)*(foe.padS||1),[sx,sy]=rp(j?Comp.J.rS:Comp.J.lS);  /* padS: bigger pauldrons, grown about the shoulder on the same pixel grid (Harrow, Jamil 2 Dec) */
           x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(pi,j*2*c.width,0,c.width,c.height,0,0,c.width,c.height);p._rot={};return p});Comp.sig=''});
       scarVer++;Comp.sig=''})}
   if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);if(AM.strip!==0)stripBrow(x,X,Y,W,H);  // whole-head panels (August3) keep their brows

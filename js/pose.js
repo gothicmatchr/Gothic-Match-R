@@ -86,22 +86,23 @@ const Pose=(()=>{
   // the unskilled (Morwen, Poor Jack's act) let it hang at about 7 o'clock.
   // Each fighter's own resting stance, idle motion (hz; sway sizes in deg/px; jit = a fast tremble) and strike set.
   // slash for everyone but Aisling (Jamil 1 Dec, after the rebuilt overhead slash)
+  // rest (Jamil 2 Dec): the weapon arm lowered across the chest, not held upright by the shoulder; long blades low (fist at the lower chest) so they point to the far shoulder, clear of the face
   const PERSONA={
     Jack:{rest:{rU:4,rF:22,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab','slash']},
-    Harrow:{rest:{rU:-4,rF:-176,lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop','slash']},
-    Varro:{rest:{rU:-4,rF:-176},idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
-    August:{rest:{rU:-2,rF:-180,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
-    August2:{rest:{rU:-2,rF:-180,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
-    August3:{rest:{rU:-2,rF:-188,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
+    Harrow:{rest:{rU:18,rF:108,lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop','slash']},
+    Varro:{rest:{rU:5,rF:80},idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
+    August:{rest:{rU:5,rF:80,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
+    August2:{rest:{rU:5,rF:80,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
+    August3:{rest:{rU:5,rF:80,lean:1},idle:{hz:.9,ty:1,rF:4,lean:.6},styles:['slash','chop','flick']},
     Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop','slash']},
-    Oren:{rest:{rU:-3,rF:-186},idle:{hz:.3,ty:.5},styles:['hack','slash']},
-    Dask:{rest:{rU:-5,rF:-184,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge','slash']},
-    Lorcan:{rest:{rU:-4,rF:-198},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack','slash']},
-    Isolde:{rest:{rU:-6,rF:-172,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
+    Oren:{rest:{rU:5,rF:80},idle:{hz:.3,ty:.5},styles:['hack','slash']},
+    Dask:{rest:{rU:5,rF:80,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge','slash']},
+    Lorcan:{rest:{rU:5,rF:80},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack','slash']},
+    Isolde:{rest:{rU:5,rF:80,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
     Aisling:{rest:{rU:-4,rF:-186,wr:0},threat:{lU:0,lF:0,wr:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
-    Gang:{rest:{rU:-4,rF:-176,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack','slash']},
-    Miguel:{rest:{rU:-8,rF:-184,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
-    Zabulon:{rest:{rU:-5,rF:-192},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
+    Gang:{rest:{rU:5,rF:80,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack','slash']},
+    Miguel:{rest:{rU:5,rF:80,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
+    Zabulon:{rest:{rU:5,rF:80},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
   let PER={};
   function setFoe(key){PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
