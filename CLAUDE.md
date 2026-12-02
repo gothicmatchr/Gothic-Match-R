@@ -72,6 +72,9 @@ store assets, privacy policy, closed test).
 - **Dask GPT repaint (done, Jamil: arms ok):** see "Re-run order" in Grip + wrist below; cloak = separate layer (Jamil's idea,
   manifest `cloak`), hurt/angry faces via import_faces3.py Dask. Fists match body skin roster-wide (tools/art/match_fists.py).
   Recipe to reuse for other foes: <key>_now.png + skin swatch + no-cloak/cloak refs from the sprite -> 3 GPT replies -> import.
+- **Morwen GPT repaint (2 Dec):** `FAM=violet,vsteel import_body.py art/raw/morwen_body_armoured_gpt.png ramps.json Morwen
+  art/raw/morwen_body_bare_gpt.png` (FAM env adds ramps), then her OLD face pixels grafted back (Jamil loves her face; same place,
+  so img/faces/Morwen.png expressions still fit). Prompt tools/art/morwen_body_gpt_prompt.txt. Arms/fists unchanged.
 - **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)

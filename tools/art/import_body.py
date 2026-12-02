@@ -16,6 +16,7 @@ low = key.lower()
 GAPS = os.environ.get('GAPS') == '1'
 GW, GH, REF_S = 180, 153, 6
 FAM = ['obsidian', 'midnight', 'moon', 'oxblood', 'gold', 'verdigris', 'skin', 'leather', 'bone', 'silver']
+if os.environ.get('FAM'): FAM += os.environ['FAM'].split(',')  # FAM=violet,vsteel: extra ramps for a figure whose colours live there (Morwen)
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in FAM for c in ramps[k]], float)
 pieces = np.asarray(Image.open(f'art/raw/{low}_pieces_ref.png').convert('RGBA'))
 im = np.asarray(Image.open(src).convert('RGB'), float)
