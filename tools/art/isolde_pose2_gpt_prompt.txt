@@ -5,7 +5,7 @@ vambraces instead of her leather sleeves and wrapped bracers, crossed with the w
 
 ---
 
-isolde_poses_painted.png shows the four arm poses you painted for Isolde: rest, guard, pulled back, stab. They work in the
+isolde_poses_painted.png shows the four arm poses already painted for Isolde: rest, guard, pulled back, stab. They work in the
 game. Now I need FOUR MORE poses of the same arms, so she has a small suite of elegant knife attacks: precise, close to the
 body, like a trained duellist. No big swings, nothing raised above her head.
 
