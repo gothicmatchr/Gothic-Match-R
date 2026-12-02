@@ -2179,8 +2179,9 @@ else if(QS.get('from')){const k=(FOES[+QS.get('from')-1]||{}).key,i=ROUTE.findIn
   if(i>=0){freshRun();if(typeof ROUTE[i]!=='string'&&!ROUTE[i].extra)Prog.choose(i,k);fi=i}}
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
 if((Prog.p.wins&&Prog.p.wins.Zabulon)||QS.has('night'))Night.open();  // ?night: opens the Long Night on the title (testing)
-const nightOpt=()=>{const b=Night.best();return b.open?{best:b.top&&b.top[0]?b.top[0].s:0,go:()=>{freshRun();Night.start();score=0;fi=0;battle()}}:null};
+const nightOpt=()=>{const b=Night.best();return{open:!!b.open,best:b.top&&b.top[0]?b.top[0].s:0,go:()=>{freshRun();Night.start();score=0;fi=0;battle()}}};
+const galleryOpt=()=>({open:(Night.best().cleared||0)>0});  // the Gallery opens after the first Long Night cleared
 if(resumeAt||fsave){const fo=Prog.forkOpts(fi),unpicked=!fsave&&fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
-    {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(NIGHT_ON?'The Long Night · ':'')+(unpicked?'':FOES[ORD()].name+' · ')+(NIGHT_ON?'score '+((Night.run()||{}).total||0):journalDateFor(fi)),night:nightOpt()})}
-else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening,{night:nightOpt()});else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
+    {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(NIGHT_ON?'The Long Night · ':'')+(unpicked?'':FOES[ORD()].name+' · ')+(NIGHT_ON?'score '+((Night.run()||{}).total||0):journalDateFor(fi)),night:nightOpt(),gallery:galleryOpt()})}
+else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening,{night:nightOpt(),gallery:galleryOpt()});else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
