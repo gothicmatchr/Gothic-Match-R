@@ -1750,7 +1750,8 @@ function kindRowSync(){if(!mv||phase!=='player')return;if(!kindRow||kindRow.end)
   for(const t of mv.kinds)if(t!==RED&&!kindRow.k.includes(t)&&kindRow.k.length<4){kindRow.k.push(t);kindRow.at.push(performance.now())}}
 // the board's top rail is the counter (Jamil): 4 segments split by gold lozenge studs; a segment warms for each kind matched,
 // filling left to right, then breathes very slowly; on the extra strikes the lit ones brighten. Drawn 1 art px per CSS px.
-let railC=null;const RAIL_UP=14;let RAIL_SPILL=40;
+let railC=null;const RAIL_UP=14,RAIL_GLOW=.5,RAIL_CORE=.45;  // lit rail at rest: glow and white core dimmed (Jamil 2 Dec)
+let RAIL_SPILL=40;
 function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(!railC){railC=document.createElement('canvas');railC.id='rail';box.appendChild(railC)}
   RAIL_SPILL=Math.round(cell*.55);/* Jamil: the glow reached too far into the gems; halved */if(railC._sz!==size||!railC._bw){railC._sz=size;railC._bw=box.clientWidth}  /* re-measure while 0: the board is hidden during the pre-fight scene */const W=railC._bw+8,H=RAIL_UP+9+RAIL_SPILL;if(railC.width!==W||railC.height!==H){railC.width=W;railC.height=H;railC.style.width=W+'px';railC.style.height=H+'px';railC.style.top=(-4-RAIL_UP)+'px';railC._k=''}
@@ -1768,13 +1769,13 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
       ex=Math.max(ex,x0-6+(x1-x0+6)*Math.min(1,age/.35)*sa(i));gl=Math.max(gl,1+.3*Math.max(burst,boost))}
     const sx=L-2,w=Math.max(1,ex+4-sx),f=Math.min(.45,10/w),gr=x.createLinearGradient(sx,0,sx+w,0),c=G[5];
     gr.addColorStop(0,glowA(c,0));gr.addColorStop(f,glowA(c,1));gr.addColorStop(1-f,glowA(c,1));gr.addColorStop(1,glowA(c,0));x.fillStyle=gr;
-    for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*.75*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
-    for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*.58*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
+    for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*RAIL_GLOW*.75*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
+    for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*RAIL_GLOW*.58*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
       burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*sa(i),xe=x0+(x1-x0)*fill;if(br<=0)continue;
-    for(let X=x0;X<xe;X++){const hot=boost>.2||burst>.2;
-      p(X,0,G[6],br);p(X,1,G[6],br);p(X,2,G[5],br);p(X,3,'#fff6e0',br);p(X,4,'#ffffff',br);p(X,5,'#fff6e0',br);p(X,6,G[5],br);p(X,7,G[6],br*.9);p(X,8,G[5],br*.7)}
+    for(let X=x0;X<xe;X++){const hot=boost>.2||burst>.2,c=br*(hot?1:RAIL_CORE),e=br*(hot?1:.8);  // calm once lit: the white core only flares as it lights or fires (Jamil: it pulled the eye)
+      p(X,0,G[6],e);p(X,1,G[6],e);p(X,2,G[5],e);p(X,3,'#fff6e0',c);p(X,4,'#ffffff',c);p(X,5,'#fff6e0',c);p(X,6,G[5],e);p(X,7,G[6],e*.9);p(X,8,G[5],e*.7)}
     // the flare that runs along the segment as it lights, then the head bursts at the end
     if(age<.85||boost>0){const hx=age<.35?xe:(x0+x1)/2,hz=age<.35?64:30+(x1-x0)*1.2*(boost>0?boost:burst),ha=age<.35?1:Math.max(burst,boost);
       x.globalAlpha=al*ha;x.drawImage(halo('#fff2c4'),Math.round(hx-hz/2),Math.round(O+4-hz/2),Math.round(hz),Math.round(hz));
