@@ -1,0 +1,22 @@
+Attach 2 images: art/refs/power_icons_ref.png (the four icons now: what each one is, and the layout) and js/palette.js.
+Ask for power_icons_gpt.png back: 1024 x 512, the same 4 x 2 grid on solid #FF00FF magenta.
+
+Repaint these four game icons as original gothic pixel art (16-bit-era dark-fantasy inventory icons, Castlevania-era mood, no likeness of any existing game's icons). Keep the layout exactly: 4 columns x 2 rows, each icon centred in its 256 x 256 cell, about the same size as now.
+
+Each icon is shown in the game only 32 pixels wide, so design it on a 16 x 16 PIXEL GRID: every art pixel is a 16 x 16 block in your picture. Bold, simple, instantly readable silhouettes; big shapes, few details; a clean dark outline 1 art pixel wide all round. No fine lines thinner than one art pixel.
+
+The four icons (left to right). They are powers the player charges by matching gems:
+1. WARD: a heater shield (flat top, pointed bottom) with a raised cross or boss. A protective charm.
+2. GOLD: a leather coin purse tied at the neck, tipping over, a coin spilling out of its mouth.
+3. GROW: a 3 x 3 block of square stones/tiles, the centre tile brighter, as if the middle one spreads to the rest.
+4. SHATTER: a large gem cracking in two down the middle, the halves leaning apart, small shards falling below.
+
+Two rows, SAME SILHOUETTES PIXEL FOR PIXEL: the bottom row is the top row recoloured, nothing moved. In the game the bottom-row colours rise up through the top-row icon as the power charges, so the outlines must match exactly.
+- TOP ROW (empty, not charged): dull, cold, unlit: iron and pewter greys (silver ramp), the purse in plain dark leather. Quiet, not glowing.
+- BOTTOM ROW (charged): the same icon filled with its gem's colour, bright and rich: Ward in sapphire blue, Gold in gold (purse leather stays leather, the coin and ties turn gold), Grow in amethyst violet, Shatter in garnet pink-red. Brighter highlights, still no glow.
+
+Art rules:
+- Every pixel must be a colour from js/palette.js (RAMPS: obsidian, silver, leather, sapphire, gold, amethyst, garnet, ...). No other colours, no anti-aliasing, no gradients, no blur, no glow, no drop shadows.
+- One pixel size everywhere. Light from the upper left. Outlines in the darkest obsidian tones.
+- No text, no numbers, no frames or borders around the icons.
+- Solid pure magenta (#FF00FF) background, with no magenta or pink bleeding into the edges.
