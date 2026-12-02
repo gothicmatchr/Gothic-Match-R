@@ -61,7 +61,24 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (2 Dec 2026) — start here
+## Session handoff (2 Dec 2026, evening) — start here
+- **Done (all live on main):** Miguel's island = "tomorrow afternoon" everywhere (Dask's offer, route note); HUD first pass (13 px
+  stage text, ghost flask in empty slots; Jamil: NO power names, NO HP numbers); Vane back to the old weary man (GPT bust,
+  `import_vane.py ramps.json art/raw/vane_old_gpt.png`); GPT power icons (img/ui/power_icons.png, import_power_icons.py; chestArt
+  fills the charged row up); Lorcan calls Andressa "Andi" (one slip as Poor Jack, a hint; VOICES.md); learning stops + chained
+  powers (flowchart 4); four painted board-effect sheets (see "Board effects"); pacing trim (flowchart 6).
+- **Audit:** the full sweep (scratchpad audit.js, lost with the container: fires every effect in v2 / ?classic / art=v1, logs
+  errors and sprite positions) was clean after the ?classic crash fix, BEFORE sheet 4. The rerun with sheet 4 was stopped by
+  Jamil; sheet 4 was only spot-checked (no errors in all three modes). Rerun it if asked.
+- **Waiting on Jamil's phone:** the board effects, chained trunks, HUD text, five-shatter look (shattered Diamonds never burn:
+  confirmed), the pacing trim, stillness-eye size (1.6 gems wide; offered bigger).
+- **Next (Claude's list):** new-player test (flowchart 4), Diamonds rethink (5), score mode (7), weak-phone perf (8);
+  pre-Play-Store anti-datamining pass ("To do").
+- **Habits:** Jamil works on main (CLAUDE.md rule); the session branch is pushed too. Local test server: run it in the background
+  with a timeout, stop it when done (Jamil asked what the long-running task was). Python `str.replace` edits: assert the anchor is
+  unique first (several game.js lines repeat: draught/salts flyIcon, glass/relic turns).
+
+## Session handoff (2 Dec 2026, morning)
 - **Done (live on main):** every fight backdrop is now GPT art in one style (Jamil relays prompts; recipe in "Main flowchart" 1).
   Pipeline: refs via scratchpad Playwright (framing = stage render with the foe, 1024x1200; foe close-up x4) + art/refs/
   backdrop_style_ref.png + art/refs/palette.txt (backdrop palette, Jamil keeps his copy) -> tools/art/<key>_gpt_prompt.txt ->
@@ -354,7 +371,7 @@ Work in this order:
 - Fourth sheet, the curses, img/board_fx4.png (board_fx4_gpt_prompt.txt; `import_board_fx.py board_fx4`; the importer ignores 1 px
   lines, which are art, not grid): August3's mirror turns the board edge to silvered glass (drawMirror), his "Don't move" opens a
   gold eye over the board (drawStill), Zabulon's Undertow streams a faint current the way the gems are pulled (drawTide, flipped).
-- Audit (2 Dec): every effect fired in v2, ?classic and art=v1 with no errors (scratchpad audit.js; rebuild if needed).
+- Audit (2 Dec): every effect fired in v2, ?classic and art=v1 with no errors before sheet 4 (scratchpad audit.js; rebuild if needed).
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `five` (a ready five in a line beside 8 Diamonds: slide column 3's Square up one) · `noassist` (turns the secret assist off; the test tools pass it).
