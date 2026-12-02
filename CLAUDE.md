@@ -82,6 +82,12 @@ store assets, privacy policy, closed test).
 - **Poor Jack GPT repaint (2 Dec):** `python3 tools/art/import_varro_gpt.py ramps.json --key Jack` (own alpha; pieces by region from
   armoured minus bare; hood = everything round a fixed face oval, since his leather and skin share tones). Hurt/angry =
   `import_faces3.py Jack` (GPT, FULL). GPT's red bandage stain snapped to dirt brown (no blood).
+- **Jack Lorcan GPT repaint (2 Dec):** `import_varro_gpt.py ramps.json --key Lorcan` (helmet round a face oval), faces `import_faces3.py Lorcan`
+  (TINT: GPT's warm sheet shifted to his calm face, scar kept), rig arm skin `harmonize_arms.py --shift` + match_fists, idle raised.
+  Anti-"AI slop" (Jamil): a blind whole-figure filter (orphans/fewer tones/outline) was tried and rejected (eyes blob, blotchy).
+  `tools/art/clean_plate.py` re-shades SMOOTH steel/gold plate only (flat tones + a hand-placed glint, SHINE per foe); Lorcan done.
+  Jamil: use it where it works. Not for mail (Dask, Varro), engraved gilt (August3), leather (Jack, Isolde): texture is the material.
+  Future GPT armour prompts: ask for flat shading, 3-4 tones per material, no grain on plate.
 - **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)
