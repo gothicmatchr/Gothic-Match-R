@@ -127,7 +127,7 @@ Before you answer, check: same canvas size and framing as the reference, the sam
   open(f'{d}/0_prompt.txt','w').write(txt)
   for f in (f'art/raw/{low}_bare_now.png',f'art/raw/{low}_now.png',f'art/raw/{low}_skin_ref.png',f'art/raw/{low}_faces_ref.png','art/raw/style_ref_gpt.png','js/palette.js'):
     shutil.copy(f,d)
-DONE={'Oren'}  # imported 2 Dec (GPT, pack test): rebuilding its refs would show the new art as 'now'
+DONE={'Oren','Isolde'}  # imported 2 Dec (GPT, pack test): rebuilding its refs would show the new art as 'now'
 for n,f in enumerate(FOES,1):
   if f[0] not in DONE:build(n,*f)
 with zipfile.ZipFile('art/gpt_pack.zip','w',zipfile.ZIP_DEFLATED) as z:

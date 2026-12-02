@@ -11,11 +11,12 @@ from scipy import ndimage
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KEY = sys.argv[1] if len(sys.argv) > 1 else 'August3'
 # base-canvas rect of the face layer, and the face mask (rows, cols inside it): eyes, brows, cheeks, mouth; not the hair
-FIG = {'August3': ((50, 30, 80, 66), (22, 60, 22, 58)), 'Dask': ((50, 7, 80, 72), (34, 68, 22, 58)), 'Morwen': ((50, 12, 80, 72), (26, 64, 16, 64)), 'Varro': ((50, 7, 80, 72), (22, 62, 18, 62)), 'Jack': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Lorcan': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Oren': ((50, 7, 80, 72), (20, 70, 16, 64))}
-TINT = {'Lorcan', 'Oren'}
+FIG = {'August3': ((50, 30, 80, 66), (22, 60, 22, 58)), 'Dask': ((50, 7, 80, 72), (34, 68, 22, 58)), 'Morwen': ((50, 12, 80, 72), (26, 64, 16, 64)), 'Varro': ((50, 7, 80, 72), (22, 62, 18, 62)), 'Jack': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Lorcan': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Oren': ((50, 7, 80, 72), (20, 70, 16, 64)), 'Isolde': ((50, 12, 80, 72), (42, 71, 26, 58))}
+TINT = {'Lorcan', 'Oren', 'Isolde'}
+QMATCH = {'Isolde'}
 HEADBOX = {}  # fraction of the panel's height that is head (above the shoulders)
-LANDMARK = {'Oren': (8.6, 10, -43)}  # GPT px per art px, GPT x/y of the face rect's (0,0) in panel 1 (panels = width/3 apart)
-FULL = {'Dask', 'Morwen', 'Varro', 'Jack', 'Lorcan', 'Oren'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
+LANDMARK = {'Oren': (8.6, 10, -43), 'Isolde': (8.55, -6, -20)}  # GPT px per art px, GPT x/y of the face rect's (0,0) in panel 1 (panels = width/3 apart)
+FULL = {'Dask', 'Morwen', 'Varro', 'Jack', 'Lorcan', 'Oren', 'Isolde'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
 (X, Y, W, H), FM = FIG[KEY]; low = KEY.lower()
 RAMPS = json.loads(subprocess.check_output(['node', '-e', "const vm=require('vm'),fs=require('fs');const c={};vm.createContext(c);"
   "vm.runInContext(fs.readFileSync('js/palette.js','utf8').replace(/\\bconst RAMPS\\b/,'RAMPS'),c);console.log(JSON.stringify(c.RAMPS))"], cwd=ROOT))
@@ -76,6 +77,11 @@ for i in (1, 2):
     if KEY in TINT: ok = ok[(ok[:, 0] - ok[:, 1]) < 90]  # no scar reds for skin (the scar is put back from the calm face below)
     for y, x in zip(*np.nonzero(d)): c = e[y, x] - sh; e[y, x] = ok[np.argmin(((ok - c) ** 2).sum(1))]
     if KEY in TINT: sc = d & (base[..., 0].astype(int) - base[..., 1] >= 90); e[sc] = base[sc][:, :3]
+  if KEY in QMATCH:  # rank-match: each changed pixel takes the calm face's colour at the same brightness rank (Isolde: nearest-colour
+    # flipped her pink skin to tan leather and gold); teeth (light, grey) stay bone
+    L = lambda c: c[..., :3] @ np.array([.299, .587, .114]); src = base[d & (base[..., 3] > 0)][:, :3].astype(float); src = src[src[:, 0] > src[:, 2]]; src = src[np.argsort(L(src))]  # no blue eye-glints as skin specks
+    ys, xs = np.nonzero(d); ev = e[ys, xs]; bone = (L(ev) > 170) & (np.abs(ev[:, 0] - ev[:, 2]) < 40) & (ev[:, 0] >= ev[:, 2])
+    rk = np.argsort(np.argsort(L(ev))) / max(1, len(ev) - 1); nv = src[(rk * (len(src) - 1)).round().astype(int)]; nv[bone] = ev[bone]; e[ys, xs] = nv
   p = base.copy(); p[d, :3] = e[d]; panels.append(p); print('panel', i, 'changed px', int(d.sum()))
 Image.fromarray(np.concatenate(panels, 1).astype(np.uint8)).save(os.path.join(ROOT, f'img/faces/{KEY}.png'))
 print(f'saved img/faces/{KEY}.png')

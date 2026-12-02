@@ -92,7 +92,7 @@ store assets, privacy policy, closed test).
   3 replies per chat (bare, armoured, faces); refs = current game renders (<key>_now/_bare_now); anti-AI rules in STYLE; DONE skips
   imported foes. Oren done from it: `import_varro_gpt.py --key Oren`, faces `import_faces3.py Oren` (HEADBOX: align on the head,
   GPT framed shoulders differently), plates `clean_plate.py ramps.json Oren 0,2,3 --noshine --deglare` (glare streaks and red
-  specks filled from the plate; a whole re-shade made bronze brassy), arms --shift + match_fists. Left: Isolde, Aisling, Gang, Miguel, August.
+  specks filled from the plate; a whole re-shade made bronze brassy), arms --shift + match_fists. Isolde done: GPT drew bare and armoured at different layouts, so `import_warp_gpt.py ramps.json Isolde` warps bare onto armoured by landmarks (LM); faces LANDMARK + QMATCH (rank-match onto her calm skin; nearest-colour turned it tan/gold); fists rank-matched to her face (scratchpad one-off). Left: Aisling, Gang, Miguel, August.
 - **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)
