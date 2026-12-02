@@ -1,0 +1,18 @@
+August3 head repaint (Jamil, 2 Dec 2026: his face looks split in two horizontally). Cause: his eyes and forehead were grafted
+from August's painted head at a bigger pixel size than his beard and body, so the face changes pixel size under the eyes.
+One image. Attach: art/raw/august3_head_ref.png (his current body sprite, 180x153 art px at 6x, on magenta: KEEP its framing),
+art/raw/august_face.png (August's face: keep the likeness), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Save as art/raw/august3_head_gpt.png. Import: only his head, hair and beard are taken (rows above the armour); the body stays.
+
+=== Prompt ===
+Repaint ONLY the head of this knight (face, long hair, beard) in august3_head_ref.png. Original gothic pixel art in exactly the style of style_ref_gpt.png (detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+He is August from august_face.png, the same man: long straight dark-brown hair parted in the middle and falling past his shoulders, a full dark-brown beard and moustache, grey-blue eyes, a calm, stern, noble face. He has become an angel: serene and grave, no crown, no circlet, nothing on his head.
+What was wrong, fix this: his face looked split in two, because the eyes and forehead were drawn with bigger pixels than the beard and cheeks. Paint the whole head fresh at ONE pixel size, the same as the rest of the body (each art pixel = one 6x6 block), with smooth shading from forehead to cheeks to beard, no hard line across the face.
+Keep everything else exactly as in the reference: same canvas size and framing, the head in the same place and the same size, the armour and body below the beard untouched.
+
+=== Art rules ===
+- Every pixel must be a colour from js/palette.js (skin, leather/hair, bone ramps). No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: 180x153 art pixels drawn at 6x (1080x918). Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- No blood. No hands and no weapons.
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same framing as the reference, one pixel size across the whole face, no line across the face, no crown or circlet, palette colours only.
