@@ -371,7 +371,7 @@ Work in this order:
   Then `python3 tools/art/match_fists.py ramps.json Dask Isolde August3 Lorcan August` and `... Zabulon --to moon` (2 Dec: fist skin
   moved to the body's tone; grip.py cut every fist from one pale hand). Dask = GPT repaint (2 Dec): `GAPS=1 import_body.py
   art/raw/dask_body_armoured_gpt.png ramps.json Dask` + `tools/art/import_dask_gpt.py ramps.json` (base with painted arms trimmed, cloak as
-  its own layer img/bodies/Dask_cloak.png, manifest `cloak`, dropped with his last piece); face overlay blank (no hurt/angry yet);
+  its own layer img/bodies/Dask_cloak.png, manifest `cloak`, dropped with his last piece); hurt/angry faces = `import_faces3.py Dask` (GPT, whole face area, his own colours only);
   his rig upper arms are still cloak cloth. (`bare` + strip_cloak.py = the cut-out route for foes without a separate cloak.)
 
 ## Slingshot (audit, 1 Dec 2026 late)
