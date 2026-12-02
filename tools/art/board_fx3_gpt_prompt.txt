@@ -1,0 +1,20 @@
+Attach: js/palette.js and art/raw/board_fx.png (your board effects sheet: match its style, pixel size and outline weight exactly). Send this whole prompt.
+Ask for ONE image back: board_fx3.png. Upload it to art/raw/.
+
+Paint a third sheet of BOARD EFFECTS for the same gothic pixel-art match-3 battle game, in exactly the style of board_fx.png. These are the PLAYER's powers and potions: they should feel rewarding, warm and holy (the hero is an angel), never sinister.
+
+FORMAT (same as board_fx.png):
+- 6 columns x 5 rows of square cells, each cell 48 x 48 art pixels, separated by thin dark purple #800080 grid lines. Every art pixel is one flat colour block; one pixel size throughout.
+- Background flat magenta #FF00FF (keyed out). Never use magenta, pink or violet inside an effect, and keep edges crisp against the magenta.
+- One effect per ROW, its 6 animation frames left to right.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no transparency.
+- Scale: one gem on the board is 30 x 30 art pixels, centred in the cell.
+- Rules: no blood or red liquid anywhere; no text, letters, numbers or runes; no skulls; no rapid strobing between frames (smooth steps).
+- No labels on the sheet.
+
+ROWS:
+1. DIAMOND SHATTER. The enemy's cursed gem is a black-glass diamond (obsidian facets, a small dark oxblood heart) and the player's power breaks it: (1) a pale gold crack of light runs across the black diamond, (2) more cracks, light leaking out, (3) it bursts: black-glass shards fly outward around a pale gold flash, (4) shards spinning out to the cell edges, the flash shrinking to a star, (5) a few shards and gold specks falling, (6) last specks. The dark heart is gone after frame 3, nothing red flies.
+2. HOLY SPLASH. Blessed water lands on a cursed gem: (1) a falling drop of pale blue water (sapphire, moon), (2) the splash crown bursting up, (3) wide splash with droplets, the first wisps of white steam, (4) steam hissing up in curls (moon, silver, bone), droplets falling, (5) steam rising and thinning, (6) wisps.
+3. HEAL BLOOM. A healing draught takes effect (plays on the hero's health bar): soft green light in the hero's HP colours (verdigris ramp: pale mint core, sea-green, deep green edges, small gold sparkles): (1) a small green spark, (2) a ring of green motes rising, (3) a tall soft column of rising motes with a small plain cross of light in the middle (two short bars, not a religious symbol), (4) motes drifting up and spreading, (5) fewer motes near the top, (6) two last motes.
+4. HOURGLASS. A small gothic hourglass (dark wood and gold frame, pale sand) that turns time back: (1) upright, sand in the bottom bulb, (2) tilting, (3) on its side, (4) tilting the other way, (5) upside down: now the sand is in the TOP bulb and a thin stream starts falling, (6) the stream falling, a small gold glint on the frame. Paint every tilt into the frames; the game cannot rotate it.
+5. GROW SPREAD. A gem's kind spreading to its neighbours (a stone-mason's magic): a square frame of carved pale stone and gold light grows outward from the centre: (1) a small bright square spark at the centre, (2) a thin square frame of gold light the size of the gem, (3) the frame growing to fill the cell, stone-dust specks at its corners, (4) the frame at the cell edge, bright, (5) fading, dust settling, (6) last specks at the corners.
