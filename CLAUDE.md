@@ -61,7 +61,32 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (2 Dec 2026, evening) — start here
+## Session handoff (2 Dec 2026, late night) — start here
+- **Done (all live on main):** chaos test (Playwright touch monkey: mashing, multi-touch, palm, holds, cancels, rotate, background;
+  no crashes or stuck states) found one bug: a double-tap fell through Continue -> Next battle -> a road. Fix: uiArm() (fresh
+  screens' buttons dimmed + untouchable .35 s). Scene parchment one fixed height game-wide (Story fit(), longest line in STORY).
+  Jack: Mutt bite 10; hidden breastplate only when bare, <10% HP, on his own turn (STASH_AT). Multi-strike rail calmer
+  (RAIL_GLOW/RAIL_CORE). Multi-strike counts different kinds only (Jamil: keep).
+- **Fight save (2 Dec, late):** game.js fightSave/fightResume: the board and every per-fight var in FSAVE (gothicmatchr-fight) saved when
+  my turn rests; the title's Continue resumes it (Jamil: A/A, a closed mid-move redo is accepted). Gold/potions roll back with it.
+  New per-fight state that must survive a reload goes in FSAVE. Double-tap guard: uiArm() (fresh screens ignore taps 0.45 s).
+- **The Long Night (score mode, 2 Dec, late):** built per docs/NOTES.md "Score mode" (no gallery yet). Title button once Zabulon is
+  beaten (or `?night`); scenes cut to their choices (condense: replies tagged with their reward); HP carries (+20%); first fall ends it;
+  tally per win (nightTally), top 10 (gothicmatchr-nightbest). NIGHT_PAR = guesses, to measure.
+- **Title menu (2 Dec, late):** mock A: code-drawn pixel plaque (Title plaque()) + small-caps row below the heroes; hints/confirms
+  in #modeNote. Bottom bar: viewport-fit=cover + `--sab`/`--sat` (env insets or `--cap-sab`/`--cap-sat`); every screen keeps clear of both; the Capacitor build must set them
+  if the WebView reports no inset (pre-launch checklist).
+- **August3 rework (Jamil):** full GPT repaint (art/raw/august3_body_*_gpt.png via import_body.py, then pixels GPT left magenta
+  cleared: the snap turned them salmon); GPT dove wings + gold halo always on (img/bodies/August3_wings.png, tools/art/import_wings.py,
+  drawn in Comp.draw behind him; risen keeps them, old code wings only in ?classic); sword blade 58 (regrip.py); hurt/angry faces
+  (tools/art/import_faces3.py: only pixels GPT changed in eyes/brows/mouth go onto his sprite; manifest face [50,30,80,66], strip:0).
+  Lesson: never graft a head at another pixel size (his face read "split"); make GPT refs from GPT's own painting, not the
+  palette-snapped sprite (ropey hair, yellow skin).
+- **Open / offered:** re-snap August3's body with wider ramps (closer to GPT's painting); Long Night par turns (NIGHT_PAR guesses,
+  measure with the bot) and point values; the Gallery (18 backstory cards, Jamil approves text); Capacitor must pass bar insets
+  (--cap-sab/--cap-sat) if the WebView reports none.
+
+## Session handoff (2 Dec 2026, evening)
 - **Done (all live on main):** Miguel's island = "tomorrow afternoon" everywhere (Dask's offer, route note); HUD first pass (13 px
   stage text, ghost flask in empty slots; Jamil: NO power names, NO HP numbers); Vane back to the old weary man (GPT bust,
   `import_vane.py ramps.json art/raw/vane_old_gpt.png`); GPT power icons (img/ui/power_icons.png, import_power_icons.py; chestArt
@@ -74,15 +99,6 @@ store assets, privacy policy, closed test).
   confirmed), the pacing trim, stillness-eye size (1.6 gems wide; offered bigger).
 - **Next (Claude's list):** new-player test (flowchart 4), Diamonds rethink (5), score mode (7), weak-phone perf (8);
   pre-Play-Store anti-datamining pass ("To do").
-- **Fight save (2 Dec, late):** game.js fightSave/fightResume: the board and every per-fight var in FSAVE (gothicmatchr-fight) saved when
-  my turn rests; the title's Continue resumes it (Jamil: A/A, a closed mid-move redo is accepted). Gold/potions roll back with it.
-  New per-fight state that must survive a reload goes in FSAVE. Double-tap guard: uiArm() (fresh screens ignore taps 0.45 s).
-- **The Long Night (score mode, 2 Dec, late):** built per docs/NOTES.md "Score mode" (no gallery yet). Title button once Zabulon is
-  beaten (or `?night`); scenes cut to their choices (condense: replies tagged with their reward); HP carries (+20%); first fall ends it;
-  tally per win (nightTally), top 10 (gothicmatchr-nightbest). NIGHT_PAR = guesses, to measure.
-- **Title menu (2 Dec, late):** mock A: code-drawn pixel plaque (Title plaque()) + small-caps row below the heroes; hints/confirms
-  in #modeNote. Bottom bar: viewport-fit=cover + `--sab`/`--sat` (env insets or `--cap-sab`/`--cap-sat`); every screen keeps clear of both; the Capacitor build must set them
-  if the WebView reports no inset (pre-launch checklist).
 - **Habits:** Jamil works on main (CLAUDE.md rule); the session branch is pushed too. Local test server: run it in the background
   with a timeout, stop it when done (Jamil asked what the long-running task was). Python `str.replace` edits: assert the anchor is
   unique first (several game.js lines repeat: draught/salts flyIcon, glass/relic turns).
