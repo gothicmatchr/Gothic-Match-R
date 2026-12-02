@@ -62,7 +62,26 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (2 Dec 2026, night 2) — start here
+## Session handoff (2 Dec 2026, night 3) — START HERE
+- **The big change in progress: the arm rig is being replaced by painted pose frames.** Jamil (2 Dec): the old rotating rig
+  "isn't fit for purpose": rotated pixel arms look bad, they slide under the static pauldrons, fists and weapons look bad, and
+  every repaint needed re-grips/colour fixes. He wants "a completely different approach". Agreed plan: per foe, ~4 hand-painted
+  arm key frames (0 rest, 1 guard, 2 pulled back, 3 stab at the viewer/board), pauldrons painted ON the arms, a second row with
+  pauldrons broken; swapped whole (no rotation), snap timing + red ghost of the pulled-back frame on the stab. Small low
+  motions (pull back, stab toward the board centre), no big overhead swings. GPT paints arms + EMPTY fists only (never hands
+  gripping weapons); blades are drawn per frame by pose_swords.py.
+- **Status:** Isolde is the prototype, live on main (fight=10). Recipe: "Pose frames" bullet below. Code: pose.js (pstab strike,
+  useFrames, Pose.frame), pixel.js (Comp.frames loader on manifest `poses`, Comp.draw FR branch; the old rig path is untouched
+  for every other foe). GPT's sheets: art/raw/isolde_poses(_bare)_gpt.png.
+- **Waiting on Jamil's phone test of Isolde.** Known rough edges offered to him: the stab's fist/blade mostly sit below the
+  stage (can lift the frame); she has only the one stab attack now; blue blouse shows at the armpits once pauldrons break;
+  blades fairly slim. If he's happy: roll out foe by foe (refs via pose_refs.js, adapt isolde_pose_gpt_prompt.txt per foe,
+  import, swords SW table per foe incl. fist anchors per row since GPT shifts fists between the two sheets). Consider more
+  frames/attacks per foe later (e.g. a second strike) once the look is approved.
+- **Also still open:** GPT repaints from the pack for Aisling, Gang, Miguel, August (Isolde's body/faces done this session:
+  import_warp_gpt.py, import_faces3.py LANDMARK + QMATCH).
+
+## Session handoff (2 Dec 2026, night 2)
 - **Done (all live on main):** multi-strike callout smaller (strikeBanner tsz .46) and rail glow ends rounded; foes REST with the
   weapon arm across the chest (pose.js PERSONA rest rU 5 / rF 80; Harrow 18/108; Dask arms folded; Aisling, Jack, Morwen unchanged;
   THREAT guard and wind-ups still raise the blade upright: offered to lower, not asked); Harrow pauldrons padS 1.22 (enemies.js, pixel.js).
