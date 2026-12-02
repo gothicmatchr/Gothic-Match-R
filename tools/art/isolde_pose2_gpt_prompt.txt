@@ -1,5 +1,7 @@
-Attach: isolde_pose_now.png, isolde_poses_painted.png, isolde_pose2_ref.png, palette.js. Paste this (reply 1). Then send
-isolde_pose2_ref_bare.png with the line at the bottom (reply 2). Best in the same chat that painted the first four poses.
+Attach: isolde_pose_now.png, isolde_poses_painted.png, isolde_pose2_ref.png, palette.js. Paste this (reply 1) in a NEW chat.
+Then send isolde_pose2_ref_bare.png with the line at the bottom (reply 2).
+(Take 1, 2 Dec, rejected: GPT redrew the green body bigger with black outlines and panel borders, painted bronze plate
+vambraces instead of her leather sleeves and wrapped bracers, crossed with the wrong arm and put the thrust fist over her face.)
 
 ---
 
@@ -20,6 +22,16 @@ other arm with small changes for balance:
 4. bottom right, RISING THRUST: from the hip she drives the arm forward and a little up, straight at the viewer. The forearm
    strongly FORESHORTENED (short and wide), the closed fist large, knuckles down, in the lower middle of the panel at her
    chest height.
+
+MOST IMPORTANT (a first attempt failed on these):
+- EDIT my reference, don't redraw it: the green silhouette must stay exactly as in isolde_pose2_ref.png, same size, same
+  place, same shape (the feather included). Do not make the body bigger, do not add an outline round the green, and do not
+  draw any lines or borders between the panels: the gaps stay plain magenta.
+- The WEAPON arm is always the IMAGE-RIGHT arm. In pose 1 the image-right arm reaches ACROSS her body to the image-left
+  shoulder; the image-left arm only hangs.
+- No metal plate armour on the arms. Copy the arms of isolde_poses_painted.png: the same brown cloth sleeve, the same
+  red-brown wrapped leather bracer, the same small leather shoulder cap, the same skin colour, the same arm thickness.
+- The face is never covered: in pose 4 the fist is BELOW her chin, over her chest.
 
 Rules:
 - Exactly the same arms as isolde_poses_painted.png: same sleeve, same leather bracer, same shoulder plate, same skin, same
