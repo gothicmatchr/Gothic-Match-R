@@ -79,6 +79,9 @@ store assets, privacy policy, closed test).
 - **Varro GPT repaint (2 Dec):** `python3 tools/art/import_varro_gpt.py ramps.json` (snaps both GPT paintings on their own alpha;
   pieces = armoured minus bare: Hat = hat+bandana, Mail = the rest). hurt/angry = `import_faces3.py Varro` (GPT, FULL).
   Rig sleeves recoloured to the coat (luminance rank matched to the coat pixels of Varro_base, cells 0,2; scratchpad one-off).
+- **Poor Jack GPT repaint (2 Dec):** `python3 tools/art/import_varro_gpt.py ramps.json --key Jack` (own alpha; pieces by region from
+  armoured minus bare; hood = everything round a fixed face oval, since his leather and skin share tones). Faces blank until GPT's
+  (tools/art/jack_faces_gpt_prompt.txt). GPT's red bandage stain snapped to dirt brown (no blood).
 - **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)

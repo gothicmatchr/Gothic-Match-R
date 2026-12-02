@@ -3,7 +3,9 @@
   img/bodies/Varro_base.png <- art/raw/varro_body_bare_gpt.png, sleeves GPT painted down his sides trimmed (the rig draws his arms)
   img/bodies/Varro.png      <- the pixels that differ between armoured and bare: piece 1 (Hat) = hat + bandana (above HAT_Y, or
                                the bandana's blue anywhere), piece 3 (Mail) = the rest. Pieces 0 and 2 stay empty (durability 0).
-Usage: python3 tools/art/import_varro_gpt.py ramps.json [--dump DIR]"""
+Usage: python3 tools/art/import_varro_gpt.py ramps.json [--key Jack]
+General since Jack (2 Dec): --key picks the figure; SPLIT says which armoured-minus-bare pixel goes to which piece.
+Jack: Shoulders = outside x 62..118 above y 120, Hood = inside it above y 88, Lower chest = from y 125, Chest = the rest."""
 import sys,json,numpy as np
 from PIL import Image
 R=json.load(open(sys.argv[1]))
@@ -22,7 +24,8 @@ def snap(path):
   op=o[...,3]>0;edge=op&~(np.roll(op,1,0)&np.roll(op,-1,0)&np.roll(op,1,1)&np.roll(op,-1,1))
   red=(o[...,None,:3].astype(int)==OX[None,None]).all(-1).any(-1);o[edge&red,:3]=OBS
   return o
-b=snap('art/raw/varro_body_bare_gpt.png');a=snap('art/raw/varro_body_armoured_gpt.png')
+KEY=sys.argv[sys.argv.index('--key')+1] if '--key' in sys.argv else 'Varro';low=KEY.lower()
+b=snap(f'art/raw/{low}_body_bare_gpt.png');a=snap(f'art/raw/{low}_body_armoured_gpt.png')
 ARM_X=(ARMX0,ARMX1)=(int(sys.argv[sys.argv.index('--armx')+1]),int(sys.argv[sys.argv.index('--armx')+2])) if '--armx' in sys.argv else (0,180)
 ARM_Y=int(sys.argv[sys.argv.index('--army')+1]) if '--army' in sys.argv else 153
 HAT_Y=int(sys.argv[sys.argv.index('--haty')+1]) if '--haty' in sys.argv else 70
@@ -32,9 +35,22 @@ b=trim(b);a=trim(a)
 d=(a[...,3]>0)&((b[...,3]==0)|(np.abs(a[...,:3].astype(int)-b[...,:3].astype(int)).sum(-1)>30))
 blue=np.array([[tuple(p[:3]) in MID for p in row] for row in a])
 yy=np.arange(153)[:,None]
-hat=d&((yy<HAT_Y)|blue);mail=d&~hat
+xx=np.arange(180)[None,:]
+if KEY=='Varro':
+  hat=d&((yy<HAT_Y)|blue);P4=[None,hat,None,d&~hat]
+else:  # Jack
+  from scipy import ndimage
+  SK={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['skin']};skin=np.array([[tuple(p[:3]) in SK for p in row] for row in a])
+  op=a[...,3]>0;solid=lambda m,fill=True:(ndimage.binary_fill_holes(ndimage.binary_closing(m,np.ones((3,3)))) if fill else ndimage.binary_closing(m,np.ones((3,3))))&op
+  sh=solid(d&((xx<62)|(xx>118))&(yy<120))
+  face=((xx-90)/17.)**2+((yy-52)/21.)**2<=1  # the hood's face opening (GPT's armoured painting; leather and skin share tones)
+  hood=op&~sh&(yy<86)&(xx>=58)&(xx<=122)&~face  # the face stays on the base (expressions), the hood is everything round it
+  low2=solid(d&~sh&(yy>=125)&(xx>=52)&(xx<=128))&~sh
+  chest=solid(d&~sh&~hood&~low2&(yy>=80)&(xx>=56)&(xx<=124))&~sh&~hood&~low2
+  P4=[sh,hood,low2,chest]
 out=np.zeros((153,720,4),np.uint8)
-out[:,180:360][hat]=a[hat];out[:,540:720][mail]=a[mail]
-Image.fromarray(b,'RGBA').save('img/bodies/Varro_base.png',optimize=True)
-Image.fromarray(out,'RGBA').save('img/bodies/Varro.png',optimize=True)
-print('base px',int((b[...,3]>0).sum()),'hat',int(hat.sum()),'mail',int(mail.sum()))
+for i,m in enumerate(P4):
+  if m is not None:out[:,i*180:(i+1)*180][m]=a[m]
+Image.fromarray(b,'RGBA').save(f'img/bodies/{KEY}_base.png',optimize=True)
+Image.fromarray(out,'RGBA').save(f'img/bodies/{KEY}.png',optimize=True)
+print('base px',int((b[...,3]>0).sum()),[int(m.sum()) if m is not None else 0 for m in P4])
