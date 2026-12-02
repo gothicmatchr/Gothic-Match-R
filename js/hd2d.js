@@ -28,7 +28,7 @@ const HD=(()=>{
     Aisling:{light:[45,120,'green'],glows:[[45,120,18,'verdigris',.45],[233,133,14,'verdigris',.35]],candles:[[14,112],[24,154],[85,159],[83,206],[197,226],[249,187],[216,201]]},
     August3:{light:[70,138,'green'],glows:[[70,138,22,'verdigris',.45],[242,142,12,'verdigris',.3]],candles:[[19,121],[17,187],[127,199],[68,229],[26,293],[125,288],[233,281]]},
     Gang:{light:[215,12,'cool'],glows:[[215,12,20,'moon',.3]]},
-    Miguel:{light:[127,40,'cool'],rays:{x:127,y:40,beams:[[.2,8,.22],[-.2,8,.18]]},candles:[[42,120]]},
+    Miguel:{light:[59,18,'cool'],fires:[[99,159,14],[205,125,10]]},
     Zabulon:{light:[128,34,'cool'],rays:{x:128,y:34,beams:[[.22,9,.3],[.42,6,.22],[.05,5,.16],[-.16,7,.13]]},candles:[[18,162],[238,162],[88,154],[168,154]]}};
   const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
   const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
