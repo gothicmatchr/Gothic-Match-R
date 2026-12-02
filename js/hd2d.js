@@ -15,21 +15,22 @@ const HD=(()=>{
   // Each scene: its main light (x,y in backdrop px; tone), rays fanning down from a source (angle from vertical, width, strength),
   // candles (flickering pools), fires (big flickering pools) and glows (steady pools: moon halos, portals, a lit window).
   const SCENE={
-    Jack:{light:[221,91,'warm'],candles:[[221,91]],glows:[[22,68,14,'gold',.5]]},
-    Harrow:{light:[45,181,'warm'],fires:[[45,181,22]],candles:[[205,88]]},
-    Varro:{light:[200,125,'warm'],glows:[[200,125,50,'gold',.35]],candles:[[64,130]]},
+    Jack:{light:[221,91,'warm'],candles:[[221,91,28],[188,278,10]],glows:[[22,68,14,'gold',.5]]},
+    Harrow:{light:[45,181,'warm'],fires:[[45,181,22]],candles:[[205,88,24]],glows:[[55,85,12,'moon',.35]]},
+    Varro:{light:[200,125,'warm'],glows:[[200,125,50,'gold',.35]],candles:[[64,130],[38,137,14]]},
     August:{light:[224,65,'cool'],rays:{x:224,y:65,beams:[[-.38,7,.13],[-.62,5,.09]]},glows:[[224,65,20,'moon',.4]]},
     Morwen:{light:[29,99,'cool'],rays:{x:29,y:99,beams:[[.35,7,.14]]},glows:[[235,100,14,'moon',.4]],candles:[[81,113],[61,145],[21,152],[65,170],[179,99],[178,152],[198,181],[247,197]]},
-    Oren:{light:[78,18,'cool'],rays:{x:78,y:18,beams:[[.35,7,.13],[.6,5,.09]]},glows:[[78,18,16,'moon',.45]],candles:[[24,122],[250,146]]},
-    Dask:{light:[188,95,'warm'],glows:[[45,54,10,'moon',.35]],candles:[[69,37],[188,95],[14,157]]},
-    August2:{light:[220,146,'cool'],glows:[[220,146,20,'verdigris',.45],[60,15,14,'moon',.35]]},
-    Lorcan:{light:[217,22,'cool'],rays:{x:217,y:22,beams:[[-.4,7,.13],[-.6,4,.09]]},glows:[[217,22,16,'moon',.4],[68,130,22,'gold',.3]]},
-    Isolde:{light:[235,121,'green'],glows:[[235,124,26,'verdigris',.45],[24,30,14,'moon',.3]],candles:[[78,71]]},
+    Oren:{light:[78,18,'cool'],rays:{x:78,y:18,beams:[[.35,7,.13],[.6,5,.09]]},glows:[[78,18,16,'moon',.45]],candles:[[24,119,20],[247,143,16]]},
+    Dask:{light:[188,95,'warm'],glows:[[45,54,10,'moon',.35]],candles:[[69,37,22],[188,95,22],[14,157,22]]},
+    August2:{light:[220,146,'cool'],glows:[[220,146,20,'verdigris',.45],[60,15,14,'moon',.35],[95,116,26,'gold',.25]],candles:[[70,116,8],[100,115,8],[125,117,8]]},
+    Lorcan:{light:[217,22,'cool'],rays:{x:217,y:22,beams:[[-.4,7,.13],[-.6,4,.09]]},glows:[[217,22,16,'moon',.4],[68,130,22,'gold',.3]],candles:[[25,170,12],[68,106,7],[21,126,7],[115,139,7],[74,140,8],[101,145,7],[52,151,7]]},
+    Isolde:{light:[235,121,'green'],glows:[[235,124,26,'verdigris',.45],[24,30,14,'moon',.3]],candles:[[78,71,22],[15,183,14]]},
     Aisling:{light:[45,120,'green'],glows:[[45,120,18,'verdigris',.45],[233,133,14,'verdigris',.35]],candles:[[14,112],[24,154],[85,159],[83,206],[197,226],[249,187],[216,201]]},
     August3:{light:[70,138,'green'],glows:[[70,138,22,'verdigris',.45],[242,142,12,'verdigris',.3]],candles:[[19,121],[17,187],[127,199],[68,229],[26,293],[125,288],[233,281]]},
     Gang:{light:[215,12,'cool'],glows:[[215,12,20,'moon',.3]]},
-    Miguel:{light:[59,18,'cool'],fires:[[99,159,14],[205,125,10]]},
+    Miguel:{light:[59,18,'cool'],fires:[[97,160,14],[205,125,9]]},
     Zabulon:{light:[128,34,'cool'],rays:{x:128,y:34,beams:[[.22,9,.3],[.42,6,.22],[.05,5,.16],[-.16,7,.13]]},candles:[[18,162],[238,162],[88,154],[168,154]]}};
+  const CANDLE_R=18;
   const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
   const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
   let layer=null,glow=null,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
@@ -44,8 +45,8 @@ const HD=(()=>{
     paint(x,W,H,(X,Y)=>{const v=(Y/H-.7)*1.4*(.7+.3*Math.sin(X*.05+Y*.11));return v>0?[RAMPS.midnight[3],v]:null});
     // candles and fires on their own layer, which flickers
     const g=glow.getContext('2d');g.clearRect(0,0,W,H);
-    for(const[cx,cy]of S.candles||[]){paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.4,(Y-cy)*1.2)/10;return d<1?[Gd[4],(1-d)*(1-d)*.7]:null})}
-    for(const[cx,cy,r]of S.fires||[]){paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.3,(Y-cy)*1.1)/r;return d<1?[d<.4?Gd[5]:RAMPS.oxblood[5],(1-d)*.9]:null})}
+    for(const[cx,cy,cr]of S.candles||[]){const r=cr||CANDLE_R;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.25,(Y-cy)*1.1)/r;return d<1?[d<.35?Gd[5]:Gd[3],(1-d)**1.4*.95]:null})}  // Jamil 2 Dec: the lights must read on the painted backdrops (was r 10, too faint)
+    for(const[cx,cy,r0]of S.fires||[]){const r=r0*1.7;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.3,(Y-cy)*1.1)/r;return d<1?[d<.3?Gd[5]:d<.6?Gd[3]:RAMPS.oxblood[5],(1-d)**1.2*1.05]:null})}
     glow.style.display=(S.candles||S.fires)?'':'none';
     // the moment shaft: from the scene's light, pulled toward the foe, starting below the HUD
     shaftCv=document.createElement('canvas');shaftCv.width=W;shaftCv.height=H;const sx=shaftCv.getContext('2d');
