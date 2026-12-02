@@ -78,6 +78,12 @@ store assets, privacy policy, closed test).
   blades fairly slim. If he's happy: roll out foe by foe (refs via pose_refs.js, adapt isolde_pose_gpt_prompt.txt per foe,
   import, swords SW table per foe incl. fist anchors per row since GPT shifts fists between the two sheets). Consider more
   frames/attacks per foe later (e.g. a second strike) once the look is approved.
+- **Isolde test 1 (Jamil, 2 Dec night):** done: stab frame lifted (import_poses LIFT re-samples the stab arm shorter from GPT's
+  painting; pstab ty 4), second strike pfeint (double stab, two hits, from frames 2/3), hurt/angry faces = only an oval over brows,
+  eyes, mouth (import_faces3 INNER; his note: the chin deformed, hair cut on the left). Waiting: GPT sheet 2 (frames 4-7: cross
+  load, cross cut, low coil, rising thrust; tools/art/isolde_pose2_gpt_prompt.txt, refs art/refs/isolde_pose2_ref*.png,
+  isolde_poses_painted.png), then SW entries + pcross/prise strikes. Blue at her shoulders = the bare body's blue blouse; GPT's
+  sleeves are brown: Jamil to choose blue sleeves or brown shoulders.
 - **Also still open:** GPT repaints from the pack for Aisling, Gang, Miguel, August (Isolde's body/faces done this session:
   import_warp_gpt.py, import_faces3.py LANDMARK + QMATCH).
 
