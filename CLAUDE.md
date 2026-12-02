@@ -61,7 +61,23 @@ rubble, August2's mocking heal, the three strike styles, the new killing blow (b
 Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
 store assets, privacy policy, closed test).
 
-## Session handoff (1 Dec 2026, night) — start here
+## Session handoff (2 Dec 2026) — start here
+- **Done (live on main):** every fight backdrop is now GPT art in one style (Jamil relays prompts; recipe in "Main flowchart" 1).
+  Pipeline: refs via scratchpad Playwright (framing = stage render with the foe, 1024x1200; foe close-up x4) + art/refs/
+  backdrop_style_ref.png + art/refs/palette.txt (backdrop palette, Jamil keeps his copy) -> tools/art/<key>_gpt_prompt.txt ->
+  art/raw/<name>_gpt.png -> `python3 tools/art/import_bg.py <name>` (crops to 256:300, palette-snaps, MOONS phase, --calm
+  darkens) -> BG_ART/BG_FOCUS in pixel.js -> light spots in hd2d.js SCENE (backdrop px; GPT 1089x1444 = crop 84 top, x0.2351).
+  Jamil's phone stage shows 209 of 300 rows: test at 393x736. Prompts always: alley style, palette.txt, quiet centre, middle 70%.
+- **Story follow-ups done:** Varro's prelude (coast road, bowler), Isolde = sea-caves' first chamber (prelude, route map, journal,
+  feathered cap), Miguel arrives the afternoon after Dask (prelude, ROUTE_DAY 8). The drowned chapel lies inside the undersea
+  sandstone caves (August2's bay shows the green-lit cave mouth); the relic = black-glass flask on gold legs (art/refs/relic_ref.png).
+- **Fixed:** multi-strike rail measured 0 wide behind the pre-fight scene (re-measures now); GPT backdrops show dark until loaded.
+- **Rejected:** code-repainted curled fists (Jamil: worse; lost skin shading). Hands parked; GPT hands stay.
+- **Open:** August3's relic sits behind his head on short stages (Jamil: keep); GPT paints full moons whatever the prompt says
+  (import fixes them).
+- **Next (Claude's recommendation, Jamil to choose):** flowchart step 3, HUD for phones; then the new-player test.
+
+## Session handoff (1 Dec 2026, night)
 - **Done (live on main):** armour bug (an unworn piece, durability 0, was "restored" to 1 when the break cap hit: armHit and
   the perfect-cleave loop now skip it); battle log keeps each fight's piece names (B.pn in stats.js); diamond glut fixed
   (DIAMOND_CAP 9 + five in a line shatters adjacent Diamonds, no burn; numbers in "To do" below); test board `?five`.
@@ -113,7 +129,7 @@ Work in this order:
    (pixel.js alleyV2/pubV2/outdoorV2/cliffV2/roseV2 chapel/coveV2/hallV2/bayV2/stepsV2). Soft painted textures next to crisp
    foes and gems read as "AI slop". Backdrop palette = world ramps + SCENE_RAMPS (crimson, plaster), no jewels/enemy-only (import_bg.py reads js/palette.js; art/refs/palette.txt). Short stages (~210 of 300 rows) crop by BG_FOCUS (default even). Moon (Jamil 1 Dec): waxes along the journal dates, lit on the RIGHT: 1 Aug thin crescent, 4th .25, 5th .3, 6th .4, 7th half, 8th .6, 9th .7, 10th .8, 11th .9, 12th full (finale); prompts name the phase, import_bg.py MOONS reshapes painted moons. Status: Jack alley (GPT, done 1 Dec: simple-shapes repaint, raw import; recipe = jack_alley_simple_gpt_prompt.txt + import_bg.py) ▶ Harrow pub (GPT fishermen's local, done 1 Dec; BG_ART map in pixel.js) ▶ Varro road (GPT beach road at dusk, Rye-like dunes, done 1 Dec) ▶ August cliff (GPT East Hill sandstone, moonlit, done 1 Dec; BG_FOCUS 0 keeps the moon on short stages) ▶ Morwen chapel (GPT 1880s sandstone chapel, broken lancet, candles, sea gap, done 1 Dec) ▶ Oren cove (GPT shingle cove, black ketch, net huts, done 1 Dec) ▶
    Dask hall (GPT seized counting house, silks, ledgers, half moon, done 1 Dec) ▶ August2 bay (GPT sandstone track, misty bay, green-lit sea-cave mouth and sea-steps (chapel lies inside the caves), done 2 Dec) ▶ Lorcan town (GPT looking back at the old town, castle ruin, church tower, BG_FOCUS 0, done 2 Dec) ▶ Isolde cave (GPT entrance chamber of the undersea sandstone cave network, green tunnel to the drowned chapel, done 2 Dec; Jamil: the chapel lies inside this cave network) ▶ Aisling chapel (GPT unholy chapel carved in the undersea sandstone, no windows, black water, floating candles, altar with the black-glass relic, pump and pipe, done 2 Dec) ▶ August3 altar (GPT closer view of the drowned chapel altar, relic matches, imported --calm so his gilt armour reads, done 2 Dec; relic sits high behind his head on short stages) ▶ Gang fog (GPT low-tide mudflats, causeway, wreck, weir stakes, fog with silhouettes, done 2 Dec) ▶ Miguel fort (GPT island fort wall walk, overcast afternoon, braziers, cannon, Dask's boat below, done 2 Dec). ALL 14 DONE 2 Dec; open: Miguel's prelude says night (Jamil to choose), August3's relic sits behind his head on short stages.
-2. **Hands/arms read**: Isolde's fist reads as a waving hand, weapons float; foes cropped at the chest, keepsake box covers the weapon arm.
+2. **Hands/arms read** (PARKED 2 Dec: a code fist repaint was rejected; visual only): Isolde's fist reads as a waving hand, weapons float; foes cropped at the chest, keepsake box covers the weapon arm.
 3. **HUD for phones**: ~10 px texts (weak/resists, Summon, Moves in) too small; player HP = thin rails, no number; 2 empty bottom
    slots look unfinished; power icons unlabeled; hide Skip in release.
 4. **New-player test** (3-5 people, watch silently), then **stagger systems** (hold half the mechanics for later fights).
