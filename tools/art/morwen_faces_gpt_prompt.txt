@@ -1,0 +1,33 @@
+Sister Morwen hurt and angry faces (Jamil, 2 Dec 2026, after her GPT body repaint; her calm face is her old one, kept on purpose).
+One image. Attach: art/raw/morwen_faces_ref.png (THE layout: three copies of her head from her sprite, base-canvas rect (50,12,80,72)
+at 8x, 40 px magenta gaps), art/raw/morwen_expr_now.png (her current calm / hurt / angry: the spirit to keep, painted better),
+art/raw/morwen_skin_ref.png (her four skin tones), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Save as art/raw/morwen_faces_gpt.png. Import: tools/art/import_faces3.py Morwen (rect 50,12,80,72; changed-pixels mode, NOT full:
+only pixels GPT changed against its own calm head go onto her sprite, so her calm face stays hers) -> img/faces/Morwen.png.
+In game: hurt = flinch/tired, angry = her own turn (threat).
+
+=== Prompt ===
+Repaint this sheet of three heads of the same woman, keeping the exact layout of morwen_faces_ref.png: same canvas size, three panels
+in the same places, each head the same size and position, magenta between them.
+Original gothic pixel art in exactly the style of style_ref_gpt.png and of the reference heads themselves (same pixel size, same
+colours, same hair, same gold circlet), no likeness of any existing character.
+She is Sister Morwen, a fallen nun turned sorceress: a pale, drawn, ashen face; deep sunken violet-grey shadows round her eyes; heavy
+lids; green-grey eyes; a thin nose; a small, sad mouth; long straight black hair with a blunt fringe. Skin only in the four tones of
+morwen_skin_ref.png. The sunken, haunted eyes are the heart of her face: keep them in all three.
+Change ONLY her expression (eyes, brows, the skin around them, the mouth). Hair, fringe, circlet, head shape, jaw, neck and outline
+stay exactly as in the reference.
+1. LEFT, calm: keep it exactly as in the reference, pixel for pixel.
+2. MIDDLE, hurt: she has just taken a heavy blow. Eyes wide and shocked, the sunken shadows deeper, brows lifted and pinched together,
+   lips parted in a gasp. Fragile, not pretty. No blood, no wounds, no tears.
+3. RIGHT, angry: cold, venomous fury. Eyes narrowed to slits under heavy lids, brows pulled down and in, the shadows round the eyes
+   darker, the mouth a thin sneer with one corner pulled up. Not shouting.
+Use morwen_expr_now.png as the guide to her feeling in each panel; paint them more clearly, at the same size.
+
+=== Art rules ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere, the same as the reference (each art pixel is an 8x8 block). Clean, hard outlines in the darkest obsidian
+  tones. Light from the upper left.
+- No blood. No hands, no weapons, nothing on her head but the circlet.
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same layout and sizes as the reference, only the expressions changed, the calm head unchanged, the sunken
+eyes kept, skin only in her four tones, one pixel size, palette colours only.
