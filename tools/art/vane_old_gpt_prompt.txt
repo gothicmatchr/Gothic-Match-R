@@ -1,0 +1,21 @@
+Attach 2 images: art/refs/vane_old_ref.png (WHO he is: the old code-drawn Vane) and art/refs/vane_bust_layout_ref.png (HOW BIG and WHERE: the framing to match). Also attach js/palette.js.
+Ask for vane_old_gpt.png back: the same size as vane_bust_layout_ref.png (495 x 1206), on solid #FF00FF magenta.
+
+Repaint the bust in vane_bust_layout_ref.png as a different man: the OLD Factor Hollis Vane from vane_old_ref.png. Same framing exactly: same size on the canvas, same place, head at the same height, shoulders running off the bottom and sides the same way, the same three-quarter turn toward the left. Only the man changes.
+
+Original gothic pixel art (detailed 16-bit-era dark-fantasy portrait, Castlevania-era mood, no likeness of any existing character or real person).
+
+Who he is: Factor Hollis Vane of the Gilt Anchor, a trading company. An OLD merchant clerk, late sixties, who has spent forty years at a ledger by candlelight. Tired, dry, not a villain; he only thinks he is in charge.
+- Age shows plainly: thin, slightly gaunt face; deep lines across the forehead and from the nose to the mouth; crow's feet; loose skin under the jaw; a thin neck with cords showing above the collar.
+- Hair: short, cropped close, iron-grey going white, receding at the temples, thinning on top. NOT swept back, NOT long, NOT wavy. No handsome hero hair.
+- Beard: a short, close-trimmed grey beard and moustache along the jaw, thin and a little patchy, whiter at the chin.
+- Eyes: WEARY. Heavy, drooping upper lids half over the eyes, bags under them, brows low and level (not frowning, not scowling). He looks tired and politely bored, not angry, not stern.
+- Skin: pale, warm, slightly sallow indoor skin with a little ruddiness on the nose and cheeks.
+- Clothes as in vane_old_ref.png: a dark oxblood/wine doublet buttoned up to a plain high collar, a few small gold buttons; a heavy GOLD chain of office across the chest with a round gold medallion (a small anchor on it); over it a dark, near-black brown robe/cape with a brown lining showing at the edges. Plain and practical, not a fancy noble's coat: no big lapels, no fur.
+- Body: narrow, a little stooped, sloping shoulders; an old man's frame, not broad or athletic.
+
+Art rules:
+- Every pixel must be a colour from js/palette.js (RAMPS: obsidian, midnight, moon, oxblood, gold, silver, bone, pale, ...). No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere, the same chunky pixel size as vane_bust_layout_ref.png. Clean, hard 1-pixel outlines in the darkest obsidian tones. Light from the upper left (a candle).
+- NO HANDS anywhere in the picture.
+- Solid pure magenta (#FF00FF) background behind him, with no magenta or pink bleeding into his edges. No room, no props, no text.
