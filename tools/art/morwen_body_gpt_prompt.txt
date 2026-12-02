@@ -1,0 +1,52 @@
+Sister Morwen full repaint (Jamil, 2 Dec 2026: she is the last foe still on her Gemini painting).
+KEEP HER FACE (Jamil): he loves her face, her sunken eyes and her expressions. GPT repaints everything AROUND the face; the face
+itself stays hers. Her hurt/angry expressions (img/faces/Morwen.png, rect 50,12,80,72) must still line up afterwards.
+Two images, one per reply. Attach to both:
+  art/raw/morwen_body_bare_ref.png and art/raw/morwen_body_armoured_ref.png (THE layouts: shapes and places of every part),
+  art/raw/morwen_now.png (how she looks in the game now: keep this design and colours),
+  art/raw/morwen_faces_ref.png (HER FACE, 8x close-up: left = calm, middle = hurt, right = angry; keep this face exactly),
+  art/raw/morwen_skin_ref.png (HER SKIN: these four palette tones only),
+  art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Ask for morwen_body_bare_gpt.png and morwen_body_armoured_gpt.png, each exactly 1080x918.
+Import: python3 tools/art/import_body.py art/raw/morwen_body_armoured_gpt.png ramps.json Morwen art/raw/morwen_body_bare_gpt.png
+Then put her current face pixels back (skin, eyes, brows, nose, mouth inside base rect 50,12,80,72, from the old Morwen_base.png;
+GPT's hair stays) so the face is pixel for pixel hers and the expression layer still fits; clear magenta the snap turned salmon.
+If GPT moved the head, shift the graft, never rescale it (same 6x pixel size only: a head at another size reads "split").
+Arms (img/bodies/Morwen_arms.png, code-cut fists, morwen_grip.py dagger) and Vesper stay as they are.
+
+=== Reply 1: morwen_body_bare_gpt.png ===
+Paint Sister Morwen, a fallen nun turned occult sorceress: original gothic pixel art in exactly the style of style_ref_gpt.png
+(detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+HER FACE: copy it from the LEFT (calm) head of morwen_faces_ref.png exactly, pixel for pixel, at the same size and in the same place
+as in morwen_now.png: the pale, drawn, ashen face; the deep sunken shadows round her eyes; the heavy lids; the green-grey eyes; the
+thin nose; the small, sad, downturned mouth. Do NOT repaint, prettify, brighten, enlarge or smooth her face. Do not change her eyes.
+Skin painted ONLY in the four tones of morwen_skin_ref.png (#6a5e4e shadow, #a89880 mid, #d8ccb4 light, #f4ecdc rare highlight),
+with the dark violet-grey shadows round the eyes as in the reference. No pink, no blush, no warm tan.
+Hair: long, straight, jet-black hair with a cool blue sheen, a blunt fringe, falling down both sides past her shoulders; a thin gold
+circlet across the top of her head.
+Body without armour: a tattered dark violet gown with a low neckline, thin gold trim, a small amethyst pendant on a gold chain at her
+collarbone, a gold belt with an amethyst clasp, the hem torn into ragged points; a dark night-violet cloak falling behind both
+shoulders and down both sides past the bottom of the canvas.
+Lay her out exactly like morwen_body_bare_ref.png: same canvas, same framing, her head, neck, shoulders and torso in the same places
+and sizes (paint natural, slim shoulders where the reference has round pale stubs). Paint everything but the face fresh at ONE pixel
+size, the same as the face: every art pixel one 6x6 block, never 2x2 groups.
+
+=== Reply 2: morwen_body_armoured_gpt.png ===
+The same woman, same face (still copied exactly from morwen_faces_ref.png, calm), hair, gown and cloak as reply 1, now in her armour,
+laid out exactly like morwen_body_armoured_ref.png (each part in the same place and shape; they come off one by one in the game):
+1. PAULDRONS: small rounded plates on both shoulders, dark blue-violet steel with a thin gold band.
+2. HEADDRESS: an arched hood of dark steel framing her face like a nun's veil, open at the face, a small gold ornament of two curls
+   on its crown and a small steel drop at the brow. It must not cover any part of her face.
+3. FAULDS: a band of dark steel plate round her hips, over the belt, engraved with linked rings.
+4. CUIRASS: a dark steel breastplate with two large engraved circles, thin silver-grey edges.
+Colours and feel as in morwen_now.png: cold blue-violet steel, thin gold, dark violet cloth; worn and dented, not shiny new.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel is a 6x6 block). Clean, hard outlines
+  in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as dents, scratches and torn cloth.
+- No hands, no arms below the shoulders, no weapons, no crow (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas size and framing as the reference, her face unchanged from morwen_faces_ref.png (same sunken
+eyes, same size, same place), skin only in the four tones of morwen_skin_ref.png, one pixel size, no hands, palette colours only.
