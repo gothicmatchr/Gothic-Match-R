@@ -247,7 +247,7 @@ ENEMY_LINES.Miguel={intro:["¿Qué? ¿Quién eres? Nobody comes to my rock! Nobo
   lackey:["¡Hombres! To me! Bind me up!","Muchachos! Hold this one while I breathe!"],flinch:["¡Ay!"],
   triumph:["¿Ves? That is for landing on my rock!","Touché, as the French say."],taunt:["Well? Thou camest all this way. Fight!","Every flourish of thine, I answer."],
   riposte:["¡Riposte!","Thy trick opens thy guard.","Too slow."],
-  prelude:["(A rocky island off the coast, in the dark. Dask's boat scrapes the shingle below an old fort, and a man in a leather coat stands on the wall, a rapier at his hip.)",
+  prelude:["(A rocky island off the coast, the next afternoon, under a grey sky. Dask's boat scrapes the shingle below an old fort; braziers smoke on the wall, and a man in a leather coat stands among them, a rapier at his hip.)",
     "Dask's boat? And thou in it? ¡Hombres! All three of you! Bind my wounds while I keep this one busy. Slow, but many.",
     "Tricks? Use them, then. Each time, my point finds thee. ¡En garde!"]};
 ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the first face I see is Heaven's hound!","Thou wert so busy killing thine own kin. I needed every hour of it."],
