@@ -1174,7 +1174,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
 // the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
 const ORD_HIT=['','Once.','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
-function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.58:.36})}
+function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.46:.36})}  // multi-strike callout smaller (Jamil 2 Dec: was .58)
 function showMult(n,foeSide){Stat.chain(n);multN=n;multFoe=foeSide;plate(true)}
 function hideMult(){multN=0;plate()}
 /* Damage tally (Jamil): each match shows its own small number where it bursts (pale gold on flesh, steel grey on armour),
@@ -1775,10 +1775,13 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
   if(lit){let ex=0,gl=1;for(let i=0;i<lit;i++){if(!sa(i))continue;const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3,age=(now-R.at[i])/1000,
       fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,burst=age>=.35&&age<.85?1-(age-.35)/.5:0;
       ex=Math.max(ex,x0-6+(x1-x0+6)*Math.min(1,age/.35)*sa(i));gl=Math.max(gl,1+.3*Math.max(burst,boost))}
-    const sx=L-2,w=Math.max(1,ex+4-sx),f=Math.min(.45,10/w),gr=x.createLinearGradient(sx,0,sx+w,0),c=G[5];
-    gr.addColorStop(0,glowA(c,0));gr.addColorStop(f,glowA(c,1));gr.addColorStop(1-f,glowA(c,1));gr.addColorStop(1,glowA(c,0));x.fillStyle=gr;
-    for(let k=1;k<=RAIL_UP;k++){x.globalAlpha=Math.min(1,al*gl*RAIL_GLOW*.75*(1-k/RAIL_UP)**1.3);x.fillRect(sx,O+1-k,w,1)}
-    for(let k=0;k<RAIL_SPILL;k++){x.globalAlpha=Math.min(1,al*gl*RAIL_GLOW*.58*(1-k/RAIL_SPILL)**1.2);x.fillRect(sx,O+9+k,w,1)}}
+    const sx=L-2,w=Math.max(1,ex+4-sx),c=G[5];
+    // rounded ends (Jamil 2 Dec: the glow looked squared off at the sides): each row's span pulls in and its fade widens with distance from the rail
+    const row=(Y,t,a)=>{const In=Math.min(w*.45,22*t*t),F=Math.min(.5,(10+26*t)/Math.max(1,w-2*In)),X=sx+In,Ww=w-2*In;if(Ww<=1||a<=0)return;
+      const gr=x.createLinearGradient(X,0,X+Ww,0);gr.addColorStop(0,glowA(c,0));gr.addColorStop(F,glowA(c,1));gr.addColorStop(1-F,glowA(c,1));gr.addColorStop(1,glowA(c,0));
+      x.fillStyle=gr;x.globalAlpha=Math.min(1,a);x.fillRect(X,Y,Ww,1)};
+    for(let k=1;k<=RAIL_UP;k++){const t=k/RAIL_UP;row(O+1-k,t,al*gl*RAIL_GLOW*.75*(1-t)**1.3)}
+    for(let k=0;k<RAIL_SPILL;k++){const t=k/RAIL_SPILL;row(O+9+k,t,al*gl*RAIL_GLOW*.58*(1-t)**1.2)}}
   for(let i=0;i<4;i++){const x0=Math.round(L+i*seg)+3,x1=Math.round(L+(i+1)*seg)-3;if(i>=lit)continue;
     const age=(now-R.at[i])/1000,fill=Math.min(1,age/.35),fired=R.fire&&i<R.n?(now-R.fire)/1000:9,boost=fired<.8?1-fired/.8:0,
       burst=age>=.35&&age<.85?1-(age-.35)/.5:0,br=al*sa(i),xe=x0+(x1-x0)*fill;if(br<=0)continue;
