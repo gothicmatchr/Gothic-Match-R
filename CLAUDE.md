@@ -84,6 +84,11 @@ store assets, privacy policy, closed test).
   load, cross cut, low coil, rising thrust; tools/art/isolde_pose2_gpt_prompt.txt, refs art/refs/isolde_pose2_ref*.png,
   isolde_poses_painted.png), then SW entries + pcross/prise strikes. Blue at her shoulders = the bare body's blue blouse; GPT's
   sleeves are brown: Jamil to choose blue sleeves or brown shoulders.
+- **Isolde sheet 2 (live, 2 Dec night):** GPT take 4 imported (`import_poses.py ramps.json Isolde 2`: anchored on the off arm, own
+  frame colours only, LIFT/SHIFT per frame, feather crumbs dropped) + SW frames 4-7; strikes pcross (cut + backhand return, 2 hits)
+  and prise (rising thrust); red ghost = the frame before each hit (smear.gf); .hudR fades while a foe swings (stage.swing).
+  Row 1 of frames 4-7 = the ARMOURED arms (no bare sheet yet): pose.js NOBARE2 keeps those strikes off once pauldrons break.
+  When GPT's bare reply arrives: save art/raw/isolde_poses2_bare_gpt.png, re-run import 2 + pose_swords (check 'bare' anchors), NOBARE2=false.
 - **Also still open:** GPT repaints from the pack for Aisling, Gang, Miguel, August (Isolde's body/faces done this session:
   import_warp_gpt.py, import_faces3.py LANDMARK + QMATCH).
 
