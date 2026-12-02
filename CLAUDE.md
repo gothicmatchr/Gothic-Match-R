@@ -369,8 +369,10 @@ Work in this order:
   Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above),
   then tools/art/clean_specks.py (removes the reddish magenta fringe imports leave on outlines; 518 cleared 1 Dec).
   Then `python3 tools/art/match_fists.py ramps.json Dask Isolde August3 Lorcan August` and `... Zabulon --to moon` (2 Dec: fist skin
-  moved to the body's tone; grip.py cut every fist from one pale hand). Dask's cloak comes off with his cuirass: img/bodies/Dask_bare.png
-  (tools/art/strip_cloak.py, manifest `bare`, Comp.draw masks the base); his upper-arm sleeves are still cloak cloth.
+  moved to the body's tone; grip.py cut every fist from one pale hand). Dask = GPT repaint (2 Dec): `GAPS=1 import_body.py
+  art/raw/dask_body_armoured_gpt.png ramps.json Dask` + `tools/art/import_dask_gpt.py ramps.json` (base with painted arms trimmed, cloak as
+  its own layer img/bodies/Dask_cloak.png, manifest `cloak`, dropped with his last piece); face overlay blank (no hurt/angry yet);
+  his rig upper arms are still cloak cloth. (`bare` + strip_cloak.py = the cut-out route for foes without a separate cloak.)
 
 ## Slingshot (audit, 1 Dec 2026 late)
 - Old bug: the stone flew up the screen and only the CURRENT piece or bare skin counted, so it passed through everything else
