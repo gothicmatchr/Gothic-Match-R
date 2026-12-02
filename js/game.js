@@ -399,11 +399,11 @@ function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.
 // the Diamond's core (Jamil): a brighter red heart that softly pulses (a slow 2.4 s breath, each gem out of step; never
 // flashes). Whole art pixels over the gem art, code-drawn or imported.
 function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
-  k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u;
-  ctx.globalAlpha=.25+.3*k;ctx.fillStyle='#9a2a2e';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
-  ctx.globalAlpha=.45+.35*k;ctx.fillStyle='#c24a44';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
-  ctx.globalAlpha=.6+.4*k;ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
-  ctx.globalAlpha=.5*k;ctx.fillStyle='#ffd0b0';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
+  k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u,lit=g.unlit?0:g.litAt?Math.min(1,(performance.now()-g.litAt)/LIT_MS):1;if(!lit)return;
+  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle='#9a2a2e';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
+  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle='#c24a44';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
+  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
+  ctx.globalAlpha=lit*.5*k;ctx.fillStyle='#ffd0b0';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
 // a cleave gem's wear: hairline cracks on its last turn before it cracks, frost while a counter has it frozen (whole art pixels)
 // Cross cleave mark: gold arrowheads on its left and right edges (it cleaves sideways too); no text (signposting rule)
 // buffed slingshot: one teal pip per merged L/T (up to SLING_BUFF_MAX) along its bottom edge, like the cleave chain pips
@@ -1841,6 +1841,7 @@ function frame(now){
       if(g.y>=ty){g.y=ty;const v=g.vy;if(v>2.2){Sfx.land(g.t,v);g.vy=-v*FALL_BOUNCE;g.sq=Math.min(.22,v*.018);const b=r+1<N&&grid[r+1][c];if(b){b.jv=(b.jv||0)+v*.06}}else{g.vy=0}}
       settled=false}
     else if(state!=='falling'||g.y>ty)g.y+=(ty-g.y)*kk;
+    if(g.t===RED){if(state==='falling'&&(ty-g.y>.002||g.vy))g.unlit=1;else if(g.unlit){g.unlit=0;g.litAt=performance.now()}}  // a Diamond falls in dark; its core lights once it settles (Jamil 2 Dec)
     let side=false;if(grav&&state==='falling'&&((tx-g.x)*grav>.002||g.gx)){side=true;g.gx=Math.min(FALL_MAX,(g.gx||0)+FALL_G*dt);g.x+=grav*g.gx*dt;  // Undertow: gems fall sideways
       if((tx-g.x)*grav<=0){g.x=tx;if(g.gx>2.2)g.sq=Math.min(.22,g.gx*.018);g.gx=0}settled=false}
     if(g.jv||g.jy){g.jv=(g.jv||0)+(-220*(g.jy||0)-14*g.jv)*dt;g.jy=(g.jy||0)+g.jv*dt;if(Math.abs(g.jy)<.003&&Math.abs(g.jv)<.05){g.jy=0;g.jv=0}else settled=false}

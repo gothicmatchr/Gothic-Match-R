@@ -111,6 +111,7 @@ const SHAKE_MS2=10,STILL_MS2=2.2,STILL_SECS=3,STILL_COUNTER=60,CHAINS=5,MIRROR_C
 const STONES=5,STONE_DMG=5,ZAB_RAGE=.3;  // Zabulon (Jamil): flaming stones through his portal; rages once at 30% HP (back to full HP)
 const KNIVES=5,KNIFE_DMG=4,FREEZE_CHANCE=.35,RAGE_COIN_GOLD=3;  // RAGE_COIN_GOLD: gold per coin in Aisling's rage cascade (her bribe)  // Aisling: eldritch knives through her portal; her freeze, at the start of your turn
 const GOBLET_N=3,GOBLET_GAP=.32;  // GOBLET_GAP: seconds between each diamond shattering  // diamonds the Goblet power shatters (a board holds ~8; Varro's pistols add 3)
+const LIT_MS=350;  // a Diamond's red core fades in over this once it settles on the board (it falls in dark)
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const STASH_ARM=.5,STASH_AT=.1;  // Jack's hidden breastplate: only when bare and under 10% HP, on his own turn (Jamil 2 Dec)
 const JACK_STABS=3,JACK_LINES=['For thee, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times
