@@ -1,0 +1,50 @@
+Jack Lorcan full repaint (Jamil, 2 Dec 2026). Poor Jack was an act: same man, same face, now a confident cult captain in a
+militiaman's armour (1880s). His face MUST match Poor Jack's GPT painting; only expression and bearing change.
+Two images, one per reply. Attach to both:
+  art/raw/lorcan_body_bare_ref.png and art/raw/lorcan_body_armoured_ref.png (THE layouts: where each part sits),
+  art/raw/lorcan_face_from_jack.png (HIS FACE: Poor Jack's head from GPT's painting; the same man exactly),
+  art/raw/jack_body_bare_gpt.png (Poor Jack in full: same build, same skin, same painting style),
+  art/raw/lorcan_now.png (how Lorcan looks in the game now: layout of his armour pieces only),
+  art/raw/lorcan_skin_ref.png (HIS SKIN: these four palette tones), art/raw/style_ref_gpt.png (THE style), js/palette.js.
+Ask for lorcan_body_bare_gpt.png and lorcan_body_armoured_gpt.png, each exactly 1080x918.
+Import: `python3 tools/art/import_varro_gpt.py ramps.json --key Lorcan` (add a SPLIT rule for him: pauldrons, helmet round a face
+oval, lower chest, cuirass), blank img/faces/Lorcan.png, then faces with GPT (jack_faces_gpt_prompt.txt recipe).
+
+=== Reply 1: lorcan_body_bare_gpt.png ===
+Paint Jack Lorcan: original gothic pixel art in exactly the style of style_ref_gpt.png and jack_body_bare_gpt.png (detailed,
+painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+HIS FACE is the face in lorcan_face_from_jack.png, the same man in every feature: the same shaved head with dark stubble on the
+scalp, the same grey-brown stubble on the jaw, the same once-broken nose with the small scar, the same ears, the same lines on
+the forehead and cheeks, the same skin. Do NOT make him younger, handsomer or a different man.
+Only his expression and bearing change: Poor Jack whined and cringed; Lorcan is a calm, sure, experienced soldier who knows this
+is his hardest fight and thinks he can win. Brows level and relaxed, eyes steady and appraising, a faint, grim half-smile at one
+corner of the mouth; head up, chin level, shoulders square and back.
+Body: the same lean, wiry, hard build as Poor Jack, bare-chested, NO bandages: old pale scars across the chest and ribs (no
+blood), a plain leather strap across the chest is NOT there. Round his neck on a fine dark chain, resting on his breastbone, a
+small oval locket of tarnished silver, closed, the kind that holds a portrait (a tiny engraved rim, nothing written).
+Dark wool trousers and a broad brown leather belt with a plain brass buckle at the bottom.
+Lay him out like lorcan_body_bare_ref.png: same canvas, same framing, head, neck, shoulders and torso in the same places and
+about the same sizes. Where the reference has round ball shapes at the shoulders, paint natural, squared shoulders instead (his
+arms are separate in the game). Skin ONLY in the four tones of lorcan_skin_ref.png. Every art pixel one 6x6 block.
+
+=== Reply 2: lorcan_body_armoured_gpt.png ===
+The same man, same face (still exactly Poor Jack's, with Lorcan's confident expression), same body and locket, now in his armour,
+laid out like lorcan_body_armoured_ref.png (each part in the same place; they come off one by one in the game). Decent, serviceable
+kit a militia captain of the 1880s could get: well kept, a little worn, nothing ornate or noble:
+1. SHOULDERS: brass shoulder scales (overlapping small curved brass plates riveted to stiff dark leather) on both shoulders.
+2. HELMET: a blackened steel helmet with a short brass comb along the top, a short peak over the brow and a leather chin strap,
+   framing his face; the face stays fully visible.
+3. LOWER CHEST: a broad leather belt with two cartridge pouches and short hanging leather tassets below the cuirass.
+4. CHEST: a blackened steel cuirass (breastplate) with a rolled edge and a thin brass trim, buckled with leather straps at the
+   shoulders, over a dark wool tunic whose high collar shows at the neck. The locket is hidden under it while it is on.
+Colours: blackened steel (dark blue-grey with cool highlights), dull brass, dark brown leather, dark navy-grey wool.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel is a 6x6 block). Clean, hard
+  outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: old pale scars, scuffs and dents only.
+- No hands, no arms below the shoulders, no weapons, no dog (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: his face is the same man as lorcan_face_from_jack.png, confident not cringing, no bandages, the locket on
+his chest in reply 1, the face fully visible under the helmet, skin only in the four tones, no hands, palette colours only.
