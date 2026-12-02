@@ -672,7 +672,7 @@ function drawMirror(){const k=.5+.5*Math.sin(performance.now()/260),u=Math.max(2
   ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size)}
 // Chains: CHAINS gems bound in iron; shake the phone to snap them one by one (each shake buzzes harder), or tap one three times
 function bindChains(){Stat.act('foe','fourth wall: chains');state='lackey';const ks=grid.flat().filter(g=>g&&g.t<TYPES&&!g.chained);
-  for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.slice(0,CHAINS).forEach(g=>{g.chained=1;g.taps=0;g.chainAt=performance.now()});
+  for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.slice(0,CHAINS).forEach((g,i)=>{g.chained=1;g.taps=0;g.chainAt=performance.now()+i*140});
   sayText(foe.lines.chains[Math.floor(Math.random()*foe.lines.chains.length)]);pop('<span style="color:#c4cad2">Chains.</span><small>Shake the phone to break them</small>','foe');noSensorHint('Tap a chained gem three times to break it');
   Sfx.anvil();shake('board',true);buzz([60,40,60]);boardDirty=true;setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},1200)}
 let chainsBroken=0;
@@ -684,7 +684,9 @@ function drawRubble(){if(!grid)return;const u=Math.max(1,Math.round(cell/30)),k=
   R('#1c1e26',Math.round(k*.3),5,2,Math.round(k*.35));R('#1c1e26',Math.round(k*.3),Math.round(k*.35)+4,Math.round(k*.3),2);R('#1c1e26',Math.round(k*.6),Math.round(k*.38)+4,2,Math.round(k*.4)-4);
   R('#9aa2ae',Math.round(k*.62),6,3,2);R('#1c1e26',k-9,k-9,4,4)}}
 function drawChains(){if(!grid)return;const u=Math.max(1,Math.round(cell/30));for(const row of grid)for(const g of row){if(!g||!g.chained||g.pop)continue;const X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
-  if(spOk()){spr(ctx,18,Math.min(5,Math.floor((performance.now()-(g.chainAt||0))/90)),X+cell/2,Y+cell/2);continue}
+  const age=performance.now()-(g.chainAt||0);if(age<0)continue;
+  if(bfxOk()&&age<6*75){const w=BFT*cell/30;bfx(ctx,5,Math.floor(age/75),X+cell/2-w/2,Y+cell/2-w/2);continue}  // the chain lashes in (board_fx row 5), then settles
+  if(spOk()){spr(ctx,18,Math.min(5,Math.floor((age-(bfxOk()?450:0))/90)),X+cell/2,Y+cell/2);continue}
   for(const[a,b,dx,dy]of[[2,2,1,1],[cell/u-7,2,-1,1]])for(let k=0;k<cell/u-7;k+=5){const lx=X+(a+dx*k)*u,ly=Y+(b+dy*k)*u;ctx.fillStyle='#0a080c';ctx.fillRect(lx-u,ly-u,u*7,u*7);  // heavy iron links, outlined
     ctx.fillStyle=k%10?'#6e7684':'#c4cad2';ctx.fillRect(lx,ly,u*5,u*5);ctx.fillStyle='#1c1e26';ctx.fillRect(lx+u*2,ly+u*2,u,u);ctx.fillStyle='#eceef2';ctx.fillRect(lx,ly,u*2,u)}}}
 // "Don't move." A countdown: if the phone moves (or you touch the screen), he lands a heavy blow; stay still and he overreaches
@@ -768,10 +770,18 @@ function runWind(){Stat.act('foe','summon: cold wind');state='lackey';say('lacke
   pop('<span style="color:#b0d0f8">A cold wind off the sea</span>','foe');const ks=grid.flat().filter(g=>g&&g.t<SP);
   for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
   wind={t:-READ,g:ks.slice(0,WIND_N).map((g,i)=>({g,d:.15+i*.07})),hurt:false}}
-function windTick(dt){const W=wind;W.t+=dt;for(const o of W.g){const k=W.t-o.d;if(k>0&&!o.g.pop){o.g.jx=k*k*14;o.g.jy=-k*1.2;if(o.g.jx>N){o.g.pop=true;o.g.burst=true;o.g.jx=0;o.g.jy=0}}}
+// the painted gust (board_fx row 3): bands of seamless tiles scrolling left to right at two speeds for depth, fading in
+// before the gems go and out as the last one leaves; each gem tears loose in a spray burst (row 4)
+function drawWindArt(){const W=wind,w=BFT*cell/30,a=Math.min(1,(W.t+READ)/.5)*(W.g.every(o=>o.g.pop)?Math.max(0,1-(W.t-1)/.4):1);if(a<=0)return;
+  const B=lowFx?[[.22,5.5],[.68,4]]:[[.14,6],[.42,4.2],[.7,6.5],[.92,4.6]];ctx.globalAlpha=a*.9;
+  B.forEach(([fy,sp],i)=>{const y=Math.round(size*fy-w/2+Math.sin(W.t*2+i)*cell*.12),off=((W.t+READ)*sp*cell+i*w*.37)%w,f=Math.floor((W.t+READ)*10+i*2)%6;
+    for(let x=-w+off;x<size;x+=w)bfx(ctx,3,f,x,y)});ctx.globalAlpha=1}
+function windTick(dt){const W=wind;W.t+=dt;for(const o of W.g){const k=W.t-o.d;
+    if(k>0&&!o.spray&&!o.g.pop){o.spray=1;const br=cv.getBoundingClientRect();bfxPlay(4,br.left+(o.g.x+.9)*cell,br.top+(o.g.y+.5)*cell,0,16)}
+    if(k>0&&!o.g.pop){o.g.jx=k*k*14;o.g.jy=-k*1.2;if(o.g.jx>N){o.g.pop=true;o.g.burst=true;o.g.jx=0;o.g.jy=0}}}
   if(!W.hurt&&W.t>.6){W.hurt=true;hurtMe(foe.windDmg||WIND_DMG,'Cold wind');flash($('vbMe'),'hurt')}
   if(W.g.every(o=>o.g.pop)&&W.t>1.4){wind=null;popExtra=0;state='popping';popT=0}}
-function drawWind(){const W=wind,u=Math.max(2,Math.round(cell/16)),bands=lowFx?3:5;
+function drawWind(){if(bfxOk())return drawWindArt();const W=wind,u=Math.max(2,Math.round(cell/16)),bands=lowFx?3:5;
   // Layered, curling sea gusts: deep slate shadows under pale salt spray, sweeping across the gems.
   for(let i=0;i<bands;i++){const base=size*(.12+i*.17)+Math.sin(W.t*2+i)*cell*.18,shift=((W.t*cell*1.8+i*cell*.72)%(size+cell*2))-cell;
     for(let layer=0;layer<2;layer++){ctx.beginPath();for(let p=0;p<=6;p++){const x=-cell+size*p/6+shift*.18,y=base+Math.sin(p*1.45+W.t*2.7+i*.8+layer*.3)*cell*(.28+layer*.08)+(layer?u*2:0);if(!p)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
@@ -1502,6 +1512,28 @@ const SPS=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{sr
 const spOk=()=>SPS&&SPS.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 function spr(c,row,f,x,y,flip){const z=cell/30,w=Math.round(SPW*z),h=Math.round(SPH*z),X=Math.round(x),Y=Math.round(y-h/2);
   if(!flip)return c.drawImage(SPS,f*SPW,row*SPH,SPW,SPH,X-Math.round(w/2),Y,w,h);c.save();c.translate(X,0);c.scale(-1,1);c.drawImage(SPS,f*SPW,row*SPH,SPW,SPH,-Math.round(w/2),Y,w,h);c.restore()}
+/* GPT's board effects (img/board_fx.png, tools/art/import_board_fx.py): 6 rows x 6 frames of 48 art px, drawn at the board's
+   art pixel (cell/30), never rotated or scaled further. Rows: 0 sword cut tile (bottom-left to top-right, tiles corner to corner),
+   1 cut tip, 2 cut scar, 3 sea gust tile (left to right, seamless loop), 4 spray burst, 5 chain lash. ?classic keeps the code-drawn ones. */
+const BFX=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx.png?v=dev'}),BFT=48;
+const bfxOk=()=>BFX&&BFX.naturalWidth&&typeof ART2!=='undefined'&&ART2;
+function bfx(c,row,f,x,y,flip){const w=Math.round(BFT*cell/30),X=Math.round(x),Y=Math.round(y);c.imageSmoothingEnabled=false;
+  if(!flip)return c.drawImage(BFX,f*BFT,row*BFT,BFT,BFT,X,Y,w,w);c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(BFX,f*BFT,row*BFT,BFT,BFT,0,0,w,w);c.restore()}
+let bfxA=[];  // one-shot board effects on the fx canvas: {row,x,y (screen centre),t,fps}
+function bfxPlay(row,x,y,delay,fps){if(!bfxOk()||bfxA.length>(lowFx?8:20))return;bfxA.push({row,x,y,t:-(delay||0),fps:fps||14})}
+function drawBfxA(){if(!bfxA.length)return;const w=BFT*cell/30;for(const a of bfxA){if(a.t<0)continue;const f=Math.floor(a.t*a.fps);if(f<6)bfx(fctx,a.row,f,a.x-w/2,a.y-w/2)}}
+// Cross Slash with the painted cut: each stroke's tip races along a board diagonal (tiles laid corner to corner), the wake
+// blooms and thins behind it, then a scar lingers. "/" strokes use the art as painted (rising left to right); "\" strokes mirror it.
+const XS_SWEEP=.18;
+function drawXslashArt(){const br=cv.getBoundingClientRect(),t=xslash.t,w=BFT*cell/30,D=br.width,n=Math.ceil(D/w);
+  const strokes=xslash.d===0?[[0,0]]:xslash.d===1?[[1,0]]:[[0,0],[1,.14]];
+  for(const[dir,delay]of strokes){const T=t-delay;if(T<0)continue;const head=Math.min(1,T/XS_SWEEP)*D;
+    for(let i=0;i<n;i++){const s0=i*w;if(s0>head)break;  // tile i spans s0..s0+w along the diagonal, from the stroke's start corner
+      const X=dir?br.left+s0:br.right-s0-w,Y=br.bottom-s0-w,flip=!dir;  // both strokes rise from the bottom corners
+      const passed=(s0+w)/D*XS_SWEEP,age=T-passed;
+      if(age<0){bfx(fctx,1,Math.min(2,Math.floor(T/XS_SWEEP*3)),X,Y,flip);continue}  // the tip
+      const f=1+Math.floor(age/.07);if(f<=5)bfx(fctx,0,f,X,Y,flip);
+      const sf=Math.floor((age-.28)/.11);if(age>.28&&sf<6)bfx(fctx,2,sf,X,Y,flip)}}}
 function wardIco(){if(!spOk())return icons[1];if(!wardIco.u){const c=document.createElement('canvas');c.width=c.height=38;c.getContext("2d").drawImage(SPS,4*SPW+11,8*SPH+7,34,38,2,0,34,38);  // the ward badge and its flying icon: GPT's ward shield (spell row 8)
   try{wardIco.u=c.toDataURL()}catch(e){return icons[1]}}return wardIco.u}
 /* GPT's strikes sheet (img/strikes.png, tools/art/import_strikes.py): 6 x 6 cells of 48 art px, drawn at 2x the board's
@@ -1541,7 +1573,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>.9)xslash=null}for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
+function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, dark purple torn edges, tapered ends; Jamil: no crimson)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -1557,7 +1589,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#5e3a8a':'#1e1030',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=ko||xslash||talFly||knives||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
+  const any=ko||xslash||bfxA.length||talFly||knives||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;fx.style.visibility=any?'':'hidden';  // an empty full-screen layer is not composited
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -1599,12 +1631,12 @@ function drawFx(){
     fctx.fillStyle='#c84a2a';fctx.fillRect(-cell*.9,-4,6,3);fctx.fillRect(-cell*.9,1,6,3);fctx.restore();
     fctx.save();fctx.globalAlpha=.35;fctx.strokeStyle='#ffe8b0';fctx.lineWidth=2;fctx.beginPath();fctx.moveTo(arrow.sx,arrow.sy);fctx.lineTo(arrow.x,arrow.y);fctx.stroke();fctx.restore()}
   for(const r of rings){const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
-  if(xslash){const br=cv.getBoundingClientRect(),t=xslash.t,a=t<.4?1:Math.max(0,1-(t-.4)/.5);
+  if(xslash&&bfxOk())drawXslashArt();else if(xslash){const br=cv.getBoundingClientRect(),t=xslash.t,a=t<.4?1:Math.max(0,1-(t-.4)/.5);
     for(const[k,x0,y0,x1,y1]of(xslash.d===0?[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom]]:xslash.d===1?[[Math.min(1,t/.16),br.right,br.top,br.left,br.bottom]]:[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom],[Math.min(1,Math.max(0,(t-.12)/.16)),br.right,br.top,br.left,br.bottom]])){if(k<=0)continue;
       const ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;fctx.globalAlpha=a;fctx.lineCap='square';
       fctx.strokeStyle='#5e3a8a';fctx.lineWidth=cell*.34;fctx.beginPath();fctx.moveTo(x0,y0);fctx.lineTo(ex,ey);fctx.stroke();
       fctx.strokeStyle='#8cc0d8';fctx.lineWidth=cell*.18;fctx.stroke();fctx.strokeStyle='#ffffff';fctx.lineWidth=cell*.06;fctx.stroke()}fctx.globalAlpha=1}
-  drawAnims();const fz=cell/30*.8;for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);if(p.spr!==undefined){const w=Math.round(FXW*fz),h=Math.round(FXH*fz);fctx.drawImage(FXS,(p.spr%6)*FXW,Math.floor(p.spr/6)*FXH,FXW,FXH,Math.round(p.x-w/2),Math.round(p.y-h/2),w,h);continue}fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
+  drawAnims();drawBfxA();const fz=cell/30*.8;for(const p of fxp){fctx.globalAlpha=Math.min(1,p.life*2);if(p.spr!==undefined){const w=Math.round(FXW*fz),h=Math.round(FXH*fz);fctx.drawImage(FXS,(p.spr%6)*FXW,Math.floor(p.spr/6)*FXH,FXW,FXH,Math.round(p.x-w/2),Math.round(p.y-h/2),w,h);continue}fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1
   drawKO(fctx);
 }
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
