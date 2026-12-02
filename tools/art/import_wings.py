@@ -43,5 +43,9 @@ hal = out.copy(); out[isg] = 0
 ys, xs = np.nonzero(isg)
 for y, x in zip(ys, xs):
   if y + HALO_DY < H: out[y + HALO_DY, x] = hal[y, x]
+from scipy import ndimage   # tiny islands (specks round the halo, Jamil 2 Dec) go
+lab, nl = ndimage.label(out[..., 3] > 0, structure=np.ones((3, 3))); sz = ndimage.sum(np.ones_like(lab), lab, range(1, nl + 1))
+for i, z in enumerate(sz):
+  if z < 25: out[lab == i + 1] = 0
 Image.fromarray(out, 'RGBA').save(os.path.join(ROOT, 'img/bodies/August3_wings.png'))
 print('wings saved,', int((out[..., 3] > 0).sum()), 'px; sword gap filled', n)
