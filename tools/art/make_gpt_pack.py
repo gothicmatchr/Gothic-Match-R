@@ -13,6 +13,11 @@ STYLE='''- Hand-made pixel art, not a rendered illustration: flat colour blockin
 - Plain, even light from the upper left. No cinematic lighting: no rim light, no glow, no dramatic backlight, no bloom, no deep
   shadows hiding the form.
 - No grain, no speckle, no noise texture, no fine scratches all over the metal, no photo-like wrinkles or skin pores.
+- Hair and beards as a few big clumps (3-5 locks), each with one light edge; never individual strands.
+- Faces simplified like a game sprite: at most two lines on the forehead and one under each eye; slightly stronger brows and darker
+  eye sockets so the face reads at small size.
+- Metal: no diagonal glare streaks, no white reflections; light shows as one soft lighter area on the side facing the light.
+- Curves and edges step evenly (1-1-2-2 pixels), no ragged stair-steps.
 - Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
 - One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel one 6x6 block). Clean, hard outlines
   in the darkest obsidian tones. Light from the upper left.
@@ -122,7 +127,9 @@ Before you answer, check: same canvas size and framing as the reference, the sam
   open(f'{d}/0_prompt.txt','w').write(txt)
   for f in (f'art/raw/{low}_bare_now.png',f'art/raw/{low}_now.png',f'art/raw/{low}_skin_ref.png',f'art/raw/{low}_faces_ref.png','art/raw/style_ref_gpt.png','js/palette.js'):
     shutil.copy(f,d)
-for n,f in enumerate(FOES,1):build(n,*f)
+DONE={'Oren'}  # imported 2 Dec (GPT, pack test): rebuilding its refs would show the new art as 'now'
+for n,f in enumerate(FOES,1):
+  if f[0] not in DONE:build(n,*f)
 with zipfile.ZipFile('art/gpt_pack.zip','w',zipfile.ZIP_DEFLATED) as z:
   for r,_,fs in os.walk('art/gpt_pack'):
     for f in sorted(fs):z.write(os.path.join(r,f),os.path.relpath(os.path.join(r,f),'art'))

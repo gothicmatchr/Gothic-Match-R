@@ -48,6 +48,20 @@ elif KEY=='Lorcan':
   low2=solid(d&~sh&(yy>=133)&(xx>=52)&(xx<=128))&~sh
   chest=d&~sh&~helm&~low2&(yy>=66)&~(face&(yy<74))
   P4=[sh,helm,low2,chest]
+elif KEY=='Oren':
+  from scipy import ndimage
+  op=a[...,3]>0;solid=lambda m:ndimage.binary_fill_holes(ndimage.binary_closing(m,np.ones((3,3))))&op
+  RM={}
+  for r in ('gold','leather','bone','silver','skin'):
+    for c in R[r]:RM[tuple(int(c[i:i+2],16) for i in (1,3,5))]=1
+  metal=np.array([[tuple(p[:3]) in RM for p in row] for row in a])  # bronze, rivets, shirt collar (not the black/red cloak)
+  face=((xx-88)/15.)**2+((yy-60)/18.)**2<=1
+  SKN={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['skin']};skin=np.array([[tuple(p[:3]) in SKN for p in row] for row in a])
+  helm=op&((yy<36)|((yy<50)&~face&~skin))
+  sh=solid(d&metal&((xx<60)|(xx>120))&(yy>=72)&(yy<130))
+  low2=solid(d&metal&~sh&(yy>=116)&(xx>=52)&(xx<=128))&~sh
+  chest=solid(d&metal&~sh&~low2&~helm&(yy>=66)&(xx>=52)&(xx<=128))&~sh&~low2&~helm&~face
+  P4=[sh,helm,low2,chest]
 else:  # Jack
   from scipy import ndimage
   SK={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['skin']};skin=np.array([[tuple(p[:3]) in SK for p in row] for row in a])

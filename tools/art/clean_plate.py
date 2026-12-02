@@ -20,6 +20,26 @@ def reshade(o,mask,sig,tones,q):
   s=.8*s+.2*L  # mostly the broad painted form, a little of its detail
   v=s[mask];cut=np.quantile(v,np.cumsum(q)[:-1]);idx=np.searchsorted(cut,s)
   for k,t in enumerate(tones):o[mask&(idx==k),:3]=t
+def deglare(p,cell):
+  """--deglare (Oren): GPT's glare streaks (bone/skin tones lying on bronze) and stray red specks are filled from the plate around
+  them (most common non-glare colour within 2 px, repeated until none are left); everything else stays GPT's. The shirt collar
+  (by the neck) and pixels not surrounded by plate are left alone."""
+  o=p.copy();op=o[...,3]>0;H,W_=op.shape;yy,xx=np.mgrid[0:H,0:W_]
+  def isr(r,lo=0,hi=9):
+    S_={rgb(c) for c in R[r][lo:hi]};return np.array([[tuple(int(v) for v in q[:3]) in S_ for q in row] for row in o])
+  plate=isr('gold')|isr('leather')
+  bad=op&(isr('bone')|isr('skin')|isr('oxblood'))&~((yy<84)&(xx>=64)&(xx<=116))
+  near=ndimage.uniform_filter(plate.astype(float),7)>.35;bad&=near
+  key=(o[...,0].astype(int)<<16)|(o[...,1].astype(int)<<8)|o[...,2]
+  for _ in range(6):
+    if not bad.any():break
+    new=bad.copy()
+    for y,x in zip(*np.nonzero(bad)):
+      ys,xs=slice(max(0,y-2),y+3),slice(max(0,x-2),x+3);ok=plate[ys,xs]&~bad[ys,xs]&op[ys,xs]
+      if ok.sum()<3:continue
+      v,n=np.unique(key[ys,xs][ok],return_counts=True);m=int(v[n.argmax()]);o[y,x,:3]=[m>>16,(m>>8)&255,m&255];new[y,x]=False;plate[y,x]=True
+    key=(o[...,0].astype(int)<<16)|(o[...,1].astype(int)<<8)|o[...,2];bad=new
+  return o
 def clean(p):
   o=p.copy();op=o[...,3]>0
   cls=np.full(op.shape,'',object)
@@ -38,7 +58,7 @@ def clean(p):
   if gold.sum()>30:reshade(o,gold,GSIG,GOLD,GQ)
   return o
 im=np.array(Image.open(f'img/bodies/{KEY}.png').convert('RGBA'))
-for c in CELLS:im[:,c*180:(c+1)*180]=clean(im[:,c*180:(c+1)*180])
+for c in CELLS:im[:,c*180:(c+1)*180]=deglare(im[:,c*180:(c+1)*180],c) if '--deglare' in a else clean(im[:,c*180:(c+1)*180])
 SHINE={'Lorcan':(3,[((89,90),(95,98),(104,109),'oCsc'),((99,90),(102,94),(106,99),'s')])}  # cell, strokes: start, bend, end, tones across
 def shine(o,strokes):
   """a pixel artist's glint on the steel (upper-left light): a band of tones across the stroke (o obsidian 5, s silver 3,
