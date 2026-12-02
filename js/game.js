@@ -899,7 +899,11 @@ function rageTick(dt){
     rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=foe.noArmour?0:Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
-function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on')}
+function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on');uiArm()}
+// a fresh screen's buttons ignore taps for a moment, so a double-tap never presses the next screen's button too
+// (chaos test 2 Dec: Continue -> Next battle -> a road on the route map, all from one double-tap)
+let uiArmAt=0;function uiArm(ms){uiArmAt=performance.now()+(ms||450)}
+document.addEventListener('click',e=>{if(performance.now()<uiArmAt&&e.target.closest&&e.target.closest('#over button,#routemap button,#sceneBox .replies button,#finaleBtn,#jpage button')){e.stopPropagation();e.preventDefault()}},true);
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
 const MUS_VIGIL=16,MUS_PEDLAR=17,MUS_VICTORY=18,MUS_DEFEAT=19;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
@@ -962,7 +966,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
   say(armDur.every(d=>d<=0)?'broken':'beaten',true);clearTimeout(sayHide);
   let b=$('finaleBtn');if(!b){b=document.createElement('button');b.id='finaleBtn';b.type='button';b.className='btn';b.textContent='Continue';document.body.appendChild(b);
     b.addEventListener('click',()=>{if(state!=='finale')return;b.classList.remove('on');$('speech').classList.remove('on');win()})}
-  setTimeout(()=>{if(state==='finale')b.classList.add('on')},900)}
+  setTimeout(()=>{if(state==='finale'){b.classList.add('on');uiArm()}},900)}
 function win(){
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)

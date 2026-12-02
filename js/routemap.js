@@ -58,7 +58,7 @@ const RouteMap=(()=>{
       `<p class="hint">${opts.length>2||opts.some(k=>ODD[k])?'The roads part. Something else is out there, too.':'Two roads. You will not walk both.'}</p><div class="roads">${opts.map(k=>ODD[k]?`<button type="button" class="road odd" data-k="${k}"><small>${ODD[k]}</small></button>`:`<button type="button" class="road" data-k="${k}"><b>${PLACE[k][2]}</b><small>${DESC[k]||''}</small></button>`).join('')}</div></div>`;
     document.body.appendChild(el);const c=art(trail,opts),box=el.querySelector('.mapbox');box.appendChild(c);
     const fit=()=>{const s=Math.max(1,Math.floor(Math.min(box.clientWidth,innerHeight*.42)/AW));c.style.width=AW*s+'px';c.style.height=AH*s+'px'};fit();
-    requestAnimationFrame(()=>el.classList.add('on'));Sfx.forge&&Sfx.forge();
+    requestAnimationFrame(()=>el.classList.add('on'));if(window.uiArm)uiArm();Sfx.forge&&Sfx.forge();
     el.querySelectorAll('.road').forEach(b=>b.addEventListener('click',()=>{Prog.choose(i,b.dataset.k);el.classList.remove('on');
       setTimeout(()=>{el.remove();then&&then()},350)}))}
   return{show};

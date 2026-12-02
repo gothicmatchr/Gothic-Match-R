@@ -131,7 +131,7 @@ const JPage=(()=>{
     document.body.appendChild(el);const btn=el.querySelector('.btn');let done=false,gone=false;
     const finish=()=>{if(done)return;done=true;el.classList.add('done')};setTimeout(finish,i*55+500);
     const close=()=>{if(gone)return;gone=true;el.classList.add('out');then&&then();setTimeout(()=>el.remove(),380)};
-    el.addEventListener('click',ev=>{if(ev.target===btn){if(done)close();else finish();return}finish()});
+    el.addEventListener('click',ev=>{if(!done){finish();if(window.uiArm)uiArm();return}if(ev.target===btn)close()});  // the tap that finishes the text can't also close the page
     requestAnimationFrame(()=>el.classList.add('on'))}
   return{show};
 })();
