@@ -505,7 +505,7 @@ function refillGem(){let t=rnd();if(t===RED&&diaN>=diaCap())t=1+Math.floor(Math.
   else if(Math.random()<assist*.12){const p=piece();if(p<4&&foe.arm[p]&&foe.arm[p][0]!==frozen)t=foe.arm[p][0]}
   return t}
 function enemyTick(dt){
-  em.time+=dt;const LIFT=em.pre?.12:.4,SLIDE=.7,HOLD=.3;  // the band already showed during the wind-up  // was .7/1.1/.5 (Jamil: shorter enemy turns)
+  em.time+=dt;const LIFT=em.pre?.12:.4,SLIDE=.55,HOLD=.25;  // the band already showed during the wind-up  // was .7/1.1/.5 (Jamil: shorter enemy turns)
   if(em.time<LIFT)drag.d=0;
   else if(em.time<LIFT+SLIDE){const p=(em.time-LIFT)/SLIDE,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;drag.d=(em.t-em.o)*cell*e}
   else if(!em.done){em.done=true;drag=null;firstStep=true;mvSlide=true;setLine(grid,em.axis,em.i,slide(lineOf(grid,em.axis,em.i),em.o,em.t));hl={axis:em.axis,i:em.i,life:1.2};shake();buzz(60)}

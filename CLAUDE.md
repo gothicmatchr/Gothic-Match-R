@@ -143,6 +143,7 @@ Work in this order:
    (cleave, then slingshot) holds the board .45 s under the light shaft (firstForge, TAUGHT formCleave/formSling; ?teach resets).
 5. **Diamonds rethink**: an unmatchable gem fights the genre's core habit; consider a readable way to clear them.
 6. **Pacing**: trim holds (READ 1.4 s, ENEMY_PAUSE, KILL_HOLD) so waiting never reads as lag.
+   Trimmed 2 Dec: READ 1.05, RAGE_READ 1.6, GHOST_HOLD .7, KILL_HOLD 1.15, enemy slide/hold .55/.25 (old values in config.js). Jamil to feel it.
 7. **Replay/length**: score mode (below); ~12 fights is short for a paid game.
 8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
 
