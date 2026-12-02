@@ -1,7 +1,8 @@
 Attach: isolde_pose_now.png, isolde_poses_painted.png, isolde_pose2_ref.png, palette.js. Paste this (reply 1) in a NEW chat.
 Then send isolde_pose2_ref_bare.png with the line at the bottom (reply 2).
 (Take 1, 2 Dec, rejected: GPT redrew the green body bigger with black outlines and panel borders, painted bronze plate
-vambraces instead of her leather sleeves and wrapped bracers, crossed with the wrong arm and put the thrust fist over her face.)
+vambraces instead of her leather sleeves and wrapped bracers, crossed with the wrong arm and put the thrust fist over her face. Take 2 rejected: leather sleeves right, but again its own
+bigger body, the wrong arm crossing, and arms ~2.5x too thin for her. Take 3 refs now carry rough weapon arms at the right size.)
 
 ---
 
@@ -9,9 +10,9 @@ isolde_poses_painted.png shows the four arm poses already painted for Isolde: re
 game. Now I need FOUR MORE poses of the same arms, so she has a small suite of elegant knife attacks: precise, close to the
 body, like a trained duellist. No big swings, nothing raised above her head.
 
-isolde_pose2_ref.png is a 2x2 grid. In every panel her body is a flat green silhouette, the background magenta, and only her
-other arm (image left) is drawn. Paint her WEAPON arm (image right, with its shoulder plate) in these poses, and repaint the
-other arm with small changes for balance:
+isolde_pose2_ref.png is a 2x2 grid. In every panel her body is a flat green silhouette and the background magenta. Her arms
+are roughly drawn in colour in the place, angle and THICKNESS I want (from an old stiff rig; in panel 4 the weapon arm is
+missing, paint it new). Repaint the arms properly over those rough ones, keeping their size and placement:
 
 1. top left, CROSS LOAD: the weapon fist drawn across her body to the image-LEFT shoulder, near her collarbone below the
    chin; elbow forward across her chest, forearm level. Coiled for a backhand cut. The face stays clear.
@@ -23,7 +24,7 @@ other arm with small changes for balance:
    strongly FORESHORTENED (short and wide), the closed fist large, knuckles down, in the lower middle of the panel at her
    chest height.
 
-MOST IMPORTANT (a first attempt failed on these):
+MOST IMPORTANT (two attempts failed on these):
 - EDIT my reference, don't redraw it: the green silhouette must stay exactly as in isolde_pose2_ref.png, same size, same
   place, same shape (the feather included). Do not make the body bigger, do not add an outline round the green, and do not
   draw any lines or borders between the panels: the gaps stay plain magenta.
@@ -32,6 +33,8 @@ MOST IMPORTANT (a first attempt failed on these):
 - No metal plate armour on the arms. Copy the arms of isolde_poses_painted.png: the same brown cloth sleeve, the same
   red-brown wrapped leather bracer, the same small leather shoulder cap, the same skin colour, the same arm thickness.
 - The face is never covered: in pose 4 the fist is BELOW her chin, over her chest.
+- Arm THICKNESS: as thick as the rough arms in the reference and the arms in isolde_poses_painted.png (her upper arm is about
+  as wide as her face). Do not paint slim, long arms. In pose 4 the fist is as big as the stab fist in isolde_poses_painted.png.
 
 Rules:
 - Exactly the same arms as isolde_poses_painted.png: same sleeve, same leather bracer, same shoulder plate, same skin, same

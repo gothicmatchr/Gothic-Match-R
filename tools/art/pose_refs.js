@@ -9,7 +9,7 @@ const KEY=process.argv[2]||'Isolde',FIGHT=process.argv[3]||10;
 const SET2=process.argv[4]==='2';  // second sheet (frames 4-7): no weapon arm in any panel, the prompt describes the poses; files <key>_pose2_ref*
 const POSES=[  // rest, guard, pulled back, stab (the rig cannot foreshorten: the stab panel shows no weapon arm, the prompt describes it)
   {rU:5,rF:80,wr:0},{rU:-12,rF:-168,wr:-45},{rU:-30,rF:-190,lU:6,lF:10,wr:-45},{rU:5,rF:-345,lU:6,lF:10,wr:15,noR:1}];
-if(SET2)POSES.splice(0,4,...[0,1,2,3].map(()=>({rU:5,rF:80,wr:0,noR:1})));
+if(SET2)POSES.splice(0,4,{rU:45,rF:100,wr:0},{rU:-25,rF:10,wr:0},{rU:-55,rF:85,wr:0},{rU:5,rF:80,wr:0,noR:1});  // cross load, cross cut, low coil, rising thrust (no arm: the rig can't foreshorten)
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:393,height:736}});
   await p.goto(`http://localhost:8765/?art=v2&notitle&fight=${FIGHT}&noprelude&noassist&fresh=${Date.now()}`);await p.waitForTimeout(6000);
   const out=await p.evaluate(POSES=>{const C=Comp,cur=Pose.cur,S=4,W=180,Y0=30,H=159,G=16;
