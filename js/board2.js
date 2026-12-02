@@ -321,7 +321,14 @@ const GAUGE_ICON={
 {const m=[];for(let y=0;y<16;y++){let r='';for(let x=0;x<16;x++){if(x<1||y<1||x>14||y>14){r+='.';continue}
   const bx=Math.floor((x-1)/(14/3)),by=Math.floor((y-1)/(14/3)),lx=(x-1)-bx*(14/3),ly=(y-1)-by*(14/3);
   r+=lx<.7||ly<.7?'.':bx===1&&by===1?'G':'g'}m.push(r)}GAUGE_ICON[4]=m}
-function chestArt(t,f,full){const S=16,lv=full?S:Math.max(0,Math.min(S,Math.floor(f*S+.001))),key=t+'|'+lv+'|'+(full?1:0);
+// GPT power icons (img/ui/power_icons.png, tools/art/import_power_icons.py): 4 x 2 cells of 18 x 18, top row empty, bottom row charged;
+// the charged row rises through the empty one as the power fills. `?classic` keeps the code-drawn icons below.
+const POWER_IMG=new Image();if(!/[?&]classic/.test(location.search))POWER_IMG.src='img/ui/power_icons.png?v=dev';
+function chestArt(t,f,full){if(POWER_IMG.complete&&POWER_IMG.naturalWidth){const T=18,col=ATK.indexOf(t),lv=full?T:Math.max(0,Math.min(T,Math.floor(f*T+.001))),key='g'+t+'|'+lv;
+    if(chestCache[key])return chestCache[key];const c=document.createElement('canvas');c.width=c.height=T*2;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+    if(T-lv>0)x.drawImage(POWER_IMG,col*T,0,T,T-lv,0,0,T*2,(T-lv)*2);if(lv>0)x.drawImage(POWER_IMG,col*T,T*2-lv,T,lv,0,(T-lv)*2,T*2,lv*2);
+    return chestCache[key]=c}
+  const S=16,lv=full?S:Math.max(0,Math.min(S,Math.floor(f*S+.001))),key=t+'|'+lv+'|'+(full?1:0);
   if(chestCache[key])return chestCache[key];
   const U=2,c=document.createElement('canvas');c.width=c.height=(S+2)*U;const x=c.getContext('2d');
   const J=RAMPS[CHEST_RAMP[t]]||RAMPS.gold,Fe=RAMPS.silver,L=RAMPS.leather,M=GAUGE_ICON[t]||GAUGE_ICON[1];
