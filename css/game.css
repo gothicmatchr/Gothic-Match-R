@@ -699,3 +699,6 @@ body.scening .thought{display:none!important}
 .art2 .g.chest.chained .ch{opacity:.55}
 .art2 .g.chest.unchain .chain{animation:chainfall .8s steps(8) forwards}
 @keyframes chainfall{30%{transform:translateY(-2px)}100%{transform:translateY(18px);opacity:0}}
+
+/* a fresh screen's buttons wake for .35 s (uiArm in game.js): dimmed and untouchable, so a too-early press never looks taken */
+body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBtn,#jpage button){pointer-events:none;opacity:.6}

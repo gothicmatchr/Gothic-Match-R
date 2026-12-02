@@ -329,7 +329,6 @@ function afterTurn(){rageHeal=false;
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
-  if(foe.stash&&!stashUsed&&foeHp>0&&foeHp<foe.hp*DANGER&&piece()>=4){stashUsed=true;Prog.mark('stash');return stashArmour()}  // Jack: a hidden breastplate
   if(spellQ){spellQ=false;return eldritch()}
   if(vialQ){vialQ=false;return throwVial()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
@@ -448,7 +447,9 @@ function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x
     for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
   if(g.born!==undefined&&myTurnN-g.born>=CLEAVE_LIFE-1){const C=[[7,5],[8,6],[8,7],[9,8],[9,9],[10,10],[11,11],[10,12],[10,13],[20,15],[19,16],[19,17],[18,18],[17,19],[17,20],[16,21],[16,22],[19,7],[20,8],[21,9],[22,10]];
     ctx.fillStyle='#0e0a12';for(const[a,b]of C)ctx.fillRect(X+(a+1)*u,Y+b*u,u,u);ctx.fillStyle='#eceef2';for(const[a,b]of C)ctx.fillRect(X+a*u,Y+b*u,u,u)}}
-function enemyMove(){wardAtTurn=ward;crossDone=false;bombDone=false;tideDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
+function enemyMove(){if(foe.stash&&!stashUsed&&foeHp>0&&foeHp<foe.hp*STASH_AT&&piece()>=4){stashUsed=true;Prog.mark('stash');turnDmg=0;phase='enemy';  // Jack: the hidden breastplate costs him his turn
+    logIt('turn','—— '+foe.name+'\'s turn ——');renderFoe();return stashArmour()}
+  wardAtTurn=ward;crossDone=false;bombDone=false;tideDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
   if(!twinNow)turnDmg=0;foeHealed=false;triumphSaid=false;state='enemy';curseNow=false;cursed=false;renderFoe();foeToast(foe.name+' makes a move…');shake();buzz(40);
   // the band shows at once where the foe will strike (timing pass): the eye goes to that line while the foe winds up
@@ -902,7 +903,7 @@ function rageTick(dt){
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on');uiArm()}
 // a fresh screen's buttons ignore taps for a moment, so a double-tap never presses the next screen's button too
 // (chaos test 2 Dec: Continue -> Next battle -> a road on the route map, all from one double-tap)
-let uiArmAt=0;function uiArm(ms){uiArmAt=performance.now()+(ms||450)}
+let uiArmAt=0,uiArmT;function uiArm(ms){ms=ms||350;uiArmAt=performance.now()+ms;document.body.classList.add('uiarm');clearTimeout(uiArmT);uiArmT=setTimeout(()=>document.body.classList.remove('uiarm'),ms)}  // dimmed and untouchable while armed, so a press never looks taken and then does nothing (Jamil)
 document.addEventListener('click',e=>{if(performance.now()<uiArmAt&&e.target.closest&&e.target.closest('#over button,#routemap button,#sceneBox .replies button,#finaleBtn,#jpage button')){e.stopPropagation();e.preventDefault()}},true);
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
 const MUS_VIGIL=16,MUS_PEDLAR=17,MUS_VICTORY=18,MUS_DEFEAT=19;let battleTrack=0;  // moment themes (audio.js TRACKS)
