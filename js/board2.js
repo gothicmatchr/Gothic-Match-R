@@ -321,6 +321,17 @@ const GAUGE_ICON={
 {const m=[];for(let y=0;y<16;y++){let r='';for(let x=0;x<16;x++){if(x<1||y<1||x>14||y>14){r+='.';continue}
   const bx=Math.floor((x-1)/(14/3)),by=Math.floor((y-1)/(14/3)),lx=(x-1)-bx*(14/3),ly=(y-1)-by*(14/3);
   r+=lx<.7||ly<.7?'.':bx===1&&by===1?'G':'g'}m.push(r)}GAUGE_ICON[4]=m}
+// The chain over a power not yet earned (learning stops, game.js POWER_AT): iron links slung corner to corner and a padlock,
+// 18 x 18 art px at 2 css px like the icons; it slides off (CSS .unchain) in the fight the power arrives.
+let chainC=null;function chainArt(){if(chainC)return chainC;const T=18,U=2,c=document.createElement('canvas');c.width=c.height=T*U;const x=c.getContext('2d');
+  const I=RAMPS.silver,O=RAMPS.obsidian[0],G=RAMPS.gold,p=(X,Y,col)=>{if(X<0||Y<0||X>=T||Y>=T)return;x.fillStyle=col;x.fillRect(X*U,Y*U,U,U)};
+  // a pixel map: o outline, a/b/c iron light..dark, g/h/k gold light..dark, . empty. Links alternate flat ring / edge-on bar.
+  const M=['..................','..................','..................','..................',
+    'oooooooooooooooooo','abbaoaabbaoaabbaoa','b..bobc..bobc..boc','bccooobccooobccooo','oooo.oooo.oooo.ooo',
+    '......o.oo.o......','......o....o......','.....oooooooo.....','.....oggggggo.....','.....oghkkhho.....','.....ohhkkhko.....','.....okkkkkko.....','.....oooooooo.....','..................'];
+  const C={o:O,a:I[4],b:I[2],c:I[1],g:G[4],h:G[2],k:G[1]};
+  for(let Y=0;Y<T;Y++)for(let X=0;X<T;X++){const m=M[Y][X];if(C[m])p(X,Y,C[m])}
+  return chainC=c}
 // GPT power icons (img/ui/power_icons.png, tools/art/import_power_icons.py): 4 x 2 cells of 18 x 18, top row empty, bottom row charged;
 // the charged row rises through the empty one as the power fills. `?classic` keeps the code-drawn icons below.
 const POWER_IMG=new Image();if(!/[?&]classic/.test(location.search))POWER_IMG.src='img/ui/power_icons.png?v=dev';

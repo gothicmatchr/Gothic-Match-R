@@ -692,3 +692,10 @@ body.scening .thought{display:none!important}
 /* HUD for phones (2 Dec 2026, flowchart step 3): bigger stage text, empty satchel slots show a ghost flask (Jamil: no power names, no HP numbers) */
 .art2 .pw,.art2 .armrow,.art2 .chips{font-size:13px}.art2 .chips img{width:15px;height:15px}.art2 .turns{font-size:13px}
 .art2 .slot.empty{opacity:1}.art2 .slot.empty img{opacity:.14}
+
+/* learning stops (2 Dec): a power not yet earned wears a chain; it falls off in the fight the power arrives (game.js chainDrop) */
+.art2 .g.chest .chain{display:none;position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;image-rendering:pixelated;pointer-events:none;z-index:1}
+.art2 .g.chest.chained .chain,.art2 .g.chest.unchain .chain{display:block}
+.art2 .g.chest.chained .ch{opacity:.55}
+.art2 .g.chest.unchain .chain{animation:chainfall .8s steps(8) forwards}
+@keyframes chainfall{30%{transform:translateY(-2px)}100%{transform:translateY(18px);opacity:0}}

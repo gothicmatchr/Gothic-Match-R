@@ -119,7 +119,7 @@ const ready=t=>shown[t]>=GEMS[t].cap;
 // a full chalice left untapped for 2 of your turns bounces harder (Jamil, after the sim: a player who never taps them dies fast)
 let myTurnN=0,fullAt={};
 function renderGauges(){for(const t of ATK){if(shown[t]>gauge[t])shown[t]=gauge[t];if(!ready(t))delete fullAt[t];else if(fullAt[t]===undefined)fullAt[t]=myTurnN}
-  $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t));const cc=b.querySelector('canvas.ch');if(cc){const a=chestArt(t,Math.min(1,shown[t]/GEMS[t].cap),ready(t));if(cc._a!==a){cc._a=a;cc.width=a.width;cc.height=a.height;cc.getContext('2d').drawImage(a,0,0)}}b.classList.toggle('nudge',ready(t)&&myTurnN-fullAt[t]>=2)})}
+  $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t));b.classList.toggle('chained',!powerOn(t)||arriving.has(t));const cc=b.querySelector('canvas.ch');if(cc){const a=chestArt(t,Math.min(1,shown[t]/GEMS[t].cap),ready(t));if(cc._a!==a){cc._a=a;cc.width=a.width;cc.height=a.height;cc.getContext('2d').drawImage(a,0,0)}}b.classList.toggle('nudge',ready(t)&&myTurnN-fullAt[t]>=2)})}
 function wardFx(){Sfx.fx('ward_block');const r=$('vbMe').getBoundingClientRect();fxAnim('block',r.left+r.width/2,r.top+r.height/2)}
 function addMoney(d){money=Math.max(0,money+d);hud();try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}}
 function hud(){$('money').textContent=money}
@@ -279,7 +279,7 @@ let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){if(armDur[p]<=0){p++;continue}let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;strikeFrom=strikeFromRow||(x!==undefined?{x,y}:null);if(isMatch)Stat.kinds(gs);
   if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
-    if(coins){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
+    if(coins&&learnLv()>0){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if((foe.eblade||foe.eblade2)&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'});eldTear()}else if((foe.eblade||foe.eblade2)&&w0)eldFizzle()}
     renderFoe();return}
@@ -318,7 +318,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
   if(isMatch&&reds){
     hurtMe(burnOf(reds,1),'Diamonds burn me',true);
   }
-  if(!noGauge){const ck=1;for(const t of ATK)gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
+  if(!noGauge){const ck=1;for(const t of ATK)if(powerOn(t))gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&powerOn(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
   renderGauges();renderFoe();hud();
 }
 let rageHeal=false,rageLeft=0;  // rageLeft: what her rage can still heal her (RAGE_HEAL of her max HP)  // true while the board settles after her rage: green matches then heal her
@@ -345,7 +345,7 @@ function afterTurn(){rageHeal=false;
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
-      if(r.n===3&&r.ph==='enemy'&&foe.vial)vialQ=true;  // Jack's Third strike: a vial of gutter-water
+      if(r.n===3&&r.ph==='enemy'&&foe.vial&&learnLv()>0)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)};
     const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,Math.max(mine?300:900,r.onceAt?600-(performance.now()-r.onceAt):0))};wait();return}  // the last strike's blows land before the next banner
@@ -1111,11 +1111,11 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&opt.retry);assist=battleRetry?.1:0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
+function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&opt.retry);assist=battleRetry?.1:0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
-  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
@@ -1124,10 +1124,10 @@ function battle(opt){summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&op
   if(Prog.on('oil')){armDur=armDur.map(d=>Math.round(d*.85));edges.push('Vitriol: armour 80%')}
   if(foe.noArmour)armDur=[0,0,0,0];  // Zabulon (Jamil): no armour, every blow goes to HP
   if(Prog.on('coif'))ward=1;
-  if(Prog.on('flask')){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap/3}renderGauges()}
+  if(Prog.on('flask')){for(const t of ATK)if(powerOn(t)){gauge[t]=shown[t]=GEMS[t].cap/3}renderGauges()}
   relicUses={};for(const id of Prog.p.equipped){const a=RELICS[id].act;if(a)relicUses[id]=a.uses||0}lanternCd=0;hint=null;renderRelics();
   if(!(opt&&opt.retry))for(const b of Prog.takeNext()){
-    if(b==='ward')ward=1;else if(b==='chalice'){for(const t of ATK){gauge[t]=shown[t]=GEMS[t].cap*.5}renderGauges()}
+    if(b==='ward')ward=1;else if(b==='chalice'){for(const t of ATK)if(powerOn(t)){gauge[t]=shown[t]=GEMS[t].cap*.5}renderGauges()}
     else if(b==='foeHurt')foeHp=Math.round(foe.hp*.9);else if(b==='foeSummon')power=capOf()*.5;else if(b==='foeQuick')turns=1;
     logIt(BOONS[b].good?'me':'foe',BOONS[b].n);edges.push(BOONS[b].n)}
   foePool=Math.max(1,foeHp+armDur.reduce((t,d)=>t+Math.max(0,d),0));  // what the summon bar measures damage against
@@ -1183,8 +1183,8 @@ function step(){
   if(combo>=2)showMult(combo,phase==='enemy');
   hit.forEach(k=>{const r=Math.floor(k/N),c=k%N,t=grid[r][c].t;if(t===SP)return;(byCol[t]=byCol[t]||{n:0,x:0,y:0}).n++;byCol[t].x+=c;byCol[t].y+=r});
   const mk=new Map(),gild=new Set();if(phase!=='enemy')for(const a of big){if(a.some(k=>made.has(k)))continue;let k=a.find(k=>grid[Math.floor(k/N)][k%N]===lastMoved);if(k===undefined)k=a[0];
-    if(a.shape==='LT'&&(slingOnBoard()||[...mk.values()].includes(SL))){slingBuff(k);think('LTbuff');continue}  // only one slingshot at a time (Jamil): buff it instead
-    made.add(k);mk.set(k,a.shape==='LT'?SL:SP);if(a.shape==='LT')think('LT');else if(a.length>=5){gild.add(k);fiveMoment(k)}else if(Math.random()<.4)think('four')}
+    if(a.shape==='LT'&&slingOn()&&(slingOnBoard()||[...mk.values()].includes(SL))){slingBuff(k);think('LTbuff');continue}  // only one slingshot at a time (Jamil): buff it instead
+    made.add(k);const lt=a.shape==='LT'&&slingOn();mk.set(k,lt?SL:SP);firstForge(lt?SL:SP);if(lt)think('LT');else if(a.length>=5){gild.add(k);fiveMoment(k)}else if(Math.random()<.4)think('four')}
   const shat=new Set();if(phase==='player')for(const a of big)if(a.shape!=='LT'&&a.length>=5)for(const k of a){const r=Math.floor(k/N),c=k%N;  // a five in a line shatters the Diamonds beside it, no burn (Jamil 1 Dec)
     for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const r2=r+dr,c2=c+dc,q=r2*N+c2;if(r2<0||c2<0||r2>=N||c2>=N||hit.has(q))continue;const g=grid[r2][c2];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)shat.add(q)}}
   for(const a of big){if(a.shape!=='LT')continue;const k=a.find(q=>made.has(q));let cx,cy;if(k!==undefined){cx=k%N+.5;cy=Math.floor(k/N)+.5}else{cx=a.reduce((v,q)=>v+q%N,0)/a.length+.5;cy=a.reduce((v,q)=>v+Math.floor(q/N),0)/a.length+.5}
@@ -1226,7 +1226,7 @@ function burstCell(gx,gy,t,big,noBucket,blast){
   const br=cv.getBoundingClientRect(),sx=br.left+(gx+.5)*cell,sy=br.top+(gy+.5)*cell,col=COLORS[t],n=Math.round((blast?38:big?30:24)*DUST_N*(lowFx?.5:1)),gv=!noBucket&&phase!=='enemy'&&gq[t]&&gq[t].length?gq[t].shift():0;
   let tx,ty,bucket=null;
   let bar=null;
-  if(!noBucket&&phase!=='enemy'&&ATK.includes(t)){bucket=$('gauges').children[ATK.indexOf(t)];const r=bucket.getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height*.55}
+  if(!noBucket&&phase!=='enemy'&&ATK.includes(t)&&powerOn(t)){bucket=$('gauges').children[ATK.indexOf(t)];const r=bucket.getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height*.55}
   else if(!noBucket&&t===GREEN){const sk=Math.round(gy)*N+Math.round(gx);bar=phase==='enemy'||rageHeal?'foe':'me';const r=$(bar==='me'?'vbMe':'vbFoe').getBoundingClientRect();tx=r.left+r.width/2;ty=Math.min(r.bottom-6,sy+cell*1.2)}  // green dust heals: it flows into that side's HP bar
   else{tx=sx;ty=br.bottom-6}
   for(let i=0;i<n;i++){const a=-Math.PI*(.15+.7*Math.random()),v=cell*(2+Math.random()*4);
@@ -1853,8 +1853,21 @@ function cleaveHint(){if(state!=='idle'||phase!=='player'||!grid||drag||charge)r
 const TAUGHT=(()=>{try{if(/[?&]teach/.test(location.search))localStorage.removeItem('gothicmatchr-taught');return JSON.parse(localStorage.getItem('gothicmatchr-taught'))||{}}catch(e){return {}}})();
 function learnt(k){TAUGHT[k]=1;try{localStorage.setItem('gothicmatchr-taught',JSON.stringify(TAUGHT))}catch(e){}}
 let teach=null;
+// Learning stops (Jamil 2 Dec): the road up to August's first fight teaches; after it the player fights on their own merit.
+// Each system arrives in its own fight and is shown, not told: powers not yet earned sit CHAINED on their trunks (no fill,
+// a tap rattles), and in the fight a power arrives its chain falls off once the board is in play. Slingshot shapes make a
+// cleave until the third stop. Jack (stop 0) holds back his vial and the gold steal. Keyed by foe so test links behave.
+const LEARN_AT={Jack:0,Harrow:1,Varro:2,Morwen:2,August:3},POWER_AT={1:1,3:1,4:2,5:3},SLING_AT=2;  // Ward+Gold: Harrow, Grow: stop 3, Shatter: August
+const learnLv=()=>foe&&LEARN_AT[foe.key]!==undefined?LEARN_AT[foe.key]:9,powerOn=t=>learnLv()>=(POWER_AT[t]||0),slingOn=()=>learnLv()>=SLING_AT;
+let chainDue=false,arriving=new Set();
+function chainDrop(){const G=$('gauges');for(const t of arriving){const b=G.children[ATK.indexOf(t)];if(!b)continue;b.classList.add('unchain');
+    const r=b.getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*.6,['#e8d08a','#c9a24a','#8a8a96'],10,cell*1.6);setTimeout(()=>b.classList.remove('unchain'),900)}
+  if(arriving.size){Sfx.fx('armour_drop');buzz(30)}arriving=new Set();renderGauges()}
+// the first time ever a special forms, the board holds a breath under the light shaft (once per phone, like the first lesson)
+function firstForge(t){const k=t===SL?'formSling':'formCleave';if(TAUGHT[k])return;learnt(k);HD.moment();hitStop=Math.max(hitStop,.45)}
 const plural=n=>n==='Plus'?'Pluses':n+'s';
 function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
+  if(chainDue){chainDue=false;setTimeout(chainDrop,500)}
   if(!teach||teach.key!==foe.key)teach={key:foe.key,at:now,step:foe.key==='Jack'&&!TAUGHT.armour?0:3,said:0};const T=teach;
   if(T.step===0&&now-T.at>700){toast('An age since I last fought. Slowly, then.');T.step=1;T.at=now}
   else if(T.step===1&&now-T.at>2900){const p=piece();if(p<4){const w=foe.arm[p][0];toast('His leather first. I can see its flaws and strength.');
@@ -2002,7 +2015,8 @@ if(ART2){  // V2 has no top bar: HP lives on the board's side bars; keepsake but
   // gold + pouch bottom-right (Jamil: a row under the board stole the stage's height); the ward is the HP bar's frame, not a badge
   const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
   L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
-$('gauges').innerHTML=ATK.map(t=>ART2&&window.chestArt?`<button class="g chest" aria-label="${GEMS[t].n} chest"><canvas class="ch"></canvas><div class="bar"><i></i></div></button>`:`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
+$('gauges').innerHTML=ATK.map(t=>ART2&&window.chestArt?`<button class="g chest" aria-label="${GEMS[t].n} chest"><canvas class="ch"></canvas><canvas class="chain"></canvas><div class="bar"><i></i></div></button>`:`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
+if(window.chainArt)$('gauges').querySelectorAll('canvas.chain').forEach(c=>{const a=chainArt();c.width=a.width;c.height=a.height;c.getContext('2d').drawImage(a,0,0)});
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===4&&state==='select'&&selMode===t){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}
     if(!(ready(t)&&state==='idle'&&!locked)){nudge(b);Sfx.clunk(locked);buzz(15);return}  // not yet: the bucket shakes and clunks
