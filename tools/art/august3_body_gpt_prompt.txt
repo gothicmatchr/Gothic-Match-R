@@ -4,7 +4,7 @@ shapes and places of every part), art/raw/august3_now.png (how he looks in the g
 art/raw/august3_head_gpt.png (his face: keep this likeness), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
 Ask for august3_body_bare_gpt.png and august3_body_armoured_gpt.png, each exactly 1080x918.
 Import: python3 tools/art/import_body.py art/raw/august3_body_armoured_gpt.png ramps.json August3 art/raw/august3_body_bare_gpt.png
-(then the expression layer is switched off for him: one painted face). Wings, halo and sword stay as they are (separate layers).
+(done 2 Dec: then the expression layer was switched off for him, one painted face, and pixels GPT left magenta were cleared from the base and pieces, since the snap turned them salmon). Wings, halo and sword stay as they are (separate layers).
 
 === Reply 1: august3_body_bare_gpt.png ===
 Paint August, a knight who has become an angel at the end of his story: original gothic pixel art in exactly the style of style_ref_gpt.png (detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
