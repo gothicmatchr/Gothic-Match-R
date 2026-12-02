@@ -1,0 +1,48 @@
+Varro full repaint (Jamil, 2 Dec 2026: "he's the worst"; egg-shaped head, ball shoulders, noisy mail). Same design, real craft.
+Two images, one per reply. Attach to both:
+  art/raw/varro_body_bare_ref.png and art/raw/varro_body_armoured_ref.png (THE layouts: where each part sits),
+  art/raw/varro_now.png (how he looks in the game now: keep this design and colours, NOT its drawing),
+  art/raw/varro_skin_ref.png (HIS SKIN: these four palette tones),
+  art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Ask for varro_body_bare_gpt.png and varro_body_armoured_gpt.png, each exactly 1080x918.
+Import: FAM=midnight python3 tools/art/import_body.py art/raw/varro_body_armoured_gpt.png ramps.json Varro art/raw/varro_body_bare_gpt.png,
+but the base shape must come from GPT's own alpha (not base_ref: its egg head and ball shoulders are what we are replacing; see
+import_dask_gpt.py for trimming painted arms). Only Hat (piece 1) and Mail (piece 3) are worn (enemies.js arm durability 0 for 0 and 2).
+Then hurt/angry faces with GPT (like Morwen: tools/art/morwen_faces_gpt_prompt.txt, rect 50,7,80,72).
+
+=== Reply 1: varro_body_bare_gpt.png ===
+Paint Varro, a poor road bandit in over his head: original gothic pixel art in exactly the style of style_ref_gpt.png (detailed,
+painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+His face: a weary, worried man in his thirties; short dark-brown hair, a full short dark-brown beard and moustache, brown eyes with
+heavy tired lids, a bit of bluster that keeps cracking. A NATURAL head: skull, temples, cheekbones, ears and jaw drawn properly, the
+beard following the jaw; not an egg or an oval. Skin painted ONLY in the four tones of varro_skin_ref.png (#7a4a3c shadow, #a8735a,
+#cf9e80, #ecc8aa light).
+Clothes (plain and worn, NO adornments: no gold, no jewellery, no chains, no gems, no embroidery):
+- a plain dark charcoal wool sack coat, slightly too big, narrow lapels, open at the front, frayed seams;
+- under it a dark slate-grey wool waistcoat buttoned up with small plain dark buttons;
+- an off-white collarless shirt showing as a thin band at the throat;
+- a plain brown leather belt at the bottom with a simple dark iron buckle.
+Lay him out like varro_body_bare_ref.png: same canvas, same framing, his head, neck, shoulders and torso in the same places and about
+the same sizes. Where the reference has round ball shapes at the shoulders, paint natural sloping shoulders and the tops of his coat
+sleeves instead, ending at the edge of the coat (his arms are separate in the game). Every art pixel one 6x6 block, never 2x2 groups.
+
+=== Reply 2: varro_body_armoured_gpt.png ===
+The same man, same face, hair, beard and clothes as reply 1, now with his kit on, laid out like varro_body_armoured_ref.png (each part
+in the same place; they come off one by one in the game):
+1. HAT + BANDANA (one piece): a plain black felt bowler hat (round crown, narrow curled brim, a plain felt band), worn a little low,
+   sitting properly on his skull; and a faded indigo-blue cotton bandana tied over his nose and mouth, from just under his eyes to below
+   his chin, with real folds in the cloth and the knotted tip hanging below the chin. His tired eyes show between brim and bandana.
+2. MAIL SHIRT: a light, LOOSE mail shirt thrown over the coat, too big, looted: hanging in soft vertical folds, open in a V at the neck
+   where the coat collar shows, sagging over the shoulders, the hem uneven and scalloped over the belt, a few broken rings.
+Mail: clean, readable rings in a regular pattern (rows of small crescent links in 2-3 dull grey steel tones, a small highlight on each
+ring), never random grey noise or static. Folds shown by darker rings in the troughs and lighter rings on the ridges.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel is a 6x6 block). Clean, hard outlines in
+  the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as tears, scuffs and dents.
+- No hands, no arms below the shoulders, no weapons (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas and framing as the reference, a natural head (not an egg), natural shoulders (no balls), skin
+only in the four tones of varro_skin_ref.png, mail as rings not noise, no gold or jewellery, no hands, palette colours only.
