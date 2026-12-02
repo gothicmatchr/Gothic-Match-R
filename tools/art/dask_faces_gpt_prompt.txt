@@ -1,0 +1,29 @@
+Dask hurt and angry faces (Jamil, 2 Dec 2026, after his GPT repaint). One image. Attach: art/raw/dask_faces_ref.png (three copies
+of his head cut from GPT's own painting art/raw/dask_body_bare_gpt.png, base-canvas rect (50,7,80,72) at 8x, 40 px magenta gaps),
+art/raw/dask_skin_ref.png (his four skin tones), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Save as art/raw/dask_faces_gpt.png. Import: tools/art/import_faces3.py made general for Dask (rect 50,7,80,72; only pixels GPT changed
+against its own calm head go onto his sprite) -> img/faces/Dask.png. In game: hurt = flinch/tired, angry = his own turn (threat).
+
+=== Prompt ===
+Repaint this sheet of three heads of the same man, keeping the exact layout of dask_faces_ref.png: same canvas size, three panels in
+the same places, each head the same size and position, magenta between them.
+Original gothic pixel art in exactly the style of style_ref_gpt.png and of the reference heads themselves (same pixel size, same
+colours, same hair, same beard), no likeness of any existing character.
+He is Dask, a cunning warlord: short black hair, a close black beard along the jaw, dark eyes with small bright catchlights, deep warm
+brown skin painted only in the four tones of dask_skin_ref.png.
+Change ONLY his expression (eyes, brows, the skin around them, the mouth inside the beard). Hair, head shape, ears, beard outline and
+outline stay exactly as in the reference.
+1. LEFT, calm: keep it exactly as in the reference.
+2. MIDDLE, hurt: he has just taken a heavy blow. Eyes squeezed half shut, brows pulled up and together in pain, a wince, the mouth
+   pulled tight to one side with the teeth set. No blood, no wounds.
+3. RIGHT, angry: cold, dangerous fury, not shouting. Brows pulled hard down and together, eyes narrowed and fixed, a deep crease
+   between the brows, the upper lip curled in a sneer showing the upper teeth inside the beard.
+
+=== Art rules ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere, the same as the reference (each art pixel is an 8x8 block). Clean, hard outlines in the darkest obsidian
+  tones. Light from the upper left.
+- No blood. No hands, no weapons, nothing on his head.
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same layout and sizes as the reference, only the expressions changed, skin only in his four tones, one
+pixel size, palette colours only.
