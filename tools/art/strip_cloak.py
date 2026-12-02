@@ -54,4 +54,14 @@ for x0,y0,x1,y1,ya in COLLAR.get(key,[]):
 lab,k=ndimage.label(a[...,3]>=128)
 if k>1:big=np.argmax(ndimage.sum(np.ones_like(lab),lab,range(1,k+1)))+1;a[(lab!=big)&(lab>0)]=0
 im=Image.fromarray(a);print('collar trim cleared:',n)
+# the beard's dark-red shading shares the cloak's ramps (Jamil 2 Dec: "beard holes"): put back every removed pixel the body encloses,
+# and notches up to 2 px wide in a row between body pixels, above the shoulders
+a=np.array(im);orig=np.array(Image.open('img/bodies/%s_base.png'%key).convert('RGBA'));o=a[...,3]>=128
+fill=ndimage.binary_fill_holes(o)&~o
+for y in range(H):
+  if y>90:break
+  xs=np.where(o[y])[0]
+  for i in range(len(xs)-1):
+    if 1<xs[i+1]-xs[i]<=3:fill[y,xs[i]+1:xs[i+1]]=True
+fill&=orig[...,3]>=128;a[fill]=orig[fill];im=Image.fromarray(a);print('beard/edge holes restored:',int(fill.sum()))
 im.save('img/bodies/%s_bare.png'%key);print(key,'cloak pixels removed:',len(gone))
