@@ -80,6 +80,9 @@ store assets, privacy policy, closed test).
 - **The Long Night (score mode, 2 Dec, late):** built per docs/NOTES.md "Score mode" (no gallery yet). Title button once Zabulon is
   beaten (or `?night`); scenes cut to their choices (condense: replies tagged with their reward); HP carries (+20%); first fall ends it;
   tally per win (nightTally), top 10 (gothicmatchr-nightbest). NIGHT_PAR = guesses, to measure.
+- **Title menu (2 Dec, late):** mock A: code-drawn pixel plaque (Title plaque()) + small-caps row below the heroes; hints/confirms
+  in #modeNote. Bottom bar: viewport-fit=cover + `--sab` (env inset or `--cap-sab`); the Capacitor build must set --cap-sab
+  if the WebView reports no inset (pre-launch checklist).
 - **Habits:** Jamil works on main (CLAUDE.md rule); the session branch is pushed too. Local test server: run it in the background
   with a timeout, stop it when done (Jamil asked what the long-running task was). Python `str.replace` edits: assert the anchor is
   unique first (several game.js lines repeat: draught/salts flyIcon, glass/relic turns).

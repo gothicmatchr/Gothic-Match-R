@@ -374,7 +374,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
    The page is one screen tall (grid): top bar / enemy stage (takes all the height left) / board / chalices + satchel.
    The enemy header floats over the backdrop in two compact lines, and the character fills the stage beneath it. */
 .art2 main{display:grid;grid-template-columns:minmax(0,1fr) auto;
-  height:100dvh;padding-bottom:max(6px,env(safe-area-inset-bottom));gap:6px}
+  height:100dvh;padding-bottom:max(6px,var(--sab));gap:6px}
 .art2 main>.top,.art2 main>.stage,.art2 main>.arena{grid-column:1/-1}
 .art2 main>.gauges{grid-column:1}.art2 main>.satchel{grid-column:2;margin:0;gap:4px}
 .art2 .toast{position:fixed;left:50%;z-index:20;min-height:0;pointer-events:none;
@@ -715,3 +715,19 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #title .tmodes{display:flex;gap:10px;margin-top:12px}#title .tmodes .btn{font-size:15px;padding:8px 14px;min-height:44px}
 #title .tmodes .btn.locked{opacity:1;background:#231c2a;color:#7d7189;box-shadow:inset 0 0 0 2px #3a3042,0 2px 0 #0a080c}
 #title #modeNote{min-height:1.4em}#title #modeNote.nudge{animation:mnote .35s}@keyframes mnote{0%,100%{transform:none}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+
+/* the phone's bottom bar (gesture/3-button): the browser reports it as env(); the app wrapper may set --cap-sab (Jamil 2 Dec) */
+:root{--sab:max(env(safe-area-inset-bottom,0px),var(--cap-sab,0px))}
+/* title menu, mock A (Jamil 2 Dec): on the path below the heroes, lifted above the phone's bottom bar */
+#title .tshade{position:absolute;left:0;right:0;bottom:0;height:calc(19% + var(--sab));background:linear-gradient(rgba(10,8,12,0),rgba(10,8,12,.86) 45%);pointer-events:none}
+#title .tmenu{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 2.2vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px}
+#title #beginBtn.tplq{all:unset;position:relative;display:block;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+#title .tplq canvas{display:block;position:static;image-rendering:pixelated}
+#title .tplq span{position:absolute;inset:0;display:grid;place-items:center;font:21px Marcellus,serif;letter-spacing:.08em;color:#f0dca0;text-shadow:0 1px 0 #0a080c}
+#title .tplq:active{transform:translateY(1px)}#title .tplq:active span{color:#fff2c4}
+#title .tmenu .where{margin:.45em 0 .1em;min-height:1.35em}
+#title .trow{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+#title .trow button{all:unset;cursor:pointer;padding:11px 2px;font:clamp(13px,3.9vw,15px) Marcellus,serif;font-variant:small-caps;letter-spacing:.06em;color:#e8d8a8;text-shadow:0 2px 0 #0a080c}
+#title .trow button:active{color:#fff2c4}#title .trow button.locked{color:#7d7189}
+#title .trow i{font-style:normal;font-size:9px;color:#c9a24a}
+#title .trow #newBtn{margin:0;min-width:0}
