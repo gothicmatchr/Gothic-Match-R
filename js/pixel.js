@@ -102,7 +102,7 @@ Comp.attach=function(baseC,armC,rig){const fig=baseC.parentNode;this.fig=fig;thi
   this.lU=rig.lU.querySelector(':scope>canvas');this.lF=rig.lU.querySelector('.lF>canvas');this.rU=rig.rU.querySelector(':scope>canvas');this.rF=rig.rU.querySelector('.rF>canvas');
   const c=document.createElement('canvas');c.className='comp';c.width=RIGW;c.height=RIGH;fig.appendChild(c);this.c=c;this.x=c.getContext('2d');
   this.tmp=document.createElement('canvas');this.tmp.width=RIGW;this.tmp.height=RIGH;
-  this.falls={};this.pads=null;this.bare=null;this.bared=false;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
+  this.falls={};this.pads=null;this.bare=null;this.bared=false;this.cloak=null;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
 // imported faces carry a dark outline along their rounded top edge; the helmet hides it, but bare-headed it drew a line
 // across the forehead (Jamil). Each column's top one or two pixels are dropped where they are darker than the skin below.
 function stripBrow(x,X,Y,W,H){const im=x.getImageData(X,Y,W,H),d=im.data,L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
@@ -160,6 +160,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   if(this.bare&&!this.bared&&this.falls[3]){const g=this.base.getContext('2d');g.save();g.globalCompositeOperation='destination-in';g.drawImage(this.bare,0,0);g.restore();this.bared=true;this.outl={}}  // the cloak comes off with the last piece (Dask, Jamil 2 Dec): <Key>_bare.png masks it out of the base, bruises kept
   x.drawImage(this.base,OX,OY);
   const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
+  if(this.cloak&&!this.falls[3])x.drawImage(this.cloak,OX,OY);  // a separately painted cloak (<Key>_cloak.png, manifest `cloak`): over the body, under the armour; gone with the last piece
   for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Harrow's shirt is worn over his leather
   // hands are painted hanging down (thumb forward, back of the hand to us); a forearm raised past level shows the palm,
   // so it is drawn mirrored about the elbow and the thumb lands on the outside (Jamil: thumbs were on the wrong side)
@@ -596,6 +597,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
+    if(AM.cloak)load('img/bodies/'+ak+'_cloak.png?v=dev',ci=>{Comp.cloak=ci;Comp.sig=''});
     if(AM.bare)load('img/bodies/'+ak+'_bare.png?v=dev',bi=>{Comp.bare=bi;Comp.sig=''});  // tools/art/strip_cloak.py
     if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)
       [rig.lU.querySelector(':scope>canvas'),rig.lU.querySelector('.lF>canvas'),rig.rU.querySelector(':scope>canvas'),rig.rU.querySelector('.rF>canvas')].forEach((c,i)=>{
