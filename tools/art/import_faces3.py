@@ -11,9 +11,10 @@ from scipy import ndimage
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KEY = sys.argv[1] if len(sys.argv) > 1 else 'August3'
 # base-canvas rect of the face layer, and the face mask (rows, cols inside it): eyes, brows, cheeks, mouth; not the hair
-FIG = {'August3': ((50, 30, 80, 66), (22, 60, 22, 58)), 'Dask': ((50, 7, 80, 72), (34, 68, 22, 58)), 'Morwen': ((50, 12, 80, 72), (26, 64, 16, 64)), 'Varro': ((50, 7, 80, 72), (22, 62, 18, 62)), 'Jack': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Lorcan': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Oren': ((50, 7, 80, 72), (20, 66, 16, 64))}
+FIG = {'August3': ((50, 30, 80, 66), (22, 60, 22, 58)), 'Dask': ((50, 7, 80, 72), (34, 68, 22, 58)), 'Morwen': ((50, 12, 80, 72), (26, 64, 16, 64)), 'Varro': ((50, 7, 80, 72), (22, 62, 18, 62)), 'Jack': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Lorcan': ((50, 7, 80, 72), (22, 64, 18, 62)), 'Oren': ((50, 7, 80, 72), (20, 70, 16, 64))}
 TINT = {'Lorcan', 'Oren'}
-HEADBOX = {'Oren': .55}  # fraction of the panel's height that is head (above the shoulders)
+HEADBOX = {}  # fraction of the panel's height that is head (above the shoulders)
+LANDMARK = {'Oren': (8.6, 10, -43)}  # GPT px per art px, GPT x/y of the face rect's (0,0) in panel 1 (panels = width/3 apart)
 FULL = {'Dask', 'Morwen', 'Varro', 'Jack', 'Lorcan', 'Oren'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
 (X, Y, W, H), FM = FIG[KEY]; low = KEY.lower()
 RAMPS = json.loads(subprocess.check_output(['node', '-e', "const vm=require('vm'),fs=require('fs');const c={};vm.createContext(c);"
@@ -49,8 +50,11 @@ def grid(a, box):
       o[y, x] = pal[np.argmin(((pal - c) ** 2).sum(1))]; m[y, x] = True
   return o, m
 g = heads(f'art/raw/{low}_faces_gpt.png')
-calm, _ = grid(*g[0])
 base = np.array(Image.open(os.path.join(ROOT, 'img/bodies/'+KEY+'_base.png')).convert('RGBA'))[Y:Y+H, X:X+W]
+if KEY in LANDMARK:  # placed by hand-measured landmarks (eyes, mouth, hair top, ears) instead of boxes (Oren 2 Dec: box fits seamed the beard)
+  k, ox, oy = LANDMARK[KEY]; a0 = g[0][0]; pitch = a0.shape[1] / 3; kx = k / S
+  g = [(a, (ox + i * pitch + px0 * kx, oy + ry0 * kx, ox + i * pitch + px0 * kx + kx * (rx1 - rx0), oy + ry0 * kx + kx * (ry1 - ry0))) for i, (a, _) in enumerate(g)]
+calm, _ = grid(*g[0])
 face = np.zeros((H, W), bool); face[FM[0]:FM[1], FM[2]:FM[3]] = True          # eyes, brows, cheeks, mouth; not the hair
 panels = [base.copy()]
 for i in (1, 2):
@@ -62,7 +66,7 @@ for i in (1, 2):
   if bi:
     top = max(bi)
     for j in range(top + 1, len(SK)): e[(e == SK[j]).all(-1)] = SK[top]
-  if KEY in FULL:  # and only colours his own body uses (+ bone for teeth): GPT's lit nose snapped to the cloak's pale red
+  if KEY in FULL or KEY in TINT:  # and only colours his own body uses (+ bone for teeth): GPT's lit nose snapped to the cloak's pale red
     fc = base[face & (base[..., 3] > 0)][:, :3]; u, n = np.unique(fc, axis=0, return_counts=True)
     ok = u[n >= 3].astype(float)  # the colours of his own calm face (eyes, brows, beard, skin)
     ok = np.concatenate([ok, [[int(h[i:i+2], 16) for i in (1, 3, 5)] for h in RAMPS['bone']]])
