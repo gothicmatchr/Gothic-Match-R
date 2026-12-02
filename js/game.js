@@ -381,13 +381,15 @@ let crackedNow=false;
 function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){
     vanishCleave(g,true);crackedNow=true;n++}}
   if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems crack':'A cleave gem cracks')+'</span><small>Held too long</small>');Stat.note(n+' cleave gem(s) cracked')}}
-const iceCleave=g=>{g.iced=myTurnN+1;boardDirty=true};
+const iceCleave=g=>{g.iced=myTurnN+1;g.icedAt=performance.now();g.iceKind=foe&&foe.counter;fxBusyUntil=g.icedAt+600;boardDirty=true};
 // the enemy's counter at the start of its turn: certain with 3+ cleaves saved, likelier the more you hoard
 const COUNTER_TXT={smash:'smashes a bottle on my cleave gem',snatch:'Vesper snatches a cleave gem',dig:'Mutt digs up a cleave gem',
   cut:'cuts a cleave gem in two',still:'forbids my cleave gems',freeze:'freezes my cleave gems'};
 function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TXT[C]||!L.length)return false;
   if(C==='cut'&&!rage)return false;if(Math.random()>(L.length>=3?1:L.length===2?.5:.2))return false;
   const g=L[Math.floor(Math.random()*L.length)];Stat.act('foe','counter: '+C);
+  {const br=cv.getBoundingClientRect(),x=br.left+(g.x+.5)*cell,y=br.top+(g.y+.5)*cell,FX={smash:[0,BFX2],snatch:[1,BFX2],dig:[2,BFX2],cut:[0,BFX]}[C];  // each counter shows what it does
+    if(FX)bfxPlay(FX[0],x,y,0,C==='snatch'?11:14,FX[1])}
   if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.drain()}else dropCleave(g);
   if(C==='snatch'&&typeof Crow!=='undefined'&&Crow.fluster)Crow.fluster();if(C==='dig')Sfx.bark&&Sfx.bark();shake('board');
   const lines=foe.lines.counter;if(lines)sayText(lines[Math.floor(Math.random()*lines.length)]);
@@ -440,7 +442,9 @@ function crossMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+
   ctx.fillStyle='#3a2410';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0)-u,Y-(i+1)*u-u,u*3,(i+1)*2*u+2*u);
   ctx.fillStyle=p>.5?'#ffd166':'#f5a623';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0),Y-(i+1)*u,u,(i+1)*2*u)}
 function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
-  if(g.iced>=myTurnN){ctx.fillStyle='rgba(154,114,196,.38)';ctx.fillRect(X+u*4,Y+u*4,cell-u*8,cell-u*8);ctx.fillStyle='#cdb4ec';
+  if(g.iced>=myTurnN&&(bfx2Ok()||spOk())){const f=Math.min(5,Math.floor((performance.now()-(g.icedAt||0))/85)),w=BFT*cell/30;  // August3: a gold seal; Aisling: frost
+    if(g.iceKind==='still'&&bfx2Ok())bfx(ctx,3,f,X+cell/2-w/2,Y+cell/2-w/2,false,BFX2);else if(spOk())spr(ctx,17,f,X+cell/2,Y+cell/2)}
+  else if(g.iced>=myTurnN){ctx.fillStyle='rgba(154,114,196,.38)';ctx.fillRect(X+u*4,Y+u*4,cell-u*8,cell-u*8);ctx.fillStyle='#cdb4ec';
     for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
   if(g.born!==undefined&&myTurnN-g.born>=CLEAVE_LIFE-1){const C=[[7,5],[8,6],[8,7],[9,8],[9,9],[10,10],[11,11],[10,12],[10,13],[20,15],[19,16],[19,17],[18,18],[17,19],[17,20],[16,21],[16,22],[19,7],[20,8],[21,9],[22,10]];
     ctx.fillStyle='#0e0a12';for(const[a,b]of C)ctx.fillRect(X+(a+1)*u,Y+b*u,u,u);ctx.fillStyle='#eceef2';for(const[a,b]of C)ctx.fillRect(X+a*u,Y+b*u,u,u)}}
@@ -725,7 +729,9 @@ function chainLine(x0,y0,dir,len,u){  // dir 1: down-right, -1: down-left
   for(let k=0,t=0;t<len;k++){const x=x0+dir*t,y=y0+t,ring=k%2===0,pat=ring?RING:BAR;
     put(pat,x+u,y+u,()=>'#0a080c');put(pat,x,y,(r,c)=>r+c<4?'#c4cad2':r+c>8?'#4a505e':'#8a929e');t+=(ring?5:3)*u}}
 function drawBind(){const B=bind;if(B.done)return;const u=Math.max(2,Math.round(cell/10)),tight=B.fail?Math.min(1,(B.t-B.fail)/.6):0,o=size*.26*(1-tight*.6);
-  for(const off of[-o,o]){chainLine(off,0,1,size-Math.abs(off)*0,u);chainLine(size+off,0,-1,size,u)}  // four chains, two each way, drawn inward as they tighten
+  if(bfx2Ok()){const w=BFT*cell/30,T=B.t+READ,f=T<.3?Math.floor(T/.1):3+Math.floor(T*4)%3;fxBusyUntil=performance.now()+100;  // painted chains whip in, snap taut, rattle
+    for(const off of[-o,o])for(let i=0;i*w<size+Math.abs(off);i++){bfx(ctx,6,f,off+i*w,i*w,true,BFX2);bfx(ctx,6,f,size+off-(i+1)*w,i*w,false,BFX2)}}
+  else for(const off of[-o,o]){chainLine(off,0,1,size-Math.abs(off)*0,u);chainLine(size+off,0,-1,size,u)}  // four chains, two each way, drawn inward as they tighten
   const cracks=Math.floor(B.n);ctx.fillStyle='#eceef2';for(let i=0;i<cracks;i++){const cx=size*(.3+.2*i),cy=size*.5;ctx.fillRect(cx-u,cy-u*3,u*2,u*6)}}
 // Captain Oren's black powder (Jamil): a bomb lands on the board, its fuse fizzes, and it blows out the 3x3 around it and
 // hurts you (BOMB_DMG; a ward stops the hurt, not the blast)
@@ -736,7 +742,7 @@ function crackColumn(){Stat.act('foe','war pick: rubble');state='spell';const L=
   pop('<span style="color:#c4cad2">'+foe.name+' swings the war pick.</span><small>Rubble. It crumbles when a gem beside it goes</small>','foe');
   setTimeout(()=>{if(state!=='spell')return;const cols=[...Array(N).keys()].sort(()=>Math.random()-.5);
     for(const c of cols){const r0=N-CRACK_N-Math.floor(Math.random()*3),run=[];for(let r=r0;r<r0+CRACK_N;r++)if(grid[r][c]&&grid[r][c].t<TYPES&&!grid[r][c].rubble)run.push(grid[r][c]);
-      if(run.length<CRACK_N-1)continue;for(const g of run){g.rubble=true;g.wig=0}const br=cv.getBoundingClientRect();
+      if(run.length<CRACK_N-1)continue;for(const g of run){g.rubble=true;g.wig=0}const br=cv.getBoundingClientRect();run.forEach((g,i)=>bfxPlay(5,br.left+(g.x+.5)*cell,br.top+(g.y+.5)*cell,i*.08,14,BFX2));
       burstFx(br.left+(c+.5)*cell,br.top+(r0+CRACK_N/2)*cell,['#9aa2ae','#6e7684','#4a505e','#ffffff'],30,cell*6);break}
     Sfx.crush(true);shake('board',true);buzz([60,30,120]);boardDirty=true;setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},700)},READ*1000)}
 function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=foe.lines.bomb;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
@@ -746,6 +752,7 @@ function bombTick(dt){const B=bomb;B.t+=dt;
   if(!B.boom&&B.t>=BOMB_FALL+BOMB_FUSE){B.boom=true;const br=cv.getBoundingClientRect(),cells=[];
     for(let r=B.r-1;r<=B.r+1;r++)for(let c=B.c-1;c<=B.c+1;c++){const g=grid[r][c];if(g&&g.t===SP){vanishCleave(g,true);continue}if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true);cells.push(g)}
     rings.push({x:br.left+(B.c+.5)*cell,y:br.top+(B.r+.5)*cell,t:0});burstFx(br.left+(B.c+.5)*cell,br.top+(B.r+.5)*cell,['#ffffff','#ffd166','#e8a040','#4a4e58'],50,cell*8);
+    {const x=br.left+(B.c+.5)*cell,y=br.top+(B.r+.5)*cell;bfxPlay(4,x,y,0,12,BFX2);if(!lowFx)for(const[dx,dy,d]of[[-1,-1,.05],[1,1,.08],[1,-1,.11],[-1,1,.14]])bfxPlay(4,x+dx*cell*.8,y+dy*cell*.8,d,13,BFX2)}  // fireball, then smaller blooms round it
     Sfx.boom(4);shake('board',true);bump(B.c+.5,B.r+.5,3,3.5);buzz([80,40,160]);hurtMe(BOMB_DMG,'Black powder')}
   if(B.boom&&B.t>BOMB_FALL+BOMB_FUSE+.25){bomb=null;popExtra=0;state='popping';popT=0}}
 function drawBomb(){const B=bomb;if(B.boom)return;const u=Math.max(2,Math.round(cell/14)),k=Math.min(1,B.t/BOMB_FALL),cx=Math.round((B.c+.5)*cell),cy=Math.round((B.r+.5)*cell-(1-k*k)*cell*3),x=Math.round(cx/u)*u,y=Math.round(cy/u)*u;
@@ -1517,11 +1524,16 @@ function spr(c,row,f,x,y,flip){const z=cell/30,w=Math.round(SPW*z),h=Math.round(
    1 cut tip, 2 cut scar, 3 sea gust tile (left to right, seamless loop), 4 spray burst, 5 chain lash. ?classic keeps the code-drawn ones. */
 const BFX=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx.png?v=dev'}),BFT=48;
 const bfxOk=()=>BFX&&BFX.naturalWidth&&typeof ART2!=='undefined'&&ART2;
-function bfx(c,row,f,x,y,flip){const w=Math.round(BFT*cell/30),X=Math.round(x),Y=Math.round(y);c.imageSmoothingEnabled=false;
-  if(!flip)return c.drawImage(BFX,f*BFT,row*BFT,BFT,BFT,X,Y,w,w);c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(BFX,f*BFT,row*BFT,BFT,BFT,0,0,w,w);c.restore()}
+/* second sheet (img/board_fx2.png, board_fx2_gpt_prompt.txt, import_board_fx.py board_fx2): 0 bottle smash (Harrow), 1 crow snatch
+   (Morwen; the stone wears my HP green), 2 dog dig (Lorcan), 3 gold seal (August3 forbids), 4 powder blast (Oren), 5 rock burst (war pick), 6 chain tile */
+const BFX2=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx2.png?v=dev'});
+const bfx2Ok=()=>BFX2&&BFX2.naturalWidth&&typeof ART2!=='undefined'&&ART2;
+let fxBusyUntil=0;  // keeps the board redrawing while a board_fx animation drawn on it (seal, bind) runs
+function bfx(c,row,f,x,y,flip,img){img=img||BFX;const w=Math.round(BFT*cell/30),X=Math.round(x),Y=Math.round(y);c.imageSmoothingEnabled=false;
+  if(!flip)return c.drawImage(img,f*BFT,row*BFT,BFT,BFT,X,Y,w,w);c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(img,f*BFT,row*BFT,BFT,BFT,0,0,w,w);c.restore()}
 let bfxA=[];  // one-shot board effects on the fx canvas: {row,x,y (screen centre),t,fps}
-function bfxPlay(row,x,y,delay,fps){if(!bfxOk()||bfxA.length>(lowFx?8:20))return;bfxA.push({row,x,y,t:-(delay||0),fps:fps||14})}
-function drawBfxA(){if(!bfxA.length)return;const w=BFT*cell/30;for(const a of bfxA){if(a.t<0)continue;const f=Math.floor(a.t*a.fps);if(f<6)bfx(fctx,a.row,f,a.x-w/2,a.y-w/2)}}
+function bfxPlay(row,x,y,delay,fps,img){img=img||BFX;if(!(img.naturalWidth&&typeof ART2!=='undefined'&&ART2)||bfxA.length>(lowFx?8:20))return false;bfxA.push({row,x,y,t:-(delay||0),fps:fps||14,img});return true}
+function drawBfxA(){if(!bfxA.length)return;const w=BFT*cell/30;for(const a of bfxA){if(a.t<0)continue;const f=Math.floor(a.t*a.fps);if(f<6)bfx(fctx,a.row,f,a.x-w/2,a.y-w/2,false,a.img)}}
 // Cross Slash with the painted cut: each stroke's tip races along a board diagonal (tiles laid corner to corner), the wake
 // blooms and thins behind it, then a scar lingers. "/" strokes use the art as painted (rising left to right); "\" strokes mirror it.
 const XS_SWEEP=.18;
@@ -1827,7 +1839,7 @@ function frame(now){
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();boardSettled=settled;
   fxTick(dt);
   shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  const busy=state==='intro'?false:boardDirty||now<fxBusyUntil||cleaveHint()||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawKindRow();thoughtTick();drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0||anims.length>0));requestAnimationFrame(frame);

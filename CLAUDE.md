@@ -341,6 +341,11 @@ Work in this order:
   rows: cut tile, cut tip, cut scar, sea gust tile, spray burst, chain lash). game.js bfx()/bfxPlay()/drawBfxA(): Cross Slash
   (drawXslashArt: tips race up both diagonals from the bottom corners, wake, scar; Punish uses it too), wind (drawWindArt: gust bands
   at two speeds + a spray burst as each gem tears loose), chains lash in staggered (drawChains, then the spells row 18 lock). ?classic = old.
+- Second sheet img/board_fx2.png (board_fx2_gpt_prompt.txt; `import_board_fx.py board_fx2`, which also turns the crow's stone
+  HP green, Jamil): cleave counters show what they do (cleaveCounter: Harrow bottle, Vesper crow, Mutt dig, Isolde a sword cut),
+  iced cleaves wear Aisling's frost (spells row 17) or August3's gold seal (cleaveWear, g.iceKind), Oren's powder blast fireball + 4
+  blooms (bombTick), war-pick rock bursts per rubble gem (crackColumn), August3's bind = painted chain diagonals (drawBind).
+  fxBusyUntil keeps the board redrawing while a board-drawn animation runs.
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `five` (a ready five in a line beside 8 Diamonds: slide column 3's Square up one) · `noassist` (turns the secret assist off; the test tools pass it).
