@@ -42,7 +42,8 @@ out = P[idx].astype(np.uint8)
 MOONS = {'jack_alley_simple': (141, 11, 6, .17, 1), 'varro_road': (44, 21.5, 7, .25, 1),   # 1st, 4th
          'august_cliff': (223.5, 64.5, 11.5, .3, 0),                                     # 5th
          'morwen_chapel': (234, 101, 7, .4, 0), 'oren_cove': (74.5, 13, 9, .4, 0),        # 6th
-         'august2_bay': (60.5, 15, 11, .6, 0)}                                           # 8th
+         'august2_bay': (60.5, 15, 11, .6, 0),                                           # 8th
+         'lorcan_town': (217, 22.5, 10.5, .8, 0)}                                        # 10th
 if name in MOONS and '--nomoon' not in sys.argv:
     from collections import Counter as _C
     cx, cy, r, f, redraw = MOONS[name]
