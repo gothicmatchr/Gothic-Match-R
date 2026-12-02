@@ -1,0 +1,30 @@
+Jack Lorcan hurt and angry faces (Jamil, 2 Dec 2026, after his GPT body repaint; ref = three crops of GPT's own bare painting). One image. Attach: art/raw/lorcan_faces_ref.png (THE layout:
+three copies of his head from his sprite, base-canvas rect (50,7,80,72) at 8x, 40 px magenta gaps), art/raw/lorcan_skin_ref.png (his four
+skin tones), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Save as art/raw/lorcan_faces_gpt.png. Import: tools/art/import_faces3.py Lorcan (FIG/FULL entry added) -> img/faces/Lorcan.png
+(blank until then: the old strip drew his old face over GPT's). In game: hurt = flinch/tired, angry = his own turn (threat).
+
+=== Prompt ===
+Repaint this sheet of three heads of the same man, keeping the exact layout of lorcan_faces_ref.png: same canvas size, three panels in
+the same places, each head the same size and position, magenta between them.
+Original gothic pixel art in exactly the style of style_ref_gpt.png and of the reference heads themselves (same pixel size, same
+colours, same close-shaved hair and stubble), no likeness of any existing character.
+He is Jack Lorcan, Poor Jack with the mask off: a hard, sure cult captain and militiaman. The same gaunt, weathered man;
+head shaved close, grey-brown stubble, a once-broken nose with a small old cut across it, small steady eyes, a faint grim
+half-smile. Skin only in the four tones of lorcan_skin_ref.png.
+Change ONLY his expression (eyes, brows, the skin around them, the mouth). Scalp, head shape, ears, stubble outline and
+outline stay exactly as in the reference.
+1. LEFT, calm: keep it exactly as in the reference, pixel for pixel.
+2. MIDDLE, hurt: he has just taken a heavy blow and takes it like a soldier. One eye screwed shut, the other narrowed, brows
+   knotted, teeth clenched and bared in a grimace, the jaw tight. Pain, never fear. No blood, no wounds, no tears.
+3. RIGHT, angry: his own turn to strike. Brows driven down hard, eyes wide open and fixed on you, nostrils flared, the mouth open
+   in a short barked order, teeth showing. Commanding, not wild.
+
+=== Art rules ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere, the same as the reference (each art pixel is an 8x8 block). Clean, hard outlines in the darkest obsidian
+  tones. Light from the upper left.
+- No blood. No hands, no weapons, nothing on his head.
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same layout and sizes as the reference, only the expressions changed, the calm head unchanged, skin only in
+his four tones, one pixel size, palette colours only.

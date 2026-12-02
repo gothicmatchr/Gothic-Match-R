@@ -5,6 +5,7 @@
                                the bandana's blue anywhere), piece 3 (Mail) = the rest. Pieces 0 and 2 stay empty (durability 0).
 Usage: python3 tools/art/import_varro_gpt.py ramps.json [--key Jack]
 General since Jack (2 Dec): --key picks the figure; SPLIT says which armoured-minus-bare pixel goes to which piece.
+Lorcan: Shoulders = outside x 64..116 below y 78, Helmet = above y 78 round a face oval, Belt from y 133, Cuirass = the rest.
 Jack: Shoulders = outside x 62..118 above y 120, Hood = inside it above y 88, Lower chest = from y 125, Chest = the rest."""
 import sys,json,numpy as np
 from PIL import Image
@@ -38,6 +39,15 @@ yy=np.arange(153)[:,None]
 xx=np.arange(180)[None,:]
 if KEY=='Varro':
   hat=d&((yy<HAT_Y)|blue);P4=[None,hat,None,d&~hat]
+elif KEY=='Lorcan':
+  from scipy import ndimage
+  op=a[...,3]>0;solid=lambda m:ndimage.binary_fill_holes(ndimage.binary_closing(m,np.ones((3,3))))&op
+  sh=solid(d&((xx<64)|(xx>116))&(yy>=78))  # scale pauldrons + arm plates
+  face=(((xx-89)/16.)**2+((yy-58)/16.)**2<=1)|((yy>=66)&(xx>=78)&(xx<=100))  # face opening + neck stay on the base
+  helm=op&(yy<74)&~face
+  low2=solid(d&~sh&(yy>=133)&(xx>=52)&(xx<=128))&~sh
+  chest=d&~sh&~helm&~low2&(yy>=66)&~(face&(yy<74))
+  P4=[sh,helm,low2,chest]
 else:  # Jack
   from scipy import ndimage
   SK={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['skin']};skin=np.array([[tuple(p[:3]) in SK for p in row] for row in a])
