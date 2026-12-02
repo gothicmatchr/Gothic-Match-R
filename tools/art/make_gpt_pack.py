@@ -7,8 +7,12 @@ import os,json,shutil,zipfile,numpy as np
 from PIL import Image
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'));os.chdir(ROOT)
 MAN=json.loads(open('js/art_manifest.js').read().split('=',1)[1].strip().rstrip(';').split(';')[0])
-STYLE='''- Flat, clean pixel-art shading: 3-4 tones per material (dark, mid, light, a rare highlight), shapes shaded in clean clusters.
-  No grain, no speckle, no noise texture, no scratches all over the metal; plate armour reads smooth with one clear highlight.
+STYLE='''- Hand-made pixel art, not a rendered illustration: flat colour blocking, simplified shapes, unblended colours. Each material gets
+  3-4 tones (dark, mid, light, a rare highlight) laid in clean clusters with hard edges between them.
+- Matte finish: cloth, skin and leather are matte; metal is dull and worn, with one small clear highlight, never a glossy sheen.
+- Plain, even light from the upper left. No cinematic lighting: no rim light, no glow, no dramatic backlight, no bloom, no deep
+  shadows hiding the form.
+- No grain, no speckle, no noise texture, no fine scratches all over the metal, no photo-like wrinkles or skin pores.
 - Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
 - One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel one 6x6 block). Clean, hard outlines
   in the darkest obsidian tones. Light from the upper left.
