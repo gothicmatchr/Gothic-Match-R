@@ -87,5 +87,12 @@ const Crow=(()=>{
       tgt=[hb.right+W*scale*.42,hb.top+hb.height*.45];  // hovering just right of the bar, beak to it
     mode='fly';path={from:s,to:tgt,ctl:[(s[0]+tgt[0])/2,s[1]-60],t:0,dur:1.0,after:()=>{mode='rake';flT=.45;cb=()=>{onStrike&&onStrike();
       const back=shoulder()||s;mode='fly';path={from:tgt,to:back,ctl:[(tgt[0]+back[0])/2+30,Math.min(tgt[1],back[1])-90],t:0,dur:.9,after:()=>{mode='perch';flip=false;draw('perch');onHome&&onHome()}}}}}}
-  return{tick,fluster,swoop,frame,get busy(){return mode==='fly'||mode==='rake'}};
+  // a slingshot stone aimed at it (Jamil 2 Dec): a quick hop up and aside as the stone arrives, a few flaps, then home; the stone flies on
+  function dodge(x,y,delay){if(!el||(mode!=='perch'&&mode!=='fluster'))return;const r=el.getBoundingClientRect(),m=scale*3;
+    if(x<r.left-m||x>r.right+m||y<r.top-m||y>r.bottom+m)return;
+    setTimeout(()=>{if(mode!=='perch'&&mode!=='fluster')return;const s=shoulder();if(!s)return;const cx=(r.left+r.right)/2,dir=x<=cx?1:-1,
+        to=[s[0]+dir*W*scale*.7,s[1]-H*scale*.8];Sfx.caw();
+      mode='fly';path={from:s,to,ctl:[(s[0]+to[0])/2,to[1]-10*scale],t:0,dur:.22,after:()=>{mode='rake';flT=.5;cb=()=>{
+        const back=shoulder()||s;mode='fly';path={from:to,to:back,ctl:[(to[0]+back[0])/2,to[1]-6*scale],t:0,dur:.45,after:()=>{mode='perch';flip=false;draw('perch')}}}}}},Math.max(0,delay||0))}
+  return{tick,fluster,swoop,frame,dodge,get busy(){return mode==='fly'||mode==='rake'}};
 })();

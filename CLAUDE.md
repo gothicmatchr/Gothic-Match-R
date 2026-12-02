@@ -72,7 +72,7 @@ store assets, privacy policy, closed test).
 - **Dask GPT repaint (done, Jamil: arms ok):** see "Re-run order" in Grip + wrist below; cloak = separate layer (Jamil's idea,
   manifest `cloak`), hurt/angry faces via import_faces3.py Dask. Fists match body skin roster-wide (tools/art/match_fists.py).
   Recipe to reuse for other foes: <key>_now.png + skin swatch + no-cloak/cloak refs from the sprite -> 3 GPT replies -> import.
-- **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (see "To do").
+- **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)
 - **Done (all live on main):** chaos test (Playwright touch monkey: mashing, multi-touch, palm, holds, cancels, rotate, background;
@@ -203,10 +203,8 @@ Work in this order:
 8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
 
 ## To do (Jamil)
-- **Damage floats stop short (Jamil 2 Dec):** the damage numbers that float up to the foe's chest should rise only to the centre
-  text bar (message strip), or just below it.
-- **Vesper dodges the slingshot (Jamil 2 Dec):** if the player aims the slingshot at Vesper (the crow), Vesper just flies a little
-  out of the way.
+- DONE 2 Dec: the flying damage total lands just under the message strip (talEnd y1); Vesper hops out of a stone aimed at her
+  (Crow.dodge, called from fireSling; the stone flies on and hits what is behind).
 - **Anti-datamining pass, before the Play Store (Jamil 2 Dec):** (1) the GitHub repo is PUBLIC: docs/NOTES.md (finale twist),
   all dialogue, GPT prompts and art/raw are readable; make it private (Pages on a private repo needs a paid plan) or move testing.
   (2) Release APK = only index.html, css, js, audio, fonts, img (as pages.yml copies); never docs/tools/art/AGENTS.md/CLAUDE.md.

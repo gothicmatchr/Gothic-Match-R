@@ -1198,7 +1198,7 @@ function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
   const a=$('mult').getBoundingClientRect(),r=$('foe').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
-  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-72,big:v>=40,col:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // lands low, just above the feed text (Jamil)
+  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:cv.getBoundingClientRect().top+(v>=40?40:34),big:v>=40,col:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // lands just under the message strip on the board's top edge, never up on the foe (Jamil 2 Dec)
 function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1,col:f.col})}
   if(!tal)return;tal.show=Math.min(tal.v,tal.show+Math.max(60*dt,(tal.v-tal.show)*dt*9));plate();  // counts up, never jumps
   const idle=((performance.now()-tal.t)/1000>TAL_IDLE||state==='enemyWait')&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
@@ -1507,6 +1507,7 @@ function fireSling(D){Stat.act('you','slingshot');
   const br=cv.getBoundingClientRect(),L=Math.hypot(D.px,D.py),sp=8.5*cell;
   const land=slingLand(D),ox0=br.left+(D.c+.5)*cell,oy0=br.top+(D.r+.5)*cell,LL=Math.hypot(land.x-ox0,land.y-oy0)||1;
   proj={tx:land.x,ty:land.y,x:ox0,y:oy0,vx:(land.x-ox0)/LL*sp,vy:(land.y-oy0)/LL*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0,lv:D.g.lv||0};
+  if(foe&&foe.familiar)Crow.dodge(land.x,land.y,LL/sp*1000-180);  // Vesper hops out of the stone's way (Jamil 2 Dec)
   D.g.dying=0;state='sling';buzz(30);Sfx.sling();if(ammo>0){ammo--;proj.pierce=true;renderMe()}
 }
 function endSling(hit){
