@@ -1,0 +1,31 @@
+Attach: art/refs/backdrop_style_ref.png (style), art/refs/lorcan_town_ref.png (framing: where Lorcan stands), art/refs/lorcan_style_ref.png
+(Lorcan up close: match his level of detail), art/refs/palette.txt.
+Ask for lorcan_town_gpt.png back. Upload it to art/raw/lorcan_town_gpt.png (or paste it to Claude).
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet centre, a little darker and lower in contrast than the character. It is a later scene of the same game.
+
+THE SCENE: the coast road high above the bay on a CLEAR MOONLIT NIGHT, LOOKING BACK at the old fishing TOWN you came from. It sits behind
+a soldier in steel plate with a war hammer (third attachment) who stands in the middle (see the framing reference: his helmet starts about
+31% down, his face fills the centre to about 67%, his chest fills the lower third, his hammer rises on the right at about 50-65% down).
+- LEFT and across the far distance: the OLD TOWN of the earlier scenes, nestled in a valley between TWO steep green-black HILLS that run
+  down to the sea: tightly packed timber-framed houses and steep tiled roofs climbing the slopes, a few warm lit windows (gold ramp,
+  hard-edged), smoke from a couple of chimneys as flat grey shapes.
+- On the LEFT hill: the jagged RUINS of an old CASTLE on the cliff top (broken curtain wall, one tall ruined tower or arch), dark against
+  the sky. In the town below it: a square stone CHURCH TOWER rising above the roofs. Both small with distance but clear silhouettes, in the
+  upper-left third, above his left shoulder.
+- Between the hills, the town's beach and harbour wall, a few tall black net huts, boats drawn up, and the calm sea.
+- RIGHT: the road you are on: a dirt track along the cliff top with gorse and long grass, a low drystone wall, falling away toward the
+  bay; the open sea beyond, silver with moonlight.
+- Sky: CLEAR, deep blue, many stars, and the MOON nearly full (a waxing gibbous, about 80% lit, the dark sliver on the LEFT), hard-edged,
+  upper right. Hard-edged moonlight glints on the sea. No clouds or only one or two thin flat ones.
+- Keep everything important in the middle 70% of the height: phones crop about 15% off the top and bottom.
+- The centre behind his head stays plain and dark: night sky and the far dark sea.
+- Mood: quiet, clear and bittersweet; looking back at where the journey began. Gothic, Castlevania-era mood, but original: no likeness of
+  any real town, building, game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (shrunk to about 256 x 300),
+one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any people or animals; any text or symbols; blood or red liquid; soft light rays or glows; anything bright or busy directly in
+the centre.
