@@ -1,0 +1,19 @@
+Attach: js/palette.js and art/raw/board_fx.png (your board effects sheet: match its style, pixel size and outline weight exactly). Send this whole prompt.
+Ask for ONE image back: board_fx4.png. Upload it to art/raw/.
+
+Paint a fourth sheet of BOARD EFFECTS for the same gothic pixel-art match-3 battle game, in exactly the style of board_fx.png. These show three enemy curses that change how the board behaves, so the player must read them instantly without any words.
+
+FORMAT (same as board_fx.png):
+- 6 columns x 4 rows of square cells, each cell 48 x 48 art pixels, separated by thin dark purple #800080 grid lines. Every art pixel is one flat colour block; one pixel size throughout.
+- Background flat magenta #FF00FF (keyed out). Never use magenta, pink or violet inside an effect, and keep edges crisp against the magenta.
+- One effect per ROW, its 6 animation frames left to right.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no transparency.
+- The game cannot rotate pixel art, so every direction below is painted INTO the frames exactly as described.
+- Rules: no blood; no text, letters, numbers or runes; no skulls; no rapid strobing between frames (smooth steps).
+- No labels on the sheet.
+
+ROWS:
+1. MIRROR EDGE, HORIZONTAL (6 frames, a seamless loop). The curse "your hands are mine": the board's edge turns to old silvered mirror glass. Paint a strip of mirror glass 10-12 px tall, running across the FULL WIDTH of the cell through its middle (the rest of the cell magenta): pale verdigris-teal glass (verdigris + moon ramps) with a dark obsidian frame line top and bottom, fine diagonal reflection streaks, and a bright glint that slides LEFT TO RIGHT across the strip over the 6 frames. The left and right edges of every frame must join seamlessly so strips laid side by side make one long mirror edge; frame 6 flows back into frame 1.
+2. MIRROR EDGE, VERTICAL (6 frames, a seamless loop). The same mirror strip standing upright: 10-12 px wide, running the FULL HEIGHT of the cell through its middle, the glint sliding TOP TO BOTTOM. Top and bottom edges join seamlessly.
+3. STILLNESS EYE (6 frames). The curse "don't move": a watching eye of gold light that sits over the middle of the board while the player must keep still. A large almond-shaped eye outline in gold and bone, a dark obsidian iris with a pale moon pupil, thin gold lashes like rays: (1) a closed gold line, (2) the lid half open, (3) fully open, staring, (4)-(6) open and watching, the pupil shifting one pixel left, centre, right (frames 4-6 loop smoothly). Calm and severe, not monstrous.
+4. UNDERTOW CURRENT (6 frames, a seamless loop). The curse that drags every gem sideways: a strong sea current flowing LEFT TO RIGHT across the full width of the cell, painted as three or four streaming bands of dark water (midnight, obsidian) with pale foam crests (moon, silver) and clear chevron-shaped wave fronts pointing RIGHT, so the direction reads at a glance. The left and right edges join seamlessly; frame 6 flows back into frame 1. Keep it fairly see-through (gaps of magenta between the bands) so the gems still show.
