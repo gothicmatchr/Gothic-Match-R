@@ -1,0 +1,46 @@
+Poor Jack full repaint (Jamil, 2 Dec 2026). Same design, real craft. He is secretly Jack Lorcan, a cult captain (never shown outright).
+Two images, one per reply. Attach to both:
+  art/raw/jack_body_bare_ref.png and art/raw/jack_body_armoured_ref.png (THE layouts: where each part sits),
+  art/raw/jack_now.png (how he looks in the game now: keep this design and colours, NOT its drawing),
+  art/raw/jack_skin_ref.png (HIS SKIN: these four palette tones),
+  art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Ask for jack_body_bare_gpt.png and jack_body_armoured_gpt.png, each exactly 1080x918.
+Import: the Varro route (tools/art/import_varro_gpt.py made general: both paintings snapped on their own alpha, sleeves the rig
+replaces trimmed). Pieces: his four pieces keep the old shapes from jack_pieces_ref.png (import_body.py) if GPT's layout matches,
+else split armoured minus bare by region. Then hurt/angry faces with GPT (varro_faces_gpt_prompt.txt recipe, rect 50,7,80,72).
+
+=== Reply 1: jack_body_bare_gpt.png ===
+Paint Poor Jack, a cringing beggar of the alleys: original gothic pixel art in exactly the style of style_ref_gpt.png (detailed,
+painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+His face: a gaunt, weathered man of about forty; head shaved close (a dark shadow of stubble on the scalp), grey-brown stubble on
+the jaw, a pinched, pleading, weary look with worried brows, small tired eyes, a crooked nose that has been broken. But the eyes
+are steady and watchful under the whine: the only hint of the hard soldier he really is. A NATURAL head: skull, temples,
+cheekbones, ears and jaw drawn properly. Skin painted ONLY in the four tones of jack_skin_ref.png (#4a2828 shadow, #7a4a3c,
+#a8735a, #cf9e80 light).
+Body: lean and wiry under his rags; his chest and belly wound round with grimy off-white bandage wraps (overlapping bands, dirty
+and frayed); one worn leather strap across the chest from shoulder to hip; a cracked brown leather belt with a plain iron buckle;
+a patched, ragged brown leather cloak behind both shoulders and down his sides, with torn strips of faded teal cloth hanging from
+it. Poor, nothing shiny: no gold, no jewellery.
+Lay him out like jack_body_bare_ref.png: same canvas, same framing, head, neck, shoulders and torso in the same places and about
+the same sizes. Where the reference has round ball shapes at the shoulders, paint natural shoulders instead (his arms are separate
+in the game). Every art pixel one 6x6 block, never 2x2 groups.
+
+=== Reply 2: jack_body_armoured_gpt.png ===
+The same man, same face, body, wraps and cloak as reply 1, now in his scavenged armour, laid out like jack_body_armoured_ref.png
+(each part in the same place and shape; they come off one by one in the game):
+1. SHOULDERS: two thick rounded pauldrons of old brown leather, patched with stitched star-shaped patches and crude big stitches.
+2. HOOD: a stiff brown leather hood framing his face (open at the face, which must stay fully visible), stitched seams, a frayed
+   teal rag tucked at one side.
+3. LOWER CHEST: a band of layered leather straps and buckles round his belly, over the wraps.
+4. CHEST: a patched brown leather jerkin laced up the front with a thong, stitched patches, one teal cloth patch.
+Colours and feel as in jack_now.png: dark and mid browns, a little faded teal, grimy off-white; worn, scuffed, mended, never new.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel is a 6x6 block). Clean, hard
+  outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as scuffs, tears and dents.
+- No hands, no arms below the shoulders, no weapons, no crutch, no dog (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas and framing as the reference, a natural head, natural shoulders (no balls), the face fully
+visible in reply 2, skin only in the four tones of jack_skin_ref.png, no gold, no hands, palette colours only.
