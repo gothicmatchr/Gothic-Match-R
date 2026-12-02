@@ -1,0 +1,44 @@
+Dask full repaint (Jamil, 2 Dec 2026: "Dask looks low res"; the Gemini source paints most pixels as 2x2 blocks, half the game's detail).
+Keep his skin tone exactly (Jamil). Two images, one per reply. Attach to both:
+  art/raw/dask_body_armoured_ref.png and art/raw/dask_body_bare_ref.png (THE layout: shapes and places of every part),
+  art/raw/dask_now.png (how he looks in the game now: keep this design and colours),
+  art/raw/dask_skin_ref.png (HIS SKIN: these four palette tones, nothing lighter or pinker),
+  art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Ask for dask_body_bare_gpt.png and dask_body_armoured_gpt.png, each exactly 1080x918.
+Import: python3 tools/art/import_body.py art/raw/dask_body_armoured_gpt.png ramps.json Dask art/raw/dask_body_bare_gpt.png
+then: python3 tools/art/strip_cloak.py Dask ramps.json (cloak off with his last piece; check the COLLAR boxes still fit),
+clear the face overlay (img/faces/Dask.png) or redo expressions from the new head, and clear any magenta the snap turned salmon.
+Arms (img/bodies/Dask_arms.png, code-cut fists) stay as they are.
+
+=== Reply 1: dask_body_bare_gpt.png ===
+Paint Dask, a warlord who has seized a coastal town: original gothic pixel art in exactly the style of style_ref_gpt.png
+(detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+His skin: deep warm brown, painted ONLY in the four tones of dask_skin_ref.png (#2a1418 outline and deepest shadow, #4a2828 shadow,
+#7a4a3c mid-tone, #a8735a light, used sparingly on the lit side). Do not lighten, redden or grey it.
+Face as in dask_now.png and dask_skin_ref.png: short black hair, a close black beard and moustache along the jaw, dark eyes with
+small bright catchlights, a calm, cunning, faintly amused look. A thin gold chain with a small teal stone at his collarbone.
+Body without armour: bare, lean and muscular chest; a black leather belt at the bottom; a deep navy cloak with a crimson lining
+hanging from both shoulders, its tall stiff collar standing up on either side of his head (gold trim on the collar edges).
+Keep the cloak clearly separate from his body: a clean dark outline between cloak and skin (it comes off in the game).
+Lay him out exactly like dask_body_bare_ref.png: same canvas, same framing, his head, neck, shoulders and torso in the same places
+and sizes. Paint the whole figure fresh at ONE pixel size, face included: every art pixel one 6x6 block, never 2x2 groups.
+
+=== Reply 2: dask_body_armoured_gpt.png ===
+The same man, same face, skin, hair, body and cloak as reply 1, now in his armour, laid out exactly like
+dask_body_armoured_ref.png (each part in the same place and shape; they come off one by one in the game):
+1. SHOULDERS: a wide mantle of steel riveted mail over both shoulders, edged with a gold band.
+2. HELM: a mail hood (coif) framing his face, a gold band round the brow and a steel nasal strip down the forehead.
+3. LOWER CHEST: the mail skirt panels below the chest, over the belt.
+4. CHEST: a steel mail shirt over the chest with a gold-trimmed edge and a small teal clasp at the centre.
+Colours and feel as in dask_now.png: blue-grey steel mail, gold trim, navy and crimson cloak; worn, not shiny new.
+His face exactly as in reply 1, skin in the same four tones.
+
+=== Art rules (both) ===
+- Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: each reference is 180x153 art pixels drawn at 6x (each art pixel is a 6x6 block). Mail rings are
+  single art pixels, not clusters. Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- No blood anywhere: damage only as dents, scratches and torn cloth.
+- No hands, no arms below the shoulders, no weapons (those are separate layers in the game).
+- Solid pure magenta (#FF00FF, exactly 255,0,255) background, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas size and framing as the reference, one pixel size across the whole face, his skin only in
+the four tones of dask_skin_ref.png, no hands, palette colours only.
