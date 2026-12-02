@@ -1,0 +1,33 @@
+Attach: art/refs/backdrop_style_ref.png (style), art/refs/isolde_cave_ref.png (framing: where Isolde stands), art/refs/isolde_style_ref.png
+(Isolde up close: match her level of detail), art/refs/palette.txt.
+Ask for isolde_cave_gpt.png back. Upload it to art/raw/isolde_cave_gpt.png (or paste it to Claude).
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet centre, a little darker and lower in contrast than the character. It is a later scene of the same game.
+
+THE SCENE: the ENTRANCE CHAMBER of a SANDSTONE SEA-CAVE network that runs under the seabed, at night. Somewhere deeper inside lies a drowned
+chapel. It sits behind the tenth enemy, a woman in dark leather with a feathered cap (third attachment) who stands in the middle (see the
+framing reference: her head fills the centre from about 40% to 68% down, her chest fills the lower third, her blade rises on the right
+at about 68-72% down).
+- A wide, high cave chamber carved by the sea out of soft layered SANDSTONE (the same stone as the cliffs before: thick horizontal strata,
+  warm ochre and grey, smoothed and undercut by water), wet and glistening on the lower walls, dark ribbons of weed and barnacles at the
+  tide line.
+- LEFT: old SEA-STEPS cut into the rock, coming down from a high opening where a little cold MOONLIGHT falls in (the moon is not seen; the
+  light is a few hard pale-blue patches on the steps and wall). A rusted iron handrail. The lowest steps are slick and dark with weed.
+- RIGHT: a dark TUNNEL leading deeper into the network, its mouth lit from far inside by a cold, sickly GREEN light (verdigris ramp,
+  hard-edged, no glow), the green catching on wet stone and on a shallow pool. A few worn carved stones by the tunnel mouth hint at old
+  masonry: the chapel is somewhere beyond.
+- FLOOR: shallow tide pools on wet rock and sand, reflecting the green and the moonlight in a few hard glints; stranded weed, a broken
+  rope, an old lantern on a hook, unlit.
+- Optional, small and to one side: one or two lit candle stubs or a guttering torch in an iron bracket left by the cult (gold ramp, hard-
+  edged flame), so the room has some warm light against the green.
+- Keep everything important in the middle 70% of the height: phones crop about 15% off the top and bottom.
+- The centre behind her head stays plain and dark: shadowed back wall of the cave, nothing bright.
+- Mood: enclosed, dripping and wrong; the sea is above you now. Gothic, Castlevania-era mood, but original: no likeness of any real cave,
+  game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (shrunk to about 256 x 300),
+one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any people or animals; any text or symbols; blood or red liquid; soft light rays or glows; anything bright or busy directly
+in the centre.
