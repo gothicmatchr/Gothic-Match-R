@@ -210,7 +210,7 @@ Work in this order:
 8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
 
 ## To do (Jamil)
-- DONE 2 Dec: the flying damage total lands just under the message strip (talEnd y1); Vesper hops out of a stone aimed at her
+- DONE 2 Dec: the flying damage total rests on the stage's lower bar (talEnd y1 = stage bottom - 6); Vesper hops out of a stone aimed at her
   (Crow.dodge, called from fireSling; the stone flies on and hits what is behind).
 - **Anti-datamining pass, before the Play Store (Jamil 2 Dec):** (1) the GitHub repo is PUBLIC: docs/NOTES.md (finale twist),
   all dialogue, GPT prompts and art/raw are readable; make it private (Pages on a private repo needs a paid plan) or move testing.
