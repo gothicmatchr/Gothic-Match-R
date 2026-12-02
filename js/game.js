@@ -1537,12 +1537,13 @@ let fxBusyUntil=0;  // keeps the board redrawing while a board_fx animation draw
 function bfx(c,row,f,x,y,flip,img){img=img||BFX;const w=Math.round(BFT*cell/30),X=Math.round(x),Y=Math.round(y);c.imageSmoothingEnabled=false;
   if(!flip)return c.drawImage(img,f*BFT,row*BFT,BFT,BFT,X,Y,w,w);c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(img,f*BFT,row*BFT,BFT,BFT,0,0,w,w);c.restore()}
 let bfxA=[];  // one-shot board effects on the fx canvas: {row,x,y (screen centre),t,fps}
-function bfxPlay(row,x,y,delay,fps,img){img=img||BFX;if(!(img.naturalWidth&&typeof ART2!=='undefined'&&ART2)||bfxA.length>(lowFx?8:20))return false;bfxA.push({row,x,y,t:-(delay||0),fps:fps||14,img});return true}
+function bfxPlay(row,x,y,delay,fps,img){img=img||BFX;if(!(img&&img.naturalWidth&&typeof ART2!=='undefined'&&ART2)||bfxA.length>(lowFx?8:20))return false;bfxA.push({row,x,y,t:-(delay||0),fps:fps||14,img});return true}
 function drawBfxA(){if(!bfxA.length)return;const w=BFT*cell/30;for(const a of bfxA){if(a.t<0)continue;const f=Math.floor(a.t*a.fps);if(f<6)bfx(fctx,a.row,f,a.x-w/2,a.y-w/2,false,a.img)}}
 // Cross Slash with the painted cut: each stroke's tip races along a board diagonal (tiles laid corner to corner), the wake
 // blooms and thins behind it, then a scar lingers. "/" strokes use the art as painted (rising left to right); "\" strokes mirror it.
 const XS_SWEEP=.18;
-function drawXslashArt(){const br=cv.getBoundingClientRect(),t=xslash.t,w=BFT*cell/30,D=br.width,n=Math.ceil(D/w);
+function drawXslashArt(){const br=cv.getBoundingClientRect(),t=xslash.t,w=BFT*cell/30,D=br.width,n=Math.ceil(D/w);fctx.save();fctx.beginPath();fctx.rect(br.left,br.top,br.width,br.height);fctx.clip();  // the last tile overshoots the corner: keep the cut on the board
+
   const strokes=xslash.d===0?[[0,0]]:xslash.d===1?[[1,0]]:[[0,0],[1,.14]];
   for(const[dir,delay]of strokes){const T=t-delay;if(T<0)continue;const head=Math.min(1,T/XS_SWEEP)*D;
     for(let i=0;i<n;i++){const s0=i*w;if(s0>head)break;  // tile i spans s0..s0+w along the diagonal, from the stroke's start corner
@@ -1550,7 +1551,7 @@ function drawXslashArt(){const br=cv.getBoundingClientRect(),t=xslash.t,w=BFT*ce
       const passed=(s0+w)/D*XS_SWEEP,age=T-passed;
       if(age<0){bfx(fctx,1,Math.min(2,Math.floor(T/XS_SWEEP*3)),X,Y,flip);continue}  // the tip
       const f=1+Math.floor(age/.07);if(f<=5)bfx(fctx,0,f,X,Y,flip);
-      const sf=Math.floor((age-.28)/.11);if(age>.28&&sf<6)bfx(fctx,2,sf,X,Y,flip)}}}
+      const sf=Math.floor((age-.28)/.11);if(age>.28&&sf<6)bfx(fctx,2,sf,X,Y,flip)}}fctx.restore()}
 function wardIco(){if(!spOk())return icons[1];if(!wardIco.u){const c=document.createElement('canvas');c.width=c.height=38;c.getContext("2d").drawImage(SPS,4*SPW+11,8*SPH+7,34,38,2,0,34,38);  // the ward badge and its flying icon: GPT's ward shield (spell row 8)
   try{wardIco.u=c.toDataURL()}catch(e){return icons[1]}}return wardIco.u}
 /* GPT's strikes sheet (img/strikes.png, tools/art/import_strikes.py): 6 x 6 cells of 48 art px, drawn at 2x the board's
