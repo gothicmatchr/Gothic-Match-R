@@ -1,0 +1,19 @@
+Attach: art/raw/august2_bay_gpt.png (your last bay), art/refs/august2_bay_ref.png (framing), art/refs/palette.txt.
+Ask for august2_bay_gpt.png back. Upload it to art/raw/august2_bay_gpt.png (or paste it to Claude).
+
+Repaint your misty bay backdrop (first attachment): KEEP EVERYTHING the same (style, pixel size, the sandstone cliff and zig-zag track on the
+left, the mist, the sea, the far town lights, the sky and moon, the framing) and change ONE thing:
+
+REMOVE the drowned chapel standing in the water on the right. The chapel is not in the bay: it lies deep inside a SEA-CAVE network under the
+seabed. In its place, on the RIGHT (the same area, about 30-60% down, the right third of the picture):
+- a low headland of the same layered SANDSTONE coming down to the water, and at its foot, right at sea level, the dark MOUTH of a sea cave:
+  a wide, low, ragged arch in the rock, half lapped by the tide.
+- From deep inside the cave, a cold, sickly GREEN light (verdigris ramp; hard-edged, no glow) shows in the opening and lies on the water in
+  front of it as a few hard green glints and reflections, the only green in the scene.
+- Old worn steps cut into the headland run down beside the cave mouth into the water, with a rusted iron rail: the sea-steps.
+- The mist curls around the foot of the headland and half-hides the steps.
+
+Everything else stays as it was. Keep the centre behind the knight's head plain and dark. Same size and format as before
+(1089 x 1444 is fine), pixel art, one pixel size, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any building, chapel, tower or ruin in the water; any people or animals; any text or symbols; soft light rays or glows.
