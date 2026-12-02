@@ -1,0 +1,23 @@
+Attach: js/palette.js and art/raw/board_fx.png (your last board effects sheet: match its style, pixel size and outline weight exactly). Send this whole prompt.
+Ask for ONE image back: board_fx2.png. Upload it to art/raw/.
+
+Paint a second sheet of BOARD EFFECTS for the same gothic pixel-art match-3 battle game, in exactly the style of board_fx.png. They play ON TOP of the gem board when an enemy attacks it, so they must read big, sharp and dramatic over busy gems.
+
+FORMAT (same as board_fx.png):
+- 6 columns x 7 rows of square cells, each cell 48 x 48 art pixels, separated by thin dark purple #800080 grid lines. Every art pixel is one flat colour block; one pixel size throughout.
+- Background flat magenta #FF00FF (keyed out). Never use magenta, pink or violet inside an effect, and keep edges crisp against the magenta.
+- One effect per ROW, its 6 animation frames left to right.
+- Every colour from js/palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no glow halos, no transparency.
+- The game cannot rotate pixel art, so every direction below is painted INTO the frames as described.
+- Scale: one gem on the board is 30 x 30 art pixels, centred in the cell. Gem effects stay mostly inside the middle 36 x 36 unless the row says otherwise.
+- Rules: no blood or red liquid anywhere; no text, letters or runes; no skulls; no rapid strobing between frames (smooth steps).
+- No labels on the sheet.
+
+ROWS:
+1. BOTTLE SMASH. A dark green glass bottle swings down from the top-left and smashes on the centre: (1) bottle tilted high at the top-left, (2) mid-swing with motion streaks, (3) impact: the bottle bursts into green glass shards with a white flash at the centre, (4) shards flying out and a splash of amber rum (gold/leather browns, never red), (5) shards falling, a few amber drops, (6) a last glint and specks.
+2. CROW SNATCH. A black crow (obsidian and midnight feathers, one pale moon highlight on the wing, a gold eye) swoops in from the top-left, talons first, grabs at the centre and flies off to the top-right: (1) wings swept back, entering top-left, (2) diving with talons out, (3) wings flared wide right over the centre, talons closing, (4) beating up and away to the right with a small pale glint held in the talons, (5) smaller, near the top-right edge, (6) two loose black feathers drifting.
+3. DOG DIG. A hound digging at the centre: soil and pebbles spraying up and back out of a hole (leather browns, bone pebbles, obsidian shadow): (1) a crack of dark soil, (2) first clods flying up, (3) a big fan of soil and pebbles, paw-scrape streaks, (4) the spray falling, (5) a small dark hole with a rim of loose earth, (6) dust settling.
+4. GOLD SEAL. A holy seal that forbids a gem: a ring of gold light closes around the centre and locks with a cross-shaped clasp (gold and bone, moon highlights): (1) four small gold sparks at the corners, (2) they draw a thin ring, (3) the ring thickens into a gilded band with small notches, (4) a cross clasp snaps on at the top, (5) a brief bright rim, (6) the finished seal, steady (this last frame stays on screen while the gem is forbidden, so the gem in the middle must show through: keep the centre 18 x 18 open).
+5. POWDER BLAST. Black powder going off at the centre, filling the whole cell: (1) a bright gold spark, (2) a white-gold flash core with orange fire, (3) a full round fireball (oxblood dark rim, orange, gold, pale gold core) with flying embers, (4) the fire breaking into rolling black-grey smoke (obsidian, silver) with ember flecks, (5) smoke billowing out to the edges, thinning, (6) wisps.
+6. ROCK BURST. A war pick strikes stone at the centre: (1) a white impact spark, (2) a crack star, (3) chunks of grey stone (silver, obsidian, bone) bursting outward with dust, (4) chunks falling, dust cloud, (5) dust thinning, a few pebbles, (6) last specks.
+7. CHAIN TILE. A heavy iron chain running as a straight DIAGONAL from the BOTTOM-LEFT corner of the cell to the TOP-RIGHT corner, touching both corners, so cells laid corner to corner make one long unbroken chain across the board (dark iron: obsidian outline, silver links, moon highlights, links alternating flat ring and edge-on). Frames: (1) the chain whipping in, blurred with motion streaks, (2) snapping taut, (3) taut with a small silver glint, (4)-(6) taut and still, a tiny rattle (links shift one pixel). Frame 6 must join frame 4 smoothly.
