@@ -315,7 +315,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
     else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe();if(h)Sfx.fx('heal')}
   }
-  if(isMatch&&reds){
+  if(isMatch&&reds&&slideHit){  // Diamonds that cascade in and match burn no one: only a slide's own match hurts (Jamil 2 Dec)
     hurtMe(burnOf(reds,1),'Diamonds burn me',true);
   }
   if(!noGauge){const ck=1;for(const t of ATK)if(powerOn(t))gauge[t]=Math.min(GEMS[t].cap,gauge[t]+add[t]*mult*cm*ck);for(const g of gs)if(ATK.includes(g.t)&&powerOn(g.t)&&gq[g.t].length<60)gq[g.t].push(GEMS[g.t].pts*mult*cm*ck)}
@@ -1234,12 +1234,12 @@ function step(){
   if(phase==='player'){if(firstStep)mv={kinds:new Set(),own:mvSlide?kinds:0,gs:ord,bonus,x:sx/hit.size+.5,y:sy/hit.size+.5};  // the move's opening match
     if(mv){const n0=mv.kinds.size;Object.keys(byCol).forEach(t=>{if(+t!==RED)mv.kinds.add(+t)});
       const n=Math.min(4,mv.kinds.size);if(n>=2&&n>Math.min(4,n0)){Sfx.forge();buzz(20)}kindRowSync()}}  // live: counts up as cascades add kinds (Jamil)
-  firstStep=false;
+  slideHit=phase==='player'&&firstStep&&mvSlide;firstStep=false;  // only the slide's own match burns you (Jamil 2 Dec)
   if(dbl&&phase==='enemy'&&foe.beer){const h=Math.min(foe.beer,foe.hp-foeHp);if(h>0){foeHp+=h;renderFoe();pop('<span style="color:#d4af37">'+foe.key+' swigs his beer +'+h+'</span>','foe')}}  // Harrow: every multi-strike of his, a swig of beer
   if(dbl){const hits=Math.min(4,kinds);shake();buzz([30,40,60]);
     replay={left:hits-1,n:2,ph:phase,gs:gs.map(g=>({t:g.t,x:g.x,y:g.y})),bonus,x:sx/hit.size+.5,y:sy/hit.size+.5,delay:0}}  // the enemy's multi-strike: kinds in its own move only (yours is decided in step's end, cascades included)
   // (no "A cleave gem." / "A slingshot." label: Jamil 1 Dec, we watch it form)
-  resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);buzz(combo>1?30:15);
+  resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);slideHit=false;buzz(combo>1?30:15);
   if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length));const k0=[...hit][0],t0=grid[Math.floor(k0/N)][k0%N];L8(t0&&COLORS[t0.t]?COLORS[t0.t][0]:'#e8d08a',.5,1.02,.75,.6,.35+.1*Math.min(4,combo))}
   if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);
   state='popping';popT=0;
@@ -1354,7 +1354,7 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
   if(t===RED){for(let i=gs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gs[i],gs[j]]=[gs[j],gs[i]]}gs.forEach((g,i)=>{g.bAt=i*GOBLET_GAP;bfxPlay(0,...atCell(g.x,g.y),g.bAt,14,BFX3)});popExtra=0}}  // the Goblet's diamonds go one by one, in random order, so you can watch
 // Goblet, crush, cleave and slingshot blasts start a move of their own: their cascades count towards multi-strike (Jamil),
 // but only a slide's own kinds can earn a free move (mvSlide)
-let mvSlide=false;
+let mvSlide=false,slideHit=false;  // slideHit: true only while the slide's own opening match resolves
 function finishBlast(cells,bonus,x,y,keepSL,healGreens,free,mult,asMatch){firstStep=true;mvSlide=false;
   const gs=[];cells.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];if(keepSL&&g.t===SL)return;g.pop=true;gs.push(g)});
   combo=1;resolve(gs,bonus,x,y,!!asMatch,mult||1,healGreens,!!asMatch);combo=0;
