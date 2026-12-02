@@ -41,7 +41,14 @@ const FOES=[
   ramps:['obsidian','midnight','moon','oxblood','silver','verdigris','bone','leather','gold'],
   hp:1200,hit:4,big:30,cap:12,arm:[[3,5,190],[4,1,205],[1,3,220],[5,4,250]],
   skin:'#c4d2e6',hair:'#0a080c',cape:'#141018',lining:'#4a1018',gem:'#c24a44',style:'wavy',cloth:'#2a0a10',armour:'#2c2533',iris:'#e8d08a',trim:'#c9a24a',
-  scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
+  scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'},
+ // Kell (Jamil 2 Dec): Vane's missing agent, a captive "hand" forced to guard the cult's carts at the ropewalk, promised his freedom if he drives you off.
+ // Civilian clothes, a felt cap and an old rusty breastplate (double durability); a wooden club with an iron-studded ball head. Summon: every Diamond flies at you; now and then his club smashes a 3x3.
+ {key:'Kell',name:'Kell',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
+  ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],
+  hp:500,hit:2,big:22,cap:15,arm:[[3,1,0],[4,5,100],[1,3,0],[5,4,300]],pieceNames:[,'Felt cap',,'Breastplate'],
+  skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',
+  scene:{alley:1,win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c'},eye:'#1a1a10'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp! I have bested better than you. ...Several."],
   armour:["Mere scratch! I have... spare armour.","You'll pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","My humours are merely... restless."],
@@ -182,6 +189,18 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth. Hear the tide?",
     "Twelve of us came down. I mean to be the first who walks away. Break the Church, and Heaven's chain breaks with it.",
     "And you, holding the envoy up to the light. What is it, {hour}? Don't you want to see what happens when no one holds the strings?"]};
+// Kell (Jamil 2 Dec): Vane's lost agent, a captive "hand" made to guard the cult's carts; promised his freedom, threatened with a beating. Says you.
+ENEMY_LINES.Kell={intro:["I'm sorry. They'll let me go after this. They promised.","Stay back. I have orders, and a club, and nothing else."],
+  armour:["That cap was the only warm thing they gave me.","Rust. All of it rust. They knew it would be."],hurt:["I've had worse from them. Every morning.","Go on, then. They'll only finish it."],
+  attack:["Forgive me.","Please, stay down.","I have to."],heal:["A moment. They never give us moments."],
+  rage:["They'll beat me either way. Then I'll earn it.","No more sorry. I want to go home."],
+  low:["If one crate goes missing, so do I. Do you understand?","Let me go home. That's all I asked them."],flinch:["Agh!"],
+  triumph:["I didn't know I could do that.","Is that enough? Will they let me go now?"],taunt:["Please decide. They're watching from the loft.","The carts come at midnight. Don't be here."],
+  dread:["What are you? Nobody hits like that.","I'm a city clerk. You're not."],beaten:["Enough. Enough. I'm done."],broken:["Bare as the day they took me. Let me go."],
+  lackey:["Take them. Every one.","The grey men's trick. God forgive me, it works.","Fly, then."],smash:["Out of my way!","Clear the floor!","Sorry. Sorry."],
+  prelude:["(The ropewalk at the edge of Hastinges: a shed a furlong long, lit by one lamp. Crates with Gilt Anchor seals wait for the carts. A man in a felt cap and a rusted breastplate stands guard, gripping a club as if he has never held one.)",
+    "Not another step. One crate gone without their say, and they'll have it out of my hide. Keep the carts safe tonight, they said, and they let me go.",
+    "So please. Turn round. I want to go home."]};
 // Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
 ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to the bay.","Dogs first. Then the knives."],
   attack:["Take it!","Together, lads!","Now!"],hurt:["Agh!","Hold the line!","Get up, Tam!"],heal:["Patch him up!","Bind it, quick."],
@@ -208,6 +227,8 @@ ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack se
 // Cleave chains (Jamil): hoard = you sit on 3+ cleave gems (once a fight); chain = you land a cleave chain of 3 or more;
 // counter = the enemy spoils your saved cleaves (game.js cleaveCounter; mechanics: Harrow, Morwen, Lorcan, Isolde, Aisling, August3).
 const CLEAVE_LINES={
+  Kell:{hoard:["You're saving those. They told me to watch for that.","Hoard them, then. I can't stop you."],
+    chain:["How are you doing that?","Stop. Please stop."]},
   Jack:{hoard:["Savin' those up? Clever. Too clever for an alley.","What're you waitin' for? ...Oh. Oh, I don't like that."],
     chain:["Again? How are you doin' that?","Mutt, run. Run, boy!"]},
   Harrow:{hoard:["Hoarding, are we? Not on my bar.","Got a little stash there, rat? I'll fix that."],

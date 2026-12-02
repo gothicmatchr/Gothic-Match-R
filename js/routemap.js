@@ -3,11 +3,11 @@
 // the two roads on offer as dotted lines to marked places, and a parchment card with one button per road.
 const RouteMap=(()=>{
   const AW=128,AH=88;  // art pixels
-  const PLACE={Jack:[18,16,'Hastinges alleys'],Harrow:[26,22,'The Old Golden Cross'],Varro:[12,48,'The salt-marsh road'],
+  const PLACE={Jack:[18,16,'Hastinges alleys'],Harrow:[26,22,'The Old Golden Cross'],Kell:[22,34,'The ropewalk'],Varro:[12,48,'The salt-marsh road'],
     Morwen:[56,10,'The cliff chapel'],August:[44,30,'The cliff road'],Oren:[86,30,"The smugglers' cove"],Dask:[58,54,"Dask's fort"],
     August2:[72,62,'The road to the bay'],Lorcan:[86,70,'The road to the bay'],Isolde:[100,64,'The sea-caves'],
     Gang:[82,72,'The bay road'],Miguel:[72,44,'The island fort'],Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water'],Zabulon:[120,72,'The cathedral of the twelfth']};
-  const DESC={Varro:'A highwayman holds the marsh road. He robs purses, he says, never caravans.',
+  const DESC={Kell:'The men in grey load their carts at the ropewalk by night. Someone guards them.',Varro:'A highwayman holds the marsh road. He robs purses, he says, never caravans.',
     Morwen:'A woman folk call a witch keeps the ruined chapel, and a crow keeps her.',
     Oren:"A pirate captain hides his ship in the cove below the cliffs.",
     Lorcan:'A man who limps when it suits him watches the road down to the bay.',
@@ -33,6 +33,7 @@ const RouteMap=(()=>{
     const ICON={Jack:['...#...','...#...','...#...','..###..','...+...','...+...','.......'],             // a knife
       Harrow:['.......','.####..','.#++#+.','.#++#.+','.#++#+.','.####..','.......'],                          // a tankard
       Varro:['.#.....','..#..+.','...#+..','...+#..','..+..#.','.+....#','.......'],                           // an arrow
+      Kell:['....##.','...####','....##.','...#...','..#....','.#.....','.......'],                           // a club
       Morwen:['...#...','..###..','...#...','...#...','.#####.','.#+.+#.','.#####.'],                          // the chapel
       August:['......+','.....#.','....#..','.#.#...','..#....','.#.#...','.......'],August2:null,               // a sword
       Oren:['...#...','..###..','...#...','...#...','#..#..#','.#.#.#.','..###..'],                            // an anchor
