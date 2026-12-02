@@ -278,7 +278,8 @@ let mockN=0;
 let brkN=0,brkCap=1;
 function armHit(p,left,broke){while(left>0&&p<4){if(armDur[p]<=0){p++;continue}let d=Math.min(left,armDur[p]);if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;left-=d;if(armDur[p]<=0){broke.push(PIECES[p]);brkN++;p++}else return 0}return left}
 function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;strikeFrom=strikeFromRow||(x!==undefined?{x,y}:null);if(isMatch)Stat.kinds(gs);
-  if(isMatch&&phase==='enemy'){let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP)continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
+  if(isMatch&&phase==='enemy'){  // Diamonds in the foe's cascades hit no one: only its own move's Diamonds land (Jamil 2 Dec)
+    let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP||(g.t===RED&&combo>=2))continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins&&learnLv()>0){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+foe.key+' steals '+st+' of my gold.</span>','foe')}}
     if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+foe.key+' heals +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,foe.key+' strikes!');if((foe.eblade||foe.eblade2)&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'});eldTear()}else if((foe.eblade||foe.eblade2)&&w0)eldFizzle()}
