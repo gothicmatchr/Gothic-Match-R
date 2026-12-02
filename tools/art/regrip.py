@@ -71,7 +71,7 @@ FIG = {
     # Aisling (Jamil): not a trained fighter, an ice-pick grip: the blade out of the little-finger side, lying in front of the
     # forearm, so from her raised fist it points down
     'Aisling':(215, 147, 18, SKIN, (-1, -1), dict(grip_len=8, grip_w=1.8, guard_half=4, blade=26, blade_w=5), 215, 67),
-    'August3':(212, 162, 22, GLOVE('bone', 'gold'), (4, 1), dict(grip_len=11, grip_w=2.2, guard='oxblood', pommel='oxblood', guard_half=9, blade=42, blade_w=8), 214, 54),
+    'August3':(212, 162, 22, GLOVE('bone', 'gold'), (4, 1), dict(grip_len=11, grip_w=2.2, guard='oxblood', pommel='oxblood', guard_half=9, blade=58, blade_w=8), 214, 54),
     'Gang':   (216, 161, 22, WRAP, (4, 1), dict(grip_len=10, grip_w=2.2, grip_ramp='obsidian', pommel='obsidian', guard='obsidian', guard_half=3, guard_t=1.5, blade=24, blade_w=8, fuller=False), 216, 55),
     'Miguel': (213, 162, 22, (0, ('skin',), [RAMPS['leather']]), (4, 1), dict(grip_len=10, grip_w=1.8, guard='silver', pommel='silver', guard_half=7, guard_t=1.5, blade=46, blade_w=3, cup=4.5, fuller=False), 218, 55),
     'Zabulon':(217, 162, 22, (0, ('skin',), [RAMPS['midnight'][1:] + RAMPS['moon']]), (2, 1), dict(grip_len=10, grip_w=2.4, grip_ramp='oxblood', guard='gold', sickle=(42, 34, 11), blade_ramp='obsidian'), 217, 55),

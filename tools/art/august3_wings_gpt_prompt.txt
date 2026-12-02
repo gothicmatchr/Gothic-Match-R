@@ -1,0 +1,26 @@
+August3 wings + halo (Jamil, 2 Dec 2026: final August gets full dove-style angel wings, bigger, and a halo; GPT redraw).
+One image. Attach: art/raw/august3_wings_ref.png (where he stands: grey silhouette on magenta), art/raw/august3_figure_ref.png
+(the same frame with him painted, for scale and colour), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
+Save as art/raw/august3_wings_gpt.png. Import: python3 tools/art/import_wings.py (to write when the art arrives).
+The body, face and sword stay the game's own (crown and circlet removed in code, sword lengthened in code).
+
+=== Prompt ===
+Paint a pair of huge angel wings and a halo for a knight who has become an angel, as ONE layer that sits BEHIND him in a game.
+Original gothic pixel art in exactly the style of style_ref_gpt.png (detailed, painterly 16-bit-era pixel art, 4-5 tones per colour), no likeness of any existing character.
+
+Layout: the same canvas and framing as august3_wings_ref.png. The grey shape is where the knight stands (see august3_figure_ref.png).
+Do NOT paint the knight, his face, armour or sword. Paint only the wings and the halo, as they would look behind him.
+
+WINGS: full, dove-style feathered wings, white and ivory, soft and noble, not bat-like and not stylised blades.
+- Very big: they rise from behind his shoulders, sweep up and out past his head and reach close to the left, right and top edges of the canvas.
+- Symmetrical pair, spread and raised as a dove's wings are when it lands: rounded shoulders of short layered covert feathers near the body, then rows of longer secondary feathers, then long separate primary feathers fanning out at the wing tips.
+- Feathers clearly drawn and overlapping like scales, each with a darker underside edge; shade the white with warm ivory, pale grey and soft blue-grey shadows so they read against a dark church.
+- Where the wings would be hidden by his body (inside the grey shape), feathers may continue or the area may stay magenta.
+
+HALO: a thin, simple gold ring floating just above and behind his head (the top of the grey head shape), seen slightly from below so it is a flat ellipse about as wide as his head. Bright gold with a paler gold highlight on its top edge. No eyes, no rays, no glow.
+
+=== Art rules ===
+- Every pixel must be a colour from js/palette.js (feathers: bone, moon, silver ramps; halo: gold ramp). No other colours, no anti-aliasing, no gradients, no blur, no glow.
+- One pixel size everywhere: the reference is 216x189 art pixels drawn at 6x, so each art pixel is a 6x6 block. Clean, hard outlines in the darkest obsidian tones. Light from the upper left.
+- Solid pure magenta (#FF00FF, exactly 255,0,255; not purple or lilac) background everywhere else, with no magenta or pink bleeding into the edges.
+Before you answer, check: same canvas framing as the reference, no knight painted, wings reaching near the canvas edges, dove-like layered feathers, a thin gold halo above the head, palette colours only.
