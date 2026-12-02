@@ -45,7 +45,7 @@ for i in range(4):
   pn = REF[(i // 2) * (H * 4 + 16):(i // 2) * (H * 4 + 16) + H * 4:4, (i % 2) * (W * 4 + 16):(i % 2) * (W * 4 + 16) + W * 4:4]; RM.append(marks(green(pn)))
 # frames whose arm is pulled up toward the shoulder (Jamil 2 Dec: the stab's fist sat below his stage): rows under y0 are
 # sampled from GPT's painting stretched by 1/f, so the forearm foreshortens more and the fist rises (clean, no pixel squash)
-MIRROR = {'Isolde': (4,)}  # frames whose GPT panel is flipped left-right
+MIRROR = {}  # frames whose GPT panel is flipped left-right
 LIFT = {'Isolde': {(0, 3): (84, .72, 76), (1, 3): (90, .64, 76)}}  # (row, frame): (y0, f, x from which the weapon arm starts)
 def snap(p, i, row, A=None):
   rt, rb, rc, rr = RM[i]; lf = LIFT.get(KEY, {}).get((row, i + 4 * SET2)); gt, gb, gc, gr = marks(green(p)); k = (gb - gt) / (rb - rt)  # GPT px per art px
