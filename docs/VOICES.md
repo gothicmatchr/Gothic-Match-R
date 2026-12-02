@@ -27,7 +27,7 @@ scene) is fine as it is: never edit it.
 - **Poor Jack**: cringing, cockney (nothin', don't; never "ser" or "sir": nobody genders Raphon), **with hidden strength**: the whine slips now and then and
   something steady shows (he is really Jack Lorcan, a cult captain; never say so outright).
 - **Jack Lorcan**: an experienced soldier; knows this will be his toughest fight but thinks he can win. Calm, sure,
-  professional; thou/thee.
+  professional; thou/thee. He calls Andressa **"Andi"** (Jamil 2 Dec); as Poor Jack it slips out once and he corrects it.
 - **Smilin' Harrow**: ignorant, rude and punchy. His scar: they came from behind him, drew a blade across his face and
   ran. He knows who they were, and they've been dealt with (never named in the game; he only hints it). Mild oaths only.
 - **Varro**: blustering, in over his head. Bravado that keeps cracking.
