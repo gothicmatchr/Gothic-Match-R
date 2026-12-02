@@ -516,8 +516,8 @@ function enemyTick(dt){
 // Varro's lackey, Andressa: targets a special gem (bursting a radius-2 area around it); with none on the board she shoots a bottom-row gem.
 const LACKEY={name:'Andressa',radius:2,
   aim:["I see it. Hold still.","That one, then.","Steady... steady.","Breathe out. Loose."],
-  special:["Pretty bauble. Mine now.","That glitter won't save thee!","Shatter, trinket!"],
-  none:["No baubles to break? This'll do, then.","Nothing worth, but mine arrow is notched."],
+  special:["Pretty bauble. Mine now.","That glitter won't save you.","Trinket. Gone."],
+  none:["No baubles to break. This'll do, then.","Nothing worth the arrow. Still."],
   // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
   cult:{special:["Forgive me. They have Varro.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
     none:["Don't make me do this twice.","Varro would laugh at the pair of us."]}};

@@ -17,8 +17,8 @@ scene) is fine as it is: never edit it.
   fight: keep the mechanic in it). Keep the meaning and the jokes that carry character; change only how it is said.
 - Keep the structure: `ask`/`then`/`if`/`fx` nodes, keys, reply counts. A reply label is Raphon speaking: short too.
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
-  CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); keep each speaker's
-  thou/thee or you exactly as now.
+  CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); thou/thee only for the cult (Dask, Lorcan, Isolde, Aisling), Morwen and Zabulon; everyone else says you
+  (1880s speech, Jamil 2 Dec): Poor Jack says you, Jack Lorcan thee, so the shift is the tell. The grey men are rank and file: you.
 
 ## The cast (Jamil's dispositions, 30 Nov 2026)
 - **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a

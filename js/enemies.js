@@ -43,11 +43,11 @@ const FOES=[
   skin:'#c4d2e6',hair:'#0a080c',cape:'#141018',lining:'#4a1018',gem:'#c24a44',style:'wavy',cloth:'#2a0a10',armour:'#2c2533',iris:'#e8d08a',trim:'#c9a24a',
   scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
- Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp! I have bested better than thee. ...Several."],
-  armour:["Mere scratch! I have... spare armour.","Thou'lt pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","Mine humours are merely... restless."],
-  attack:["Taste steel, knave!","Hah! Fear me! ...Thou dost fear me, aye?"],heal:["A moment's respite. Not that I need it!","Every hero tends his wounds! Even the... great ones."],
-  rage:["Enough! I'll not die on this cursed road.","Back! Back, I say! I've so much yet to live for!"],low:["Parley! Parley! Whatever thou art, I yield it all!","Thou'rt no envoy. Envoys don't... do that."],beaten:["A draw! I declare it a draw!","Enough! Varro yields... this once."],broken:["Mercy! Mercy, O terrible one!","What manner of thing art thou?!"],dread:["What art thou? Nothing mortal hits like that!","That is no sword arm! That is a siege engine!","Andressa! Didst thou see that?!"],
-  lackey:["Andressa! To me, girl! Loose!","Andressa! Shoot their trinkets, quickly!","Andressa! Earn thy keep!"],flinch:["Gah! Keep that devilry from me!"],fall:["Ha! Ha! Didst thou see? I am unbeatable!"]},
+ Varro:{intro:["Hah! Another fool come to die upon Varro's blade!","Stand aside, whelp! I have bested better than you. ...Several."],
+  armour:["Mere scratch! I have... spare armour.","You'll pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","My humours are merely... restless."],
+  attack:["Taste steel, knave!","Hah! Fear me! ...You do fear me, yes?"],heal:["A moment's respite. Not that I need it!","Every hero tends his wounds! Even the... great ones."],
+  rage:["Enough! I'll not die on this cursed road.","Back! Back, I say! I've so much yet to live for!"],low:["Parley! Parley! Whatever you are, I yield it all!","You're no envoy. Envoys don't... do that."],beaten:["A draw! I declare it a draw!","Enough! Varro yields... this once."],broken:["Mercy! Mercy, O terrible one!","What manner of thing are you?!"],dread:["What are you? Nothing mortal hits like that!","That is no sword arm! That is a siege engine!","Andressa! Did you see that?!"],
+  lackey:["Andressa! To me, girl! Loose!","Andressa! Shoot their trinkets, quickly!","Andressa! Earn your keep!"],flinch:["Gah! Keep that devilry from me!"],fall:["Ha! Ha! Did you see? I am unbeatable!"]},
  Morwen:{intro:["The candles whispered thy name, child. They always lie about the ending.","Come closer, child. The shadows here are old, and still hungry."],
   armour:["My wards crack. They were old when I was young.","Thou breakest silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Colder things than thee have touched me."],
   attack:["Little moth. The moon has been waiting.","Hush now. Let the dark do its work."],heal:["The night mends what thou tearest.","Warmth returns to me, as all things must."],
@@ -60,12 +60,12 @@ const ENEMY_LINES={
   armour:["Ha. You always did aim for my shoulders.","That one was for show. The rest is not."],hurt:["Better, pup. Again.","You've been practising, pup. Good."],
   attack:["Go home.","Forgive me.","Stay down, pup."],heal:["Breathe. I've time."],rage:["Don't make me."],low:["Still the same. Neither of us ever was ordinary.","...You never did know your own strength."],dread:["There it is. Don't let them see that, pup.","Careful. You know what that costs.","Easy. People will start asking."],
   flinch:["Careful."],fall:["Stay down."],cross:["Cross.","Mind the corners, pup.","Hold still."]},
- Jack:{triumph:["Ha! Sorry! Didn't mean it! ...Did a bit.","Mutt, didst see that?","Lucky. Me mum always said I was lucky."],
-  taunt:["Take thy time. Me leg's gettin' cold.","Thinkin' costs nothin'. Lucky for me.","Hurry, please. Mutt's hungry."],
-  intro:["Sorry. Truly. But I need thy purse more'n thou dost.","Don't make me do this. ...Hand it over."],
+ Jack:{triumph:["Ha! Sorry! Didn't mean it! ...Did a bit.","Mutt, d'you see that?","Lucky. Me mum always said I was lucky."],
+  taunt:["Take your time. Me leg's gettin' cold.","Thinkin' costs nothin'. Lucky for me.","Hurry, please. Mutt's hungry."],
+  intro:["Sorry. Truly. But I need your purse more'n you do.","Don't make me do this. ...Hand it over."],
   armour:["That was me mum's coat, that patch!","Oi, easy! I sewed that meself!"],hurt:["Ow! Ow... fair enough.","I've had worse. Much worse."],
-  attack:["Nothin' personal!","I did ask nicely."],heal:["Just a moment... me leg.","Bread first. Then I'll fight thee proper."],
-  rage:["Nothin' left to lose. Mind that.","I'll not starve in a gutter for thee."],low:["Thou'rt no city-folk. I know how city-folk hit.","Please, I'll do anythin'! Thou'll want a guide, aye?"],beaten:["Alright! Alright... I'm done.","Enough... me leg's gone."],broken:["What... what art thou?","Mutt, stay back. This one ain't right."],dread:["Gawd! Who sent thee, the Reaper?","Mutt's whimperin'. Mutt don't whimper.","That ain't city muscle. ...What art thou?"],
+  attack:["Nothin' personal!","I did ask nicely."],heal:["Just a moment... me leg.","Bread first. Then I'll fight you proper."],
+  rage:["Nothin' left to lose. Mind that.","I ain't starvin' in a gutter for you."],low:["You ain't no city-folk. I know how city-folk hit.","Please, I'll do anythin'! You'll want a guide, yeah?"],beaten:["Alright! Alright... I'm done.","Enough... me leg's gone."],broken:["What... what are you?","Mutt, stay back. This one ain't right."],dread:["Gawd! Who sent you, the Reaper?","Mutt's whimperin'. Mutt don't whimper.","That ain't city muscle. ...What are you?"],
   lackey:["Mutt! Get 'em, boy!","Go on, Mutt!","Mutt! Teeth, boy!"],flinch:["Oi! Mind me leg!"],fall:["Sorry... sorry."],
   stash:["Wait— wait! I've a spare, hid it meself!","Not done. Always keep a spare, me mum said."],
   vial:["Breathe that in, then!","Gutter water! Drink up!","Smells foul, don't it?"]},
@@ -88,10 +88,10 @@ const ENEMY_LINES={
 // triumph: shouted after a big blow lands. taunt: now and then when the player sits idle on their turn.
 Object.assign(ENEMY_LINES.Varro,{
   worry:["Four of those cursed blades? Andressa! Break them, quick!","No, no, no. That's a killing blow brewing. Andressa!","Andressa! Shoot those things before they're used on me!","I can count, envoy. Andressa! The glinting ones!"],
-  relief:["Ha! Good girl. Breathe, Varro. Breathe.","There! Thou seest? Fortune loves Varro.","One fewer. Thank the saints."],
-  missed:["Missed?! I'll dock thy pay!","The one beside it?! Girl!","Andressa! The other one! The glinting one!"],
-  triumph:["Ha! Didst thou see that? Varro the Unbroken!","Feel that? That is legend, whelp!","Ha-ha! I meant that!"],
-  taunt:["Well? Art thou praying, or merely lost?","Take thy time! I'm in no hurry.","Dost thou fear me? Wise."]});
+  relief:["Ha! Good girl. Breathe, Varro. Breathe.","There! You see? Fortune loves Varro.","One fewer. Thank the saints."],
+  missed:["Missed?! I'll dock your pay!","The one beside it?! Girl!","Andressa! The other one! The glinting one!"],
+  triumph:["Ha! Did you see that? Varro the Unbroken!","Feel that? That is legend, whelp!","Ha-ha! I meant that!"],
+  taunt:["Well? Are you praying, or merely lost?","Take your time! I'm in no hurry.","Do you fear me? Wise."]});
 Object.assign(ENEMY_LINES.Morwen,{spell:['Let me watch it reach thee, child.'],nuisance:['Tch. That nuisance again.'],
   triumph:["Ahh. I felt that, little moth.","There. The dark remembers thee now.","The candles flare for thee."],
   taunt:["So still. Like the ones I keep.","Linger, child. The dark is patient.","I have counted longer silences than thine, child."]});
@@ -100,9 +100,9 @@ Object.assign(ENEMY_LINES.Dask,{
   taunt:["Take thy time. I so enjoy watching a mind at work.","Thinking? Good. Think on my offer while thou art at it.","My archers grow bored, envoy. Bored archers are careless."]});
 // prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
-  "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! Thou standest before Varro of Szarronetska, terror of the Szarron road!",
+  "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Varro of Szarronetska, terror of the Szarron road!",
   "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She does not look as if she chose this road either.)",
-  "Turn out thy purse, or run. ...Running is fine. Varro is a reasonable terror."]});
+  "Turn out your purse, or run. ...Running is fine. Varro is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
   "(A crow watches from the broken altar. Vesper. She has been waiting for you longer than Morwen has.)",
@@ -110,7 +110,7 @@ Object.assign(ENEMY_LINES.Morwen,{prelude:[
 Object.assign(ENEMY_LINES.Jack,{prelude:[
   "(Hastinges' back alleys: washing lines, shuttered windows, the smell of the dead docks.) Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of.",
   "(At his heel, a dog that is mostly ribs and bad temper. Mutt. The only one in Hastinges who still trusts him.)",
-  "Thy purse, and we part as strangers. ...Nobody here'd miss a city-folk."]});
+  "Your purse, and we part as strangers. ...Nobody here'd miss a city-folk."]});
 Object.assign(ENEMY_LINES.August,{prelude:[
   "(Halfway up the cliff road, a hooded figure steps out of the dark. Not the one you came looking for.) Of all the roads in the realm, you take this one. Hello, pup.",
   "You were climbing to {next}. They'll keep. Varro isn't the only one who watches this road.",
@@ -122,7 +122,7 @@ ENEMY_LINES.August2={...ENEMY_LINES.August,...AUGUST_LATER,mock:["Up you get. I'
   "Down there is the drowned chapel, and in it something you can't fight. I can. Let me.",
   "Don't make me stop you, pup. You'd notice if I stopped holding back."]};
 Object.assign(ENEMY_LINES.Oren,{prelude:[
-  "(The smugglers' cove below the cliffs. A black-hulled ship rides at anchor, and on the shingle, a man with a beard like tar and a cutlass already drawn.) Captain Oren. The Eleanor. Your Company's wares be in my hold. Were.",
+  "(The smugglers' cove below the cliffs. A black-hulled ship rides at anchor, and on the shingle, a man with a beard like tar and a cutlass already drawn.) Captain Oren. The Eleanor. Yer Company's wares be in my hold. Were.",
   "(Behind him, crates with Gilt Anchor seals, stove in and empty. He doesn't look at them. He looks at you.)",
   "Don't talk. I don't."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
@@ -135,7 +135,7 @@ ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel
   attack:["Nothing personal. Truly, this time.","For the Mother. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for thee, not for them."],
   crack:["Mind the ground, city-folk.","That's what a pick's for.","Dig thyself out of that.","Real work, this. Not begging."],
   low:["They said thou'd be weary by now. Thou'rt not. Nor am I.","I measured thee short. I can still win this."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
-  flinch:["Tch. That light."],triumph:["Didn't see that coming, did thee?","Poor Jack never hit like that."],taunt:["Waiting won't save either of us.","Go on. I've seen thee think."],
+  flinch:["Tch. That light."],triumph:["Didn't see that coming, didst thou?","Poor Jack never hit like that."],taunt:["Waiting won't save either of us.","Go on. I've seen thee think."],
   dread:["That's the blow I saw in the alley. Only now thou meanest it.","So that's the full weight of it. Good. Now I know."],beaten:["Enough. Thou hast it."],broken:["Toughest job I ever took. I thought I had it."],
   vial:["Cult brew this time. Worse than gutter water.","Breathe deep, city-folk!"],
   prelude:["(On the road down to the bay a familiar figure waits. Poor Jack. Only he stands straight now, no crutch, no limp, in real armour.) Surprised? The limp was for thee. I was sent to measure thee, and I did.",
@@ -161,7 +161,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for thee.","Stay. Good."],
   low:["Thou couldst stop. No one in Heaven is watching.","Why fight for them? They never once asked what thou wanted."],
   flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now thou knowest how we feel.","I told thee I'd be gentle. I lied."],
-  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited centuries for thee."],
+  taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited all my life for thee."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Thou art beautiful angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
   prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the face of the Mother's faithful.",
@@ -170,7 +170,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
 // August's finale: he talks to the person holding the phone. {hour}/{mins} are filled from the phone's own clock (nothing leaves it).
 ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. And hello to you. Yes, you, holding it.","Twelfth of August. I've counted every day of it. Every hour, today."],
   mirror:["Your hands are mine now.","Left is right. Up is down. How does it feel?","Let me hold it for a while."],
-  chains:["Stay. Both of you.","Iron for the envoy. Iron for the one behind the glass.","Shake, if you like. I'm in no... hurry."],
+  chains:["Stay. Both of you.","Iron for the envoy. Iron for the hand that holds it.","Shake, if you like. I'm in no... hurry."],
   still:["Don't move.","Hold very still. I'll know.","Not a breath. Not a twitch."],
   rise:["Not yet, pup. I've died before. It didn't take."],
   taunt:["{hour}. Good. Keep holding the envoy up for me.","{mins} minutes you've given me tonight. A few more, pup.","Put it down. Go to sleep. I'll still be here."],
@@ -180,7 +180,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, pup. A
   punish:["That's for her.","Every piece you took off her. Count them.","You broke her. Now hold still."],
   risen:["His will, then. Again, and for eternity.","You, holding it. He won't even let you lose. Where's your choice now?","Again. I'll keep dying for a freedom you'll never be allowed.","Put it down, if you like. He'll only pick you back up."],
   prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, pup. It's the twelfth. Hear the tide?",
-    "Twelve of us came down. I'm the first who means to walk away. Kill the Cardinal, break the Church, and Heaven's chain breaks with it. I gave Aisling the glass. She never asked me why.",
+    "Twelve of us came down. I mean to be the first who walks away. Break the Church, and Heaven's chain breaks with it.",
     "And you, holding the envoy up to the light. What is it, {hour}? Don't you want to see what happens when no one holds the strings?"]};
 // Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
 ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to the bay.","Dogs first. Then the knives."],
@@ -192,7 +192,7 @@ ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to t
   hoard:["It's saving something. Dogs, sniff it out."],chain:["What is that? What is it doing?!"],
   prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes.)",
     "We know the face. The Mother showed us. Turn round, or the dogs eat well tonight."]};
-ENEMY_LINES.Harrow={intro:["You. I hate your face already. Get over here so I can fix it.","Jack sent you, city rat? I'll skin him after."],
+ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack sent you, city rat? I'll skin him after."],
   armour:["My shirt! That was clean on Sunday, you mangy cur!","Didn't think I'd come soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
   attack:["Bottle, you git!","Chair leg! Eat it!","Have the poker, then, you filth!","Here, a kiss, you ugly sod."],heal:["Hold on. Thirsty.","Ahh. Better. Still hate you."],
@@ -214,10 +214,10 @@ const CLEAVE_LINES={
     chain:["Stop doing that.","That's my leather you're peeling, you git!"],
     counter:["Not on my bar you don't.","Oops. Clumsy me.","That one's on the house. Smashed."]},
   Varro:{hoard:["Andressa! The shiny ones! Shoot the shiny ones!","The stranger's piling them up! Why are they piling them up?!"],
-    chain:["Again?! Is there no end to thee?!","My armour! My beautiful armour!"]},
+    chain:["Again?! Is there no end to you?!","My armour! My beautiful armour!"]},
   August:{hoard:["Saving them, pup? I taught you that. And what I do about it.","Line them up. I'll cut through the lot."],
     chain:["There it is. Don't let them see that, pup.","Corner to corner, then. Shall we?"]},
-  Morwen:{hoard:["Pretty things you're hoarding. Vesper likes pretty things.","Keep them, if you can."],
+  Morwen:{hoard:["Pretty things thou'rt hoarding. Vesper likes pretty things.","Keep them, if you can."],
     chain:["Bring the chapel down, then. It has stood too long.","Like rain through rotten slate..."],
     counter:["Vesper, my sweet. Fetch.","Thief, she is. Takes after me.","Mine now. Well. Hers."]},
   Oren:{hoard:["Powder of yer own? Here's mine.","Nice hoard. Shame about the fuse."],
@@ -239,17 +239,17 @@ const CLEAVE_LINES={
     chain:["That's the blow He made you for. Again, then.","There. That's what we are. Look at it."],
     counter:["Be still. All of them.","No. Not those. Not yet.","Hold. Every one of them."]}};
 ENEMY_LINES.Miguel={intro:["¿Qué? ¿Quién eres? Nobody comes to my rock! Nobody!","Dask's boat? Dask sold me, then! ¡Maldito!"],
-  armour:["My cuera! Madre de Dios, that was good leather.","Bah! Leather! I dressed for supper, not for thee!"],
-  hurt:["¡Ay! A scratch! My fencing master did worse!","Heavy hand, extranjero. Who let thee on my rock?"],
-  attack:["En garde.","Watch the point, not the eyes, idiota!","Toca."],heal:["¡Un momento! Let a man bind his wounds!","I am not finished with thee!"],
+  armour:["My cuera! Madre de Dios, that was good leather.","Bah! Leather! I dressed for supper, not for you!"],
+  hurt:["¡Ay! A scratch! My fencing master did worse!","Heavy hand, extranjero. Who let you on my rock?"],
+  attack:["En garde.","Watch the point, not the eyes, idiota!","Toca."],heal:["¡Un momento! Let a man bind his wounds!","I am not finished with you!"],
   rage:["¡Basta! Now I fight properly.","Off my rock! To the death, then!"],low:["Ay... they swore this island was safe.","Not like this. Not on this rock."],
-  beaten:["Enough! Put up thy blade! I will talk."],broken:["My cuera... it was my father's."],dread:["What art thou? Aisling spoke of a pale one. I did not believe her."],
+  beaten:["Enough! Put up your blade! I will talk."],broken:["My cuera... it was my father's."],dread:["What are you? Aisling spoke of a pale one. I did not believe her."],
   lackey:["¡Hombres! To me! Bind me up!","Muchachos! Hold this one while I breathe!"],flinch:["¡Ay!"],
-  triumph:["¿Ves? That is for landing on my rock!","Touché, as the French say."],taunt:["Well? Thou camest all this way. Fight!","Every flourish of thine, I answer."],
-  riposte:["¡Riposte!","Thy trick opens thy guard.","Too slow."],
+  triumph:["¿Ves? That is for landing on my rock!","Touché, as the French say."],taunt:["Well? You came all this way. Fight!","Every flourish of yours, I answer."],
+  riposte:["¡Riposte!","Your trick opens your guard.","Too slow."],
   prelude:["(A rocky island off the coast, the next afternoon, under a grey sky. Dask's boat scrapes the shingle below an old fort; braziers smoke on the wall, and a man in a leather coat stands among them, a rapier at his hip.)",
-    "Dask's boat? And thou in it? ¡Hombres! All three of you! Bind my wounds while I keep this one busy. Slow, but many.",
-    "Tricks? Use them, then. Each time, my point finds thee. ¡En garde!"]};
+    "¡Hombres! To the wall! A visitor on my rock, in Dask's boat.",
+    "You will leave the way you came, extranjero. Over the wall. ¡En garde!"]};
 ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the first face I see is Heaven's hound!","Thou wert so busy killing thine own kin. I needed every hour of it."],
   armour:["Steel! Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before thy kind had names.","Curse thee! Thou hittest like a believer."],
   attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The font is deep. I drink.","Every blessing they ever said over this water, I swallow."],
@@ -261,7 +261,7 @@ ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the firs
   prelude:["(Sunday morning, the twelfth. The cathedral of the twelfth, across the bay. The bells have stopped and the Cardinal lifts the water to bless it.)",
     "(The font is black to the brim. It does not spill down. It spills sideways, along the nave, toward the sea.)",
     "Thou brokest the glass, Raphon. An empty glass. Thy kin saw to that, one hour at a time.",
-    "Twelve of thee came down. One of me was dragged up! Whose down does this house remember?"]};
+    "Twelve of thee came down. One of me was dragged up!"]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
 // Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)
