@@ -150,7 +150,8 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
     else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=inline(a,'#e8d08a',[this.base,this.face.fn]));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}};  // the current piece: a still gold rim (no redraw cost)
-  if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY);  // August's final form: wings and a halo of eyes behind him
+  {const wi=typeof foe!=='undefined'&&foe&&WINGS[foe.key];if(wi&&wi.naturalWidth)x.drawImage(wi,0,0);  // final August's GPT dove wings + halo (comp space, behind him; Jamil 2 Dec)
+    else if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY)}  // (?classic, or before they load) the old code wings once he rises
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
   if(typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy){const s0=rp(J.rS),e0=rp(J.rE),qU=Q(cur.rU),qF=Q(cur.rU+cur.rF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
       ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,a=rotated(this.rU,qU,s0[0],s0[1]),b=rotated(this.rF,qF,e0[0],e0[1]);
@@ -416,6 +417,7 @@ FACES.August2=FACES.August;FACES.August3=FACES.August;
 // August risen (Jamil: biblical angel vibes, still a man): three pairs of pale feathered wings fanned behind him, a few
 // watching eyes set in the upper feathers, and a gold halo ring set with eyes above his head. Drawn behind the body.
 let angelC=null;
+const WINGS={};if(!/[?&]classic/.test(location.search)){const i=new Image();i.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};i.src='img/bodies/August3_wings.png?v=dev';WINGS.August3=i}  // tools/art/import_wings.py
 function angelArt(){if(angelC)return angelC;const W='#f4ecdc',Wd='#d8ccb4',Wl='#eef2f8',G='#c9a24a',Gl='#e8d08a',I='#9a72c4',K='#2c2533',it=[];
   // one feather: a long leaf from its root to its tip
   const feather=(bx,by,ang,len,w,f)=>{const r=ang*Math.PI/180,tx=bx+Math.cos(r)*len,ty=by+Math.sin(r)*len,mx=(bx+tx)/2,my=(by+ty)/2,px=-Math.sin(r)*w,py=Math.cos(r)*w;

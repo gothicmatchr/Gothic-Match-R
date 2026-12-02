@@ -1,7 +1,7 @@
 August3 wings + halo (Jamil, 2 Dec 2026: final August gets full dove-style angel wings, bigger, and a halo; GPT redraw).
 One image. Attach: art/raw/august3_wings_ref.png (where he stands: grey silhouette on magenta), art/raw/august3_figure_ref.png
 (the same frame with him painted, for scale and colour), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
-Save as art/raw/august3_wings_gpt.png. Import: python3 tools/art/import_wings.py (to write when the art arrives).
+Save as art/raw/august3_wings_gpt.png. Import: python3 tools/art/import_wings.py (imported 2 Dec; halo lowered 7 px, sword gap mirrored).
 The body, face and sword stay the game's own (crown and circlet removed in code, sword lengthened in code).
 
 === Prompt ===
