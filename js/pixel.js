@@ -604,7 +604,8 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
         Comp.pads=u.map((c,j)=>{if(!c)return null;const p=document.createElement('canvas');p.width=c.width;p.height=c.height;const x=p.getContext('2d'),k=(foe.armS||ARM_S)/(foe.armsBaked||ARM_S),[sx,sy]=rp(j?Comp.J.rS:Comp.J.lS);
           x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(pi,j*2*c.width,0,c.width,c.height,0,0,c.width,c.height);p._rot={};return p});Comp.sig=''});
       scarVer++;Comp.sig=''})}
-  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);stripBrow(x,X,Y,W,H);
+  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);if(AM.strip!==0)stripBrow(x,X,Y,W,H);  // whole-head panels (August3) keep their brows
+   
     if(AM.body){x.globalCompositeOperation='destination-in';x.drawImage(b,0,0);x.globalCompositeOperation='source-over'}}});Comp.sig=''});  // imported body: the face is clipped to its outline (Oren's stray collar bits)
   if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}

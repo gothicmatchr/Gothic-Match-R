@@ -1,6 +1,6 @@
 August3 hurt and angry faces (Jamil, 2 Dec 2026). One image. Attach: art/raw/august3_faces_ref.png (three copies of his
 current head, 80x66 art px each at 8x, 40 px gaps), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
-Save as art/raw/august3_faces_gpt.png. Import (to write when it arrives): the three panels go to img/faces/August3.png as the
+Save as art/raw/august3_faces_gpt.png. Import (done 2 Dec): python3 tools/art/import_faces3.py; the three panels go to img/faces/August3.png as the
 calm / hurt / angry expression layers at base-canvas rect (50,30,80,66); only the face and beard are taken, hair stays his own.
 
 === Prompt ===
