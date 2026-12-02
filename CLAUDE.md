@@ -368,6 +368,9 @@ Work in this order:
   Pose.cur.wr: 0 (square) at idle (Jamil 1 Dec; blades may run off stage), W_UP -45 at guard/wind-up (blade stands up like the photo), W_DOWN +15 on the blow, half on follow-through.
   Re-run order after any arm change: regrip.py, morwen_grip.py, then the harmonize_arms.py commands (Arm/body match above),
   then tools/art/clean_specks.py (removes the reddish magenta fringe imports leave on outlines; 518 cleared 1 Dec).
+  Then `python3 tools/art/match_fists.py ramps.json Dask Isolde August3 Lorcan August` and `... Zabulon --to moon` (2 Dec: fist skin
+  moved to the body's tone; grip.py cut every fist from one pale hand). Dask's cloak comes off with his cuirass: img/bodies/Dask_bare.png
+  (tools/art/strip_cloak.py, manifest `bare`, Comp.draw masks the base); his upper-arm sleeves are still cloak cloth.
 
 ## Slingshot (audit, 1 Dec 2026 late)
 - Old bug: the stone flew up the screen and only the CURRENT piece or bare skin counted, so it passed through everything else
