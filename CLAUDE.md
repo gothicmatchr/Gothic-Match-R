@@ -350,6 +350,10 @@ Work in this order:
   lines with 1-2 px gaps): Goblet power and five shatters crack each Diamond into black glass (in step with g.bAt), holy water
   splashes + steam, the draught's heal bloom on my HP bar (healBloom), the hourglass turns beside the Moves counter, Grow spreads a
   gold stone frame cell by cell (masonPick).
+- Fourth sheet, the curses, img/board_fx4.png (board_fx4_gpt_prompt.txt; `import_board_fx.py board_fx4`; the importer ignores 1 px
+  lines, which are art, not grid): August3's mirror turns the board edge to silvered glass (drawMirror), his "Don't move" opens a
+  gold eye over the board (drawStill), Zabulon's Undertow streams a faint current the way the gems are pulled (drawTide, flipped).
+- Audit (2 Dec): every effect fired in v2, ?classic and art=v1 with no errors (scratchpad audit.js; rebuild if needed).
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `five` (a ready five in a line beside 8 Diamonds: slide column 3's Square up one) · `noassist` (turns the secret assist off; the test tools pass it).

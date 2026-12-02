@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: python3 tools/art/import_board_fx.py [board_fx|board_fx2|board_fx3]   (default board_fx)
+"""Usage: python3 tools/art/import_board_fx.py [board_fx|board_fx2|board_fx3|board_fx4]   (default board_fx)
 GPT's board effects sheet (art/raw/board_fx.png, tools/art/board_fx_gpt_prompt.txt) -> img/board_fx.png.
 6 x 6 cells with drawn grid lines (found by their dark purple), ~4.2 screen px per art px. Each cell's inside is cut
 EDGE TO EDGE (the cut and gust rows tile, so nothing is re-centred or cropped), split into 48 x 48 blocks, magenta keyed,
@@ -14,7 +14,8 @@ NAME = sys.argv[1] if len(sys.argv) > 1 else 'board_fx'
 # no violets: they only caught the magenta fringe
 USE = {'board_fx': 'obsidian midnight moon silver sapphire bone',
        'board_fx2': 'obsidian midnight moon silver bone leather gold oxblood emerald verdigris',
-       'board_fx3': 'obsidian midnight moon silver bone leather gold oxblood sapphire verdigris'}[NAME].split()
+       'board_fx3': 'obsidian midnight moon silver bone leather gold oxblood sapphire verdigris',
+       'board_fx4': 'obsidian midnight moon silver bone gold verdigris'}[NAME].split()
 PAL = np.array([[int(h[i:i+2], 16) for i in (0, 2, 4)] for k in USE
                 for h in re.findall(r'#([0-9a-f]{6})', re.search(k + r':\[([^\]]*)\]', src).group(1))], float)
 a = np.asarray(Image.open(f'art/raw/{NAME}.png').convert('RGB')).astype(float)
@@ -24,7 +25,7 @@ def bands(f):
     for i in idx[1:]:
         if i > p + 3: out.append((s, p)); s = i  # gaps of a pixel or two are still one line
         p = i
-    return out + [(s, p)]
+    return [b for b in out + [(s, p)] if b[1] > b[0]]  # 1 px lines are art (board_fx4's mirror frame), grid lines are thicker
 cols, rows = bands(line.mean(0)), bands(line.mean(1)); R = len(rows) - 1
 key = (np.abs(a - [255, 0, 255]).sum(2) < 200) | line | ((a[..., 0] - a[..., 1] > 70) & (a[..., 2] - a[..., 1] > 70) & (a[..., 0] > 140))  # magenta and its pink fringe
 out = np.zeros((T * R, T * 6, 4), np.uint8)

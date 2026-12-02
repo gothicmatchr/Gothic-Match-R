@@ -672,7 +672,10 @@ function noSensorHint(how){setTimeout(()=>{if(!motionSeen)pop('<span style="colo
 // "Your hands are mine": your swipes are mirrored for one turn; a teal ripple on the board's edges shows it
 let mirrorTurn=false,augRisen=false,fourthN=0;
 function mirrorHands(){mirrorTurn=true;sayText(foe.lines.mirror[Math.floor(Math.random()*foe.lines.mirror.length)]);pop('<span style="color:#7ff5e1">Your hands are mine</span><small>Every swipe of mine goes the other way this turn</small>','foe');Sfx.drain();buzz([30,60,30])}
-function drawMirror(){const k=.5+.5*Math.sin(performance.now()/260),u=Math.max(2,Math.round(cell/16));ctx.fillStyle=`rgba(127,245,225,${(.25+.3*k).toFixed(2)})`;
+function drawMirror(){if(bfx4Ok()){const z=cell/30,w=BFT*z,f=Math.floor(performance.now()/125)%6;  // the edge turns to silvered glass, a glint sliding round
+    for(let x=0;x<size;x+=w){bfx(ctx,0,f,x,-16*z,false,BFX4);bfx(ctx,0,f,x,size-33*z,false,BFX4)}
+    for(let y=0;y<size;y+=w){bfx(ctx,1,f,-16*z,y,false,BFX4);bfx(ctx,1,f,size-32*z,y,false,BFX4)}return}
+  const k=.5+.5*Math.sin(performance.now()/260),u=Math.max(2,Math.round(cell/16));ctx.fillStyle=`rgba(127,245,225,${(.25+.3*k).toFixed(2)})`;
   ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size)}
 // Chains: CHAINS gems bound in iron; shake the phone to snap them one by one (each shake buzzes harder), or tap one three times
 function bindChains(){Stat.act('foe','fourth wall: chains');state='lackey';const ks=grid.flat().filter(g=>g&&g.t<TYPES&&!g.chained);
@@ -695,6 +698,8 @@ function drawChains(){if(!grid)return;const u=Math.max(1,Math.round(cell/30));fo
     ctx.fillStyle=k%10?'#6e7684':'#c4cad2';ctx.fillRect(lx,ly,u*5,u*5);ctx.fillStyle='#1c1e26';ctx.fillRect(lx+u*2,ly+u*2,u,u);ctx.fillStyle='#eceef2';ctx.fillRect(lx,ly,u*2,u)}}}
 // "Don't move." A countdown: if the phone moves (or you touch the screen), he lands a heavy blow; stay still and he overreaches
 let stillT=null;
+function drawStill(){if(!stillT||!bfx4Ok())return;const S=stillT,w=BFT*cell/30,T=S.t+READ,f=T<.45?Math.min(2,Math.floor(T/.15)):3+Math.floor(T*2.5)%3;
+  bfx(ctx,2,f,size/2-w/2,size/2-w/2,false,BFX4)}  // a gold eye opens over the board and watches
 function holdStill(){Stat.act('foe','fourth wall: hold still');state='lackey';motion=0;stillT={t:-READ,moved:false};sayText(foe.lines.still[Math.floor(Math.random()*foe.lines.still.length)]);
   pop('<span style="color:#ff9ad5">Don\'t move.</span><small>Hold the phone still</small>','foe');Sfx.drain();buzz(200)}
 addEventListener('pointerdown',()=>{if(stillT)stillT.moved=true},true);
@@ -1303,7 +1308,10 @@ function tideStep(){if(!tide)return;if(--tide<=0){grav=0;pop('<span style="color
   if(foeHp<foe.hp/2){grav=-grav;floats.push({s:grav<0?'← The pull turns':'The pull turns →',x:N/2,y:N/2,life:1.3,title:true,col:'#8cc0aa'});Sfx.fx('wind')}}
 function drawWash(){const W=wash;if(!spOk()||W.t<0||W.t>.9)return;const k=W.t/.9,f=Math.min(5,Math.floor(k*6)),x=W.dir>0?size*k:size*(1-k);  // GPT's black-water crest rolls across, the way the gems are pushed
   for(let i=0;i<4;i++)spr(ctx,19,f,x,cell*(1+i*1.7),W.dir<0)}
-function drawTide(){const u=Math.max(2,Math.round(cell/16)),t=performance.now()/1000,R=RAMPS.verdigris,w=u*3,x0=grav<0?0:size-w;
+function drawTide(){if(bfx4Ok()){const w=BFT*cell/30,t=performance.now()/1000,f=Math.floor(t*9)%6,dir=grav<0?-1:1,off=((t*cell*2.2)%w+w)%w;  // the current streams the way the gems are pulled
+    ctx.globalAlpha=.38;for(let y=-w*.1;y<size;y+=w*1.15)for(let x=-w+(dir>0?off:w-off);x<size;x+=w)bfx(ctx,3,f,x,y,dir<0,BFX4);ctx.globalAlpha=1;
+    const R=RAMPS.verdigris,u=Math.max(2,Math.round(cell/16));ctx.fillStyle=R[4];for(let i=0;i<tide;i++)ctx.fillRect(grav<0?u*2+i*u*3:size-u*4-i*u*3,u,u*2,u*2);return}  // one pip per move left
+  const u=Math.max(2,Math.round(cell/16)),t=performance.now()/1000,R=RAMPS.verdigris,w=u*3,x0=grav<0?0:size-w;
   for(let y=0;y<size;y+=u){const k=Math.floor((y/u+t*8)%6);ctx.fillStyle=R[k<2?4:k<4?3:2];ctx.fillRect(x0+(grav<0?0:w-u),y,u,u);
     if(k%3===0){ctx.fillStyle=R[2];ctx.fillRect(x0+(grav<0?u:u),y,u,u)}}
   ctx.fillStyle=R[4];for(let i=0;i<tide;i++)ctx.fillRect(grav<0?w+u+i*u*3:size-w-u*3-i*u*3,u,u*2,u*2)}  // one pip per move left
@@ -1531,6 +1539,10 @@ const bfx2Ok=()=>BFX2&&BFX2.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 /* third sheet, the player's side (img/board_fx3.png, board_fx3_gpt_prompt.txt, import_board_fx.py board_fx3): 0 diamond shatter
    (Goblet power, fives), 1 holy splash (holy water), 2 heal bloom (draught, on my HP bar), 3 hourglass (on the Moves counter), 4 grow spread */
 const BFX3=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx3.png?v=dev'});
+/* fourth sheet, the curses (img/board_fx4.png, board_fx4_gpt_prompt.txt, import_board_fx.py board_fx4): 0 mirror edge, horizontal
+   (strip at art rows 16-32), 1 mirror edge, vertical (strip at art cols 16-31), 2 stillness eye, 3 undertow current (flows left to right) */
+const BFX4=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx4.png?v=dev'});
+const bfx4Ok=()=>BFX4&&BFX4.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 const atCell=(c,r)=>{const br=cv.getBoundingClientRect();return[br.left+(c+.5)*cell,br.top+(r+.5)*cell]};
 function healBloom(){const v=$('vbMe').getBoundingClientRect(),y=v.bottom-v.height*hp/MAXHP;for(let i=0;i<3;i++)bfxPlay(2,v.left+cell*.55,y+i*cell*.7,i*.12,11,BFX3)}  // on the bar's inner side, clear of the screen edge
 let fxBusyUntil=0;  // keeps the board redrawing while a board_fx animation drawn on it (seal, bind) runs
@@ -1995,7 +2007,7 @@ function draw(){
       ctx.translate(cx,cy);ctx.rotate(k*1.2);ctx.fillStyle=col[0];for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(cell*(.35+k*.5),-1.5,cell*.35*(1-k),3)}}
     ctx.restore()}
   if(crushFall){const z=cell*1.1,x=(crushFall.c+.5)*cell-z/2,y=(crushFall.y+.5)*cell-z/2;ctx.globalAlpha=.25;ctx.drawImage(sprites[CR],x,y-cell*.5,z,z);ctx.globalAlpha=1;ctx.drawImage(sprites[CR],x,y,z,z)}
-  if(volley)drawVolley();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(bomb)drawBomb();if(wind)drawWind();if(grav)drawTide();if(wash)drawWash();
+  if(volley)drawVolley();if(frozen>=0)drawFrozen();drawChains();drawRubble();if(mirrorTurn)drawMirror();if(bind)drawBind();if(stillT)drawStill();if(bomb)drawBomb();if(wind)drawWind();if(grav)drawTide();if(wash)drawWash();
   for(const s of shines){const k=s.t/SHINE_T,a=Math.sin(Math.PI*k),g=s.g;if(window.pxGlint&&a>.05)pxGlint(ctx,(g.x+.32)*cell,(g.y+.3)*cell,cell*.42*a,a,cell)}
   // match bursts: white-hot core, expanding coloured halo and a spinning four-point glint
   if(flares.length){ctx.save();ctx.globalCompositeOperation='lighter';
