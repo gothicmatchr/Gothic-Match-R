@@ -132,6 +132,8 @@ Work in this order:
 2. **Hands/arms read** (PARKED 2 Dec: a code fist repaint was rejected; visual only): Isolde's fist reads as a waving hand, weapons float; foes cropped at the chest, keepsake box covers the weapon arm.
 3. **HUD for phones**: ~10 px texts (weak/resists, Summon, Moves in) too small; player HP = thin rails, no number; 2 empty bottom
    slots look unfinished; power icons unlabeled; hide Skip in release.
+   First pass 2 Dec: stage text 11->13 px, HP number plates on both rails (#meNum/#foeNum), ghost flask in empty satchel
+   slots, power plaques Ward/Gold/Grow/Shatter on the trunks' top edge (POWER_N). Skip still shown (Jamil's playtest tool).
 4. **New-player test** (3-5 people, watch silently), then **stagger systems** (hold half the mechanics for later fights).
 5. **Diamonds rethink**: an unmatchable gem fights the genre's core habit; consider a readable way to clear them.
 6. **Pacing**: trim holds (READ 1.4 s, ENEMY_PAUSE, KILL_HOLD) so waiting never reads as lag.

@@ -85,7 +85,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
 function renderFoe(){if(foe&&foe.noArmour&&!rage&&state!=='over'&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
   $('foeName').textContent=foe.name+(rage?' · Rage':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley||foe.portal?'Summon':'Power';
   const held=strikeQ.length>0;  // the bars wait for the held blows: they drop when the cuts land (erupt calls renderFoe)
-  if(!held){const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';ghostLater('foeGhost',pct);barPulse('vbFoe',Math.round(v),'lf');
+  if(!held){const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';$('foeNum').textContent=Math.ceil(v);ghostLater('foeGhost',pct);barPulse('vbFoe',Math.round(v),'lf');
   $('foeHp').textContent=Math.max(0,Math.ceil(foeHp))+' / '+foe.hp}
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills
   if(!held)$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
@@ -109,7 +109,7 @@ function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key
 const pendHeal={me:0,foe:0};let healWait={me:0,foe:0};
 function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;{const pt=$('poisonTag');pt.hidden=!poison;pt.dataset.n=poison}$('vbMe').classList.toggle('poisoned',poison>0);
   const hs=Math.min(MAXHP,hp+heldQ.reduce((a,h)=>a+h.d,0));  // a foe's blow shows on my bar when it lands (slashLand), not when the match is found
-  {const v=Math.max(0,hs-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';ghostLater('meGhost',pct);barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hs+' / '+MAXHP;
+  {const v=Math.max(0,hs-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';$('meNum').textContent=Math.ceil(v);ghostLater('meGhost',pct);barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hs+' / '+MAXHP;
   const f=hs/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
 }
 // gauge[] is the bucket's true total (set when a match scores); shown[] is what the bar shows and fills only
@@ -1002,7 +1002,7 @@ function nextFi(){const n0=Prog.order().length;let n=(fi+1)%n0;while(Prog.order(
 function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}
 function renderSatchel(){const el=$('satchel');let h='';
-  for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty"></span>'}
+  for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty" aria-label="Empty slot"><img src="'+itemIcons.draught+'" alt=""></span>'}
   el.innerHTML=h}  // no buying mid-fight (Jamil): items come from the merchant between fights
 // the merchant (between battles, normal price) or the satchel shop (mid-battle, EMERGENCY_MULT x)
 function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle?EMERGENCY_MULT:1;let rows='';
@@ -2002,7 +2002,8 @@ if(ART2){  // V2 has no top bar: HP lives on the board's side bars; keepsake but
   // gold + pouch bottom-right (Jamil: a row under the board stole the stage's height); the ward is the HP bar's frame, not a badge
   const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
   L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
-$('gauges').innerHTML=ATK.map(t=>ART2&&window.chestArt?`<button class="g chest" aria-label="${GEMS[t].n} chest"><canvas class="ch"></canvas><div class="bar"><i></i></div></button>`:`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
+const POWER_N={1:'Ward',3:'Gold',4:'Grow',5:'Shatter'};  // HUD labels under the power icons (phones, 2 Dec)
+$('gauges').innerHTML=ATK.map(t=>ART2&&window.chestArt?`<button class="g chest" aria-label="${POWER_N[t]} (${GEMS[t].n} power)"><canvas class="ch"></canvas><span class="pn">${POWER_N[t]}</span><div class="bar"><i></i></div></button>`:`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
     if(t===4&&state==='select'&&selMode===t){gauge[t]=shown[t]=G.cap;state='idle';$('choose').classList.remove('on');renderGauges();return}
     if(!(ready(t)&&state==='idle'&&!locked)){nudge(b);Sfx.clunk(locked);buzz(15);return}  // not yet: the bucket shakes and clunks
