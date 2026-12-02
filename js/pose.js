@@ -97,7 +97,7 @@ const Pose=(()=>{
     Morwen:{rest:{rU:2,rF:18,ty:4,lean:2},idle:{hz:.35,ty:2.5,rF:3,lean:1},styles:['weary','drop','slash']},
     Oren:{rest:{rU:5,rF:80},idle:{hz:.3,ty:.5},styles:['hack','slash']},
     Dask:{/* arms folded over his mail cape (Jamil 2 Dec: low, they poked out from under his cloak) */rest:{rU:20,rF:95,wr:15,lU:-10,lF:-100,lean:-1},idle:{hz:.6,ty:.6,rF:2},styles:['salute','lunge','slash']},
-    Lorcan:{rest:{rU:5,rF:80},idle:{hz:.5,ty:.6,rF:2},styles:['chop','thrust','hack','slash']},
+    Lorcan:{rest:{rU:5,rF:80},idle:{hz:.6,ty:1.3,rF:4,lean:.8},styles:['chop','thrust','hack','slash']},
     Isolde:{rest:{rU:5,rF:80,lean:2},idle:{hz:1.2,ty:.6,rF:3},styles:['lunge','slash']},
     Aisling:{rest:{rU:-4,rF:-186,wr:0},threat:{lU:0,lF:0,wr:0},offStill:1,idle:{hz:.4,ty:1,lean:1},styles:['stab']},   // no trained fighter: repeated short stabs, knife point down (Jamil); free arm still
     Gang:{rest:{rU:5,rF:80,ty:3,lean:2},idle:{hz:1,ty:1.5,rF:4},styles:['hook','hack','slash']},
