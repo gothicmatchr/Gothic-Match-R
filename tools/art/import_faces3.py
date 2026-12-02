@@ -11,8 +11,8 @@ from scipy import ndimage
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KEY = sys.argv[1] if len(sys.argv) > 1 else 'August3'
 # base-canvas rect of the face layer, and the face mask (rows, cols inside it): eyes, brows, cheeks, mouth; not the hair
-FIG = {'August3': ((50, 30, 80, 66), (22, 60, 22, 58)), 'Dask': ((50, 7, 80, 72), (34, 68, 22, 58)), 'Morwen': ((50, 12, 80, 72), (26, 64, 16, 64))}
-FULL = {'Dask', 'Morwen'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
+FIG = {'August3': ((50, 30, 80, 66), (22, 60, 22, 58)), 'Dask': ((50, 7, 80, 72), (34, 68, 22, 58)), 'Morwen': ((50, 12, 80, 72), (26, 64, 16, 64)), 'Varro': ((50, 7, 80, 72), (22, 62, 18, 62))}
+FULL = {'Dask', 'Morwen', 'Varro'}  # the head is GPT's own painting: take the whole face area of each expression, not just the changed pixels
 (X, Y, W, H), FM = FIG[KEY]; low = KEY.lower()
 RAMPS = json.loads(subprocess.check_output(['node', '-e', "const vm=require('vm'),fs=require('fs');const c={};vm.createContext(c);"
   "vm.runInContext(fs.readFileSync('js/palette.js','utf8').replace(/\\bconst RAMPS\\b/,'RAMPS'),c);console.log(JSON.stringify(c.RAMPS))"], cwd=ROOT))
