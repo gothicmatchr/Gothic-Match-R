@@ -151,7 +151,7 @@ ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I 
   taunt:["Thinking about it won't make it hurt less.","Jack talks. I don't. Move.","Hurry. Someone's waiting for me."],
   dread:["That... was not a mortal's arm.","So that's what Jack saw in the alley.","Every rumour was true. Wonderful."],
   beaten:["Fine. Enough. ...Is he safe?"],broken:["Death in a cloak. ...Let me live. Jack's waiting."],
-  prelude:["(At the foot of the sea-steps a woman in dark leather and a mail coif stands between you and the drowned chapel.) Isolde. The Mother's enforcer. And Jack's, which matters more tonight.",
+  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Mother's enforcer. And Jack's, which matters more tonight.",
     "Jack told me about the alley. Thou walked off Mutt's teeth like nothing. He doesn't scare easy. He was scared.",
     "Turn back and live. One more step toward my Jack and I'll find out what thou art the hard way."]};
 // Aisling: a temptress who would rather convert than kill. Silk-voiced, reasonable, cruel underneath.
