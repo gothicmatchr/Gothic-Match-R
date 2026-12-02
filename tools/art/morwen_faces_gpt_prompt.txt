@@ -1,9 +1,9 @@
-Sister Morwen hurt and angry faces (Jamil, 2 Dec 2026, after her GPT body repaint; her calm face is her old one, kept on purpose).
+Sister Morwen hurt and angry faces (Jamil, 2 Dec 2026, after her GPT body repaint; Jamil prefers GPT's face, so the calm head is GPT's own painting).
 One image. Attach: art/raw/morwen_faces_ref.png (THE layout: three copies of her head from her sprite, base-canvas rect (50,12,80,72)
-at 8x, 40 px magenta gaps), art/raw/morwen_expr_now.png (her current calm / hurt / angry: the spirit to keep, painted better),
+at 8x, 40 px magenta gaps), art/raw/morwen_expr_now.png (her OLD calm / hurt / angry on her old head: only a guide to the feeling),
 art/raw/morwen_skin_ref.png (her four skin tones), art/raw/style_ref_gpt.png (THE style to match), js/palette.js.
-Save as art/raw/morwen_faces_gpt.png. Import: tools/art/import_faces3.py Morwen (rect 50,12,80,72; changed-pixels mode, NOT full:
-only pixels GPT changed against its own calm head go onto her sprite, so her calm face stays hers) -> img/faces/Morwen.png.
+Save as art/raw/morwen_faces_gpt.png. Import: tools/art/import_faces3.py Morwen (rect 50,12,80,72; FULL mode like Dask: the head
+is GPT's own painting) -> img/faces/Morwen.png. Until then img/faces/Morwen.png is blank (the old strip drew her old face over GPT's).
 In game: hurt = flinch/tired, angry = her own turn (threat).
 
 === Prompt ===
@@ -21,7 +21,7 @@ stay exactly as in the reference.
    lips parted in a gasp. Fragile, not pretty. No blood, no wounds, no tears.
 3. RIGHT, angry: cold, venomous fury. Eyes narrowed to slits under heavy lids, brows pulled down and in, the shadows round the eyes
    darker, the mouth a thin sneer with one corner pulled up. Not shouting.
-Use morwen_expr_now.png as the guide to her feeling in each panel; paint them more clearly, at the same size.
+Use morwen_expr_now.png only as a guide to her feeling in each panel (it shows her old head); the faces must be the reference's face.
 
 === Art rules ===
 - Every pixel must be a colour from js/palette.js. No other colours, no anti-aliasing, no gradients, no blur, no glow.
