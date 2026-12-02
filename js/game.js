@@ -228,7 +228,8 @@ let swingT;
 // Zabulon's blows bring dread (Jamil 1 Dec): the cathedral's light sinks while he swings at you, back once the blow has landed
 let zDreadN=0,zDreadT=null;function zDread(on){const st=$('stage');zDreadN=Math.max(0,zDreadN+(on?1:-1));st.classList.toggle('dread',zDreadN>0);clearTimeout(zDreadT);if(zDreadN>0)zDreadT=setTimeout(()=>{zDreadN=0;st.classList.remove('dread')},4000)}
 function enemyStrikeFx(d,col){const z=foe&&foe.key==='Zabulon';if(z)zDread(true);let got=0;
-  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j,col);if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
+  const st=$('stage');st.classList.add('swing');clearTimeout(swingT);swingT=setTimeout(()=>st.classList.remove('swing'),2500);  // the gold box fades while the foe swings: it hid the weapon arm
+  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j,col);if(last){clearTimeout(swingT);swingT=setTimeout(()=>st.classList.remove('swing'),450)}if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
 // the blow lands: impact sound, a red damage number by your HP bar, a heavier slam and a short hit-stop for big hits
 let hitStop=0,triumphSaid=false,flares=[];const FLARE=.42;
 // the enemy taunts now and then if you sit idle on your turn
@@ -242,7 +243,7 @@ function slashLand(d0,part,hitI,col){const d=part===undefined?d0:part;{const i=h
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
   const br=cv.getBoundingClientRect();const n=big?5:3;
-  const st0=Pose.style||'chop',st=st0==='pstab'||st0==='pfeint'?'thrust':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
+  const st0=Pose.style||'chop',st=st0==='pstab'||st0==='pfeint'||st0==='prise'?'thrust':st0==='pcross'?'slash':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
   if(st==='rend'){  // Zabulon's rend: the hack bites in short and steep; the rip drags a long tear trail down the board
     const rip=hitI>0,cx=br.left+br.width*(.4+.2*Math.random());
     for(let i=0;i<(rip?3:2);i++)slashes.push({x:cx+(i-1)*br.width*.06,y:br.top+br.height*(rip?.5:.22),a:-1.5+Math.random()*.08,len:br.height*(rip?.85:.3),t:-i*.05,w:rip?11:7});

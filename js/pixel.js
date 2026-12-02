@@ -185,7 +185,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const eld=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2);
   // upper arms, then the pauldrons over them, then the forearms (Jamil: a raised forearm slid behind the pauldron)
   if(FR){piece(0);const row=this.arm[0]&&!this.falls[0]&&!this.arm[0].classList.contains('off')?0:1,fi=Pose.frame,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0;
-    if(sa>0&&fi===3){x.globalAlpha=sa*.55;x.drawImage(redTint(FR[row][2],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the pulled-back pose lingers as a red ghost behind the stab
+    const gf=sm&&sm.gf!=null?sm.gf:2;if(sa>0&&gf!==fi&&FR[row][gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(FR[row][gf],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the pose before the blow lingers as a red ghost behind it
     x.drawImage(FR[row][fi],18,30)}
   else{
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'U');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'U');
@@ -602,7 +602,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
     if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[...Array(Math.round(pi.width/180)).keys()].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
-        c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true);Comp.sig=''});
+        c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true,F[0].length);Comp.sig=''});
     if(AM.cloak)load('img/bodies/'+ak+'_cloak.png?v=dev',ci=>{Comp.cloak=ci;Comp.sig=''});
     if(AM.bare)load('img/bodies/'+ak+'_bare.png?v=dev',bi=>{Comp.bare=bi;Comp.sig=''});  // tools/art/strip_cloak.py
     if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)

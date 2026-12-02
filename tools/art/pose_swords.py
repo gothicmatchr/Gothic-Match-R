@@ -14,8 +14,12 @@ SW = {'Isolde': {'ramp': 'violet', 'guard': 'gold', 'frames': [
   ((80, 139), -100, 38, 2.4, 5, (84, 152)),   # rest: fist across the lower chest, blade up toward the far shoulder
   ((129, 86), -86, 40, 2.4, 5, None),         # guard: blade upright from the fist by her shoulder
   ((113, 70), 100, 9, 3, 5, None),          # pulled back: point aimed at the viewer, foreshortened (down-left pointed at her face)
-  ((99, 135), 96, 13, 4.5, 8, None)        # stab: at the viewer, short and wide, the guard across the knuckles
-  ],'bare': {2: (118, 86), 3: (98, 134)}}}  # GPT drew the pulled-back fist lower in the sheet without pauldrons; stab fists lifted by import_poses LIFT
+  ((99, 135), 96, 13, 4.5, 8, None),       # stab: at the viewer, short and wide, the guard across the knuckles
+  ((84, 105), -130, 26, 2.4, 5, None),      # cross load: fist at the far shoulder, blade back past it
+  ((160, 150), -8, 24, 2.4, 5, None),       # cross cut: the blade out to the side, the cut passed
+  ((121, 139), -95, 9, 3, 5, None),         # low coil: point toward the viewer, foreshortened
+  ((98, 110), -90, 11, 4, 7, None)          # rising thrust: at the viewer from the thumb side
+  ],'bare': {2: (118, 86), 3: (98, 134), 4: (78, 109), 5: (145, 149), 6: (109, 139), 7: (87, 115)}}}  # GPT drew the pulled-back fist lower in the sheet without pauldrons; stab fists lifted by import_poses LIFT
 S = SW[KEY]; BL = [rgb(h) for h in R[S['ramp']]]; GD = [rgb(h) for h in R[S['guard']]]; OUT = rgb(R['obsidian'][0])
 im = np.array(Image.open(f'img/bodies/{KEY}_poses.png').convert('RGBA'))
 def put(f, x, y, c):

@@ -84,6 +84,11 @@ const Pose=(()=>{
     // the double stab (Jamil 2 Dec: a second strike): a quick first thrust, snapped back to the coil, then the real one; two hits
     pfeint:{k:[K(.20,'out',{lean:-3,ty:-1,sc:.99,f:2}),K(.28,'in',{lean:4,ty:2,sc:1.05,f:3},1),K(.42,'out',{lean:-4,ty:-1,sc:.99,f:2}),
       K(.52,'in',{lean:8,ty:4,sc:1.11,f:3},1),K(.74,'out',{lean:8,ty:4,sc:1.11,f:3})]},
+    // second sheet (frames 4-7): the cross cut out to the side and the backhand return to the far shoulder (two hits);
+    // the rising thrust from a low coil at the hip
+    pcross:{k:[K(.22,'out',{lean:-4,ty:-1,sc:.99,f:4}),K(.32,'in',{lean:6,ty:2,sc:1.06,f:5},1),K(.46,'out',{lean:6,ty:2,sc:1.06,f:5}),
+      K(.54,'in',{lean:-3,ty:1,sc:1.05,f:4},1),K(.72,'out',{lean:-3,ty:1,sc:1.05,f:4})]},
+    prise:{k:[K(.24,'out',{lean:-2,ty:1,sc:.99,f:6}),K(.36,'in',{lean:8,ty:2,sc:1.1,f:7},1),K(.58,'out',{lean:8,ty:2,sc:1.1,f:7})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -109,8 +114,9 @@ const Pose=(()=>{
     Miguel:{rest:{rU:5,rF:80,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
     Zabulon:{rest:{rU:5,rF:80},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
   let PER={};
+  const NOBARE2=true;  // Isolde's second sheet has no pauldrons-broken row from GPT yet (row 1 = the armoured arms): its strikes wait for it
   let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab / pfeint
-  function useFrames(v){FRM=!!v;if(FRM)PER={...PER,styles:['pstab','pfeint']}}
+  function useFrames(v,n){FRM=!!v;if(FRM)PER={...PER,styles:n>=8?['pstab','pfeint','pcross','prise']:['pstab','pfeint']}}  // 8 frames: the second sheet's cross cut and rising thrust
   function frame(){if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
   function setFoe(key){FRM=false;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
@@ -118,7 +124,7 @@ const Pose=(()=>{
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
   const FORCE=(location.search.match(/[?&]style=(\w+)/)||[])[1];  // ?style=sweep forces one strike style (render checks)
-  function pickStyle(){if(FORCE&&STRIKES[FORCE]){style=FORCE;STRIKE=STRIKES[FORCE].k;return}if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+  function pickStyle(){if(FORCE&&STRIKES[FORCE]){style=FORCE;STRIKE=STRIKES[FORCE].k;return}if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=(PER.styles||['chop','slash','thrust']).filter(k=>!(NOBARE2&&(k==='pcross'||k==='prise')&&typeof armDur!=='undefined'&&armDur[0]<=0)),ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc','wr'];
@@ -131,7 +137,7 @@ const Pose=(()=>{
   const SNAP=!/[?&]tween/.test(location.search),HOLD_END=.3;let smear=null,snapI=-1;  // snapped poses for every foe (Jamil 1 Dec; ?tween = the old swing)
   function snapTick(dt,threat){const s=strike;s.t+=dt;const T=s.t,K=STRIKE;let i=-1;
     for(let j=0;j<K.length;j++)if(T>=(j===0?.06:K[j].t))i=j;
-    if(i!==snapI){if(i>0&&K[i].hit)smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,t0:performance.now()};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
+    if(i!==snapI){if(i>0&&K[i].hit)smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,gf:K[i-1].p.f,t0:performance.now()};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
     {const H=K.filter(k=>k.hit);s.hn=s.hn||0;while(s.hn<H.length&&T>=H[s.hn].t){const j=s.hn++;s.fired=true;try{s.cb&&s.cb(H.length>1?1/H.length:1,s.hn===H.length,j)}catch(e){}}}  // a strike may land more than once (Zabulon's rend): the callback gets its share of the blow, whether it is the last hit, and which hit
     if(T>=K[K.length-1].t+HOLD_END){strike=null;snapI=-1;cur={...live(threat)};if(queue.length)startStrike(queue.shift())}
     else if(i>=0)for(const q of keys)cur[q]=K[i].p[q];

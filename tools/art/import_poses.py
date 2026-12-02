@@ -46,7 +46,7 @@ for i in range(4):
 # frames whose arm is pulled up toward the shoulder (Jamil 2 Dec: the stab's fist sat below his stage): rows under y0 are
 # sampled from GPT's painting stretched by 1/f, so the forearm foreshortens more and the fist rises (clean, no pixel squash)
 MIRROR = {}  # frames whose GPT panel is flipped left-right
-LIFT = {'Isolde': {(0, 3): (84, .72, 76), (1, 3): (90, .64, 76)}}  # (row, frame): (y0, f, x from which the weapon arm starts)
+LIFT = {'Isolde': {(0, 3): (84, .72, 76), (1, 3): (90, .64, 76), (0, 5): (96, .66, 76), (1, 5): (96, .66, 76), (0, 6): (96, .72, 76), (1, 6): (96, .72, 76)}}  # (row, frame): (y0, f, x from which the weapon arm starts)
 def snap(p, i, row, A=None):
   rt, rb, rc, rr = RM[i]; lf = LIFT.get(KEY, {}).get((row, i + 4 * SET2)); gt, gb, gc, gr = marks(green(p)); k = (gb - gt) / (rb - rt)  # GPT px per art px
   o = np.zeros((H, W, 4), np.uint8)
@@ -85,9 +85,21 @@ def anchor(row, ps):
   hc = marks2(green(ps[1]))[2]
   return k, gx - ax * k, gt - at * k, hc
 out = np.zeros((2 * H, 4 * W, 4), np.uint8)
+# weapon arms moved whole after the snap (row, frame): (dx, dy, x from): the thrust fist sat on her chin; the static shoulder
+# piece drawn under the frames covers the shoulder join
+SHIFT = {'Isolde': {(0, 7): (0, 12, 76), (1, 7): (0, 12, 76)}}
+def post(o, row, fi):
+  lab, n = ndimage.label(o[..., 3] > 0, np.ones((3, 3)))
+  for j in range(1, n + 1):
+    if np.nonzero(lab == j)[0].max() < 46: o[lab == j] = 0  # GPT's own feather crumbs above the head
+  sh = SHIFT.get(KEY, {}).get((row, fi))
+  if sh:
+    dx, dy, x0 = sh; part = o[:, x0:].copy(); o[:, x0:] = 0
+    o[max(0, dy):H + min(0, dy), x0 + max(0, dx):W + min(0, dx)] = part[max(0, -dy):H - max(0, dy), max(0, -dx):W - x0 - max(0, dx)]
+  return o
 for r, f in enumerate([f'art/raw/{low}_{NM}_gpt.png', f'art/raw/{low}_{NM}_bare_gpt.png']):
   ps = panels(f); A = anchor(r, ps) if SET2 else None
-  for i, p in enumerate(ps): out[r * H:(r + 1) * H, i * W:(i + 1) * W] = snap(p, i, r, A)
+  for i, p in enumerate(ps): out[r * H:(r + 1) * H, i * W:(i + 1) * W] = post(snap(p, i, r, A), r, i + 4 * SET2)
 if SET2:  # keep frames 0-3 of the sheet, put 4-7 after them (re-run pose_swords.py after either sheet)
   old = np.array(Image.open(f'img/bodies/{KEY}_poses.png').convert('RGBA'))[:, :4 * W]; out = np.concatenate([old, out], 1)
 elif os.path.exists(f'img/bodies/{KEY}_poses.png'):
