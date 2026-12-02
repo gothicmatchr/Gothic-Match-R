@@ -126,6 +126,13 @@ const SMEAR_MS=340,SMEAR_N=6;
 // August3's blows leave a light trail instead of the red smear (Jamil 1 Dec: "impressive light trails"): more afterimages,
 // gold to white-hot along the path, added light ('lighter', no filters), lingering longer
 const SMEAR_FOE={August3:{ms:620,n:11,ramp:'gold',lo:4,hi:6,glow:1}};
+const BUST_TIP={Isolde:[91,132]};  // knife tip of the rest frame, comp px (pose_swords.py SW frame 0)
+// still-bust faces (face-panel px): rows of [y, x0, x1, colour] painted over the calm face; blink, talk (t1 ajar, t2 open), hurt, angry
+const FACE_OPS={Isolde:(()=>{const Z='#141018',O='#1a100c',K='#a8735a',E='#c4945e',B='#2a0a10',J='#2a1418',Q='#d8ccb4',G='#9a6a44',
+  shut=[[52,30,36,K],[52,43,49,K],[53,31,36,O],[53,43,49,O],[54,32,35,E],[54,44,48,E]];
+  return{blink:shut,t1:[[64,38,41,Z],[65,39,40,J]],t2:[[64,38,41,Z],[65,38,41,Z],[66,39,40,G]],
+    hurt:[...shut,[52,36,36,O],[52,43,43,O],[53,36,36,K],[53,43,43,K],[54,32,35,K],[54,44,48,K],[48,35,36,B],[48,43,44,B],[50,34,36,K],[50,43,44,K],[64,37,37,Z],[64,42,42,Z],[64,38,41,Q],[65,38,41,Z]],
+    angry:[[48,31,32,B],[48,46,47,B],[49,31,32,K],[49,46,47,K],[51,35,36,B],[51,43,44,B],[53,31,36,'#4a2828'],[53,43,49,'#4a2828'],[64,37,37,K],[64,42,42,K],[65,37,37,J],[65,43,43,J]]}})()};
 const smearOf=()=>(typeof foe!=='undefined'&&foe&&SMEAR_FOE[foe.key])||{ms:SMEAR_MS,n:SMEAR_N,ramp:'oxblood',lo:4,hi:6};
 // the weapon hand's wrist pivot in the right forearm sheet (x, top of the fist), from tools/art/regrip.py FIG and the
 // Morwen/Lorcan grip scripts; the hand below it turns by Pose.cur.wr. Aisling (ice-pick grip) has none.
@@ -136,15 +143,19 @@ function splitHand(c,wy){if(c._split&&c._splitv===scarVer&&c._splitY===wy)return
   const[a,ax]=mk(),[h,hx]=mk();ax.clearRect(0,wy,c.width,c.height-wy);hx.clearRect(0,0,c.width,wy);c._splitv=scarVer;c._splitY=wy;return c._split={arm:a,hand:h}}  // the blow's red smear (living portraits): how long it lasts, how many afterimages
 function redTint(c,i,ramp){ramp=ramp||'oxblood';const k='_'+ramp+i;if(c[k])return c[k];const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const x=t.getContext('2d');
   x.drawImage(c,0,0);x.globalCompositeOperation='source-in';x.fillStyle=RAMPS[ramp][i];x.fillRect(0,0,t.width,t.height);return c[k]=t}
+function faceNow(f,now){const k=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn',X=Comp.faceX;if(!X||k!=='fn')return k;
+  const sp=document.getElementById('speech'),n=sp&&sp.classList.contains('on')&&typeof sayT!=='undefined'?(now-sayT)/1000:9,len=sp?sp.textContent.length*.055:0;
+  if(n<len)return['t2','t1','fn','t1'][(n/.11|0)%4];  // talking: the mouth flaps while her line types out
+  if(now>Comp.blinkAt+130||!Comp.blinkAt)Comp.blinkAt=now+2200+Math.random()*3200;return now>Comp.blinkAt?'blink':'fn'}
 Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;const f=$('foe'),now=performance.now();
   const hit=f.classList.contains('hit')||!!this.fig.querySelector('canvas.struck');const rd=Math.min(.05,(now-(this.lastT||now))/1000);this.lastT=now;let fl=false;if(hit&&!this.hit){this.flash=.09;fl=true}this.hit=hit;
   if(this.flash>0){this.flash-=rd;if(this.flash<=0)fl=true}  // real time: a hit-stop slows dt, and the white frame must never linger
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
-  const sig=[this.frames?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
+  const sig=[this.frames?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':faceNow(f,now),Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
-  const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const anim=smA||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
+  const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const anim=smA||Pose.tele||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const FR=this.frames,piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;  // pose frames carry their own pauldrons; the static piece 0 stays under them as filler (the bare blouse showed round their edges) and as the hit shape
@@ -159,7 +170,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   if(this.bare&&!this.bared&&this.falls[3]){const g=this.base.getContext('2d');g.save();g.globalCompositeOperation='destination-in';g.drawImage(this.bare,0,0);g.restore();this.bared=true;this.outl={}}  // the cloak comes off with the last piece (Dask, Jamil 2 Dec): <Key>_bare.png masks it out of the base, bruises kept
   x.drawImage(this.base,OX,OY);
-  const face=f.classList.contains('flinch')||f.classList.contains('tired')?'ff':f.classList.contains('threat')||f.classList.contains('glint')?'fa':'fn';if(this.face[face])x.drawImage(this.face[face],OX,OY);  // tired: mouth open, panting
+  const face=faceNow(f,now),fc=this.faceX&&this.faceX[face]||this.face[face];if(fc)x.drawImage(fc,OX,OY);  // tired: mouth open, panting
   if(this.cloak&&!this.falls[3])x.drawImage(this.cloak,OX,OY);  // a separately painted cloak (<Key>_cloak.png, manifest `cloak`): over the body, under the armour; gone with the last piece
   for(const p of(typeof foe!=='undefined'&&foe&&foe.shirtOver?[3,2,1]:[2,3,1]))piece(p);  // Harrow's shirt is worn over his leather
   // hands are painted hanging down (thumb forward, back of the hand to us); a forearm raised past level shows the palm,
@@ -205,6 +216,11 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
       const g=x.createLinearGradient(0,L.y<.5?0:RIGH,0,L.y<.5?RIGH:0);g.addColorStop(0,`rgba(${c},${a.toFixed(3)})`);g.addColorStop(.55,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,RIGW,RIGH)}
     x.globalCompositeOperation='source-over'}
   if(this.flash>0){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,246,230,.3)';x.fillRect(0,0,RIGW,RIGH);x.globalCompositeOperation='source-over'}
+  if(Pose.bust){const sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0;  // still bust: the figure left behind as red ghosts along the lunge
+    if(sa>0&&(sm.gx||sm.gy)){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle=RAMPS.oxblood[4];tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
+      x.globalCompositeOperation='destination-over';for(let k=3;k>=1;k--){x.globalAlpha=sa*(.62-.16*k);x.drawImage(t,Math.round(sm.gx*k/3),Math.round(sm.gy*k/3))}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+    const tip=BUST_TIP[foe&&foe.key];if(tip&&Pose.tele){const ph=(now/90|0)%4,r=ph<2?1:2,[gx,gy]=tip,L=RAMPS.bone;  // the knife's glint: a four-point star that twinkles
+      x.fillStyle=L[3];x.fillRect(gx,gy,1,1);x.fillStyle=L[2];for(let i=1;i<=r;i++){x.fillRect(gx-i,gy,1,1);x.fillRect(gx+i,gy,1,1);x.fillRect(gx,gy-i,1,1);x.fillRect(gx,gy+i,1,1)}}}
   if($('stage').classList.contains('rage')&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
     x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}
@@ -614,8 +630,12 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
         Comp.pads=u.map((c,j)=>{if(!c)return null;const p=document.createElement('canvas');p.width=c.width;p.height=c.height;const x=p.getContext('2d'),k=(foe.armS||ARM_S)/(foe.armsBaked||ARM_S)*(foe.padS||1),[sx,sy]=rp(j?Comp.J.rS:Comp.J.lS);  /* padS: bigger pauldrons, grown about the shoulder on the same pixel grid (Harrow, Jamil 2 Dec) */
           x.imageSmoothingEnabled=false;x.translate(sx,sy);x.scale(k,k);x.translate(-sx,-sy);x.drawImage(pi,j*2*c.width,0,c.width,c.height,0,0,c.width,c.height);p._rot={};return p});Comp.sig=''});
       scarVer++;Comp.sig=''})}
-  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;['fn','ff','fa'].forEach((k,i)=>{const c=fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);x.drawImage(img,i*W,0,W,H,X,Y,W,H);if(AM.strip!==0)stripBrow(x,X,Y,W,H);  // whole-head panels (August3) keep their brows
-   
+  Comp.faceX=null;const FO=!/[?&]bust=0/.test(location.search)&&FACE_OPS[artKey(key)];
+  if(AM&&AM.face)load('img/faces/'+artKey(key)+'.png?v=dev',img=>{const[X,Y,W,H]=AM.face;const fb=fig.querySelector('.fn'),mk=()=>{const c=document.createElement('canvas');c.width=fb.width;c.height=fb.height;return c};
+    if(FO&&fb)Comp.faceX={blink:mk(),t1:mk(),t2:mk()};
+    [['fn',0],['ff',1,'hurt'],['fa',2,'angry'],...(FO&&fb?[['blink'],['t1'],['t2']]:[])].forEach(([k,i,o])=>{const c=Comp.faceX&&Comp.faceX[k]||fig.querySelector('.'+k);if(c){const x=c.getContext('2d');if(AM.body)x.clearRect(0,0,c.width,c.height);
+    const ops=FO&&FO[o||k];if(ops){const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(img,0,0,W,H,0,0,W,H);  // code-built expressions: the calm face with a few pixels changed (Jamil: GPT's read as a mask)
+      for(const[y,a,b2,col]of ops){g.fillStyle=col;g.fillRect(a,y,b2-a+1,1)}x.drawImage(t,X,Y)}else x.drawImage(img,i*W,0,W,H,X,Y,W,H);if(AM.strip!==0)stripBrow(x,X,Y,W,H);  // whole-head panels (August3) keep their brows
     if(AM.body){x.globalCompositeOperation='destination-in';x.drawImage(b,0,0);x.globalCompositeOperation='source-over'}}});Comp.sig=''});  // imported body: the face is clipped to its outline (Oren's stray collar bits)
   if(wait){fig.style.visibility='hidden';setTimeout(show,2500)}
   at.call(this,b,a,rig)}}

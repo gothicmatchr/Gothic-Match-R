@@ -63,6 +63,11 @@ Then: Jamil's playtest feedback and battle reports; then the pre-launch checklis
 store assets, privacy policy, closed test).
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **Pivot (2 Dec, late): "still bust" prototype on Isolde (live on main; `&bust=0` = the painted pose frames).** Jamil judged
+  pose frames too fragile; agreed: the painted figure stays whole (rest frame 0), life comes from code. Faces = calm face + a few
+  pixels (pixel.js FACE_OPS: blink, talk t1/t2 while #speech types, hurt, angry; no GPT faces). Strikes blunge/bdouble (pose.js):
+  tell = rise 3 + 1 px tremble + knife glint (BUST_TIP, comp px), blow = whole figure snaps down ~8 art px, red ghosts of the
+  figure along the lunge (Comp.draw `Pose.bust`). Waiting on Jamil's verdict (clip sent) before other foes (BUSTK, FACE_OPS, BUST_TIP per foe).
 - **The big change in progress: the arm rig is being replaced by painted pose frames.** Jamil (2 Dec): the old rotating rig
   "isn't fit for purpose": rotated pixel arms look bad, they slide under the static pauldrons, fists and weapons look bad, and
   every repaint needed re-grips/colour fixes. He wants "a completely different approach". Agreed plan: per foe, ~4 hand-painted

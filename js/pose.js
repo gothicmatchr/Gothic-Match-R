@@ -89,6 +89,11 @@ const Pose=(()=>{
     pcross:{k:[K(.22,'out',{lean:-4,ty:-1,sc:.99,f:4}),K(.32,'in',{lean:6,ty:2,sc:1.06,f:5},1),K(.46,'out',{lean:6,ty:2,sc:1.06,f:5}),
       K(.54,'in',{lean:-3,ty:1,sc:1.05,f:4},1),K(.72,'out',{lean:-3,ty:1,sc:1.05,f:4})]},
     prise:{k:[K(.24,'out',{lean:-2,ty:1,sc:.99,f:6}),K(.36,'in',{lean:8,ty:2,sc:1.1,f:7},1),K(.58,'out',{lean:8,ty:2,sc:1.1,f:7})]},
+    // still bust (Jamil 2 Dec: "show portraits idling, speaking and attacking" without moving arms): the painted figure stays whole,
+    // the blow is staged: she rises and trembles (knife glint) = the tell, then snaps down at the board in whole pixels, red ghosts behind
+    blunge:{k:[K(.06,'out',{lean:-1,ty:-3,sc:.99,f:0,tg:1}),K(.42,'in',{lean:3,ty:9,sc:1.08,f:0},1),K(.66,'out',{lean:3,ty:9,sc:1.08,f:0})]},
+    bdouble:{k:[K(.06,'out',{lean:-1,ty:-3,sc:.99,f:0,tg:1}),K(.34,'in',{lean:-3,ty:6,sc:1.05,f:0},1),K(.46,'out',{lean:0,ty:-2,sc:.99,f:0}),
+      K(.54,'in',{lean:4,ty:10,sc:1.09,f:0},1),K(.78,'out',{lean:4,ty:10,sc:1.09,f:0})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -116,9 +121,10 @@ const Pose=(()=>{
   let PER={};
   const NOBARE2=true;  // Isolde's second sheet has no pauldrons-broken row from GPT yet (row 1 = the armoured arms): its strikes wait for it
   let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab / pfeint
-  function useFrames(v,n){FRM=!!v;if(FRM)PER={...PER,styles:n>=8?['pstab','pfeint','pcross','prise']:['pstab','pfeint']}}  // 8 frames: the second sheet's cross cut and rising thrust
-  function frame(){if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
-  function setFoe(key){FRM=false;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
+  const BUSTK={Isolde:1},BUSTOFF=/[?&]bust=0/.test(location.search);let BUST=false,fkey='';  // still-bust foes (&bust=0: the painted pose frames)
+  function useFrames(v,n){FRM=!!v;BUST=FRM&&!BUSTOFF&&!!BUSTK[fkey];if(FRM)PER={...PER,styles:BUST?['blunge','bdouble']:n>=8?['pstab','pfeint','pcross','prise']:['pstab','pfeint']}}  // 8 frames: the second sheet's cross cut and rising thrust
+  function frame(){if(BUST)return 0;if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
+  function setFoe(key){FRM=false;BUST=false;fkey=key;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
   for(const[nm,st]of Object.entries(STRIKES)){const h=st.k.findIndex(k=>k.hit);st.k.forEach((k,j)=>{k.p.wr=nm==='stab'||nm==='backstab'?0:j<h?W_UP:j===h?W_DOWN:W_DOWN*.5})}  // wrist per key: cocked, snapped down on the blow, easing back
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
@@ -137,7 +143,7 @@ const Pose=(()=>{
   const SNAP=!/[?&]tween/.test(location.search),HOLD_END=.3;let smear=null,snapI=-1;  // snapped poses for every foe (Jamil 1 Dec; ?tween = the old swing)
   function snapTick(dt,threat){const s=strike;s.t+=dt;const T=s.t,K=STRIKE;let i=-1;
     for(let j=0;j<K.length;j++)if(T>=(j===0?.06:K[j].t))i=j;
-    if(i!==snapI){if(i>0&&K[i].hit)smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,gf:K[i-1].p.f,t0:performance.now()};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
+    if(i!==snapI){if(i>0&&K[i].hit){const a=offs(K[i-1].p),b=offs(K[i].p);smear={fU:K[i-1].p.rU,fF:K[i-1].p.rF,tU:K[i].p.rU,tF:K[i].p.rF,gf:K[i-1].p.f,gx:a[0]-b[0],gy:a[1]-b[1],t0:performance.now()}};snapI=i}  // the blow snaps in: the arm leaves a red smear along its path (Comp.draw)
     {const H=K.filter(k=>k.hit);s.hn=s.hn||0;while(s.hn<H.length&&T>=H[s.hn].t){const j=s.hn++;s.fired=true;try{s.cb&&s.cb(H.length>1?1/H.length:1,s.hn===H.length,j)}catch(e){}}}  // a strike may land more than once (Zabulon's rend): the callback gets its share of the blow, whether it is the last hit, and which hit
     if(T>=K[K.length-1].t+HOLD_END){strike=null;snapI=-1;cur={...live(threat)};if(queue.length)startStrike(queue.shift())}
     else if(i>=0)for(const q of keys)cur[q]=K[i].p[q];
@@ -173,9 +179,11 @@ const Pose=(()=>{
     if(tk>.01){const k=tk,br=Math.sin(t*2*Math.PI*1.3);  // heavy, quick breathing
       b.ty+=k*(TIRED.ty+br*2.4);b.lean+=k*TIRED.lean;b.lU+=k*(TIRED.lU-b.lU);b.lF+=k*(TIRED.lF-b.lF);const tF=b.rF<-90?-345:15;b.rU+=k*(6-b.rU)*.6;b.rF+=k*(tF-b.rF)*.7}  // the weapon arm sags down the inside (scaling it swung the fist out past the stage edge)
     return b}
+  function offs(p){return[Math.round(p.lean*1.5),Math.round((p.ty+(p.sc-1)*40)/1.6)]}  // the figure's offset in whole art pixels
+  function tele(){return !!(strike&&snapI>=0&&STRIKE[snapI].p.tg)}  // a still bust's tell: rising, trembling
   function apply(){
     if(typeof ART2!=='undefined'&&ART2){  // V2 art: the compositor draws the arms; the figure only moves in whole art pixels
-      const ap=1.6,dx=Math.round(cur.lean*1.5)*ap,dy=Math.round((cur.ty+(cur.sc-1)*40)/ap)*ap;
+      const ap=1.6,o=offs(cur),dx=(o[0]+(tele()?(Math.floor(t*26)&1?1:-1):0))*ap,dy=o[1]*ap;
       el.foe.style.transform=(dx||dy)?`translate(${dx}px,${dy}px)`:'';el.foe.classList.toggle('threat',on||!!strike);return}
     el.rU.style.transform=`rotate(${cur.rU.toFixed(2)}deg)`;el.rF.style.transform=`rotate(${cur.rF.toFixed(2)}deg)`;
     el.lU.style.transform=`rotate(${cur.lU.toFixed(2)}deg)`;el.lF.style.transform=`rotate(${cur.lF.toFixed(2)}deg)`;
@@ -187,5 +195,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,get frame(){return frame()},get frames(){return FRM},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
+  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,get frame(){return frame()},get frames(){return FRM},get bust(){return BUST},get tele(){return tele()},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
 })();
