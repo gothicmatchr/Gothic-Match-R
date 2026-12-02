@@ -76,8 +76,9 @@ const HD=(()=>{
       if(px.length)flames.push({px,top:Object.entries(top).map(([X,Y])=>[+X,Y])})}
     if(!flames.length&&++flTry<20)flames=null}  // the painted backdrop may not have loaded yet: look again on the next beats
   function flameTick(){if(!fl)return;if(!flames)flameFind();const x=fl.getContext('2d');x.clearRect(0,0,W,H);if(!flames||!flames.length)return;const Gd=RAMPS.gold;
-    for(const f of flames){const k=Math.random();
-      for(const[X,Y,v]of f.px){const r=Math.random();if(r<.28){x.fillStyle=v>420?Gd[6]:Gd[5];x.fillRect(X,Y,1,1)}else if(r>.86){x.fillStyle=Gd[3];x.fillRect(X,Y,1,1)}}
+    for(const f of flames){const k=Math.random();if(f.ph===undefined){f.ph=Math.random();let y0=1e9,y1=-1;for(const q of f.px){y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}f.y0=y0;f.h=Math.max(1,y1-y0+1)}
+      f.ph=(f.ph+.09+Math.random()*.08)%1;  // a lick of brighter light rising through the flame (Jamil 2 Dec: random dark pixels "danced"; only brighten, never darken)
+      for(const[X,Y,v]of f.px){const u=((Y-f.y0)/f.h+f.ph)%1;if(u<.3){x.fillStyle=v>380?Gd[6]:Gd[5];x.fillRect(X,Y,1,1)}}
       for(const[X,Y]of f.top){const r=Math.random();if(r<.3+k*.2){x.fillStyle=Gd[5];x.fillRect(X,Y-1,1,1);if(r<.1){x.fillStyle=Gd[4];x.fillRect(X,Y-2,1,1)}}}}}
   let last=0,drawn=false,flickT=0;
   function tick(t){requestAnimationFrame(tick);if(!on||typeof $!=='function')return;/* game.js (which defines $) may not have run yet on a slow phone */const dt=Math.min(.05,(t-last)/1000||0);last=t;
