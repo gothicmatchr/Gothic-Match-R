@@ -763,7 +763,8 @@ specials (`assisted()`: crack, bomb, cross, freeze, mirror odds ×(1−assist/2)
 Off in the finale and with `?noassist` (balance/stress/perf pass it). Logged in the Raw battle log.
 
 
-## Score mode (design agreed with Jamil, 1 Dec 2026; not built)
+## Score mode (design agreed with Jamil, 1 Dec 2026; BUILT 2 Dec as "The Long Night": game.js Night/nightTally/nightEnd/condense,
+## title button once Zabulon is beaten or `?night`; par per stop NIGHT_PAR in config.js = guesses; gallery not built yet)
 - Unlocks on the title once Zabulon is beaten. One pass of the story road, no scenes; assist and Story mode off.
 - Same route map: player picks forks (Varro/Morwen, Oren/the other, Gang/Lorcan); Miguel and Lorcan only if earned as in
   the story. Full journey economy (gold, merchant, potions, keepsake replies). HP carries between fights with a small heal;

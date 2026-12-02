@@ -339,7 +339,7 @@ function afterTurn(){rageHeal=false;
     const mine=r.ph==='player';
     if(r.n===2){strikeBanner(ORD_HIT[1],5,true,mine&&kindRow?1.1:undefined);r.onceAt=performance.now()}  // a multi-strike counts from "Once." (Jamil 1 Dec): shown while the first blows land, so it costs no time; it stays until "Twice." replaces it (a long cascade outlasted a short life)
     const go=()=>{if(state!=='replay')return;const prev=phase;if(mine)brkN=0;phase=r.ph;combo=1;
-      Stat.multi(r.n);const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
+      Stat.multi(r.n);if(mine&&NIGHT_ON)nightF.multi+=({2:25,3:35,4:60})[r.n]||0;const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
       resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
@@ -428,7 +428,7 @@ function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thought
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(thoughtT);thoughtT=setTimeout(()=>el.classList.remove('on'),THOUGHT_LIFE*1000)}
 function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
 let fightFives=0;const GILD_BOARD=10;
-function fiveMoment(k){fightFives++;HD.five();Stat.note('five in a line');Prog.five();
+function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;HD.five();Stat.note('five in a line');Prog.five();
   hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});setTimeout(()=>{thoughtAt=0;think('five')},1300);if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
   for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
@@ -491,7 +491,7 @@ function bestEnemyMove(){
    and perf tools pass so their numbers stay honest. Changes show in the Raw battle log. */
 let assist=0,battleRetry=false;
 const ASSIST_OFF=/[?&]noassist/.test(location.search);  // the balance, stress and perf tools load with ?noassist
-function assistTarget(){if(ASSIST_OFF||!foe||foe.key==='August3')return 0;
+function assistTarget(){if(ASSIST_OFF||NIGHT_ON||!foe||foe.key==='August3')return 0;
   const tot=foe.arm.reduce((a,x)=>a+x[2],0),armF=tot?armDur.reduce((a,d)=>a+Math.max(0,d),0)/tot:0,
     foeF=foeHp/foe.hp*.6+armF*.4,myF=hp/MAXHP;
   let t=Math.max(0,(foeF-myF-ASSIST_GAP)/.5);  // how far you are behind the foe, past a fair gap
@@ -929,8 +929,9 @@ function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.li
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
 function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
   const leave=()=>{state='over';Stat.end('DRIVEN OFF');if(TEST_FOE<0)Prog.at(nextFi());$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
-    overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p><p class="q">“Go home, pup.”</p><div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
-  if(S&&!/noprelude/.test(location.search)){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(S.lines,'August',leave,{key:foe.key,h:S.h,t:S.t})}else leave()}
+    overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p>${NIGHT_ON?nightTally(armDur.every(d=>d<=0)):'<p class="q">“Go home, pup.”</p>'}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
+  const SL=S&&(NIGHT_ON?condense(S.lines):S.lines);
+  if(S&&!/noprelude/.test(location.search)&&SL.length){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(SL,'August',leave,NIGHT_ON?null:{key:foe.key,h:S.h,t:S.t})}else leave()}
 const VANE_IMG=new Image();if(!/[?&]classic/.test(location.search))VANE_IMG.src='img/bodies/Vane_scene.png?v=dev';  // preloaded under the title screen
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
   if(!/[?&]classic/.test(location.search)&&ART2){const fig0=$('foe').querySelector('.fig');if(fig0)fig0.style.visibility='hidden';  // GPT's Vane bust (tools/art/import_vane.py): the code-drawn Vane never shows
@@ -974,14 +975,17 @@ function win(){fightClear();
     Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});
     if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
-    if(S&&!/noprelude/.test(location.search)){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
-      Stat.act('sys','after-battle scene');Music.setTrack(MUS_VIGIL);Story.play([...S.lines,...extra],foe.name,()=>win(),{key:foe.key,h:S.h,t:S.t});return}
+    if(!NIGHT_ON&&foe.key==='Zabulon')Night.open();  // the story's end opens the Long Night on the title
+    const SL=S&&(NIGHT_ON?condense([...S.lines,...extra]):[...S.lines,...extra]);  // the Long Night: no scenes, only the choices (keepsake or potion, the boat)
+    if(S&&!/noprelude/.test(location.search)&&SL.length){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
+      Stat.act('sys','after-battle scene');Music.setTrack(MUS_VIGIL);Story.play(SL,foe.name,()=>win(),NIGHT_ON?null:{key:foe.key,h:S.h,t:S.t});return}
     for(const e of extra)Prog.apply(e.fx)}
   winTalked=false;Stat.end('WIN, '+armDur.filter(d=>d<=0).length+'/4 armour destroyed');
   $('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
   const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
+  if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`));return}
   overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
@@ -991,6 +995,8 @@ function riseAgain(){const el=document.createElement('div');el.id='rise';el.inne
   const go=()=>{if(gone)return;gone=true;score=battleScore;battle({retry:1});const L=foe.lines.risen;if(L)setTimeout(()=>sayText(L[(riseN++)%L.length]),1300);el.classList.remove('on');setTimeout(()=>el.remove(),900)};
   setTimeout(()=>el.addEventListener('click',go),1800);setTimeout(go,5200)}
 function lose(){fightClear();
+  if(NIGHT_ON){state='over';Stat.end('LOSS, the Long Night ends');Music.setTrack(MUS_DEFEAT);say('fall',true);const R=Night.run()||{total:0,stops:0};  // the first fall ends the night
+    overlay(`<h3>The night takes you</h3><p>${foe.name} stands over you.</p><p>Fights won: ${R.stops}</p><p class="ntot">Score <b>${R.total}</b></p>${nightEnd(false)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`);return}
   if(foe.key==='August3'&&Prog.run.revived){state='over';Stat.end('LOSS, risen');riseAgain();return}  // the finale (Jamil): endless lives, never signposted
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();say('fall',true);  // the foe's line as I go down
   const near=howClose();
@@ -1016,6 +1022,7 @@ $('over').addEventListener('click',e=>{
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
   else if(act==='retry'){Prog.revive();score=battleScore;battle({retry:1})}  // the one cheat of death (the HUD token dims)
+  else if(act==='nightend'){location.href=location.pathname}  // back to a fresh title
   else if(act==='anew'){freshRun();score=0;fi=0;battle();if(!/noprelude/.test(location.search))opening()}
 });
 
@@ -1026,7 +1033,7 @@ if(!/[?&]classic/.test(location.search))for(const k of['draught','glass','holy',
 // the next route stop after this fight (skips an extra stop not earned); 0 = the journey is over
 function nextFi(){const n0=Prog.order().length;let n=(fi+1)%n0;while(Prog.order()[n]<0)n=(n+1)%n0;return n}
 // a new journey: nothing carries over (New journey on the title, a game over, or after the finale)
-function freshRun(){fightClear();Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
+function freshRun(){fightClear();Night.stop();Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}
 function renderSatchel(){const el=$('satchel');let h='';
   for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty" aria-label="Empty slot"><img src="'+itemIcons.draught+'" alt=""></span>'}
@@ -1140,11 +1147,11 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
 function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&opt.retry);assist=battleRetry?.1:0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
-  if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
+  if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
-  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
-  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
+  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   const edges=[];  // logged after Stat.begin, so start-of-fight changes aren't counted as my damage
@@ -1214,6 +1221,7 @@ function step(){
     made.add(k);const lt=a.shape==='LT'&&slingOn();mk.set(k,lt?SL:SP);firstForge(lt?SL:SP);if(lt)think('LT');else if(a.length>=5){gild.add(k);fiveMoment(k)}else if(Math.random()<.4)think('four')}
   const shat=new Set();if(phase==='player')for(const a of big)if(a.shape!=='LT'&&a.length>=5)for(const k of a){const r=Math.floor(k/N),c=k%N;  // a five in a line shatters the Diamonds beside it, no burn (Jamil 1 Dec)
     for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const r2=r+dr,c2=c+dc,q=r2*N+c2;if(r2<0||c2<0||r2>=N||c2>=N||hit.has(q))continue;const g=grid[r2][c2];if(g&&g.t===RED&&!g.pop&&g.dying===undefined)shat.add(q)}}
+  if(NIGHT_ON&&shat.size)nightF.dia+=5*shat.size;
   for(const a of big){if(a.shape!=='LT')continue;const k=a.find(q=>made.has(q));let cx,cy;if(k!==undefined){cx=k%N+.5;cy=Math.floor(k/N)+.5}else{cx=a.reduce((v,q)=>v+q%N,0)/a.length+.5;cy=a.reduce((v,q)=>v+Math.floor(q/N),0)/a.length+.5}
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
@@ -1411,7 +1419,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}
   // the cleave shatters every ordinary gem in its own column within reach (specials are skipped). Diamonds it shatters
   // burn you, as matching them does: the tradeoff (Jamil); a perfect release cuts them clean. (Perfect releases no longer snipe random diamonds elsewhere.)
-  const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;
+  const burnt=[...cells].filter(k=>grid[Math.floor(k/N)][k%N].t===RED).length;if(NIGHT_ON&&perfect){nightF.link+=10*(chainN+1);nightF.dia+=5*burnt}  // Long Night: chain links, Diamonds cut clean
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
   if(burnt&&!perfect)hurtMe(burnOf(burnt,1),'Diamonds burn me',true);  // a perfect cleave cuts Diamonds clean, no burn (Jamil 1 Dec: chains are the way through a crowded board)
   for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;
@@ -2101,6 +2109,35 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 // ...?art=v2&fight=4&gold=500&relics=all
 // a load continues a journey in progress (Prog.at: the stop after your last win) when it opens on the title screen;
 // test options (?fight, ?notitle, ?noprelude) always start fresh, as before
+/* ---------- The Long Night (score mode; design in docs/NOTES.md "Score mode", built 2 Dec) ----------
+   One pass of the story road with no scenes (only the choices), HP carried between fights with a small heal, the first fall ends it.
+   Scored after each win on a tally (no live counter); a local top 10. Run in gothicmatchr-night, records in gothicmatchr-nightbest. */
+const NIGHT_KEY='gothicmatchr-night',NIGHT_BEST='gothicmatchr-nightbest';
+let nightF={link:0,dia:0,five:0,multi:0};  // this fight's scored moments (kept by the fight save)
+const noScenes=()=>NIGHT_ON||/noprelude/.test(location.search);
+const Night={
+  run(){try{return JSON.parse(localStorage.getItem(NIGHT_KEY)||'null')}catch(e){return null}},
+  put(o){try{localStorage.setItem(NIGHT_KEY,JSON.stringify(o))}catch(e){}},
+  best(){let b=null;try{b=JSON.parse(localStorage.getItem(NIGHT_BEST)||'null')}catch(e){}return b||{open:false,top:[]}},
+  putBest(b){try{localStorage.setItem(NIGHT_BEST,JSON.stringify(b))}catch(e){}},
+  open(){const b=Night.best();if(!b.open){b.open=true;Night.putBest(b)}},
+  start(){NIGHT_ON=true;Night.put({on:1,total:0,stops:0,hp:MAXHP})},
+  stop(){NIGHT_ON=false;try{localStorage.removeItem(NIGHT_KEY)}catch(e){}}};
+// a story scene cut to its choices: replies carry what they give (keepsake, potion, gold, boon); flags and gold lines stay
+function condense(nodes){const tag=fx=>{if(!fx)return '';const t=[];if(fx.relic&&RELICS[fx.relic])t.push(RELICS[fx.relic].n);if(fx.item&&ITEMS[fx.item])t.push(ITEMS[fx.item].n);
+    if(fx.gold)t.push((fx.gold>0?'+':'')+fx.gold+' gold');if(fx.next&&BOONS[fx.next])t.push(BOONS[fx.next].n);return t.length?' · '+t.join(', '):''};
+  return nodes.flatMap(n=>n.ask?[{ask:n.ask.map(o=>({...o,l:o.l+tag(o.fx),quiet:1,then:condense(o.then||[])}))}]:n.if?[{...n,then:condense(n.then||[]),else:condense(n.else||[])}]:n.fx?[n]:[])}
+// the win's tally, line by line; adds to the night's total and carries HP (healed) to the next fight
+function nightTally(sound){const R=Night.run()||{on:1,total:0,stops:0,hp:MAXHP},stop=fi+1,secret=foe.key==='Miguel'||foe.key==='Lorcan',w=Math.round(100*stop*(secret?NIGHT_SECRET:1)),
+    par=NIGHT_PAR[fi]||16,L=[['Victory'+(secret?', a hidden road':''),w],['Soundly beaten',sound?Math.round(w*.5):0],['Swift: '+myTurnN+(myTurnN===1?' turn':' turns')+', par '+par,Math.max(0,par-myTurnN)*20],
+    ['Health left',2*Math.max(0,Math.round(hp))],['Cleave chains',nightF.link],['Diamonds cut clean',nightF.dia],['Fives in a line',nightF.five],['Twice, thrice…',nightF.multi]].filter(l=>l[1]>0),
+    sum=L.reduce((t,l)=>t+l[1],0);
+  R.total+=sum;R.stops++;R.hp=Math.min(MAXHP,Math.round(hp+MAXHP*NIGHT_HEAL));Night.put(R);Stat.note('Long Night: +'+sum+' (total '+R.total+')');
+  return '<div class="ntally">'+L.map(l=>`<p><span>${l[0]}</span><b>+${l[1]}</b></p>`).join('')+`<p class="ntot"><span>The night so far</span><b>${R.total}</b></p></div>`}
+// the night is over (dawn or a fall): the score goes into the top 10, shown with this run lit
+function nightEnd(won){const R=Night.run()||{total:0},b=Night.best(),e={s:R.total,key:foe.key,won:!!won,d:new Date().toISOString().slice(0,10)};
+  b.top=(b.top||[]).concat(e).sort((x,y)=>y.s-x.s).slice(0,10);b.open=true;if(won)b.cleared=(b.cleared||0)+1;Night.putBest(b);Night.stop();Prog.at(0);
+  return '<p class="nhead">The longest nights</p><ol class="ntop">'+b.top.map(t=>`<li${t===e?' class="me"':''}><b>${t.s}</b><span>${t.won?'Saw the dawn':'Fell to '+((FOES.find(f=>f.key===t.key)||{}).name||t.key)}</span><i>${t.d}</i></li>`).join('')+'</ol>'}
 /* ---------- fight save (Jamil 2 Dec): Android may close the app in the background; Continue brings the fight back at the start of my last turn ---------- */
 // saved whenever the board rests on my turn (and as the app goes to the background); gold and potions roll back with it (no reload gold farm)
 const FSAVE_KEY='gothicmatchr-fight',FSAVE_V=1;
@@ -2108,7 +2145,7 @@ const FSAVE=['hp','foeHp','armDur','gauge','power','turns','quiet','ward','poiso
   'summonN','mockN','archerTurn','zabN','undertowN','tide','grav','fourthN','augRisen','rage','rageLeft','rageHeal','rageQueued','frozen','mirrorTurn',
   'stashUsed','punishQ','assist','battleRetry','foePool','score','battleScore','fightBest','fightBestChain','fightFives','money','satchel','brkN','brkCap',
   'cursed','curseNow','delayQ','freeMove','hoardSaid','lowSaid','triumphSaid','chainsBroken','foeHealed','startPiece','chainDue','bombDone','crackDone',
-  'tideDone','crossDone','twinNow','summoned'];
+  'tideDone','crossDone','twinNow','summoned','nightF'];
 const FGET=FSAVE.map(k=>Function('return '+k)),FSET=FSAVE.map(k=>Function('v',k+'=v'));
 const GEM_ANIM=new Set(['x','y','pop','dying','burst','jx','jy','jv','jvx','vy','wig','born','sq','hold','gx','grow','bAt','shrink','px','py','icedAt','forge','cut','dark','spell','axis']);
 let fsaveLast='';
@@ -2141,7 +2178,9 @@ if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
 else if(QS.get('from')){const k=(FOES[+QS.get('from')-1]||{}).key,i=ROUTE.findIndex(s=>s===k||s.extra===k||(s.opts&&s.opts.includes(k)));  // ?from=N: a fresh journey that starts at FOES[N-1]'s route stop and carries on (Jamil)
   if(i>=0){freshRun();if(typeof ROUTE[i]!=='string'&&!ROUTE[i].extra)Prog.choose(i,k);fi=i}}
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
+if((Prog.p.wins&&Prog.p.wins.Zabulon)||QS.has('night'))Night.open();  // ?night: opens the Long Night on the title (testing)
+const nightOpt=()=>{const b=Night.best();return b.open?{best:b.top&&b.top[0]?b.top[0].s:0,go:()=>{freshRun();Night.start();score=0;fi=0;battle()}}:null};
 if(resumeAt||fsave){const fo=Prog.forkOpts(fi),unpicked=!fsave&&fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
-    {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(unpicked?'':FOES[ORD()].name+' · ')+journalDateFor(fi)})}
-else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
+    {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(NIGHT_ON?'The Long Night · ':'')+(unpicked?'':FOES[ORD()].name+' · ')+(NIGHT_ON?'score '+((Night.run()||{}).total||0):journalDateFor(fi)),night:nightOpt()})}
+else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening,{night:nightOpt()});else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen

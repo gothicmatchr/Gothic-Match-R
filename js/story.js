@@ -228,7 +228,7 @@ const Story=(()=>{
     typing=setInterval(()=>{n=Math.min(txt.length,n+2);el.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(typing);typing=null;box.classList.add('typed')}},34)}
   function ask(node){clearInterval(typing);typing=null;box.classList.remove('you','typed');
     box.innerHTML=`<div class="who">You</div><div class="replies">${node.ask.map((o,i)=>`<button type="button" class="btn reply" data-i="${i}">${o.l}</button>`).join('')}</div>`;box._ask=node;if(window.uiArm)uiArm()}
-  function pick(i){const node=box._ask;if(!node)return;box._ask=null;const o=node.ask[i];picks.push('You: “'+o.l+'”');q=[{s:'you',t:o.l},...o.then,...(o.fx?[{fx:o.fx}]:[]),...q];step()}
+  function pick(i){const node=box._ask;if(!node)return;box._ask=null;const o=node.ask[i];picks.push('You: “'+o.l+'”');q=[...(o.quiet?[]:[{s:'you',t:o.l}]),...o.then,...(o.fx?[{fx:o.fx}]:[]),...q];step()}
   function tap(){if(box._ask)return;if(typing){clearInterval(typing);typing=null;box.querySelector('.line').textContent=txt;box.classList.add('typed');return}step()}
   function step(){const node=q.shift();if(!node)return end();
     if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'?Prog.beaten(v):k==='flag'?Prog.flag(v):k==='gold'?money>=+v:false;q=[...(ok?node.then:node.else||[]),...q];return step()}

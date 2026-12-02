@@ -91,7 +91,11 @@ const BIG_HIT=18;
 const ENEMY_PAUSE=.4;  // was 1.2, then .6 (Jamil 30 Nov); .4 since 1 Dec: the foe now also waits for the tally to land, which is its own beat
 // Story mode (Options, Jamil): every blow you take is 25% lighter; remembered on the device, marked in the battle log
 const STORY_DMG=.75;let STORYMODE=false;try{STORYMODE=localStorage.getItem('gothicmatchr-story')==='1'}catch(e){}
-const storyD=d=>STORYMODE?Math.round(d*STORY_DMG):d;
+// The Long Night (score mode): on while gothicmatchr-night holds a run; Story mode and the secret assist are off in it
+let NIGHT_ON=false;try{NIGHT_ON=!!(JSON.parse(localStorage.getItem('gothicmatchr-night')||'null')||{}).on}catch(e){}
+const NIGHT_HEAL=.2,NIGHT_SECRET=1.5;  // HP healed between fights (of max); Miguel and Lorcan's wins x1.5
+const NIGHT_PAR=[10,12,14,16,14,16,16,14,16,16,18,20,22];  // par turns per route stop: first guesses, to measure with the bot
+const storyD=d=>STORYMODE&&!NIGHT_ON?Math.round(d*STORY_DMG):d;
 const START_DIAMONDS=5;
 const DIAMOND_CAP=9;  // refills bring no new Diamond while this many sit on the board (Jamil 1 Dec: the diamond glut)
 // The cap rises along the road (Jamil 1 Dec: subtly harder): early boards stay clean, late boards crowd unless cleared

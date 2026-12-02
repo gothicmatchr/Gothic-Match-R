@@ -702,3 +702,11 @@ body.scening .thought{display:none!important}
 
 /* a fresh screen's buttons wake for .35 s (uiArm in game.js): dimmed and untouchable, so a too-early press never looks taken */
 body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBtn,#jpage button){pointer-events:none;opacity:.6}
+
+/* The Long Night: the win tally and the top 10 */
+.ntally{width:100%;max-width:300px;margin:4px auto 8px;font-size:15px}
+.ntally p{display:flex;justify-content:space-between;gap:12px;margin:2px 0}.ntally b{color:#6e1a22;font-weight:400}
+.ntot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(212,175,55,.4);padding-top:4px;margin-top:6px!important;font-size:17px}.ntot b{color:#6e1a22;font-weight:400}
+.nhead{font-variant:small-caps;letter-spacing:.12em;margin:8px 0 2px;font-size:13px;opacity:.8}
+.ntop{list-style:none;margin:0 auto 8px;padding:0;width:100%;max-width:300px;font-size:13px}
+.ntop li{display:grid;grid-template-columns:4em 1fr auto;gap:8px;padding:1px 0;opacity:.75}.ntop li.me{opacity:1;color:#6e1a22}.ntop i{font-style:normal;opacity:.6}

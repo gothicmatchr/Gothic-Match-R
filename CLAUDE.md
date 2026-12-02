@@ -77,6 +77,9 @@ store assets, privacy policy, closed test).
 - **Fight save (2 Dec, late):** game.js fightSave/fightResume: the board and every per-fight var in FSAVE (gothicmatchr-fight) saved when
   my turn rests; the title's Continue resumes it (Jamil: A/A, a closed mid-move redo is accepted). Gold/potions roll back with it.
   New per-fight state that must survive a reload goes in FSAVE. Double-tap guard: uiArm() (fresh screens ignore taps 0.45 s).
+- **The Long Night (score mode, 2 Dec, late):** built per docs/NOTES.md "Score mode" (no gallery yet). Title button once Zabulon is
+  beaten (or `?night`); scenes cut to their choices (condense: replies tagged with their reward); HP carries (+20%); first fall ends it;
+  tally per win (nightTally), top 10 (gothicmatchr-nightbest). NIGHT_PAR = guesses, to measure.
 - **Habits:** Jamil works on main (CLAUDE.md rule); the session branch is pushed too. Local test server: run it in the background
   with a timeout, stop it when done (Jamil asked what the long-running task was). Python `str.replace` edits: assert the anchor is
   unique first (several game.js lines repeat: draught/salts flyIcon, glass/relic turns).
