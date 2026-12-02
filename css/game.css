@@ -689,13 +689,6 @@ body.scening .thought{display:none!important}
 .art2 .box.locked::after{display:none}  /* no 'Enemy's turn' plate (Jamil 1 Dec): 'Moves now', the dimmed board and the foe's target line say it */
 .art2 #foe .rig{display:none}  /* V2: the compositor draws the arms into .comp; the CSS rig layers are never seen (overdraw) */
 
-/* HUD for phones (2 Dec 2026, flowchart step 3): bigger stage text, HP numbers on the rails, empty satchel slots show a ghost flask, power names */
+/* HUD for phones (2 Dec 2026, flowchart step 3): bigger stage text, empty satchel slots show a ghost flask (Jamil: no power names, no HP numbers) */
 .art2 .pw,.art2 .armrow,.art2 .chips{font-size:13px}.art2 .chips img{width:15px;height:15px}.art2 .turns{font-size:13px}
-.art2 .vbar .hpn{position:absolute;top:-4px;z-index:3;font-size:14px;line-height:1;color:#d8ccb4;background:#0a080c;padding:2px 3px 1px;
-  box-shadow:inset 0 0 0 1px #6b4e1e;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
-.art2 .vbar.me .hpn{left:-1px;color:#8cc0aa}.art2 .vbar.foe .hpn{right:-1px;color:#e07a60}
-.art2 .vbar .hpn:empty{display:none}
 .art2 .slot.empty{opacity:1}.art2 .slot.empty img{opacity:.14}
-.art2 .g.chest .pn{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:2;font-size:10px;line-height:1;padding:1px 4px;color:#a89880;background:#141018;box-shadow:inset 0 0 0 1px #6b4e1e;text-shadow:0 1px 0 #0a080c;pointer-events:none;white-space:nowrap}  /* a small plaque on the trunk's top edge */
-.art2 .g.chest.full .pn{color:#f4ecdc}
-.art2 .arena>.vbar{z-index:5}  /* the HP plates sit over the board frame corners (.box::before z3, #rail z4) */
