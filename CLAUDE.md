@@ -147,6 +147,13 @@ Work in this order:
 8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
 
 ## To do (Jamil)
+- **Anti-datamining pass, before the Play Store (Jamil 2 Dec):** (1) the GitHub repo is PUBLIC: docs/NOTES.md (finale twist),
+  all dialogue, GPT prompts and art/raw are readable; make it private (Pages on a private repo needs a paid plan) or move testing.
+  (2) Release APK = only index.html, css, js, audio, fonts, img (as pages.yml copies); never docs/tools/art/AGENTS.md/CLAUDE.md.
+  (3) Release build strips test URL params (fight, gold, hp, relics, from, test boards) and the Skip button.
+  (4) Bundle js/*.js into one file, minify + obfuscate (terser / javascript-obfuscator), no source maps.
+  (5) Encode story text (decode per scene) and pack spoiler art (Zabulon, finale reveal) into one encoded file.
+  Raises the bar only: the key ships in the app.
 - Score mode (post-story): once the story is complete, a mode that runs through all the fights back to back, no story,
   aiming for the highest score. Designed 1 Dec (docs/NOTES.md "Score mode"), not built.
 - Diamond glut (Jamil playtest, 1 Dec): diamonds pile up and crowd the board, too few good ways to clear them, so good
