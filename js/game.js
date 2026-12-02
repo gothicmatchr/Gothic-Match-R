@@ -967,7 +967,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
   let b=$('finaleBtn');if(!b){b=document.createElement('button');b.id='finaleBtn';b.type='button';b.className='btn';b.textContent='Continue';document.body.appendChild(b);
     b.addEventListener('click',()=>{if(state!=='finale')return;b.classList.remove('on');$('speech').classList.remove('on');win()})}
   setTimeout(()=>{if(state==='finale'){b.classList.add('on');uiArm()}},900)}
-function win(){
+function win(){fightClear();
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
     Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});
@@ -989,7 +989,7 @@ function riseAgain(){const el=document.createElement('div');el.id='rise';el.inne
   Music.setTrack(MUS_VIGIL);Sfx.boom(2);buzz([200,120,400]);requestAnimationFrame(()=>el.classList.add('on'));let gone=false;
   const go=()=>{if(gone)return;gone=true;score=battleScore;battle({retry:1});const L=foe.lines.risen;if(L)setTimeout(()=>sayText(L[(riseN++)%L.length]),1300);el.classList.remove('on');setTimeout(()=>el.remove(),900)};
   setTimeout(()=>el.addEventListener('click',go),1800);setTimeout(go,5200)}
-function lose(){
+function lose(){fightClear();
   if(foe.key==='August3'&&Prog.run.revived){state='over';Stat.end('LOSS, risen');riseAgain();return}  // the finale (Jamil): endless lives, never signposted
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();say('fall',true);  // the foe's line as I go down
   const near=howClose();
@@ -1025,7 +1025,7 @@ if(!/[?&]classic/.test(location.search))for(const k of['draught','glass','holy',
 // the next route stop after this fight (skips an extra stop not earned); 0 = the journey is over
 function nextFi(){const n0=Prog.order().length;let n=(fi+1)%n0;while(Prog.order()[n]<0)n=(n+1)%n0;return n}
 // a new journey: nothing carries over (New journey on the title, a game over, or after the finale)
-function freshRun(){Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
+function freshRun(){fightClear();Prog.newRun();money=0;satchel=[];saveSatchel();if($('satchel'))renderSatchel();try{localStorage.setItem('gothicmatchr-gold',0)}catch(e){}}
 function saveSatchel(){try{localStorage.setItem('gothicmatchr-satchel',JSON.stringify(satchel))}catch(e){}}
 function renderSatchel(){const el=$('satchel');let h='';
   for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty" aria-label="Empty slot"><img src="'+itemIcons.draught+'" alt=""></span>'}
@@ -1141,7 +1141,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
-  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=MAXHP;Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!/noprelude/.test(location.search)&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
@@ -2099,9 +2099,37 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 // ...?art=v2&fight=4&gold=500&relics=all
 // a load continues a journey in progress (Prog.at: the stop after your last win) when it opens on the title screen;
 // test options (?fight, ?notitle, ?noprelude) always start fresh, as before
+/* ---------- fight save (Jamil 2 Dec): Android may close the app in the background; Continue brings the fight back at the start of my last turn ---------- */
+// saved whenever the board rests on my turn (and as the app goes to the background); gold and potions roll back with it (no reload gold farm)
+const FSAVE_KEY='gothicmatchr-fight',FSAVE_V=1;
+const FSAVE=['hp','foeHp','armDur','gauge','power','turns','quiet','ward','poison','vialQ','ammo','fireBoost','relicUses','lanternCd','myTurnN','fullAt',
+  'summonN','mockN','archerTurn','zabN','undertowN','tide','grav','fourthN','augRisen','rage','rageLeft','rageHeal','rageQueued','frozen','mirrorTurn',
+  'stashUsed','punishQ','assist','battleRetry','foePool','score','battleScore','fightBest','fightBestChain','fightFives','money','satchel','brkN','brkCap',
+  'cursed','curseNow','delayQ','freeMove','hoardSaid','lowSaid','triumphSaid','chainsBroken','foeHealed','startPiece','chainDue','bombDone','crackDone',
+  'tideDone','crossDone','twinNow','summoned'];
+const FGET=FSAVE.map(k=>Function('return '+k)),FSET=FSAVE.map(k=>Function('v',k+'=v'));
+const GEM_ANIM=new Set(['x','y','pop','dying','burst','jx','jy','jv','jvx','vy','wig','born','sq','hold','gx','grow','bAt','shrink','px','py','icedAt','forge','cut','dark','spell','axis']);
+let fsaveLast='';
+function fightStable(){return TEST_FOE<0&&foe&&state==='idle'&&phase==='player'&&!locked&&!drag&&!charge&&boardSettled&&!pendingTurn&&!replay&&!strikeQ.length&&!tal&&!talFly&&hp>0&&foeHp>0&&!$('over').classList.contains('on')}
+function fightSave(){if(!fightStable())return;
+  if(fi>0&&Prog.at()!==fi)Prog.at(fi);  // Continue opens on this stop
+  const o={v:FSAVE_V,at:fi,key:foe.key,order:Prog.order().join(','),arriving:[...arriving],vars:{}};FSAVE.forEach((k,i)=>o.vars[k]=FGET[i]());
+  o.grid=grid.map(row=>row.map(g=>{const c={};for(const k in g)if(!GEM_ANIM.has(k)&&typeof g[k]!=='object')c[k]=g[k];return c}));
+  const s=JSON.stringify(o);if(s===fsaveLast)return;fsaveLast=s;try{localStorage.setItem(FSAVE_KEY,s)}catch(e){}}
+function fightClear(){fsaveLast='';try{localStorage.removeItem(FSAVE_KEY)}catch(e){}}
+function fightLoad(){try{const o=JSON.parse(localStorage.getItem(FSAVE_KEY)||'null');
+  if(o&&o.v===FSAVE_V&&o.at===fi&&o.order===Prog.order().join(',')&&FOES[ORD()]&&FOES[ORD()].key===o.key&&o.grid&&o.grid.length===N)return o}catch(e){}return null}
+function fightResume(o){if(pre){clearInterval(pre.timer);pre=null}cv.parentNode.classList.remove('intro','drop');const ov=$('over');ov.classList.remove('on','prelude-on','typed','shopping');ov.innerHTML='';
+  battle({retry:1,resume:1});FSAVE.forEach((k,i)=>{if(k in o.vars)FSET[i](o.vars[k])});arriving=new Set(o.arriving||[]);
+  grid=o.grid.map((row,r)=>row.map((c,x)=>({...c,x,y:r,pop:false})));shown=gauge.slice();gq=[[],[],[],[],[],[]];
+  try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}saveSatchel();renderSatchel();$('stage').classList.toggle('rage',!!rage);
+  Stat.note('resumed: the app was closed');state='idle';phase='player';boardDirty=true;renderFoe();renderMe();renderGauges();renderRelics();hud();fightSave()}
+setInterval(fightSave,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)fightSave()});addEventListener('pagehide',fightSave);
 const QS=new URLSearchParams(location.search);
-const resumeAt=(()=>{if(QS.has('fight')||QS.has('from')||QS.has('notitle')||/noprelude/.test(location.search))return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
-if(resumeAt)fi=resumeAt;else freshRun();
+const testQ=QS.has('fight')||QS.has('from')||QS.has('notitle')||/noprelude/.test(location.search);
+const resumeAt=(()=>{if(testQ)return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
+fi=resumeAt;const fsave=testQ?null:fightLoad();  // a fight left mid-way (even the first, Jack's) is offered on the title's Continue
+if(!resumeAt&&!fsave)freshRun();
 if(!QS.has('release')){const b=document.createElement('button');b.id='testKill';b.type='button';b.textContent='Skip';document.body.appendChild(b);  // playtest build: shown unless ?release;  // ?test: a button that drops the enemy to 1 HP (armour stays) for testing later fights
   b.addEventListener('click',()=>{if(!foe||foeHp<=1||state==='over'||state==='scene')return;foeHp=1;renderFoe();Stat.note('test: foe to 1 HP')})}
 if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
@@ -2111,7 +2139,7 @@ if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
 else if(QS.get('from')){const k=(FOES[+QS.get('from')-1]||{}).key,i=ROUTE.findIndex(s=>s===k||s.extra===k||(s.opts&&s.opts.includes(k)));  // ?from=N: a fresh journey that starts at FOES[N-1]'s route stop and carries on (Jamil)
   if(i>=0){freshRun();if(typeof ROUTE[i]!=='string'&&!ROUTE[i].extra)Prog.choose(i,k);fi=i}}
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
-if(resumeAt){const fo=Prog.forkOpts(fi),unpicked=fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
+if(resumeAt||fsave){const fo=Prog.forkOpts(fi),unpicked=!fsave&&fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
-    {cont:()=>{if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(unpicked?'':FOES[ORD()].name+' · ')+journalDateFor(fi)})}
+    {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(unpicked?'':FOES[ORD()].name+' · ')+journalDateFor(fi)})}
 else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening);else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen

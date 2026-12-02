@@ -74,6 +74,9 @@ store assets, privacy policy, closed test).
   confirmed), the pacing trim, stillness-eye size (1.6 gems wide; offered bigger).
 - **Next (Claude's list):** new-player test (flowchart 4), Diamonds rethink (5), score mode (7), weak-phone perf (8);
   pre-Play-Store anti-datamining pass ("To do").
+- **Fight save (2 Dec, late):** game.js fightSave/fightResume: the board and every per-fight var in FSAVE (gothicmatchr-fight) saved when
+  my turn rests; the title's Continue resumes it (Jamil: A/A, a closed mid-move redo is accepted). Gold/potions roll back with it.
+  New per-fight state that must survive a reload goes in FSAVE. Double-tap guard: uiArm() (fresh screens ignore taps 0.45 s).
 - **Habits:** Jamil works on main (CLAUDE.md rule); the session branch is pushed too. Local test server: run it in the background
   with a timeout, stop it when done (Jamil asked what the long-running task was). Python `str.replace` edits: assert the anchor is
   unique first (several game.js lines repeat: draught/salts flyIcon, glass/relic turns).
