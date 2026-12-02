@@ -1040,10 +1040,10 @@ function useItem(i,el){const k=satchel[i];if(!k)return;
   if(state!=='idle'||locked||drag){nudge(el);Sfx.clunk(locked);return}
   Stat.act('you','item: '+ITEMS[k].n);
   let ok=true;
-  if(k==='draught'){if(hp>=MAXHP)ok=false;else{hp=Math.min(MAXHP,hp+DRAUGHT_HP);flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);Sfx.match(4)}}
-  else if(k==='glass'){turns=Math.min(EVERY+1,turns+1);quiet=Math.max(0,quiet-1);renderFoe();flash($('turns'),'bump');Sfx.forge()}
+  if(k==='draught'){if(hp>=MAXHP)ok=false;else{hp=Math.min(MAXHP,hp+DRAUGHT_HP);flyIcon(el,$('vbMe'),icons[GREEN],3,()=>{renderMe();healBloom()});Sfx.match(4)}}
+  else if(k==='glass'){turns=Math.min(EVERY+1,turns+1);quiet=Math.max(0,quiet-1);renderFoe();flash($('turns'),'bump');Sfx.forge();{const r=$('turns').getBoundingClientRect();bfxPlay(3,r.left-cell*.6,r.top+r.height/2+cell*.3,0,8,BFX3)}}
   else if(k==='holy'){const cells=new Set();for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t===RED)cells.add(r*N+c);
-    if(!cells.size)ok=false;else{Sfx.gold(true,2);cells.forEach(q=>pixels(q%N+.5,Math.floor(q/N)+.5,['#e8f2ff','#8fd3ff','#ffffff'],8,.7));clearLog();finishBlast(cells,0,N/2,N/2,true,false,true)}}
+    if(!cells.size)ok=false;else{Sfx.gold(true,2);cells.forEach(q=>{pixels(q%N+.5,Math.floor(q/N)+.5,['#e8f2ff','#8fd3ff','#ffffff'],8,.7);bfxPlay(1,...atCell(q%N,Math.floor(q/N)),Math.random()*.25,12,BFX3)});clearLog();finishBlast(cells,0,N/2,N/2,true,false,true)}}
   else if(k==='hammer'){const spots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)spots.push([r,c]);
     if(!spots.length)ok=false;else{const[r,c]=spots[Math.floor(Math.random()*spots.length)];dropCrush({r,c})}}
   else if(k==='salt'){if(!poison&&hp>=MAXHP)ok=false;else{poison=0;hp=Math.min(MAXHP,hp+20);flyIcon(el,$('vbMe'),icons[GREEN],3,renderMe);Sfx.match(4)}}
@@ -1209,7 +1209,7 @@ function step(){
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
   hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
-  shat.forEach(k=>{grid[Math.floor(k/N)][k%N].pop=true});if(shat.size)Stat.note('five shattered '+shat.size+' diamonds');
+  shat.forEach(k=>{grid[Math.floor(k/N)][k%N].pop=true;bfxPlay(0,...atCell(k%N,Math.floor(k/N)),.05,16,BFX3)});if(shat.size)Stat.note('five shattered '+shat.size+' diamonds');
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
   if(phase==='player'&&mv&&!mv.gs.length&&ord.length)mv.gs=ord;  // a Goblet/crush opening has none: the first ordinary match of its cascade
@@ -1315,7 +1315,7 @@ function startSelect(t){selMode=t||STAR;state='select';const ch=$('choose');ch.t
 // match (free action; specials in the block stay as they are)
 function masonPick(r0,c0){const k=grid[r0][c0].t;Stat.act('you','Grow ('+GEMS[k].n+')');$('choose').classList.remove('on');
   const cells=new Set();for(let r=Math.max(0,r0-1);r<=Math.min(N-1,r0+1);r++)for(let c=Math.max(0,c0-1);c<=Math.min(N-1,c0+1);c++){const g=grid[r][c];if(!g||g.t>=SP)continue;
-    g.t=k;g.sq=.22;cells.add(r*N+c);pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5)}
+    g.t=k;g.sq=.22;cells.add(r*N+c);pixels(c+.5,r+.5,['#9aa0aa','#6a6470','#d8d0c0'],4,.5);bfxPlay(4,...atCell(c,r),(Math.abs(r-r0)+Math.abs(c-c0))*.06,14,BFX3)}
   bump(c0+.5,r0+.5,1.8,2.8);shake('board');Sfx.anvil();buzz([40,30,80]);floats.push({s:'Grow.',x:c0+.5,y:r0-.4,life:1.4,title:true,col:'#d8d0e8'});
   clearLog();phase='player';firstStep=false;boardDirty=true;finishBlast(cells,0,c0+.5,r0+.5,true,false,true,1,true)}
 // Goblet power (Jamil): no choosing now; GOBLET_N random diamonds shatter (it won't fire with fewer on the board) at 1.25x (Varro's pistols, a keepsake, add 3 more)
@@ -1330,7 +1330,7 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
   clearLog();Sfx.bucket();floats.push({s:'×1.25',x:c0+.5,y:r0-.2,life:1.4});
   pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Pistols shoot '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
   state='idle';$('choose').classList.remove('on');const gs=finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25);
-  if(t===RED){for(let i=gs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gs[i],gs[j]]=[gs[j],gs[i]]}gs.forEach((g,i)=>g.bAt=i*GOBLET_GAP);popExtra=0}}  // the Goblet's diamonds go one by one, in random order, so you can watch
+  if(t===RED){for(let i=gs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gs[i],gs[j]]=[gs[j],gs[i]]}gs.forEach((g,i)=>{g.bAt=i*GOBLET_GAP;bfxPlay(0,...atCell(g.x,g.y),g.bAt,14,BFX3)});popExtra=0}}  // the Goblet's diamonds go one by one, in random order, so you can watch
 // Goblet, crush, cleave and slingshot blasts start a move of their own: their cascades count towards multi-strike (Jamil),
 // but only a slide's own kinds can earn a free move (mvSlide)
 let mvSlide=false;
@@ -1528,6 +1528,11 @@ const bfxOk=()=>BFX&&BFX.naturalWidth&&typeof ART2!=='undefined'&&ART2;
    (Morwen; the stone wears my HP green), 2 dog dig (Lorcan), 3 gold seal (August3 forbids), 4 powder blast (Oren), 5 rock burst (war pick), 6 chain tile */
 const BFX2=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx2.png?v=dev'});
 const bfx2Ok=()=>BFX2&&BFX2.naturalWidth&&typeof ART2!=='undefined'&&ART2;
+/* third sheet, the player's side (img/board_fx3.png, board_fx3_gpt_prompt.txt, import_board_fx.py board_fx3): 0 diamond shatter
+   (Goblet power, fives), 1 holy splash (holy water), 2 heal bloom (draught, on my HP bar), 3 hourglass (on the Moves counter), 4 grow spread */
+const BFX3=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/board_fx3.png?v=dev'});
+const atCell=(c,r)=>{const br=cv.getBoundingClientRect();return[br.left+(c+.5)*cell,br.top+(r+.5)*cell]};
+function healBloom(){const v=$('vbMe').getBoundingClientRect(),y=v.bottom-v.height*hp/MAXHP;for(let i=0;i<3;i++)bfxPlay(2,v.left+cell*.55,y+i*cell*.7,i*.12,11,BFX3)}  // on the bar's inner side, clear of the screen edge
 let fxBusyUntil=0;  // keeps the board redrawing while a board_fx animation drawn on it (seal, bind) runs
 function bfx(c,row,f,x,y,flip,img){img=img||BFX;const w=Math.round(BFT*cell/30),X=Math.round(x),Y=Math.round(y);c.imageSmoothingEnabled=false;
   if(!flip)return c.drawImage(img,f*BFT,row*BFT,BFT,BFT,X,Y,w,w);c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(img,f*BFT,row*BFT,BFT,BFT,0,0,w,w);c.restore()}

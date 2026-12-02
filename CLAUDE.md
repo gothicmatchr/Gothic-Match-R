@@ -346,6 +346,10 @@ Work in this order:
   iced cleaves wear Aisling's frost (spells row 17) or August3's gold seal (cleaveWear, g.iceKind), Oren's powder blast fireball + 4
   blooms (bombTick), war-pick rock bursts per rubble gem (crackColumn), August3's bind = painted chain diagonals (drawBind).
   fxBusyUntil keeps the board redrawing while a board-drawn animation runs.
+- Third sheet, player side, img/board_fx3.png (board_fx3_gpt_prompt.txt; `import_board_fx.py board_fx3`; the importer merges grid
+  lines with 1-2 px gaps): Goblet power and five shatters crack each Diamond into black glass (in step with g.bAt), holy water
+  splashes + steam, the draught's heal bloom on my HP bar (healBloom), the hourglass turns beside the Moves counter, Grow spreads a
+  gold stone frame cell by cell (masonPick).
 
 ## Quick test URL params
 `fight=N` (1 = Jack) · `gold=N` · `hp=N` · `relics=all` · `reset=1` · `noprelude` · `art=v1|v2` · `release` (hides the playtest Skip button: foe to 1 HP) · `notitle` · `five` (a ready five in a line beside 8 Diamonds: slide column 3's Square up one) · `noassist` (turns the secret assist off; the test tools pass it).
