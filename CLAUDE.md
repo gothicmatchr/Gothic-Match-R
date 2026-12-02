@@ -77,7 +77,7 @@ store assets, privacy policy, closed test).
   (GPT, FULL mode) + 3 stray pixels by the angry mouth hand-fixed (x 44,42,46 / y 58,60,60 in panel 3). Prompt tools/art/morwen_body_gpt_prompt.txt. Arms/fists unchanged.
 - **Varro GPT repaint (2 Dec):** `python3 tools/art/import_varro_gpt.py ramps.json` (snaps both GPT paintings on their own alpha;
   pieces = armoured minus bare: Hat = hat+bandana, Mail = the rest). hurt/angry = `import_faces3.py Varro` (GPT, FULL).
-  Rig sleeves are still the old navy coat (his new coat is brown): offered a recolour.
+  Rig sleeves recoloured to the coat (luminance rank matched to the coat pixels of Varro_base, cells 0,2; scratchpad one-off).
 - **To do added:** damage floats stop at the centre text bar; Vesper dodges the slingshot (both done 2 Dec).
 
 ## Session handoff (2 Dec 2026, late night)
