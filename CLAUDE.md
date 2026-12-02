@@ -190,6 +190,8 @@ Work in this order:
 8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
 
 ## To do (Jamil)
+- **Damage floats stop short (Jamil 2 Dec):** the damage numbers that float up to the foe's chest should rise only to the centre
+  text bar (message strip), or just below it.
 - **Anti-datamining pass, before the Play Store (Jamil 2 Dec):** (1) the GitHub repo is PUBLIC: docs/NOTES.md (finale twist),
   all dialogue, GPT prompts and art/raw are readable; make it private (Pages on a private repo needs a paid plan) or move testing.
   (2) Release APK = only index.html, css, js, audio, fonts, img (as pages.yml copies); never docs/tools/art/AGENTS.md/CLAUDE.md.
