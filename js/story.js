@@ -243,6 +243,16 @@ const Story=(()=>{
     setTimeout(()=>{if(entry&&entry.t&&typeof JPage!=='undefined')JPage.show(entry,fin);else fin()},30)}
   // play a script: lines = nodes, name = who the Envoy is talking to (already on stage), then()
   function play(lines,name,then,m){ensure();q=lines.slice();npcName=name;done=then;meta=m||null;picks=[];document.body.classList.add('scening');
-    requestAnimationFrame(()=>{size();try{bgStatic=backdrop(foe);drawBackdrop(1)}catch(e){}step()})}
+    requestAnimationFrame(()=>{size();fit();try{bgStatic=backdrop(foe);drawBackdrop(1)}catch(e){}step()})}
+  // one parchment size for every scene in the game (Jamil 2 Dec): tall enough for the longest line or reply set in STORY, measured once per width
+  let fitW=0,fitH=0;
+  function fit(){if(!box)return;const w=box.getBoundingClientRect().width;if(!w)return;if(w!==fitW){fitW=w;const texts=[],asks=[];
+      const walk=n=>{if(!n||typeof n!=='object')return;if(Array.isArray(n)){n.forEach(walk);return}if(n.s&&typeof n.t==='string')texts.push(n.t);if(n.ask)asks.push(n.ask.map(o=>o.l));for(const k in n)if(typeof n[k]==='object')walk(n[k])};walk(STORY);
+      const keep=box.innerHTML,cls=box.className;box.style.height='auto';box.style.visibility='hidden';let h=0;
+      for(const t of texts){box.className='';box.innerHTML='<div class="who">You</div><p class="line"></p><div class="next"><span class="more">▼</span></div>';box.querySelector('.line').textContent=t;h=Math.max(h,box.offsetHeight)}
+      for(const a of asks){box.className='';box.innerHTML='<div class="who">You</div><div class="replies">'+a.map(l=>'<button type="button" class="btn reply"></button>').join('')+'</div>';box.querySelectorAll('.reply').forEach((b,i)=>b.textContent=a[i]);h=Math.max(h,box.offsetHeight)}
+      box.innerHTML=keep;box.className=cls;box.style.visibility='';fitH=h}
+    box.style.height=fitH+'px'}
+  addEventListener('resize',()=>{if(document.body.classList.contains('scening'))fit()});
   return{play,get on(){return document.body.classList.contains('scening')}};
 })();
