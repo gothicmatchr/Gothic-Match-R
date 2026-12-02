@@ -102,7 +102,7 @@ Comp.attach=function(baseC,armC,rig){const fig=baseC.parentNode;this.fig=fig;thi
   this.lU=rig.lU.querySelector(':scope>canvas');this.lF=rig.lU.querySelector('.lF>canvas');this.rU=rig.rU.querySelector(':scope>canvas');this.rF=rig.rU.querySelector('.rF>canvas');
   const c=document.createElement('canvas');c.className='comp';c.width=RIGW;c.height=RIGH;fig.appendChild(c);this.c=c;this.x=c.getContext('2d');
   this.tmp=document.createElement('canvas');this.tmp.width=RIGW;this.tmp.height=RIGH;
-  this.falls={};this.pads=null;this.bare=null;this.bared=false;this.cloak=null;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
+  this.falls={};this.pads=null;this.frames=null;this.bare=null;this.bared=false;this.cloak=null;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
 // imported faces carry a dark outline along their rounded top edge; the helmet hides it, but bare-headed it drew a line
 // across the forehead (Jamil). Each column's top one or two pixels are dropped where they are darker than the skin below.
 function stripBrow(x,X,Y,W,H){const im=x.getImageData(X,Y,W,H),d=im.data,L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
@@ -142,12 +142,12 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
-  const sig=[Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
+  const sig=[this.frames?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':'n',Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
   const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const anim=smA||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
-  const piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
-    x.drawImage(a,OX,OY+dy);x.globalAlpha=1;
+  const FR=this.frames,piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
+    x.drawImage(a,OX,OY+dy);x.globalAlpha=1;  // pose frames carry their own pauldrons; the static piece 0 stays under them as filler (the bare blouse showed round their edges) and as the hit shape
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
     else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=inline(a,'#e8d08a',[this.base,this.face.fn]));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}};  // the current piece: a still gold rim (no redraw cost)
   {const wi=typeof foe!=='undefined'&&foe&&WINGS[foe.key];if(wi&&wi.naturalWidth)x.drawImage(wi,0,0);  // final August's GPT dove wings + halo (comp space, behind him; Jamil 2 Dec)
@@ -184,6 +184,10 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     x.drawImage(b.c,Math.round(b.x+ex-e[0]),Math.round(b.y+ey-e[1]))};
   const eld=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2);
   // upper arms, then the pauldrons over them, then the forearms (Jamil: a raised forearm slid behind the pauldron)
+  if(FR){piece(0);const row=this.arm[0]&&!this.falls[0]&&!this.arm[0].classList.contains('off')?0:1,fi=Pose.frame,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0;
+    if(sa>0&&fi===3){x.globalAlpha=sa*.55;x.drawImage(redTint(FR[row][2],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the pulled-back pose lingers as a red ghost behind the stab
+    x.drawImage(FR[row][fi],18,30)}
+  else{
   limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'U');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'U');
   piece(0);
   if(this.pads&&this.arm[0]&&!this.arm[0].classList.contains('off')&&!this.falls[0])for(const[P,S,aU]of[[this.pads[0],J.lS,cur.lU],[this.pads[1],J.rS,cur.rU]]){  // shoulder guards that ride on the upper arms (Harrow: _pads.png), gone with piece 0
@@ -194,7 +198,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     for(let k=1;k<=SM.n;k++){const u=k/(SM.n+1),aU=sm.fU+(sm.tU-sm.fU)*u,aF=sm.fF+(sm.tF-sm.fF)*u,qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
         ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,b=rotated(this.rF,qF,e0[0],e0[1]),t=redTint(b.c,u>.5?SM.hi:SM.lo,SM.ramp);
       x.globalAlpha=sa*(.2+.65*u)*(SM.glow?.8:1);x.drawImage(t,Math.round(b.x+ex-e0[0]),Math.round(b.y+ey-e0[1]))}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
-  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F');
+  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F')}
   if(this.motes.length){const V=RAMPS.violet,G=RAMPS.verdigris;for(const m of this.motes){const k=m.t/m.life;x.globalAlpha=k<.2?k/.2:1-(k-.2)/.8;x.fillStyle=m.g?G[4]:V[5];x.fillRect(Math.round(m.x),Math.round(m.y-m.t*9),1,1)}x.globalAlpha=1}
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
     for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
@@ -597,6 +601,8 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
+    if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[0,1,2,3].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
+        c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true);Comp.sig=''});
     if(AM.cloak)load('img/bodies/'+ak+'_cloak.png?v=dev',ci=>{Comp.cloak=ci;Comp.sig=''});
     if(AM.bare)load('img/bodies/'+ak+'_bare.png?v=dev',bi=>{Comp.bare=bi;Comp.sig=''});  // tools/art/strip_cloak.py
     if(AM.arms)load('img/bodies/'+ak+'_arms.png?v=dev',ai=>{  // the arms: lU, lF, rU, rF rig canvases (same sizes)

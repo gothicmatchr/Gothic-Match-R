@@ -1,0 +1,47 @@
+Attach: isolde_pose_now.png, isolde_pose_ref.png, palette.js. Paste this (reply 1). Then send isolde_pose_ref_bare.png with the
+line at the bottom (reply 2).
+
+---
+
+I'm making a gothic pixel-art match-3 battle game. isolde_pose_now.png is my enemy Isolde as she appears in the game (a cold
+cult enforcer in leather, red hair, feathered cap). I need her ARMS painted in four key poses, as pixel art, so I can swap
+between them in the game like the frames of a fighting-game animation.
+
+isolde_pose_ref.png is a 2x2 grid of four panels. In every panel her body is a flat green silhouette and the background is
+magenta. Her two arms are roughly drawn in colour in the place and angle I want them (from my old rig, so they look stiff).
+Repaint ONLY the arms, properly, as one character in four poses:
+
+1. top left, REST: her weapon arm (image right) lowered across her chest, the closed fist at the lower chest on the image-left
+   side. The other arm (image left) hangs relaxed.
+2. top right, GUARD: the weapon arm raised, elbow down by her side, forearm upright, fist by her shoulder. Ready.
+3. bottom left, PULLED BACK: the weapon arm drawn back and up at her side, elbow out, fist by her ear, coiled to stab.
+4. bottom right, STAB (no colour arm drawn yet, paint it new): she stabs straight at the viewer and down at the board below
+   her. The weapon arm drives forward from the shoulder: the upper arm comes forward and down, the forearm is strongly
+   FORESHORTENED (pointing toward us, so it looks short and wide), the closed fist large in the lower centre of the panel,
+   knuckles toward us; it may run off the bottom edge. The shoulder and its shoulder plate tilt forward with it.
+In all four the other arm (image left) stays much as it is: a little back in the stab, for balance.
+
+Rules:
+- Keep each arm exactly the same person in all four panels: same sleeve, same leather bracer, same shoulder plate, same skin.
+  Match the colours and materials of isolde_pose_now.png.
+- The SHOULDER PLATES (pauldrons) belong to the arms: paint each one on its shoulder, turning and lifting with the arm.
+- Closed EMPTY fists: fingers curled tight, no weapon, nothing in the hand (the sword is drawn in by code later).
+- Do NOT paint the body, the face or the background: leave the green silhouette exactly flat pure green (#00FF00) and the
+  background exactly flat pure magenta (#FF00FF). I cut both out, so any pixel of shading on them ruins the cut. The arm may
+  cover the green wherever it lies in front of her body.
+- Same panel layout and size as isolde_pose_ref.png: four panels, 2x2, magenta gaps between them. Each art pixel is a 4x4 block.
+- Hand-made pixel art, not a rendered illustration: flat colour blocking, simplified shapes, unblended colours. Each material
+  gets 3-4 tones (dark, mid, light, a rare highlight) in clean clusters with hard edges.
+- Matte: cloth, skin and leather are matte; metal dull and worn with one small highlight, no glossy sheen, no glare streaks.
+- Plain, even light from the upper left. No rim light, no glow, no bloom, no deep shadows.
+- No grain, no speckle, no noise texture, no fine scratches, no skin pores or photo wrinkles.
+- Curves and edges step evenly (1-1-2-2 pixels), no ragged stair-steps. Clean hard outlines in the darkest obsidian tones.
+- Every pixel a colour from palette.js. No anti-aliasing, no gradients, no blur.
+- No blood anywhere.
+
+---
+
+Reply 2 (attach isolde_pose_ref_bare.png):
+
+Now the same four poses, identical in every way, but her shoulder plates are broken off: paint the bare leather sleeve
+shoulders instead (as in this reference). Same rules: flat green body, flat magenta background, empty closed fists.
