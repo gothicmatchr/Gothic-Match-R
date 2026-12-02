@@ -2,7 +2,7 @@
 was rejected). Per piece cell of img/bodies/<Key>.png: steel (obsidian/silver/bone/moon pixels, plus small brown/skin specks
 lying on it) is re-shaded from its own smoothed light into a few flat tones; gold is re-shaded the same way into 3 tones + a
 highlight; the darkest steps (outlines, gaps between scales) and larger brown parts (straps, buckles) are kept.
-Usage: python3 tools/art/clean_plate.py ramps.json Lorcan 0,3 [--sig 2.2] [--gsig 1] [--out img]"""
+Then one hand-placed shine stroke on the breastplate (SHINE, per foe). Usage: python3 tools/art/clean_plate.py ramps.json Lorcan 0,3 [--sig 3] [--gsig 1] [--out img] [--noshine]"""
 import sys,json,os,numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -39,4 +39,19 @@ def clean(p):
   return o
 im=np.array(Image.open(f'img/bodies/{KEY}.png').convert('RGBA'))
 for c in CELLS:im[:,c*180:(c+1)*180]=clean(im[:,c*180:(c+1)*180])
+SHINE={'Lorcan':(3,[((89,90),(95,98),(104,109),'oCsc'),((99,90),(102,94),(106,99),'s')])}  # cell, strokes: start, bend, end, tones across
+def shine(o,strokes):
+  """a pixel artist's glint on the steel (upper-left light): a band of tones across the stroke (o obsidian 5, s silver 3,
+  C silver 4 core, c silver 3), painted on steel pixels only, so straps and trim stay on top"""
+  T={'o':rgb(R['obsidian'][5]),'s':rgb(R['silver'][3]),'C':rgb(R['silver'][4]),'c':rgb(R['silver'][3])}
+  st=set(STEEL)|set(T.values())
+  ok=lambda y,x:0<=y<153 and 0<=x<180 and o[y,x,3] and tuple(int(v) for v in o[y,x,:3]) in st
+  for (x0,y0),(x1,y1),(x2,y2),tones in strokes:
+    pts={(round((1-t)**2*x0+2*(1-t)*t*x1+t*t*x2),round((1-t)**2*y0+2*(1-t)*t*y1+t*t*y2)) for t in np.linspace(0,1,80)}
+    for x,y in pts:
+      for k,ch in enumerate(tones):
+        xx=x+k-tones.find('C') if 'C' in tones else x+k
+        if ok(y,xx):o[y,xx,:3]=T[ch]
+if '--noshine' not in a and KEY in SHINE:
+  c,strokes=SHINE[KEY];v=im[:,c*180:(c+1)*180];shine(v,strokes)
 os.makedirs(f'{OUT}/bodies',exist_ok=True);Image.fromarray(im,'RGBA').save(f'{OUT}/bodies/{KEY}.png',optimize=True);print('cleaned',KEY,CELLS)
