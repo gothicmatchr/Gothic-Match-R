@@ -1,0 +1,32 @@
+Attach: art/refs/backdrop_style_ref.png (style), art/refs/miguel_fort_ref.png (framing: where Miguel stands), art/refs/miguel_style_ref.png
+(Miguel up close: match his level of detail), art/refs/palette.txt.
+Ask for miguel_fort_gpt.png back. Upload it to art/raw/miguel_fort_gpt.png (or paste it to Claude).
+
+Paint a battle backdrop in EXACTLY the same style as the alley (first attachment): the same chunky pixel size, big flat shapes of 2-4 shades,
+few thick lines, quiet centre, a little darker and lower in contrast than the character. It is a later scene of the same game.
+
+THE SCENE: the WALL WALK of an old stone FORT on a small rocky ISLAND off the coast, on an OVERCAST AFTERNOON. It sits behind a Spanish
+swordsman in a wide-brimmed hat and a leather coat (third attachment) who stands in the middle (see the framing reference: his hat starts
+about 32% down, his face fills the centre to about 65%, his shoulders and chest fill the lower third, his rapier rises on the right at
+about 65% down).
+- The WALL WALK: a broad stone parapet path running along the top of the fort's wall, seen from along its length: rough grey stone flags,
+  chunky battlements (merlons and gaps) on the sea side, old weathered masonry patched with darker stone, lichen and salt stains.
+- BRAZIERS: two or three iron braziers on tripods along the wall walk, burning (gold and oxblood ramps, hard-edged flames, no glow), their
+  smoke as flat grey shapes drifting sideways in the wind. Keep them to the sides.
+- An old iron cannon on a wooden carriage pointing out through a gap in the battlements, a few stacked cannonballs, a coil of rope.
+- BELOW, seen over the battlements on the LEFT: the island's shingle cove far down at the foot of the wall, and DASK'S small wooden ROWING
+  BOAT pulled up on the shingle, its oars shipped. Rocks and white surf around the island.
+- The SEA: a wide grey-green choppy sea under the overcast sky, flat hard-edged whitecaps, the mainland's coast a low dark line far off.
+- SKY: heavy OVERCAST, layered flat grey clouds in big bands, a dull pale patch where the hidden sun is (no sun disc, no rays). A few gulls
+  as tiny dark marks far off are fine.
+- A tall stone watchtower corner of the fort rising on the RIGHT edge, a bare flagpole on it (no flag).
+- Keep everything important in the middle 70% of the height: phones crop about 15% off the top and bottom.
+- The centre behind his head stays plain: flat grey sky and far sea, nothing bright.
+- Mood: cold, windswept and remote; a lonely outpost nobody visits. Gothic, Castlevania-era mood, but original: no likeness of any real fort,
+  game or artwork.
+
+FORMAT: portrait, the same size as the alley (1159 x 1358 is fine), pixel art at 4x4 screen pixels per art pixel (shrunk to about 256 x 300),
+one pixel size throughout, every colour from palette.txt only, no anti-aliasing, gradients, blur or glow.
+
+DO NOT: draw any people or animals (gulls as tiny far marks only); any text, flags or symbols; blood or red liquid; a visible sun or soft
+light rays or glows; anything bright or busy directly in the centre.
