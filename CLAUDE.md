@@ -7,7 +7,8 @@ When back: read the "Log while Claude was away" section at the end of `AGENTS.md
 ## Working rules
 - Jamil's token budget is limited: targeted edits, 1–2 short bullets of explanation, no "Title: description" bullets.
 - No builds, broad scans, or test loops (balance/stress/perf) unless asked. Ask before guessing ambiguous gameplay rules.
-- After every change: commit (session trailers), `git push origin main`, report https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2
+- Commit every change (session trailers), but push to main (each push = a Pages build) only once a change is ready to test on the phone;
+  prompts, refs and notes ride along with it (Jamil 2 Dec: "many pushes are premature"). Report https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2
 - New `<script>`/`<link>` tags keep `?v=dev` (Pages workflow stamps the commit SHA).
 - Play compliance: original IP only, offline, no personal data, **no blood** (bruises/cuts/dents), no rapid flashing.
 - Weak phones (Mali-G57 class): no live shadowBlur, no CSS/canvas filters, capped particles, music streamed via `<audio>`.
