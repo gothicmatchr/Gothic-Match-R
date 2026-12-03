@@ -78,7 +78,7 @@ store assets, privacy policy, closed test).
 ## Session handoff (2 Dec 2026, night 3) — START HERE
 - **3 Dec, latest: frames3 live** (Jamil's GPT redo, squarer face): `import_frames.py ramps.json Isolde frames3 --own --nq=48` (REG3; piece shapes = only what armour adds, cuirass below NECK).
   Plates off = art/raw/isolde_frames3_noplates_gpt.png (optional 3rd sheet, used for states 1-3). Neckline chemise -> skin (UNCHEM).
-  Pending from GPT: hurt frame recoil (now ~ the strike pose). Face prompt: tools/art/isolde_face_gpt_prompt.txt.
+  Jamil 3 Dec: hurt frame approved as is; Isolde's whole frames done. Next: delete still-bust code, roll out to other foes. Face prompt: tools/art/isolde_face_gpt_prompt.txt.
 - **3 Dec, later: frames2 = GPT paints the dagger in her hand** (no code knife): art/raw/isolde_frames2(_bare)_gpt.png,
   `import_frames.py ramps.json Isolde frames2 --own` (REG2 = break regions in final grid coords). Live on main, waiting on Jamil.
   `--own` (Jamil: errant face pixels): GPT's colours k-means'd into her own ramp (palette.js isoldeOwn, rewritten each run) and
