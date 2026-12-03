@@ -102,7 +102,7 @@ Comp.attach=function(baseC,armC,rig){const fig=baseC.parentNode;this.fig=fig;thi
   this.lU=rig.lU.querySelector(':scope>canvas');this.lF=rig.lU.querySelector('.lF>canvas');this.rU=rig.rU.querySelector(':scope>canvas');this.rF=rig.rU.querySelector('.rF>canvas');
   const c=document.createElement('canvas');c.className='comp';c.width=RIGW;c.height=RIGH;fig.appendChild(c);this.c=c;this.x=c.getContext('2d');
   this.tmp=document.createElement('canvas');this.tmp.width=RIGW;this.tmp.height=RIGH;
-  this.falls={};this.pads=null;this.frames=null;this.bare=null;this.bared=false;this.cloak=null;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
+  this.falls={};this.pads=null;this.frames=null;this.whole=null;this.bare=null;this.bared=false;this.cloak=null;this.motes=[];this.hit=false;this.flash=0;this.sig='';this.acc=1;this.on=true;this.outl={};this.draw()};
 // imported faces carry a dark outline along their rounded top edge; the helmet hides it, but bare-headed it drew a line
 // across the forehead (Jamil). Each column's top one or two pixels are dropped where they are darker than the skin below.
 function stripBrow(x,X,Y,W,H){const im=x.getImageData(X,Y,W,H),d=im.data,L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
@@ -128,7 +128,7 @@ const SMEAR_MS=340,SMEAR_N=6;
 const SMEAR_FOE={August3:{ms:620,n:11,ramp:'gold',lo:4,hi:6,glow:1}};
 const BUST_TIP={Isolde:[91,132]};  // knife tip of the rest frame, comp px (pose_swords.py SW frame 0)
 // still-bust faces (face-panel px): rows of [y, x0, x1, colour] painted over the calm face; blink, talk (t1 ajar, t2 open), hurt, angry
-const FACE_OPS={Isolde:(()=>{const Z='#141018',O='#1a100c',K='#a8735a',E='#c4945e',B='#2a0a10',J='#2a1418',Q='#d8ccb4',G='#9a6a44',
+const FACE_OPS={/* Isolde (still bust, rejected 3 Dec) */_:(()=>{const Z='#141018',O='#1a100c',K='#a8735a',E='#c4945e',B='#2a0a10',J='#2a1418',Q='#d8ccb4',G='#9a6a44',
   shut=[[52,30,36,K],[52,43,49,K],[53,31,36,O],[53,43,49,O],[54,32,35,E],[54,44,48,E]];
   return{blink:shut,t1:[[64,38,41,Z],[65,39,40,J]],t2:[[64,38,41,Z],[65,38,41,Z],[66,39,40,G]],
     hurt:[...shut,[52,36,36,O],[52,43,43,O],[53,36,36,K],[53,43,43,K],[54,32,35,K],[54,44,48,K],[48,35,36,B],[48,43,44,B],[50,34,36,K],[50,43,44,K],[64,37,37,Z],[64,42,42,Z],[64,38,41,Q],[65,38,41,Z]],
@@ -153,7 +153,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
   const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
-  const sig=[this.frames?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':faceNow(f,now),Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
+  const sig=[this.frames||this.whole?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':faceNow(f,now),Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
   const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const anim=smA||Pose.tele||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
@@ -169,6 +169,14 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     x.drawImage(b.c,Math.round(b.x+ex-e0[0]),Math.round(b.y+ey-e0[1]))}  // her knife hand and forearm, tucked behind her back (the upper arm stays in front, under the pauldron)
   const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   if(this.bare&&!this.bared&&this.falls[3]){const g=this.base.getContext('2d');g.save();g.globalCompositeOperation='destination-in';g.drawImage(this.bare,0,0);g.restore();this.bared=true;this.outl={}}  // the cloak comes off with the last piece (Dask, Jamil 2 Dec): <Key>_bare.png masks it out of the base, bruises kept
+  if(this.whole){let s=0;while(s<4&&(this.falls[s]||(this.arm[s]&&this.arm[s].classList.contains('off'))))s++;  // whole painted frames (Jamil 3 Dec): one picture per pose, armour already in it
+    const fi=f.classList.contains('flinch')?3:Pose.frame,W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
+    if(sa>0&&gf!==fi&&W[gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(W[gf][s],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the wind-up lingers as a red ghost behind the blow
+    x.drawImage(W[fi][s],18,30);
+    if(!fi)for(const p of[0,1,2,3]){const a=this.arm[p];if(!a||this.falls[p]||a.classList.contains('off'))continue;  // the target / current piece rims (frame 0 shapes)
+      if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
+      else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=inline(a,'#e8d08a',[this.base]));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}}}
+  else{
   x.drawImage(this.base,OX,OY);
   const face=faceNow(f,now),fc=this.faceX&&this.faceX[face]||this.face[face];if(fc)x.drawImage(fc,OX,OY);  // tired: mouth open, panting
   if(this.cloak&&!this.falls[3])x.drawImage(this.cloak,OX,OY);  // a separately painted cloak (<Key>_cloak.png, manifest `cloak`): over the body, under the armour; gone with the last piece
@@ -209,7 +217,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     for(let k=1;k<=SM.n;k++){const u=k/(SM.n+1),aU=sm.fU+(sm.tU-sm.fU)*u,aF=sm.fF+(sm.tF-sm.fF)*u,qU=Q(aU),qF=Q(aU+aF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),
         ex=s0[0]+(e0[0]-s0[0])*cs-(e0[1]-s0[1])*sn,ey=s0[1]+(e0[0]-s0[0])*sn+(e0[1]-s0[1])*cs,b=rotated(this.rF,qF,e0[0],e0[1]),t=redTint(b.c,u>.5?SM.hi:SM.lo,SM.ramp);
       x.globalAlpha=sa*(.2+.65*u)*(SM.glow?.8:1);x.drawImage(t,Math.round(b.x+ex-e0[0]),Math.round(b.y+ey-e0[1]))}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
-  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F')}
+  limb(this.lU,this.lF,J.lS,J.lE,cur.lU,cur.lF,0,'F');limb(this.rU,this.rF,J.rS,J.rE,cur.rU,cur.rF,hid,'F')}}
   if(this.motes.length){const V=RAMPS.violet,G=RAMPS.verdigris;for(const m of this.motes){const k=m.t/m.life;x.globalAlpha=k<.2?k/.2:1-(k-.2)/.8;x.fillStyle=m.g?G[4]:V[5];x.fillRect(Math.round(m.x),Math.round(m.y-m.t*9),1,1)}x.globalAlpha=1}
   if(typeof lights!=='undefined'&&lights.length){x.globalCompositeOperation='source-atop';  // the backdrop's flares also wash over the figure, from their side
     for(const L of lights){const k=L.t/L.dur,a=L.a*.32*(k<.12?k/.12:1-(k-.12)/.88)**1.4;if(a<.02)continue;const v=parseInt(L.col.slice(1),16),c=`${v>>16},${(v>>8)&255},${v&255}`;
@@ -617,6 +625,8 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
+    if(AM.whole)load('img/bodies/'+ak+'_frames.png?v=dev',pi=>{Comp.whole=[0,1,2,3].map(r=>[0,1,2,3,4].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // whole frames: rows = poses, columns = pieces broken (tools/art/import_frames.py)
+        c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Pose.useWhole();Comp.sig=''});
     if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[...Array(Math.round(pi.width/180)).keys()].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
         c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true,F[0].length);Comp.sig=''});
     if(AM.cloak)load('img/bodies/'+ak+'_cloak.png?v=dev',ci=>{Comp.cloak=ci;Comp.sig=''});

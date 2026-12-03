@@ -94,6 +94,10 @@ const Pose=(()=>{
     blunge:{k:[K(.06,'out',{lean:-1,ty:-3,sc:.99,f:0,tg:1}),K(.42,'in',{lean:3,ty:9,sc:1.08,f:0},1),K(.66,'out',{lean:3,ty:9,sc:1.08,f:0})]},
     bdouble:{k:[K(.06,'out',{lean:-1,ty:-3,sc:.99,f:0,tg:1}),K(.34,'in',{lean:-3,ty:6,sc:1.05,f:0},1),K(.46,'out',{lean:0,ty:-2,sc:.99,f:0}),
       K(.54,'in',{lean:4,ty:10,sc:1.09,f:0},1),K(.78,'out',{lean:4,ty:10,sc:1.09,f:0})]},
+    // whole painted frames (Jamil 3 Dec): f 0 idle, 1 wind-up, 2 strike, 3 hurt; the whole figure swaps, nothing rotates
+    wcut:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.40,'in',{lean:2,ty:2,sc:1.03,f:2},1),K(.72,'out',{lean:2,ty:2,sc:1.03,f:2})]},
+    wdouble:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.32,'in',{lean:2,ty:2,sc:1.02,f:2},1),K(.46,'out',{lean:-1,ty:-1,sc:1,f:1}),
+      K(.56,'in',{lean:3,ty:3,sc:1.04,f:2},1),K(.84,'out',{lean:3,ty:3,sc:1.04,f:2})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
       K(.36,'lin',{rU:30,rF:-270,lU:60,lF:80,ty:2,sc:1.06}),                         // brought over in a wide furious arc
       K(.44,'in',{rU:70,rF:-352,lU:60,lF:60,lean:8,ty:12,sc:1.16},1),K(.60,'out',{rU:76,rF:-352,lU:60,lF:60,lean:9,ty:13,sc:1.16})]}};
@@ -121,10 +125,11 @@ const Pose=(()=>{
   let PER={};
   const NOBARE2=true;  // Isolde's second sheet has no pauldrons-broken row from GPT yet (row 1 = the armoured arms): its strikes wait for it
   let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab / pfeint
-  const BUSTK={Isolde:1},BUSTOFF=/[?&]bust=0/.test(location.search);let BUST=false,fkey='';  // still-bust foes (&bust=0: the painted pose frames)
+  const BUSTK={},BUSTOFF=/[?&]bust=0/.test(location.search);let BUST=false,fkey='';  // still-bust foes (&bust=0: the painted pose frames)
   function useFrames(v,n){FRM=!!v;BUST=FRM&&!BUSTOFF&&!!BUSTK[fkey];if(FRM)PER={...PER,styles:BUST?['blunge','bdouble']:n>=8?['pstab','pfeint','pcross','prise']:['pstab','pfeint']}}  // 8 frames: the second sheet's cross cut and rising thrust
-  function frame(){if(BUST)return 0;if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
-  function setFoe(key){FRM=false;BUST=false;fkey=key;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
+  let WH=false;function useWhole(){FRM=true;WH=true;PER={...PER,styles:['wcut','wdouble']}}
+  function frame(){if(WH)return strike&&snapI>=0?STRIKE[snapI].p.f||0:0;if(BUST)return 0;if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
+  function setFoe(key){FRM=false;BUST=false;WH=false;fkey=key;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down
   for(const[nm,st]of Object.entries(STRIKES)){const h=st.k.findIndex(k=>k.hit);st.k.forEach((k,j)=>{k.p.wr=nm==='stab'||nm==='backstab'?0:j<h?W_UP:j===h?W_DOWN:W_DOWN*.5})}  // wrist per key: cocked, snapped down on the blow, easing back
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
@@ -195,5 +200,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,get frame(){return frame()},get frames(){return FRM},get bust(){return BUST},get tele(){return tele()},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
+  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,useWhole,get frame(){return frame()},get frames(){return FRM},get bust(){return BUST},get tele(){return tele()},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
 })();
