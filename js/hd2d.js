@@ -37,8 +37,8 @@ const HD=(()=>{
   let layer=null,glow=null,fl=null,flames=null,flTry=0,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
   function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0);S=SCENE[fk()]||{};const sy=typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0;if(sy){const m=a=>a&&a.map(q=>{const r=q.slice();r[1]-=sy;return r});S=Object.assign({},S,{light:S.light&&[S.light[0],S.light[1]-sy,S.light[2]],glows:m(S.glows),candles:m(S.candles),fires:m(S.fires),rays:S.rays&&Object.assign({},S.rays,{y:S.rays.y-sy})})}  // the backdrop was cropped from the top by sy
     if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
-      fl=document.createElement('canvas');fl.id='hdFlame';glow.after(fl);relCv=document.createElement('canvas');relCv.id='hdRelit';fl.after(relCv);relCv.style.opacity=0;fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
-    flames=null;flTry=0;litCache={};fl.getContext('2d').clearRect(0,0,W,H);
+      fl=document.createElement('canvas');fl.id='hdFlame';glow.after(fl);fx=document.createElement('canvas');fx.id='hdFx';$('stage').appendChild(fx)}
+    flames=null;flTry=0;fl.getContext('2d').clearRect(0,0,W,H);
     for(const c of[layer,glow,fl,fx]){c.width=W;c.height=H}layer.style.display='none';
     const x=layer.getContext('2d'),M=RAMPS.moon,Gd=RAMPS.gold;
     paint(x,W,H,(X,Y)=>{const ex=Math.min(X,W-1-X)/W,v=(Math.max(0,.3-ex)*2.2+Math.max(0,Y/H-.66)*1.4)*1.3;return v>.08?[RAMPS.obsidian[0],Math.min(1.1,v)]:null});
@@ -85,7 +85,7 @@ const HD=(()=>{
   function tick(t){requestAnimationFrame(tick);if(!on||typeof $!=='function')return;/* game.js (which defines $) may not have run yet on a slow phone */const dt=Math.min(.05,(t-last)/1000||0);last=t;
     if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0)){build();if(!layer)return}
     flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.62+.24*Math.sin(t/170)+.14*Math.sin(t/53)).toFixed(2);flameTick()}
-    rimTick(t);relTick(t);
+    rimTick(t);
     if(!shaft&&!motes.length&&!drawn)return;  // nothing moving: leave the fx canvas alone
     const x=fx.getContext('2d');x.clearRect(0,0,W,H);drawn=shaft>0;
     if(shaft>0){shaft=Math.max(0,shaft-dt/1.6);x.globalAlpha=Math.min(1,shaft*1.6);x.drawImage(shaftCv,0,0);x.globalAlpha=1}
@@ -106,42 +106,9 @@ const HD=(()=>{
     const now=performance.now()/1000;
     for(const row of grid)for(const g of row)if(g&&(g.t===SP||g.t===CR||g.t===SL)&&!g.pop){const w=.5+.5*Math.sin((now/BREATH[g.t]+(g.x*.37+g.y*.61))*Math.PI*2);
       const p=pool(g.t,cell,RF[Math.min(2,Math.floor(w*3))]);ctx.globalAlpha=.6+.4*w;ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}ctx.globalAlpha=1}
-  function over(ctx,size,dt){if(on&&RL)drawBoard(ctx,size/N);if(!on||sweep<=0)return;sweep=Math.max(0,sweep-dt/0.7);const X=(1-sweep)*size*1.6-size*.3,w=size*.18;
+  function over(ctx,size,dt){if(!on||sweep<=0)return;sweep=Math.max(0,sweep-dt/0.7);const X=(1-sweep)*size*1.6-size*.3,w=size*.18;
     ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
   // bake: drawBackdrop draws the static light layer into #bg (one stage layer fewer; #hdLayer itself stays hidden)
   function bake(x){if(on&&layer&&layer.width===x.canvas.width&&layer.height===x.canvas.height)x.drawImage(layer,0,0)}
-  /* Re-light (Jamil 3 Dec, from Octopath II's spells; ?relight): a big moment floods the backdrop with its colour. Per backdrop and
-     ramp, one baked copy: each pixel's brightness mapped onto the ramp (palette-only), edges brighter than a neighbour lifted two
-     steps (the lit rims of pipes and stones). Shown on #hdRelit by CSS opacity alone: a swell in, a hold, a slow fade; never a strobe.
-     Board side: a stepped bloom under each popped gem, and a star of pixel rays where a special gem is forged. */
-  const RL=/[?&]relight/.test(location.search),KR={0:'violet',1:'sapphire',2:'emerald',3:'gold',4:'amethyst',5:'garnet',6:'sapphire',7:'verdigris',8:'gold'};
-  let relCv=null,litCache={},rel=null,blooms=[],stars=[];const bloomC={};
-  function lit(rp){if(litCache[rp])return litCache[rp];const bg=$('bg');let d;try{d=bg.getContext('2d').getImageData(0,0,W,H)}catch(e){return null}
-    const R=RAMPS[rp].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]),n=R.length,a=d.data,L=new Float32Array(W*H);
-    for(let i=0;i<W*H;i++)L[i]=(a[i*4]*.3+a[i*4+1]*.59+a[i*4+2]*.11)/255;
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,l=L[i],nb=Math.min(x?L[i-1]:l,x<W-1?L[i+1]:l,y?L[i-W]:l,y<H-1?L[i+W]:l);
-      const edge=l-nb>.06;let k=Math.round(Math.pow(l,.6)*(n-1)*1.25)+(edge?2:0);k=Math.max(0,Math.min(n-1,k));const c=R[k];a[i*4]=c[0];a[i*4+1]=c[1];a[i*4+2]=c[2];a[i*4+3]=edge?255:Math.max(0,Math.min(255,(l-.1)*900))}  /* dark stays the scene's own; lit surfaces and edges take the light */
-    const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').putImageData(d,0,0);return litCache[rp]=c}
-  function relight(t,peak,hold){if(!on||!RL||!layer)return;const rp=KR[t]||'gold';if(rel&&rel.v>peak*.8&&performance.now()<rel.t0+rel.hold*1000)return;  // a stronger light already up
-    const c=lit(rp);if(!c)return;if(!rel||rel.rp!==rp){const x=relCv.getContext('2d');if(relCv.width!==W||relCv.height!==H){relCv.width=W;relCv.height=H}x.clearRect(0,0,W,H);x.drawImage(c,0,0)}
-    rel={rp,peak,hold:hold||.25,t0:performance.now(),v:rel?rel.v:0}}
-  function relTick(now){if(!rel)return;const T=(now-rel.t0)/1000,up=.16,dn=1.1;
-    let v=T<up?rel.v+(rel.peak-rel.v)*T/up:T<up+rel.hold?rel.peak:rel.peak*Math.max(0,1-(T-up-rel.hold)/dn);
-    relCv.style.opacity=(Math.round(v*20)/20).toFixed(2);if(T>up+rel.hold+dn){rel=null;relCv.style.opacity=0}else rel.vNow=v}
-  function busy(ms){if(typeof fxBusyUntil!=='undefined')fxBusyUntil=Math.max(fxBusyUntil,performance.now()+ms)}
-  function bloomPool(rp){if(bloomC[rp])return bloomC[rp];const n=24,c=document.createElement('canvas');c.width=c.height=n;const R=RAMPS[rp],m=R.length-1;
-    paint(c.getContext('2d'),n,n,(X,Y)=>{const d=Math.hypot(X+.5-n/2,Y+.5-n/2)/(n/2);return d<1?[R[d<.3?m:d<.6?m-1:m-2],(1-d)*1.1]:null});return bloomC[rp]=c}
-  function bloom(x,y,t,big){if(!on||!RL||blooms.length>40)return;blooms.push({x,y,rp:KR[t]||'gold',t0:performance.now(),big:big?1:0});busy(400)}
-  function forge(x,y,t){if(!on||!RL)return;stars.push({x,y,rp:KR[t]||'gold',t0:performance.now()});busy(800);relight(t,.65,.2)}
-  function drawBoard(ctx,cell){const now=performance.now();if(!blooms.length&&!stars.length)return;ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation='lighter';
-    for(const b of blooms){const k=(now-b.t0)/350;if(k>=1)continue;const s=cell*(1.3+b.big*.5)*(.7+.3*Math.sqrt(k)),a=k<.2?1:1-(k-.2)/.8;ctx.globalAlpha=a>.66?.9:a>.33?.55:.25;
-      ctx.drawImage(bloomPool(b.rp),(b.x+.5)*cell-s/2,(b.y+.5)*cell-s/2,s,s)}
-    const u=Math.max(2,Math.round(cell/16));
-    for(const st of stars){const k=(now-st.t0)/650;if(k>=1)continue;const R=RAMPS[st.rp],cx=(st.x+.5)*cell,cy=(st.y+.5)*cell,grow=1-Math.pow(1-Math.min(1,k*2.2),3),fade=k<.35?1:1-(k-.35)/.65;
-      ctx.globalAlpha=fade>.66?.9:fade>.33?.55:.25;const bs=cell*2.2*(.6+.4*grow);ctx.drawImage(bloomPool(st.rp),cx-bs/2,cy-bs/2,bs,bs);
-      for(let i=0;i<8;i++){const ang=i*Math.PI/4+.12,len=cell*(i%2?1.1:2.3)*grow,dx=Math.cos(ang),dy=Math.sin(ang);
-        for(let r=cell*.35;r<len;r+=u){const e=r/len;ctx.globalAlpha=(fade>.5?.9:.5)*(e<.5?1:e<.8?.55:.25);ctx.fillStyle=R[e<.5?R.length-1:R.length-2];
-          ctx.fillRect(Math.round((cx+dx*r)/u)*u-u/2,Math.round((cy+dy*r)/u)*u-u/2,u,u)}}}
-    ctx.restore();blooms=blooms.filter(b=>now-b.t0<350);stars=stars.filter(s=>now-s.t0<650)}
-  return{get on(){return on},get relight(){return RL},bake,moment(){if(on)shaft=1},five(t){if(on){shaft=Math.max(shaft,.7);sweep=1;if(t!==undefined)relight(t,.85,.35)}},under,over,lightUp:relight,bloom,forge,drawBoard}
+  return{get on(){return on},bake,moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
 })();

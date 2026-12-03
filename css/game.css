@@ -671,8 +671,8 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 /* HD-2D light (js/hd2d.js): light layer + flickering candle layer just above the backdrop, motes and moment shafts above the foe, rim light on the foe */
 #hdLayer{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none;transition:opacity .5s}
 #hdFx{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:2!important;object-fit:cover;pointer-events:none}
-#hdGlow,#hdFlame,#hdRelit{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none}
-.stage.ko #hdLayer,.stage.ko #hdGlow,.stage.ko #hdFlame,.stage.ko #hdRelit{opacity:.12!important;transition:opacity .12s}
+#hdGlow,#hdFlame{position:absolute!important;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0!important;object-fit:cover;pointer-events:none}
+.stage.ko #hdLayer,.stage.ko #hdGlow,.stage.ko #hdFlame{opacity:.12!important;transition:opacity .12s}
 .art2 #foe canvas.hdrim{pointer-events:none;opacity:1!important}
 #rail{position:absolute;left:-4px;top:-4px;z-index:4;pointer-events:none;image-rendering:pixelated}  /* the top rail counter (drawKindRow in game.js) */
 /* Raphon's thoughts: no box, soft italic, slow fade (thoughtTick in game.js); sits above the board's top edge in the quiet after a move */
