@@ -103,6 +103,8 @@ def knife(f, x0, y0, ang, L, hw, gl, fist):
   f[m] = keep[m]  # the fingers close over the grip
 UNBRUISE = {('Isolde', 'frames2'): {3: [(99, 56, 108, 64)]}}
 A, _ = panels(f'art/raw/{low}_{SET}_gpt.png'); B, _ = panels(f'art/raw/{low}_{SET}_bare_gpt.png')
+import os  # optional 3rd sheet: armoured minus the shoulder plates (Jamil 3 Dec: the bare tunic showed through the cape)
+NP = f'art/raw/{low}_{SET}_noplates_gpt.png'; C = panels(NP)[0] if os.path.exists(NP) else None
 OWN = '--own' in sys.argv  # 3 Dec: her own palette from GPT's colours + a majority vote per art pixel (no median = no in-between specks)
 def tolab(c):
   c = np.asarray(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92)
@@ -113,7 +115,7 @@ if OWN:
   from scipy.cluster.vq import kmeans2
   NQ = int(next((v[5:] for v in sys.argv if v.startswith('--nq=')), 32))
   smp = []
-  for pn in A + B:  # figure pixels clear of the magenta fringe
+  for pn in A + B + (C or []):  # figure pixels clear of the magenta fringe
     fg = ~ndimage.binary_dilation(key(pn), iterations=3); smp.append(pn[fg][::7])
   smp = np.concatenate(smp); np.random.seed(1); L = tolab(smp)
   cen, lb = kmeans2(L, NQ, minit='++', iter=30, seed=1)
@@ -150,6 +152,7 @@ for f in range(4):
   pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1)
   oy = min(pa.shape[0], pb.shape[0]) - H * k; ox = (min(pa.shape[1], pb.shape[1]) - W * k) / 2  # bottom-aligned
   a = clean(snap(pa, k, ox, oy)); b = clean(snap(pb, k, ox, oy)); rg = region(f)
+  cc = clean(snap(C[f], k, ox, oy)) if C else None
   for x0, y0, x1, y1 in UNCHEM.get((KEY, SET), {}).get(f, ()):  # Jamil 3 Dec: no pale chemise at the neckline, skin instead
     c = a[y0:y1, x0:x1]; r, g, bl = (c[..., i].astype(int) for i in range(3)); m = (c[..., 3] > 0) & (r - g < 70) & (g > 140) & (bl > 100)
     fc = a[45:70, 80:110][a[45:70, 80:110, 3] > 0][:, :3].astype(int); v, n = np.unique(fc, axis=0, return_counts=True)
@@ -161,14 +164,17 @@ for f in range(4):
       m = (lu < sk - 25) & (lu > 40) & (c[..., 3] > 0);  # mid-dark blotch on the skin (outline and hair stay)
       vals, cnt = np.unique(c[~m & (c[..., 3] > 0)].reshape(-1, 4), axis=0, return_counts=True); c[m] = vals[cnt.argmax()]
   for s in range(5):  # s = pieces broken (they break in order)
-    o = np.where((rg < s)[..., None], b, a).astype(np.uint8); sp = KN[KEY]['frames'][f]
+    if cc is None: o = np.where((rg < s)[..., None], b, a).astype(np.uint8)
+    else: o = (a if s == 0 else b if s == 4 else np.where(((rg < s) & (rg > 0))[..., None], b, cc)).astype(np.uint8)  # plates off = the no-plates painting
+    sp = KN[KEY]['frames'][f]
     if sp: knife(o, MX(sp[0][0]), MY(sp[0][1]), sp[1], sp[2] * sc, sp[3], sp[4], (MX(sp[5][0]), MY(sp[5][1]), sp[5][2] * sc))
     out[f * H:(f + 1) * H, s * W:(s + 1) * W] = o
   if f == 0:  # frame 0 also gives the piece shapes the game hit-tests, rims and smashes (base grid = frame y - 6)
     base = np.zeros((153, W, 4), np.uint8); base[:] = b[6:]; pcs = np.zeros((153, 4 * W, 4), np.uint8)
     for p in range(4):
       # only what the armour itself adds (Jamil 3 Dec: the cuirass's shatter blew her face off: region 3 = everything else)
-      df = (np.abs(a[..., :3].astype(int) - b[..., :3]).sum(-1) > 60) | ((a[..., 3] > 0) & (b[..., 3] == 0))
+      ref = b if cc is None or p else cc  # the plates' shape = what they add over the no-plates painting
+      df = (np.abs(a[..., :3].astype(int) - ref[..., :3]).sum(-1) > 60) | ((a[..., 3] > 0) & (ref[..., 3] == 0))
       df = ndimage.binary_opening(df, np.ones((2, 2))); df[:NECK.get(KEY, 0)] &= (rg != 3)[:NECK.get(KEY, 0)]
       m = ((rg == p) & df & (a[..., 3] > 0))[6:]; pcs[:, p * W:(p + 1) * W][m] = a[6:][m]
     Image.fromarray(base, 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True); Image.fromarray(pcs, 'RGBA').save(f'img/bodies/{KEY}.png', optimize=True)
