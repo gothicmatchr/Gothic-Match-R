@@ -70,13 +70,18 @@ if fam not in es[i:j]: es = es[:j] + ",'%s'" % fam + es[j:]; open('js/enemies.js
 rest = np.asarray(Image.open(f'art/raw/{low}_rest_on.png'))[..., 3] > 0; gtop = np.nonzero(rest.any(1))[0][0]
 p0 = S[0][0]; ptop = np.nonzero((~key(p0)).sum(1) > 3)[0][0]
 k = (p0.shape[0] - ptop) / (H - gtop)
+# SIZE (Jamil 3 Dec: GPT drew August down to the thighs, so head-top-to-bottom sizing shrank him): scale up by SIZE with the
+# idle head top kept where the game had it; the extra legs fall below the cell
+SIZE = {'August': 1.2}; D = 0
+if KEY in SIZE:
+  k /= SIZE[KEY]; D = (p0.shape[0] - H * k) - (ptop - gtop * k)
 DK = float(next((v[5:] for v in sys.argv if v.startswith('--dk=')), 0))  # dark-line keep share (0 = off)
 DARK = QL[:, 0] < 28
 EYE = (QL[:, 0] > 62) & (np.abs(QL[:, 1]) < 12) | (QL[:, 2] < -8)  # eye whites (pale, unsaturated) and blue irises
 def snap(p):
   lab = ((tolab(p)[..., None, :] - QL) ** 2).sum(-1).argmin(-1); bg = key(p); lab[bg] = NQ
   lab[ndimage.binary_dilation(bg, iterations=1) & ~bg] = NQ  # the magenta-blended edge goes with the background
-  oy = p.shape[0] - H * k; ox = (p.shape[1] - W * k) / 2; o = np.zeros((H, W, 4), np.uint8); r = k * .45
+  oy = p.shape[0] - H * k - D; ox = (p.shape[1] - W * k) / 2; o = np.zeros((H, W, 4), np.uint8); r = k * .45
   for y in range(H):
     cy = oy + (y + .5) * k
     if cy < 0: continue
@@ -111,6 +116,10 @@ def ps_snap(p):
   fg = ~((r[..., 0] == 255) & (r[..., 1] == 0) & (r[..., 2] == 255)); ry, rx = np.nonzero(fg)
   ref = snap0(p)[..., 3] > 0; qy, qx = np.nonzero(ref)  # place it where our own sampler puts the figure (bottom row, centre)
   dy = qy.max() - ry.max(); dx = round((qx.min() + qx.max()) / 2 - (rx.min() + rx.max()) / 2)
+  if D:  # the figure runs past the cell bottom: the vertical shift with the best overlap instead
+    def ov(d):
+      y, x = ry + d, rx + dx; v = (y >= 0) & (y < H) & (x >= 0) & (x < W); return ref[y[v], x[v]].sum() - (~ref[y[v], x[v]]).sum()
+    dy = max(range(dy - 80, dy + 81), key=ov)
   o = np.zeros((H, W, 4), np.uint8)
   for v, u in zip(ry, rx):
     y, x = v + dy, u + dx
