@@ -107,7 +107,7 @@ def grown(ch, seed, n=8):  # grow from the piece's own colours through the chang
 def inPC(o, i): return (o[..., None, :3].astype(int) == PC[i][None, None]).all(-1).any(-1) & (o[..., 3] > 0)
 # selective anti-aliasing (Jamil 3 Dec, Harrow = strong): where a staircase edge meets a very different colour, the corner
 # pixel takes the in-between tone from the foe's own ramp; inner edges only (the outer silhouette sits on many backdrops)
-AA = {'Harrow': (14, 18)}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
+AA = {'Harrow': (14, 18), 'Kell': (14, 18)}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
 def aa(o, minde, tol):
   o = o.copy(); al = o[..., 3] > 0; L = tolab(o[..., :3]); h, w = al.shape
   near = lambda y, x, l: 0 <= y < h and 0 <= x < w and al[y, x] and ((L[y, x] - l) ** 2).sum() < tol * tol

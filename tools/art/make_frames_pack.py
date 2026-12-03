@@ -41,7 +41,24 @@ BRIEF['Harrow'] = dict(exact=1,  # Jamil 3 Dec: his GPT revision (broken bottle,
    ("the flat brown cap", "his bald shaved head"),
    None,  # lower chest: none (Jamil 3 Dec: not every foe wears all four slots)
    ("the dark braces (suspenders) with their buckles and clips", "his cream shirt, plain, and the trousers' waistband")])
-B = BRIEF[KEY]; pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
+BRIEF['Kell'] = dict(exact=1, name='Keller',  # Jamil 3 Dec: keep his GPT look; his name is Keller (key stays Kell)
+  who="Keller, a city company clerk in his thirties, taken by a cult and worked like a mule for six weeks, now forced to guard "
+      "their carts with a club; not a fighter: thin, tired, frightened, decent",
+  pr='he',
+  face="a narrow, tired young face: worried brows, heavy-lidded grey-brown eyes with dark rings, a straight nose, a downturned mouth, "
+       "light stubble, untidy fair hair, a faded bruise on one cheekbone; about thirty-five",
+  weapon="a short, heavy wooden club studded with iron nails, held in his image-RIGHT fist", wname='club', tip='club head', slash='swings the club', stab='a short, hard jab with the club head',
+  grip="The club's handle runs across the fist, the head out of the thumb side, never along the forearm.",
+  temper="He fights like a frightened amateur: big clumsy swings, wincing at his own blows.",
+  note="The arms and the club in the reference are rough code placeholders laid over him: paint proper arms in his rolled "
+       "shirt sleeves and a proper club, and don't let the club hide the breastplate in the idle pose.",
+  pieces=[None,
+   ("the battered brown felt cap", "his untidy fair hair"),
+   None,
+   ("the rusty iron breastplate and its leather straps", "his off-white shirt and worn brown waistcoat with two small gold buttons")])
+B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
+GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
+pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
 on, off = (Image.open(f'art/raw/{low}_rest_{s}.png').convert('RGBA') for s in ('on', 'off'))
 def mag(im, s):
   b = Image.new('RGBA', im.size, (255, 0, 255, 255)); b.alpha_composite(im); return b.convert('RGB').resize((im.width * s, im.height * s), Image.NEAREST)
@@ -62,13 +79,15 @@ for k in range(1, n + 1):
 === Reply {rn} (no attachment; save as art/raw/{low}_w{k}_gpt.png) ===
 Now the same six-panel image as your last one, with ONE change: remove {what}. Where it was: {under}.
 Everything else stays exactly as in your last image, pixel for pixel: the same six poses, the same places and sizes in every
-panel, the same face and expression in each panel, the same {B['weapon'].split(',')[0]}, the same colours. Nothing new appears
+panel, the same face and expression in each panel, the same {WN} in the same hand, the same colours.
+Hands, arms and the {WN} do not move. Nothing new appears
 (no straps, buckles, torn bits or marks left behind). Plain magenta background and gaps, no borders, no text.
 '''
 nr = 1 + sum(1 for q in B['pieces'] if q)
 EXACT = (f"- Keep {po} look PRECISELY as in the reference: every garment, colour, proportion, scar and detail. Do not redesign,\n"
          f"  restyle or improve anything; only the pose and expression change.\n") if B.get('exact') else ''
-txt = f'''{KEY}: whole-figure frames for my game, {nr} replies in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
+NAME = B.get('name', KEY)
+txt = f'''{NAME}: whole-figure frames for my game, {nr} replies in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
 {low}_face_ref.png, {low}_bare_ref.png, example_frames.png, palette.js. Replies 2-{nr} are text only (same chat).
 
 === Reply 1 (save as art/raw/{low}_w0_gpt.png) ===
@@ -79,30 +98,32 @@ how much the poses move, nothing of her look.
 
 1. top left, IDLE: standing at rest as in the reference, {po} weapon held low, calm.
 2. top middle, WIND-UP: {pr} draws the weapon arm (image-RIGHT) up and back, the fist beside {po} image-right shoulder at chin
-   height, elbow out and down, blade pointing up and back; shoulders turn a little to the image right, eyes narrowed, brows down.
-3. top right, STRIKE: {pr} lunges and slashes down across {po} body to the image LEFT, the weapon arm nearly straight, the fist low
+   height, elbow out and down, {TIP} pointing up and back; shoulders turn a little to the image right, eyes narrowed, brows down.
+3. top right, STRIKE: {pr} lunges and {B.get('slash', 'slashes')} down across {po} body to the image LEFT, the weapon arm nearly straight, the fist low
    by {po} image-left hip; torso leans forward and twists, head forward and a little down, teeth bared in effort.
 4. bottom left, HURT: {pr} recoils from a blow: head snapped back, eyes squeezed shut, brows pinched, mouth open in a grimace,
    shoulders hunched, arms pulled in close, fists low.
 5. bottom middle, DEFEATED: beaten, {pr} slumps: head bowed, eyes closed, shoulders dropped and rounded, arms hanging limp,
    the weapon hanging loosely from {po} fingers. Standing, not fallen. Same size as panel 1.
-6. bottom right, THRUST: a quick stab straight at the viewer: the weapon arm drives forward toward the bottom centre of the
-   panel, foreshortened, point toward us; head and shoulders lean in behind it, eyes fixed hard.
+6. bottom right, THRUST: {B.get('stab', 'a quick stab')} straight at the viewer: the weapon arm drives forward toward the bottom centre of the
+   panel, foreshortened, the {TIP} toward us; head and shoulders lean in behind it, eyes fixed hard.
 {B['temper']}
+{B.get('note', '')}
 
 MOST IMPORTANT:
 {EXACT}- The SAME {'woman' if pr == 'she' else 'man'} in all six panels, the same size as the reference: same face, same clothes, same armour, same
   colours. Copy {ob} from the reference and only move what the pose needs. Head stays about where it is in the reference.
 - {PO} face is the face in {low}_face_ref.png: {B['face']}. Keep {po} character; do NOT make {ob} younger, prettier, smoother or
   more heroic, and no big anime eyes. Only the expression changes from panel to panel.
-- Weapon: {B['weapon']}. The blade comes out of the thumb side, square across the fist, never along the forearm. Fingers wrap
+- Weapon: {B['weapon']}. {GRIP} Fingers wrap
   the grip simply and clearly; no extra or missing fingers.
-- Arms as thick as in the reference. The shoulder armour sits on the shoulders and turns with the arms.
+- Arms as thick as in the reference.{' The shoulder armour sits on the shoulders and turns with the arms.' if B['pieces'][0] else ''}
 - What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what
   {low}_bare_ref.png shows. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
 - Fully inside each panel, same panel size and layout as the reference, plain magenta gaps, no borders, no text, no numbers.
+- The figure is cut off at the SAME height in all six panels (the bottom edge of each panel cuts the body at the same line).
 - Background exactly flat pure magenta (#FF00FF), no shadow on it.
-- No blood, no bruises, no wounds, no red marks on the skin, in any panel.
+- No blood, no wounds, no new marks on the skin in any panel (keep only what the reference shows).
 
 Style rules:
 - Hand-made pixel art, the same pixel size as the reference (each art pixel a 4x4 block): flat colour blocking, 3-4 tones per

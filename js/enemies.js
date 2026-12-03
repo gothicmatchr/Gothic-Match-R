@@ -44,7 +44,7 @@ const FOES=[
   scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'},
  // Kell (Jamil 2 Dec): Vane's missing agent, a captive "hand" forced to guard the cult's carts at the ropewalk, promised his freedom if he drives you off.
  // Civilian clothes, a felt cap and an old rusty breastplate (double durability); a wooden club with an iron-studded ball head. Summon: every Diamond flies at you; now and then his club smashes a 3x3.
- {key:'Kell',name:'Kell',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
+ {key:'Kell',name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','tan'],
   hp:500,hit:2,big:22,cap:15,arm:[[3,1,0],[4,5,100],[1,3,0],[5,4,300]],pieceNames:[,'Felt cap',,'Breastplate'],
   skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',

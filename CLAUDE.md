@@ -63,6 +63,7 @@ Then: Jamil's playtest feedback and battle reports; then the pre-launch checklis
 store assets, privacy policy, closed test).
 
 ## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
+- Name = **Keller** in every text (Jamil 3 Dec); the key, files and code stay `Kell`. Whole-frames pack art/kell_frames_gpt.zip (exact look, cap + breastplate only, AA strong).
 - Vane's lost agent, a captive "hand" guarding the cult's carts at the ropewalk (FOES last entry = fight=16, so other fight numbers stay).
   Felt cap + rusty breastplate (300, double), studded club (art.js `club`); summon `diaFly` (every Diamond flies at my HP bar, DIA_FLY_DMG 2;
   none on the board = a plain power blow); `smash` (SMASH_CHANCE .25 a turn: a dashed 3x3 wind-up, then gone, no damage, no gain).

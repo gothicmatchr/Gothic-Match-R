@@ -21,7 +21,7 @@ const RELICS={
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly, and choose it.',col:'#6e7684',from:'Isolde'},
   salts:{n:'Smelling Salts',d:'Once a fight: restore 25 HP and clear poison.',how:'Beat Aisling soundly, and choose it.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
   gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly, and choose it.',col:'#c9a24a',from:'Miguel'},
-  credit:{n:'Letter of Credit',d:'A Gilt Anchor letter of credit: the merchant and the Pale Pedlar ask 20% less.',how:'Beat Kell soundly, and choose it.',col:'#c9a24a',from:'Kell'},
+  credit:{n:'Letter of Credit',d:'A Gilt Anchor letter of credit: the merchant and the Pale Pedlar ask 20% less.',how:'Beat Keller soundly, and choose it.',col:'#c9a24a',from:'Kell'},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400}};
 const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
