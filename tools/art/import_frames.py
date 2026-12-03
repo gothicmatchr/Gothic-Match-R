@@ -49,6 +49,7 @@ REG2 = {'Isolde': [  # frames2 (GPT's own dagger): regions in the final frame gr
   {0: [('e', 62, 105, 15, 13), ('e', 125, 105, 12, 10)], 1: [('r', 48, 18, 126, 50)], 2: [('r', 68, 143, 122, 157)]},
   {0: [('e', 63, 82, 17, 13), ('e', 118, 85, 12, 10)], 1: [('r', 46, 16, 123, 52)], 2: [('r', 68, 128, 116, 145)]},
   {0: [('e', 62, 90, 16, 13), ('e', 125, 90, 12, 10)], 1: [('r', 50, 18, 124, 52)], 2: [('r', 68, 126, 126, 140)]}]}
+NECK = {'Isolde': 80}  # piece 3 (cuirass) shape starts below the neck in frame 0
 REG3 = {'Isolde': [  # frames3 (GPT redo, squarer face): final grid coords
   {0: [('e', 63, 97, 14, 16), ('e', 121, 97, 14, 16)], 1: [('r', 48, 14, 120, 46)], 2: [('r', 68, 139, 122, 151)]},
   {0: [('e', 63, 96, 13, 15), ('e', 117, 94, 13, 15)], 1: [('r', 50, 20, 122, 47)], 2: [('r', 66, 139, 120, 153)]},
@@ -160,7 +161,10 @@ for f in range(4):
   if f == 0:  # frame 0 also gives the piece shapes the game hit-tests, rims and smashes (base grid = frame y - 6)
     base = np.zeros((153, W, 4), np.uint8); base[:] = b[6:]; pcs = np.zeros((153, 4 * W, 4), np.uint8)
     for p in range(4):
-      m = (rg == p)[6:] & (a[6:, :, 3] > 0); pcs[:, p * W:(p + 1) * W][m] = a[6:][m]
+      # only what the armour itself adds (Jamil 3 Dec: the cuirass's shatter blew her face off: region 3 = everything else)
+      df = (np.abs(a[..., :3].astype(int) - b[..., :3]).sum(-1) > 60) | ((a[..., 3] > 0) & (b[..., 3] == 0))
+      df = ndimage.binary_opening(df, np.ones((2, 2))); df[:NECK.get(KEY, 0)] &= (rg != 3)[:NECK.get(KEY, 0)]
+      m = ((rg == p) & df & (a[..., 3] > 0))[6:]; pcs[:, p * W:(p + 1) * W][m] = a[6:][m]
     Image.fromarray(base, 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True); Image.fromarray(pcs, 'RGBA').save(f'img/bodies/{KEY}.png', optimize=True)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{KEY}_frames.png', optimize=True)
 print('saved', f'img/bodies/{KEY}_frames.png (rows = frames, columns = pieces broken), _base.png, .png')
