@@ -40,5 +40,14 @@ four frames, with the same expressions. Change nothing else.
 
 ---
 
-Save the replies as art/raw/isolde_frames3_gpt.png (reply 2) and art/raw/isolde_frames3_bare_gpt.png (reply 3); reply 1
+Reply 4 (same chat, after reply 2; Jamil 3 Dec: with the shoulder plates gone, the bare painting's shirt showed through the cape):
+
+Now paint the four frames from reply 2 once more with ONLY the two leather shoulder plates removed. Everything else stays
+exactly as in reply 2: hat, cape, bodice, sleeves, belt, dagger, face, poses, places. Where the plates were, the purple cape
+now lies over her shoulders and drapes naturally down over the shoulder and upper arm, as if the plates were never there,
+with the cream sleeves showing below the cape's edge. No straps, buckles or torn leather left behind.
+
+---
+
+Save the replies as art/raw/isolde_frames3_gpt.png (reply 2) and art/raw/isolde_frames3_bare_gpt.png (reply 3), art/raw/isolde_frames3_noplates_gpt.png (reply 4); reply 1
 (art/raw/isolde_face3_gpt.png) is only for approving the face.
