@@ -205,4 +205,5 @@ if KEY in AA:
   Image.fromarray(np.ascontiguousarray(out[6:H, 4 * W:])).save(f'img/bodies/{KEY}_base.png', optimize=True)
 Image.fromarray(pcs, 'RGBA').save(f'img/bodies/{KEY}.png', optimize=True)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{KEY}_frames.png', optimize=True)
+import subprocess; subprocess.run([sys.executable, 'tools/art/floor_whole.py', KEY], check=True)  # stand on the stage floor
 print('k', round(k, 3), 'colours', NQ, '->', f'img/bodies/{KEY}_frames.png ({NF} frames x 5 states), _base.png, .png')
