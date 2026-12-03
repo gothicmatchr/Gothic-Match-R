@@ -4,7 +4,7 @@
 // and carries the stolen life back to her shoulder. game.js calls Crow.tick(dt) every frame, Crow.fluster() from
 // flinch(), and Crow.swoop(onStrike, onHome) from runFamiliar().
 const Crow=(()=>{
-  const K=1.5,W=36,H=30,FEET=[18,28];        // drawn on a 24x20 design grid scaled by K into a 36x30 art-pixel frame (about head-sized); FEET: where it stands
+  const K=1.5,W=40,H=34,FEET=[20,32];        // drawn on a 24x20 design grid scaled by K into a 36x30 art-pixel frame (about head-sized); FEET: where it stands
   const SHOULDER=[64,101],WHOLE_SH=[129,88];                    // Morwen's right shoulder (viewer's left), in body units (fig box is 200x170)
   const O=['#0a080c','#141018','#1f1a24','#2c2533','#3d3445','#544a5c'],M=['#0e1424','#1a2540','#2c3d63','#4a6290'];
   const EYE=RAMPS.violet[5],BEAK=['#2c2533','#544a5c','#6e7684'],INK=O[0];
@@ -13,7 +13,15 @@ const Crow=(()=>{
   const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
   const inEll=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
   let red=false;  // Morwen in her danger state: Silent's eyes burn red
+  // GPT's painted crow (Jamil 3 Dec; tools/art/import_vesper.py -> img/silent.png, 8 frames of W x H); ?classic = the code-drawn bird
+  const SIMG=/[?&]classic/.test(location.search)?null:new Image(),SFR=['perch','blink','look','caw','flap1','flap2','fly1','fly2'];
+  if(SIMG){SIMG.onload=()=>{for(const k in cache)delete cache[k];if(el){el._p=null;draw(pose)}};SIMG.src='img/silent.png?v=dev'}
   function frame(pose){const ck=pose+(red?'_r':'');if(cache[ck])return cache[ck];
+    if(SIMG&&SIMG.complete&&SIMG.naturalWidth){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+      x.drawImage(SIMG,Math.max(0,SFR.indexOf(pose))*W,0,W,H,0,0,W,H);
+      if(red){const id=x.getImageData(0,0,W,H),d=id.data,E=parseInt(EYE.slice(1),16),R=parseInt(RAMPS.oxblood[5].slice(1),16);  // danger: the violet eye burns red
+        for(let i=0;i<d.length;i+=4)if(((d[i]<<16)|(d[i+1]<<8)|d[i+2])===E){d[i]=R>>16;d[i+1]=(R>>8)&255;d[i+2]=R&255}x.putImageData(id,0,0)}
+      return cache[ck]=c}
     const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
     const P1=(X,Y,col)=>{if(X<0||Y<0||X>=W||Y>=H)return;px[Y*W+X]=col};
     const P=(x,y,col)=>{for(let Y=Math.floor(y*K);Y<Math.ceil((y+1)*K);Y++)for(let X=Math.floor(x*K);X<Math.ceil((x+1)*K);X++)P1(X,Y,col)};  // one design pixel
