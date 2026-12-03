@@ -110,6 +110,23 @@ BRIEF['August'] = dict(exact=1,  # Jamil 3 Dec: keep his look; only his pauldron
   # only the pauldrons come off in his fight; gorget, cuirass and tabard stay on in every state
   pieces=[("the two blackened steel pauldrons with silver trim", "his bare, muscular shoulders and upper arms, the same skin as his forearms"),
    None, None, None])
+BRIEF['Oren'] = dict(exact=1, name='Captain Oren',  # Jamil 3 Dec: "he looks great as he is"; all four pieces
+  who="Captain Oren, a hard, cold pirate captain of a black ketch who takes cargoes for a cult; terse and mean",
+  pr='he',
+  face="a weathered, tanned face: deep-set dark eyes under heavy scowling brows, a thin scar across one brow and cheek, a broad nose, "
+       "a long, full black beard down to his chest; black hair slicked back; about fifty",
+  weapon="a heavy, curved cutlass with a simple brass knuckle-guard, held in his image-RIGHT fist", wname='cutlass',
+  slash='cuts the cutlass', stab='a short, brutal thrust with the cutlass point',
+  grip="The cutlass grip runs across the fist inside its knuckle-guard, the blade out of the thumb side, never along the forearm.",
+  temper="He fights like an old sea dog: short, brutal, economical cuts, no flourish, all weight behind them.",
+  hurt="he snarls back from a blow: teeth bared in the beard, eyes narrowed with fury, head pulled back, the empty fist clenched, "
+       "the cutlass held out low",
+  note="The arms and the blade in the reference are rough code placeholders: paint proper arms in his dark navy coat sleeves with "
+       "weathered hands, and a proper cutlass (in the idle pose it hangs low by his image-right side, point down).",
+  pieces=[("the two riveted bronze pauldrons with gold trim", "the shoulders of his dark navy coat with its red lining"),
+   ("the black bicorne hat with gold trim and the red cockade", "his black hair slicked straight back"),
+   ("the bronze plates at his waist below the breastplate", "the bottom of his torn cream shirt and his plain dark belt"),
+   ("the riveted bronze breastplate", "his torn, patched cream shirt, open at the neck, under the open navy coat")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -190,6 +207,8 @@ MOST IMPORTANT:
   {low}_bare_ref.png shows. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
 - Fully inside each panel, same panel size and layout as the reference, plain magenta gaps, no borders, no text, no numbers.
 - The figure is cut off at the SAME height in all six panels (the bottom edge of each panel cuts the body at the same line).
+- Same framing as the reference: the bottom edge cuts the body at the SAME line as in the reference; do not show more of
+  the waist or legs, and do not shrink the figure to fit more in (August, 3 Dec: GPT drew him to the thighs).
 - Background exactly flat pure magenta (#FF00FF), no shadow on it.
 - No blood, no wounds, no new marks on the skin in any panel (keep only what the reference shows).
 
