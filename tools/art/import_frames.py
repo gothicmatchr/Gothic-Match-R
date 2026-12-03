@@ -176,7 +176,10 @@ for f in range(4):
       ref = b if cc is None or p else cc  # the plates' shape = what they add over the no-plates painting
       df = (np.abs(a[..., :3].astype(int) - ref[..., :3]).sum(-1) > 60) | ((a[..., 3] > 0) & (ref[..., 3] == 0))
       df = ndimage.binary_opening(df, np.ones((2, 2))); df[:NECK.get(KEY, 0)] &= (rg != 3)[:NECK.get(KEY, 0)]
-      m = ((rg == p) & df & (a[..., 3] > 0))[6:]; pcs[:, p * W:(p + 1) * W][m] = a[6:][m]
+      m = (rg == p) & df  # one solid shape per piece (Jamil 3 Dec: the slingshot aim lit scattered pixels)
+      m = ndimage.binary_fill_holes(ndimage.binary_closing(m, np.ones((3, 3)), iterations=2)); l2, n2 = ndimage.label(m)
+      if n2: sz2 = ndimage.sum(m, l2, range(1, n2 + 1)); m = np.isin(l2, 1 + np.nonzero(sz2 >= max(20, sz2.max() * .15))[0])
+      m = (m & (rg == p) & (a[..., 3] > 0))[6:]; pcs[:, p * W:(p + 1) * W][m] = a[6:][m]
     Image.fromarray(base, 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True); Image.fromarray(pcs, 'RGBA').save(f'img/bodies/{KEY}.png', optimize=True)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{KEY}_frames.png', optimize=True)
 print('saved', f'img/bodies/{KEY}_frames.png (rows = frames, columns = pieces broken), _base.png, .png')
