@@ -48,7 +48,7 @@ const STRIKE_HP=10,STRIKE_MAX=10,STRIKE_GAP=.045;
 // Delayed impact: a move's strikes are held while he stands for a beat (small glints mark where each blow will land),
 // then they all go off in a rapid burst. They erupt STRIKE_DELAY s after the last damage of the move (cascades keep
 // adding), but never later than STRIKE_WAIT_MAX s after the first. Armour they break smashes off after the last blow.
-const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.6;
+const STRIKE_DELAY=.6,STRIKE_WAIT_MAX=1.2;  // 3 Dec: was 1.6 (+1.2 during a refill); held hit sparkles read as lingering
 // timing pass (1 Dec 2026): a gold spark leaves each match as it bursts (WISP_LAG) and flies WISP_FLY s to its mark on the foe;
 // the blows erupt once every mark has sat MARK_BEAT s. Bar ghosts hold GHOST_HOLD s after the last hit; the win waits KILL_HOLD s
 // after the killing blow; toasts stay ~60 ms a letter (TOAST_CH) between TOAST_MIN and TOAST_MAX ms.
