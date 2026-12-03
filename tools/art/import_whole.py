@@ -70,6 +70,8 @@ if fam not in es[i:j]: es = es[:j] + ",'%s'" % fam + es[j:]; open('js/enemies.js
 rest = np.asarray(Image.open(f'art/raw/{low}_rest_on.png'))[..., 3] > 0; gtop = np.nonzero(rest.any(1))[0][0]
 p0 = S[0][0]; ptop = np.nonzero((~key(p0)).sum(1) > 3)[0][0]
 k = (p0.shape[0] - ptop) / (H - gtop)
+DK = float(next((v[5:] for v in sys.argv if v.startswith('--dk=')), 0))  # dark-line keep share (0 = off)
+DARK = QL[:, 0] < 28
 def snap(p):
   lab = ((tolab(p)[..., None, :] - QL) ** 2).sum(-1).argmin(-1); bg = key(p); lab[bg] = NQ
   lab[ndimage.binary_dilation(bg, iterations=1) & ~bg] = NQ  # the magenta-blended edge goes with the background
@@ -81,7 +83,10 @@ def snap(p):
       cx = ox + (x + .5) * k
       if cx < 0 or cx >= p.shape[1]: continue
       blk = lab[max(0, int(cy - r)):int(cy + r) + 1, max(0, int(cx - r)):int(cx + r) + 1].ravel()
-      v = np.bincount(blk, minlength=NQ + 1).argmax()
+      bc = np.bincount(blk, minlength=NQ + 1); v = bc.argmax()
+      if DK and v < NQ and not DARK[v]:  # thin dark lines (eyes, brows, mouth, nostrils) outvoted by skin: keep them
+        dk = bc[:NQ] * DARK
+        if dk.sum() >= DK * len(blk): v = dk.argmax()
       if v < NQ: o[y, x] = [*Q[v], 255]
   l2, n = ndimage.label(o[..., 3] > 0, np.ones((3, 3))); sz = ndimage.sum(o[..., 3] > 0, l2, range(1, n + 1))
   for i in range(n):
