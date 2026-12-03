@@ -159,8 +159,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const FR=this.frames,piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;  // pose frames carry their own pauldrons; the static piece 0 stays under them as filler (the bare blouse showed round their edges) and as the hit shape
-    if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
-    };  // the current piece: a still gold rim (no redraw cost)
+    };  // no marker on any piece: neither the current one nor the slingshot's target (Jamil 3 Dec)
   {const wi=typeof foe!=='undefined'&&foe&&WINGS[foe.key];if(wi&&wi.naturalWidth)x.drawImage(wi,0,0);  // final August's GPT dove wings + halo (comp space, behind him; Jamil 2 Dec)
     else if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY)}  // (?classic, or before they load) the old code wings once he rises
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
@@ -173,9 +172,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     let fi=Pose.frame===4?4:f.classList.contains('flinch')?3:Pose.frame;if(!this.whole[fi])fi=fi===5?2:0;if(fi!==this.lastFi){this.lastFi=fi;window.compFrameAt=now}  /* hd2d's rim light rebuilds at once (it traced the old pose) */const W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
     if(sa>0&&gf!==fi&&W[gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(W[gf][s],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the wind-up lingers as a red ghost behind the blow
     x.drawImage(W[fi][s],18,30);
-    if(!fi)for(const p of[0,1,2,3]){const a=this.arm[p];if(!a||this.falls[p]||a.classList.contains('off'))continue;  // the target / current piece rims (frame 0 shapes)
-      if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
-      }}
+    }
   else{
   x.drawImage(this.base,OX,OY);
   const face=faceNow(f,now),fc=this.faceX&&this.faceX[face]||this.face[face];if(fc)x.drawImage(fc,OX,OY);  // tired: mouth open, panting
