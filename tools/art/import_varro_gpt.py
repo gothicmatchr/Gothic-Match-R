@@ -70,9 +70,11 @@ elif KEY=='Kell':  # felt cap above the brow (CAP_Y), breastplate + straps from 
   m=ndimage.binary_opening(d&~shirt&(yy>=PLATE_Y)&(xx>=50)&(xx<=130),np.ones((2,2)))  # plate + straps, minus the shirt's snapping noise
   lab,n=ndimage.label(m);sz=ndimage.sum(m,lab,range(1,n+1));m=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>=80])
   plate=ndimage.binary_fill_holes(ndimage.binary_closing(m,np.ones((3,3))))&(a[...,3]>0)
+  plate&=~(shirt&(yy<96))  # the collar inside the straps stays on the base
   P4=[None,d&(yy<CAP_Y),None,plate]
   LE=[[int(c[i:i+2],16) for i in (1,3,5)] for c in R['leather']]
-  for i,c in enumerate(OX):a[(a[...,:3]==c).all(-1)&(plate|(yy<CAP_Y)),:3]=LE[min(i,5)]  # red rust specks read as blood: rust brown instead
+  for i,c in enumerate(OX):a[(a[...,:3]==c).all(-1)&(plate|(yy<CAP_Y)),:3]=LE[min(i,5)]
+  for i,c in enumerate(OX):b[(b[...,:3]==c).all(-1)&(yy>=PLATE_Y),:3]=LE[min(i,5)]  # the brown waistcoat snaps to oxblood otherwise  # red rust specks read as blood: rust brown instead
 else:  # Jack
   from scipy import ndimage
   SK={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['skin']};skin=np.array([[tuple(p[:3]) in SK for p in row] for row in a])
