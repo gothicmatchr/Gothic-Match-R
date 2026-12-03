@@ -58,6 +58,21 @@ BRIEF['Kell'] = dict(exact=1, name='Keller',  # Jamil 3 Dec: keep his GPT look; 
    None,
    ("the rusty iron breastplate and its leather straps and buckles",
     "his off-white shirt and the same blue padded waistcoat that already shows at his sides, buttoned down the front")])
+BRIEF['Varro'] = dict(exact=1,
+  who="Varro of Szarronetska, a boastful highwayman of the salt-marsh road, all swagger and flourish, secretly a coward",
+  pr='he',
+  face="a long, tired face with heavy-lidded brown eyes, worried brows, a straight nose, a full dark-brown beard and untidy "
+       "brown hair; about forty; the blue bandana hides his nose, mouth and beard while he wears it",
+  weapon="a long serrated knife held in his image-RIGHT fist", wname='knife',
+  temper="He fights like a showy duellist: big flourishes and posing, then a startled flinch when anything comes back at him.",
+  hurt="he yelps and flinches away theatrically: eyes wide with fright, brows shot up, one forearm thrown up in front of his "
+       "face, shoulders turned away, knife held out wide",
+  note="The arms and fists in the reference are rough code placeholders laid over him: paint proper arms in his brown coat "
+       "sleeves and proper hands.",
+  pieces=[None,
+   ("the black bowler hat and the blue bandana over his nose and mouth", "his untidy brown hair and his bearded face"),
+   None,
+   ("the rusty chain-mail vest", "his dark grey buttoned waistcoat and the cream shirt at his neck, inside his open brown coat")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
