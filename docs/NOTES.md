@@ -739,7 +739,7 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
 - **Miguel Alberto Ibarra** (secret extra stop after Dask; Jamil): soundly beat Dask, then pay him `BOAT_PRICE` (960) in his
   scene (`if:'gold:960'`, flag `boat`) and his boat takes you to the cult's island fort the next afternoon (Jamil 2 Dec) (ROUTE `{extra:'Miguel',flag:'boat'}`,
   skipped otherwise). A Spaniard, not expecting you: only a leather cuera (`arm` [0,0,0,170]; rages when it breaks, `rageDue`).
-  `healFirst` (always goes for Plus gems), `henchmen` summon (`runHenchmen`: +`HENCH_HEAL`), `riposte` (`RIPOSTE_DMG` 4 each chalice you fire).
+  `healFirst` (always goes for Plus gems), `henchmen` summon (`runHenchmen`: his men strike `HENCH_HITS` x `HENCH_DMG`, his real damage; bar fills at `sumFill` .18, Jamil 3 Dec), `riposte` (`RIPOSTE_DMG` 4 each chalice you fire).
   Soundly beaten: Aisling's backstory (a fisherman's daughter, the relic given to her by a higher power) and the Main-Gauche
   keepsake (`gauche`: perfect cleaves cut 5% more). Code-drawn art for now (no Gemini sheet yet).
 - **Eldritch blades** (Jamil, late Nov 2026): Isolde (`eblade`) and August2 (`eblade2`, his off-hand sword, now with the effect

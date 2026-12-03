@@ -262,7 +262,7 @@ const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLI
 const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],
   [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs|Wrist knife/,'#ff8a6a']];
 const hitCol=l=>{for(const[r,c]of HIT_COL)if(r.test(l||''))return c;return '#ff5a6a'};  // the foe's own blows: red
-const OWN_IMPACT=/^(Arrow barrage|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
+const OWN_IMPACT=/^(His men strike|Arrow barrage|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
@@ -800,10 +800,12 @@ function drawBomb(){const B=bomb;if(B.boom)return;const u=Math.max(2,Math.round(
   if(k>=1){const spark=.5+.5*Math.sin(B.t*5);ctx.fillStyle=spark>.5?'#fff2c4':'#e8a040';ctx.fillRect(x+2*u,y-8*u,2*u,2*u);ctx.fillStyle='#e8a040';ctx.fillRect(x+5*u,y-7*u,u,u);if(spark>.72){ctx.fillStyle='rgba(232,160,64,.35)';ctx.fillRect(x+u,y-10*u,4*u,2*u)}}}
 // Oren's summon, the cold wind off the sea (Jamil): WIND_N random gems are blown off the board sideways, and it hurts you
 let wind=null;
-// Miguel's henchmen (Jamil): a few cultists run in and bind his wounds, a modest heal
-function runHenchmen(){Stat.act('foe','summon: henchmen');state='lackey';say('lackey',true);buzz([30,40,30]);Cameo.show(cameoArt('soldiers'),'soldiers');setTimeout(()=>Cameo.hide(),READ*1000+400);
-  const h=Math.min(HENCH_HEAL,foe.hp-foeHp);pop('<span style="color:#5fdc7a">His men bind his wounds +'+h+'</span><small>Cultists from the fort</small>','foe');
-  setTimeout(()=>{if(state!=='lackey')return;foeHp+=h;pendHeal.foe+=h;renderFoe();Sfx.bucket();const f=$('foe');flash(f,'heal');state='idle';afterTurn()},READ*1000)}
+// Miguel's henchmen (Jamil 3 Dec): his men are his damage, since his own matches go for heals; HENCH_HITS blows of HENCH_DMG from the frame
+function runHenchmen(){Stat.act('foe','summon: henchmen');state='lackey';say('lackey',true);buzz([30,40,30]);Cameo.show(cameoArt('soldiers'),'soldiers');
+  pop('<span style="color:#c8a070">His men fall on me</span><small>Cultists from the fort</small>','foe');
+  setTimeout(()=>{if(state!=='lackey')return;Cameo.act(2);
+    for(let i=0;i<HENCH_HITS;i++)setTimeout(()=>{if(state!=='lackey')return;Cameo.act(3);Cameo.jolt();hurtMe(HENCH_DMG,'His men strike');Sfx.hit(false);buzz([20,30])},300+i*320);
+    setTimeout(()=>{Cameo.act(4);setTimeout(()=>Cameo.hide(),450);setTimeout(()=>{if(state!=='lackey')return;state='idle';afterTurn()},700)},300+HENCH_HITS*320+200)},READ*1000-300)}
 // Miguel's riposte: each chalice you fire, his rapier answers (Jamil)
 function riposte(){if(!foe||!foe.riposte||foeHp<=0)return;setTimeout(()=>{if(state==='over')return;const L=foe.lines.riposte;if(L)sayText(L[Math.floor(Math.random()*L.length)]);hurtMe(RIPOSTE_DMG,'Riposte',true);Pose.strike&&Pose.strike();Sfx.hit(false);buzz([20,20,40])},350)}
 function runWind(){Stat.act('foe','summon: cold wind');state='lackey';say('lackey',true);Sfx.fx('wind')||Sfx.hiss();buzz([30,30,30,30,60]);
@@ -923,7 +925,9 @@ function rageTick(dt){
   let busy=false;
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.dying!==undefined){g.dying+=dt;busy=true;if(g.dying>=.15)grid[r][c]=null}}
   if(rq.i>=rq.list.length&&!busy&&rq.t>rq.list.length*.11+.45){
-    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){const g=gem(foe.rageMix?foe.rageMix[Math.floor(Math.random()*foe.rageMix.length)]:foe.rageCoins?COIN:foe.rageGem!==undefined?foe.rageGem:GREEN,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
+    let nd=grid.flat().filter(g=>g&&g.t===RED).length;  // the rage refill keeps to the foe's Diamond cap (Jamil 3 Dec: Harrow's left 13 on a cap of 7)
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){let t=foe.rageMix?foe.rageMix[Math.floor(Math.random()*foe.rageMix.length)]:foe.rageCoins?COIN:foe.rageGem!==undefined?foe.rageGem:GREEN;
+      if(t===RED&&nd>=diaCap()){const alt=(foe.rageMix||[]).filter(k=>k!==RED);t=alt.length?alt[Math.floor(Math.random()*alt.length)]:GREEN}if(t===RED)nd++;const g=gem(t,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
     rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=foe.noArmour?0:Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
@@ -1741,7 +1745,7 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
   S(pin-2*u,y0+H+u,4*u,u,'#0a080c')}
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
-function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*SUMMON_FILL)*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;if(now)killBlow();else killPending=true}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
+function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*(foe.sumFill||SUMMON_FILL))*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;if(now)killBlow();else killPending=true}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
 const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strikeQ.length){killPending=false;killBlow()}return}const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
   const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
   // each match strikes one spot (Jamil: they hit all sorts of weird areas): a cluster on the armour piece it cuts, or on the chest
