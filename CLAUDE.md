@@ -64,7 +64,7 @@ store assets, privacy policy, closed test).
 
 ## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
 - Name = **Keller** in every text (Jamil 3 Dec); the key, files and code stay `Kell`. Whole frames live (3 Dec, Jamil's GPT revision: blue tweed cap,
-  blue padded waistcoat, spiked club, gloves = bracer slot 80): art/raw/kell_w0,w1,w2,w4_gpt.png, `import_whole.py ramps.json Kell` (AA strong, SWAP plate, HEADFREE cap).
+  blue padded waistcoat, spiked club, gloves = bracer slot 80): art/raw/kell_w0,w1,w2,w4_gpt.png, `import_whole.py ramps.json Kell` (SWAP plate, HEADFREE cap; AA since removed).
 - Vane's lost agent, a captive "hand" guarding the cult's carts at the ropewalk (FOES last entry = fight=16, so other fight numbers stay).
   Felt cap + rusty breastplate (300, double), studded club (art.js `club`); summon `diaFly` (every Diamond flies at my HP bar, DIA_FLY_DMG 2;
   none on the board = a plain power blow); `smash` (SMASH_CHANCE .25 a turn: a dashed 3x3 wind-up, then gone, no damage, no gain).
@@ -78,6 +78,12 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **3 Dec, end of session (NEXT):** whole frames live for Jack, Harrow, Keller, Varro, Isolde. Next foe in route order: Morwen, then August,
+  Oren, Dask, Miguel, August2, Gang/Lorcan, Aisling, August3, Zabulon. Per foe: ask Jamil about any redesign/slots first (he tweaks looks in GPT),
+  BRIEF entry in make_frames_pack.py (one-sheet format; refs carry green arrow/red cross arm marks), refs via frames_refs.js, zip to Jamil,
+  import_whole.py (no AA; SWAP/HEADFREE/GREY/MIRROR per foe as needed), manifest `whole`, render check, push to main, link with fresh=43+.
+  If GPT flips the weapon hand in some frames: MIRROR them in import_whole.py rather than another GPT round.
+  Still open: delete the still-bust dead code; cross-cleave joining animation; Keller's own music theme.
 - **3 Dec, ROSTER RECIPE (whole frames, Jack first, live):** `node tools/art/frames_refs.js <Key> <fight>` (server 8765) -> art/raw/<key>_rest_on/_off.png;
   brief in tools/art/make_frames_pack.py BRIEF -> `python3 tools/art/make_frames_pack.py <Key>` -> art/<key>_frames_gpt.zip (reply 1 = 3x2 sheet:
   idle, wind-up, strike, hurt, defeated, thrust; replies 2-5 = text-only edits, one piece off each, break order) -> art/raw/<key>_w0..w4_gpt.png ->
