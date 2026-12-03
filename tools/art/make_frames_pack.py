@@ -94,6 +94,22 @@ BRIEF['Morwen'] = dict(exact=1, name='Sister Morwen',  # Jamil 3 Dec: keep her l
    ("the violet hooded helm with its gold horns", "her long straight black hair with its blunt fringe and a thin gold circlet across her brow"),
    ("the silver steel plate skirt below her gold belt", "the torn violet dress below the gold belt with the amethyst buckle"),
    ("the dark steel cuirass", "her violet dress with its gold-trimmed neckline and a small amethyst pendant on a gold chain")])
+BRIEF['August'] = dict(exact=1,  # Jamil 3 Dec: keep his look; only his pauldrons break (unbreak), frames shared with August2 (ART_ALIAS)
+  who="August, a veteran knight and the hero's elder brother, calm, proud and amused, who fights to send the hero home, never to kill",
+  pr='he',
+  face="a long, handsome, weathered face: high cheekbones, calm grey eyes, straight brows, a straight nose, a knowing half-smile, "
+       "a short full brown beard and moustache; long straight brown hair parted in the middle, falling past his shoulders; about forty",
+  weapon="a plain steel arming sword with a simple crossguard, held in his image-RIGHT fist", wname='sword',
+  slash='cuts the sword', stab='a quick, precise thrust with the sword',
+  temper="He fights like a master swordsman toying with a pupil: economical, exact, unhurried, never wild.",
+  hurt="he rocks back from a blow, more surprised than hurt: brows raised, eyes narrowed, jaw set, a wry grimace, the empty hand "
+       "half raised, the sword held steady low",
+  note="The arms and the sword in the reference are rough code placeholders: paint proper arms (bare muscular upper arms, a brown "
+       "leather bracer on the sword forearm) and a proper sword. In the idle pose the sword rests point-down across his body. "
+       "His gorget, steel cuirass and grey tabard stay on in every panel and every reply; only the pauldrons ever come off.",
+  # only the pauldrons come off in his fight; gorget, cuirass and tabard stay on in every state
+  pieces=[("the two blackened steel pauldrons with silver trim", "his bare, muscular shoulders and upper arms, the same skin as his forearms"),
+   None, None, None])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
