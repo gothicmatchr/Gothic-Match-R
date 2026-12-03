@@ -1480,6 +1480,17 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
 const GOLD_R=RAMPS.gold,SILV_R=RAMPS.silver;
 // a cleaved gem splits down the blade's line: its two halves slide apart and fall (debris layer, never rotated), a pale
 // sliver of light along the cut (gold on a perfect cleave)
+// Jamil 3 Dec ("explosions more impressive"): a popped gem breaks into chunks of its own pixels that burst out and fall
+// (debris layer, never rotated), with a ring of art pixels in its colour; deeper cascades hit harder. ?pops=old = the old pop.
+const POPS_OLD=/[?&]pops=old/.test(location.search),SHARD_CACHE=new Map();
+function gemShards(g){if(POPS_OLD||g.t>=TYPES)return;const im=sprites[g.t];if(!im)return;const br=cv.getBoundingClientRect(),cx=br.left+(g.x+.5)*cell,cy=br.top+(g.y+.5)*cell;
+  const pw=COLORS[g.t]?COLORS[g.t][0]:'#ffffff';if(rings.length<24)rings.push({x:cx,y:cy,t:0,px:1,col:pw,big:combo>1});
+  if(lowFx||debris.length>48)return;let Q=SHARD_CACHE.get(im);
+  if(!Q){Q=[];const W=im.width,H=im.height,hw=Math.floor(W/2),hh=Math.floor(H/2);for(const[qx,qy]of[[0,0],[1,0],[0,1],[1,1]]){const c=document.createElement('canvas');c.width=hw;c.height=hh;
+    c.getContext('2d').drawImage(im,qx*hw,qy*hh,hw,hh,0,0,hw,hh);c.qx=qx;c.qy=qy;Q.push(c)}SHARD_CACHE.set(im,Q)}
+  const f=1+Math.min(3,Math.max(0,combo-1))*.22;  // a deeper cascade throws harder
+  for(const c of Q){const dx=c.qx?1:-1,dy=c.qy?1:-1;
+    debris.push({c,x:cx+dx*cell*.22,y:cy+dy*cell*.22,w:cell*.5,h:cell*.5,vx:dx*cell*(2.2+Math.random()*2.2)*f,vy:(dy<0?-1:-.35)*cell*(3+Math.random()*2.5)*f,g:1.1,drag:.6,r:0,vr:0,t:.5})}}
 function splitGem(g){const im=sprites[g.t];if(!im||debris.length>56){burstCell(g.x,g.y,g.t,false);return}const br=cv.getBoundingClientRect(),W=im.width,H=im.height,h2=Math.floor(W/2);
   const kick=.75+Math.random()*.5,lean=(Math.random()-.5)*.6;  // each gem its own blow, and its cut a touch off-centre: one half flies a little further
   for(const sd of[-1,1]){const c=document.createElement('canvas');c.width=h2;c.height=H;c.getContext('2d').drawImage(im,sd<0?0:W-h2,0,h2,H,0,0,h2,H);
@@ -1651,7 +1662,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<.5);if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
+function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<(r.px?.3:.5));if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, dark purple torn edges, tapered ends; Jamil: no crimson)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -1709,7 +1720,9 @@ function drawFx(){
     fctx.fillStyle='#6a4a2a';fctx.fillRect(-cell*.9,-1.5,cell*.9,3);fctx.fillStyle='#c9d0d8';fctx.beginPath();fctx.moveTo(4,0);fctx.lineTo(-4,-4);fctx.lineTo(-4,4);fctx.closePath();fctx.fill();
     fctx.fillStyle='#c84a2a';fctx.fillRect(-cell*.9,-4,6,3);fctx.fillRect(-cell*.9,1,6,3);fctx.restore();
     fctx.save();fctx.globalAlpha=.35;fctx.strokeStyle='#ffe8b0';fctx.lineWidth=2;fctx.beginPath();fctx.moveTo(arrow.sx,arrow.sy);fctx.lineTo(arrow.x,arrow.y);fctx.stroke();fctx.restore()}
-  for(const r of rings){const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
+  for(const r of rings)if(r.px){const k=Math.min(1,r.t/.3),u=Math.max(2,Math.round(cell/16)),R=cell*(.3+(r.big?.75:.55)*Math.sqrt(k)),n=Math.max(8,Math.round(R*2*Math.PI/(u*2.2)));  // gem pop: a ring of art pixels
+    fctx.globalAlpha=(1-k)*.9;fctx.fillStyle=k<.35?'#ffffff':r.col;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;fctx.fillRect(Math.round((r.x+Math.cos(a)*R)/u)*u-u/2,Math.round((r.y+Math.sin(a)*R)/u)*u-u/2,u,u)}fctx.globalAlpha=1}
+  for(const r of rings){if(r.px)continue;const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
   if(xslash&&bfxOk())drawXslashArt();else if(xslash){const br=cv.getBoundingClientRect(),t=xslash.t,a=t<.4?1:Math.max(0,1-(t-.4)/.5);
     for(const[k,x0,y0,x1,y1]of(xslash.d===0?[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom]]:xslash.d===1?[[Math.min(1,t/.16),br.right,br.top,br.left,br.bottom]]:[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom],[Math.min(1,Math.max(0,(t-.12)/.16)),br.right,br.top,br.left,br.bottom]])){if(k<=0)continue;
       const ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;fctx.globalAlpha=a;fctx.lineCap='square';
@@ -1894,7 +1907,7 @@ function frame(now){
   chargeTick(dt);Pose.tick(dt,(locked||state==='rage'||state==='enemy'||state==='enemyAnim')&&state!=='over');
   const lk=state==='enemy'||state==='enemyAnim'||state==='enemyWait'||state==='lackey'||(phase==='enemy'&&state!=='over');if(lk!==locked){locked=lk;cv.parentNode.classList.toggle('locked',lk)}
   if(state==='popping'){let one=0;for(const row of grid)for(const g of row)if(g&&g.pop&&!g._lit&&g.dying===undefined&&popT>=(g.bAt||0)){g._lit=1;if(!one++)Sfx.match(sfxN);sfxN++}}  // one note per frame: a blast lighting many gems at once was deafening
-  if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);if(!g.cut)flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}if(g.cut)splitGem(g);else burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast)}
+  if(state==='popping')for(const row of grid)for(const g of row)if(g&&g.pop&&!g.burst&&g.dying===undefined&&popT>=burstT(g)){g.burst=true;buzz(6);Sfx.pop(g.t);bump(g.x+.5,g.y+.5,.45,1.6);if(!g.cut)flares.push({x:g.x+.5,y:g.y+.5,t:0,c:g.t<TYPES?COLORS[g.t][0]:'#fff6d5',big:!!g.blast||combo>1});if(g.blast&&!g.blast.fx){g.blast.fx=1;const br=cv.getBoundingClientRect();rings.push({x:br.left+g.blast.x*cell,y:br.top+g.blast.y*cell,t:0});shake('board');bump(g.blast.x,g.blast.y,2,3);buzz([30,20,60])}if(g.cut)splitGem(g);else{burstCell(g.x,g.y,g.t<TYPES?g.t:0,false,false,g.blast);gemShards(g)}}
   for(const f of flares)f.t+=dt;flares=flares.filter(f=>f.t<FLARE);
   boxTick(dt);dustTick(dt);for(const f of forges){if(!f.pulled){f.pulled=1;bump(f.x+.5,f.y+.5,-.7,2)}const was=f.t<.32;f.t+=dt;if(was&&f.t>=.32)bump(f.x+.5,f.y+.5,1,2)}forges=forges.filter(f=>f.t<.95);  // neighbours lean in, then snap out as the special forms
   if(state==='crushDrop')crushDropTick(dt);else if(state==='crushAim')aimTick(dt);else if(state==='rage')rageTick(dt);
