@@ -127,6 +127,24 @@ BRIEF['Oren'] = dict(exact=1, name='Captain Oren',  # Jamil 3 Dec: "he looks gre
    ("the black bicorne hat with gold trim and the red cockade", "his black hair slicked straight back"),
    ("the bronze plates at his waist below the breastplate", "the bottom of his torn cream shirt and his plain dark belt"),
    ("the riveted bronze breastplate", "his torn, patched cream shirt, open at the neck, under the open navy coat")])
+
+BRIEF['Dask'] = dict(exact=1, name='Warlord Dask',  # Jamil 3 Dec: keep his look, all four pieces
+  who="Warlord Dask, the cult's courtly, intelligent warlord who has seized the town's counting house; calm, proud, persuasive",
+  pr='he',
+  face="a handsome brown face: dark almond eyes under straight black brows, a short, neatly trimmed black beard and moustache, "
+       "short black hair; about forty, composed and watchful",
+  weapon="a curved shamshir with a gilded guard, held in his image-RIGHT fist", wname='shamshir',
+  slash='sweeps the shamshir', stab='a quick, precise thrust with the shamshir point',
+  grip="The shamshir grip runs across the fist, the blade out of the thumb side, never along the forearm.",
+  temper="He fights like a trained cavalry officer: smooth, controlled, elegant sweeping cuts, never wild.",
+  hurt="he recoils from a blow: jaw set, eyes wide with offended surprise, head turned a little away, the empty fist clenched, "
+       "the shamshir held out low",
+  note="In the reference his arms are folded with the blade across his chest: paint proper arms instead, in the poses asked, "
+       "and keep the navy cloak with its red lining hanging behind his shoulders in every state.",
+  pieces=[("the mail shoulder mantle with its gold trim", "his bare, muscular brown shoulders, with the navy cloak still behind them"),
+   ("the mail coif with the steel nasal and gold rim", "his short black hair"),
+   ("the mail skirt at his waist below the hauberk", "his dark trousers and a plain dark sash"),
+   ("the mail hauberk over his chest", "his bare, muscular brown chest with a thin gold chain at the neck")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
