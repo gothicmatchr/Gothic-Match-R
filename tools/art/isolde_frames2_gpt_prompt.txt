@@ -1,0 +1,40 @@
+Attach: isolde_frames_armoured.png, palette.js. Paste reply 1 in the SAME chat that painted these frames if you still have it
+(else a new chat). Then attach isolde_frames_bare.png with reply 2.
+(3 Dec 2026, Jamil: a code-pasted knife is the weakest visual; test whether GPT can paint the weapon in the hand itself.)
+
+---
+
+isolde_frames_armoured.png is your painting of Isolde in four frames: idle, wind-up, strike, hurt. They work in my game. Now
+give her her weapon: repaint the SAME four frames with a dagger held in her image-RIGHT hand (the arm that is raised in the
+wind-up and thrust out in the strike). Change nothing else: same poses, same size, same place in each panel, same face,
+same clothes, same colours.
+
+The dagger: a straight, slim, double-edged dagger, the blade about three times as long as her hand is wide. Dark steel with a
+cold violet sheen (palette.js violet ramp), a small plain gold crossguard, a dark leather grip and a small round gold pommel.
+
+How she holds it (this matters most, it must look real):
+- A firm hammer grip: all four fingers wrapped round the grip, the thumb over the fingers. The grip passes THROUGH the fist:
+  the crossguard and blade come out of the thumb side, the pommel peeks out of the little-finger side.
+- The blade continues the line of the grip through the fist, straight, never bent, never floating beside the hand.
+- 1. idle: her hand is low at the bottom edge, the dagger held down along her thigh, point down; only the guard and the top of
+     the blade may show, or keep the hand and dagger hidden below the panel's bottom edge if that reads better.
+  2. wind-up: the fist by her shoulder, the blade pointing up and slightly back over her shoulder.
+  3. strike: the fist thrust out to the image right, the blade leading forward along the line of her forearm.
+  4. hurt: the fist low, the blade pointing down and out.
+- The face is never covered by the hand or the blade.
+
+Pixel rules (keep exactly as in your frames): hand-made pixel art, flat colour blocking, 3-4 tones per material, hard edges,
+clean dark outlines, matte, light from the upper left, no glow, no anti-aliasing, no gradients, no noise. Every pixel a colour
+from palette.js. Background exactly flat pure magenta (#FF00FF). Same 2x2 layout, plain magenta gaps, no borders, no text.
+No blood anywhere.
+
+---
+
+Reply 2 (attach isolde_frames_bare.png):
+
+This is your same four frames with her armour broken off. Give her exactly the same dagger in exactly the same hand, held
+exactly the same way and in the same place as in the frames you just painted. Change nothing else.
+
+---
+
+Save GPT's replies as art/raw/isolde_frames2_gpt.png and art/raw/isolde_frames2_bare_gpt.png.
