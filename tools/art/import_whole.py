@@ -92,7 +92,9 @@ for s_ in range(1, 5):
 DE = {}  # per-piece colour-change threshold (piece index: Lab dE), default 22
 # SWAP: pieces whose armour and what's under it share tones (Jack's leather cuirass and belt on his brown tunic): the state swap
 # uses a lower RGB threshold and the piece shape = that swap area itself (opened, face out) instead of the strong colour change
-SWAP = {'Jack': {2: 40, 3: 30}}
+SWAP = {'Jack': {2: 40, 3: 30}, 'Kell': {3: 60}}
+# the face oval stays out of piece shapes, except the head piece where a big bare head puts the oval up into the hat (Keller's cap)
+HEADFREE = {'Kell'}
 def strong(nw, old, pc=None, t=22):  # a real removal changes colour a lot over solid areas; GPT's repaint drift is faint or a thin outline shift
   de = np.sqrt(((tolab(nw[..., :3]) - tolab(old[..., :3])) ** 2).sum(-1)); de[(nw[..., 3] > 0) != (old[..., 3] > 0)] = 99
   gone = (old[..., 3] > 0) & (nw[..., 3] == 0)  # where the figure shrank (a cap's crown above the bare head): kept even when thin
@@ -135,7 +137,7 @@ for f in range(NF):
     # piece shape: the change, near the old piece, minus the face (a 5x5 opening to cut drift strips also ate the hood's thin crown)
     if f == 0:
       sh = solid(ndimage.binary_opening(m, np.ones((5, 5))) & ~FACE, .99) if sw else strong(A[s][f], cur, inPC(cur, s - 1), DE.get(KEY, {}).get(s - 1, 22))
-      pm = (sh & ANC[s - 1] & ~FACE & (cur[..., 3] > 0))[6:]
+      pm = (sh & ANC[s - 1] & (~FACE | (s - 1 == 1 and KEY in HEADFREE)) & (cur[..., 3] > 0))[6:]
       pcs[:, (s - 1) * W:s * W][pm] = cur[6:][pm]  # piece s-1 = what it covered
     cur = nxt; out[f * H:(f + 1) * H, s * W:(s + 1) * W] = cur
   if f == 0: Image.fromarray(np.ascontiguousarray(cur[6:]), 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True)
