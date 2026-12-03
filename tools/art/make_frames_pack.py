@@ -72,10 +72,11 @@ BRIEF['Varro'] = dict(  # Jamil 3 Dec redesign: ponytail, woodland-green coat, m
          "shirt under it. Over the coat: plain, basic chain-mail pauldrons on both shoulders and a chain-mail sheet draped over "
          "his chest, on top of the coat. A black bowler hat and a blue bandana tied over his nose and mouth.",
   under="the woodland-green coat with its darker collar, the grey waistcoat and the cream shirt",
-  pieces=[("the two chain-mail pauldrons", "the woodland-green coat on his shoulders"),
-   ("the black bowler hat and the blue bandana", "his mousy hair pulled back into a ponytail and his round, bearded face"),
+  # Jamil 3 Dec: GPT paints the mail as one mantle over shoulders and chest = one piece (the chest slot); bare = clean-shaven
+  pieces=[None,
+   ("the black bowler hat and the blue bandana", "his mousy hair pulled back into a ponytail and his round, clean-shaven face"),
    None,
-   ("the chain-mail chest sheet", "his open woodland-green coat, the grey buttoned waistcoat and the cream shirt at his neck")])
+   ("the chain-mail mantle over his shoulders and chest", "his open, worn woodland-green coat, the dark grey buttoned waistcoat and the cream shirt at his neck")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
