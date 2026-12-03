@@ -420,7 +420,8 @@ const THOUGHTS={five:['Five. I had missed this.','Five. Yes.','Five in a line. T
   four:['Good.','That felt right.','Yes. A cleave.','Better.'],
   LT:['Two lines meet. A stone for my sling.','A corner. I like that.','Crossed. Satisfying.'],LTbuff:['Another corner. A heavier stone.','The stone grows. Good.']};
 let thoughtAt=0;
-function think(k){const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k],t=L[Math.floor(Math.random()*L.length)];if(stripOk(t))thoughtPend={t,mv:moveN}}
+function think(k){if(phase==='enemy')return;  // no thoughts on the foe's T, L, fours or fives (Jamil 3 Dec)
+  const now=performance.now();if(now-thoughtAt<1500)return;thoughtAt=now;const L=THOUGHTS[k],t=L[Math.floor(Math.random()*L.length)];if(stripOk(t))thoughtPend={t,mv:moveN}}
 // Raphon's thoughts (Jamil 1 Dec: the boxed strip pulled the eye off the board all the time): a thought waits for the quiet after
 // the move (board still, blows landed, tally gone) and shows as soft italic text with no box, fading out at the next touch;
 // if you start another move first it is dropped. The boxed strip keeps the foe's intent and lessons.
@@ -432,7 +433,7 @@ function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thought
 function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
 let fightFives=0;const GILD_BOARD=10;
 function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;HD.five();Stat.note('five in a line');Prog.five();
-  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});setTimeout(()=>{thoughtAt=0;think('five')},1300);if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
+  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});{const mine=phase!=='enemy';setTimeout(()=>{if(!mine)return;thoughtAt=0;think('five')},1300)}if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
   for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
     ctx.fillStyle='#3a2a10';ctx.fillRect(cx-(dx<0?(n-1)*u:0)-u*dx*0,cy-(dy<0?u:0)+dy*u,n*u,u);ctx.fillRect(cx-(dx<0?u:0)+dx*u,cy-(dy<0?(n-1)*u:0),u,n*u);  // dark backing
@@ -1206,7 +1207,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
 // the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
 const ORD_HIT=['','Once.','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
-function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.46:.36})}  // multi-strike callout smaller (Jamil 2 Dec: was .58)
+function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.37:.29})}  // multi-strike callout smaller (Jamil 3 Dec: was .46/.36; 2 Dec .58)
 function showMult(n,foeSide){Stat.chain(n);multN=n;multFoe=foeSide;plate(true)}
 function hideMult(){multN=0;plate()}
 /* Damage tally (Jamil): each match shows its own small number where it bursts (pale gold on flesh, steel grey on armour),
