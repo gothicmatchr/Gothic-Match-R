@@ -92,7 +92,7 @@ const Crow=(()=>{
   function dodge(x,y,delay){if(!el||(mode!=='perch'&&mode!=='fluster'))return;const r=el.getBoundingClientRect(),m=scale*3;
     if(x<r.left-m||x>r.right+m||y<r.top-m||y>r.bottom+m)return;
     setTimeout(()=>{if(mode!=='perch'&&mode!=='fluster')return;const s=shoulder();if(!s)return;const cx=(r.left+r.right)/2,dir=x<=cx?1:-1,
-        to=[s[0]+dir*W*scale*.7,s[1]-H*scale*.8];Sfx.caw();
+        to=[s[0]+dir*W*scale*.7,s[1]-H*scale*.8];
       mode='fly';path={from:s,to,ctl:[(s[0]+to[0])/2,to[1]-10*scale],t:0,dur:.22,after:()=>{mode='rake';flT=.5;cb=()=>{
         const back=shoulder()||s;mode='fly';path={from:to,to:back,ctl:[(to[0]+back[0])/2,to[1]-6*scale],t:0,dur:.45,after:()=>{mode='perch';flip=false;draw('perch')}}}}}},Math.max(0,delay||0))}
   return{tick,fluster,swoop,frame,dodge,get busy(){return mode==='fly'||mode==='rake'}};

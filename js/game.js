@@ -903,9 +903,9 @@ function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||pha
       for(const[r2,c]of slots){grid[r2][c].jv=-1.5;pixels(c+.5,r2+.5,['#c24a44','#e07a60'],2,.5)}boardDirty=true;shake();Sfx.boom(1);pop('<span style="color:#e07a60">Powder Horn</span><small>The board is blasted up anew</small>')}
     relicUses[id]--}
   renderRelics();buzz(20)}
-function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lackey',true);Sfx.caw();
+function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lackey',true);
   pop('<span style="color:#c89aff">'+foe.key+' sends Silent.</span>','foe');
-  setTimeout(()=>Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
+  setTimeout(()=>Crow.swoop(()=>{if(state!=='lackey')return;buzz(30);
       if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>Silent\'s talons find only my ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
       const d=Math.max(0,Math.min(storyD(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1))),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Silent takes more
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
