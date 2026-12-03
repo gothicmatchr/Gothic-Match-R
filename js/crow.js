@@ -1,4 +1,4 @@
-// Vesper, Sister Morwen's familiar: a crow. Pixel art drawn here (palette colours, outlined, moonlit on the right),
+// Silent, Sister Morwen's familiar: a crow. Pixel art drawn here (palette colours, outlined, moonlit on the right),
 // shown on a fixed canvas that follows Morwen's shoulder. It perches and idles there (blinks, glances about, ruffles),
 // flaps in a fluster whenever Morwen is struck, and when her Summon bar fills it flies down to your HP bar, rakes it,
 // and carries the stolen life back to her shoulder. game.js calls Crow.tick(dt) every frame, Crow.fluster() from
@@ -12,7 +12,7 @@ const Crow=(()=>{
   // polygon / ellipse helpers on a small pixel grid
   const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
   const inEll=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
-  let red=false;  // Morwen in her danger state: Vesper's eyes burn red
+  let red=false;  // Morwen in her danger state: Silent's eyes burn red
   function frame(pose){const ck=pose+(red?'_r':'');if(cache[ck])return cache[ck];
     const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),d=id.data,px={};
     const P1=(X,Y,col)=>{if(X<0||Y<0||X>=W||Y>=H)return;px[Y*W+X]=col};

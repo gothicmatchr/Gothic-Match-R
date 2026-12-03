@@ -569,7 +569,7 @@ function raster(items,shade,vb){vb=vb||{w:200,h:170,ox:0,oy:0};const PW=Math.rou
     else if(!on[i+1]&&X/PS+vb.ox>90){d[i*4]=d[i*4]*.75+120*.25;d[i*4+1]=d[i*4+1]*.75+140*.25;d[i*4+2]=d[i*4+2]*.75+220*.25}}
   x.putImageData(im,0,0);return cnv;
 }
-// Vesper, Morwen's familiar: a black cat with violet eyes and a ribbon collar, crouched to pounce
+// Silent, Morwen's familiar: a black cat with violet eyes and a ribbon collar, crouched to pounce
 function catArt(){const B='#16121c',B2='#221a2a',hl='#3a2e48',eye='#c89aff';
   const it=[{d:'M80 100Q104 98 106 78Q108 64 98 62Q102 76 94 86Q86 94 78 92Z',f:B},{d:'M98 64Q104 70 102 80',s:hl,w:1.2},
     {d:E(66,90,24,18),f:B},{d:'M48 84Q60 76 82 78',s:hl,w:1.4},{d:E(58,96,12,12),f:B2},

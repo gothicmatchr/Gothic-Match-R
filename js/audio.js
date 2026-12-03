@@ -18,7 +18,7 @@ const Music=(()=>{
   // 0: original theme, 1: Varro's theme, 2: Sister Morwen's theme. The Next button cycles through every track (all 20).
   // ?v=<build> makes phones fetch new audio after each deploy instead of reusing cached files
   const AV='?v='+((document.querySelector('meta[name=build]')||{}).content||'dev');
-  // 3-15: battle themes from tools/music/make_suite.py (Oren, Dask, Vesper, Andressa, Lorcan, Isolde, Aisling, Harrow, August, August finale, Miguel, Zabulon, Grey Men). 16-19: moment themes with no rage
+  // 3-15: battle themes from tools/music/make_suite.py (Oren, Dask, Silent, Andressa, Lorcan, Isolde, Aisling, Harrow, August, August finale, Miguel, Zabulon, Grey Men). 16-19: moment themes with no rage
   // version (prelude, merchant, victory, defeat), which loop on their own and are left out of the battle playlist.
   const TRACKS=[['audio/battle_theme.ogg','audio/battle_theme_rage.ogg'],['audio/battle_theme2.ogg','audio/battle_theme2_rage.ogg'],
     ['audio/battle_theme3.ogg','audio/battle_theme3_rage.ogg'],
@@ -52,7 +52,7 @@ const Music=(()=>{
   // switch theme: both versions change together and start from the top. keepRage: stay on the rage version
   function setTrack(i,keepRage){if(i===ti&&!keepRage)return;ti=i;const was=on()&&(!cur.paused||keepRage);clearInterval(fading);fading=null;stop();
     calm.src=TRACKS[i][0];rageEl.src=TRACKS[i][1];if(!keepRage)raging=false;mixT=raging?1:0;cur=raging?rageEl:calm;apply();if(was)play()}
-  const NAMES=['Requiem',"Varro's theme","Morwen's theme",'Garrison Bell (Oren)',"Warlord's Pyre (Dask)","Vesper's Prowl","Andressa's Quarrel",'Two Faces (Jack)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Harrow)',"The General's Oath (August)",'Oath Unbroken (August, finale)','The Island Fort (Miguel)','Sunday Mass (Zabulon)','The Grey Men',
+  const NAMES=['Requiem',"Varro's theme","Morwen's theme",'Garrison Bell (Oren)',"Warlord's Pyre (Dask)","Silent's Prowl","Andressa's Quarrel",'Two Faces (Jack)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Harrow)',"The General's Oath (August)",'Oath Unbroken (August, finale)','The Island Fort (Miguel)','Sunday Mass (Zabulon)','The Grey Men',
     'Vigil (prelude)',"The Pedlar's Lantern",'Candles Gutter (victory)','Ashen Requiem (defeat)'];
   function next(){setTrack((ti+1)%TRACKS.length,true);document.dispatchEvent(new Event('trackchange'))}
   return{hush,play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};

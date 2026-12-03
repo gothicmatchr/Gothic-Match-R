@@ -59,7 +59,7 @@ const ENEMY_LINES={
   armour:["My wards crack. They were old when I was young.","Thou breakest silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Colder things than thee have touched me."],
   attack:["Little moth. The moon has been waiting.","Hush now. Let the dark do its work."],heal:["The night mends what thou tearest.","Warmth returns to me, as all things must."],
   rage:["Enough. Let this hall drink thee whole, as it drank me.","Thread by thread, child. I have unpicked older things."],low:["I read thy cards this morning. Every one was blank.","What made thee? Tell me. I have waited so long to fall."],beaten:["Mm. The candles lied after all."],broken:["Stripped bare at last. What art thou, that the dark steps aside?"],dread:["That was no mortal strength. What walks in thy skin, child?","The candles gutter when thou strikest. They never gutter.","Ahh. So the cards were right to stay blank."],
-  lackey:["Vesper, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Vesper."],
+  lackey:["Silent, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Silent."],
   flinch:["Light. I had forgotten light."],fall:["Rise, if thou canst. I have, too often."]},
  August:{triumph:["Still slow on the left, pup.","Again? I can do this all night.","Corner to corner. I taught you that."],
   taunt:["Take your time. I've had plenty.","Thinking won't make you faster, pup.","Go home. The offer stands."],
@@ -112,7 +112,7 @@ Object.assign(ENEMY_LINES.Varro,{prelude:[
   "Turn out your purse, or run. ...Running is fine. Varro is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
-  "(A crow watches from the broken altar. Vesper. She has been waiting for you longer than Morwen has.)",
+  "(A crow watches from the broken altar. Silent. She has been waiting for you longer than Morwen has.)",
   "Thou smellest of city soot and someone else's errands, child. Let us see what the candles make of thee."]});
 Object.assign(ENEMY_LINES.Jack,{prelude:[
   "(Hastinges' back alleys: washing lines, shuttered windows, the smell of the dead docks.) Folk call me Poor Jack. Bad leg, empty belly, and a knife I'm not proud of.",
@@ -238,9 +238,9 @@ const CLEAVE_LINES={
     chain:["Again?! Is there no end to you?!","My armour! My beautiful armour!"]},
   August:{hoard:["Saving them, pup? I taught you that. And what I do about it.","Line them up. I'll cut through the lot."],
     chain:["There it is. Don't let them see that, pup.","Corner to corner, then. Shall we?"]},
-  Morwen:{hoard:["Pretty things thou'rt hoarding. Vesper likes pretty things.","Keep them, if you can."],
+  Morwen:{hoard:["Pretty things thou'rt hoarding. Silent likes pretty things.","Keep them, if you can."],
     chain:["Bring the chapel down, then. It has stood too long.","Like rain through rotten slate..."],
-    counter:["Vesper, my sweet. Fetch.","Thief, she is. Takes after me.","Mine now. Well. Hers."]},
+    counter:["Silent, my sweet. Fetch.","Thief, she is. Takes after me.","Mine now. Well. Hers."]},
   Oren:{hoard:["Powder of yer own? Here's mine.","Nice hoard. Shame about the fuse."],
     chain:["Belay that.","Ye'll strip the hull off me."]},
   Dask:{hoard:["Thou art saving those. My archers have noticed.","How thrifty. My archers prefer a stationary target."],

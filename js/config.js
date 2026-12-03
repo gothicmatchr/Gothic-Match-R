@@ -129,7 +129,7 @@ const LIGHT_HOLD=.1,SWELL=.14,POST=.22;
 const RAGE_HEAL=.1;
 // Danger state: below this share of max HP the enemy sags, pants and braces a hand on the frame (Pose.setTired)
 const DANGER=.25;
-// In Morwen's danger state Vesper's eyes burn red and she steals this many times her usual HP
+// In Morwen's danger state Silent's eyes burn red and she steals this many times her usual HP
 const DANGER_STEAL=1.5;
 // Poor Jack's vial: poisoned for POISON_TURNS of your turns, each ending with POISON_HIT of max HP lost (no ward stops it)
 const POISON_TURNS=3,POISON_HIT=.1;

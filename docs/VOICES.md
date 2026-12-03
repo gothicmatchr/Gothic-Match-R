@@ -34,7 +34,7 @@ scene) is fine as it is: never edit it.
 - **Andressa** (Varro's archer): curt, cool, practical.
 - **Sister Morwen**: tired from a long life lived with eldritch darkness; not afraid of death; cryptic images; calls you
   "child". She badly wants to see your pain, said with cold appetite, never gore or screaming (age rating).
-- **Vesper** (her crow): caws only.
+- **Silent** (her crow, renamed from Vesper 3 Dec: "it never chirps"): caws only.
 - **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
   tide, the bells across the bay: the delay; never say what).
 - **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,

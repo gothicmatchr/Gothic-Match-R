@@ -1,9 +1,9 @@
-Vesper (Sister Morwen's crow): sprite sheet for my game, ONE reply. Attach: vesper_now.png, vesper_on_stage.png,
+Silent (Sister Morwen's crow): sprite sheet for my game, ONE reply. Attach: vesper_now.png, vesper_on_stage.png,
 example_frames.png, palette.js. Save GPT's reply as art/raw/vesper_gpt.png.
 
 I'm making a gothic pixel-art match-3 battle game. vesper_now.png is my current crow sprite, drawn in code (36x30 art pixels,
 each shown as an 8x8 block): it looks crude. vesper_on_stage.png shows it in the game, perched on the shoulder of Sister Morwen,
-a weary witch-nun. Please paint a much better crow, Vesper, in 8 frames for a sprite animation.
+a weary witch-nun. Please paint a much better crow, Silent, in 8 frames for a sprite animation.
 
 Layout: ONE image, a 4x2 grid of 8 equal panels, each panel 288 x 240 pixels (that is 36 x 30 art pixels, each art pixel an
 8x8 block), with 24-pixel plain magenta gaps between panels. Background exactly flat pure magenta (#FF00FF), no shadow on it.

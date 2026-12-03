@@ -386,7 +386,7 @@ function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undef
   if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems crack':'A cleave gem cracks')+'</span><small>Held too long</small>');Stat.note(n+' cleave gem(s) cracked')}}
 const iceCleave=g=>{g.iced=myTurnN+1;g.icedAt=performance.now();g.iceKind=foe&&foe.counter;fxBusyUntil=g.icedAt+600;boardDirty=true};
 // the enemy's counter at the start of its turn: certain with 3+ cleaves saved, likelier the more you hoard
-const COUNTER_TXT={smash:'smashes a bottle on my cleave gem',snatch:'Vesper snatches a cleave gem',dig:'Mutt digs up a cleave gem',
+const COUNTER_TXT={smash:'smashes a bottle on my cleave gem',snatch:'Silent snatches a cleave gem',dig:'Mutt digs up a cleave gem',
   cut:'cuts a cleave gem in two',still:'forbids my cleave gems',freeze:'freezes my cleave gems'};
 function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TXT[C]||!L.length)return false;
   if(C==='cut'&&!rage)return false;if(Math.random()>(L.length>=3?1:L.length===2?.5:.2))return false;
@@ -396,7 +396,7 @@ function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TX
   if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.drain()}else dropCleave(g);
   if(C==='snatch'&&typeof Crow!=='undefined'&&Crow.fluster)Crow.fluster();if(C==='dig')Sfx.bark&&Sfx.bark();shake('board');
   const lines=foe.lines.counter;if(lines)sayText(lines[Math.floor(Math.random()*lines.length)]);
-  pop('<span style="color:#c4cad2">'+foe.name+' '+COUNTER_TXT[C].replace(/^Vesper|^Mutt/,m=>m)+'.</span><small>'+(C==='still'||C==='freeze'?'Useless to me until after my next turn':'It turns ordinary')+'</small>','foe');return true}
+  pop('<span style="color:#c4cad2">'+foe.name+' '+COUNTER_TXT[C].replace(/^Silent|^Mutt/,m=>m)+'.</span><small>'+(C==='still'||C==='freeze'?'Useless to me until after my next turn':'It turns ordinary')+'</small>','foe');return true}
 // taunts as the fight gets intense: once a fight when you hoard 3+ cleave gems, and at each cleave chain of 3 or more
 let hoardSaid=false;
 function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
@@ -553,7 +553,7 @@ let archerTurn=-1;
 function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.length)];let r=-1,c=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(grid[y][x]===g){r=y;c=x}
   if(Math.random()<ARCHER_MISS){const nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&x>=0&&y<N&&x<N&&grid[y][x].t<TYPES);if(nb.length){const[y,x]=nb[Math.floor(Math.random()*nb.length)];return{r:y,c:x,cleaveShot:true,miss:true}}}
   return{r,c,cleaveShot:true,miss:false}}
-/* Cameo (Jamil, Dec 2026): THE summon frame. Every summon except Vesper appears in this one frame, always the same size and place
+/* Cameo (Jamil, Dec 2026): THE summon frame. Every summon except Silent appears in this one frame, always the same size and place
    (#lackey.cameo in game.css: left 12px, top 66px under the summon bar, 23.89% of the stage width, an 86x67 portrait window at
    half the foes' pixel size; never over a foe's head). Portraits face right; spells start inside it and fly out of its right
    edge to the board (Cameo.origin). show(canvas,who) swaps the portrait and fades the frame in; hide() fades it out. */
@@ -593,7 +593,7 @@ function archerHit(A){fxAnim('strike',A.tx,A.ty);Sfx.hit(false);
   else{burstFx(A.tx,A.ty,['#ffffff','#7a5a3a'],16,cell*4);buzz(40);pop('<span style="color:#c8a070">'+LACKEY.name+'\'s arrow</span><small>Nothing worth aiming at. She takes the bottom row</small>','foe')}
   for(const[r,c]of cells){const g=grid[r][c];g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true)}
   popExtra=0;state='popping';popT=0}
-/* Morwen's familiar: Vesper slides in, hisses, pounces at your HP bar and carries your life back to her as violet wisps.
+/* Morwen's familiar: Silent slides in, hisses, pounces at your HP bar and carries your life back to her as violet wisps.
    Steals foe.steal HP (the ward blocks it; counts toward the per-turn cap) and heals Morwen by what was taken. */
 let wisps=[],famT=null;
 /* ---------- Poor Jack: Mutt, the vial and poison ----------
@@ -903,11 +903,11 @@ function useRelic(id,el){const r=RELICS[id];if(state!=='idle'||locked||drag||pha
       for(const[r2,c]of slots){grid[r2][c].jv=-1.5;pixels(c+.5,r2+.5,['#c24a44','#e07a60'],2,.5)}boardDirty=true;shake();Sfx.boom(1);pop('<span style="color:#e07a60">Powder Horn</span><small>The board is blasted up anew</small>')}
     relicUses[id]--}
   renderRelics();buzz(20)}
-function runFamiliar(){Stat.act('foe','summon: Vesper');state='lackey';say('lackey',true);Sfx.caw();
-  pop('<span style="color:#c89aff">'+foe.key+' sends Vesper.</span>','foe');
+function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lackey',true);Sfx.caw();
+  pop('<span style="color:#c89aff">'+foe.key+' sends Silent.</span>','foe');
   setTimeout(()=>Crow.swoop(()=>{if(state!=='lackey')return;Sfx.caw();buzz(30);
-      if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>Vesper\'s talons find only my ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
-      const d=Math.max(0,Math.min(storyD(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1))),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Vesper takes more
+      if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>Silent\'s talons find only my ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
+      const d=Math.max(0,Math.min(storyD(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1))),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Silent takes more
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
       const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?8:16;
       for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120})},
@@ -1147,7 +1147,7 @@ function fill(){
 }
 /* ---------- prelude ----------
    Before each new fight (not on a retry) the board is hidden and the enemy speaks on parchment: who they are, then
-   their summon or power attack (its Summon bar pulses, and Andressa or Vesper is shown). Tap to finish a line or go on.
+   their summon or power attack (its Summon bar pulses, and Andressa or Silent is shown). Tap to finish a line or go on.
    Then the board drops in like a slab of stone: it falls, slams down (shake, dust, a deep thud) and the gems rain in. */
 let pre=null;
 function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
@@ -1155,7 +1155,7 @@ const EXPECT={Miguel:'a Spaniard on an island fort',Morwen:'the witch in the rui
 // August3 adds a page if you soundly beat Aisling (Jamil: he is upset; a hint of romance between them)
 const preLines=()=>foe.lines.prelude.concat(foe.key==='August3'&&Prog.flag('sound_Aisling')&&foe.lines.aislingPre||[]);
 function preludePage(){const nx=FOES[Prog.order().slice(fi+1).find(n=>n>=0)],L=preLines().map(t=>fourthText(t.replace('{next}',nx&&EXPECT[nx.key]||'someone else'))),i=pre.i,last=i===L.length-1,summon=i===1;
-  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Vesper':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
+  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Silent':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
   if(who){const c=foe.jackSummon?jackArt():foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?' archart':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster();Sfx.caw()}}
@@ -1540,7 +1540,7 @@ function fireSling(D){Stat.act('you','slingshot');
   const br=cv.getBoundingClientRect(),L=Math.hypot(D.px,D.py),sp=8.5*cell;
   const land=slingLand(D),ox0=br.left+(D.c+.5)*cell,oy0=br.top+(D.r+.5)*cell,LL=Math.hypot(land.x-ox0,land.y-oy0)||1;
   proj={tx:land.x,ty:land.y,x:ox0,y:oy0,vx:(land.x-ox0)/LL*sp,vy:(land.y-oy0)/LL*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0,lv:D.g.lv||0};
-  if(foe&&foe.familiar)Crow.dodge(land.x,land.y,LL/sp*1000-180);  // Vesper hops out of the stone's way (Jamil 2 Dec)
+  if(foe&&foe.familiar)Crow.dodge(land.x,land.y,LL/sp*1000-180);  // Silent hops out of the stone's way (Jamil 2 Dec)
   D.g.dying=0;state='sling';buzz(30);Sfx.sling();if(ammo>0){ammo--;proj.pierce=true;renderMe()}
 }
 function endSling(hit){
