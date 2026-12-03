@@ -98,13 +98,32 @@ def strong(nw, old, pc=None, t=22):  # a real removal changes colour a lot over 
   gone = (old[..., 3] > 0) & (nw[..., 3] == 0)  # where the figure shrank (a cap's crown above the bare head): kept even when thin
   gone[-8:] = False  # the panel's bottom edge: GPT's crop line drifts, not armour
   m = ndimage.binary_opening(((de > t) | ((de > 8) & pc if pc is not None else False)) & (old[..., 3] > 0) & (nw[..., 3] > 0), np.ones((3, 3))) | ndimage.binary_opening(gone, np.ones((2, 2)))
-  m[-8:] = False
+  m[-8:] &= ndimage.binary_opening(m, np.ones((5, 1)))[-8:]  # GPT's crop line at the bottom edge = a thin strip, not armour (Jack)
   return solid(m, .4)
 def grown(ch, seed, n=8):  # grow from the piece's own colours through the changed area, a few pixels only (drift touches it)
   m = ndimage.binary_closing(ch, np.ones((3, 3))); g = ndimage.binary_opening(seed & m, np.ones((2, 2))) | (seed & m)
   g = ndimage.binary_dilation(g, iterations=n, mask=m)
   return solid(g, .15)
 def inPC(o, i): return (o[..., None, :3].astype(int) == PC[i][None, None]).all(-1).any(-1) & (o[..., 3] > 0)
+# selective anti-aliasing (Jamil 3 Dec, Harrow = strong): where a staircase edge meets a very different colour, the corner
+# pixel takes the in-between tone from the foe's own ramp; inner edges only (the outer silhouette sits on many backdrops)
+AA = {'Harrow': (14, 18)}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
+def aa(o, minde, tol):
+  o = o.copy(); al = o[..., 3] > 0; L = tolab(o[..., :3]); h, w = al.shape
+  near = lambda y, x, l: 0 <= y < h and 0 <= x < w and al[y, x] and ((L[y, x] - l) ** 2).sum() < tol * tol
+  src = o.copy()
+  for y in range(1, h - 1):
+    for x in range(1, w - 1):
+      if not al[y, x]: continue
+      for dy, dx in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        if not (al[y + dy, x] and al[y, x + dx] and al[y + dy, x + dx]): continue
+        la, lb = L[y, x], L[y + dy, x]
+        if not (near(y, x + dx, lb) and near(y + dy, x + dx, lb) and near(y - dy, x, la) and near(y, x - dx, la)): continue
+        if ((la - lb) ** 2).sum() < minde * minde: continue
+        c = Q[((QL - (la + lb) / 2) ** 2).sum(-1).argmin()]
+        if (c == src[y, x, :3]).all() or (c == src[y + dy, x, :3]).all(): continue
+        o[y, x, :3] = c; break
+  return o
 NF = len(S[0]); out = np.zeros((NF * H, 5 * W, 4), np.uint8); pcs = np.zeros((153, 4 * W, 4), np.uint8)
 for f in range(NF):
   cur = A[0][f]; out[f * H:(f + 1) * H, :W] = cur
@@ -120,6 +139,10 @@ for f in range(NF):
       pcs[:, (s - 1) * W:s * W][pm] = cur[6:][pm]  # piece s-1 = what it covered
     cur = nxt; out[f * H:(f + 1) * H, s * W:(s + 1) * W] = cur
   if f == 0: Image.fromarray(np.ascontiguousarray(cur[6:]), 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True)
+if KEY in AA:
+  for f in range(NF):
+    for c in range(5): out[f * H:(f + 1) * H, c * W:(c + 1) * W] = aa(out[f * H:(f + 1) * H, c * W:(c + 1) * W], *AA[KEY])
+  Image.fromarray(np.ascontiguousarray(out[6:H, 4 * W:])).save(f'img/bodies/{KEY}_base.png', optimize=True)
 Image.fromarray(pcs, 'RGBA').save(f'img/bodies/{KEY}.png', optimize=True)
 Image.fromarray(out, 'RGBA').save(f'img/bodies/{KEY}_frames.png', optimize=True)
 print('k', round(k, 3), 'colours', NQ, '->', f'img/bodies/{KEY}_frames.png ({NF} frames x 5 states), _base.png, .png')

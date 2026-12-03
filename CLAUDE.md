@@ -86,6 +86,7 @@ store assets, privacy policy, closed test).
   Harrow = Jamil's GPT revision, live: bracers (slot 0, both arms), cap, no lower chest, braces (slot 3); pieceNames renamed.
   Piece shapes now = strong colour change (Lab dE>22, or >8 on colours that vanish with the piece) + shrunk silhouette, face oval
   (brows-chin) kept out; the old-piece anchor file is optional (skip it when the design changed). Jack was imported before this rule.
+  Anti-aliasing (3 Dec): import_whole.py AA per foe (Harrow strong (14,18); mild = (25,12)), inner edges only; Jamil picked strong on Harrow.
   Jack re-run (3 Dec): import_whole.py SWAP (per-foe lower swap threshold; piece shape = the swap area) for armour that shares tones with what's under it (his belt, cuirass).
 - **3 Dec, defeat frame (frame 4) live:** art/raw/isolde_defeat(_noplates,_bare)_gpt.png, imported by import_frames.py (FSC 1.2 / FDY 33 match GPT's smaller framing to idle);
   killBlow calls Pose.setDown(true) at the stagger, Comp.draw shows row 4 over flinch. Roll out per foe with the whole frames.
