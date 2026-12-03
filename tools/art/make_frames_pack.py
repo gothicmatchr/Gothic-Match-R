@@ -145,6 +145,21 @@ BRIEF['Dask'] = dict(exact=1, name='Warlord Dask',  # Jamil 3 Dec: keep his look
    ("the mail coif with the steel nasal and gold rim", "his short black hair"),
    ("the mail skirt at his waist below the hauberk", "his dark trousers and a plain dark sash"),
    ("the mail hauberk over his chest", "his bare, muscular brown chest with a thin gold chain at the neck")])
+
+BRIEF['Miguel'] = dict(exact=1, name='Miguel Alberto Ibarra',  # Jamil 3 Dec: keep his look, only the cuera
+  who="Miguel Alberto Ibarra, a Spanish cavalier who commands the cult's island fort; proud, weary, a fencer, not expecting a fight",
+  pr='he',
+  face="a lean, olive-skinned face with high cheekbones: dark, tired eyes under arched black brows, a thin upturned black moustache "
+       "and a small pointed goatee; about forty-five",
+  weapon="a slim main-gauche parrying dagger with a steel guard, held in his image-RIGHT fist", wname='main-gauche',
+  slash='flicks the main-gauche', stab='a fencer\'s quick, precise lunge with the main-gauche point',
+  grip="The dagger grip runs across the fist, the blade out of the thumb side, never along the forearm.",
+  temper="He fights like a trained fencer: light on his feet, quick precise thrusts and parries, elegant and economical.",
+  hurt="he winces back from a blow: brows drawn up, eyes narrowed, mouth tight under the moustache, the empty hand raised, "
+       "the dagger held out low",
+  note="Keep the black wide-brimmed hat and the black cloak on in every state: they are not armour.",
+  pieces=[None, None, None,
+   ("the brown leather cuera (sleeveless leather jerkin) with its crossed straps", "his loose cream linen shirt, open at the neck, with the crossed leather straps still over it")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
