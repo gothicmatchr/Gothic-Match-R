@@ -35,6 +35,14 @@ HAT_Y=int(sys.argv[sys.argv.index('--haty')+1]) if '--haty' in sys.argv else 70
 def trim(o):
   o=o.copy();o[ARM_Y:,:ARMX0]=0;o[ARM_Y:,ARMX1:]=0;return o
 b=trim(b);a=trim(a)
+if KEY=='Kell':  # GPT's tan skin sits between ramps: the snap scattered pale gold and pink-red specks over his face; put them on the skin ramp
+  SKR=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in R['skin']]);lum=lambda c:c@[.3,.59,.11]
+  OFF=[tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['gold'][5:]+R['oxblood'][4:]]
+  for o in (a,b):
+    for y in range(34,90):
+      for x in range(64,118):
+        if ((x-91)/26.)**2+((y-60)/30.)**2>1 or tuple(o[y,x,:3]) not in OFF:continue
+        o[y,x,:3]=SKR[np.abs(lum(SKR)-lum(o[y,x,:3].astype(float))).argmin()]
 d=(a[...,3]>0)&((b[...,3]==0)|(np.abs(a[...,:3].astype(int)-b[...,:3].astype(int)).sum(-1)>30))
 blue=np.array([[tuple(p[:3]) in MID for p in row] for row in a])
 yy=np.arange(153)[:,None]
