@@ -433,7 +433,7 @@ function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thought
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(thoughtT);thoughtT=setTimeout(()=>el.classList.remove('on'),THOUGHT_LIFE*1000)}
 function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
 let fightFives=0;const GILD_BOARD=10;
-function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;HD.five();Stat.note('five in a line');Prog.five();
+function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;{const g5=grid[Math.floor(k/N)]&&grid[Math.floor(k/N)][k%N];HD.five(g5?g5.t:undefined)}Stat.note('five in a line');Prog.five();
   hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});{const mine=phase!=='enemy';setTimeout(()=>{if(!mine)return;thoughtAt=0;think('five')},1300)}if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
   for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
@@ -1260,7 +1260,7 @@ function step(){
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
-  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;HD.forge(k%N,Math.floor(k/N),g.t);if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   shat.forEach(k=>{grid[Math.floor(k/N)][k%N].pop=true;bfxPlay(0,...atCell(k%N,Math.floor(k/N)),.05,16,BFX3)});if(shat.size)Stat.note('five shattered '+shat.size+' diamonds');
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
@@ -1440,7 +1440,7 @@ function drawHammer(){const h=hammer;if(!h)return;if(stkOk()){const t=h.t,f=t<.1
 // Cleave slid onto another cleave (Jamil): the dragged one is spent, the one it lands on becomes a Cross cleave that also clears its row.
 // The player trades a cleave (and its chain link) for reach. Free, like a cleave.
 function crossMerge(D,T){Stat.act('you','cross cleave');T.x2=1;T.sq=.3;freeMove=true;Sfx.forge();Sfx.fx('star');buzz([30,30,60]);
-  forges.push({x:t0(T).x,y:t0(T).y,t:0,sl:false,src:[{x:D.o,y:D.r}]});floats.push({s:'Cross cleave.',x:T.x+.5,y:T.y-.1,life:1.6,col:'#ffd166'});
+  forges.push({x:t0(T).x,y:t0(T).y,t:0,sl:false,src:[{x:D.o,y:D.r}]});HD.forge(t0(T).x,t0(T).y,SP);floats.push({s:'Cross cleave.',x:T.x+.5,y:T.y-.1,life:1.6,col:'#ffd166'});
   finishBlast(new Set([D.r*N+D.o]),0,D.o+.5,D.r+.5,true,false,true)}
 const t0=g=>({x:g.x,y:g.y});
 function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':ok===false?'cleave (fizzle)':perfect?'cleave (perfect, link '+(chainN+1)+')':'cleave');
@@ -1484,7 +1484,7 @@ const GOLD_R=RAMPS.gold,SILV_R=RAMPS.silver;
 // (debris layer, never rotated), with a ring of art pixels in its colour; deeper cascades hit harder. ?pops=old = the old pop.
 const POPS_OLD=/[?&]pops=old/.test(location.search),SHARD_CACHE=new Map();
 function gemShards(g){if(POPS_OLD||g.t>=TYPES)return;const im=sprites[g.t];if(!im)return;const br=cv.getBoundingClientRect(),cx=br.left+(g.x+.5)*cell,cy=br.top+(g.y+.5)*cell;
-  const pw=COLORS[g.t]?COLORS[g.t][0]:'#ffffff';if(rings.length<24)rings.push({x:cx,y:cy,t:0,px:1,col:pw,big:combo>1});
+  const pw=COLORS[g.t]?COLORS[g.t][0]:'#ffffff';if(rings.length<24)rings.push({x:cx,y:cy,t:0,px:1,col:pw,big:combo>1});HD.bloom(g.x,g.y,g.t,combo>1);if(combo>=3)HD.lightUp(g.t,.3,.1);
   if(lowFx||debris.length>48)return;let Q=SHARD_CACHE.get(im);
   if(!Q){Q=[];const W=im.width,H=im.height,hw=Math.floor(W/2),hh=Math.floor(H/2);for(const[qx,qy]of[[0,0],[1,0],[0,1],[1,1]]){const c=document.createElement('canvas');c.width=hw;c.height=hh;
     c.getContext('2d').drawImage(im,qx*hw,qy*hh,hw,hh,0,0,hw,hh);c.qx=qx;c.qy=qy;Q.push(c)}SHARD_CACHE.set(im,Q)}
@@ -1937,7 +1937,7 @@ const TUG_EVERY=3.2,TUG_LEN=.75;
 function slingBuff(k){let s=null;for(const row of grid)for(const g of row)if(g&&g.t===SL&&!g.pop)s=g;if(!s)return;const b=cv.getBoundingClientRect();
   if((s.lv||0)>=SLING_BUFF_MAX){floats.push({s:'My slingshot is at full strength.',x:s.x+.5,y:s.y-.1,life:1.4,col:'#7ff5e1'});return}
   s.lv=(s.lv||0)+1;s.sq=.25;Sfx.forge();bump(s.x+.5,s.y+.5,.8,1.6);pixels(s.x+.5,s.y+.5,['#bffff4','#3fd6c0'],12,.7);
-  forges.push({x:s.x,y:s.y,t:0,sl:true,src:[{x:k%N,y:Math.floor(k/N)}]});floats.push({s:'My slingshot +'+Math.round(SLING_BUFF*100*s.lv)+'%',x:s.x+.5,y:s.y-.1,life:1.6,col:'#7ff5e1'})}
+  forges.push({x:s.x,y:s.y,t:0,sl:true,src:[{x:k%N,y:Math.floor(k/N)}]});HD.forge(s.x,s.y,SL);floats.push({s:'My slingshot +'+Math.round(SLING_BUFF*100*s.lv)+'%',x:s.x+.5,y:s.y-.1,life:1.6,col:'#7ff5e1'})}
 const slingOnBoard=()=>grid&&grid.some(row=>row.some(g=>g&&g.t===SL));
 function tugK(){if(state!=='idle'||locked)return 0;const t=(performance.now()/1000)%TUG_EVERY;if(t>TUG_LEN)return 0;
   const d=.22;return t<d?Math.sin(t/d*Math.PI/2):Math.exp(-(t-d)*7)*Math.cos((t-d)*14)}
@@ -2153,7 +2153,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
     if(!(ready(t)&&state==='idle'&&!locked)){nudge(b);Sfx.clunk(locked);buzz(15);return}  // not yet: the bucket shakes and clunks
     if(t===STAR){let n=0;for(const row of grid)for(const g of row)if(g&&g.t===RED&&!g.pop&&g.dying===undefined)n++;  // the Goblet needs GOBLET_N diamonds to shatter; until then it stays full
       if(n<GOBLET_N){nudge(b);Sfx.clunk();buzz(15);pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>Needs '+GOBLET_N+' diamonds on the board</small>');return}}
-    Stat.act('you','chalice ('+(t===STAR?'Goblet':GEMS[t].n)+')');gauge[t]=shown[t]=0;gq[t]=[];riposte();if(t===4)startSelect(t);else if(t===STAR)gobletBlast();else{Sfx.bucket();flash(b,'fire')}  // buckets no longer damage the enemy
+    Stat.act('you','chalice ('+(t===STAR?'Goblet':GEMS[t].n)+')');gauge[t]=shown[t]=0;gq[t]=[];HD.lightUp(t,.8,.3);riposte();if(t===4)startSelect(t);else if(t===STAR)gobletBlast();else{Sfx.bucket();flash(b,'fire')}  // buckets no longer damage the enemy
     // bucket bonuses fly to where they land instead of being described
     if(t===1){ward=1;Sfx.fx('ward');const w=ART2?$('vbMe'):$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
