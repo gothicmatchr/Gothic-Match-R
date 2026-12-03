@@ -27,8 +27,9 @@ const RAMPS={
   pale:['#2a1826','#4a2a3e','#6e4a5e','#9a7480','#c8a6aa','#e8cfcc','#fbefec'],   // cool, moon-pale skin (Morwen)
   vsteel:['#22162e','#36264a','#4e3c68','#6a5888','#8a78a8','#b0a2c8','#dcd2ec'], // violet-blued plate (Morwen)
   osteel:['#14170f','#232a1c','#36402c','#4c5840','#66725a','#8a9478','#bcc2ac'], // olive-blackened garrison plate (Oren)
-  flush:['#6e3a4c','#9a5a6c','#c4848e','#e2aab0','#f4ccce']};                       // blush, lids, lips (Morwen)
-const ENEMY_ONLY={pale:1,vsteel:1,osteel:1,flush:1};
+  flush:['#6e3a4c','#9a5a6c','#c4848e','#e2aab0','#f4ccce'],                       // blush, lids, lips (Morwen)
+  tan:['#4a2416','#724023','#a4693c','#d08050','#f2a46c','#f8c896']};                   // sun-browned labourer's skin (Kell; GPT's tones fell between skin and gold)
+const ENEMY_ONLY={pale:1,vsteel:1,osteel:1,flush:1,tan:1};
 // backdrop-only ramps (Jamil 1 Dec): GPT backdrops snap to the world ramps plus these (tools/art/import_bg.py); never in PAL,
 // so characters never snap to them. crimson = painted wood, coach, rags; plaster = warm whitewash and lime greys.
 const SCENE_RAMPS={

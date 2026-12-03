@@ -109,6 +109,7 @@ const Pose=(()=>{
   const PERSONA={
     Jack:{rest:{rU:4,rF:22,ty:3,lean:1},idle:{hz:.8,ty:.8,rF:3},styles:['jab','slash']},
     Harrow:{rest:{rU:18,rF:108,lean:-2},idle:{hz:.9,ty:1.2,rU:2,lean:1},styles:['hook','chop','slash']},
+    Kell:{rest:{rU:18,rF:108,lean:-2},idle:{hz:.8,ty:1,rU:2,lean:1},styles:['chop','chop','hook']},  // a clerk with a club: clumsy overhead chops
     Varro:{rest:{rU:5,rF:80},idle:{hz:1.6,ty:1,rF:5,lean:.6},styles:['flail','slash']},
     August:{rest:{rU:5,rF:80,lean:2},idle:{hz:.5,ty:1,rF:4,lean:1},styles:['flick','slash']},
     August2:{rest:{rU:5,rF:80,lU:4,lF:176},idle:{hz:.5,ty:1,rF:3,lean:1},styles:['flick','slash','thrust']},
