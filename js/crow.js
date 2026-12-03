@@ -5,7 +5,7 @@
 // flinch(), and Crow.swoop(onStrike, onHome) from runFamiliar().
 const Crow=(()=>{
   const K=1.5,W=36,H=30,FEET=[18,28];        // drawn on a 24x20 design grid scaled by K into a 36x30 art-pixel frame (about head-sized); FEET: where it stands
-  const SHOULDER=[64,101];                    // Morwen's right shoulder (viewer's left), in body units (fig box is 200x170)
+  const SHOULDER=[64,101],WHOLE_SH=[129,88];                    // Morwen's right shoulder (viewer's left), in body units (fig box is 200x170)
   const O=['#0a080c','#141018','#1f1a24','#2c2533','#3d3445','#544a5c'],M=['#0e1424','#1a2540','#2c3d63','#4a6290'];
   const EYE=RAMPS.violet[5],BEAK=['#2c2533','#544a5c','#6e7684'],INK=O[0];
   const cache={};
@@ -55,7 +55,8 @@ const Crow=(()=>{
   let rc=null,rcT=-1e9;  // the figure's rect, re-measured a few times a second (not every frame: that forced a layout each frame)
   function shoulder(){const now=performance.now();if(!rc||now-rcT>250||mode==='fly'){const f=document.querySelector('#foe .fig');if(!f)return null;rc=f.getBoundingClientRect();rcT=now}const r=rc;if(!r.width)return null;
     scale=r.width/180;  // one art pixel of the enemy
-    return[r.left+r.width*SHOULDER[0]/200,r.top+r.height*SHOULDER[1]/170]}
+    const S=typeof Pose!=="undefined"&&Pose.whole?WHOLE_SH:SHOULDER;  // whole painted frames: her empty (image-right) shoulder; the dagger is in her left hand
+    return[r.left+r.width*S[0]/200,r.top+r.height*S[1]/170]}
   function place(x,y){if(!el)return;const s=scale,X=Math.round((x-FEET[0]*s)/s)*s,Y=Math.round((y-FEET[1]*s)/s)*s;  // whole art-pixel steps
     if(el._s!==s){el._s=s;el.style.width=W*s+'px';el.style.height=H*s+'px'}const tf=`translate(${X}px,${Y}px)`;if(el._tf!==tf){el._tf=tf;el.style.transform=tf}}  // write only on change
   let flip=false;  // facing right (flying home): a mirrored copy drawn on the canvas, never a CSS flip

@@ -202,5 +202,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,useWhole,setDown,get frame(){return frame()},get frames(){return FRM},get bust(){return BUST},get tele(){return tele()},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
+  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,useWhole,setDown,get frame(){return frame()},get frames(){return FRM},get whole(){return WH},get bust(){return BUST},get tele(){return tele()},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
 })();
