@@ -24,7 +24,9 @@ def panels(path):  # 3x2: cut at the widest all-magenta column/row bands
     return [0] + out + [n]
   xs, ys = cuts(bg.all(0), w, 3), cuts(bg.all(1), h, 2)
   return [a[ys[r]:ys[r + 1], xs[c]:xs[c + 1]] for r in range(2) for c in range(3)]
-S = [panels(f'art/raw/{low}_w{s}_gpt.png') for s in range(5)]  # S[state][frame]
+import os
+S = []  # S[state][frame]; a state with no sheet (a piece the foe doesn't wear, e.g. Harrow's faulds) repeats the one before
+for s in range(5): S.append(panels(f'art/raw/{low}_w{s}_gpt.png') if os.path.exists(f'art/raw/{low}_w{s}_gpt.png') else S[-1])
 def tolab(c):
   c = np.asarray(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92)
   xyz = c @ np.array([[.4124, .2126, .0193], [.3576, .7152, .1192], [.1805, .0722, .9505]]) / np.array([.9505, 1, 1.089])

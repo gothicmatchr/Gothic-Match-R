@@ -29,6 +29,21 @@ BRIEF = {
    ("the brown leather cuirass (the chest armour with the chevron plates)",
     "his dark brown tunic, plain and a little worn, open at the neck")]),
 }
+BRIEF['Harrow'] = dict(exact=1,  # Jamil 3 Dec: keep his look precisely
+  who="Smilin' Harrow, a big, hard pub brawler and cult heavy in a fishing town",
+  pr='he',
+  face="a broad, heavy face with a low brow, hard narrow eyes under thick dark brows, a flattened nose, a thin pale scar across "
+       "his image-left cheek, a short dark stubble beard; a bald, shaved head; a strong man of about forty",
+  weapon="a short, dark, broad-bladed knife held upright in his image-RIGHT fist, a dark leather bracer on that forearm",
+  temper="He fights like a pub brawler: heavy, direct, shoulders behind every blow.",
+  pieces=[
+   ("the two small brown leather shoulder pads",
+    "the shoulders of his cream shirt, as if the pads were never there"),
+   ("the flat brown leather cap",
+    "his bald shaved head, exactly as in harrow_bare_ref.png"),
+   None,  # piece 2 (faulds): Harrow wears none
+   ("the dark leather strap across his chest",
+    "his cream shirt, plain, exactly as in harrow_bare_ref.png")])
 B = BRIEF[KEY]; pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
 on, off = (Image.open(f'art/raw/{low}_rest_{s}.png').convert('RGBA') for s in ('on', 'off'))
 def mag(im, s):
@@ -40,19 +55,24 @@ d = f'art/{low}_frames_pack'; os.makedirs(d, exist_ok=True)
 sheet.save(f'{d}/{low}_frames_ref.png'); mag(off, S).save(f'{d}/{low}_bare_ref.png')
 bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
 n = len(B['pieces'])
-def gone(k): return ', '.join(B['pieces'][i][0] for i in range(k))
+def gone(k): return ', '.join(B['pieces'][i][0] for i in range(k) if B['pieces'][i])
 edits = ''
+rn = 1
 for k in range(1, n + 1):
-  what, under = B['pieces'][k - 1]
+  if not B['pieces'][k - 1]: continue  # a piece this foe doesn't wear: no reply, the importer reuses the state before
+  what, under = B['pieces'][k - 1]; rn += 1
   edits += f'''
-=== Reply {k + 1} (no attachment; save as art/raw/{low}_w{k}_gpt.png) ===
+=== Reply {rn} (no attachment; save as art/raw/{low}_w{k}_gpt.png) ===
 Now the same six-panel image as your last one, with ONE change: remove {what}. Where it was: {under}.
 Everything else stays exactly as in your last image, pixel for pixel: the same six poses, the same places and sizes in every
 panel, the same face and expression in each panel, the same {B['weapon'].split(',')[0]}, the same colours. Nothing new appears
 (no straps, buckles, torn bits or marks left behind). Plain magenta background and gaps, no borders, no text.
 '''
-txt = f'''{KEY}: whole-figure frames for my game, 1 + {n} replies in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
-{low}_face_ref.png, {low}_bare_ref.png, example_frames.png, palette.js. Replies 2-{n + 1} are text only (same chat).
+nr = 1 + sum(1 for q in B['pieces'] if q)
+EXACT = (f"- Keep {po} look PRECISELY as in the reference: every garment, colour, proportion, scar and detail. Do not redesign,\n"
+         f"  restyle or improve anything; only the pose and expression change.\n") if B.get('exact') else ''
+txt = f'''{KEY}: whole-figure frames for my game, {nr} replies in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
+{low}_face_ref.png, {low}_bare_ref.png, example_frames.png, palette.js. Replies 2-{nr} are text only (same chat).
 
 === Reply 1 (save as art/raw/{low}_w0_gpt.png) ===
 I'm making a gothic pixel-art match-3 battle game. {low}_frames_ref.png shows my enemy {B['who']}, six identical copies in a 3x2
@@ -74,7 +94,7 @@ how much the poses move, nothing of her look.
 {B['temper']}
 
 MOST IMPORTANT:
-- The SAME {'woman' if pr == 'she' else 'man'} in all six panels, the same size as the reference: same face, same clothes, same armour, same
+{EXACT}- The SAME {'woman' if pr == 'she' else 'man'} in all six panels, the same size as the reference: same face, same clothes, same armour, same
   colours. Copy {ob} from the reference and only move what the pose needs. Head stays about where it is in the reference.
 - {PO} face is the face in {low}_face_ref.png: {B['face']}. Keep {po} character; do NOT make {ob} younger, prettier, smoother or
   more heroic, and no big anime eyes. Only the expression changes from panel to panel.
