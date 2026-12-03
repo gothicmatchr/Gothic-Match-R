@@ -69,7 +69,7 @@ store assets, privacy policy, closed test).
   LEARN_AT Kell 2 (Varro/Morwen 2.5, so their chains don't drop twice). Harrow's scene now points to the ropewalk; the two roads moved
   to Kell's scene. Keepsake `credit` (merchant + Pedlar 20% less). Script follows VOICES.md (says you).
 - Body = GPT (3 Dec): art/raw/kell_body_*_src.png (GPT, facing front, 1360x1157) rescaled x0.936 onto Jack's 1360x1156 framing as *_gpt.png, then
-  `import_varro_gpt.py ramps.json --key Kell` (cap above y 42, plate = solid non-shirt diff from y 80, red rust -> leather). Rig arms still
+  `import_varro_gpt.py ramps.json --key Kell` (cap above y 42, plate = solid non-shirt diff from y 80, red rust -> leather; face+neck snap to the Kell-only `tan` ramp in palette.js: nearest-RGB put GPT's orange skin between skin/gold/oxblood = specks). Rig arms still
   code-drawn; no faces sheet yet (GPT reply 3), no backdrop.
 - Backdrop = GPT ropewalk (3 Dec, img/bg/kell_ropewalk.png, import_bg.py kell_ropewalk; hd2d SCENE lantern + moon windows). Music still theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
   framing). Import when back: body like `import_varro_gpt.py --key Kell` (may need a manifest entry first), faces import_faces3.py,

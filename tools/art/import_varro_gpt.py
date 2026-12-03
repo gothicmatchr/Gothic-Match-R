@@ -11,8 +11,10 @@ import sys,json,numpy as np
 from PIL import Image
 R=json.load(open(sys.argv[1]))
 KEY0=sys.argv[sys.argv.index('--key')+1] if '--key' in sys.argv else ''
-FAM=['obsidian','midnight','moon','oxblood',*(['violet'] if KEY0=='Kell' else []),'gold','verdigris','skin','leather','bone','silver']
+KEY0=sys.argv[sys.argv.index('--key')+1] if '--key' in sys.argv else ''
+FAM=['obsidian','midnight','moon','oxblood',*(['violet'] if KEY0=='Kell' else []),*(['violet'] if KEY0=='Kell' else []),'gold','verdigris','skin','leather','bone','silver']
 P=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for k in FAM for c in R[k]],float)
+PT=np.vstack([P,[[int(c[i:i+2],16) for i in (1,3,5)] for c in R['tan']]]) if 'tan' in R else P
 MID={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['midnight']}
 OBS=[int(R['obsidian'][0][i:i+2],16) for i in (1,3,5)];OX=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in R['oxblood']])
 def snap(path):
@@ -22,7 +24,11 @@ def snap(path):
       cx,cy=(ax+.5)*6*s,(ay+.5)*6*s;h=6*s*.35
       col=np.median(im[int(cy-h):int(cy+h)+1,int(cx-h):int(cx+h)+1].reshape(-1,3),0)
       if col[0]>180 and col[2]>180 and col[1]<110:continue
-      o[ay,ax]=[*P[((P-col)**2).sum(1).argmin()].astype(int),255]
+      Q=P
+      if KEY0=='Kell' and 30<=ay<=104 and 60<=ax<=122:  # his face and neck: GPT's orange-tan skin on its own ramp (hair, hue 35+, stays gold)
+        mx,mn=col.max(),col.min();hue=0 if mx==mn else (60*((col[1]-col[2])/(mx-mn))%360 if mx==col[0] else 999)
+        if hue<33 and mx-mn>70 and mx>90:Q=PT
+      o[ay,ax]=[*Q[((Q-col)**2).sum(1).argmin()].astype(int),255]
   op=o[...,3]>0;edge=op&~(np.roll(op,1,0)&np.roll(op,-1,0)&np.roll(op,1,1)&np.roll(op,-1,1))
   red=(o[...,None,:3].astype(int)==OX[None,None]).all(-1).any(-1);o[edge&red,:3]=OBS
   return o
@@ -35,14 +41,6 @@ HAT_Y=int(sys.argv[sys.argv.index('--haty')+1]) if '--haty' in sys.argv else 70
 def trim(o):
   o=o.copy();o[ARM_Y:,:ARMX0]=0;o[ARM_Y:,ARMX1:]=0;return o
 b=trim(b);a=trim(a)
-if KEY=='Kell':  # GPT's tan skin sits between ramps: the snap scattered pale gold and pink-red specks over his face; put them on the skin ramp
-  SKR=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in R['skin']]);lum=lambda c:c@[.3,.59,.11]
-  OFF=[tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['gold'][5:]+R['oxblood'][4:]]
-  for o in (a,b):
-    for y in range(34,90):
-      for x in range(64,118):
-        if ((x-91)/26.)**2+((y-60)/30.)**2>1 or tuple(o[y,x,:3]) not in OFF:continue
-        o[y,x,:3]=SKR[np.abs(lum(SKR)-lum(o[y,x,:3].astype(float))).argmin()]
 d=(a[...,3]>0)&((b[...,3]==0)|(np.abs(a[...,:3].astype(int)-b[...,:3].astype(int)).sum(-1)>30))
 blue=np.array([[tuple(p[:3]) in MID for p in row] for row in a])
 yy=np.arange(153)[:,None]
