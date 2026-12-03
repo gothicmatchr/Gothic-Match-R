@@ -71,7 +71,7 @@ store assets, privacy policy, closed test).
 - Body = GPT (3 Dec): art/raw/kell_body_*_src.png (GPT, facing front, 1360x1157) rescaled x0.936 onto Jack's 1360x1156 framing as *_gpt.png, then
   `import_varro_gpt.py ramps.json --key Kell` (cap above y 42, plate = solid non-shirt diff from y 80, red rust -> leather). Rig arms still
   code-drawn; no faces sheet yet (GPT reply 3), no backdrop.
-- Backdrop still Jack's alley + theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
+- Backdrop = GPT ropewalk (3 Dec, img/bg/kell_ropewalk.png, import_bg.py kell_ropewalk; hd2d SCENE lantern + moon windows). Music still theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
   framing). Import when back: body like `import_varro_gpt.py --key Kell` (may need a manifest entry first), faces import_faces3.py,
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 

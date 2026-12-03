@@ -16,7 +16,7 @@ const HD=(()=>{
   // candles (flickering pools), fires (big flickering pools) and glows (steady pools: moon halos, portals, a lit window).
   const SCENE={
     Jack:{light:[221,91,'warm'],candles:[[221,91,28],[188,278,10]],glows:[[22,68,14,'gold',.5]]},
-    Kell:{light:[221,91,'warm'],candles:[[221,91,28],[188,278,10]],glows:[[22,68,14,'gold',.5]]},  // placeholder: Jack's alley until the ropewalk backdrop
+    Kell:{light:[35,59,'warm'],candles:[[35,59,22]],glows:[[232,58,18,'moon',.35],[245,44,6,'moon',.4]]},  // ropewalk: wall lantern left, moonlit windows right
     Harrow:{light:[45,181,'warm'],fires:[[45,181,22]],candles:[[205,88,24]],glows:[[55,85,12,'moon',.35]]},
     Varro:{light:[200,125,'warm'],glows:[[200,125,50,'gold',.35]],candles:[[64,130],[38,137,14]]},
     August:{light:[224,65,'cool'],rays:{x:224,y:65,beams:[[-.38,7,.13],[-.62,5,.09]]},glows:[[224,65,20,'moon',.4]]},
