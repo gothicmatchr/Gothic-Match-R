@@ -82,6 +82,8 @@ store assets, privacy policy, closed test).
   `git show HEAD:img/bodies/<Key>.png > art/raw/<key>_pieces_old.png` (piece anchors) -> `python3 tools/art/import_whole.py ramps.json <Key>`
   (no hand tables: size from the head top, own k-means ramp, states carry pixels outside each change, face oval kept out of piece shapes)
   -> manifest `whole`. Strike wthrust = frame 5. Jamil may redesign a foe in GPT on purpose (Jack: segmented leather, tan hood/cloak): update the BRIEF, don't revert.
+  Slots (Jamil 3 Dec): not every foe wears all four (character/story); BRIEF None = no piece, no reply, the importer reuses the state before.
+  Harrow = Jamil's GPT revision: bracer (slot 0), cap, no lower chest, braces (slot 3); rename pieceNames on import.
   Known: Jack's shoulder shapes carry a few stray forearm bits (offered to trim).
 - **3 Dec, defeat frame (frame 4) live:** art/raw/isolde_defeat(_noplates,_bare)_gpt.png, imported by import_frames.py (FSC 1.2 / FDY 33 match GPT's smaller framing to idle);
   killBlow calls Pose.setDown(true) at the stagger, Comp.draw shows row 4 over flinch. Roll out per foe with the whole frames.

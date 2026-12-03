@@ -29,21 +29,18 @@ BRIEF = {
    ("the brown leather cuirass (the chest armour with the chevron plates)",
     "his dark brown tunic, plain and a little worn, open at the neck")]),
 }
-BRIEF['Harrow'] = dict(exact=1,  # Jamil 3 Dec: keep his look precisely
+BRIEF['Harrow'] = dict(exact=1,  # Jamil 3 Dec: his GPT revision (broken bottle, braces, no pads/strap) is the look now
   who="Smilin' Harrow, a big, hard pub brawler and cult heavy in a fishing town",
   pr='he',
-  face="a broad, heavy face with a low brow, hard narrow eyes under thick dark brows, a flattened nose, a thin pale scar across "
-       "his image-left cheek, a short dark stubble beard; a bald, shaved head; a strong man of about forty",
-  weapon="a short, dark, broad-bladed knife held upright in his image-RIGHT fist, a dark leather bracer on that forearm",
+  face="a broad, heavy face with a low brow, hard narrow eyes under thick dark brows, a flattened nose, a thin pale scar on "
+       "his cheek, a short dark stubble beard; a bald, shaved head; a strong man of about forty",
+  weapon="a broken green glass bottle held by the neck in his image-RIGHT fist",
   temper="He fights like a pub brawler: heavy, direct, shoulders behind every blow.",
   pieces=[
-   ("the two small brown leather shoulder pads",
-    "the shoulders of his cream shirt, as if the pads were never there"),
-   ("the flat brown leather cap",
-    "his bald shaved head, exactly as in harrow_bare_ref.png"),
-   None,  # piece 2 (faulds): Harrow wears none
-   ("the dark leather strap across his chest",
-    "his cream shirt, plain, exactly as in harrow_bare_ref.png")])
+   ("the dark leather wrist bracer", "his bare forearm, the same skin as the other arm"),
+   ("the flat brown cap", "his bald shaved head"),
+   None,  # lower chest: none (Jamil 3 Dec: not every foe wears all four slots)
+   ("the dark braces (suspenders) with their buckles and clips", "his cream shirt, plain, and the trousers' waistband")])
 B = BRIEF[KEY]; pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
 on, off = (Image.open(f'art/raw/{low}_rest_{s}.png').convert('RGBA') for s in ('on', 'off'))
 def mag(im, s):
