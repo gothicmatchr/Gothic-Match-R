@@ -93,6 +93,31 @@ def snap(p):
   for i in range(n):
     if sz[i] < 12: o[l2 == i + 1] = 0
   return o
+# --ps (Jamil 3 Dec): Sprite Fusion's Pixel Snapper finds GPT's own drifting grid instead of our fixed k-blocks (cleaner faces and
+# outlines). The panel is pre-shrunk so its cells come out at our pixel size (PS_C = cell size PS settles on for a hint of 4),
+# colours locked to this foe's ramp, magenta (+1 px blend) = background. Binary: build github.com/Hugo-Dz/spritefusion-pixel-snapper
+# (cargo build --release) and point PS_BIN at it.
+PS_BIN = os.environ.get('PS_BIN', 'spritefusion-pixel-snapper'); PS_C = float(os.environ.get('PS_C', 3.65))
+def ps_snap(p):
+  import subprocess, tempfile
+  bg = ndimage.binary_dilation(key(p), iterations=1); q = p[..., :3].copy(); q[bg] = [255, 0, 255]
+  f = PS_C / k; im = Image.fromarray(q.astype(np.uint8)).resize((round(p.shape[1] * f), round(p.shape[0] * f)), Image.LANCZOS)
+  im = np.asarray(im).copy(); bb = ndimage.binary_dilation(key(im), iterations=1); im[bb] = [255, 0, 255]  # resize blends the edge again
+  with tempfile.TemporaryDirectory() as d:
+    Image.fromarray(im).save(d + '/i.png')
+    pal = ','.join(h[1:] for h in hexes) + ',ff00ff'
+    subprocess.run([PS_BIN, d + '/i.png', d + '/o.png', '--palette', pal, '--pixel-size', '4'], check=True, capture_output=True)
+    r = np.asarray(Image.open(d + '/o.png').convert('RGB')).astype(int)
+  fg = ~((r[..., 0] == 255) & (r[..., 1] == 0) & (r[..., 2] == 255)); ry, rx = np.nonzero(fg)
+  ref = snap0(p)[..., 3] > 0; qy, qx = np.nonzero(ref)  # place it where our own sampler puts the figure (bottom row, centre)
+  dy = qy.max() - ry.max(); dx = round((qx.min() + qx.max()) / 2 - (rx.min() + rx.max()) / 2)
+  o = np.zeros((H, W, 4), np.uint8)
+  for v, u in zip(ry, rx):
+    y, x = v + dy, u + dx
+    if 0 <= y < H and 0 <= x < W: o[y, x] = [*r[v, u], 255]
+  return o
+snap0 = snap
+if '--ps' in sys.argv: snap = ps_snap
 A = [[snap(p) for p in st] for st in S]
 def solid(m, keep=.15):  # one clean shape: close, fill, drop crumbs
   m = ndimage.binary_fill_holes(ndimage.binary_closing(ndimage.binary_opening(m, np.ones((2, 2))), np.ones((3, 3)), iterations=2))

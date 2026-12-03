@@ -97,6 +97,9 @@ store assets, privacy policy, closed test).
   Anti-aliasing (3 Dec): import_whole.py AA per foe (Harrow strong (14,18); mild = (25,12)), inner edges only; Jamil picked strong on Harrow.
   AA REMOVED (Jamil 3 Dec: too much on Varro, "forget that whole idea"): AA = {} in import_whole.py; Harrow/Keller re-imported without it.
   Morwen (3 Dec, live): Jamil's GPT redesign (magenta horned hood, brown hair, gold eyes, torn magenta robe when bare), dagger in her image-LEFT hand in every frame; `import_whole.py ramps.json Morwen --dk=.25`, no old-piece anchors.
+  PIXEL SNAPPER (3 Dec, Morwen live): `PS_BIN=<binary> import_whole.py ramps.json <Key> --ps` samples GPT's own drifting grid (Sprite Fusion's
+  spritefusion-pixel-snapper: git clone github.com/Hugo-Dz/spritefusion-pixel-snapper, cargo build --release, into the scratchpad); panel pre-shrunk
+  by PS_C/k (PS_C 3.65), colours locked to the foe's own ramp, placed where the old sampler puts the figure. Cleaner faces: no hand eyes needed.
   Varro eyes (3 Dec): `import_whole.py ramps.json Varro --dk=.25` (dark face lines kept, not over eye whites/irises), then tools/art/varro_eyes.py --save (hand eyes, hurt frame 3 untouched). Morwen: tools/art/morwen_eyes.py --save after import (gold eyes; hurt/defeated untouched).
   MIRROR (import_whole.py): Varro's strike + thrust (frames 2, 5) mirrored so the knife stays in one hand; head pasted back unmirrored, mirrored ponytail erased.
   Varro (3 Dec, live): Jamil's redesign (ponytail, green coat, mail mantle = one piece, bowler+bandana = Hat); w0/w2/w4 only, GREY limits the mantle's piece shape to the mail.
