@@ -55,7 +55,8 @@ REG3 = {'Isolde': [  # frames3 (GPT redo, squarer face): final grid coords
   {0: [('e', 63, 97, 14, 16), ('e', 121, 97, 14, 16)], 1: [('r', 48, 14, 120, 46)], 2: [('r', 68, 139, 122, 151)]},
   {0: [('e', 63, 96, 13, 15), ('e', 117, 94, 13, 15)], 1: [('r', 50, 20, 122, 47)], 2: [('r', 66, 139, 120, 153)]},
   {0: [('e', 65, 94, 16, 17), ('e', 112, 92, 14, 15)], 1: [('r', 50, 16, 122, 49)], 2: [('r', 68, 131, 126, 147)]},
-  {0: [('e', 68, 95, 15, 18), ('e', 120, 94, 13, 17)], 1: [('r', 50, 18, 122, 49)], 2: [('r', 68, 135, 126, 151)]}]}
+  {0: [('e', 68, 95, 15, 18), ('e', 120, 94, 13, 17)], 1: [('r', 50, 18, 122, 49)], 2: [('r', 68, 135, 126, 151)]},
+  {0: [('e', 62, 100, 14, 14), ('e', 120, 100, 14, 14)], 1: [('r', 46, 22, 122, 52)], 2: [('r', 66, 134, 126, 149)]}]}  # 4 defeated
 KN = {'Isolde': {'ramp': 'violet', 'guard': 'gold', 'frames': [
   None,                                         # idle: the fist is below the stage, so no knife (it floated)
   ((117, 58), -70, 26, 2, 4, (117, 65, 9)),     # wind-up: fist by the shoulder, point up and back
@@ -105,6 +106,13 @@ UNBRUISE = {('Isolde', 'frames2'): {3: [(99, 56, 108, 64)]}}
 A, _ = panels(f'art/raw/{low}_{SET}_gpt.png'); B, _ = panels(f'art/raw/{low}_{SET}_bare_gpt.png')
 import os  # optional 3rd sheet: armoured minus the shoulder plates (Jamil 3 Dec: the bare tunic showed through the cape)
 NP = f'art/raw/{low}_{SET}_noplates_gpt.png'; C = panels(NP)[0] if os.path.exists(NP) else None
+# optional frame 4 = defeated (Jamil 3 Dec): one panel per sheet, art/raw/<key>_defeat(_noplates,_bare)_gpt.png
+one = lambda q: np.asarray(Image.open(q).convert('RGB'), float)
+if os.path.exists(f'art/raw/{low}_defeat_gpt.png'):
+  A.append(one(f'art/raw/{low}_defeat_gpt.png')); B.append(one(f'art/raw/{low}_defeat_bare_gpt.png'))
+  if C: C.append(one(f'art/raw/{low}_defeat_noplates_gpt.png'))
+FSC = {'Isolde': {4: 1.2}}  # per-frame size fix (GPT framed the defeat panel ~0.83x smaller: head matched to idle)
+FDY = {'Isolde': {4: 33}}  # ...and moved down (art px) so the bowed head sits a little below the idle head
 OWN = '--own' in sys.argv  # 3 Dec: her own palette from GPT's colours + a majority vote per art pixel (no median = no in-between specks)
 def tolab(c):
   c = np.asarray(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92)
@@ -146,11 +154,11 @@ if OWN:
       if sz[i] < 12: o[l2 == i + 1] = 0
     return o
   clean = lambda o: o
-if SET != 'frames': REG = REG3 if SET == 'frames3' else REG2; KN[KEY]['frames'] = [None] * 4; MX = MY = lambda v: v; sc = 1
-out = np.zeros((4 * H, 5 * W, 4), np.uint8)
-for f in range(4):
-  pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1)
-  oy = min(pa.shape[0], pb.shape[0]) - H * k; ox = (min(pa.shape[1], pb.shape[1]) - W * k) / 2  # bottom-aligned
+if SET != 'frames': REG = REG3 if SET == 'frames3' else REG2; KN[KEY]['frames'] = [None] * 5; MX = MY = lambda v: v; sc = 1
+out = np.zeros((len(A) * H, 5 * W, 4), np.uint8)
+for f in range(len(A)):
+  pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1) / FSC.get(KEY, {}).get(f, 1)
+  oy = min(pa.shape[0], pb.shape[0]) - H * k - FDY.get(KEY, {}).get(f, 0) * k; ox = (min(pa.shape[1], pb.shape[1]) - W * k) / 2  # bottom-aligned
   a = clean(snap(pa, k, ox, oy)); b = clean(snap(pb, k, ox, oy)); rg = region(f)
   cc = clean(snap(C[f], k, ox, oy)) if C else None
   for x0, y0, x1, y1 in UNCHEM.get((KEY, SET), {}).get(f, ()):  # Jamil 3 Dec: no pale chemise at the neckline, skin instead

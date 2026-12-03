@@ -977,7 +977,7 @@ function killBlow(){killAt=performance.now();hitStop=Math.max(hitStop,1.1);HD.mo
   const r=$('foe').getBoundingClientRect(),now=performance.now(),rises=foe.revive&&!augRisen;
   ko={t0:now,x:r.left+r.width*.5,y:r.top+r.height*.55,L:Math.min(innerWidth,r.width)*.75,feathers:[]};
   setTimeout(()=>Sfx.bell(),350);
-  setTimeout(()=>{$('stage').classList.remove('ko');if(rises||!ko)return;try{Pose.setRest({})}catch(e){}$('foe').classList.add('stagger');Sfx.fx('footstep',.9)||Sfx.play('clunk',.7,1)},1200);
+  setTimeout(()=>{$('stage').classList.remove('ko');if(rises||!ko)return;try{Pose.setRest({});Pose.setDown(true)}catch(e){}$('foe').classList.add('stagger');Sfx.fx('footstep',.9)||Sfx.play('clunk',.7,1)},1200);
   for(let i=0;i<3;i++)setTimeout(()=>{if(!ko)return;if(!i)Sfx.fx('feathers');const s=$('stage').getBoundingClientRect();ko.feathers.push({t0:performance.now(),x:s.left+s.width*(.25+Math.random()*.5),y:s.top+s.height*.22,ph:Math.random()*6})},1300+i*700);
   const me=ko;setTimeout(()=>{if(ko===me)ko=null},7500)}
 function drawKO(c){if(!ko)return;const t=(performance.now()-ko.t0)/1000,P=Math.max(2,Math.round(cell/14));

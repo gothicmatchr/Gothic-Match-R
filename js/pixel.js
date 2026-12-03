@@ -170,7 +170,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   if(this.bare&&!this.bared&&this.falls[3]){const g=this.base.getContext('2d');g.save();g.globalCompositeOperation='destination-in';g.drawImage(this.bare,0,0);g.restore();this.bared=true;this.outl={}}  // the cloak comes off with the last piece (Dask, Jamil 2 Dec): <Key>_bare.png masks it out of the base, bruises kept
   if(this.whole){let s=0;while(s<4&&(this.falls[s]||(this.arm[s]&&this.arm[s].classList.contains('off'))))s++;  // whole painted frames (Jamil 3 Dec): one picture per pose, armour already in it
-    const fi=f.classList.contains('flinch')?3:Pose.frame,W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
+    const fi=Pose.frame===4?4:f.classList.contains('flinch')?3:Pose.frame,W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
     if(sa>0&&gf!==fi&&W[gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(W[gf][s],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the wind-up lingers as a red ghost behind the blow
     x.drawImage(W[fi][s],18,30);
     if(!fi)for(const p of[0,1,2,3]){const a=this.arm[p];if(!a||this.falls[p]||a.classList.contains('off'))continue;  // the target / current piece rims (frame 0 shapes)
@@ -625,7 +625,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
       const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(img,q*180,0,180,153,0,0,180,153)}Comp.sig='';Comp.outl={}});
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
-    if(AM.whole)load('img/bodies/'+ak+'_frames.png?v=dev',pi=>{Comp.whole=[0,1,2,3].map(r=>[0,1,2,3,4].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // whole frames: rows = poses, columns = pieces broken (tools/art/import_frames.py)
+    if(AM.whole)load('img/bodies/'+ak+'_frames.png?v=dev',pi=>{Comp.whole=[...Array(Math.round(pi.height/159)).keys()].map(r=>[0,1,2,3,4].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // whole frames: rows = poses, columns = pieces broken (tools/art/import_frames.py)
         c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Pose.useWhole();Comp.sig=''});
     if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[...Array(Math.round(pi.width/180)).keys()].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
         c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true,F[0].length);Comp.sig=''});

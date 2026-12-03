@@ -76,6 +76,8 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **3 Dec, defeat frame (frame 4) live:** art/raw/isolde_defeat(_noplates,_bare)_gpt.png, imported by import_frames.py (FSC 1.2 / FDY 33 match GPT's smaller framing to idle);
+  killBlow calls Pose.setDown(true) at the stagger, Comp.draw shows row 4 over flinch. Roll out per foe with the whole frames.
 - **3 Dec, latest: frames3 live** (Jamil's GPT redo, squarer face): `import_frames.py ramps.json Isolde frames3 --own --nq=48` (REG3; piece shapes = only what armour adds, cuirass below NECK).
   Plates off = art/raw/isolde_frames3_noplates_gpt.png (optional 3rd sheet, used for states 1-3). Neckline chemise -> skin (UNCHEM).
   Jamil 3 Dec: hurt frame approved as is; Isolde's whole frames done. Next: delete still-bust code, roll out to other foes. Face prompt: tools/art/isolde_face_gpt_prompt.txt.
