@@ -11,7 +11,7 @@ for f in (0, 3):
     c = im[f * H:(f + 1) * H, s * W:(s + 1) * W]
     ci = c[..., :3].astype(int); bl = ci.max(-1) - ci.min(-1) < 125  # steel/cream, not the orange skin
     lum = ci @ [.3, .59, .11]; dk = (c[..., 3] > 0) & (lum < 50)
-    for y in range(68, 118):
+    for y in range(68, 128):
       for x in range(54, 68):
         for w in (4, 3):  # dark | w light blade px | dark -> 2 px, the left outline steps in
           if dk[y, x] and dk[y, x + w + 1] and not dk[y, x + 1:x + w + 1].any() and (lum[y, x + 1:x + w + 1] > 90).all() and bl[y, x + 1:x + w + 1].all():
