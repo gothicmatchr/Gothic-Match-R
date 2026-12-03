@@ -294,6 +294,8 @@ Work in this order:
 8. **Perf on Mali-class**: ~19 canvases committed per frame; test a real weak phone.
 
 ## To do (Jamil)
+- (Jamil 3 Dec) Cross-cleave joining animation: show the two cleaves joining when one is slid onto another (Cross cleave).
+- (Jamil 3 Dec) Character defeated slump: the foe slumps when beaten (with whole frames: maybe a painted defeat frame).
 - DONE 2 Dec: the flying damage total rests on the stage's lower bar (talEnd y1 = stage bottom - 6); Vesper hops out of a stone aimed at her
   (Crow.dodge, called from fireSling; the stone flies on and hits what is behind).
 - **Anti-datamining pass, before the Play Store (Jamil 2 Dec):** (1) the GitHub repo is PUBLIC: docs/NOTES.md (finale twist),
