@@ -62,7 +62,8 @@ const HD=(()=>{
     if(!rim||rim.parentNode!==comp.parentNode){if(rim)rim.remove();rim=document.createElement('canvas');rim.className='comp hdrim';comp.after(rim)}
     if(rim.width!==comp.width||rim.height!==comp.height){rim.width=comp.width;rim.height=comp.height}
     rim.classList.toggle('twin',comp.classList.contains('twin'));
-    if(now-rimAt<140)return;rimAt=now;
+    const smr=typeof Pose!=='undefined'&&Pose.smear&&typeof smearOf==='function'&&now-Pose.smear.t0<smearOf().ms;rim.style.visibility=smr?'hidden':'';if(smr)return;  // no rim round the red afterimages of a strike
+    if(now-rimAt<140&&!(window.compFrameAt>rimAt))return;rimAt=now;  // a new painted frame: rebuild now, not up to 140 ms later
     const w=comp.width,h=comp.height,a=comp.getContext('2d').getImageData(0,0,w,h).data,r=rim.getContext('2d');r.clearRect(0,0,w,h);
     const side=S.light[0]<W*.42?-1:S.light[0]>W*.58?1:0,up=S.light[1]<H*.6,col=TONE[S.light[2]]();r.fillStyle=col;r.globalAlpha=.5;
     const A=(X,Y)=>X<0||Y<0||X>=w||Y>=h?0:a[(Y*w+X)*4+3];
