@@ -83,6 +83,8 @@ store assets, privacy policy, closed test).
   per frame, fingers put back over the grip; SC .885 figure size) + Isolde_base/Isolde.png from frame 0 (hit shapes, rims).
   Manifest `whole`; Comp.draw `this.whole` branch; pose.js useWhole, strikes wcut/wdouble (f1 -> f2, red ghost of f1); flinch = f3.
   Bust code (BUSTK, FACE_OPS) emptied, delete once whole frames are approved. Waiting on Jamil's phone test.
+  Jamil (3 Dec): "rough but not bad, I like the concept"; the final method is one of two: these whole frames, or the first pose
+  frames (painted arms, stab straight at the camera). Offered: a hybrid (whole frames whose strike is the stab at the camera).
 - **Pivot (2 Dec, late): "still bust" prototype on Isolde (live on main; `&bust=0` = the painted pose frames).** Jamil judged
   pose frames too fragile; agreed: the painted figure stays whole (rest frame 0), life comes from code. Faces = calm face + a few
   pixels (pixel.js FACE_OPS: blink, talk t1/t2 while #speech types, hurt, angry; no GPT faces). Strikes blunge/bdouble (pose.js):
