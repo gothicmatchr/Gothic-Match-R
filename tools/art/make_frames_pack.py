@@ -86,6 +86,18 @@ def mag(im, s):
 S, G, W, H = 4, 24, 180, 159
 sheet = Image.new('RGB', (3 * W * S + 2 * G, 2 * H * S + G), (255, 0, 255))
 for i in range(6): sheet.paste(mag(on, S), ((i % 3) * (W * S + G), (i // 3) * (H * S + G)))
+# GPT's tip (Jamil 3 Dec): mark the arms on the ref: green arrow = the weapon arm (image right), red cross = the empty arm
+from PIL import ImageDraw
+dr = ImageDraw.Draw(sheet); x0, y0, x1, y1 = on.getbbox(); LW = 10
+def arrow(ox, oy):  # from outside the figure's image-right edge, pointing in at the weapon forearm
+  tx, ty = ox + (x1 - (x1 - x0) * .12) * S, oy + (y0 + (y1 - y0) * .72) * S; sx = ox + W * S - 14
+  dr.line([(sx, ty - 60), (tx + 18, ty)], (0, 255, 0), LW)
+  dr.polygon([(tx, ty), (tx + 44, ty - 6), (tx + 26, ty - 38)], (0, 255, 0))
+def cross(ox, oy):
+  cx, cy, r = ox + (x0 + (x1 - x0) * .12) * S, oy + (y0 + (y1 - y0) * .78) * S, 28
+  dr.line([(cx - r, cy - r), (cx + r, cy + r)], (255, 0, 0), LW); dr.line([(cx - r, cy + r), (cx + r, cy - r)], (255, 0, 0), LW)
+for i in range(6):
+  ox, oy = (i % 3) * (W * S + G), (i // 3) * (H * S + G); arrow(ox, oy); cross(ox, oy)
 d = f'art/{low}_frames_pack'; os.makedirs(d, exist_ok=True)
 sheet.save(f'{d}/{low}_frames_ref.png'); mag(off, S).save(f'{d}/{low}_bare_ref.png')
 bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
@@ -100,7 +112,7 @@ for k in range(1, n + 1):
 === Reply {rn} (no attachment; save as art/raw/{low}_w{k}_gpt.png) ===
 Now the same six-panel image as your last one, with ONE change: remove {what}. Where it was: {under}.
 Everything else stays exactly as in your last image, pixel for pixel: the same six poses, the same places and sizes in every
-panel, the same face and expression in each panel, the same {WN} in the same hand, the same colours.
+panel, the same face and expression in each panel, the same {WN} in the same hand (the green-arrow arm), the same colours.
 Hands, arms and the {WN} do not move. Nothing new appears
 (no straps, buckles, torn bits or marks left behind). Plain magenta background and gaps, no borders, no text.
 '''
@@ -138,6 +150,8 @@ MOST IMPORTANT:
   more heroic, and no big anime eyes. Only the expression changes from panel to panel.
 - Weapon: {B['weapon']}, in the hand on the RIGHT side of the image as we look at {ob}, in every panel. {GRIP} Fingers wrap
   the grip simply and clearly; no extra or missing fingers.
+- In {low}_frames_ref.png the GREEN arrow marks the arm that holds the {WN} and makes every attack (wind-up, strike, thrust);
+  the arm marked with a RED cross stays empty in every panel. Remove all markings from the finished artwork.
 - Arms as thick as in the reference.{' The shoulder armour sits on the shoulders and turns with the arms.' if B['pieces'][0] else ''}
 - What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what
   {low}_bare_ref.png shows. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
