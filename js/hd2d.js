@@ -58,7 +58,7 @@ const HD=(()=>{
     rimBuilt=null}
   // rim light: edges of the foe that face the scene's light catch its colour
   let rim=null,rimAt=0,rimBuilt=null;
-  function rimTick(now){if(low()||!S.light)return;const comp=document.querySelector('#foe .comp');if(!comp)return;
+  function rimTick(now){if(low()||!S.light){if(rim){rim.remove();rim=null}return}  /* lowFx can switch on mid-fight: a frozen rim left a ghost outline of an old pose (Jamil 3 Dec) */const comp=document.querySelector('#foe .comp');if(!comp)return;
     if(!rim||rim.parentNode!==comp.parentNode){if(rim)rim.remove();rim=document.createElement('canvas');rim.className='comp hdrim';comp.after(rim)}
     if(rim.width!==comp.width||rim.height!==comp.height){rim.width=comp.width;rim.height=comp.height}
     rim.classList.toggle('twin',comp.classList.contains('twin'));
