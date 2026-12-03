@@ -27,6 +27,29 @@ def panels(path):  # 3x2: cut at the widest all-magenta column/row bands
 import os
 S = []  # S[state][frame]; a state with no sheet (a piece the foe doesn't wear, e.g. Harrow's faulds) repeats the one before
 for s in range(5): S.append(panels(f'art/raw/{low}_w{s}_gpt.png') if os.path.exists(f'art/raw/{low}_w{s}_gpt.png') else S[-1])
+# GPT swings with the wrong hand in some frames: mirror them, then put the unmirrored head back (ponytail stays its side)
+MIRROR = {'Varro': ({2, 5}, .30)}  # frames, head depth as a share of the panel height below the head top
+if KEY in MIRROR:
+  fr, hd = MIRROR[KEY]
+  for st in {id(x): x for x in S}.values():
+    for f in fr:
+      p = st[f]; m = p[:, ::-1].copy(); fg = ~key(p); t = np.nonzero(fg.sum(1) > 3)[0][0]; b2 = t + int(hd * p.shape[0])
+      xs = np.nonzero(fg[t:t + int(.12 * p.shape[0])].any(0))[0]; c0 = (xs[0] + xs[-1]) / 2; hw = int(1.0 * (xs[-1] - xs[0]))
+      x0, x1 = max(0, int(c0 - hw)), min(p.shape[1], int(c0 + hw)); d = int(round(p.shape[1] - 1 - 2 * c0))
+      ia = p[..., :3].astype(int); warm = fg & (ia[..., 0] - ia[..., 2] > 50)  # hair (and skin) tones
+      pt = np.zeros_like(fg); pt[t:b2, :max(0, xs[0] - 2)] = warm[t:b2, :max(0, xs[0] - 2)]  # ponytail: warm, left of the crown
+      pt = ndimage.binary_dilation(pt, iterations=6) & fg; pt[:t] = pt[b2:] = False; mp = pt[:, ::-1]
+      bgc = p[0, 0].copy()
+      for x in np.nonzero(mp.any(0))[0]:  # erase the mirrored ponytail: smear up from the body below, or open air
+        for y in np.nonzero(mp[:, x])[0][::-1]:
+          yy = y + 1
+          while yy < p.shape[0] and mp[yy, x]: yy += 1
+          m[y, x] = m[yy, x] if yy < p.shape[0] and yy - y <= 12 and not key(m[yy:yy + 1, x:x + 1])[0, 0] else bgc
+      core = fg & ~ndimage.binary_dilation(~fg, iterations=2)
+      for y in range(t, b2):
+        row = p[y, x0:x1]; ok = core[y, x0:x1]; xx = np.arange(x0, x1) + d; v = (xx >= 0) & (xx < p.shape[1])
+        m[y, xx[v & ok]] = row[v & ok]
+      st[f] = m
 def tolab(c):
   c = np.asarray(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92)
   xyz = c @ np.array([[.4124, .2126, .0193], [.3576, .7152, .1192], [.1805, .0722, .9505]]) / np.array([.9505, 1, 1.089])
@@ -110,7 +133,7 @@ def grown(ch, seed, n=8):  # grow from the piece's own colours through the chang
 def inPC(o, i): return (o[..., None, :3].astype(int) == PC[i][None, None]).all(-1).any(-1) & (o[..., 3] > 0)
 # selective anti-aliasing (Jamil 3 Dec, Harrow = strong): where a staircase edge meets a very different colour, the corner
 # pixel takes the in-between tone from the foe's own ramp; inner edges only (the outer silhouette sits on many backdrops)
-AA = {'Harrow': (14, 18), 'Kell': (14, 18), 'Varro': (14, 18)}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
+AA = {}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
 def aa(o, minde, tol):
   o = o.copy(); al = o[..., 3] > 0; L = tolab(o[..., :3]); h, w = al.shape
   near = lambda y, x, l: 0 <= y < h and 0 <= x < w and al[y, x] and ((L[y, x] - l) ** 2).sum() < tol * tol

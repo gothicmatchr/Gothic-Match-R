@@ -89,6 +89,8 @@ store assets, privacy policy, closed test).
   Piece shapes now = strong colour change (Lab dE>22, or >8 on colours that vanish with the piece) + shrunk silhouette, face oval
   (brows-chin) kept out; the old-piece anchor file is optional (skip it when the design changed). Jack was imported before this rule.
   Anti-aliasing (3 Dec): import_whole.py AA per foe (Harrow strong (14,18); mild = (25,12)), inner edges only; Jamil picked strong on Harrow.
+  AA REMOVED (Jamil 3 Dec: too much on Varro, "forget that whole idea"): AA = {} in import_whole.py; Harrow/Keller re-imported without it.
+  MIRROR (import_whole.py): Varro's strike + thrust (frames 2, 5) mirrored so the knife stays in one hand; head pasted back unmirrored, mirrored ponytail erased.
   Varro (3 Dec, live): Jamil's redesign (ponytail, green coat, mail mantle = one piece, bowler+bandana = Hat); w0/w2/w4 only, GREY limits the mantle's piece shape to the mail.
   GPT tip (Jamil 3 Dec): to pin the knife hand, mark the ref: green arrow/line on the weapon arm, red cross on the empty one, and say "remove all annotations".
   Jack re-run (3 Dec): import_whole.py SWAP (per-foe lower swap threshold; piece shape = the swap area) for armour that shares tones with what's under it (his belt, cuirass).
