@@ -1,0 +1,44 @@
+Isolde face pass (3 Dec 2026, Jamil: the whole frames turned her into a generic pretty anime girl; she was squarer in the
+face, less pretty, but still had beauty). Use the SAME chat that painted the frames if you still have it, else a new chat.
+Attach with reply 1: isolde_frames_armoured.png, isolde_old_face.png, palette.js.
+
+---
+
+Reply 1 (attach isolde_frames_armoured.png, isolde_old_face.png, palette.js):
+
+isolde_frames_armoured.png is your painting of Isolde in four frames. The animation is right, but her face drifted into a
+generic pretty anime face. isolde_old_face.png is her original face: match its character. Repaint ONLY frame 1 (top left,
+idle) as a single panel, same size, same pose, same clothes, same hat, same colours, same place. Change only the face.
+
+Her face (copy these from isolde_old_face.png):
+- A squarer face: a strong, wide jaw and a squared chin, cheekbones set wide; not a heart shape, not a pointed chin.
+- A longer face, a straight and slightly broad nose with a visible bridge, a wider mouth with fuller lips.
+- Eyes normal-sized and set level, narrowed and watchful, with heavy straight brows low over them. NOT big anime eyes,
+  no large shiny irises, no long lashes, no blush.
+- Older and harder: a woman of about thirty who works at sea, a little weathered. Handsome rather than pretty, but still
+  beautiful. Same red hair and the same hairline as now.
+
+Pixel rules (keep exactly as in your frames): hand-made pixel art, flat colour blocking, 3-4 tones per material, hard
+edges, clean dark outlines, matte, light from the upper left, no glow, no anti-aliasing, no gradients, no noise. Every
+pixel a colour from palette.js. Background exactly flat pure magenta (#FF00FF). No text, no border. No blood or bruises.
+
+---
+
+Reply 2 (only once Jamil likes the face from reply 1):
+
+Good, that is her face. Now repaint all four frames of isolde_frames_armoured.png with exactly this face (the same
+shapes, proportions and colours), keeping each frame's own expression: 1 calm, 2 focused, 3 snarling mid-strike,
+4 hurt with eyes squeezed and teeth clenched. Change nothing else: same poses, dagger, clothes, places in each panel,
+same 2x2 layout with plain magenta gaps, no borders, no text, no bruise or mark on the face.
+
+---
+
+Reply 3 (attach isolde_frames_bare.png):
+
+This is your same four frames with her armour broken off. Give her exactly the face you just painted in each of the
+four frames, with the same expressions. Change nothing else.
+
+---
+
+Save the replies as art/raw/isolde_frames3_gpt.png (reply 2) and art/raw/isolde_frames3_bare_gpt.png (reply 3); reply 1
+(art/raw/isolde_face3_gpt.png) is only for approving the face.
