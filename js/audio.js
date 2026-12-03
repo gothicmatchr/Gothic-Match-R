@@ -116,8 +116,7 @@ const Sfx=(()=>{
   const btn=document.getElementById('musicBtn'),opt=document.getElementById('optBtn'),panel=document.getElementById('volPanel');
   const bgmIn=document.getElementById('volBgm'),sfxIn=document.getElementById('volSfx');
   function show(){if(!btn)return;btn.classList.toggle('off',Vol.bgm<=0&&Vol.sfx<=0);
-    if(bgmIn){bgmIn.value=Math.round(Vol.bgm*100);bgmIn.nextElementSibling.textContent=bgmIn.value}
-    if(sfxIn){sfxIn.value=Math.round(Vol.sfx*100);sfxIn.nextElementSibling.textContent=sfxIn.value}}
+    for(const [i,v] of [[bgmIn,Vol.bgm],[sfxIn,Vol.sfx]])if(i){i.value=Math.round(v*100);i.nextElementSibling.textContent=i.value;i.style.setProperty('--v',i.value+'%')}}  // --v = the slider groove's gold fill
   // Phones only allow sound after a completed tap (touch end / click), not on touch start,
   // so try on every kind of tap until playback has actually started.
   const EV=['pointerdown','pointerup','touchend','click','keydown'];

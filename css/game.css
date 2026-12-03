@@ -738,3 +738,34 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #rise{padding:max(24px,var(--sat)) 24px max(24px,var(--sab))}
 #finaleBtn{bottom:calc(24% + var(--sab))}
 #testKill{top:calc(30px + var(--sat))}
+
+/* Options panel, pixel style (Jamil 3 Dec, after the Impeccable check: it read as a stock web settings box). 2 px = one art
+   pixel; palette only (obsidian, gold, bone); hard edges, notched corners, no blur, no rounding. */
+.art2 .volpanel{--n:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px),0 4px,2px 4px,2px 2px,4px 2px);
+  clip-path:var(--n);padding:12px 14px 12px;color:#d8ccb4;
+  background:linear-gradient(#c9a24a,#c9a24a) 8px 8px/4px 4px no-repeat,linear-gradient(#c9a24a,#c9a24a) right 8px top 8px/4px 4px no-repeat,
+    linear-gradient(#c9a24a,#c9a24a) 8px calc(100% - 8px)/4px 4px no-repeat,linear-gradient(#c9a24a,#c9a24a) right 8px bottom 8px/4px 4px no-repeat,#141018;
+  box-shadow:inset 0 0 0 2px #0a080c,inset 0 0 0 4px #6b4e1e,inset 0 2px 0 4px #a07a32,inset 0 0 0 6px #2a1c0a}
+.art2 .vhead{color:#e8d08a;font-variant:small-caps;letter-spacing:.1em;padding:0 0 6px 6px;margin-bottom:2px;
+  background:linear-gradient(#6b4e1e,#6b4e1e) 0 100%/100% 2px no-repeat,linear-gradient(#0a080c,#0a080c) 0 calc(100% + 2px)/100% 2px no-repeat}
+.art2 .vclose{width:32px;height:32px;margin:0;color:#c9a24a;font-size:13px;background:#1f1a24;clip-path:polygon(2px 0,calc(100% - 2px) 0,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0 calc(100% - 2px),0 2px);
+  box-shadow:inset 0 0 0 2px #6b4e1e,inset 0 -4px 0 #0a080c}
+.art2 .vclose:active{color:#fff2c4;box-shadow:inset 0 0 0 2px #a07a32}
+.art2 .volpanel .vrow{grid-template-columns:58px 1fr 30px;padding:0 4px;background:repeating-linear-gradient(90deg,#2c2533 0 2px,transparent 2px 6px) 0 100%/100% 2px no-repeat}
+.art2 .volpanel .vrow.vtrack{grid-template-columns:58px 1fr auto}
+.art2 .volpanel .vrow:last-child{background:none}
+.art2 .volpanel .vrow span{color:#d8ccb4;font-variant:small-caps;letter-spacing:.04em}
+.art2 .vrow b{color:#c9a24a}
+.art2 .vrow.vtrack b{color:#a89880}
+.art2 .vrow input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:32px;cursor:pointer}
+.art2 .vrow input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,#a07a32 var(--v,100%),#0a080c 0);
+  box-shadow:inset 0 0 0 2px #2a1c0a,inset 0 2px 0 2px #2a1c0a}
+.art2 .vrow input[type=range]::-moz-range-track{height:8px;background:linear-gradient(90deg,#a07a32 var(--v,100%),#0a080c 0);box-shadow:inset 0 0 0 2px #2a1c0a}
+.art2 .vrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:20px;margin-top:-6px;border:0;border-radius:0;
+  background:linear-gradient(90deg,#2a1c0a 0 2px,transparent 2px calc(100% - 2px),#2a1c0a 0),linear-gradient(#2a1c0a 0 2px,#fff2c4 2px 4px,#e8d08a 4px 8px,#c9a24a 8px 14px,#a07a32 14px 18px,#2a1c0a 18px)}
+.art2 .vrow input[type=range]::-moz-range-thumb{width:12px;height:20px;border:0;border-radius:0;
+  background:linear-gradient(90deg,#2a1c0a 0 2px,transparent 2px calc(100% - 2px),#2a1c0a 0),linear-gradient(#2a1c0a 0 2px,#fff2c4 2px 4px,#e8d08a 4px 8px,#c9a24a 8px 14px,#a07a32 14px 18px,#2a1c0a 18px)}
+.art2 .volpanel .vnext{min-height:32px;padding:0 14px;box-shadow:inset 0 0 0 2px #2a1c0a,inset 0 -4px 0 2px #6b4e1e;
+  background:linear-gradient(#fff2c4 0 4px,#e8d08a 4px 8px,#c9a24a 8px 65%,#a07a32 65%);
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px),0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px)}
+.art2 .volpanel .vnext:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #2a1c0a}
