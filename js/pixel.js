@@ -685,14 +685,14 @@ const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&
 const BGW=256;
 // Tilt-shift (Octopath-style depth of field, test: ?dof): the backdrop's top and bottom bands blur, baked ONCE per backdrop at
 // the art's own pixel size (no live filter, one pixel size kept), strongest at the edges, sharp through the middle where the foe stands
-const DOF=/[?&]dof/.test(location.search),DOF_TOP=.4,DOF_BOT=.18,DOF_R=4;
+const DOF=/[?&]dof/.test(location.search),DOF_TOP=.52,DOF_BOT=.26,DOF_R=8;  // Jamil 3 Dec: "much stronger" (was .4/.18/4)
 function tiltShift(c){const W=c.width,H=c.height,x=c.getContext('2d');let im;try{im=x.getImageData(0,0,W,H)}catch(e){return}const d=im.data,b=new Float32Array(d.length);
   for(let i=0;i<d.length;i++)b[i]=d[i];const t=new Float32Array(d.length),R=DOF_R;
   for(let pass=0;pass<2;pass++){  // two separable box passes ~ a soft gaussian
     for(let y=0;y<H;y++)for(let X=0;X<W;X++)for(let ch=0;ch<3;ch++){let s=0,n=0;for(let k=-R;k<=R;k++){const xx=X+k;if(xx<0||xx>=W)continue;s+=b[(y*W+xx)*4+ch];n++}t[(y*W+X)*4+ch]=s/n}
     for(let y=0;y<H;y++)for(let X=0;X<W;X++)for(let ch=0;ch<3;ch++){let s=0,n=0;for(let k=-R;k<=R;k++){const yy=y+k;if(yy<0||yy>=H)continue;s+=t[(yy*W+X)*4+ch];n++}b[(y*W+X)*4+ch]=s/n}}
   const T=H*DOF_TOP,B=H*DOF_BOT;
-  for(let y=0;y<H;y++){const k=y<T?Math.pow(1-y/T,.8):y>H-B?.75*(y-(H-B))/B:0;if(!k)continue;
+  for(let y=0;y<H;y++){const k=y<T?Math.min(1,1.25*Math.pow(1-y/T,.6)):y>H-B?Math.min(1,1.1*(y-(H-B))/B):0;if(!k)continue;
     for(let X=0;X<W;X++){const i=(y*W+X)*4;for(let ch=0;ch<3;ch++)d[i+ch]=Math.round(d[i+ch]*(1-k)+b[i+ch]*k)}}
   x.putImageData(im,0,0)}
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
