@@ -1,0 +1,91 @@
+"""Whole-frame import for the roster (3 Dec 2026, after Isolde): GPT's five state sheets from tools/art/make_frames_pack.py,
+art/raw/<key>_w0..w4_gpt.png (w0 all armour on, each next one piece off in break order), 3x2 panels:
+0 idle, 1 wind-up, 2 strike, 3 hurt, 4 defeated, 5 thrust. No hand-placed regions:
+- size: the head top in GPT's idle lands where the game's current figure has it (art/raw/<key>_rest_on.png), bottom-aligned;
+- colours: GPT's own, k-means'd into the foe's own ramp (palette.js <key>Own), each art pixel = the commonest colour in its block;
+- states: each state keeps the previous state's pixels except where the removed piece changed the picture (the face never shifts);
+- piece shapes (img/bodies/<Key>.png, hit tests, slingshot, shatter) = frame 0's change between two states, one solid shape each.
+Out: img/bodies/<Key>_frames.png (rows = 6 frames, columns = pieces broken 0-4), <Key>_base.png, <Key>.png.
+Usage: python3 tools/art/import_whole.py ramps.json Jack [--nq=48]"""
+import sys, json, re, numpy as np
+from PIL import Image
+from scipy import ndimage
+from scipy.cluster.vq import kmeans2
+R = json.load(open(sys.argv[1])); KEY = sys.argv[2]; low = KEY.lower(); W, H = 180, 159
+NQ = int(next((v[5:] for v in sys.argv if v.startswith('--nq=')), 48))
+key = lambda c: (c[..., 0] > 170) & (c[..., 2] > 170) & (c[..., 1] < 120)  # GPT's magenta
+def panels(path):  # 3x2: cut at the widest all-magenta column/row bands
+  a = np.asarray(Image.open(path).convert('RGB'), float); h, w = a.shape[:2]; bg = key(a)
+  def cuts(v, n, k):
+    out = []
+    for i in range(1, k):
+      lo, hi = int(n * (i / k - .12)), int(n * (i / k + .12)); c = np.nonzero(v[lo:hi])[0]
+      out.append(lo + (c[len(c) // 2] if len(c) else (hi - lo) // 2))
+    return [0] + out + [n]
+  xs, ys = cuts(bg.all(0), w, 3), cuts(bg.all(1), h, 2)
+  return [a[ys[r]:ys[r + 1], xs[c]:xs[c + 1]] for r in range(2) for c in range(3)]
+S = [panels(f'art/raw/{low}_w{s}_gpt.png') for s in range(5)]  # S[state][frame]
+def tolab(c):
+  c = np.asarray(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92)
+  xyz = c @ np.array([[.4124, .2126, .0193], [.3576, .7152, .1192], [.1805, .0722, .9505]]) / np.array([.9505, 1, 1.089])
+  f = np.where(xyz > .008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+  return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+smp = np.concatenate([p[~ndimage.binary_dilation(key(p), iterations=3)][::9] for st in S for p in st])
+cen, lb = kmeans2(tolab(smp), NQ, minit='++', iter=30, seed=1)
+Q = np.array([np.median(smp[lb == i], 0) for i in range(NQ) if (lb == i).any()]).round().astype(int)
+Q = Q[np.argsort(tolab(Q)[:, 0])]; QL = tolab(Q); NQ = len(Q)
+fam = low + 'Own'; hexes = ['#%02x%02x%02x' % tuple(q) for q in Q]
+ps = open('js/palette.js').read(); ps = re.sub(r"  %s:\[[^\n]*\n" % fam, '', ps)
+ps = ps.replace('  tan:[', f"  {fam}:[{','.join(repr(h) for h in hexes)}],  // {KEY}'s whole frames: GPT's own colours (import_whole.py)\n  tan:[", 1)
+if fam + ':1' not in ps: ps = ps.replace('const ENEMY_ONLY={', 'const ENEMY_ONLY={%s:1,' % fam, 1)
+open('js/palette.js', 'w').write(ps)
+es = open('js/enemies.js').read(); i = es.index("key:'%s'" % KEY); j = es.index(']', es.index('ramps:[', i))
+if fam not in es[i:j]: es = es[:j] + ",'%s'" % fam + es[j:]; open('js/enemies.js', 'w').write(es)
+# size: GPT's idle head top -> the game's head top; bottoms aligned (GPT crops the figure at the panel's bottom edge)
+rest = np.asarray(Image.open(f'art/raw/{low}_rest_on.png'))[..., 3] > 0; gtop = np.nonzero(rest.any(1))[0][0]
+p0 = S[0][0]; ptop = np.nonzero((~key(p0)).sum(1) > 3)[0][0]
+k = (p0.shape[0] - ptop) / (H - gtop)
+def snap(p):
+  lab = ((tolab(p)[..., None, :] - QL) ** 2).sum(-1).argmin(-1); bg = key(p); lab[bg] = NQ
+  lab[ndimage.binary_dilation(bg, iterations=1) & ~bg] = NQ  # the magenta-blended edge goes with the background
+  oy = p.shape[0] - H * k; ox = (p.shape[1] - W * k) / 2; o = np.zeros((H, W, 4), np.uint8); r = k * .45
+  for y in range(H):
+    cy = oy + (y + .5) * k
+    if cy < 0: continue
+    for x in range(W):
+      cx = ox + (x + .5) * k
+      if cx < 0 or cx >= p.shape[1]: continue
+      blk = lab[max(0, int(cy - r)):int(cy + r) + 1, max(0, int(cx - r)):int(cx + r) + 1].ravel()
+      v = np.bincount(blk, minlength=NQ + 1).argmax()
+      if v < NQ: o[y, x] = [*Q[v], 255]
+  l2, n = ndimage.label(o[..., 3] > 0, np.ones((3, 3))); sz = ndimage.sum(o[..., 3] > 0, l2, range(1, n + 1))
+  for i in range(n):
+    if sz[i] < 12: o[l2 == i + 1] = 0
+  return o
+A = [[snap(p) for p in st] for st in S]
+def solid(m, keep=.15):  # one clean shape: close, fill, drop crumbs
+  m = ndimage.binary_fill_holes(ndimage.binary_closing(ndimage.binary_opening(m, np.ones((2, 2))), np.ones((3, 3)), iterations=2))
+  l2, n = ndimage.label(m)
+  if not n: return m
+  sz = ndimage.sum(m, l2, range(1, n + 1)); return np.isin(l2, 1 + np.nonzero(sz >= max(20, sz.max() * keep))[0])
+# the face: an oval round the bare head (state 4, idle), never part of a piece shape (Isolde: the face shattered with her bodice)
+_b = A[4][0]; _t = np.nonzero(_b[..., 3].any(1))[0][0]; _r = np.nonzero(_b[_t + 20, :, 3])[0]; _cx = (_r[0] + _r[-1]) / 2; _hw = (_r[-1] - _r[0]) / 2
+_yy, _xx = np.mgrid[0:H, 0:W]; FACE = ((_xx - _cx) / (_hw * .8)) ** 2 + ((_yy - _t - _hw * 1.45) / (_hw * 1.25)) ** 2 <= 1
+def changed(a, b, t=60): return (np.abs(a[..., :3].astype(int) - b[..., :3]).sum(-1) > t) | ((a[..., 3] > 0) != (b[..., 3] > 0))
+import os  # anchors: each piece shape stays near where the old piece sat (GPT's small repaint drift elsewhere is not armour)
+OLD = f'art/raw/{low}_pieces_old.png'  # = git show <rev>:img/bodies/<Key>.png before the first whole import
+old = np.asarray(Image.open(OLD).convert('RGBA'))[..., 3] > 0 if os.path.exists(OLD) else None
+ANC = [np.pad(ndimage.maximum_filter(old[:, p * W:(p + 1) * W], size=(11, 29)), ((6, 0), (0, 0))) if old is not None else np.ones((H, W), bool) for p in range(4)]
+NF = len(S[0]); out = np.zeros((NF * H, 5 * W, 4), np.uint8); pcs = np.zeros((153, 4 * W, 4), np.uint8)
+for f in range(NF):
+  cur = A[0][f]; out[f * H:(f + 1) * H, :W] = cur
+  for s in range(1, 5):
+    m = ndimage.binary_dilation(solid(changed(A[s][f], cur)), iterations=1)
+    nxt = np.where(m[..., None], A[s][f], cur).astype(np.uint8)
+    # piece shape: the change, near the old piece, minus the face (a 5x5 opening to cut drift strips also ate the hood's thin crown)
+    if f == 0: pm = (solid(changed(A[s][f], cur, 30) & ANC[s - 1] & (cur[..., 3] > 0), .3) & ~FACE & (cur[..., 3] > 0))[6:]; pcs[:, (s - 1) * W:s * W][pm] = cur[6:][pm]  # piece s-1 = what it covered
+    cur = nxt; out[f * H:(f + 1) * H, s * W:(s + 1) * W] = cur
+  if f == 0: Image.fromarray(np.ascontiguousarray(cur[6:]), 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True)
+Image.fromarray(pcs, 'RGBA').save(f'img/bodies/{KEY}.png', optimize=True)
+Image.fromarray(out, 'RGBA').save(f'img/bodies/{KEY}_frames.png', optimize=True)
+print('k', round(k, 3), 'colours', NQ, '->', f'img/bodies/{KEY}_frames.png ({NF} frames x 5 states), _base.png, .png')

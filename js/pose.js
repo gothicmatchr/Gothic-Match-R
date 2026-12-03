@@ -96,6 +96,7 @@ const Pose=(()=>{
       K(.54,'in',{lean:4,ty:10,sc:1.09,f:0},1),K(.78,'out',{lean:4,ty:10,sc:1.09,f:0})]},
     // whole painted frames (Jamil 3 Dec): f 0 idle, 1 wind-up, 2 strike, 3 hurt; the whole figure swaps, nothing rotates
     wcut:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.40,'in',{lean:2,ty:2,sc:1.03,f:2},1),K(.72,'out',{lean:2,ty:2,sc:1.03,f:2})]},
+    wthrust:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.40,'in',{lean:1,ty:3,sc:1.05,f:5},1),K(.72,'out',{lean:1,ty:3,sc:1.05,f:5})]},  // stab at the viewer (frame 5; whole sheets from import_whole.py)
     wdouble:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.32,'in',{lean:2,ty:2,sc:1.02,f:2},1),K(.46,'out',{lean:-1,ty:-1,sc:1,f:1}),
       K(.56,'in',{lean:3,ty:3,sc:1.04,f:2},1),K(.84,'out',{lean:3,ty:3,sc:1.04,f:2})]},
     reap:{k:[K(.24,'out',{rU:-30,rF:-205,lU:60,lF:90,lean:-6,ty:-6,sc:1.03}),     // Zabulon: wound up high behind the shoulder
@@ -128,7 +129,7 @@ const Pose=(()=>{
   let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab / pfeint
   const BUSTK={},BUSTOFF=/[?&]bust=0/.test(location.search);let BUST=false,fkey='';  // still-bust foes (&bust=0: the painted pose frames)
   function useFrames(v,n){FRM=!!v;BUST=FRM&&!BUSTOFF&&!!BUSTK[fkey];if(FRM)PER={...PER,styles:BUST?['blunge','bdouble']:n>=8?['pstab','pfeint','pcross','prise']:['pstab','pfeint']}}  // 8 frames: the second sheet's cross cut and rising thrust
-  let WH=false,DOWN=false;function setDown(v){DOWN=!!v}function useWhole(){FRM=true;WH=true;PER={...PER,styles:['wcut','wdouble']}}
+  let WH=false,DOWN=false;function setDown(v){DOWN=!!v}function useWhole(){FRM=true;WH=true;PER={...PER,styles:['wcut','wdouble','wthrust']}}
   function frame(){if(WH&&DOWN&&Comp.whole&&Comp.whole[4])return 4;if(WH)return strike&&snapI>=0?STRIKE[snapI].p.f||0:0;if(BUST)return 0;if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
   function setFoe(key){FRM=false;BUST=false;WH=false;DOWN=false;fkey=key;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
   // the off hand moves far less than the sword arm (Jamil: the waving distracted from the strike): its swing is scaled down

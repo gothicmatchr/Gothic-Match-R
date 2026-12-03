@@ -76,6 +76,13 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **3 Dec, ROSTER RECIPE (whole frames, Jack first, live):** `node tools/art/frames_refs.js <Key> <fight>` (server 8765) -> art/raw/<key>_rest_on/_off.png;
+  brief in tools/art/make_frames_pack.py BRIEF -> `python3 tools/art/make_frames_pack.py <Key>` -> art/<key>_frames_gpt.zip (reply 1 = 3x2 sheet:
+  idle, wind-up, strike, hurt, defeated, thrust; replies 2-5 = text-only edits, one piece off each, break order) -> art/raw/<key>_w0..w4_gpt.png ->
+  `git show HEAD:img/bodies/<Key>.png > art/raw/<key>_pieces_old.png` (piece anchors) -> `python3 tools/art/import_whole.py ramps.json <Key>`
+  (no hand tables: size from the head top, own k-means ramp, states carry pixels outside each change, face oval kept out of piece shapes)
+  -> manifest `whole`. Strike wthrust = frame 5. Jamil may redesign a foe in GPT on purpose (Jack: segmented leather, tan hood/cloak): update the BRIEF, don't revert.
+  Known: Jack's shoulder shapes carry a few stray forearm bits (offered to trim).
 - **3 Dec, defeat frame (frame 4) live:** art/raw/isolde_defeat(_noplates,_bare)_gpt.png, imported by import_frames.py (FSC 1.2 / FDY 33 match GPT's smaller framing to idle);
   killBlow calls Pose.setDown(true) at the stagger, Comp.draw shows row 4 over flinch. Roll out per foe with the whole frames.
 - **3 Dec, latest: frames3 live** (Jamil's GPT redo, squarer face): `import_frames.py ramps.json Isolde frames3 --own --nq=48` (REG3; piece shapes = only what armour adds, cuirass below NECK).

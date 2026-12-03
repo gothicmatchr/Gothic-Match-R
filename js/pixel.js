@@ -170,7 +170,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const hid=typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy;  // Aisling keeps her knife hand behind her back until she strikes
   if(this.bare&&!this.bared&&this.falls[3]){const g=this.base.getContext('2d');g.save();g.globalCompositeOperation='destination-in';g.drawImage(this.bare,0,0);g.restore();this.bared=true;this.outl={}}  // the cloak comes off with the last piece (Dask, Jamil 2 Dec): <Key>_bare.png masks it out of the base, bruises kept
   if(this.whole){let s=0;while(s<4&&(this.falls[s]||(this.arm[s]&&this.arm[s].classList.contains('off'))))s++;  // whole painted frames (Jamil 3 Dec): one picture per pose, armour already in it
-    const fi=Pose.frame===4?4:f.classList.contains('flinch')?3:Pose.frame,W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
+    let fi=Pose.frame===4?4:f.classList.contains('flinch')?3:Pose.frame;if(!this.whole[fi])fi=fi===5?2:0;const W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
     if(sa>0&&gf!==fi&&W[gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(W[gf][s],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the wind-up lingers as a red ghost behind the blow
     x.drawImage(W[fi][s],18,30);
     if(!fi)for(const p of[0,1,2,3]){const a=this.arm[p];if(!a||this.falls[p]||a.classList.contains('off'))continue;  // the target / current piece rims (frame 0 shapes)

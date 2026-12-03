@@ -29,8 +29,9 @@ const RAMPS={
   osteel:['#14170f','#232a1c','#36402c','#4c5840','#66725a','#8a9478','#bcc2ac'], // olive-blackened garrison plate (Oren)
   flush:['#6e3a4c','#9a5a6c','#c4848e','#e2aab0','#f4ccce'],                       // blush, lids, lips (Morwen)
   isoldeOwn:['#140c11','#1b1316','#1e1216','#221617','#291318','#321316','#3f1416','#381e1e','#411928','#501416','#4f211d','#601416','#522036','#60241c','#6e1515','#641e38','#632f28','#7c1514','#731f3a','#881613','#773020','#921712','#6c3b55','#8f331e','#a31a12','#8e3c29','#a43e1f','#b9281a','#a94e32','#c72f1b','#cf2c16','#d62b12','#a76246','#c5552c','#c0611e','#e93b0e','#a56d85','#c36943','#ea7f38','#e58851','#ea965d','#f39448','#d79ea2','#f79827','#ed9c5d','#e5a878','#f3ae6d','#f5d8d9'],  // Isolde's whole frames: GPT's own colours (import_frames.py --own)
+  jackOwn:['#0a0706','#140d0a','#210f0a','#1c130c','#23170e','#30140c','#2a190e','#311c10','#391f11','#461c10','#422212','#452918','#4b2613','#542913','#532e1b','#602f14','#5e341b','#6c3618','#6b3e21','#63432b','#7a3d1a','#784723','#7d4427','#8a4926','#8e5429','#9b4d21','#845a3b','#9e562f','#a2632f','#85706a','#9a6b45','#b36231','#b4733d','#b87436','#ae7b4f','#c97339','#a78e86','#cb8542','#db8748','#d5904e','#db9449','#d19b68','#e89954','#eaa05e','#daaa78','#c8b2a8','#fabd7a','#f6ece3'],  // Jack's whole frames: GPT's own colours (import_whole.py)
   tan:['#4a2416','#724023','#a4693c','#d08050','#f2a46c','#f8c896']};                   // sun-browned labourer's skin (Kell; GPT's tones fell between skin and gold)
-const ENEMY_ONLY={isoldeOwn:1,pale:1,vsteel:1,osteel:1,flush:1,tan:1};
+const ENEMY_ONLY={jackOwn:1,isoldeOwn:1,pale:1,vsteel:1,osteel:1,flush:1,tan:1};
 // backdrop-only ramps (Jamil 1 Dec): GPT backdrops snap to the world ramps plus these (tools/art/import_bg.py); never in PAL,
 // so characters never snap to them. crimson = painted wood, coach, rags; plaster = warm whitewash and lime greys.
 const SCENE_RAMPS={
