@@ -523,6 +523,8 @@ Work in this order:
   amber = body, grey = nothing) and the stone hits what is under it (slingHit: any intact piece front-most first, the face
   inside an intact helmet = the helmet, any other body pixel = "Body hit." 10 HP). Out-of-order pieces take the blast but
   stop at 1 (break order kept, fire() `only`); August's plates past the pauldrons ring off ("Unyielding."). Pierce ammo is dead code.
+- Rule (Jamil 3 Dec): armour ALWAYS comes off in order, whatever hits it; out-of-order damage (slingshot) stops at 1. No current-piece marker on the
+  figure (gold line and blue glow both rejected); the HUD armour row shows the current piece.
 
 ## Damage number colours (1 Dec 2026 late, Jamil)
 - Every damage number wears its source's colour: my per-match numbers the gem kind's (DMG_TINT, armour numbers mixed 45% toward
