@@ -683,11 +683,23 @@ const BG_ART={Jack:'jack_alley',Kell:'kell_ropewalk',Harrow:'harrow_pub',Varro:'
 for(const k in BG_ART){const im=new Image();im.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key===k){bgStatic=backdrop(foe);drawBackdrop(1)}};im.src='img/bg/'+BG_ART[k]+'.png?v=dev';BG_IMG[k]=im}
 const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Vane'){bgStatic=backdrop(foe);drawBackdrop(1)}};VANE_BG.src='img/bg/vane.png?v=dev';  // the opening scene's room
 const BGW=256;
+// Tilt-shift (Octopath-style depth of field, test: ?dof): the backdrop's top and bottom bands blur, baked ONCE per backdrop at
+// the art's own pixel size (no live filter, one pixel size kept), strongest at the edges, sharp through the middle where the foe stands
+const DOF=/[?&]dof/.test(location.search),DOF_TOP=.52,DOF_BOT=.26,DOF_R=8;  // Jamil 3 Dec: "much stronger" (was .4/.18/4)
+function tiltShift(c){const W=c.width,H=c.height,x=c.getContext('2d');let im;try{im=x.getImageData(0,0,W,H)}catch(e){return}const d=im.data,b=new Float32Array(d.length);
+  for(let i=0;i<d.length;i++)b[i]=d[i];const t=new Float32Array(d.length),R=DOF_R;
+  for(let pass=0;pass<2;pass++){  // two separable box passes ~ a soft gaussian
+    for(let y=0;y<H;y++)for(let X=0;X<W;X++)for(let ch=0;ch<3;ch++){let s=0,n=0;for(let k=-R;k<=R;k++){const xx=X+k;if(xx<0||xx>=W)continue;s+=b[(y*W+xx)*4+ch];n++}t[(y*W+X)*4+ch]=s/n}
+    for(let y=0;y<H;y++)for(let X=0;X<W;X++)for(let ch=0;ch<3;ch++){let s=0,n=0;for(let k=-R;k<=R;k++){const yy=y+k;if(yy<0||yy>=H)continue;s+=t[(yy*W+X)*4+ch];n++}b[(y*W+X)*4+ch]=s/n}}
+  const T=H*DOF_TOP,B=H*DOF_BOT;
+  for(let y=0;y<H;y++){const k=y<T?Math.min(1,1.25*Math.pow(1-y/T,.6)):y>H-B?Math.min(1,1.1*(y-(H-B))/B):0;if(!k)continue;
+    for(let X=0;X<W;X++){const i=(y*W+X)*4;for(let ch=0;ch<3;ch++)d[i+ch]=Math.round(d[i+ch]*(1-k)+b[i+ch]*k)}}
+  x.putImageData(im,0,0)}
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
   if(e.key==='Zabulon'&&CATH_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(CATH_BG,0,0);c.noFlame=1;return c}
   if(BG_IMG[e.key]&&!BG_IMG[e.key].naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.fillStyle=RAMPS.obsidian[0];x.fillRect(0,0,BGW,H);c.noFlame=1;return c}  // dark until the painting loads (no flash of the old code scene)
-  if(BG_IMG[e.key]&&BG_IMG[e.key].naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;c.sy=Math.max(0,Math.round((BG_IMG[e.key].naturalHeight-H)*(BG_FOCUS[e.key]??.5)));x.drawImage(BG_IMG[e.key],0,-c.sy);c.noFlame=1;return c}  // short stages (Jamil's phone shows ~210 of 300 rows): crop top and bottom evenly, not just the bottom; hd2d shifts its lights by sy
+  if(BG_IMG[e.key]&&BG_IMG[e.key].naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;c.sy=Math.max(0,Math.round((BG_IMG[e.key].naturalHeight-H)*(BG_FOCUS[e.key]??.5)));x.drawImage(BG_IMG[e.key],0,-c.sy);c.noFlame=1;if(DOF)tiltShift(c);return c}  // short stages (Jamil's phone shows ~210 of 300 rows): crop top and bottom evenly, not just the bottom; hd2d shifts its lights by sy
   if(e.key==='Vane'&&VANE_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;  // GPT's counting room (tools/art/import_vane.py)
     const x=c.getContext('2d');x.imageSmoothingEnabled=false;const D=40;x.drawImage(VANE_BG,0,0,BGW-D,H,D,0,BGW-D,H);x.save();x.scale(-1,1);x.drawImage(VANE_BG,0,0,D,H,-D,0,D,H);x.restore();c.noFlame=1;return c}  // shifted right D px (Jamil: more sphere, less window); the gap mirrors the shelves
   if(e.scene.outdoor)return outdoorV2(e,H);
