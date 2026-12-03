@@ -1,0 +1,32 @@
+Vesper (Sister Morwen's crow): sprite sheet for my game, ONE reply. Attach: vesper_now.png, vesper_on_stage.png,
+example_frames.png, palette.js. Save GPT's reply as art/raw/vesper_gpt.png.
+
+I'm making a gothic pixel-art match-3 battle game. vesper_now.png is my current crow sprite, drawn in code (36x30 art pixels,
+each shown as an 8x8 block): it looks crude. vesper_on_stage.png shows it in the game, perched on the shoulder of Sister Morwen,
+a weary witch-nun. Please paint a much better crow, Vesper, in 8 frames for a sprite animation.
+
+Layout: ONE image, a 4x2 grid of 8 equal panels, each panel 288 x 240 pixels (that is 36 x 30 art pixels, each art pixel an
+8x8 block), with 24-pixel plain magenta gaps between panels. Background exactly flat pure magenta (#FF00FF), no shadow on it.
+The crow faces the image LEFT in every panel. In frames 1-6 she stands on the same spot (feet at the bottom centre of the
+panel, about 2 art pixels above the bottom edge), the same size in every frame; she fills about 3/4 of the panel height.
+
+1. PERCH: standing calmly, wings folded, head up, looking left.
+2. BLINK: exactly frame 1, eye closed (a lid line).
+3. LOOK: exactly frame 1, but the head turned toward the viewer, glancing out of the picture, sly.
+4. CAW: exactly frame 1, beak wide open, head thrust forward and up, throat feathers ruffled.
+5. FLAP UP: still standing on the spot, startled: both wings raised high and spread, feathers fanned, beak open.
+6. FLAP DOWN: still standing, wings swept down and out, feathers spread, body crouched a little.
+7. FLY UP: in flight, body level and stretched long, legs tucked under, wings raised high above the back.
+8. FLY DOWN: in flight, same body, wings swept down below the body.
+
+Look: a sleek, clever, slightly sinister carrion crow; blue-black feathers with a faint cold violet-blue sheen on the upper
+edges (moonlight from the image right), a heavy dark grey beak, a small bright violet eye with a pale glint, dark grey scaly
+legs and claws. Feather groups (wing coverts, primaries, tail) clearly readable as clean shapes. No blood, no gore.
+
+Style rules:
+- Hand-made pixel art at exactly that pixel size (each art pixel an 8x8 block): flat colour blocking, 3-4 tones per material
+  (dark, mid, light, a rare highlight) in clean clusters with hard edges. Match the finish of example_frames.png.
+- A clean hard near-black outline around the bird; curves step evenly.
+- Every pixel a colour from palette.js (the obsidian, midnight, violet and vsteel ramps suit her). No anti-aliasing,
+  gradients, blur, glow, grain or noise.
+- Plain magenta gaps, no borders, no text, no numbers.
