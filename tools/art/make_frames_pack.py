@@ -12,22 +12,22 @@ KEY = sys.argv[1]; low = KEY.lower()
 # who, pronoun, face (copy the game's face), weapon (in the image-RIGHT fist), temper (how the poses move), pieces in break order:
 # (what the piece is, what shows once it is gone)
 BRIEF = {
- 'Jack': dict(
-  who="Poor Jack, a gaunt, cringing beggar of a sea town who is secretly a hard cult captain (his whine hides real strength)",
+ 'Jack': dict(  # Jamil 3 Dec: GPT's reply 1 redesign is his choice (segmented leather armour, tan hood and cloak, one ring belt); not gaunt, he is really Lorcan
+  who="Poor Jack, a cringing beggar of a sea town who is secretly a hard, well-fed cult captain (his whine hides real strength)",
   pr='he',
-  face="a long gaunt face with hollow cheeks and deep lines, worried brows lifted in the middle, tired heavy-lidded eyes, a long "
-       "nose, a thin mouth, short grey-brown stubble, a shaved head with big ears; a man of about forty-five",
+  face="a long, lined face with worried brows lifted in the middle, tired heavy-lidded eyes, a long nose, a thin mouth, short "
+       "grey-brown stubble; a strong man of about forty-five, not starved",
   weapon="a short, worn knife with a plain wooden grip, held in his image-RIGHT fist",
   temper="He fights like a desperate man with a hidden trained streak: quick, low, mean, never graceful.",
   pieces=[
-   ("the two patched brown leather shoulder plates",
-    "his torn brown cloak, with its frayed teal rags, now lies straight over his shoulders and upper arms, as if the plates were never there"),
-   ("the brown leather hood (with its stitched seam and teal rag)",
-    "his bare shaved head and big ears, exactly as in jack_bare_ref.png; the cloak's collar lies around his neck"),
-   ("the upper of his two leather belts (the wide one with the square buckle)",
-    "the bottom of his laced leather jerkin; the lower belt stays"),
-   ("the laced leather jerkin",
-    "his gaunt chest wrapped in dirty pale bandages, one diagonal leather strap with a buckle across it, exactly as in jack_bare_ref.png")]),
+   ("the two segmented brown leather shoulder plates (with their rivets)",
+    "his dark brown tunic sleeves and the tan cloak lying straight over his shoulders, as if the plates were never there"),
+   ("the tan hood",
+    "his bare shaved head and ears; the tan cloak's collar lies around his neck"),
+   ("the leather belt with the round ring buckle",
+    "the plain dark brown tunic at his waist"),
+   ("the brown leather cuirass (the chest armour with the chevron plates)",
+    "his dark brown tunic, plain and a little worn, open at the neck")]),
 }
 B = BRIEF[KEY]; pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
 on, off = (Image.open(f'art/raw/{low}_rest_{s}.png').convert('RGBA') for s in ('on', 'off'))
