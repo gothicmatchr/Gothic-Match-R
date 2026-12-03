@@ -58,97 +58,102 @@ BRIEF['Kell'] = dict(exact=1, name='Keller',  # Jamil 3 Dec: keep his GPT look; 
    None,
    ("the rusty iron breastplate and its leather straps and buckles",
     "his off-white shirt and the same blue padded waistcoat that already shows at his sides, buttoned down the front")])
-BRIEF['Varro'] = dict(exact=1,
+BRIEF['Varro'] = dict(  # Jamil 3 Dec redesign: ponytail, woodland-green coat, mail pauldrons + mail chest sheet over the coat
   who="Varro of Szarronetska, a boastful highwayman of the salt-marsh road, all swagger and flourish, secretly a coward",
   pr='he',
-  face="a long, tired face with heavy-lidded brown eyes, worried brows, a straight nose, a full dark-brown beard and untidy "
-       "brown hair; about forty; the blue bandana hides his nose, mouth and beard while he wears it",
-  weapon="a long serrated knife held in his image-RIGHT fist", wname='knife',
+  face="a pudgy, round face with full, soft cheeks and smooth skin shading from under the eyes to the jaw, a slightly bulbous "
+       "nose, blue eyes, a short dark-brown beard; mousy light-brown hair pulled back tight into a ponytail; about forty; the blue "
+       "bandana covers his nose, mouth and beard while he wears it",
+  weapon="a long serrated knife", wname='knife',
   temper="He fights like a showy duellist: big flourishes and posing, then a startled flinch when anything comes back at him.",
-  hurt="he yelps and flinches away theatrically: eyes wide with fright, brows shot up, one forearm thrown up in front of his "
+  hurt="he yelps and flinches away theatrically: eyes wide with fright, brows shot up, his empty forearm thrown up in front of his "
        "face, shoulders turned away, knife held out wide",
-  note="The arms and fists in the reference are rough code placeholders laid over him: paint proper arms in his brown coat "
-       "sleeves and proper hands.",
-  pieces=[None,
-   ("the black bowler hat and the blue bandana over his nose and mouth", "his untidy brown hair and his bearded face"),
+  design="Outfit: a long woodland-green coat with a darker green collar, worn open; a dark grey buttoned waistcoat and a cream "
+         "shirt under it. Over the coat: plain, basic chain-mail pauldrons on both shoulders and a chain-mail sheet draped over "
+         "his chest, on top of the coat. A black bowler hat and a blue bandana tied over his nose and mouth.",
+  under="the woodland-green coat with its darker collar, the grey waistcoat and the cream shirt",
+  pieces=[("the two chain-mail pauldrons", "the woodland-green coat on his shoulders"),
+   ("the black bowler hat and the blue bandana", "his mousy hair pulled back into a ponytail and his round, bearded face"),
    None,
-   ("the rusty chain-mail vest", "his dark grey buttoned waistcoat and the cream shirt at his neck, inside his open brown coat")])
+   ("the chain-mail chest sheet", "his open woodland-green coat, the grey buttoned waistcoat and the cream shirt at his neck")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
 on, off = (Image.open(f'art/raw/{low}_rest_{s}.png').convert('RGBA') for s in ('on', 'off'))
 def mag(im, s):
   b = Image.new('RGBA', im.size, (255, 0, 255, 255)); b.alpha_composite(im); return b.convert('RGB').resize((im.width * s, im.height * s), Image.NEAREST)
-S, G, W, H = 4, 24, 180, 159
-sheet = Image.new('RGB', (3 * W * S + 2 * G, 2 * H * S + G), (255, 0, 255))
-for i in range(6): sheet.paste(mag(on, S), ((i % 3) * (W * S + G), (i // 3) * (H * S + G)))
+S = 4
 d = f'art/{low}_frames_pack'; os.makedirs(d, exist_ok=True)
-sheet.save(f'{d}/{low}_frames_ref.png'); mag(off, S).save(f'{d}/{low}_bare_ref.png')
-bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
-n = len(B['pieces'])
-def gone(k): return ', '.join(B['pieces'][i][0] for i in range(k) if B['pieces'][i])
-edits = ''
-rn = 1
+mag(on, S).save(f'{d}/{low}_rest_ref.png')
+if B.get('exact'):  # a redesign gets the framing ref only: the old face and bare look would fight the description
+  mag(off, S).save(f'{d}/{low}_bare_ref.png')
+  bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
+ATT = f'{low}_rest_ref.png, ' + (f'{low}_face_ref.png, {low}_bare_ref.png, ' if B.get('exact') else '') + 'example_frames.png, palette.js'
+NAME = B.get('name', KEY); n = len(B['pieces']); worn = [q for q in B['pieces'] if q]
+HAND = (f"{PO} {WN} is in the hand on the RIGHT side of the image as we look at {ob} ({po} own left hand); {po} other hand is "
+        f"empty. Whichever hand holds the {WN} in the resting pose holds it in every panel.")
+# Jamil 3 Dec, from GPT's own advice: design first (one resting pose, corrected a feature or two at a time), then the six-panel
+# sheet from the approved image, then one piece off per reply; three levels of instruction: style rules, character, task
+STYLE = f"""- Hand-made pixel art at the pixel size of {low}_rest_ref.png (each art pixel a 4x4 block); flat colour blocking with 3-4
+  tones per material (dark, mid, light, a rare highlight) in clean clusters with hard edges; every pixel a colour from palette.js.
+- Matte materials; metal dull and worn with one small highlight each.
+- Plain even light from the upper left. Clean hard dark outlines; curves step evenly.
+- Smooth flat skin and cloth: clean shapes, no grain, speckle, scratches, pores or photo wrinkles; no blur, gradients or glow.
+- Background flat pure magenta (#FF00FF) with no shadow; no borders, text or numbers.
+- No blood and no wounds anywhere; skin marks only where the character description names them."""
+CHAR = f"""{NAME}: {B['who']}.
+- Face: {B['face']}. Keep {po} character: a real, unglamorous face.
+- Weapon: {B['weapon']}. {GRIP} {HAND}
+- Wears, outermost first (each comes off in a later reply): {'; '.join(q[0] for q in worn)}. Under them: {B.get('under', 'what ' + low + '_bare_ref.png shows' if B.get('exact') else 'their clothes')}.
+- {B['temper']}""" + (f"\n- {B['design']}" if B.get('design') else '') + (f"\n- {B['note']}" if B.get('note') else '')
+LOOK = ("Keep the look of the reference exactly: every garment, colour and proportion." if B.get('exact') else
+        f"{low}_rest_ref.png shows the framing and pixel size only; paint {ob} as the character description says, wherever it differs.")
+POSES = f"""1. top left, IDLE: the approved resting pose, unchanged.
+2. top middle, WIND-UP: the {WN} arm drawn up and back, the fist beside {po} shoulder at chin height, elbow out and down, the {TIP}
+   pointing up and back; shoulders turned a little toward the {WN} side; eyes narrowed, brows down.
+3. top right, STRIKE: {pr} lunges and {B.get('slash', 'slashes')} down across {po} body to the other side, the {WN} arm nearly straight,
+   the fist low by {po} opposite hip; torso leaning forward and twisting, head forward and a little down, teeth bared.
+4. bottom left, HURT: {B.get('hurt', pr + ' recoils from a blow: head snapped back, eyes squeezed shut, brows pinched, mouth open in a grimace, shoulders hunched, arms pulled in close, fists low')}.
+5. bottom middle, DEFEATED: beaten, {pr} slumps where {pr} stands: head bowed, eyes closed, shoulders dropped and rounded, arms
+   hanging limp, the {WN} loose in {po} fingers; the same size as panel 1.
+6. bottom right, THRUST: {B.get('stab', 'a quick stab')} straight at the viewer: the {WN} arm drives toward the bottom centre of the
+   panel, foreshortened, the {TIP} toward us; head and shoulders leaning in behind it, eyes fixed hard."""
+edits = ''; rn = 2
 for k in range(1, n + 1):
   if not B['pieces'][k - 1]: continue  # a piece this foe doesn't wear: no reply, the importer reuses the state before
   what, under = B['pieces'][k - 1]; rn += 1
-  edits += f'''
-=== Reply {rn} (no attachment; save as art/raw/{low}_w{k}_gpt.png) ===
-Now the same six-panel image as your last one, with ONE change: remove {what}. Where it was: {under}.
-Everything else stays exactly as in your last image, pixel for pixel: the same six poses, the same places and sizes in every
-panel, the same face and expression in each panel, the same {WN} in the same hand, the same colours.
-Hands, arms and the {WN} do not move. Nothing new appears
-(no straps, buckles, torn bits or marks left behind). Plain magenta background and gaps, no borders, no text.
-'''
-nr = 1 + sum(1 for q in B['pieces'] if q)
-EXACT = (f"- Keep {po} look PRECISELY as in the reference: every garment, colour, proportion, scar and detail. Do not redesign,\n"
-         f"  restyle or improve anything; only the pose and expression change.\n") if B.get('exact') else ''
-NAME = B.get('name', KEY)
-txt = f'''{NAME}: whole-figure frames for my game, {nr} replies in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
-{low}_face_ref.png, {low}_bare_ref.png, example_frames.png, palette.js. Replies 2-{nr} are text only (same chat).
+  edits += f"""
+=== Reply {rn} (text only; save as art/raw/{low}_w{k}_gpt.png) ===
+The same six-panel image as your last one with one change: {what} taken off. Where {'they were' if what.split()[1:2] in (['two'],) or what.endswith('s') else 'it was'}, paint {under}.
+Every panel keeps its pose, place, size, face, expression, colours, hands and {WN} exactly as in your last image; the picture
+shows only what was under the piece. Plain magenta background and gaps.
+"""
+FACEREF = f' {PO} face is the face in {low}_face_ref.png.' if B.get('exact') else ''
+txt = f"""{NAME}: one new GPT chat. Attach to reply 1: {ATT}.
+How the chat runs: reply 1 = one resting pose (the design). Correct it in the same chat, one or two features per message, saying
+what you want to see, until it is right; save the approved one as art/raw/{low}_rest_gpt.png. Then reply 2 = the six-panel sheet
+from it, then one text-only reply per armour piece taken off.
 
-=== Reply 1 (save as art/raw/{low}_w0_gpt.png) ===
-I'm making a gothic pixel-art match-3 battle game. {low}_frames_ref.png shows my enemy {B['who']}, six identical copies in a 3x2
-grid on magenta. I need {ob} in six poses, like the frames of a fighting-game animation; the game swaps the whole picture
-between them. Repaint each panel into its pose. example_frames.png shows another character done this way: copy its finish and
-how much the poses move, nothing of her look.
+=== Reply 1 (attach the files above) ===
+I'm making a gothic pixel-art match-3 battle game. Paint my enemy {NAME} in ONE resting pose, as one picture the size of
+{low}_rest_ref.png: head and shoulders down to the waist, facing the viewer, the head where the reference has it, the figure cut off
+at the bottom edge like the reference. {LOOK}{FACEREF}
 
-1. top left, IDLE: standing at rest as in the reference, {po} weapon held low, calm.
-2. top middle, WIND-UP: {pr} draws the weapon arm (image-RIGHT) up and back, the fist beside {po} image-right shoulder at chin
-   height, elbow out and down, {TIP} pointing up and back; shoulders turn a little to the image right, eyes narrowed, brows down.
-3. top right, STRIKE: {pr} lunges and {B.get('slash', 'slashes')} down across {po} body to the image LEFT, the weapon arm nearly straight, the fist low
-   by {po} image-left hip; torso leans forward and twists, head forward and a little down, teeth bared in effort.
-4. bottom left, HURT: {B.get('hurt', pr + ' recoils from a blow: head snapped back, eyes squeezed shut, brows pinched, mouth open in a grimace, shoulders hunched, arms pulled in close, fists low')}.
-5. bottom middle, DEFEATED: beaten, {pr} slumps: head bowed, eyes closed, shoulders dropped and rounded, arms hanging limp,
-   the weapon hanging loosely from {po} fingers. Standing, not fallen. Same size as panel 1.
-6. bottom right, THRUST: {B.get('stab', 'a quick stab')} straight at the viewer: the weapon arm drives forward toward the bottom centre of the
-   panel, foreshortened, the {TIP} toward us; head and shoulders lean in behind it, eyes fixed hard.
-{B['temper']}
-{B.get('note', '')}
+STYLE RULES (they hold for every reply in this chat):
+{STYLE}
 
-MOST IMPORTANT:
-{EXACT}- The SAME {'woman' if pr == 'she' else 'man'} in all six panels, the same size as the reference: same face, same clothes, same armour, same
-  colours. Copy {ob} from the reference and only move what the pose needs. Head stays about where it is in the reference.
-- {PO} face is the face in {low}_face_ref.png: {B['face']}. Keep {po} character; do NOT make {ob} younger, prettier, smoother or
-  more heroic, and no big anime eyes. Only the expression changes from panel to panel.
-- Weapon: {B['weapon']}. {GRIP} Fingers wrap
-  the grip simply and clearly; no extra or missing fingers.
-- Arms as thick as in the reference.{' The shoulder armour sits on the shoulders and turns with the arms.' if B['pieces'][0] else ''}
-- What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what
-  {low}_bare_ref.png shows. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
-- Fully inside each panel, same panel size and layout as the reference, plain magenta gaps, no borders, no text, no numbers.
-- The figure is cut off at the SAME height in all six panels (the bottom edge of each panel cuts the body at the same line).
-- Background exactly flat pure magenta (#FF00FF), no shadow on it.
-- No blood, no wounds, no new marks on the skin in any panel (keep only what the reference shows).
+CHARACTER:
+{CHAR}
 
-Style rules:
-- Hand-made pixel art, the same pixel size as the reference (each art pixel a 4x4 block): flat colour blocking, 3-4 tones per
-  material (dark, mid, light, a rare highlight) in clean clusters with hard edges.
-- Matte; metal dull and worn with one small highlight, no glare streaks.
-- Plain even light from the upper left. No rim light, no glow, no bloom.
-- No grain, no speckle, no noise, no fine scratches, no skin pores or photo wrinkles.
-- Clean hard dark outlines; curves step evenly. Every pixel a colour from palette.js. No anti-aliasing, gradients or blur.
-{edits}'''
+TASK: the resting pose: standing calm, {po} {WN} held low.
+
+=== Reply 2 (text only, once the resting pose is approved; save as art/raw/{low}_w0_gpt.png) ===
+Now a six-panel sheet of this exact character, 3 across and 2 down, each panel the size of your resting pose, on plain magenta with
+magenta gaps (example_frames.png shows the layout and how much the poses move). The same character in every panel: the same face,
+hair, clothes, armour, colours and size, the head in the same place, the figure cut off at the same height. Only pose and expression
+change:
+{POSES}
+{edits}"""
 open(f'{d}/0_prompt.txt', 'w').write(txt)
 import shutil
 shutil.copy('js/palette.js', d); shutil.copy('art/raw/isolde_frames3_gpt.png', f'{d}/example_frames.png')
