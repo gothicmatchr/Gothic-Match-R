@@ -72,6 +72,7 @@ p0 = S[0][0]; ptop = np.nonzero((~key(p0)).sum(1) > 3)[0][0]
 k = (p0.shape[0] - ptop) / (H - gtop)
 DK = float(next((v[5:] for v in sys.argv if v.startswith('--dk=')), 0))  # dark-line keep share (0 = off)
 DARK = QL[:, 0] < 28
+EYE = (QL[:, 0] > 62) & (np.abs(QL[:, 1]) < 12) | (QL[:, 2] < -8)  # eye whites (pale, unsaturated) and blue irises
 def snap(p):
   lab = ((tolab(p)[..., None, :] - QL) ** 2).sum(-1).argmin(-1); bg = key(p); lab[bg] = NQ
   lab[ndimage.binary_dilation(bg, iterations=1) & ~bg] = NQ  # the magenta-blended edge goes with the background
@@ -86,7 +87,7 @@ def snap(p):
       bc = np.bincount(blk, minlength=NQ + 1); v = bc.argmax()
       if DK and v < NQ and not DARK[v]:  # thin dark lines (eyes, brows, mouth, nostrils) outvoted by skin: keep them
         dk = bc[:NQ] * DARK
-        if dk.sum() >= DK * len(blk): v = dk.argmax()
+        if dk.sum() >= DK * len(blk) and not (bc[:NQ] * EYE).any(): v = dk.argmax()  # never over an eye's white or iris
       if v < NQ: o[y, x] = [*Q[v], 255]
   l2, n = ndimage.label(o[..., 3] > 0, np.ones((3, 3))); sz = ndimage.sum(o[..., 3] > 0, l2, range(1, n + 1))
   for i in range(n):
