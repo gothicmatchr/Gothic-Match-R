@@ -315,7 +315,8 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+foe.key+' recovers +'+h+'</span>','foe')}
-    else{const h=Math.min(Math.round(greens*2*mult),MAXHP-hp);hp+=h;pendHeal.me+=h;renderMe();if(h)Sfx.fx('heal')}
+    else{const h=Math.min(Math.round(greens*3*mult),MAXHP-hp);  // Jamil 3 Dec: 3 HP per Plus gem (was 2)
+     hp+=h;pendHeal.me+=h;renderMe();if(h)Sfx.fx('heal')}
   }
   if(isMatch&&reds&&slideHit){  // Diamonds that cascade in and match burn no one: only a slide's own match hurts (Jamil 2 Dec)
     hurtMe(burnOf(reds,1),'Diamonds burn me',true);
