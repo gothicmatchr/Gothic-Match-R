@@ -1766,7 +1766,7 @@ function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
   smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
-  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if((quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+1.2))erupt()}  // not while the board refills (Jamil: watch the fill)
+  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if((quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+.3))erupt()}  // not while the board refills (Jamil: watch the fill), but never held past ~1.5 s (Jamil 3 Dec: sparkles lingered up to 2.8 s)
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
   for(const s of strikes){s.t+=dt;if(s.t>=0&&!s.fired){s.fired=1;
     burstFx(s.x,s.y,s.arm?['#eceef2','#c4cad2','#e8d08a','#ffffff']:['#f4ecdc','#d8ccb4','#a89880'],s.arm?6:4,cell*3);fxAnim('strike',s.x,s.y);
