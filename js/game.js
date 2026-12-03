@@ -2044,7 +2044,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(s===1&&!g.dark)HD.gemLight(ctx,g,(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.gild&&g.t===SP&&s===1)gildMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.gild&&g.t===SP&&s===1)gildMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));

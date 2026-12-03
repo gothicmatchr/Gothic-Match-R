@@ -115,7 +115,7 @@ const HD=(()=>{
      steps (the lit rims of pipes and stones). Shown on #hdRelit by CSS opacity alone: a swell in, a hold, a slow fade; never a strobe.
      Board side: a stepped bloom under each popped gem, and a star of pixel rays where a special gem is forged. */
   const RL=/[?&]relight/.test(location.search),KR={0:'violet',1:'sapphire',2:'emerald',3:'gold',4:'amethyst',5:'garnet',6:'sapphire',7:'verdigris',8:'gold'};
-  let relCv=null,litCache={},rel=null,blooms=[],stars=[],lights=[];const bloomC={};
+  let relCv=null,litCache={},rel=null,blooms=[],stars=[];const bloomC={};
   function lit(rp){if(litCache[rp])return litCache[rp];const bg=$('bg');let d;try{d=bg.getContext('2d').getImageData(0,0,W,H)}catch(e){return null}
     const R=RAMPS[rp].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]),n=R.length,a=d.data,L=new Float32Array(W*H);
     for(let i=0;i<W*H;i++)L[i]=(a[i*4]*.3+a[i*4+1]*.59+a[i*4+2]*.11)/255;
@@ -124,15 +124,15 @@ const HD=(()=>{
     const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').putImageData(d,0,0);return litCache[rp]=c}
   function relight(t,peak,hold){if(!on||!RL||!layer)return;const rp=KR[t]||'gold';if(rel&&rel.v>peak*.8&&performance.now()<rel.t0+rel.hold*1000)return;  // a stronger light already up
     const c=lit(rp);if(!c)return;if(!rel||rel.rp!==rp){const x=relCv.getContext('2d');if(relCv.width!==W||relCv.height!==H){relCv.width=W;relCv.height=H}x.clearRect(0,0,W,H);x.drawImage(c,0,0)}
-    rel={rp,peak,hold:hold||.25,t0:performance.now(),v:rel?rel.v:0};if(peak>=.6){lights.push({all:1,t0:performance.now()});busy(2600)}}
+    rel={rp,peak,hold:hold||.25,t0:performance.now(),v:rel?rel.v:0}}
   function relTick(now){if(!rel)return;const T=(now-rel.t0)/1000,up=.16,dn=1.1;
     let v=T<up?rel.v+(rel.peak-rel.v)*T/up:T<up+rel.hold?rel.peak:rel.peak*Math.max(0,1-(T-up-rel.hold)/dn);
     relCv.style.opacity=(Math.round(v*20)/20).toFixed(2);if(T>up+rel.hold+dn){rel=null;relCv.style.opacity=0}else rel.vNow=v}
   function busy(ms){if(typeof fxBusyUntil!=='undefined')fxBusyUntil=Math.max(fxBusyUntil,performance.now()+ms)}
   function bloomPool(rp){if(bloomC[rp])return bloomC[rp];const n=24,c=document.createElement('canvas');c.width=c.height=n;const R=RAMPS[rp],m=R.length-1;
     paint(c.getContext('2d'),n,n,(X,Y)=>{const d=Math.hypot(X+.5-n/2,Y+.5-n/2)/(n/2);return d<1?[R[d<.3?m:d<.6?m-1:m-2],(1-d)*1.1]:null});return bloomC[rp]=c}
-  function bloom(x,y,t,big){if(!on||!RL||blooms.length>40)return;blooms.push({x,y,rp:KR[t]||'gold',t0:performance.now(),big:big?1:0});if(lights.length<40)lights.push({x,y,r:big?3:2.2,t0:performance.now()});busy(1800)}
-  function forge(x,y,t){if(!on||!RL)return;stars.push({x,y,rp:KR[t]||'gold',t0:performance.now()});lights.push({x,y,r:3.5,t0:performance.now()});busy(2000);relight(t,.65,.2)}
+  function bloom(x,y,t,big){if(!on||!RL||blooms.length>40)return;blooms.push({x,y,rp:KR[t]||'gold',t0:performance.now(),big:big?1:0});busy(400)}
+  function forge(x,y,t){if(!on||!RL)return;stars.push({x,y,rp:KR[t]||'gold',t0:performance.now()});busy(800);relight(t,.65,.2)}
   function drawBoard(ctx,cell){const now=performance.now();if(!blooms.length&&!stars.length)return;ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation='lighter';
     for(const b of blooms){const k=(now-b.t0)/350;if(k>=1)continue;const s=cell*(1.3+b.big*.5)*(.7+.3*Math.sqrt(k)),a=k<.2?1:1-(k-.2)/.8;ctx.globalAlpha=a>.66?.9:a>.33?.55:.25;
       ctx.drawImage(bloomPool(b.rp),(b.x+.5)*cell-s/2,(b.y+.5)*cell-s/2,s,s)}
@@ -142,35 +142,6 @@ const HD=(()=>{
       for(let i=0;i<8;i++){const ang=i*Math.PI/4+.12,len=cell*(i%2?1.1:2.3)*grow,dx=Math.cos(ang),dy=Math.sin(ang);
         for(let r=cell*.35;r<len;r+=u){const e=r/len;ctx.globalAlpha=(fade>.5?.9:.5)*(e<.5?1:e<.8?.55:.25);ctx.fillStyle=R[e<.5?R.length-1:R.length-2];
           ctx.fillRect(Math.round((cx+dx*r)/u)*u-u/2,Math.round((cy+dy*r)/u)*u-u/2,u,u)}}}
-    ctx.restore();blooms=blooms.filter(b=>now-b.t0<350);stars=stars.filter(s=>now-s.t0<650);lights=lights.filter(l=>now-l.t0<2600)}
-  /* Glass gems (Jamil's friend, 3 Dec: light on solid gems reads as paint; gems need to show light passing through). Shield first.
-     When a burst goes off nearby, the light reaches the gem (later the further it is): the facets on the side facing it brighten,
-     a band of light crosses the gem along the light's path, and a spark leaves the far edge, as if the light came out the other side.
-     All clipped to the gem's own art pixels, in its own ramp. A power sends the light up through every Shield, row by row. */
-  const GLASS={1:'sapphire'},GSLOW=2.4,gInfo=new Map(),scr=document.createElement('canvas');
-  function info(im){let I=gInfo.get(im);if(I)return I;const P=im.width,gg=Math.round(P*.015),un=(P-2*gg)/28;let d;try{d=im.getContext('2d').getImageData(0,0,P,P).data}catch(e){return null}
-    const op=new Uint8Array(784);for(let j=0;j<28;j++)for(let i=0;i<28;i++){const X=Math.floor(gg+(i+.5)*un),Y=Math.floor(gg+(j+.5)*un);op[j*28+i]=d[(Y*P+X)*4+3]>200?1:0}
-    I={P,gg,un,op,half:[],far:[]};gInfo.set(im,I);return I}
-  const DIRS=[...Array(8)].map((_,k)=>[Math.cos(k*Math.PI/4),Math.sin(k*Math.PI/4)]);
-  function half(im,I,k){if(I.half[k])return I.half[k];const c=document.createElement('canvas');c.width=c.height=I.P;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='destination-in';
-    const[dx,dy]=DIRS[k];for(let j=0;j<28;j++)for(let i=0;i<28;i++){const v=((i-13.5)*dx+(j-13.5)*dy)/14;if(v<.1)continue;x.globalAlpha=v>.45?1:.5;x.fillRect(I.gg+i*I.un,I.gg+j*I.un,I.un+.5,I.un+.5)}
-    return I.half[k]=c}
-  function far(I,k){if(I.far[k])return I.far[k];const[dx,dy]=DIRS[k];let best=null,bv=-9;for(let j=0;j<28;j++)for(let i=0;i<28;i++)if(I.op[j*28+i]){const v=(i-13.5)*dx+(j-13.5)*dy-Math.abs((i-13.5)*dy-(j-13.5)*dx)*.6;if(v>bv){bv=v;best=[i,j]}}return I.far[k]=best}
-  function gemLight(ctx,g,X,Y,w,h){if(!on||!RL||!GLASS[g.t]||!lights.length)return;const im=typeof sprites!=='undefined'&&sprites[g.t];if(!im)return;const I=info(im);if(!I)return;
-    const now=performance.now();let L=null,T=0,tx=0,ty=-1,bd=1e9;
-    for(const l of lights){if(l.all){const t=(now-l.t0)/1000/GSLOW-(6-g.y)*.05;if(t>=0&&t<.6&&bd>99){bd=99;L=l;T=t;tx=0;ty=-1}continue}
-      const dx=g.x-l.x,dy=g.y-l.y,d=Math.hypot(dx,dy);if(!d||d>l.r||d>=bd)continue;const t=(now-l.t0)/1000/GSLOW-d*.06;if(t<0||t>.6)continue;bd=d;L=l;T=t;tx=dx/d;ty=dy/d}
-    if(!L)return;const kT=Math.round(Math.atan2(ty,tx)/(Math.PI/4)+8)%8,kS=(kT+4)%8,R=RAMPS[GLASS[g.t]],m=R.length-1,sx=w/I.P,sy=h/I.P;
-    ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation='lighter';
-    // 1) the near facets catch the light
-    const a1=T<.1?T/.1:Math.max(0,1-(T-.1)/.3);if(a1>0){ctx.globalAlpha=a1>.66?.6:a1>.33?.4:.2;ctx.drawImage(half(im,I,kS),X,Y,w,h)}
-    // 2) a band of light crosses the gem along the light's path
-    if(T>.06&&T<.42){const p=-1.1+(T-.06)/.36*2.2,[dx,dy]=DIRS[kT];if(scr.width!==I.P){scr.width=scr.height=I.P}const x=scr.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,I.P,I.P);
-      for(let j=0;j<28;j++)for(let i=0;i<28;i++){if(!I.op[j*28+i])continue;const v=Math.abs(((i-13.5)*dx+(j-13.5)*dy)/14-p);if(v>.22)continue;x.fillStyle=R[v<.09?m:m-1];x.globalAlpha=v<.09?1:.6;x.fillRect(I.gg+i*I.un,I.gg+j*I.un,I.un+.5,I.un+.5)}
-      x.globalAlpha=1;ctx.globalAlpha=.85;ctx.drawImage(scr,X,Y,w,h)}
-    // 3) the light leaves by the far edge: a small pixel spark
-    if(T>.3&&T<.56){const f=far(I,kT);if(f){const a=1-Math.abs(T-.4)/.16,u=I.un*sx,cx=X+(I.gg+(f[0]+.5)*I.un)*sx,cy=Y+(I.gg+(f[1]+.5)*I.un)*sy,arm=a>.5?2:1;ctx.globalAlpha=a>.5?.95:.55;ctx.fillStyle=R[m];
-      ctx.fillRect(cx-u/2,cy-u/2,u,u);ctx.fillStyle=R[m-1];for(let q=1;q<=arm;q++){ctx.fillRect(cx-u/2+q*u,cy-u/2,u,u);ctx.fillRect(cx-u/2-q*u,cy-u/2,u,u);ctx.fillRect(cx-u/2,cy-u/2+q*u,u,u);ctx.fillRect(cx-u/2,cy-u/2-q*u,u,u)}}}
-    ctx.restore()}
-  return{get on(){return on},get relight(){return RL},gemLight,bake,moment(){if(on)shaft=1},five(t){if(on){shaft=Math.max(shaft,.7);sweep=1;if(t!==undefined)relight(t,.85,.35)}},under,over,lightUp:relight,bloom,forge,drawBoard}
+    ctx.restore();blooms=blooms.filter(b=>now-b.t0<350);stars=stars.filter(s=>now-s.t0<650)}
+  return{get on(){return on},get relight(){return RL},bake,moment(){if(on)shaft=1},five(t){if(on){shaft=Math.max(shaft,.7);sweep=1;if(t!==undefined)relight(t,.85,.35)}},under,over,lightUp:relight,bloom,forge,drawBoard}
 })();
