@@ -1,0 +1,54 @@
+Attach: isolde_frames_ref.png, palette.js. Paste reply 1 in a NEW chat. Then send isolde_frames_ref_bare.png with reply 2.
+(Whole-figure frames, 3 Dec 2026: Jamil rejected moving arm layers and the still bust. Each frame is the WHOLE figure, swapped whole.)
+
+---
+
+I'm making a gothic pixel-art match-3 battle game. isolde_frames_ref.png shows my enemy Isolde (a cold cult enforcer in
+leather, red hair, feathered cap) four times, identical, in a 2x2 grid on a magenta background. I need her in four poses, like
+the frames of a fighting-game animation, so I can swap the whole picture between them. Repaint panels 2, 3 and 4 into the poses
+below. Leave panel 1 exactly as it is.
+
+1. top left, IDLE: unchanged.
+2. top right, WIND-UP: she draws her weapon arm (the image-RIGHT arm) up and back, the closed fist beside her image-right
+   shoulder at about chin height, elbow out and down. Her shoulders turn a little to the image right and she leans back slightly.
+   Eyes narrowed, brows down, mouth set hard. Her other arm comes forward across her waist for balance.
+3. bottom left, STRIKE: she lunges in and slashes down across her body: the weapon arm sweeps down to the image LEFT, nearly
+   straight, the closed fist low by her image-left hip. Her torso leans forward and twists to the image left, her head comes
+   forward and a little down, teeth bared in effort. Her other arm swings back behind her.
+4. bottom right, HURT: she recoils from a blow: head snapped back and turned a little to the image left, eyes squeezed shut,
+   brows pinched up, mouth open in a grimace. Shoulders hunched up, both arms pulled in close to her body, fists low.
+
+MOST IMPORTANT:
+- She is the same person in all four panels: same size, same face, same hair, same cap and feather, same clothes, same armour,
+  same colours. Do not make her bigger, slimmer or more detailed than panel 1. Copy her straight from panel 1 and only move
+  what the pose needs. Her head stays about where it is in panel 1 (it may shift a little with the lean).
+- Her arms stay as thick as in panel 1 (upper arm about as wide as her face). No slim, long arms.
+- Closed EMPTY fists: fingers curled tight, nothing in the hands. NO knife, no weapon at all (I draw the knife in code).
+- The shoulder plates (pauldrons) sit on her shoulders and turn with the arms.
+- Her face is never covered by a fist or arm.
+- Everything stays fully inside its panel. Same panel size and layout as the reference, plain magenta gaps between the panels,
+  no borders, no lines, no frames, no text, no numbers.
+- Background exactly flat pure magenta (#FF00FF), no shading, no shadow on it (I cut it out).
+- Each art pixel is a 4x4 block, the same pixel size as panel 1.
+
+Style rules:
+- Hand-made pixel art, not a rendered illustration: flat colour blocking, simplified shapes, unblended colours. Each material
+  gets 3-4 tones (dark, mid, light, a rare highlight) in clean clusters with hard edges.
+- Matte: cloth, skin and leather are matte; metal dull and worn with one small highlight, no glossy sheen, no glare streaks.
+- Plain, even light from the upper left. No rim light, no glow, no bloom, no deep shadows.
+- No grain, no speckle, no noise texture, no fine scratches, no skin pores or photo wrinkles.
+- Curves and edges step evenly (1-1-2-2 pixels), no ragged stair-steps. Clean hard outlines in the darkest obsidian tones.
+- Every pixel a colour from palette.js. No anti-aliasing, no gradients, no blur.
+- No blood anywhere.
+
+---
+
+Reply 2 (attach isolde_frames_ref_bare.png):
+
+This is the same Isolde after her armour has been broken off: no cap, no shoulder plates, no leather vest, torn blue blouse.
+Paint the same four poses as your last image, identical in every way (same pose, same place, same size per panel), but wearing
+what this reference shows. Same rules: panel 1 unchanged, empty closed fists, no knife, flat magenta background.
+
+---
+
+Save GPT's replies as art/raw/isolde_frames_gpt.png and art/raw/isolde_frames_bare_gpt.png.

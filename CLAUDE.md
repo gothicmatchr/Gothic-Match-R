@@ -63,6 +63,10 @@ Then: Jamil's playtest feedback and battle reports; then the pre-launch checklis
 store assets, privacy policy, closed test).
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **3 Dec: still bust REJECTED (Jamil: too static, code faces bad). Next = whole-figure painted frames** (Jamil's pick): GPT paints
+  the WHOLE figure in 4 frames (idle, wind-up, strike, hurt; empty fists, knife in code), armoured + bare sheets (pieces = diff).
+  Pack art/isolde_frames_gpt.zip (prompt tools/art/isolde_frames_gpt_prompt.txt, refs art/refs/isolde_frames_ref(_bare).png).
+  Waiting on GPT's replies -> art/raw/isolde_frames(_bare)_gpt.png, then write the importer. Bust code still live (BUSTK) until replaced.
 - **Pivot (2 Dec, late): "still bust" prototype on Isolde (live on main; `&bust=0` = the painted pose frames).** Jamil judged
   pose frames too fragile; agreed: the painted figure stays whole (rest frame 0), life comes from code. Faces = calm face + a few
   pixels (pixel.js FACE_OPS: blink, talk t1/t2 while #speech types, hurt, angry; no GPT faces). Strikes blunge/bdouble (pose.js):
