@@ -25,7 +25,8 @@ for f in range(6):
         m=refm&(c[...,3]>0); e=np.abs(c[...,:3]-ref[...,:3]).sum(-1)[m].mean() if m.sum()>500 else 1e9
         if best is None or e<best[0]: best=(e,dx+ox-720,dy+oy)
     if s==4: B4=best
-    e,dx,dy=B4 if s<2 else best; rep.append((f,s,round(e),dx-ox+720,dy-oy))
+    e,dx,dy=(B4[0],B4[1]+ox-4*W,B4[2]) if s<2 else best;  # hat/hood states: the bare state's head position, in this cell
+    rep.append((f,s,round(e),dx-ox+720,dy-oy))
     if f==3: continue  # hurt frame keeps GPT's wide eyes
     dy+={1:1,5:1}.get(f,0)
     CR.append((f,s,dx,dy))
