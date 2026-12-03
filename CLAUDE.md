@@ -76,6 +76,8 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **3 Dec, later: frames2 = GPT paints the dagger in her hand** (no code knife): art/raw/isolde_frames2(_bare)_gpt.png,
+  `import_frames.py ramps.json Isolde frames2` (REG2 = break regions in final grid coords). Live on main, waiting on Jamil.
 - **3 Dec: whole-figure painted frames, Isolde live on main** (still bust rejected: too static, code faces bad). GPT painted the
   WHOLE figure 4x (0 idle, 1 wind-up, 2 strike, 3 hurt), armoured + bare (art/raw/isolde_frames(_bare)_gpt.png, prompt
   tools/art/isolde_frames_gpt_prompt.txt; GPT changed her outfit a little: red bodice, cream sleeves). `import_frames.py ramps.json

@@ -10,6 +10,7 @@ R = json.load(open(sys.argv[1])); KEY = sys.argv[2]; low = KEY.lower(); W, H = 1
 src = open('js/enemies.js').read(); m = re.search(r"key:'%s'[^\n]*?ramps:\[([^\]]*)\]" % KEY, src)
 fams = [f.strip(" '") for f in m.group(1).split(',')] if m else list(R)
 P = np.array([[int(h[i:i+2], 16) for i in (1, 3, 5)] for f in fams for h in R[f]], float)
+SET = sys.argv[3] if len(sys.argv) > 3 else 'frames'  # 'frames2' = GPT painted the dagger in the hand itself (3 Dec): no code knife
 key = lambda c: (c[..., 0] > 170) & (c[..., 2] > 170) & (c[..., 1] < 120)
 def panels(path):
   a = np.asarray(Image.open(path).convert('RGB'), float); h, w = a.shape[:2]
@@ -28,7 +29,7 @@ def snap(p, k, ox, oy):
       blk = p[max(0, int(cy - k * .3)):int(cy + k * .3) + 1, max(0, int(cx - k * .3)):int(cx + k * .3) + 1].reshape(-1, 3)
       c = np.median(blk, 0)
       if key(c[None])[0]: continue
-      o[y, x] = [*P[((P - c) ** 2).sum(1).argmin()].astype(int), 255]
+      o[y, x] = [*P[((P - c) ** 2).sum(1).argmin()].astype(int), 255]  # nearest RGB (Lab tried 3 Dec: skin went salmon; GPT's hat is red-brown itself)
   lab, n = ndimage.label(o[..., 3] > 0, np.ones((3, 3))); sz = ndimage.sum(o[..., 3] > 0, lab, range(1, n + 1))
   for i in range(n):
     if sz[i] < 12: o[lab == i + 1] = 0
@@ -42,6 +43,11 @@ REG = {'Isolde': [
   {0: [('e', 58, 77, 21, 17), ('e', 133, 72, 18, 16)], 1: [('e', 90, 12, 31, 13), ('r', 103, 0, 124, 16)], 2: [('r', 68, 116, 128, 130)]}]}
 # the knife (GPT paints empty fists): where the blade leaves the fist, angle (0 = right, -90 = up), length, half-width, guard;
 # fist = circle whose skin pixels are put back over the hilt so the fingers close round it
+REG2 = {'Isolde': [  # frames2 (GPT's own dagger): regions in the final frame grid (no SC mapping)
+  {0: [('e', 60, 95, 16, 15), ('e', 128, 90, 12, 10)], 1: [('r', 42, 10, 126, 44)], 2: [('r', 68, 138, 122, 152)]},
+  {0: [('e', 62, 105, 15, 13), ('e', 125, 105, 12, 10)], 1: [('r', 48, 18, 126, 50)], 2: [('r', 68, 143, 122, 157)]},
+  {0: [('e', 63, 82, 17, 13), ('e', 118, 85, 12, 10)], 1: [('r', 46, 16, 123, 52)], 2: [('r', 68, 128, 116, 145)]},
+  {0: [('e', 62, 90, 16, 13), ('e', 125, 90, 12, 10)], 1: [('r', 50, 18, 124, 52)], 2: [('r', 68, 126, 126, 140)]}]}
 KN = {'Isolde': {'ramp': 'violet', 'guard': 'gold', 'frames': [
   None,                                         # idle: the fist is below the stage, so no knife (it floated)
   ((117, 58), -70, 26, 2, 4, (117, 65, 9)),     # wind-up: fist by the shoulder, point up and back
@@ -87,7 +93,8 @@ def knife(f, x0, y0, ang, L, hw, gl, fist):
       put(f, x0 - dx * (1.5 + t) + nx * s_, y0 - dy * (1.5 + t) + ny * s_, OUT if abs(s_) > .6 else rgb(R['leather'][2]))
   cx, cy, r = fist; m = ((xx - cx) ** 2 + (yy - cy) ** 2 <= r * r) & np.array([[FAMS.get(tuple(p[:3])) in ('skin', 'flush') and p[3] > 0 for p in row] for row in keep])
   f[m] = keep[m]  # the fingers close over the grip
-A, _ = panels(f'art/raw/{low}_frames_gpt.png'); B, _ = panels(f'art/raw/{low}_frames_bare_gpt.png')
+A, _ = panels(f'art/raw/{low}_{SET}_gpt.png'); B, _ = panels(f'art/raw/{low}_{SET}_bare_gpt.png')
+if SET != 'frames': REG = REG2; KN[KEY]['frames'] = [None] * 4; MX = MY = lambda v: v; sc = 1
 out = np.zeros((4 * H, 5 * W, 4), np.uint8)
 for f in range(4):
   pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1)
