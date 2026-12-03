@@ -20,7 +20,7 @@ def panels(path):
     c = np.nonzero(v[int(n * .4):int(n * .6)])[0]; return int(n * .4) + (c[len(c) // 2] if len(c) else int(n * .1))
   cx, cy = cut(cols, w), cut(rows, h)
   return [a[y0:y1, x0:x1] for (y0, y1) in ((0, cy), (cy, h)) for (x0, x1) in ((0, cx), (cx, w))], (cx, cy)
-SC = {'Isolde': .885}  # figure size: 1 = GPT's panel fills the frame (Isolde .885: her cap clear of the HUD)
+SC = {'Isolde': .93}  # figure size: 1 = GPT's panel fills the frame (Isolde .885 -> .93, Jamil 3 Dec: one distance and eye line (~row 47) for the roster)
 def snap(p, k, ox, oy):
   o = np.zeros((H, W, 4), np.uint8)
   for y in range(H):

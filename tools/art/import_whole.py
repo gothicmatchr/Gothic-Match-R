@@ -72,9 +72,12 @@ p0 = S[0][0]; ptop = np.nonzero((~key(p0)).sum(1) > 3)[0][0]
 k = (p0.shape[0] - ptop) / (H - gtop)
 # SIZE (Jamil 3 Dec: GPT drew August down to the thighs, so head-top-to-bottom sizing shrank him): scale up by SIZE with the
 # idle head top kept where the game had it; the extra legs fall below the cell
-SIZE = {'August': 1.2}; D = 0
+# Jamil 3 Dec, one distance for the roster: eye lines at ~row 47 and faces about one size; 'floor' = scaled from the stage
+# floor (the head rises), 'head' = from the head top (the legs fall off). Measured: tools/art/floor_whole.py notes.
+SIZE = {'August': (1.2, 'head'), 'Harrow': (1.10, 'floor'), 'Varro': (1.04, 'floor'), 'Morwen': (1.05, 'floor'), 'Kell': (1.03, 'floor')}; D = 0
 if KEY in SIZE:
-  k /= SIZE[KEY]; D = (p0.shape[0] - H * k) - (ptop - gtop * k)
+  k /= SIZE[KEY][0]
+  if SIZE[KEY][1] == 'head': D = (p0.shape[0] - H * k) - (ptop - gtop * k)
 DK = float(next((v[5:] for v in sys.argv if v.startswith('--dk=')), 0))  # dark-line keep share (0 = off)
 DARK = QL[:, 0] < 28
 EYE = (QL[:, 0] > 62) & (np.abs(QL[:, 1]) < 12) | (QL[:, 2] < -8)  # eye whites (pale, unsaturated) and blue irises

@@ -5,12 +5,12 @@ from PIL import Image
 P='img/bodies/Varro_frames.png'; im=np.asarray(Image.open(P).convert('RGBA')).astype(int); W,H=180,159
 h=lambda s:[int(s[i:i+2],16) for i in (0,2,4)]
 D,Wt,Ir,Lid,Cn=h('161212'),h('c8bdb1'),h('2d2e47'),h('2e2018'),h('492f1f')
-# eye patch, relative to cell (4,0) coords; base cell origin x=720
+# eye patch, relative to cell (4,0) coords; base cell origin x=720 (3 Dec: after SIZE 1.04 + floor)
 E_={}
-for x in range(801,806): E_[(x,44)]=Lid
-for x in range(813,818): E_[(x,44)]=Lid
-for x,c in zip(range(801,806),[Wt,Ir,D,Wt,Cn]): E_[(x,45)]=c
-for x,c in zip(range(813,818),[Cn,Wt,D,Ir,Wt]): E_[(x,45)]=c
+for x in range(802,807): E_[(x,46)]=Lid
+for x in range(814,819): E_[(x,46)]=Lid
+for x,c in zip(range(802,807),[Wt,Ir,D,Wt,Cn]): E_[(x,47)]=c
+for x,c in zip(range(814,819),[Cn,Wt,D,Ir,Wt]): E_[(x,47)]=c
 ref=im[30:62,780:845]; refm=ref[...,3]>0
 out=im.copy(); rep=[]; CR=[]
 for f in range(6):
