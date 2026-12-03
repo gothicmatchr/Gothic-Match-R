@@ -99,7 +99,7 @@ store assets, privacy policy, closed test).
   Morwen (3 Dec, live): Jamil's GPT redesign (magenta hood, horns removed at Jamil's ask: run tools/art/morwen_nohorns.py then morwen_pupil.py (idle image-left pupil) after every import; brown hair, gold eyes, torn magenta robe when bare), dagger in her image-LEFT hand in every frame; `import_whole.py ramps.json Morwen --dk=.25`, no old-piece anchors.
   August (3 Dec): GPT reply 1 redesigned him (braids, bronze-grey plate, bracers, brown skirt, sword in image-LEFT hand, defeated = hands on hips):
   kept; `import_whole.py ramps.json August --ps`, manifest whole; shared by August2 (ART_ALIAS). Reply 2 (pauldrons off) live; then tools/art/august_blade.py (GPT fattened the idle/hurt blades in w1).
-  FLOOR (Jamil 3 Dec: foes floated): tools/art/floor_whole.py <Key> moves each frame cell down onto the stage floor and rebuilds _base/.png; import_whole.py calls it, run it by hand after import_frames.py.
+  FLOOR (Jamil 3 Dec: foes floated): tools/art/floor_whole.py <Key> moves each frame cell down onto the stage floor (hurt/defeated rows also down so the head never rises above idle) and rebuilds _base/.png; import_whole.py calls it, run it by hand after import_frames.py.
   PIXEL SNAPPER (3 Dec, Morwen live): `PS_BIN=<binary> import_whole.py ramps.json <Key> --ps` samples GPT's own drifting grid (Sprite Fusion's
   spritefusion-pixel-snapper: git clone github.com/Hugo-Dz/spritefusion-pixel-snapper, cargo build --release, into the scratchpad); panel pre-shrunk
   by PS_C/k (PS_C 3.65), colours locked to the foe's own ramp, placed where the old sampler puts the figure. Cleaner faces: no hand eyes needed.
