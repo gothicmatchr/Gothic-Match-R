@@ -28,7 +28,7 @@ const RAMPS={
   vsteel:['#22162e','#36264a','#4e3c68','#6a5888','#8a78a8','#b0a2c8','#dcd2ec'], // violet-blued plate (Morwen)
   osteel:['#14170f','#232a1c','#36402c','#4c5840','#66725a','#8a9478','#bcc2ac'], // olive-blackened garrison plate (Oren)
   flush:['#6e3a4c','#9a5a6c','#c4848e','#e2aab0','#f4ccce'],                       // blush, lids, lips (Morwen)
-  isoldeOwn:['#170e17','#1d0f1b','#290e18','#2f191f','#3d181c','#3c1834','#4f1019','#50272a','#67131a','#57214a','#582a2a','#682d24','#80161c','#80362a','#a5231e','#864625','#834d41','#974735','#b7291e','#af5235','#ad5a42','#a56550','#8e6d8d','#c26d4c','#db873b','#db875f','#df9067','#e39261','#e69866','#d59f7d','#fbc776','#e0cad7'],  // Isolde's whole frames: GPT's own colours (import_frames.py --own)
+  isoldeOwn:['#1b1316','#2b1318','#3d1218','#371e1e','#571318','#4b2220','#4d2135','#592040','#6b1518','#622f28','#693027','#831718','#653e59','#7c3527','#8d3929','#a4231b','#8c513f','#9d4730','#c62f1c','#b05335','#a7644a','#a4738f','#c96c45','#c86f26','#e89159','#ea9234','#ec9b5e','#cda6b8','#e4aa7b','#fcc06e','#f0d2dc','#fadec3'],  // Isolde's whole frames: GPT's own colours (import_frames.py --own)
   tan:['#4a2416','#724023','#a4693c','#d08050','#f2a46c','#f8c896']};                   // sun-browned labourer's skin (Kell; GPT's tones fell between skin and gold)
 const ENEMY_ONLY={isoldeOwn:1,pale:1,vsteel:1,osteel:1,flush:1,tan:1};
 // backdrop-only ramps (Jamil 1 Dec): GPT backdrops snap to the world ramps plus these (tools/art/import_bg.py); never in PAL,

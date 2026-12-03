@@ -76,6 +76,9 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **3 Dec, latest: frames3 live** (Jamil's GPT redo, squarer face): `import_frames.py ramps.json Isolde frames3 --own` (REG3).
+  Pending from GPT: hurt frame recoil (now ~ the strike pose) and reply 4 = frames without shoulder plates (cape over the shoulders;
+  then the importer uses it for piece 0 broken). Face prompt: tools/art/isolde_face_gpt_prompt.txt.
 - **3 Dec, later: frames2 = GPT paints the dagger in her hand** (no code knife): art/raw/isolde_frames2(_bare)_gpt.png,
   `import_frames.py ramps.json Isolde frames2 --own` (REG2 = break regions in final grid coords). Live on main, waiting on Jamil.
   `--own` (Jamil: errant face pixels): GPT's colours k-means'd into her own ramp (palette.js isoldeOwn, rewritten each run) and

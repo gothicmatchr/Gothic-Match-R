@@ -49,6 +49,11 @@ REG2 = {'Isolde': [  # frames2 (GPT's own dagger): regions in the final frame gr
   {0: [('e', 62, 105, 15, 13), ('e', 125, 105, 12, 10)], 1: [('r', 48, 18, 126, 50)], 2: [('r', 68, 143, 122, 157)]},
   {0: [('e', 63, 82, 17, 13), ('e', 118, 85, 12, 10)], 1: [('r', 46, 16, 123, 52)], 2: [('r', 68, 128, 116, 145)]},
   {0: [('e', 62, 90, 16, 13), ('e', 125, 90, 12, 10)], 1: [('r', 50, 18, 124, 52)], 2: [('r', 68, 126, 126, 140)]}]}
+REG3 = {'Isolde': [  # frames3 (GPT redo, squarer face): final grid coords
+  {0: [('e', 63, 97, 14, 16), ('e', 121, 97, 14, 16)], 1: [('r', 48, 14, 120, 46)], 2: [('r', 68, 139, 122, 151)]},
+  {0: [('e', 63, 96, 13, 15), ('e', 117, 94, 13, 15)], 1: [('r', 50, 20, 122, 47)], 2: [('r', 66, 139, 120, 153)]},
+  {0: [('e', 65, 94, 16, 17), ('e', 112, 92, 14, 15)], 1: [('r', 50, 16, 122, 49)], 2: [('r', 68, 131, 126, 147)]},
+  {0: [('e', 68, 95, 15, 18), ('e', 120, 94, 13, 17)], 1: [('r', 50, 18, 122, 49)], 2: [('r', 68, 135, 126, 151)]}]}
 KN = {'Isolde': {'ramp': 'violet', 'guard': 'gold', 'frames': [
   None,                                         # idle: the fist is below the stage, so no knife (it floated)
   ((117, 58), -70, 26, 2, 4, (117, 65, 9)),     # wind-up: fist by the shoulder, point up and back
@@ -137,7 +142,7 @@ if OWN:
       if sz[i] < 12: o[l2 == i + 1] = 0
     return o
   clean = lambda o: o
-if SET != 'frames': REG = REG2; KN[KEY]['frames'] = [None] * 4; MX = MY = lambda v: v; sc = 1
+if SET != 'frames': REG = REG3 if SET == 'frames3' else REG2; KN[KEY]['frames'] = [None] * 4; MX = MY = lambda v: v; sc = 1
 out = np.zeros((4 * H, 5 * W, 4), np.uint8)
 for f in range(4):
   pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1)
