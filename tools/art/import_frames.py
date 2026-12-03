@@ -93,6 +93,7 @@ def knife(f, x0, y0, ang, L, hw, gl, fist):
       put(f, x0 - dx * (1.5 + t) + nx * s_, y0 - dy * (1.5 + t) + ny * s_, OUT if abs(s_) > .6 else rgb(R['leather'][2]))
   cx, cy, r = fist; m = ((xx - cx) ** 2 + (yy - cy) ** 2 <= r * r) & np.array([[FAMS.get(tuple(p[:3])) in ('skin', 'flush') and p[3] > 0 for p in row] for row in keep])
   f[m] = keep[m]  # the fingers close over the grip
+UNBRUISE = {('Isolde', 'frames2'): {3: [(101, 56, 108, 62)]}}
 A, _ = panels(f'art/raw/{low}_{SET}_gpt.png'); B, _ = panels(f'art/raw/{low}_{SET}_bare_gpt.png')
 if SET != 'frames': REG = REG2; KN[KEY]['frames'] = [None] * 4; MX = MY = lambda v: v; sc = 1
 out = np.zeros((4 * H, 5 * W, 4), np.uint8)
@@ -100,6 +101,9 @@ for f in range(4):
   pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1)
   oy = min(pa.shape[0], pb.shape[0]) - H * k; ox = (min(pa.shape[1], pb.shape[1]) - W * k) / 2  # bottom-aligned
   a = clean(snap(pa, k, ox, oy)); b = clean(snap(pb, k, ox, oy)); rg = region(f)
+  for x0, y0, x1, y1 in UNBRUISE.get((KEY, SET), {}).get(f, ()):  # no bruise the idle face lacks (Jamil 3 Dec): flush/red on the cheek -> skin
+    for im in (a, b):
+      c = im[y0:y1, x0:x1]; m = np.isin(c[..., 0], (194, 154, 168)) & np.isin(c[..., 1], (74, 42, 115)); c[m] = (224, 122, 96, 255)
   for s in range(5):  # s = pieces broken (they break in order)
     o = np.where((rg < s)[..., None], b, a).astype(np.uint8); sp = KN[KEY]['frames'][f]
     if sp: knife(o, MX(sp[0][0]), MY(sp[0][1]), sp[1], sp[2] * sc, sp[3], sp[4], (MX(sp[5][0]), MY(sp[5][1]), sp[5][2] * sc))
