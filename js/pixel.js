@@ -115,6 +115,14 @@ function outline(c,col){const o=document.createElement('canvas');o.width=c.width
   x.putImageData(id,0,0);return o}
 // the inside edge of a piece (its own outermost pixels), so a rim never spills onto the face or anything around it, and
 // whatever is drawn later (arms, pauldrons, weapons) covers it like the piece itself (Jamil: Harrow's rim crossed his chin)
+// the current piece (Jamil 3 Dec: the gold line didn't read as a marker): the piece glows in the cleave ring's blue, pulsing slowly.
+// Baked once per piece: the piece tinted blue plus a one-pixel halo round it; drawn additively, alpha breathing over ~2.6 s.
+const CUR_GLOW=['#8fc9f0','#d8edff'],CUR_STEP=2600/12;
+function curGlow(x,a,cache,k,OX,OY,now){let g=cache[k];if(!g){g=document.createElement('canvas');g.width=a.width;g.height=a.height;const q=g.getContext('2d');
+    q.drawImage(a,0,0);q.globalCompositeOperation='source-in';q.fillStyle=CUR_GLOW[0];q.fillRect(0,0,g.width,g.height);q.globalCompositeOperation='source-over';
+    q.globalAlpha=.8;q.drawImage(outline(a,CUR_GLOW[1]),0,0);q.globalAlpha=1;cache[k]=g}
+  const w=.5+.5*Math.sin(Math.floor(now/CUR_STEP)%12/12*Math.PI*2);  // 12 steps a cycle: the comp redraws ~5 times a second for it, not every frame
+  x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.12+.3*w;x.drawImage(g,OX,OY);x.restore()}
 function inline(c,col,under){const W=c.width,H=c.height,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d'),s=c.getContext('2d').getImageData(0,0,W,H).data,id=x.createImageData(W,H),d=id.data,v=parseInt(col.slice(1),16);
   const U=(under||[]).filter(Boolean).map(u=>u.getContext('2d').getImageData(0,0,W,H).data),
     on=i=>s[i*4+3]>40,bare=i=>!on(i)&&!U.some(u=>u[i*4+3]>40);  // only where the piece meets empty air: an edge laid over the face or body is no edge
@@ -155,12 +163,12 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
   const sig=[this.frames||this.whole?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':faceNow(f,now),Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
-  const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const anim=smA||Pose.tele||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
+  const smA=Pose.smear&&now-Pose.smear.t0<smearOf().ms;const cst=Math.floor(now/CUR_STEP)%12,cAn=cst!==this.cst&&this.arm.some(q=>q&&q.classList.contains('cur'));this.cst=cst;const anim=cAn||smA||Pose.tele||eldA||this.motes.length||falling||tg||this.flash>0||(typeof lights!=='undefined'&&lights.length>0);if(!fl&&(this.acc<1/15||(sig===this.sig&&!anim)))return;this.acc=0;this.sig=sig;this.draw()};
 Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cur,J=this.J;x.clearRect(0,0,RIGW,RIGH);
   const FR=this.frames,piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;  // pose frames carry their own pauldrons; the static piece 0 stays under them as filler (the bare blouse showed round their edges) and as the hit shape
     if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
-    else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=inline(a,'#e8d08a',[this.base,this.face.fn]));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}};  // the current piece: a still gold rim (no redraw cost)
+    else if(a.classList.contains('cur')&&!f.classList.contains('down'))curGlow(x,a,this.outl,'b'+p,OX,OY,now)};  // the current piece: a still gold rim (no redraw cost)
   {const wi=typeof foe!=='undefined'&&foe&&WINGS[foe.key];if(wi&&wi.naturalWidth)x.drawImage(wi,0,0);  // final August's GPT dove wings + halo (comp space, behind him; Jamil 2 Dec)
     else if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY)}  // (?classic, or before they load) the old code wings once he rises
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
@@ -175,7 +183,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     x.drawImage(W[fi][s],18,30);
     if(!fi)for(const p of[0,1,2,3]){const a=this.arm[p];if(!a||this.falls[p]||a.classList.contains('off'))continue;  // the target / current piece rims (frame 0 shapes)
       if(a.classList.contains('target')){const o=this.outl[p]||(this.outl[p]=outline(a,'#8cc0aa'));x.globalAlpha=.55+.45*Math.sin(now/110);x.drawImage(o,OX,OY);x.globalAlpha=1}
-      else if(a.classList.contains('cur')&&!f.classList.contains('down')){const o=this.outl['g'+p]||(this.outl['g'+p]=inline(a,'#e8d08a',[this.base]));x.globalAlpha=.85;x.drawImage(o,OX,OY);x.globalAlpha=1}}}
+      else if(a.classList.contains('cur')&&!f.classList.contains('down'))curGlow(x,a,this.outl,'b'+p,OX,OY,now)}}
   else{
   x.drawImage(this.base,OX,OY);
   const face=faceNow(f,now),fc=this.faceX&&this.faceX[face]||this.face[face];if(fc)x.drawImage(fc,OX,OY);  // tired: mouth open, panting
