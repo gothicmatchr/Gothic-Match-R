@@ -46,7 +46,7 @@ const FOES=[
  // Civilian clothes, a felt cap and an old rusty breastplate (double durability); a wooden club with an iron-studded ball head. Summon: every Diamond flies at you; now and then his club smashes a 3x3.
  {key:'Kell',name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','tan'],
-  hp:500,hit:2,big:22,cap:15,arm:[[3,1,0],[4,5,100],[1,3,0],[5,4,300]],pieceNames:[,'Felt cap',,'Breastplate'],
+  hp:500,hit:2,big:22,cap:15,arm:[[3,1,80],[4,5,100],[1,3,0],[5,4,300]],pieceNames:['Gloves','Cap',,'Breastplate'],
   skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',
   scene:{alley:1,win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c'},eye:'#1a1a10'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={

@@ -52,10 +52,12 @@ BRIEF['Kell'] = dict(exact=1, name='Keller',  # Jamil 3 Dec: keep his GPT look; 
   temper="He fights like a frightened amateur: big clumsy swings, wincing at his own blows.",
   note="The arms and the club in the reference are rough code placeholders laid over him: paint proper arms in his rolled "
        "shirt sleeves and a proper club, and don't let the club hide the breastplate in the idle pose.",
-  pieces=[None,
-   ("the battered brown felt cap", "his untidy fair hair"),
+  # Jamil 3 Dec, his reply-1 revision: blue tweed cap, blue padded waistcoat, spiked club, leather gloves = his bracer slot
+  pieces=[("the dark brown leather gloves", "his bare hands and wrists, the same skin as his face"),
+   ("the blue tweed cap", "his untidy fair hair"),
    None,
-   ("the rusty iron breastplate and its leather straps", "his off-white shirt and worn brown waistcoat with two small gold buttons")])
+   ("the rusty iron breastplate and its leather straps and buckles",
+    "his off-white shirt and the same blue padded waistcoat that already shows at his sides, buttoned down the front")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -101,8 +103,7 @@ how much the poses move, nothing of her look.
    height, elbow out and down, {TIP} pointing up and back; shoulders turn a little to the image right, eyes narrowed, brows down.
 3. top right, STRIKE: {pr} lunges and {B.get('slash', 'slashes')} down across {po} body to the image LEFT, the weapon arm nearly straight, the fist low
    by {po} image-left hip; torso leans forward and twists, head forward and a little down, teeth bared in effort.
-4. bottom left, HURT: {pr} recoils from a blow: head snapped back, eyes squeezed shut, brows pinched, mouth open in a grimace,
-   shoulders hunched, arms pulled in close, fists low.
+4. bottom left, HURT: {B.get('hurt', pr + ' recoils from a blow: head snapped back, eyes squeezed shut, brows pinched, mouth open in a grimace, shoulders hunched, arms pulled in close, fists low')}.
 5. bottom middle, DEFEATED: beaten, {pr} slumps: head bowed, eyes closed, shoulders dropped and rounded, arms hanging limp,
    the weapon hanging loosely from {po} fingers. Standing, not fallen. Same size as panel 1.
 6. bottom right, THRUST: {B.get('stab', 'a quick stab')} straight at the viewer: the weapon arm drives forward toward the bottom centre of the
