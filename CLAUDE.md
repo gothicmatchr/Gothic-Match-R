@@ -96,7 +96,7 @@ store assets, privacy policy, closed test).
   (brows-chin) kept out; the old-piece anchor file is optional (skip it when the design changed). Jack was imported before this rule.
   Anti-aliasing (3 Dec): import_whole.py AA per foe (Harrow strong (14,18); mild = (25,12)), inner edges only; Jamil picked strong on Harrow.
   AA REMOVED (Jamil 3 Dec: too much on Varro, "forget that whole idea"): AA = {} in import_whole.py; Harrow/Keller re-imported without it.
-  Morwen (3 Dec, live): Jamil's GPT redesign (magenta hood, horns removed at Jamil's ask: run tools/art/morwen_nohorns.py after every import; brown hair, gold eyes, torn magenta robe when bare), dagger in her image-LEFT hand in every frame; `import_whole.py ramps.json Morwen --dk=.25`, no old-piece anchors.
+  Morwen (3 Dec, live): Jamil's GPT redesign (magenta hood, horns removed at Jamil's ask: run tools/art/morwen_nohorns.py then morwen_pupil.py (idle image-left pupil) after every import; brown hair, gold eyes, torn magenta robe when bare), dagger in her image-LEFT hand in every frame; `import_whole.py ramps.json Morwen --dk=.25`, no old-piece anchors.
   PIXEL SNAPPER (3 Dec, Morwen live): `PS_BIN=<binary> import_whole.py ramps.json <Key> --ps` samples GPT's own drifting grid (Sprite Fusion's
   spritefusion-pixel-snapper: git clone github.com/Hugo-Dz/spritefusion-pixel-snapper, cargo build --release, into the scratchpad); panel pre-shrunk
   by PS_C/k (PS_C 3.65), colours locked to the foe's own ramp, placed where the old sampler puts the figure. Cleaner faces: no hand eyes needed.
