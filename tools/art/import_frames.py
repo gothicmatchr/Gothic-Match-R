@@ -49,6 +49,7 @@ REG2 = {'Isolde': [  # frames2 (GPT's own dagger): regions in the final frame gr
   {0: [('e', 62, 105, 15, 13), ('e', 125, 105, 12, 10)], 1: [('r', 48, 18, 126, 50)], 2: [('r', 68, 143, 122, 157)]},
   {0: [('e', 63, 82, 17, 13), ('e', 118, 85, 12, 10)], 1: [('r', 46, 16, 123, 52)], 2: [('r', 68, 128, 116, 145)]},
   {0: [('e', 62, 90, 16, 13), ('e', 125, 90, 12, 10)], 1: [('r', 50, 18, 124, 52)], 2: [('r', 68, 126, 126, 140)]}]}
+UNCHEM = {('Isolde', 'frames3'): {0: [(84, 90, 108, 100)], 1: [(82, 94, 102, 104)], 2: [(91, 87, 112, 98)], 3: [(89, 90, 112, 101)]}}
 NECK = {'Isolde': 80}  # piece 3 (cuirass) shape starts below the neck in frame 0
 REG3 = {'Isolde': [  # frames3 (GPT redo, squarer face): final grid coords
   {0: [('e', 63, 97, 14, 16), ('e', 121, 97, 14, 16)], 1: [('r', 48, 14, 120, 46)], 2: [('r', 68, 139, 122, 151)]},
@@ -149,6 +150,11 @@ for f in range(4):
   pa, pb = A[f], B[f]; k = min(pa.shape[1], pb.shape[1]) / W / SC.get(KEY, 1)
   oy = min(pa.shape[0], pb.shape[0]) - H * k; ox = (min(pa.shape[1], pb.shape[1]) - W * k) / 2  # bottom-aligned
   a = clean(snap(pa, k, ox, oy)); b = clean(snap(pb, k, ox, oy)); rg = region(f)
+  for x0, y0, x1, y1 in UNCHEM.get((KEY, SET), {}).get(f, ()):  # Jamil 3 Dec: no pale chemise at the neckline, skin instead
+    c = a[y0:y1, x0:x1]; r, g, bl = (c[..., i].astype(int) for i in range(3)); m = (c[..., 3] > 0) & (r - g < 70) & (g > 140) & (bl > 100)
+    fc = a[45:70, 80:110][a[45:70, 80:110, 3] > 0][:, :3].astype(int); v, n = np.unique(fc, axis=0, return_counts=True)
+    sk = v[(n >= 6) & (v[:, 0] - v[:, 1] > 60) & (v[:, 0] > 150)]; lum = lambda q: q @ np.array([3, 6, 1])
+    for yy_, xx_ in zip(*np.nonzero(m)): c[yy_, xx_, :3] = sk[np.abs(lum(sk) - lum(c[yy_, xx_, :3].astype(int)) * .9).argmin()]
   for x0, y0, x1, y1 in UNBRUISE.get((KEY, SET), {}).get(f, ()):  # no bruise the idle face lacks (Jamil 3 Dec): flush/red on the cheek -> skin
     for im in (a, b):
       c = im[y0:y1, x0:x1]; lu = c[..., :3].astype(int) @ (3, 6, 1) / 10; sk = np.percentile(lu[c[..., 3] > 0], 75)
