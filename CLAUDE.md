@@ -68,7 +68,10 @@ store assets, privacy policy, closed test).
   none on the board = a plain power blow); `smash` (SMASH_CHANCE .25 a turn: a dashed 3x3 wind-up, then gone, no damage, no gain).
   LEARN_AT Kell 2 (Varro/Morwen 2.5, so their chains don't drop twice). Harrow's scene now points to the ropewalk; the two roads moved
   to Kell's scene. Keepsake `credit` (merchant + Pedlar 20% less). Script follows VOICES.md (says you).
-- Still code-drawn on Jack's alley + theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
+- Body = GPT (3 Dec): art/raw/kell_body_*_src.png (GPT 1289x1221) rescaled onto Jack's 1360x1156 framing as *_gpt.png, then
+  `import_varro_gpt.py ramps.json --key Kell` (cap above y 42, plate = solid non-shirt diff from y 80, red rust -> leather). Rig arms still
+  code-drawn; no faces sheet yet (GPT reply 3), no backdrop.
+- Backdrop still Jack's alley + theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
   framing). Import when back: body like `import_varro_gpt.py --key Kell` (may need a manifest entry first), faces import_faces3.py,
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 

@@ -10,7 +10,8 @@ Jack: Shoulders = outside x 62..118 above y 120, Hood = inside it above y 88, Lo
 import sys,json,numpy as np
 from PIL import Image
 R=json.load(open(sys.argv[1]))
-FAM=['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver']
+KEY0=sys.argv[sys.argv.index('--key')+1] if '--key' in sys.argv else ''
+FAM=['obsidian','midnight','moon','oxblood',*(['violet'] if KEY0=='Kell' else []),'gold','verdigris','skin','leather','bone','silver']
 P=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for k in FAM for c in R[k]],float)
 MID={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['midnight']}
 OBS=[int(R['obsidian'][0][i:i+2],16) for i in (1,3,5)];OX=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in R['oxblood']])
@@ -29,6 +30,7 @@ KEY=sys.argv[sys.argv.index('--key')+1] if '--key' in sys.argv else 'Varro';low=
 b=snap(f'art/raw/{low}_body_bare_gpt.png');a=snap(f'art/raw/{low}_body_armoured_gpt.png')
 ARM_X=(ARMX0,ARMX1)=(int(sys.argv[sys.argv.index('--armx')+1]),int(sys.argv[sys.argv.index('--armx')+2])) if '--armx' in sys.argv else (0,180)
 ARM_Y=int(sys.argv[sys.argv.index('--army')+1]) if '--army' in sys.argv else 153
+CAP_Y,PLATE_Y=42,80
 HAT_Y=int(sys.argv[sys.argv.index('--haty')+1]) if '--haty' in sys.argv else 70
 def trim(o):
   o=o.copy();o[ARM_Y:,:ARMX0]=0;o[ARM_Y:,ARMX1:]=0;return o
@@ -62,6 +64,15 @@ elif KEY=='Oren':
   low2=solid(d&metal&~sh&(yy>=116)&(xx>=52)&(xx<=128))&~sh
   chest=solid(d&metal&~sh&~low2&~helm&(yy>=66)&(xx>=52)&(xx<=128))&~sh&~low2&~helm&~face
   P4=[sh,helm,low2,chest]
+elif KEY=='Kell':  # felt cap above the brow (CAP_Y), breastplate + straps from the collar down (the face is the same in both paintings)
+  from scipy import ndimage
+  BN={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['bone']};shirt=np.array([[tuple(p[:3]) in BN for p in row] for row in a])
+  m=ndimage.binary_opening(d&~shirt&(yy>=PLATE_Y)&(xx>=50)&(xx<=130),np.ones((2,2)))  # plate + straps, minus the shirt's snapping noise
+  lab,n=ndimage.label(m);sz=ndimage.sum(m,lab,range(1,n+1));m=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>=80])
+  plate=ndimage.binary_fill_holes(ndimage.binary_closing(m,np.ones((3,3))))&(a[...,3]>0)
+  P4=[None,d&(yy<CAP_Y),None,plate]
+  LE=[[int(c[i:i+2],16) for i in (1,3,5)] for c in R['leather']]
+  for i,c in enumerate(OX):a[(a[...,:3]==c).all(-1)&(plate|(yy<CAP_Y)),:3]=LE[min(i,5)]  # red rust specks read as blood: rust brown instead
 else:  # Jack
   from scipy import ndimage
   SK={tuple(int(c[i:i+2],16) for i in (1,3,5)) for c in R['skin']};skin=np.array([[tuple(p[:3]) in SK for p in row] for row in a])
