@@ -58,6 +58,25 @@ BRIEF['Kell'] = dict(exact=1, name='Keller',  # Jamil 3 Dec: keep his GPT look; 
    None,
    ("the rusty iron breastplate and its leather straps and buckles",
     "his off-white shirt and the same blue padded waistcoat that already shows at his sides, buttoned down the front")])
+BRIEF['Varro'] = dict(  # Jamil 3 Dec redesign: ponytail, woodland-green coat, mail pauldrons + mail chest sheet over the coat
+  who="Varro of Szarronetska, a boastful highwayman of the salt-marsh road, all swagger and flourish, secretly a coward",
+  pr='he',
+  face="a pudgy, round face with full, soft cheeks and smooth skin shading from under the eyes to the jaw, a slightly bulbous "
+       "nose, blue eyes, a short dark-brown beard; mousy light-brown hair pulled back tight into a ponytail; about forty; the blue "
+       "bandana covers his nose, mouth and beard while he wears it",
+  weapon="a long serrated knife", wname='knife',
+  temper="He fights like a showy duellist: big flourishes and posing, then a startled flinch when anything comes back at him.",
+  hurt="he yelps and flinches away theatrically: eyes wide with fright, brows shot up, his empty forearm thrown up in front of his "
+       "face, shoulders turned away, knife held out wide",
+  design="Outfit: a long woodland-green coat with a darker green collar, worn open; a dark grey buttoned waistcoat and a cream "
+         "shirt under it. Over the coat: plain, basic chain-mail pauldrons on both shoulders and a chain-mail sheet draped over "
+         "his chest, on top of the coat. A black bowler hat and a blue bandana tied over his nose and mouth.",
+  under="the woodland-green coat with its darker collar, the grey waistcoat and the cream shirt",
+  # Jamil 3 Dec: GPT paints the mail as one mantle over shoulders and chest = one piece (the chest slot); bare = clean-shaven
+  pieces=[None,
+   ("the black bowler hat and the blue bandana", "his mousy hair pulled back into a ponytail and his round, clean-shaven face"),
+   None,
+   ("the chain-mail mantle over his shoulders and chest", "his open, worn woodland-green coat, the dark grey buttoned waistcoat and the cream shirt at his neck")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -110,13 +129,14 @@ how much the poses move, nothing of her look.
    panel, foreshortened, the {TIP} toward us; head and shoulders lean in behind it, eyes fixed hard.
 {B['temper']}
 {B.get('note', '')}
+{B.get('design', '')}
 
 MOST IMPORTANT:
 {EXACT}- The SAME {'woman' if pr == 'she' else 'man'} in all six panels, the same size as the reference: same face, same clothes, same armour, same
   colours. Copy {ob} from the reference and only move what the pose needs. Head stays about where it is in the reference.
 - {PO} face is the face in {low}_face_ref.png: {B['face']}. Keep {po} character; do NOT make {ob} younger, prettier, smoother or
   more heroic, and no big anime eyes. Only the expression changes from panel to panel.
-- Weapon: {B['weapon']}. {GRIP} Fingers wrap
+- Weapon: {B['weapon']}, in the hand on the RIGHT side of the image as we look at {ob}, in every panel. {GRIP} Fingers wrap
   the grip simply and clearly; no extra or missing fingers.
 - Arms as thick as in the reference.{' The shoulder armour sits on the shoulders and turns with the arms.' if B['pieces'][0] else ''}
 - What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what

@@ -94,7 +94,8 @@ DE = {}  # per-piece colour-change threshold (piece index: Lab dE), default 22
 # uses a lower RGB threshold and the piece shape = that swap area itself (opened, face out) instead of the strong colour change
 SWAP = {'Jack': {2: 40, 3: 30}, 'Kell': {3: 60}}
 # the face oval stays out of piece shapes, except the head piece where a big bare head puts the oval up into the hat (Keller's cap)
-HEADFREE = {'Kell'}
+GREY = {('Varro', 3): 40}
+HEADFREE = {'Kell', 'Varro'}  # Varro: the bandana covers the lower face
 def strong(nw, old, pc=None, t=22):  # a real removal changes colour a lot over solid areas; GPT's repaint drift is faint or a thin outline shift
   de = np.sqrt(((tolab(nw[..., :3]) - tolab(old[..., :3])) ** 2).sum(-1)); de[(nw[..., 3] > 0) != (old[..., 3] > 0)] = 99
   gone = (old[..., 3] > 0) & (nw[..., 3] == 0)  # where the figure shrank (a cap's crown above the bare head): kept even when thin
@@ -109,7 +110,7 @@ def grown(ch, seed, n=8):  # grow from the piece's own colours through the chang
 def inPC(o, i): return (o[..., None, :3].astype(int) == PC[i][None, None]).all(-1).any(-1) & (o[..., 3] > 0)
 # selective anti-aliasing (Jamil 3 Dec, Harrow = strong): where a staircase edge meets a very different colour, the corner
 # pixel takes the in-between tone from the foe's own ramp; inner edges only (the outer silhouette sits on many backdrops)
-AA = {'Harrow': (14, 18), 'Kell': (14, 18)}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
+AA = {'Harrow': (14, 18), 'Kell': (14, 18), 'Varro': (14, 18)}  # foe: (min Lab contrast, Lab tolerance for "same colour"); mild = (25, 12)
 def aa(o, minde, tol):
   o = o.copy(); al = o[..., 3] > 0; L = tolab(o[..., :3]); h, w = al.shape
   near = lambda y, x, l: 0 <= y < h and 0 <= x < w and al[y, x] and ((L[y, x] - l) ** 2).sum() < tol * tol
@@ -138,6 +139,9 @@ for f in range(NF):
     if f == 0:
       sh = solid(ndimage.binary_opening(m, np.ones((5, 5))) & ~FACE, .99) if sw else strong(A[s][f], cur, inPC(cur, s - 1), DE.get(KEY, {}).get(s - 1, 22))
       pm = (sh & ANC[s - 1] & (~FACE | (s - 1 == 1 and KEY in HEADFREE)) & (cur[..., 3] > 0))[6:]
+      if (KEY, s - 1) in GREY:  # piece = only its low-saturation metal (Varro's mail; the coat front also changes)
+        c = cur[6:, :, :3].astype(int); g = (c.max(-1) - c.min(-1)) < GREY[(KEY, s - 1)]
+        pm = solid(pm & g, .4)
       pcs[:, (s - 1) * W:s * W][pm] = cur[6:][pm]  # piece s-1 = what it covered
     cur = nxt; out[f * H:(f + 1) * H, s * W:(s + 1) * W] = cur
   if f == 0: Image.fromarray(np.ascontiguousarray(cur[6:]), 'RGBA').save(f'img/bodies/{KEY}_base.png', optimize=True)
