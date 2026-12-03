@@ -17,7 +17,7 @@ const FOES=[
  {key:'Lorcan',rest:{rU:-20,rF:-170},crack:1,counter:'dig',saxon:1,noCape:1,name:'Jack Lorcan',theme:7,face:'Lorcan',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],mutt:1,vial:1,powerAll:1,
   hp:660,hit:3,big:30,cap:13,arm:[[5,1,160],[3,4,170],[4,5,185],[1,3,215]],skin:'#c8a088',hair:'#4a3a2a',cape:'#1a1a14',lining:'#3a4a2a',gem:'#7a8a4a',
   style:'crop',stubble:1,cloth:'#24201c',armour:'#a9b2bc',iris:'#6a6a4a',trim:'#c9a23a',scene:{bay:'town',win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18'},eye:'#1a1a10'},  // Poor Jack was an act: an occult captain sent to measure the Envoy, now in real armour with a war pick (Mutt is real)
- {key:'Isolde',woodCap:'#4a5230',tattered:1,counter:'cut',andressa:1,name:'Isolde',theme:8,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris'],
+ {key:'Isolde',woodCap:'#4a5230',tattered:1,counter:'cut',andressa:1,name:'Isolde',theme:8,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','leather','bone','silver','flush','verdigris','isoldeOwn'],
   eblade:1,mail:[1,2],jackSummon:1,stab:7,powerAll:1,hp:820,hit:2,big:28,cap:13,arm:[[3,5,150],[4,1,165],[1,3,175],[5,4,200]],rest:{rU:-10,rF:-150},
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#7ea6c8',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{steps:1,win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018'},

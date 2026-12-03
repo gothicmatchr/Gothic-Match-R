@@ -9,7 +9,8 @@ from scipy import ndimage
 R = json.load(open(sys.argv[1])); KEY = sys.argv[2]; low = KEY.lower(); W, H = 180, 159
 src = open('js/enemies.js').read(); m = re.search(r"key:'%s'[^\n]*?ramps:\[([^\]]*)\]" % KEY, src)
 fams = [f.strip(" '") for f in m.group(1).split(',')] if m else list(R)
-P = np.array([[int(h[i:i+2], 16) for i in (1, 3, 5)] for f in fams for h in R[f]], float)
+fams = [f for f in fams if f in R]  # her own --own ramp is rebuilt each run
+P = np.array([[int(h[i:i+2], 16) for i in (1, 3, 5)] for f in fams if f in R for h in R[f]], float)
 SET = sys.argv[3] if len(sys.argv) > 3 else 'frames'  # 'frames2' = GPT painted the dagger in the hand itself (3 Dec): no code knife
 key = lambda c: (c[..., 0] > 170) & (c[..., 2] > 170) & (c[..., 1] < 120)
 def panels(path):
@@ -93,8 +94,49 @@ def knife(f, x0, y0, ang, L, hw, gl, fist):
       put(f, x0 - dx * (1.5 + t) + nx * s_, y0 - dy * (1.5 + t) + ny * s_, OUT if abs(s_) > .6 else rgb(R['leather'][2]))
   cx, cy, r = fist; m = ((xx - cx) ** 2 + (yy - cy) ** 2 <= r * r) & np.array([[FAMS.get(tuple(p[:3])) in ('skin', 'flush') and p[3] > 0 for p in row] for row in keep])
   f[m] = keep[m]  # the fingers close over the grip
-UNBRUISE = {('Isolde', 'frames2'): {3: [(101, 56, 108, 62)]}}
+UNBRUISE = {('Isolde', 'frames2'): {3: [(99, 56, 108, 64)]}}
 A, _ = panels(f'art/raw/{low}_{SET}_gpt.png'); B, _ = panels(f'art/raw/{low}_{SET}_bare_gpt.png')
+OWN = '--own' in sys.argv  # 3 Dec: her own palette from GPT's colours + a majority vote per art pixel (no median = no in-between specks)
+def tolab(c):
+  c = np.asarray(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92)
+  xyz = c @ np.array([[.4124, .2126, .0193], [.3576, .7152, .1192], [.1805, .0722, .9505]]) / np.array([.9505, 1, 1.089])
+  f = np.where(xyz > .008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+  return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+if OWN:
+  from scipy.cluster.vq import kmeans2
+  NQ = int(next((v[5:] for v in sys.argv if v.startswith('--nq=')), 32))
+  smp = []
+  for pn in A + B:  # figure pixels clear of the magenta fringe
+    fg = ~ndimage.binary_dilation(key(pn), iterations=3); smp.append(pn[fg][::7])
+  smp = np.concatenate(smp); np.random.seed(1); L = tolab(smp)
+  cen, lb = kmeans2(L, NQ, minit='++', iter=30, seed=1)
+  Q = np.array([np.median(smp[lb == i], 0) for i in range(NQ) if (lb == i).any()]).round().astype(int)
+  Q = Q[np.argsort(tolab(Q)[:, 0])]; QL = tolab(Q)
+  hexes = ['#%02x%02x%02x' % tuple(q) for q in Q]
+  ps = open('js/palette.js').read(); fam = low + 'Own'
+  line = f"  {fam}:[{','.join(repr(h) for h in hexes)}],  // {KEY}'s whole frames: GPT's own colours (import_frames.py --own)\n"
+  ps = re.sub(r"  %s:\[[^\n]*\n" % fam, '', ps)
+  ps = ps.replace('  tan:[', line + '  tan:[', 1).replace('const ENEMY_ONLY={', 'const ENEMY_ONLY={%s:1,' % fam if fam + ':1' not in ps else 'const ENEMY_ONLY={', 1)
+  open('js/palette.js', 'w').write(ps)
+  es = open('js/enemies.js').read(); i = es.index("key:'%s'" % KEY); j = es.index(']', es.index('ramps:[', i))
+  if fam not in es[i:j]: es = es[:j] + ",'%s'" % fam + es[j:]; open('js/enemies.js', 'w').write(es)
+  FAMS.update({tuple(q): fam for q in Q})
+  def snap(p, k, ox, oy):  # label every source pixel, then each art pixel takes the commonest label in its block (background counts)
+    bg = key(p); lab = ((tolab(p)[..., None, :] - QL) ** 2).sum(-1).argmin(-1); lab[bg] = NQ
+    lab[ndimage.binary_dilation(bg, iterations=1) & ~bg] = NQ  # the magenta-blended edge pixel goes with the background
+    o = np.zeros((H, W, 4), np.uint8)
+    for y in range(H):
+      for x in range(W):
+        cx, cy = ox + (x + .5) * k, oy + (y + .5) * k
+        if cx < 0 or cy < 0 or cx >= p.shape[1] or cy >= p.shape[0]: continue
+        blk = lab[max(0, int(cy - k * .45)):int(cy + k * .45) + 1, max(0, int(cx - k * .45)):int(cx + k * .45) + 1].ravel()
+        v = np.bincount(blk, minlength=NQ + 1).argmax()
+        if v < NQ: o[y, x] = [*Q[v], 255]
+    l2, n = ndimage.label(o[..., 3] > 0, np.ones((3, 3))); sz = ndimage.sum(o[..., 3] > 0, l2, range(1, n + 1))
+    for i in range(n):
+      if sz[i] < 12: o[l2 == i + 1] = 0
+    return o
+  clean = lambda o: o
 if SET != 'frames': REG = REG2; KN[KEY]['frames'] = [None] * 4; MX = MY = lambda v: v; sc = 1
 out = np.zeros((4 * H, 5 * W, 4), np.uint8)
 for f in range(4):
@@ -103,7 +145,9 @@ for f in range(4):
   a = clean(snap(pa, k, ox, oy)); b = clean(snap(pb, k, ox, oy)); rg = region(f)
   for x0, y0, x1, y1 in UNBRUISE.get((KEY, SET), {}).get(f, ()):  # no bruise the idle face lacks (Jamil 3 Dec): flush/red on the cheek -> skin
     for im in (a, b):
-      c = im[y0:y1, x0:x1]; m = np.isin(c[..., 0], (194, 154, 168)) & np.isin(c[..., 1], (74, 42, 115)); c[m] = (224, 122, 96, 255)
+      c = im[y0:y1, x0:x1]; lu = c[..., :3].astype(int) @ (3, 6, 1) / 10; sk = np.percentile(lu[c[..., 3] > 0], 75)
+      m = (lu < sk - 25) & (lu > 40) & (c[..., 3] > 0);  # mid-dark blotch on the skin (outline and hair stay)
+      vals, cnt = np.unique(c[~m & (c[..., 3] > 0)].reshape(-1, 4), axis=0, return_counts=True); c[m] = vals[cnt.argmax()]
   for s in range(5):  # s = pieces broken (they break in order)
     o = np.where((rg < s)[..., None], b, a).astype(np.uint8); sp = KN[KEY]['frames'][f]
     if sp: knife(o, MX(sp[0][0]), MY(sp[0][1]), sp[1], sp[2] * sc, sp[3], sp[4], (MX(sp[5][0]), MY(sp[5][1]), sp[5][2] * sc))
