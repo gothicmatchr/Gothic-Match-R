@@ -77,6 +77,23 @@ BRIEF['Varro'] = dict(  # Jamil 3 Dec redesign: ponytail, woodland-green coat, m
    ("the black bowler hat and the blue bandana", "his mousy hair pulled back into a ponytail and his round, clean-shaven face"),
    None,
    ("the chain-mail mantle over his shoulders and chest", "his open, worn woodland-green coat, the dark grey buttoned waistcoat and the cream shirt at his neck")])
+BRIEF['Morwen'] = dict(exact=1, name='Sister Morwen',  # Jamil 3 Dec: keep her look exactly; all four pieces
+  who="Sister Morwen, a weary witch-nun of a ruined sea chapel, worn out by a long life with eldritch darkness, not afraid of death, "
+      "hungry to see her enemy hurt",
+  pr='she',
+  face="a pale, grey-tinged, gaunt face: heavy-lidded pale green eyes with dark rings under them, thin dark brows, a long straight nose, "
+       "thin dusky violet lips; long straight black hair with a blunt fringe; tired and cold, not young",
+  weapon="a slim ritual dagger, held in her image-RIGHT fist", wname='dagger', slash='slashes the dagger', stab='a slow, deliberate stab with the dagger',
+  note="The arms in the reference are rough code placeholders: paint proper arms in the dark sleeves of her violet cloak, pale bony "
+       "hands, and the dagger (in the idle pose it hangs low by her image-right hip, the blade pointing down).",
+  temper="She is no trained fighter: slow, cold, deliberate ritual cuts, as if she has all the time in the world; no wild swings.",
+  hurt="she sways back from a blow, more annoyed than afraid: eyes half closed, lips parted in a cold hiss, head tilted back, the "
+       "empty hand pressed to her chest, the dagger held low",
+  pieces=[
+   ("the two steel pauldrons with gold trim", "the shoulders of her torn violet cloak"),
+   ("the violet hooded helm with its gold horns", "her long straight black hair with its blunt fringe and a thin gold circlet across her brow"),
+   ("the silver steel plate skirt below her gold belt", "the torn violet dress below the gold belt with the amethyst buckle"),
+   ("the dark steel cuirass", "her violet dress with its gold-trimmed neckline and a small amethyst pendant on a gold chain")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
