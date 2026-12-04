@@ -5,7 +5,7 @@ function fourthText(t){if(!/\{(hour|mins)\}/.test(t))return t;const d=new Date()
   return t.replace('{hour}',w).replace('{mins} minutes',m===1?'A minute':m+' minutes').replace('{mins}',String(m))}
 let sayT=0,sayHide,lowSaid=false,dreadN=0,finaleHit=false,finaleShown=false;
 function say(kind,force){const L=foe.lines;if(!L||!L[kind])return;const now=performance.now();
-  if(!force&&now-sayT<2600)return;sayT=now;const b=$('speech');b.firstChild.textContent=fourthText(L[kind][Math.floor(Math.random()*L[kind].length)]);
+  if(!force&&now-sayT<2600)return;sayT=now;const b=$('speech');b.firstChild.textContent=fourthText(L[kind][Math.floor(Math.random()*L[kind].length)]);placeSpeech(b);
   b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3400)}
 const cv=document.getElementById('c'),ctx=cv.getContext('2d',{willReadFrequently:false}),$=id=>document.getElementById(id);
 let size=300,cell=size/N,dpr=1,sprites=[],icons=[];
@@ -533,7 +533,16 @@ const LACKEY={name:'Andressa',radius:2,
    streams into your HP bar, every Plus (health) gem on the board withers away, and you lose a third of your base HP
    (not limited by TURN_CAP). A Ward that was up when her move began absorbs the damage (and is spent), even if it already blocked one of her strikes; the gems still go, and she curses it.
    The empty cells refill in place with gems that make no match, so the spell never hands her a cascade. */
-function sayText(t){const b=$('speech');b.firstChild.textContent=t;sayT=performance.now();b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3000)}
+// speech bubbles (Jamil 4 Dec): parked beside the foe's head, never over a face. Whole-frame foes share one eye line and face
+// size (ONE DISTANCE), so the face ends ~.64 of the figure's width and its top sits ~.2 down; the bubble starts right of that,
+// below the HUD's weak/resists row, and long lines grow it downward (.long: a size smaller)
+function placeSpeech(b){const t=b.firstChild.textContent||'';b.classList.toggle('long',t.length>90);
+  const st=$('stage'),f=document.querySelector('#foe .fig');if(!st||!f||!document.querySelector('.art2'))return;
+  const S=st.getBoundingClientRect(),F=f.getBoundingClientRect();if(!F.width)return;const fl=F.left-S.left,ft=F.top-S.top,top=Math.max(82,ft+F.height*.2);
+  if(b.id==='speech'){const R=S.width-6,L=Math.min(fl+F.width*.69,R-104);Object.assign(b.style,{left:L+'px',right:'auto',width:(R-L)+'px',top:top+'px'});return}
+  if(document.querySelector('#lackey.cameo.on')){b.style.left=b.style.width=b.style.top='';return}
+  Object.assign(b.style,{left:'8px',width:Math.max(96,Math.min(S.width*.42,fl+F.width*.33-20))+'px',top:top+'px'})}
+function sayText(t){const b=$('speech');b.firstChild.textContent=t;placeSpeech(b);sayT=performance.now();b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3000)}
 function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9a72c4',.5,.4,1,1.6,.45);const dark=$('eldritch');dark.classList.add('on');{const f=$('foe').getBoundingClientRect();spellAnim(0,f.left+f.width/2,f.top+f.height*.42,0,9)}sayText(foe.lines.spell[Math.random()*foe.lines.spell.length|0]);Sfx.fx('eldritch')||Sfx.drain();buzz([60,40,60]);
   pop('<span style="color:#c89aff">Eldritch blast.</span>','foe');
   setTimeout(()=>{if(state!=='spell')return;Sfx.boom(4);shake();
@@ -550,7 +559,7 @@ function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9
           const ok=[1,3,4,5,0].sort(()=>Math.random()-.5).find(t=>{grid[r][c]={t};const m=matchesIn(types(),'all').hit.size;return m===0})??1;
           const ng=gem(ok,c,r);ng.grow=0;grid[r][c]=ng}
         boardDirty=true;setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},500)},blocked?1700:1300)},700)},800)}
-function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
+function sayL(t){const b=$('lspeech');b.firstChild.textContent=t;placeSpeech(b);b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('on'),3000)}
 // Varro (Jamil): four saved cleave gems on the board and he panics: Andressa shoots one. She can miss (ARCHER_MISS) and hit the gem beside it.
 let archerTurn=-1;
 function cleaveShot(){const L=savedCleaves(),g=L[Math.floor(Math.random()*L.length)];let r=-1,c=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(grid[y][x]===g){r=y;c=x}
