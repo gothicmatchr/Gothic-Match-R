@@ -151,7 +151,7 @@ Comp.tick=function(dt){if(!this.on||!this.c.isConnected)return;this.acc+=dt;cons
   const hit=f.classList.contains('hit')||!!this.fig.querySelector('canvas.struck');const rd=Math.min(.05,(now-(this.lastT||now))/1000);this.lastT=now;let fl=false;if(hit&&!this.hit){this.flash=.09;fl=true}this.hit=hit;
   if(this.flash>0){this.flash-=rd;if(this.flash<=0)fl=true}  // real time: a hit-stop slows dt, and the white frame must never linger
   for(const p of[0,1,2,3]){const a=this.arm[p];if(a&&a.classList.contains('off')){if(!this.falls[p])this.falls[p]=now}else delete this.falls[p]}
-  const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&!f.classList.contains('down'),
+  const falling=Object.values(this.falls).some(t=>now-t<800),rage=$('stage').classList.contains('rage')&&Pose.busy&&!f.classList.contains('down'),
     tg=[...this.fig.querySelectorAll('.arm.target')].map(a=>a.dataset.p).join(''),cp=(this.fig.querySelector('.arm.cur')||{dataset:{}}).dataset.p,cur=Pose.cur;
   const sig=[this.frames||this.whole?'F'+Pose.frame:'',Q(cur.rU),Q(cur.rF),Q(cur.lU),Q(cur.lF),Q(cur.wr||0),f.classList.contains('flinch')?'f':f.classList.contains('threat')||f.classList.contains('glint')?'a':f.classList.contains('tired')?'t':faceNow(f,now),Object.keys(this.falls).join(''),tg,cp,rage,scarVer,this.flash>0,typeof augRisen!=='undefined'&&augRisen].join(',');
   const eldA=typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2)&&!f.classList.contains('down');for(const m of this.motes)m.t+=dt;this.motes=this.motes.filter(m=>m.t<m.life);
@@ -226,7 +226,8 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
       x.globalCompositeOperation='destination-over';for(let k=3;k>=1;k--){x.globalAlpha=sa*(.62-.16*k);x.drawImage(t,Math.round(sm.gx*k/3),Math.round(sm.gy*k/3))}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
     const tip=BUST_TIP[foe&&foe.key];if(tip&&Pose.tele){const ph=(now/90|0)%4,r=ph<2?1:2,[gx,gy]=tip,L=RAMPS.bone;  // the knife's glint: a four-point star that twinkles
       x.fillStyle=L[3];x.fillRect(gx,gy,1,1);x.fillStyle=L[2];for(let i=1;i<=r;i++){x.fillRect(gx-i,gy,1,1);x.fillRect(gx+i,gy,1,1);x.fillRect(gx,gy-i,1,1);x.fillRect(gx,gy+i,1,1)}}}
-  if($('stage').classList.contains('rage')&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
+  if($('stage').classList.contains('rage')&&Pose.busy&&!f.classList.contains('down')&&!document.body.classList.contains('scening')){  // red rage outline only while the foe attacks (Jamil 4 Dec: not at idle)
+  const t=this.tmp,tx=t.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.drawImage(this.c,0,0);
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
     x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}
   // the grey men (twin): a second man stands behind and to the left, mirrored in the canvas (no CSS flip) and in shadow
