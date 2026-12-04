@@ -34,6 +34,27 @@ const HD=(()=>{
   const CANDLE_R=18;
   const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
   const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
+  // weather and time (Jamil 4 Dec): rain on the coast road, now and then elsewhere outdoors (decided once per stop per journey,
+  // kept in Prog.run.wx so a resumed fight has the same sky), drips in the sea-caves, the floor fog thickening day by day
+  // toward Sunday (baked, free). Rain = short 1-px streaks on the fx canvas; weak phones get fewer. ?wx=rain|drizzle|drip|none
+  const OUT={Jack:.25,Varro:1,August:.3,Oren:.3,August2:.3,Lorcan:.35,Gang:.3,Miguel:.4},CAVE={Isolde:1,Aisling:1,August3:1};
+  function dayOf(k){const i=typeof ROUTE==='undefined'?-1:ROUTE.findIndex(r=>r===k||(r&&(r.opts&&r.opts.includes(k)||r.extra===k)));return i>=0&&typeof ROUTE_DAY!=='undefined'?ROUTE_DAY[i]:6}
+  function weather(k){const q=/[?&]wx=(\w+)/.exec(location.search);if(q)return q[1]==='none'?null:q[1];if(CAVE[k])return 'drip';if(!OUT[k])return null;
+    const R=typeof Prog!=='undefined'&&Prog.run;if(R){R.wx=R.wx||{};if(!(k in R.wx)){R.wx[k]=Math.random()<OUT[k]?(Math.random()<.5?'rain':'drizzle'):0;try{Prog.save()}catch(e){}}return R.wx[k]||null}
+    return Math.random()<OUT[k]?'rain':null}
+  let wx=null,drops=[],splash=[],dripT=0;
+  function wxBuild(){wx=weather(fk());drops=[];splash=[];const n=wx==='rain'?(low()?30:64):wx==='drizzle'?(low()?14:28):0;
+    for(let i=0;i<n;i++)drops.push({x:Math.random()*W*1.2,y:Math.random()*H,v:(wx==='rain'?190:120)+Math.random()*70,l:wx==='rain'?6+(Math.random()*4|0):4,c:Math.random()<.3})}
+  function wxTick(x,dt){if(!wx)return;const M=RAMPS.moon,floor=H*.8;
+    for(const d of drops){d.y+=d.v*dt;d.x-=d.v*dt*.22;if(d.y>floor+Math.random()*H*.18){if(splash.length<12&&Math.random()<.5)splash.push({x:Math.round(d.x),y:Math.round(d.y),t:0});d.y=-6-Math.random()*20;d.x=Math.random()*W*1.2}
+      x.globalAlpha=wx==='rain'?.55:.4;x.fillStyle=d.c?M[3]:M[2];for(let j=0;j<d.l;j++)x.fillRect(Math.round(d.x+j*.22),Math.round(d.y-j),1,1)}  // a streak slanting with the wind, one art px wide
+    if(wx==='drip'){dripT-=dt;if(dripT<=0&&drops.length<3){dripT=.9+Math.random()*2.2;drops.push({x:Math.round(W*.12+Math.random()*W*.76),y:HUD_Y+4,v:0,l:1,d:1})}
+      for(const d of drops){d.v+=260*dt;d.y+=d.v*dt;x.globalAlpha=.75;x.fillStyle=M[2];x.fillRect(d.x,Math.round(d.y),1,2)}
+      drops=drops.filter(d=>{if(d.y<floor+6)return true;splash.push({x:d.x,y:Math.round(floor+6),t:0,r:1});return false})}
+    splash=splash.filter(p=>(p.t+=dt)<(p.r?.7:.18));x.fillStyle=M[2];
+    for(const p of splash){const k=p.t/(p.r?.7:.18);x.globalAlpha=(1-k)*.6;
+      if(p.r){const w=1+Math.round(k*5);x.fillRect(p.x-w,p.y,1,1);x.fillRect(p.x+w,p.y,1,1)}else{x.fillRect(p.x-1,p.y-1,1,1);x.fillRect(p.x+1,p.y-1,1,1)}}
+    x.globalAlpha=1}
   let layer=null,glow=null,fl=null,flames=null,flTry=0,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
   function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0);S=SCENE[fk()]||{};const sy=typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0;if(sy){const m=a=>a&&a.map(q=>{const r=q.slice();r[1]-=sy;return r});S=Object.assign({},S,{light:S.light&&[S.light[0],S.light[1]-sy,S.light[2]],glows:m(S.glows),candles:m(S.candles),fires:m(S.fires),rays:S.rays&&Object.assign({},S.rays,{y:S.rays.y-sy})})}  // the backdrop was cropped from the top by sy
     if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
@@ -44,7 +65,9 @@ const HD=(()=>{
     paint(x,W,H,(X,Y)=>{const ex=Math.min(X,W-1-X)/W,v=(Math.max(0,.3-ex)*2.2+Math.max(0,Y/H-.66)*1.4)*1.3;return v>.08?[RAMPS.obsidian[0],Math.min(1.1,v)]:null});
     if(S.rays){const col=TONE[S.light[2]]();for(const[ang,wid,str]of S.rays.beams)paint(x,W,H,(X,Y)=>{const d=Y-S.rays.y;if(d<0||Y>H*.86)return null;const cx=S.rays.x+Math.tan(ang)*d,w=wid+d*.12,e=1-Math.abs(X-cx)/w;return e>0?[col,str*e*Math.max(0,1-d/(H*.95))*1.2]:null})}
     for(const[cx,cy,r,ramp,str]of S.glows||[]){const R=RAMPS[ramp],col=R[Math.min(R.length-1,4)];paint(x,W,H,(X,Y)=>{const d=Math.hypot(X-cx,Y-cy)/r;return d<1?[col,(1-d)*(str||.5)*1.6]:null})}
-    paint(x,W,H,(X,Y)=>{const v=(Y/H-.7)*1.4*(.7+.3*Math.sin(X*.05+Y*.11));return v>0?[RAMPS.midnight[3],v]:null});
+    const fogK=1+.55*Math.max(0,(dayOf(fk())-1)/11);wxBuild();  // the fog thickens day by day toward Sunday
+    paint(x,W,H,(X,Y)=>{const v=(Y/H-.72+.04*fogK)*1.4*fogK*(.7+.3*Math.sin(X*.05+Y*.11));return v>0?[RAMPS.midnight[3],Math.min(.85,v)]:null});
+    if(wx==='rain'||wx==='drizzle'){x.globalAlpha=wx==='rain'?.16:.09;x.fillStyle=RAMPS.midnight[1];x.fillRect(0,0,W,H);x.globalAlpha=1}
     // candles and fires on their own layer, which flickers
     const g=glow.getContext('2d');g.clearRect(0,0,W,H);
     for(const[cx,cy,cr]of S.candles||[]){const r=cr||CANDLE_R;paint(g,W,H,(X,Y)=>{const d=Math.hypot((X-cx)/1.25,(Y-cy)*1.1)/r;return d<1?[d<.3?Gd[6]:d<.6?Gd[5]:Gd[4],(1-d)**1.3*1.1]:null})}  // Jamil 2 Dec: the lights must read on the painted backdrops (was r 10, too faint)
@@ -54,7 +77,7 @@ const HD=(()=>{
     shaftCv=document.createElement('canvas');shaftCv.width=W;shaftCv.height=H;const sx=shaftCv.getContext('2d');
     const lx=S.light?S.light[0]:W/2,x0=W/2+(lx-W/2)*.35,x1=W/2,y1=H*.8;
     paint(sx,W,H,(X,Y)=>{if(Y<HUD_Y||Y>y1)return null;const t=(Y-HUD_Y)/(y1-HUD_Y),cx=x0+(x1-x0)*t,w=16+t*38,e=1-Math.abs(X-cx)/w;return e>0?[Gd[5],e*.6*(1-t*.6)*Math.min(1,(Y-HUD_Y)/12)]:null});
-    const src=S.rays||{x:S.light?S.light[0]:W/2,y:S.light?S.light[1]:30};motes=[];if(!low())for(let i=0;i<22;i++)motes.push({x:src.x+(Math.random()-.5)*W*.5,y:src.y+Math.random()*H*.7,v:2+Math.random()*3,p:Math.random()*6});
+    const src=S.rays||{x:S.light?S.light[0]:W/2,y:S.light?S.light[1]:30};motes=[];if(!low())for(let i=0;i<22;i++)motes.push({x:src.x+(Math.random()-.5)*W*.5,y:src.y+Math.random()*H*.7,v:2+Math.random()*3,p:Math.random()*6});if(wx==='rain'||wx==='drizzle')motes=[];  // no dust hanging in the light while it rains
     rimBuilt=null}
   // rim light: edges of the foe that face the scene's light catch its colour
   let rim=null,rimAt=0,rimBuilt=null;
@@ -87,11 +110,11 @@ const HD=(()=>{
     if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0)){build();if(!layer)return}
     flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.62+.24*Math.sin(t/170)+.14*Math.sin(t/53)).toFixed(2);flameTick()}
     rimTick(t);
-    if(!shaft&&!motes.length&&!drawn)return;  // nothing moving: leave the fx canvas alone
+    if(!shaft&&!motes.length&&!drawn&&!wx)return;  // nothing moving: leave the fx canvas alone
     const x=fx.getContext('2d');x.clearRect(0,0,W,H);drawn=shaft>0;
     if(shaft>0){shaft=Math.max(0,shaft-dt/1.6);x.globalAlpha=Math.min(1,shaft*1.6);x.drawImage(shaftCv,0,0);x.globalAlpha=1}
     for(const m of motes){m.y+=m.v*dt;m.p+=dt;if(m.y>H*.82){m.y=H*.08;m.x=W*.25+Math.random()*W*.5}
-      const tw=.5+.5*Math.sin(m.p*1.7);x.globalAlpha=tw>.66?.9:tw>.33?.5:.2;x.fillStyle=m.v>4?RAMPS.gold[5]:RAMPS.moon[3];x.fillRect(Math.round(m.x+Math.sin(m.p)*2),Math.round(m.y),1,1)}x.globalAlpha=1}
+      const tw=.5+.5*Math.sin(m.p*1.7);x.globalAlpha=tw>.66?.9:tw>.33?.5:.2;x.fillStyle=m.v>4?RAMPS.gold[5]:RAMPS.moon[3];x.fillRect(Math.round(m.x+Math.sin(m.p)*2),Math.round(m.y),1,1)}x.globalAlpha=1;wxTick(x,dt)}
   if(on){document.documentElement.classList.add('hd2d');requestAnimationFrame(tick)}
   // board: shadowed slab corners, pools of light under special gems, a sweep on fives
   const pools={};let sweep=0,corner=null;
