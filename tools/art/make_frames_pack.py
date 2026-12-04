@@ -216,6 +216,28 @@ BRIEF['Aisling'] = dict(name='Aisling',  # Jamil 4 Dec: his GPT revision kept (c
    None,
    ("the engraved bronze-and-gold breastplate that runs down to a point over the robe", "her plain white robe, high at the neck")])
 
+BRIEF['August3'] = dict(name='August',  # Jamil 4 Dec: the new August's face/braids in the gilded armour; 3 pieces (no faulds); wings + halo stay their own layer
+  who="August, the hero's elder brother, risen in the drowned chapel as a holy warrior for the last fight: calm, proud, solemn now, "
+      "fighting to send the hero home, never to kill",
+  pr='he',
+  face="the face in the face reference, exactly: a long, handsome, weathered face, high cheekbones, calm eyes, straight brows, a short "
+       "full brown beard and moustache, long brown hair worn in several thin braids with gold beads; about forty. Solemn, not smiling",
+  weapon="a plain steel arming sword with a gilded crossguard, held in his image-RIGHT fist", wname='sword',
+  slash='cuts the sword', stab='a quick, precise thrust with the sword',
+  temper="He fights like a master swordsman who now means it: economical, exact, unhurried, every cut clean.",
+  hurt="he rocks back from a blow: brows drawn, eyes narrowed, jaw set, the empty hand half raised, the sword held steady low",
+  design="REDESIGN (the reference shows his old look; change only this): his FACE, BEARD and HAIR are exactly those in "
+         "august3_face_ref.png (long brown hair in thin braids with gold beads, short beard), NOT the reference's loose hair. Keep "
+         "everything else from the reference: the gold engraved pauldrons, gorget and breastplate, the white quilted padding under "
+         "them, the dark blue cloak over his shoulders. NO wings and NO halo in any panel (they are added separately).",
+  note="The arms and the sword in the reference are rough code placeholders: paint proper arms (white quilted padded sleeves, "
+       "brown leather bracers, bare hands) and a proper sword (in the idle pose it rests point-down across his body).",
+  face_src=('art/raw/august_w0_gpt.png', (110, 40, 330, 260)),
+  pieces=[("the two gold engraved pauldrons", "the white quilted padding over his shoulders, under the dark blue cloak"),
+   ("the gold gorget round his neck", "his neck and the white quilted collar of the padding"),
+   None,
+   ("the gold engraved breastplate", "the white quilted padded jacket over his chest, with its belt")])
+
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -239,7 +261,8 @@ for i in range(6):
   ox, oy = (i % 3) * (W * S + G), (i // 3) * (H * S + G); arrow(ox, oy); cross(ox, oy)
 d = f'art/{low}_frames_pack'; os.makedirs(d, exist_ok=True)
 sheet.save(f'{d}/{low}_frames_ref.png'); mag(off, S).save(f'{d}/{low}_bare_ref.png')
-bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
+if B.get('face_src'): fp, fb = B['face_src']; Image.open(fp).convert('RGB').crop(fb).resize(((fb[2] - fb[0]) * 3, (fb[3] - fb[1]) * 3), Image.NEAREST).save(f'{d}/{low}_face_ref.png')
+else: bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
 n = len(B['pieces'])
 def gone(k): return ', '.join(B['pieces'][i][0] for i in range(k) if B['pieces'][i])
 edits = ''
