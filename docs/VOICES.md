@@ -30,7 +30,7 @@ scene) is fine as it is: never edit it.
   something steady shows (he is really Jack Lorcan, a cult captain; never say so outright).
 - **Jack Lorcan**: an experienced soldier; knows this will be his toughest fight but thinks he can win. Calm, sure,
   professional; thou/thee. He calls Andressa **"Andi"** (Jamil 2 Dec); as Poor Jack it slips out once and he corrects it.
-- **Smilin' Harrow**: ignorant, rude and punchy. His scar: they came from behind him, drew a blade across his face and
+- **Smilin' Harrow**: ignorant, rude and punchy; the toughest goon in the village, not clever: when it goes wrong he gets flustered and mad, never thoughtful (Jamil 4 Dec). His scar: they came from behind him, drew a blade across his face and
   ran. He knows who they were, and they've been dealt with (never named in the game; he only hints it). Mild oaths only.
 - **Varro**: blustering, in over his head. Bravado that keeps cracking.
 - **Andressa** (Varro's archer): curt, cool, practical.
