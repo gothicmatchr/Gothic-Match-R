@@ -160,7 +160,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   const FR=this.frames,piece=p=>{const a=this.arm[p];if(!a||this.falls[p])return;let dy=0;  // a broken piece is gone: game.js smash() throws its chunks
     x.drawImage(a,OX,OY+dy);x.globalAlpha=1;  // pose frames carry their own pauldrons; the static piece 0 stays under them as filler (the bare blouse showed round their edges) and as the hit shape
     };  // no marker on any piece: neither the current one nor the slingshot's target (Jamil 3 Dec)
-  {const wi=typeof foe!=='undefined'&&foe&&WINGS[foe.key];if(wi&&wi.naturalWidth)x.drawImage(wi,0,0);  // final August's GPT dove wings + halo (comp space, behind him; Jamil 2 Dec)
+  {const wi=typeof foe!=='undefined'&&foe&&WINGS[foe.key];if(wi&&wi.naturalWidth){const wo=this.whole&&((ART_IMPORTED[foe.key]||{}).wings||[])[Pose.frame===4?4:f.classList.contains('flinch')?3:(this.whole[Pose.frame]?Pose.frame:Pose.frame===5?2:0)]||[0,0];x.drawImage(wi,wo[0],wo[1])}  // final August's GPT dove wings + halo (comp space, behind him; Jamil 2 Dec)
     else if(typeof augRisen!=='undefined'&&augRisen&&foe&&foe.revive)x.drawImage(angelArt(),OX,OY)}  // (?classic, or before they load) the old code wings once he rises
   {const bk=this.fig.querySelector('canvas.armback');if(bk&&!this.falls[1])x.drawImage(bk,OX,OY)}  // pieces worn behind the body (Morwen's collar)
   if(typeof foe!=='undefined'&&foe&&foe.behindBack&&!Pose.busy){const s0=rp(J.rS),e0=rp(J.rE),qU=Q(cur.rU),qF=Q(cur.rU+cur.rF),r=qU*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),

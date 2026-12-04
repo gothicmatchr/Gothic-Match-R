@@ -6,7 +6,7 @@ import os, json, numpy as np
 from PIL import Image
 from scipy import ndimage
 WP, HP, FP = 'img/bodies/August3_wings.png', 'img/bodies/August3_halo.png', 'img/bodies/August3_frames.png'
-HALO_UP = -7  # centre just below the hair top: the ring sits round the crown, behind the head
+HALO_UP = 5  # centre above the hair top: the ring floats over his head (Jamil 4 Dec: -7 read as a crown)
 if not os.path.exists(HP):
   w = np.asarray(Image.open(WP).convert('RGBA')).copy(); lab, n = ndimage.label(w[..., 3] > 0, np.ones((3, 3)))
   keep = np.zeros(w.shape[:2], bool)
@@ -23,3 +23,4 @@ for k in range(f.shape[0] // 159):
   ys, xs = np.nonzero(hair); top = ys.min(); band = xs[ys < top + 6]
   out.append([int(round(band.mean())) + 18, int(top) - HALO_UP + 30])
 print(json.dumps(out))
+print(json.dumps([[o[0] - out[0][0], o[1] - out[0][1]] for o in out]))  # wings: each frame's head shift from idle (manifest wings)
