@@ -980,8 +980,29 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
     const put=()=>{const fig=$('foe').querySelector('.fig'),cc=fig&&fig.querySelector('canvas.comp');if(!cc||foe!==VANE)return;
       const c=document.createElement('canvas');c.className='comp';c.width=cc.width;c.height=cc.height;c.getContext('2d').drawImage(VANE_IMG,0,0);cc.style.visibility='hidden';fig.appendChild(c);fig.style.visibility=''};
     if(VANE_IMG.complete&&VANE_IMG.naturalWidth)requestAnimationFrame(put);else{VANE_IMG.addEventListener('load',put,{once:true});VANE_IMG.addEventListener('error',()=>{const f=$('foe').querySelector('.fig');if(f)f.style.visibility=''},{once:true})}}
-  Story.play(STORY.opening.lines,VANE.name,()=>{foe=real;buildFoe(real);renderFoe();state='intro';if(pre)preludePage()},  // retype the prelude page: it ran unseen behind the scene
+  Story.play(STORY.opening.lines,VANE.name,()=>returnPage(()=>basicsPage(()=>{foe=real;buildFoe(real);renderFoe();state='intro';if(pre)preludePage()})),  // retype the prelude page: it ran unseen behind the scene
    {key:'Vane',h:STORY.opening.h,t:STORY.opening.t})}
+// after Vane hires me (Jamil 4 Dec): a journal entry, then one picture page of the basics (a match, an L, a T, hold the cleave)
+const RETURN_ENTRY={key:'Return',h:'The old art',t:"I'm to fight again. Long have I laid my tools to rest but the art does not leave me. I shall recall the basics in due course."};
+function returnPage(then){const e={...RETURN_ENTRY,c:[],d:journalDate('Vane')};Prog.log(e);JPage.show(e,then)}
+function basicsPage(then){const el=document.createElement('div');el.id='jpage';el.className='basics';el.setAttribute('role','dialog');el.setAttribute('aria-label','The basics');
+  const rows=[['Three in a line','m3'],['An L','L'],['A T','T'],['Hold, then let go','hold']];
+  el.innerHTML='<div class="leaf"><div class="jtop"><span>Journal</span><span class="jd">The basics</span></div>'+rows.map(([t,k])=>`<div class="brow"><canvas data-k="${k}"></canvas><span>${t}</span></div>`).join('')+
+    '<p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><button type="button" class="btn">To the coast</button></div>';
+  document.body.appendChild(el);const C=30,W=C*7,H=C*3,R=window.devicePixelRatio||1,GOLD='#d4af37',ON={m3:[[0,1],[1,1],[2,1]],L:[[0,0],[0,1],[0,2],[1,2],[2,2]],T:[[0,0],[1,0],[2,0],[1,1],[1,2]]},KIND={m3:1,L:3,T:4};
+  const cvs=[...el.querySelectorAll('canvas')];cvs.forEach(c=>{c.width=W*R;c.height=H*R;c.style.width=W+'px';c.style.height=H+'px'});
+  const gemAt=(x,t,a,col,row)=>{x.drawImage(sprites[t],col*C+1,row*C+1,C-2,C-2)};
+  const arrow=(x,cx)=>{x.fillStyle=GOLD;for(let i=0;i<4;i++){x.fillRect(cx+i*2,H/2-6+i*2,2,2);x.fillRect(cx+i*2,H/2+4-i*2,2,2)}x.fillRect(cx-8,H/2-1,14,2)};
+  const blow=(x,cx,f)=>{x.save();x.globalAlpha=f;x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(cx-14,H/2+14);x.lineTo(cx+14,H/2-14);x.stroke();  // a gold cut: the blow on the foe
+    x.fillStyle='#fff3c4';for(const[a,b]of[[-10,-10],[10,10],[-12,8],[12,-8]])x.fillRect(cx+a*(.6+f*.4)-1,H/2+b*(.6+f*.4)-1,3,3);x.restore()};
+  let raf=0;const t0=performance.now();
+  const draw=now=>{const ph=((now-t0)/1600)%1;for(const c of cvs){const x=c.getContext('2d'),k=c.dataset.k;x.setTransform(R,0,0,R,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);
+    if(k==='hold'){const f=Math.min(1,ph/.6);gemAt(x,SP,1,1,1);x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.arc(C*1.5,C*1.5,C*.62,-Math.PI/2,-Math.PI/2+f*Math.PI*2);x.stroke();arrow(x,C*3.2);if(ph>.6)blow(x,C*5.5,1-(ph-.6)/.4);continue}
+    for(const[col,row]of ON[k])gemAt(x,KIND[k],1,col,row);arrow(x,C*3.2);
+    if(k==='m3')blow(x,C*5.5,.5+.5*Math.abs(Math.sin(ph*Math.PI)));else gemAt(x,SP,1,5,1)}
+    raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);
+  let gone=false;const btn=el.querySelector('.btn');btn.addEventListener('click',()=>{if(gone)return;gone=true;cancelAnimationFrame(raf);el.classList.add('out');then&&then();setTimeout(()=>el.remove(),380)});
+  requestAnimationFrame(()=>{el.classList.add('on','done');if(window.uiArm)uiArm()})}
 // the killing blow: time slows, sparks fly off the foe, a heavy boom
 // the killing blow (Jamil): the music cuts and the stage goes dark but for the foe; one white-gold stroke across them; a bell
 // tolls; the board ripples; then the weapon arm goes slack with a clang and the foe staggers; a few white feathers drift
