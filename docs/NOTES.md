@@ -196,7 +196,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   the satchel still carries over.
 - On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
 - Stripping the last armour piece = a spoken reaction only (BARE_LINES in enemies.js, game.js armourSay; Jamil 4 Dec).
-- Rage once at 25% HP (`RAGE_AT`), as the foe's whole next turn (Jamil 4 Dec 2026; was: all armour off; non-clever foes then play loose, see CLEVER in game.js): enemy destroys ~30% of gems, refilled with Plus gems;
+- Rage once at 25% HP (`RAGE_AT`), just before the foe's turn, which it still takes (Jamil 4 Dec 2026; was: all armour off; non-clever foes then play loose, see CLEVER in game.js): enemy destroys ~30% of gems, refilled with Plus gems;
   music crossfades to the rage version. The cascade that follows is hers (`rageHeal`): its Plus matches heal **her** (green dust
   flies to her bar), up to `RAGE_HEAL` (10%) of her max HP; its diamonds still burn you; nothing else lands and it starts no
   multi-strike (Jamil: healing the player from her rage felt unfair to her).
