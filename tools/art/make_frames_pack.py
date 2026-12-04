@@ -239,6 +239,25 @@ BRIEF['August3'] = dict(name='August',  # Jamil 4 Dec: the new August's face/bra
    None,
    ("the engraved steel breastplate and the plates hanging below his belt", "a plain undyed linen shirt over his chest, tucked into the belt, and the brown skirt below")])
 
+BRIEF['Zabulon'] = dict(exact=1, name='Zabulon',  # Jamil 4 Dec: keep his look; no armour (one reply); wings stay their own layer (img/bodies/Zabulon_wings.png)
+  who="Zabulon, a fallen angel, a lieutenant of Hell dragged up through a cathedral font: towering, furious, contemptuous",
+  pr='he',
+  face="a long, hard, handsome face with pale blue-grey skin, a strong jaw, a straight nose, deep-set amber eyes under heavy "
+       "brows locked in a furious scowl, a tight down-turned mouth; long, wavy black hair to below the jaw; two thin gold halo "
+       "rings crossed low over his brow like a crown. Always angry, never calm, never smiling",
+  weapon="a long-handled sickle with a dark red wooden haft and a black iron crescent blade", wname='sickle', tip='blade',
+  grip='He holds the haft near its end, the crescent blade above his fist; fingers wrap the haft simply.',
+  slash='rips the sickle', stab='a hooked jab with the sickle point',
+  wind_tip='the crescent blade hooked up behind his shoulder', idle='glaring, seething, the sickle loose in his fist',
+  temper="He fights like something that has never had to be careful: huge, contemptuous, brutal sweeping arcs, all rage.",
+  hurt="he jerks back from a blow, more outraged than hurt: teeth bared, eyes wide with fury, brows pinched, the empty hand clenched",
+  note="The arms in the reference are rough code placeholders (cut short, a dark gap by the hand): paint whole, heavily muscled "
+       "bare arms and big bare hands in his pale blue-grey skin. The reference shows the sickle in the WRONG hand: in every panel it is "
+       "in the green-arrow hand (image right), and the red-cross hand is empty. He wears NOTHING: bare, "
+       "heavily muscled chest and arms; the panel's bottom edge cuts him at the waist so nothing below is ever shown. NO WINGS "
+       "in any panel (they are added separately behind him): nothing behind his shoulders, magenta there.",
+  pieces=[None, None, None, None])
+
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -261,7 +280,8 @@ def cross(ox, oy):
 for i in range(6):
   ox, oy = (i % 3) * (W * S + G), (i // 3) * (H * S + G); arrow(ox, oy); cross(ox, oy)
 d = f'art/{low}_frames_pack'; os.makedirs(d, exist_ok=True)
-sheet.save(f'{d}/{low}_frames_ref.png'); mag(off, S).save(f'{d}/{low}_bare_ref.png')
+sheet.save(f'{d}/{low}_frames_ref.png')
+if any(B['pieces']): mag(off, S).save(f'{d}/{low}_bare_ref.png')
 if B.get('face_src'): fp, fb = B['face_src']; Image.open(fp).convert('RGB').crop(fb).resize(((fb[2] - fb[0]) * 3, (fb[3] - fb[1]) * 3), Image.NEAREST).save(f'{d}/{low}_face_ref.png')
 else: bb = on.getbbox(); hx = (bb[0] + bb[2]) // 2; mag(on.crop((hx - 40, 0, hx + 40, 86)), 8).save(f'{d}/{low}_face_ref.png')
 n = len(B['pieces'])
@@ -280,11 +300,13 @@ Hands, arms and the {WN} do not move. Nothing new appears
 (no straps, buckles, torn bits or marks left behind). Plain magenta background and gaps, no borders, no text.
 '''
 nr = 1 + sum(1 for q in B['pieces'] if q)
+WEARS = (f"- What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what\n  {low}_bare_ref.png shows{B.get('bare_fix', '')}. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference."
+         if nr > 1 else f"- {P} wears no clothes and no armour in any panel; nothing new appears on {ob} (no garments, belts, jewellery or marks).")
 EXACT = (f"- Keep {po} look PRECISELY as in the reference: every garment, colour, proportion, scar and detail. Do not redesign,\n"
          f"  restyle or improve anything; only the pose and expression change.\n") if B.get('exact') else ''
 NAME = B.get('name', KEY)
-txt = f'''{NAME}: whole-figure frames for my game, {nr} replies in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
-{low}_face_ref.png, {low}_bare_ref.png, example_frames.png, palette.js. Replies 2-{nr} are text only (same chat).
+txt = f'''{NAME}: whole-figure frames for my game, {nr} {'reply' if nr == 1 else 'replies'} in ONE new GPT chat. Attach to reply 1: {low}_frames_ref.png,
+{low}_face_ref.png, {'' if nr == 1 else low + '_bare_ref.png, '}example_frames.png, palette.js.{'' if nr == 1 else ' Replies 2-' + str(nr) + ' are text only (same chat).'}
 
 === Reply 1 (save as art/raw/{low}_w0_gpt.png) ===
 I'm making a gothic pixel-art match-3 battle game. {low}_frames_ref.png shows my enemy {B['who']}, six identical copies in a 3x2
@@ -292,7 +314,7 @@ grid on magenta. I need {ob} in six poses, like the frames of a fighting-game an
 between them. Repaint each panel into its pose. example_frames.png shows another character done this way: copy its finish and
 how much the poses move, nothing of her look.
 
-1. top left, IDLE: standing at rest as in the reference, {po} weapon held low, calm.
+1. top left, IDLE: standing at rest as in the reference, {po} weapon held low, {B.get('idle', 'calm')}.
 2. top middle, WIND-UP: {pr} draws the weapon arm (image-RIGHT) up and back, the fist beside {po} image-right shoulder at chin
    height, elbow out and down, {B.get('wind_tip', TIP + ' pointing up and back')}; shoulders turn a little to the image right, eyes narrowed, brows down.
 3. top right, STRIKE: {pr} lunges and {B.get('slash', 'slashes')} down across {po} body to the image LEFT, the weapon arm nearly straight, the fist low
@@ -316,8 +338,7 @@ MOST IMPORTANT:
 - In {low}_frames_ref.png the GREEN arrow marks the arm that holds the {WN} and makes every attack (wind-up, strike, thrust);
   the arm marked with a RED cross stays empty in every panel. Remove all markings from the finished artwork.
 - Arms as thick as in the reference.{' The shoulder armour sits on the shoulders and turns with the arms.' if B['pieces'][0] else ''}
-- What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what
-  {low}_bare_ref.png shows{B.get('bare_fix', '')}. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
+{WEARS}
 - Fully inside each panel, same panel size and layout as the reference, plain magenta gaps, no borders, no text, no numbers.
 - The figure is cut off at the SAME height in all six panels (the bottom edge of each panel cuts the body at the same line).
 - Same framing as the reference: the bottom edge cuts the body at the SAME line as in the reference; do not show more of
