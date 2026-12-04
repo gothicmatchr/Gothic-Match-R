@@ -20,7 +20,7 @@ r, g, b = a[..., 0], a[..., 1], a[..., 2]
 m = ~((((r + b) / 2 - g > 55) & (r > 110) & (b > 90)) | ((b > g + 25) & (r > g + 25)))
 ys, xs = np.where(m); y0 = ys.min(); a, m = a[y0:], m[y0:]
 Q = 5; th, tw = m.shape[0] // Q, m.shape[1] // Q
-out = np.zeros((297, 216, 4), np.uint8); ox, oy = 108 + (22 if K != 1 else 0) - tw // 2, 36 + 2 + round(th / K * (1 - K) * .55)  # smaller: he sits further down, as if further back
+out = np.zeros((297, 216, 4), np.uint8); ox, oy = 108 + (12 if K != 1 else 0) - tw // 2, 36 + 2 + round(th / K * (1 - K) * .55)  # smaller: he sits further down, as if further back
 for ty in range(th):
     for tx in range(tw):
         mm = m[ty * Q:(ty + 1) * Q, tx * Q:(tx + 1) * Q].astype(float)
