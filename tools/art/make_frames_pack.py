@@ -195,7 +195,7 @@ BRIEF['Lorcan'] = dict(name='Jack Lorcan',  # Jamil 4 Dec redesign: gold trim ->
    ("the crimson scale plates hanging at his waist and the leather flap in front", "his dark brown trousers below the leather belt, which stays"),
    ("the steel breastplate", "his bare chest and ribs wrapped in the clean, neat white bandages")],
   bare_fix=", but with the redesign: the clean white bandages wrapped round his chest, ribs and shoulders, and plain white bandages on his arms")
-BRIEF['Aisling'] = dict(exact=1, name='Aisling',  # Jamil 4 Dec: keep her look; all four pieces
+BRIEF['Aisling'] = dict(name='Aisling',  # Jamil 4 Dec: his GPT revision kept (curly hair, bronze-gold plate over a white robe, no waist plates); 3 pieces
   who="Aisling, 'the Lady', the cult's priestess in the drowned chapel under the bay: a temptress of the occult, calm, soft-spoken "
       "and cold, who tries to win the angel over before she fights",
   pr='she',
@@ -211,10 +211,10 @@ BRIEF['Aisling'] = dict(exact=1, name='Aisling',  # Jamil 4 Dec: keep her look; 
   note="The arms and the dagger in the reference are rough code placeholders: paint proper slender arms in torn white silk sleeves "
        "with brown leather bracers, pale hands, and a proper slim dagger (in the idle pose her image-right hand hangs low by her side, "
        "dagger point down).",
-  pieces=[("the two engraved ivory-and-gold pauldrons", "the shoulders of her torn white silk gown"),
+  pieces=[("the two engraved bronze-and-gold pauldrons", "the shoulders of her white robe with its wide sleeves"),
    ("the thin gold circlet across her brow", "her honey-gold hair and the crimson ribbon, unchanged"),
-   ("the ivory-and-gold plates at her waist below the breastplate", "the white silk gown and its thin gold belt"),
-   ("the engraved ivory-and-gold breastplate", "her torn white silk gown, high at the neck, with a small red jewel pendant")])
+   None,
+   ("the engraved bronze-and-gold breastplate that runs down to a point over the robe", "her plain white robe, high at the neck")])
 
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
