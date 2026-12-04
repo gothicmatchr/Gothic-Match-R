@@ -21,7 +21,7 @@ const RELICS={
   flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly, and choose it.',col:'#b0a2c8',from:'Jack Lorcan'},
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Warlord Dask soundly, and choose it.',col:'#6e7684',from:'Warlord Dask'},
   gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly, and choose it.',col:'#c9a24a',from:'Miguel'},
-  credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: the merchant and the Pale Pedlar ask 20% less.",how:"Beat Smilin' Harrow soundly, and choose it.",col:'#c9a24a',from:"Smilin' Harrow"},
+  credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: every trader asks 20% less.",how:"Beat Smilin' Harrow soundly, and choose it.",col:'#c9a24a',from:"Smilin' Harrow"},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Beat Aisling soundly, and choose it.',col:'#c4cad2',act:{uses:1},from:'Aisling'}};
 const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
@@ -31,7 +31,7 @@ const BOONS={
   foeHurt:{n:'The next enemy starts the fight wounded.',good:1},
   foeSummon:{n:"The next enemy's Summon bar starts half full.",good:0},
   foeQuick:{n:'The next enemy will strike first.',good:0}};
-// special trader's wares (sold only by the Pale Pedlar once unlocked)
+// the Pale Pedlar's old potions: no longer sold (he only mends in the Long Night, Jamil 4 Dec); kept so satchels holding them still work
 const PEDLAR_ITEMS={salt:{n:'Tide salt',p:90,d:'Cures poison and restores 20 HP'},bell:{n:"Saint's bell",p:120,d:'The enemy waits two more turns'},
   bcandle:{n:'Black candle',p:110,d:"Snuffs out the enemy's Summon bar"}};
 Object.assign(ITEMS,Object.fromEntries(Object.entries(PEDLAR_ITEMS).map(([k,v])=>[k,{...v,special:1}])));

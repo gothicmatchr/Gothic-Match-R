@@ -1026,7 +1026,7 @@ function win(){fightClear();
   const n=stripped?4:armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
-  if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`));return}
+  if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn alt" data-act="pedlar">The Pale Pedlar</button><button class="btn" data-act="next">Next battle</button></div>`));return}
   overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
@@ -1058,6 +1058,7 @@ $('over').addEventListener('click',e=>{
   if(act==='next'){$('over').classList.remove('shopping');fi=nextFi();if(fi===0)freshRun();Prog.at(fi);  // skip an extra stop not earned (the island); saved so a reload can continue here
     const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
+  else if(act==='mend'){const R=Night.run(),p=mendPrice();if(!R||money<p||R.hp>=MAXHP){nudge(a);Sfx.clunk();return}addMoney(-p);R.hp=Math.min(MAXHP,R.hp+MEND_HP);R.mend=(R.mend||0)+1;Night.put(R);hp=R.hp;renderMe();Sfx.gold(true,2);Stat.note('Long Night: mended to '+R.hp+' HP');pedlar()}
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
@@ -1083,12 +1084,13 @@ const credit=p=>Prog.on('credit')?Math.round(p*.8/5)*5:p;  // Harrow's marker: t
 function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle?EMERGENCY_MULT:1;let rows='';
   for(const k in ITEMS){if(ITEMS[k].special)continue;const it=ITEMS[k],p=inBattle?it.p*m:credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
-  overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(Prog.p.trader?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
+  overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(NIGHT_ON?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
-// the Pale Pedlar (unlocked in the story): rarer wares, after a victory only; no keepsakes (Jamil 4 Dec: his real use is still to be decided)
-function pedlar(){let rows='';for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
-    rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
-  overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
+// the Pale Pedlar: the Long Night only (Jamil 4 Dec), after each win; he mends HP for gold, dearer each time that night (MEND_*)
+const mendPrice=()=>credit(MEND_P+MEND_STEP*((Night.run()||{}).mend||0));
+function pedlar(){const R=Night.run()||{hp:hp},p=mendPrice(),can=money>=p&&R.hp<MAXHP;
+  const rows=`<div class="item"><img src="${icons[GREEN]}" alt=""><div><b>Mending</b><small>+${MEND_HP} HP before the next fight (now ${R.hp}/${MAXHP}). Dearer each time tonight.</small></div><button class="btn buy" data-act="mend" ${can?'':'disabled'}>${p}</button></div>`;
+  overlay(`<h3>The Pale Pedlar</h3><p class="purse">"A long night. I have sat through longer."<br><span class="coin">Gold <b>${money}</b></span></p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}
 function buy(k,btn){const p=+btn.dataset.p;if(money<p||satchel.length>=SATCHEL||satchel.includes(k)){nudge(btn);Sfx.clunk();return}
   addMoney(-p);satchel.push(k);saveSatchel();Sfx.gold(false);const slotEl=$('satchel');
