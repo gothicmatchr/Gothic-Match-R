@@ -1343,6 +1343,13 @@ const burstT=g=>popExtra+(LIGHT_HOLD+SWELL)*pk()+(g.bAt||0);
 const popEnd=()=>popExtra*2+(LIGHT_HOLD+SWELL+POST)*pk();
 let boxParts=[];
 let dust=[];
+// Gem dust (Jamil 4 Dec: the first-iteration squares read as confetti): one art pixel size, the gem's own jewel ramp (light/mid tones),
+// mostly 1-px specks and 2-px chips, a few four-point glints that twinkle once; fast specks leave a 1-px trail early on. ?classic keeps the old look.
+const DUST_GR=['','sapphire','emerald','gold','amethyst','garnet'];  // board2.js GR (inside its own closure)
+const DUST_RAMP=t=>t===0?[RAMPS.silver[3],RAMPS.silver[4],RAMPS.oxblood[4],RAMPS.oxblood[5],RAMPS.silver[6]]:(r=>[r[3],r[4],r[4],r[5],r[6]])(RAMPS[DUST_GR[t]]);
+function dustLook(t,col){if(!ART2||t<0||t>5)return {s:Math.max(2,cell*(.06+Math.random()*.06)),col:Math.random()<.2?'#ffffff':col[Math.floor(Math.random()*3)]};
+  const R=DUST_RAMP(t),q=Math.random(),k=q<.07?'g':q<.32?'c':'p';
+  return {k,col:k==='g'?R[4]:R[Math.floor(Math.random()*4)],hi:R[4],o:Math.random()<.5?1:0,age:0}}
 function burstCell(gx,gy,t,big,noBucket,blast){
   const br=cv.getBoundingClientRect(),sx=br.left+(gx+.5)*cell,sy=br.top+(gy+.5)*cell,col=COLORS[t],n=Math.round((blast?38:big?30:24)*DUST_N*(lowFx?.5:1)),gv=!noBucket&&phase!=='enemy'&&gq[t]&&gq[t].length?gq[t].shift():0;
   let tx,ty,bucket=null;
@@ -1352,14 +1359,14 @@ function burstCell(gx,gy,t,big,noBucket,blast){
   else{tx=sx;ty=br.bottom-6}
   for(let i=0;i<n;i++){const a=-Math.PI*(.15+.7*Math.random()),v=cell*(2+Math.random()*4);
     if(dust.length>=PCAP())break;dust.push({x:sx+(Math.random()-.5)*cell*.4,y:sy+(Math.random()-.5)*cell*.4,vx:Math.cos(a)*v*(Math.random()<.5?-1:1),vy:Math.sin(a)*v,
-      s:Math.max(2,cell*(.06+Math.random()*.06)),col:i%5===0?'#ffffff':col[Math.floor(Math.random()*3)],tx:tx+(Math.random()-.5)*(bucket?cell*.8:bar?2:cell*.9),ty,bucket,bar,bt:bucket?t:-1,v:gv/n,
+      ...dustLook(t,col),tx:tx+(Math.random()-.5)*(bucket?cell*.8:bar?2:cell*.9),ty,bucket,bar,bt:bucket?t:-1,v:gv/n,
       delay:Math.random()*.12,life:3,settled:false});
     if(blast){const p=dust[dust.length-1],bx=br.left+blast.x*cell,by=br.top+blast.y*cell;let dx=sx-bx,dy=sy-by;const L=Math.hypot(dx,dy)||1;
       const a=Math.atan2(dy/L,dx/L)+(Math.random()-.5)*(L<2?6.28:1.3),v=cell*(7+Math.random()*8);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v-cell*2;p.delay=Math.random()*.04;p.free=.3+Math.random()*.15;p.life=3.4}}
 }
 function dustTick(dt){
   const g=cell*DUST_G,fly=Array(TYPES).fill(0),hfly={me:0,foe:0};let gd=false,hd=false;for(const p of dust){if(p.bucket&&p.life>0)fly[p.bt]++;if(p.bar&&p.life>0)hfly[p.bar]++}
-  for(const p of dust){if(p.delay>0){p.delay-=dt;continue}p.life-=dt;if(p.settled){continue}
+  for(const p of dust){if(p.delay>0){p.delay-=dt;continue}p.life-=dt;if(p.age!==undefined)p.age+=dt;if(p.settled){continue}
     if(p.free>0){p.free-=dt;p.vy+=g*.3*dt;const dr=Math.exp(-dt*3);p.vx*=dr;p.vy*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;continue}
     p.vy+=g*dt;p.vx+=((p.tx-p.x)*10-p.vx*3)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(p.y>=p.ty&&p.bar){p.life=0;const k=p.bar;if(pendHeal[k]>0){pendHeal[k]-=pendHeal[k]/Math.max(1,hfly[k]);if(pendHeal[k]<.5)pendHeal[k]=0;hd=true}hfly[k]--;continue}
@@ -1779,7 +1786,16 @@ function drawFx(){
     fctx.font='400 '+z+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';const y=d.y-k*(d.low?8:30);
     fctx.strokeText(d.s,d.x,y);fctx.fillStyle=d.col||(d.big?'#fff2c4':'#e8d08a');fctx.fillText(d.s,d.x,y)}fctx.globalAlpha=1;
   for(const v of slivers){fctx.save();fctx.globalAlpha=Math.min(1,v.life*3);fctx.translate(v.x,v.y);fctx.rotate(v.r);fctx.fillStyle=v.c;fctx.beginPath();fctx.moveTo(-v.l/2,0);fctx.lineTo(v.l/2,-v.h);fctx.lineTo(v.l/3,v.h);fctx.closePath();fctx.fill();fctx.restore()}
-  for(const p of dust){if(p.delay>0)continue;fctx.globalAlpha=Math.min(1,p.life*2);fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s))}fctx.globalAlpha=1;
+  {const u=cell/30,sn=v=>Math.round(v/u)*u,B=(x,y,w,h)=>fctx.fillRect(x,y,Math.ceil(w*u),Math.ceil(h*u));
+  for(const p of dust){if(p.delay>0)continue;const a=Math.min(1,p.life*2);fctx.globalAlpha=a;
+    if(!p.k){fctx.fillStyle=p.col;fctx.fillRect(Math.round(p.x-p.s/2),Math.round(p.y-p.s/2),Math.round(p.s),Math.round(p.s));continue}
+    const X=sn(p.x)-u,Y=sn(p.y)-u;fctx.fillStyle=p.col;
+    if(p.age<.22&&!p.settled&&Math.hypot(p.vx,p.vy)>cell*3){fctx.globalAlpha=a*.4;B(sn(p.x-p.vx*.02)-u*.5,sn(p.y-p.vy*.02)-u*.5,1,1);fctx.globalAlpha=a}  // 1-px trail
+    if(p.k==='p')B(X,Y,2,2);                                                       // a 2x2 speck
+    else if(p.k==='c'){B(X,Y,2,2);B(p.o?X+2*u:X,p.o?Y:Y+2*u,1,1);fctx.fillStyle=p.hi;B(X,Y,1,1)}  // a chip: 2x2 + a corner, lit top-left
+    else{const tw=Math.sin(Math.min(1,p.age/.5)*Math.PI),L=tw>.7?2:tw>.3?1:0;fctx.fillStyle=p.hi;const x=X+u,y=Y+u;B(x,y,1,1);  // glint: a 1-px four-point star that grows and shrinks once
+      if(L){fctx.globalAlpha=a*.85;B(x-L*u,y,L,1);B(x+u,y,L,1);B(x,y-L*u,1,L);B(x,y+u,1,L)}}}
+  fctx.globalAlpha=1}
   if(arrow){const ang=Math.atan2(arrow.ty-arrow.sy,arrow.tx-arrow.sx);fctx.save();fctx.translate(arrow.x,arrow.y);fctx.rotate(ang);
     fctx.fillStyle='#6a4a2a';fctx.fillRect(-cell*.9,-1.5,cell*.9,3);fctx.fillStyle='#c9d0d8';fctx.beginPath();fctx.moveTo(4,0);fctx.lineTo(-4,-4);fctx.lineTo(-4,4);fctx.closePath();fctx.fill();
     fctx.fillStyle='#c84a2a';fctx.fillRect(-cell*.9,-4,6,3);fctx.fillRect(-cell*.9,1,6,3);fctx.restore();
