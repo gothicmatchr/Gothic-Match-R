@@ -161,23 +161,16 @@ BRIEF['Miguel'] = dict(exact=1, name='Miguel Alberto Ibarra',  # Jamil 3 Dec: ke
   pieces=[None, None,
    ("the banded leather skirt of his cuera below the belt", "the bottom of his loose cream linen shirt over dark breeches"),
    ("the brown leather cuera (sleeveless leather jerkin) over his chest", "his loose cream linen shirt, open at the neck, with the crossed leather straps still over it")])
-BRIEF['Gang'] = dict(exact=1, name='The Grey Men',  # Jamil 4 Dec: keep his look; no shoulder pads (slot 0 empty): hood, waist plates, chest leather
+BRIEF['Gang'] = dict(name='The Grey Men',  # Jamil 4 Dec: GPT's reply-1 redesign kept (deep hood shading the eyes, spiked mace, a second hooded man
+  # painted behind him = the twin, the game's own twin copy goes); the chest plate is the ONLY armour piece
   who="one of the Grey Men, a silent, drilled cult footman who walks the fog of the low-tide mudflats with his dogs; grim, cold, patient",
   pr='he',
-  face="a gaunt, hard, pale face: cold grey-blue eyes under heavy straight brows, hollow cheeks, deep lines from nose to mouth, "
-       "a long straight nose, a thin unsmiling mouth, a strong jaw; about forty-five",
-  weapon="a short, plain steel knife with a dark wooden grip, held in his image-RIGHT fist", wname='knife',
-  slash='slashes the knife', stab='a short, hard stab with the knife',
-  temper="He fights like a drilled soldier doing a dull job: short, efficient, emotionless cuts, no flourish, no wasted motion.",
-  hurt="he grunts back from a blow: jaw clenched, eyes narrowed hard, head turned a little away, the empty fist clenched, "
-       "the knife held out low",
-  note="The arms and the knife in the reference are rough code placeholders laid over him: paint proper arms in the long sleeves of "
-       "his dark grey robe with plain, pale hands, and a proper knife (in the idle pose it hangs low by his image-right side, point down). "
-       "Keep the long dark grey cloak hanging behind his shoulders in every state; it is not armour.",
-  pieces=[None,
-   ("the black hood", "his shaved head, with the robe's dark collar around his neck"),
-   ("the banded dark leather plates at his waist below the chest leather", "his plain dark grey robe at the waist"),
-   ("the dark leather cuirass with its bronze-edged collar plate", "his plain dark grey robe with a high collar, closed down the front by a row of small dark buttons")])
+  face="a hard face half lost in the shadow of his deep hood: only the heavy jaw, a thin unsmiling mouth and the nose show",
+  weapon="a spiked iron mace with a wooden haft, held in his fist", wname='mace', tip='mace head',
+  slash='swings the mace', stab='a short, hard jab with the mace head',
+  temper="He fights like a drilled soldier doing a dull job: short, heavy, emotionless blows, no flourish, no wasted motion.",
+  pieces=[None, None, None,
+   ("the riveted steel plate on his chest", "the dark grey-brown robe, plain, with the brown leather belt still around his waist")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
