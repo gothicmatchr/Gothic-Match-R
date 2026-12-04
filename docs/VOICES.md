@@ -15,6 +15,9 @@ scene) is fine as it is: never edit it.
   the most; if a run is longer, merge what repeats and cut throat-clearing ("Anyhow", "Well", "You know", "Funny, though").
 - **Keep the lines.** Every fact, name, place, date, clue and gameplay hint stays (hints tell the player about the next
   fight: keep the mechanic in it). Keep the meaning and the jokes that carry character; change only how it is said.
+- **Speech bubbles stay short** (Jamil 4 Dec): battle barks under ~55 characters, one beat each.
+- **No one reacts to Raphon's "light"** (Jamil 4 Dec): Raphon fights with strength, not light. Holy light shows only in the
+  cleave (Aisling's chain line); flinch lines react to the blow itself.
 - Keep the structure: `ask`/`then`/`if`/`fx` nodes, keys, reply counts. A reply label is Raphon speaking: short too.
 - **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
   (Poor Jack, Harrow, Keller, Varro, Oren, Miguel, Isolde, the grey men) react to the force, never ask "what are you".
