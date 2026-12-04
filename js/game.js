@@ -534,7 +534,7 @@ const LACKEY={name:'Andressa',radius:2,
    (not limited by TURN_CAP). A Ward that was up when her move began absorbs the damage (and is spent), even if it already blocked one of her strikes; the gems still go, and she curses it.
    The empty cells refill in place with gems that make no match, so the spell never hands her a cascade. */
 function sayText(t){const b=$('speech');b.firstChild.textContent=t;sayT=performance.now();b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3000)}
-function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9a72c4',.5,.4,1,1.6,.45);const dark=$('eldritch');dark.classList.add('on');{const f=$('foe').getBoundingClientRect();spellAnim(0,f.left+f.width/2,f.top+f.height*.42,0,9)}sayText(foe.lines.spell[0]);Sfx.fx('eldritch')||Sfx.drain();buzz([60,40,60]);
+function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9a72c4',.5,.4,1,1.6,.45);const dark=$('eldritch');dark.classList.add('on');{const f=$('foe').getBoundingClientRect();spellAnim(0,f.left+f.width/2,f.top+f.height*.42,0,9)}sayText(foe.lines.spell[Math.random()*foe.lines.spell.length|0]);Sfx.fx('eldritch')||Sfx.drain();buzz([60,40,60]);
   pop('<span style="color:#c89aff">Eldritch blast.</span>','foe');
   setTimeout(()=>{if(state!=='spell')return;Sfx.boom(4);shake();
     const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?10:22;

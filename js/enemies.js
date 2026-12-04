@@ -56,7 +56,7 @@ const ENEMY_LINES={
   rage:["Enough! I'll not die on this cursed road.","Back! Back, I say! I've so much yet to live for!"],low:["Parley! Parley! I yield it all, the coach, the lot!","Envoys are meant to talk! Talk, I beg you!"],beaten:["A draw! I declare it a draw!","Enough! Kostya yields... this once."],broken:["Mercy! Mercy, O terrible one!","Andressa! Andressa, the coach!"],dread:["Steady, Kostya! It's only... a very strong arm!","That is no sword arm! That is a siege engine!","Andressa! Did you see that?!"],
   again:["Again, girl! Not the trinkets. Them!","Andressa! The other one! The heart!"],lackey:["Andressa! To me, girl! Loose!","Andressa! Shoot their trinkets, quickly!","Andressa! Earn your keep!"],flinch:["Gah! Keep that devilry from me!"],fall:["Ha! Ha! Did you see? I am unbeatable!"]},
  Morwen:{intro:["The candles whispered your name, child. They always lie about the ending.","Come closer, child. The shadows here are old, and still hungry."],
-  armour:["My wards crack. They were old when I was young.","You break silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Colder things than you have touched me."],
+  armour:["My wards crack. They were old when I was young.","You break silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Again. It is the only thing I still feel.","Mm. Colder things than you have touched me."],
   attack:["Little moth. The moon has been waiting.","Hush now. Let the dark do its work."],heal:["The night mends what you tear.","Warmth returns to me, as all things must."],
   rage:["Enough. Let this hall drink you whole, as it drank me.","Thread by thread, child. I have unpicked older things."],low:["I read your cards this morning. Every one was blank.","What made you? Tell me. I have waited so long to fall."],beaten:["Mm. The candles lied after all."],broken:["Stripped bare at last. What are you, that the dark steps aside?"],dread:["That was no mortal strength. What walks in your skin, child?","The candles gutter when you strike. They never gutter.","Ahh. So the cards were right to stay blank."],
   lackey:["Silent, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Silent."],
@@ -99,7 +99,7 @@ Object.assign(ENEMY_LINES.Varro,{
   missed:["Missed?! I'll dock your pay!","The one beside it?! Girl!","Andressa! The other one! The glinting one!"],
   triumph:["Ha! Did you see that? Kostya the Unbroken!","Feel that? That is legend, whelp!","Ha-ha! I meant that!"],
   taunt:["Well? Are you praying, or merely lost?","Take your time! I'm in no hurry.","Do you fear me? Wise."]});
-Object.assign(ENEMY_LINES.Morwen,{spell:['Let me watch it reach you, child.'],nuisance:['Tch. That nuisance again.'],
+Object.assign(ENEMY_LINES.Morwen,{spell:['Let me watch it reach you, child.','A little of the pit, child. Only a little.'],nuisance:['Tch. That nuisance again.'],
   triumph:["Ahh. I felt that, little moth.","There. The dark remembers you now.","The candles flare for you."],
   taunt:["So still. Like the ones I keep.","Linger, child. The dark is patient.","I have counted longer silences than yours, child."]});
 Object.assign(ENEMY_LINES.Dask,{
@@ -111,7 +111,7 @@ Object.assign(ENEMY_LINES.Varro,{prelude:[
   "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She keeps Kostya in the corner of her eye, the way one minds a younger brother near deep water.)",
   "Turn out your purse, or run. ...Running is fine. Kostya is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
-  "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
+  "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. I tended these candles when this chapel was new. Now they tend to me.",
   "(A crow watches from the broken altar. Silent. She has been waiting for you longer than Morwen has.)",
   "You smell of city soot and someone else's errands, child. Let us see what the candles make of you."]});
 Object.assign(ENEMY_LINES.Jack,{prelude:[

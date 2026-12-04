@@ -35,6 +35,9 @@ scene) is fine as it is: never edit it.
 - **Andressa** (Varro's archer): curt, cool, practical.
 - **Sister Morwen**: tired from a long life lived with eldritch darkness; not afraid of death; cryptic images; calls you
   "child". She badly wants to see your pain, said with cold appetite, never gore or screaming (age rating).
+  Jamil 4 Dec: on this coast far longer than anyone; older than people live, thanks to a dark pact; a little command of hell
+  magic and a familiar (Silent); pleasure only from pain, hers or anyone's. Close to Aisling somehow (Aisling visits her;
+  never say how they met).
 - **Silent** (her crow, renamed from Vesper 3 Dec: "it never chirps"): makes no sound at all (no caws).
 - **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
   tide, the bells across the bay: the delay; never say what).
