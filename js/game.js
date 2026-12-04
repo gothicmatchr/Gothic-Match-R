@@ -59,7 +59,8 @@ const PIECES=new Proxy(PIECES_STD,{get:(t,k)=>typeof foe!=='undefined'&&foe&&foe
 const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&&i>=1)?4:i};  // August: only his pauldrons can come off; past them his armour is unyielding
 function chips(){const p=piece(),a=foe.arm[p];
   const sg=$('segs');if(sg.children.length!==4||chips.f!==foe){sg.innerHTML='<i><b></b></i>'.repeat(4);chips.f=foe;chips.d=armDur.slice();
-    const hid=i=>!!foe.armHide&&!(foe.arm[i]&&foe.arm[i][2]);[...sg.children].forEach((e,i)=>{e.classList.toggle('none',hid(i));const ic=foe.armIcons&&foe.armIcons[i];e.classList.toggle('k',!!ic);if(ic)e.style.setProperty('--ai',armIcon(ic[0],ic[1]))});  // armIcons: each foe's own pieces (Jamil 4 Dec)
+    const hid=i=>!!foe.armHide&&!(foe.arm[i]&&foe.arm[i][2]);[...sg.children].forEach((e,i)=>{e.classList.toggle('none',hid(i));const ic=window.armIcon&&foe.armIcons&&foe.armIcons[i];  // board2's armIcon exists only in V2 art
+    e.classList.toggle('k',!!ic);if(ic)e.style.setProperty('--ai',armIcon(ic[0],ic[1]))});  // armIcons: each foe's own pieces (Jamil 4 Dec)
     sg.style.setProperty('--sn',[0,1,2,3].filter(i=>!hid(i)).length)}  // armHide: unworn slots leave the armour row (Miguel, Jamil 4 Dec)  // updated in place, so a dropping piece can shake (Jamil 4 Dec)
   armDur.forEach((d,i)=>{const e=sg.children[i];e.classList.toggle('cur',i===p);e.firstChild.style.width=(d/(foe.arm[i][2]||1)*100)+'%';
     if(d<chips.d[i]){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}});chips.d=armDur.slice();
@@ -1057,7 +1058,6 @@ $('over').addEventListener('click',e=>{
   if(act==='next'){$('over').classList.remove('shopping');fi=nextFi();if(fi===0)freshRun();Prog.at(fi);  // skip an extra stop not earned (the island); saved so a reload can continue here
     const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
-  else if(act==='buyrelic'){const R=RELICS[a.dataset.k],rp=credit(R.price);if(money<rp){nudge(a);Sfx.clunk();return}addMoney(-rp);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
@@ -1085,9 +1085,8 @@ function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(Prog.p.trader?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
-// the Pale Pedlar (unlocked in the story): rarer wares, after a victory only
-function pedlar(){let rows='';for(const rk in RELICS){const R=RELICS[rk];if(!R.price||Prog.p.owned.includes(rk))continue;const rp=credit(R.price),can=money>=rp;  // keepsakes with a price: the salt, Morwen's candle, Oren's vitriol
-    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="${rk}" ${can?'':'disabled'}>${rp}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
+// the Pale Pedlar (unlocked in the story): rarer wares, after a victory only; no keepsakes (Jamil 4 Dec: his real use is still to be decided)
+function pedlar(){let rows='';for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}
