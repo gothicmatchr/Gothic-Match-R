@@ -27,7 +27,7 @@ const FOES=[
   scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10'},
  {key:'August3',armHide:1,armIcons:[['pauldrons','gold'],['gorget','gold'],null,['plate','gold']],counter:'still',name:'August',realName:'Augustine',pieceNames:[,'Gorget'],pxFace:1,fourth:1,mirror:1,revive:1,angelRamps:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:12,rest:{rU:-20,rF:-170},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather','gold','august3Own'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:1300,hit:4,big:30,cap:11,arm:[[3,5,263],[4,1,278],[1,3,0],[5,4,324]]},
  // the grey men (Jamil: filler on the bay road): a gang of the cult's footmen and their dogs; the dogs are the summon
- {key:'Gang',armHide:1,armIcons:[null,null,null,['plate','silver']],pieceNames:[,,,'Chest plate'],rest:{rU:-20,rF:-170},name:'The Grey Men',mutt:1,dogs:1,twin:1,hood:1,faceless:1,noCollar:1,robe:1,knife:1,powerAll:1,theme:15,hp:520,hit:1.5,big:16,cap:18,arm:[[3,1,0],[4,5,0],[1,3,0],[5,4,550]],
+ {key:'Gang',armHide:1,armIcons:[null,null,null,['plate','silver']],pieceNames:[,,,'Chest plate'],rest:{rU:-20,rF:-170},name:'The Grey Men',mutt:1,dogs:1,twin:1,hood:1,faceless:1,noCollar:1,robe:1,knife:1,powerAll:1,theme:15,hp:760,bite:11,hit:1.5,big:16,cap:18,arm:[[3,1,0],[4,5,0],[1,3,0],[5,4,620]],
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','gangOwn'],skin:'#c8a088',hair:'#2a2620',cape:'#3a3a40',lining:'#5a5a60',gem:'#8a8a90',
   style:'crop',stubble:1,cloth:'#3a3a40',armour:'#4a4e58',iris:'#5a5a5a',trim:'#6e7684',scene:{bay:'fog',win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18'},eye:'#1a1a10',bite:5},
  {key:'Miguel',armIcons:[null,null,['skirt','leather'],['leather','leather']],armHide:1,name:'Miguel Alberto Ibarra',cavalier:1,goatee:1,buckler:1,noCollar:1,top:'#d8cfc0',shirt:1,healFirst:1,henchmen:1,sumFill:.25,riposte:1,powerAll:1,theme:13,rest:{rU:-20,rF:-170},expr:'weary',
@@ -44,9 +44,9 @@ const FOES=[
   scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'},
  // Kell (Jamil 2 Dec): Vane's missing agent, a captive "hand" forced to guard the cult's carts at the ropewalk, promised his freedom if he drives you off.
  // Civilian clothes, a felt cap and an old rusty breastplate (double durability); a wooden club with an iron-studded ball head. Summon: every Diamond flies at you; now and then his club smashes a 3x3.
- {key:'Kell',armHide:1,armIcons:[['gloves','leather'],['cap','midnight'],null,['plate','crimson']],name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
+ {key:'Kell',shove:1,armHide:1,armIcons:[['gloves','leather'],['cap','midnight'],null,['plate','crimson']],name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','tan','kellOwn'],
-  hp:500,hit:2,big:22,cap:15,arm:[[3,1,80],[4,5,100],[1,3,0],[5,4,300]],pieceNames:['Gloves','Cap',,'Breastplate'],
+  hp:400,hit:2,big:22,cap:15,arm:[[3,1,80],[4,5,100],[1,3,0],[5,4,300]],pieceNames:['Gloves','Cap',,'Breastplate'],
   skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',
   scene:{alley:1,win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c'},eye:'#1a1a10'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
@@ -197,7 +197,7 @@ ENEMY_LINES.Kell={intro:["I'm sorry. They'll let me go after this. They promised
   low:["If one crate goes missing, so do I. Do you understand?","Let me go home. That's all I asked them."],flinch:["Agh!"],
   triumph:["I didn't know I could do that.","Is that enough? Will they let me go now?"],taunt:["Please decide. They're watching from the loft.","The carts come at midnight. Don't be here."],
   dread:["Nobody hits like that. Nobody.","I'm a city clerk. You're not."],beaten:["Enough. Enough. I'm done."],broken:["Bare as the day they took me. Let me go."],
-  lackey:["Take them. Every one.","The grey men's trick. God forgive me, it works.","Fly, then."],smash:["Out of my way!","Clear the floor!","Sorry. Sorry."],
+  lackey:["Take them. Every one.","The grey men's trick. God forgive me, it works.","Fly, then."],smash:["Out of my way!","Clear the floor!","Sorry. Sorry."],shove:["Go away!","Back! Get back!","Just leave me be."],
   prelude:["(The ropewalk at the edge of Hastinges: a shed a furlong long, lit by one lamp. Crates with Gilt Anchor seals wait for the carts. A man in a tweed cap and a rusted breastplate stands guard, gripping a club as if he has never held one.)",
     "Not another step. One crate gone without their say, and they'll have it out of my hide. Keep the carts safe tonight, they said, and they let me go.",
     "So please. Turn round. I want to go home."]};

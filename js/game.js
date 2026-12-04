@@ -361,7 +361,7 @@ function afterTurn(){rageHeal=false;
     const wait=()=>{if(state!=='replay')return;if(strikeQ.length||!mine&&strikes.length)return setTimeout(wait,30);setTimeout(go,Math.max(mine?0:900,r.onceAt?600-(performance.now()-r.onceAt):0))};wait();return}  // the last strike's blows land before the next banner
   if(phase==='enemy'&&rageSig){rageSig=false;const f=RAGE_ACT[foe.key];if(f){if(!foe.noSummon&&power>=capOf()){power-=capOf();summoned=true;renderFoe()}return f()}}  // a full summon bar goes into the signature (Jamil 4 Dec): no summon on top  // the rage turn ends in the foe's own signature (RAGE_ACT)
   if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
-  if(phase==='enemy'&&foe.smash&&!smashDone){smashDone=true;if(Math.random()<assisted(SMASH_CHANCE))return clubSmash()}  // Kell: now and then the club comes down on the board
+  if(phase==='enemy'&&foe.smash&&!smashDone){smashDone=true;const r=Math.random();if(r<assisted(SMASH_CHANCE))return clubSmash();if(foe.shove&&r<SMASH_CHANCE+SHOVE_CHANCE&&boardShove())return}  // Keller: now and then the club comes down on the board, or he shoves a row away (one or the other)  // Kell: now and then the club comes down on the board
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
   if(phase==='enemy'&&foe.tideEvery&&!tideDone){tideDone=true;if(++zabN%foe.tideEvery===0&&!tide)return runUndertow()}  // Zabulon (Jamil): every few of his turns the sea pulls sideways
   if(phase==='enemy'&&foe.cross&&!crossDone){crossDone=true;if(Math.random()<assisted(CROSS_CHANCE))return crossSlash()}  // August: Cross Slash, often
@@ -771,6 +771,15 @@ function drawDiaFly(){const D=diaFly,br=cv.getBoundingClientRect(),v=$('vbMe').g
 // Kell's club: now and then it comes down on a 3x3 of the board; the gems are simply gone, no damage, no gain for either side
 function clubSmash(){Stat.act('foe','club smash');state='spell';const L=foe.lines.smash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   clubS={r:1+Math.floor(Math.random()*(N-2)),c:1+Math.floor(Math.random()*(N-2)),t:-READ*.8};pop('<span style="color:#c8a070">'+foe.name+' raises his club.</span>','foe');boardDirty=true}
+// Keller's "go away" (Jamil 4 Dec): he doesn't want to fight; he shoves one row a cell sideways (the end gem wraps in from the
+// other edge). Never into a match, so it does no damage and gives no one anything: it only scrambles the row you were reading.
+function boardShove(){const opts=[];for(let i=0;i<N;i++)for(const d of[1,-1]){const row=grid[i].slice();if(row.some(g=>!g))continue;
+    const nr=d>0?[row[N-1],...row.slice(0,N-1)]:[...row.slice(1),row[0]],T=types();T[i]=nr.map(g=>g.rubble?50:g.t);if(!matchesIn(T,'all').hit.size)opts.push({i,d,nr})}
+  if(!opts.length)return false;const o=opts[Math.floor(Math.random()*opts.length)];Stat.act('foe','shove');state='spell';
+  const L=foe.lines.shove;if(L)sayText(L[Math.floor(Math.random()*L.length)]);pop('<span style="color:#c8a070">'+foe.name+' shoves the board.</span>','foe');
+  setTimeout(()=>{if(state!=='spell')return;grid[o.i]=o.nr;const w=o.d>0?o.nr[0]:o.nr[N-1];w.x=o.d>0?-1:N;  // the wrapped gem slides in from the far edge
+    Pose.strike&&Pose.strike();Sfx.nudge&&Sfx.nudge();Sfx.clunk(true);shake('board');buzz([40,20,40]);boardDirty=true;
+    setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},550)},READ*700);return true}
 function smashTick(dt){const S=clubS;S.t+=dt;fxBusyUntil=performance.now()+100;
   if(!S.boom&&S.t>=0){S.boom=true;const br=cv.getBoundingClientRect(),x=br.left+(S.c+.5)*cell,y=br.top+(S.r+.5)*cell;
     for(let r=S.r-1;r<=S.r+1;r++)for(let c=S.c-1;c<=S.c+1;c++){const g=grid[r][c];if(g&&g.t===SP){vanishCleave(g,true);continue}if(!g||g.t>=SP)continue;g.pop=true;g.burst=true;if(g.t<TYPES)burstCell(c,r,g.t,false,true)}
