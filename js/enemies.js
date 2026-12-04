@@ -72,7 +72,7 @@ const ENEMY_LINES={
   intro:["Sorry. Truly. But I need your purse more'n you do.","Don't make me do this. ...Hand it over."],
   armour:["That was me mum's coat, that patch!","Oi, easy! I sewed that meself!"],hurt:["Ow! Ow... fair enough.","I've had worse. Much worse."],
   attack:["Nothin' personal!","I did ask nicely."],heal:["Just a moment... me leg.","Bread first. Then I'll fight you proper."],
-  rage:["Nothin' left to lose. Mind that.","I ain't starvin' in a gutter for you."],low:["You ain't no city-folk. I know how city-folk hit.","Please, I'll do anythin'! You'll want a guide, yeah?"],beaten:["Alright! Alright... I'm done.","Enough... me leg's gone."],broken:["Please. I've a dog to feed.","Mutt, stay back. Stay back, girl."],dread:["Gawd! Me teeth rattled!","Mutt's whimperin'. Mutt don't whimper.","That ain't city muscle."],
+  rage:["Nothin' left to lose. Mind that.","I ain't starvin' in a gutter for you."],low:["You ain't no city-folk. I know how city-folk hit.","Please, I'll do anythin'! You'll want a guide, yeah?"],beaten:["Alright! Alright... I'm done.","Enough... me leg's gone."],broken:["Please. I've a dog to feed.","Mutt, stay back. Stay back, boy."],dread:["Gawd! Me teeth rattled!","Mutt's whimperin'. Mutt don't whimper.","That ain't city muscle."],
   lackey:["Mutt! Get 'em, boy!","Go on, Mutt!","Mutt! Teeth, boy!"],flinch:["Oi! Mind me leg!"],fall:["Sorry... sorry."],
   stash:["Wait— wait! I've a spare, hid it meself!","Not done. Always keep a spare, me mum said."],
   vial:["Breathe that in, then!","Gutter water! Drink up!","Smells foul, don't it?"]},
@@ -138,7 +138,7 @@ Object.assign(ENEMY_LINES.Dask,{prelude:[
   "Thou hast come a long way to die in my parlour. Hear my offer first. Thou needst not."]});
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure thee. I measured. Now I finish it."],
-  armour:["Real steel this time. It'll hold.","Cult silver, bought with stolen cargo. It holds."],hurt:["Poor Jack would've folded. I don't.","I know what thou art. I planned for it."],
+  armour:["Real steel this time. It'll hold.","Cult scale, bought with stolen cargo. It holds."],hurt:["Poor Jack would've folded. I don't.","I know what thou art. I planned for it."],
   attack:["Nothing personal. Truly, this time.","For the Lady. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for thee, not for them."],
   crack:["Mind the ground, city-folk.","That's what a pick's for.","Dig thyself out of that.","Real work, this. Not begging."],
   low:["They said thou'd be weary by now. Thou'rt not. Nor am I.","I measured thee short. I can still win this."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
@@ -160,10 +160,10 @@ ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I 
   beaten:["Fine. Enough. ...Is he safe?"],broken:["Death in a cloak. ...Let me live. Jack's waiting."],
   prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Lady's enforcer. And Jack's, which matters more tonight.",
     "Jack told me about the alley. Thou walked off Mutt's teeth like nothing. He doesn't scare easy. He was scared.",
-    "Turn back and live. One more step toward my Jack and I'll find out what thou art the hard way."]};
+    "Turn back and live. One more step toward my Jack and we'll see how hard thou art to kill."]};
 // Aisling: a temptress who would rather convert than kill. Silk-voiced, reasonable, cruel underneath.
 ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at last.","Sit with me a while. I only want to talk. The knives are for later."],
-  armour:["Silk tears. So do vows.","Careful. I bruise prettily, and I never forget."],hurt:["Mm. Is that how they taught thee to touch?","Ah. There's the Church's mercy."],
+  armour:["Gilt bends. So do vows.","Careful. I bruise prettily, and I never forget."],hurt:["Mm. Is that how they taught thee to touch?","Ah. There's the Church's mercy."],
   attack:["Come here.","A little closer.","Hush. It's only steel."],heal:["Hatred keeps me lovely."],rage:["Enough sweetness. Let me show thee the door I came through."],
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for thee.","Stay. Good."],
   low:["Thou couldst stop. No one in Heaven is watching.","Why fight for them? They never once asked what thou wanted."],
@@ -171,7 +171,7 @@ ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at la
   taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited all my life for thee."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Thou art beautiful angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
-  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the Lady the faithful kneel to.",
+  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in white and gold sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the Lady the faithful kneel to.",
     "Thou hast walked a long way over graves that aren't thine, angel. For a Church that burns heretics and calls it mercy.",
     "Sit with me. Let me show thee the world from down here. Then, if thou still wishest, we fight."]};
 // August's finale: he talks to the person holding the phone. {hour}/{mins} are filled from the phone's own clock (nothing leaves it).
@@ -198,7 +198,7 @@ ENEMY_LINES.Kell={intro:["I'm sorry. They'll let me go after this. They promised
   triumph:["I didn't know I could do that.","Is that enough? Will they let me go now?"],taunt:["Please decide. They're watching from the loft.","The carts come at midnight. Don't be here."],
   dread:["Nobody hits like that. Nobody.","I'm a city clerk. You're not."],beaten:["Enough. Enough. I'm done."],broken:["Bare as the day they took me. Let me go."],
   lackey:["Take them. Every one.","The grey men's trick. God forgive me, it works.","Fly, then."],smash:["Out of my way!","Clear the floor!","Sorry. Sorry."],
-  prelude:["(The ropewalk at the edge of Hastinges: a shed a furlong long, lit by one lamp. Crates with Gilt Anchor seals wait for the carts. A man in a felt cap and a rusted breastplate stands guard, gripping a club as if he has never held one.)",
+  prelude:["(The ropewalk at the edge of Hastinges: a shed a furlong long, lit by one lamp. Crates with Gilt Anchor seals wait for the carts. A man in a tweed cap and a rusted breastplate stands guard, gripping a club as if he has never held one.)",
     "Not another step. One crate gone without their say, and they'll have it out of my hide. Keep the carts safe tonight, they said, and they let me go.",
     "So please. Turn round. I want to go home."]};
 // Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
@@ -212,7 +212,7 @@ ENEMY_LINES.Gang={intro:["We know who you are. Aisling told us.","We're not here
   prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes. Nobody shouts.)",
     "We know who you are. We're only here to keep you a while."]};
 ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack sent you, city rat? I'll skin him after."],
-  armour:["My shirt! That was clean on Sunday, you mangy cur!","Didn't think I'd come soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
+  armour:["My cap! That was new on Sunday, you mangy cur!","Didn't think I'd come soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
   attack:["Bottle, you git!","Chair leg! Eat it!","Have the poker, then, you filth!","Here, a kiss, you ugly sod."],heal:["Hold on. Thirsty.","Ahh. Better. Still hate you."],
   rage:["Right. Clear the bar. I'll gut this rat myself.","Everybody out! This one's mine!"],
@@ -221,7 +221,7 @@ ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack se
   taunt:["Stop gawping and fight, you useless lump.","Can't stand the sight of you. Hurry up and die.","Barkeep. Another. This rat's taking forever."],
   dread:["Oi! That ain't fair! That ain't... right, that's it!","Stand still, you slippery git! Stand still!","You ain't from the city. You ain't from anywhere good."],lackey:["Surprise, you prat.","Always keep one up the sleeve, rat.","Didn't see that, did you, you thick sod?"],
   beaten:["This ain't over, you rat. Nothing kills me."],broken:["Get up, Harrow. Get up! ...Me legs won't listen."],
-  prelude:["(The Old Golden Cross: low beams, a smoking fire, every table gone quiet. A bald man in a leather jerkin is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so even scowling he seems to grin.) Smilin' Harrow. These are my streets.",
+  prelude:["(The Old Golden Cross: low beams, a smoking fire, every table gone quiet. A thickset man in a flat cap and braces is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so even scowling he seems to grin.) Smilin' Harrow. These are my streets.",
     "(Nobody in the pub moves. Somebody quietly slides a broken bottle along the bar to him. He looks you up and down and spits.)",
     "A city rat in my pub, asking about carts. I hate you already. Sit down, or lie down."]};
 // Cleave chains (Jamil): hoard = you sit on 3+ cleave gems (once a fight); chain = you land a cleave chain of 3 or more;
@@ -238,7 +238,7 @@ const CLEAVE_LINES={
     chain:["Again?! Is there no end to you?!","My armour! My beautiful armour!"]},
   August:{hoard:["Saving them, pup? I taught you that. And what I do about it.","Line them up. I'll cut through the lot."],
     chain:["There it is. Don't let them see that, pup.","Corner to corner, then. Shall we?"]},
-  Morwen:{hoard:["Pretty things thou'rt hoarding. Silent likes pretty things.","Keep them, if you can."],
+  Morwen:{hoard:["Pretty things thou'rt hoarding. Silent likes pretty things.","Keep them, if thou canst."],
     chain:["Bring the chapel down, then. It has stood too long.","Like rain through rotten slate..."],
     counter:["Silent, my sweet. Fetch.","Thief, she is. Takes after me.","Mine now. Well. Hers."]},
   Oren:{hoard:["Powder of yer own? Here's mine.","Nice hoard. Shame about the fuse."],
