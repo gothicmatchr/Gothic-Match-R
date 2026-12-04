@@ -1,0 +1,67 @@
+SUMMON PORTRAITS, take 2 (Jamil 4 Dec). Repaint every summon portrait so they match today's character designs and read at phone size.
+Attached: summons_now.png (the current sheet: keep this framing, size and 5-frame acting, but repaint), palette.js (colours),
+and the current character sheets: lorcan_w0_gpt.png, harrow_w0_gpt.png, gang_w0_gpt.png, dask_w0_gpt.png, miguel_w0_gpt.png,
+aisling_w0_gpt.png, zabulon_w0_gpt.png, andressa.png. Copy faces, costumes and colours from those exactly.
+Reply with TWO images: summons_a.png (5 rows) and summons_b.png (4 rows).
+
+Paint two sheets of SUMMON PORTRAITS for a gothic pixel-art match-3 battle game (dark fantasy, Castlevania: Symphony of the Night
+mood, but original). Each portrait is shown in a small ornate gold picture frame on the battle stage while that helper acts.
+The frame is drawn by the game: do NOT paint any frame or border.
+
+FORMAT (important, both sheets):
+- Landscape sheet, 1536 x 1024 pixels. Pixel art at exactly 3 x 3 screen pixels per art pixel: every 3 x 3 block is one flat
+  colour. One pixel size throughout.
+- A grid of 5 columns x 5 rows. Each cell is 258 x 201 pixels (86 x 67 art pixels), separated by 2-pixel dark purple #800080
+  lines. Leftover space at the right and bottom is flat magenta #FF00FF.
+- Every cell is a COMPLETE little painting edge to edge: the subject plus a SIMPLE, DARK, QUIET background (a few big dark shapes
+  only: a wall, a sky, fog; no busy scenery, no small details). The subject must read at a glance at small size: clear
+  silhouette, lit from the upper left, a mid-tone rim against the dark.
+- One subject per ROW, its 5 animation frames left to right:
+  (1) IDLE; (2) IDLE BREATH, almost the same as 1 with one small change (a blink, a breath, an ear twitch, a flicker);
+  (3) WIND-UP, coiled and leaning back; (4) STRIKE / RELEASE, the biggest, most extreme pose; (5) FOLLOW-THROUGH, settling back.
+  Camera, framing and background identical across a row; only the subject moves. Same person in all 5 frames.
+- EVERY SUBJECT FACES RIGHT (profile or three-quarter toward the right edge). They never look at the viewer.
+- Close framing: head and shoulders (animals: head and chest). No full bodies.
+- HANDS: keep them out of sight wherever you can (below the bottom edge, behind the subject, inside sleeves). Where a hand must
+  show, it is a simple closed fist or a gloved shape with no separate fingers. Weapons rest on the shoulder or point right with
+  the grip below the bottom edge.
+- Colours from palette.js (RAMPS) only. Flat shading, 3-4 tones per material, no grain on plate or skin. Hard pixels: no
+  anti-aliasing, no gradients, no blur, no glow halos, no soft light, no transparency.
+- Rules: no blood or red liquid anywhere (bruises, dents and torn cloth only); no text or runes; no skulls; no strobing.
+- No labels on the sheet.
+
+SHEET A (summons_a.png), 5 rows:
+1. MUTT, a scruffy brown-and-grey street mongrel, one torn ear, a rope collar. Dark alley wall behind. (1) alert, ears up;
+   (2) ear twitch; (3) head low, hackles up, lips curled; (4) lunging right, jaws wide (teeth white, no red); (5) landing.
+2. JACK LORCAN exactly as in lorcan_w0_gpt.png: grim, crimson scale armour, clean white bandages showing under it, his helmet.
+   A war pick rests on his right shoulder, handle going down out of frame. Dark stone wall behind. (1) steady, watchful;
+   (2) a slow blink; (3) pick lifted high, leaning back; (4) lunging right, pick swung down and forward; (5) pick back to the shoulder.
+3. ANDRESSA exactly as in andressa.png: young woman archer, mossy green hood, brown leather, longbow held out to the right.
+   Dusk sky behind. (1) arrow nocked, bow low; (2) a breath, hood stirring; (3) full draw (draw hand = a simple gloved fist);
+   (4) the loose: string straight, arrow gone, a faint streak going right; (5) bow lowering.
+4. HARROW'S THUG (NEW, replaces the wrist knife): a big pub brawler from Harrow's fishermen's tavern (match the tavern look of
+   harrow_w0_gpt.png: rolled shirt sleeves, braces, flat cap, stubble), holding a heavy wooden tavern STOOL by its legs over
+   his shoulder (his hands hidden behind the stool seat or below the frame). Warm dark tavern wall behind. (1) glowering,
+   stool on his shoulder; (2) a sniff, shifting his weight; (3) stool raised high behind his head, leaning back;
+   (4) swinging the stool down and forward to the right, a wooden leg cracking off; (5) recovering, the broken stool lowered.
+5. DASK'S ARCHERS: two hooded archers matching Dask's men in dask_w0_gpt.png (mail and cloth), side-on, facing right, longbows
+   raised. Smoky dark sky behind. (1) arrows nocked; (2) one glances along the line; (3) full draw, aimed high;
+   (4) the loose: strings straight, arrows gone, streaks going up and right; (5) reaching for the next arrows.
+
+SHEET B (summons_b.png), 4 rows:
+1. AISLING'S PORTAL: dark drowned-chapel stone behind; a door "to somewhere worse" tearing open in the air, seen side-on (a flat
+   ellipse, violet and pale lilac, ragged edges, dark centre). Echo the bronze-gold of Aisling's armour (aisling_w0_gpt.png) in
+   a thin rim. (1) a thin violet slit; (2) widening; (3) wide open, knife points glinting inside; (4) three slim black knives
+   edged in lilac flying out to the right; (5) the door shrinking shut.
+2. THE GREY MEN'S HOUNDS: two big black hounds, heads and shoulders, one behind the other, facing right; dull gold eyes; a grey
+   hooded handler's sleeve and leash just visible at the left edge (match the deep grey hoods of gang_w0_gpt.png). Fog behind,
+   NOT too dark: give the hounds a clear grey rim light so they read. (1) growling; (2) snarl, ears back; (3) crouched to
+   spring; (4) lunging right, jaws open (no red); (5) landing, heads low.
+3. MIGUEL'S SOLDIERS: soldiers of Miguel's island fort (miguel_w0_gpt.png: his red cloak colour on their sashes), a steel morion
+   and breastplate over a dark doublet, a halberd upright on the far side, shaft out of frame; a second soldier half hidden
+   behind. Dark fort wall behind. (1) on guard; (2) a glance aside; (3) halberd lowered, leaning back; (4) thrusting right;
+   (5) recovering to guard.
+4. ZABULON'S HELL PORTAL: a ring of cracked black stone hanging in the air, hellfire inside (oxblood edges, orange and pale gold
+   flames), embers rising; dark cathedral stone behind; a thin gold glint on the stone echoing his halo (zabulon_w0_gpt.png).
+   (1) the ring cracks open; (2) flames catching; (3) fully burning, a stone glowing in its heart; (4) a flaming black stone
+   hurled out to the right; (5) the fire sinking low.
