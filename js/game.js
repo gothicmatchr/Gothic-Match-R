@@ -721,11 +721,11 @@ function stillTick(dt){const S=stillT,L=STILL_SECS;S.t+=dt;if(S.t<0){motion=0;re
   if(S.t>.35&&motion>STILL_MS2)S.moved=true;motion*=Math.exp(-dt*4);  // a short grace as the countdown appears
   const n=Math.ceil(L-S.t);if(n!==S.n&&n>0){S.n=n;strikeBanner(String(n),.9);Sfx.clunk(true);buzz(30)}
   if(S.moved||S.t>=L){stillT=null;if(S.moved){hurtMe(foe.big,'You moved');shake('board',true);sayText('I told you.')}
-    else{const d=STILL_COUNTER;foeHp=Math.max(1,foeHp-d);strikeFx(d,undefined,1);renderFoe();pop('<span style="color:#7ff5e1">August overreaches.</span><small>My stillness opens a gap −'+d+'</small>');sayText('...Clever.')}
+    else{const d=STILL_COUNTER;foeHp=Math.max(1,foeHp-d);strikeFx(d,undefined,1);renderFoe();pop('<span style="color:#7ff5e1">'+foe.name+' overreaches.</span><small>My stillness opens a gap −'+d+'</small>');sayText('...Clever.')}
     setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},700)}}
 // his twist: the first time he falls, he gets up (he has died before; it didn't take)
 function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';Stat.note('August rises');hitStop=0;
-  sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">August rises.</span><small>August has died before. It didn\'t take.</small>','foe');
+  sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">'+foe.name+' rises.</span><small>'+foe.name+' has died before. It didn\'t take.</small>','foe');
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
 // Aisling's "Be still" also wraps the whole board in chains (Jamil): shake the phone BIND_SHAKES times within BIND_SECS
@@ -1174,7 +1174,7 @@ function preludeTap(btn){if(!pre)return;if(pre.timer){clearInterval(pre.timer);p
   if(pre.i<preLines().length-1){pre.i++;preludePage();buzz(8);return}
   if(!btn)return;pre=null;  // the last page only goes on with its 'To battle' button
   if(foe.key==='August3'&&STORY.declare){$('over').classList.remove('on','prelude-on','typed');$('over').innerHTML='';state='scene';Stat.act('sys','scene');  // the finale: the Envoy declares (story.js)
-    Story.play(STORY.declare.lines,foe.name,()=>{state='intro';dropBoard()});return}
+    Story.play(STORY.declare.lines,foe.name,()=>{if(foe.realName){foe.name=foe.realName;renderFoe()}state='intro';dropBoard()});return}  // Jamil 4 Dec: Augustine only from the reveal on
   dropBoard()}
 function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('over');o.classList.remove('on','prelude-on','typed');o.innerHTML='';box.classList.remove('intro');renderFoe();
   for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
@@ -1190,7 +1190,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
-  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
@@ -2244,7 +2244,7 @@ function fightClear(){fsaveLast='';try{localStorage.removeItem(FSAVE_KEY)}catch(
 function fightLoad(){try{const o=JSON.parse(localStorage.getItem(FSAVE_KEY)||'null');
   if(o&&o.v===FSAVE_V&&o.at===fi&&o.order===Prog.order().join(',')&&FOES[ORD()]&&FOES[ORD()].key===o.key&&o.grid&&o.grid.length===N)return o}catch(e){}return null}
 function fightResume(o){if(pre){clearInterval(pre.timer);pre=null}cv.parentNode.classList.remove('intro','drop');const ov=$('over');ov.classList.remove('on','prelude-on','typed','shopping');ov.innerHTML='';
-  battle({retry:1,resume:1});FSAVE.forEach((k,i)=>{if(k in o.vars)FSET[i](o.vars[k])});arriving=new Set(o.arriving||[]);
+  battle({retry:1,resume:1});if(foe.realName)foe.name=foe.realName;FSAVE.forEach((k,i)=>{if(k in o.vars)FSET[i](o.vars[k])});arriving=new Set(o.arriving||[]);
   grid=o.grid.map((row,r)=>row.map((c,x)=>({...c,x,y:r,pop:false})));shown=gauge.slice();gq=[[],[],[],[],[],[]];
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}saveSatchel();renderSatchel();$('stage').classList.toggle('rage',!!rage);
   Stat.note('resumed: the app was closed');state='idle';phase='player';boardDirty=true;renderFoe();renderMe();renderGauges();renderRelics();hud();fightSave()}
