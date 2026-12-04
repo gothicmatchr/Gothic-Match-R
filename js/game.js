@@ -1269,11 +1269,9 @@ function hideMult(){multN=0;plate()}
    and one running total per move counts up inside the ×N plate, through cascades and multi-strikes. When the move is
    over it flies to the foe and lands as the -N there. The enemy's chains tally in the red plate and simply fade.
    ?tally=0 turns it off (the old corner badge and -N per volley). */
-const TALLY=!/[?&]tally=0/.test(location.search),TAL_IDLE=.9,TAL_FLY=.45;
+const TALLY=!/[?&]tally=0/.test(location.search),TAL_IDLE=.9,TAL_FLY=.45,TAL_RISE=.4;
 let multN=0,multFoe=false,tal=null,talFly=null,fightBest=0,fightBestChain=0,plateTxt='';
-function plate(kick){const m=$('mult'),t=tal&&tal.foe===multFoe||tal&&!multN?Math.round(tal.show):0,ch=multN>=2?'×'+multN:'';
-  const foeSide=multN?multFoe:tal&&tal.foe,txt=foeSide?'':ch&&t?ch+' · '+t:ch||(t?String(t):'');
-  if(txt!==plateTxt||kick){plateTxt=txt;if(txt)m.textContent=txt;m.className='mult'+(txt?' on':'')+(foeSide?' foe':'')+' l'+Math.min(Math.max(multN,tal?tal.lv:1),5);if(kick)flash(m,'kick')}}
+function plate(){}  // the tally box is gone (Jamil 4 Dec): the total rises from the board centre once the move settles (talFly)
 function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe's red tally is gone (Jamil 1 Dec): its blows show on my bar and the -d floats
   const v=(arm||0)+(flesh||0);if(v<=0)return;
   if(tal&&tal.foe!==!!foeSide)talEnd();
@@ -1284,8 +1282,8 @@ function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe
   plate()}
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
-  const a=$('mult').getBoundingClientRect(),r=$('foe').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
-  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-6,big:v>=40,col:(T.fl||0)<1?ARM_COL:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // rests on the stage's lower bar, never up on the foe (Jamil 2 Dec)
+  const a=cv.getBoundingClientRect(),r=$('foe').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
+  talFly={t:-TAL_RISE,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-6,big:v>=40,col:(T.fl||0)<1?ARM_COL:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // rests on the stage's lower bar, never up on the foe (Jamil 2 Dec)
 function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1,col:f.col})}
   if(!tal)return;tal.show=Math.min(tal.v,tal.show+Math.max(60*dt,(tal.v-tal.show)*dt*9));plate();  // counts up, never jumps
   const idle=((performance.now()-tal.t)/1000>TAL_IDLE||state==='enemyWait')&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
@@ -1775,8 +1773,8 @@ function drawFx(){
   if(aim)drawAim();
   if(knives)drawKnives();
   if(diaFly)drawDiaFly();
-  if(talFly){const f=talFly,k=f.t/TAL_FLY,e=k*k*(3-2*k),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*16;  // the tally flies to the foe
-    fctx.font='400 '+Math.round(22+8*k)+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';fctx.strokeText(f.v,x,y);fctx.fillStyle='#e8d08a';fctx.fillText(f.v,x,y)}
+  if(talFly){const f=talFly,r=f.t<0?1+f.t/TAL_RISE:1,k=Math.max(0,f.t)/TAL_FLY,e=k*k*(3-2*k),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*16+(1-r)*14;  // the total rises at the board centre, then flies to the stage
+    fctx.globalAlpha=Math.min(1,r*2);fctx.font='400 '+Math.round((22+8*k)*(.8+.2*r))+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';fctx.strokeText(f.v,x,y);fctx.fillStyle=f.col||'#e8d08a';fctx.fillText(f.v,x,y);fctx.globalAlpha=1}
   for(const d of dmgNums){const k=d.t/1.3,pop=d.t<.12?1+(1-d.t/.12)*.5:1,z=Math.round((d.big?34:26)*pop);fctx.globalAlpha=Math.min(1,(1-k)*3);
     fctx.font='400 '+z+'px Marcellus,serif';fctx.textAlign='center';fctx.lineWidth=5;fctx.strokeStyle='#0a080c';const y=d.y-k*(d.low?8:30);
     fctx.strokeText(d.s,d.x,y);fctx.fillStyle=d.col||(d.big?'#fff2c4':'#e8d08a');fctx.fillText(d.s,d.x,y)}fctx.globalAlpha=1;

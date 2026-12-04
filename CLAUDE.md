@@ -499,8 +499,8 @@ Work in this order:
 - Waiting on Jamil: Dask's and Morwen's long exposition runs (split into a second reply?), playtest of the new lines.
 
 ## Latest (1 Dec 2026)
-- **Damage tally** (`?tally=0` off): per-match numbers (gold flesh, grey armour), running total in the ×N plate, flies to the
-  stage bottom as -N; best move recorded once in the win overlay (Prog.record, `p.bestMove`).
+- **Damage tally** (`?tally=0` off): per-match numbers (gold flesh, grey armour); the ×N plate is GONE (Jamil 4 Dec): the total rises
+  at the board centre (TAL_RISE), then flies to the stage bottom as -N (grey if the whole move hit armour); best move recorded once in the win overlay (Prog.record, `p.bestMove`).
 - **Remix sounds** rebuilt again 1 Dec (tools/music/foundry_sfx.py → audio/sfx_gpt; Jamil: synth was "MIDI-like, plinky, boopy"): only real
   Kenney foley, one material per gem (pop0-5: glass, plate, leather, coins, stone, pewter), shared stone-room reverb, tiered peaks,
   driven low band on big hits; cascades lean up 3.5%/step, no scale. Kenney Impact/RPG/Casino/Interface packs (Jamil uploaded the zips; only used clips copied into foley_src); 3 takes per gem. Plus gem = liquid plop (plop() sweeps a
