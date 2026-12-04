@@ -235,7 +235,7 @@ const Story=(()=>{
   // the Envoy on stage: hooded, or (from the finale's declaration on) their true self
   document.addEventListener('envoyart',()=>{if(env)drawEnvoy()});  // GPT's Raphon arrived after the scene began
   function drawEnvoy(){const A=Envoy.art(revealed);env.width=A.width;env.height=A.height;env.getContext('2d').drawImage(A,0,0);size()}
-  function size(){const st=document.getElementById('stage').getBoundingClientRect(),s=st.width?st.width/183:2;env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}  // the Envoy's size follows the screen, not the speaker
+  function size(){const st=document.getElementById('stage').getBoundingClientRect(),s=(st.width?st.width/183:2)*(typeof VANE!=='undefined'&&typeof foe!=='undefined'&&foe===VANE?1.25:1);env.style.width=env.width*s+'px';env.style.height=env.height*s+'px'}  // the Envoy's size follows the screen, not the speaker; with Vane x1.25 (Jamil 4 Dec: Raphon read too small beside him)
   function show(node){const you=node.s==='you',fx=node.s==='fx';box.classList.toggle('fx',fx);box.innerHTML=`<div class="who">${fx?'':you?(revealed?'Raphon':'You'):revealed&&npcName==='August'?'Augustine':npcName}</div><p class="line"></p><div class="next"><span class="more" aria-label="Tap to continue">▼</span></div>`;
     box.classList.toggle('you',you);box.classList.remove('typed');txt=node.t;n=0;const el=box.querySelector('.line');clearInterval(typing);
     typing=setInterval(()=>{n=Math.min(txt.length,n+2);el.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(typing);typing=null;box.classList.add('typed')}},34)}
