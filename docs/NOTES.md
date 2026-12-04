@@ -195,7 +195,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (Jamil). Gold resets to 0 at the start of a new game (battle() at fight 0, not a retry) and carries between fights;
   the satchel still carries over.
 - On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
-- Rage once all armour is off (Jamil, 30 Nov 2026; was one piece left; non-clever foes then play loose, see CLEVER in game.js): enemy destroys ~30% of gems, refilled with Plus gems;
+- Rage once at 25% HP (`RAGE_AT`), as the foe's whole next turn (Jamil 4 Dec 2026; was: all armour off; non-clever foes then play loose, see CLEVER in game.js): enemy destroys ~30% of gems, refilled with Plus gems;
   music crossfades to the rage version. The cascade that follows is hers (`rageHeal`): its Plus matches heal **her** (green dust
   flies to her bar), up to `RAGE_HEAL` (10%) of her max HP; its diamonds still burn you; nothing else lands and it starts no
   multi-strike (Jamil: healing the player from her rage felt unfair to her).
@@ -618,7 +618,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   rise bought an hour); it does not carry over to Zabulon (the normal once-per-journey Undying still applies). Aisling
   watches from the third pew. **Fight (Jamil, 30 Nov 2026)**: an HP burndown / DPS check. No armour (`noArmour`: armDur all 0, every blow goes to HP)
   but he takes blows slower (`take` 0.75 on match, slingshot and Crush damage). **Summon**: a door to Hell opens (Aisling's
-  portal, `stones`) and `STONES` flaming stones hit your HP bar for `STONE_DMG` each. **Rage** once, at `ZAB_RAGE` (30%) HP:
+  portal, `stones`) and `STONES` flaming stones hit your HP bar for `STONE_DMG` each. **Rage** once, at `RAGE_AT` (25%) HP, on his turn:
   he gets all his HP back and smashes 30% of the board with his off-hand fist (refill any gem, no Plus healing). Every
   `tideEvery` (3rd) of his turns he also casts the **Undertow** (gravity sideways, rules below; not while a tide is on). Morwen's candle (`hush`) slows his bar like any summon. Look (Jamil): an angel in Hell, always angry or furious,
   black wings, two gold halo rings crossed low on the brow like a crown (`zab` in art.js); GPT sheet imported (art/raw/zabulon_sheet.png; after import_all.py run tools/art/fix_zabulon_fist.py: GPT's fist was mirrored); backdrop not made yet (cathedral nave). HP 1200, hit 4: untested balance.

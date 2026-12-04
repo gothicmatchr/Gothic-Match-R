@@ -470,7 +470,7 @@ Work in this order:
   fix_zabulon_fist.py, which mirrors GPT's backwards fist). Backdrop: GPT cathedral nave (img/bg/cathedral.png, CATH_BG in pixel.js).
   Fight (all Jamil's, values Claude's guesses to confirm in playtest): no armour (`noArmour`, straight to HP), takes ×0.75 (`take`),
   summon = Aisling-style portal of flaming stones (`stones`, STONES 5 × STONE_DMG 5), Undertow every 3rd of his turns (`tideEvery`),
-  rage once at 30% HP (`ZAB_RAGE`): full HP back + fist smash of 30% of the board. HP 1200 / hit 4 untested.
+  rage once at 25% HP (`RAGE_AT`, every foe, on its turn): full HP back + fist smash of 30% of the board. HP 1200 / hit 4 untested.
   Open: Jamil's playtest; is 30% / ×0.75 right; font low-left may be cut off on his phone.
   Import tools need `pip install scipy` in a fresh container.
 - **Script**: every voice and dialogue rule is in `docs/VOICES.md` (read it before writing any line). Three passes done (trim,

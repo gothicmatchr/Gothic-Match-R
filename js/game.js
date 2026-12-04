@@ -86,7 +86,7 @@ function drawDebris(){const px=typeof ART2!=='undefined'&&ART2;fctx.imageSmoothi
     if(px){fctx.drawImage(b.c,Math.round(b.x-b.w/2),Math.round(b.y-b.h/2),b.w,b.h)}  // pixel art never rotates: chunks tumble without spinning
     else{fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h)}
     fctx.restore()}}
-function renderFoe(){if(foe&&foe.noArmour&&!rage&&state!=='over'&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
+function renderFoe(){if(foe&&!rage&&state!=='over'&&rageDue())rageQueued=true;
   $('foeName').textContent=foe.name+(rage?' · Rage':'');$('pwLabel').textContent=foe.noSummon?'???':foe.lackey||foe.familiar||foe.mutt||foe.jackSummon||foe.volley||foe.portal||foe.diaFly?'Summon':'Power';
   const held=strikeQ.length>0;  // the bars wait for the held blows: they drop when the cuts land (erupt calls renderFoe)
   if(!held){const v=Math.max(0,foeHp-pendHeal.foe),pct=v/foe.hp*100;$('foeBar').style.height=pct+'%';ghostLater('foeGhost',pct);barPulse('vbFoe',Math.round(v),'lf');
@@ -224,7 +224,7 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40||broke.length>0);
   const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire');
   buzz(broke.length?70:25);if(broke.length)shake();
-  if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
+  if(!rage&&rageDue())rageQueued=true
   renderFoe();return true;
 }
 let slashes=[];
@@ -311,7 +311,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     if(onArmour){ad-=left;spill=left}
     if(ad>=10)Scars.armour(ap,ad>=24);
     if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken.</span>');say('armour',true);Sfx.fx('armour_drop')}
-    if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
+    if(!rage&&rageDue())rageQueued=true}
   const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();railKind=kt;  // the match's gem kind
   if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y,false,kt)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
@@ -341,7 +341,6 @@ function afterTurn(){rageHeal=false;
   if(vialQ){vialQ=false;return throwVial()}
   if(crushQ){const q=crushQ;crushQ=null;return dropCrush(q)}
   if(punishQ&&phase==='player'){punishQ=false;return punish()}
-  if(rageQueued&&!replay){rageQueued=false;return startRage()}  // rage waits for your multi-strike to finish
   if(lackeyQ){lackeyQ=false;return runLackey()}
   if(replay){const r=replay;replay=null;state='replay';
     const mine=r.ph==='player';
@@ -367,7 +366,7 @@ function afterTurn(){rageHeal=false;
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
     if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
-    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
+    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;if(rageQueued){rageQueued=false;return startRage()}const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle.',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
@@ -876,7 +875,7 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-let startPiece=0;const rageDue=()=>foe.noArmour?foeHp>0&&foeHp<=foe.hp*ZAB_RAGE:!foe.unbreak&&piece()>=4;  // Zabulon rages once, low on HP  // rage once every piece is off (Jamil, Nov 2026; was one piece left); a foe who starts on his last piece (Miguel's cuera) rages when it breaks
+let startPiece=0;const rageDue=()=>!foe.unbreak&&foeHp>0&&foeHp<=foe.hp*RAGE_AT;  // rage once at RAGE_AT of HP, as the foe's whole next turn (Jamil 4 Dec; was: every armour piece off, Zabulon 30%)
 const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, I rise again from death.')+'</small>');return}
@@ -918,7 +917,7 @@ function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lack
       if(h)pop('<span style="color:#c89aff">Morwen drinks my life +'+h+'</span>','foe');endFamiliar(300)}),READ*1000)}
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
-function startRage(){Stat.act('foe','rage');
+function startRage(){Stat.act('foe','rage');rage=true;$('stage').classList.add('rage');renderFoe();
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
   if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
@@ -933,7 +932,7 @@ function rageTick(dt){
     let nd=grid.flat().filter(g=>g&&g.t===RED).length;  // the rage refill keeps to the foe's Diamond cap (Jamil 3 Dec: Harrow's left 13 on a cap of 7)
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){let t=foe.rageMix?foe.rageMix[Math.floor(Math.random()*foe.rageMix.length)]:foe.rageCoins?COIN:foe.rageGem!==undefined?foe.rageGem:GREEN;
       if(t===RED&&nd>=diaCap()){const alt=(foe.rageMix||[]).filter(k=>k!==RED);t=alt.length?alt[Math.floor(Math.random()*alt.length)]:GREEN}if(t===RED)nd++;const g=gem(t,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
-    rq=null;phase="player";curseNow=false;noGauge=true;rageHeal=true;rageLeft=foe.noArmour?0:Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
+    rq=null;phase="player";foeDue=false;curseNow=false;noGauge=true;rageHeal=true;rageLeft=foe.noArmour?0:Math.round(foe.hp*RAGE_HEAL);mv=null;state="falling";  // the Plus gems she conjures heal her, not you, as they cascade
   }
 }
 function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on');uiArm()}
@@ -1423,7 +1422,7 @@ function hammerTick(dt){const h=hammer;h.t+=dt;
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
       floats.push({s:(h.kind==='perfect'?'Crushed. ':'')+'-'+d,x:N/2,y:.6,life:1.5,big:h.kind==='perfect'});
       pop('<span style="color:#d8dde4">'+(h.kind==='perfect'?'Crushed.':'Crush')+'</span><small>'+PIECES[p]+(armDur[p]<=0?' broken.':' -'+d)+'</small>');
-      if(armDur[p]<=0)say('armour',true);if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
+      if(armDur[p]<=0)say('armour',true);if(!rage&&rageDue())rageQueued=true}
     flinch();const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe()}
   if(h.t>=.62){hammer=null;const ch=h.ch;finishBlast(new Set([ch.r*N+ch.c]),0,ch.c+.5,ch.r+.5,true)}}
 // the warhammer: haft and an iron head with a spike, swung down onto the armour piece
@@ -1472,7 +1471,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
         hitStop=.22;shake('foe',true);bump(N/2,N/2,1.4,4);Sfx.boom(4);Sfx.anvil();L8('#ffd166',.5,.5,1.1,1.1,.6);buzz([80,40,80,40,200]);
         const br=cv.getBoundingClientRect();rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0});setTimeout(()=>rings.push({x:br.left+br.width/2,y:br.top+br.height*.4,t:0}),140);
         burstFx(br.left+br.width/2,br.top+br.height*.4,['#fff2c4','#ffd166','#c9a24a','#ffffff'],lowFx?30:60,cell*9)}
-      if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}
+      if(!rage&&rageDue())rageQueued=true
       boardDirty=true;
       const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe();
       if(chainN>=3&&foe.lines.chain)sayText(foe.lines.chain[Math.floor(Math.random()*foe.lines.chain.length)]);pop('<span style="color:#ffd166">'+(maxed?'Brutal blow.':chainN>1?'Cleave chain x'+chainN:'Perfect cleave.')+'</span><small>'+(ap<4?PIECES[ap].toLowerCase()+' -'+Math.round(pct)+'% ('+tot+')':'no armour left')+(broke.length?' · '+broke.join(' and ')+' broken.':'')+'</small>');if(chainN>=CHAIN_MAX)chainN=0}
@@ -2177,7 +2176,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
     if(t===1){ward=1;Sfx.fx('ward');const w=ART2?$('vbMe'):$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
-    renderGauges();if(foeHp<=0)win();else if(rageQueued){rageQueued=false;startRage()}}));
+    renderGauges();if(foeHp<=0)win()}));
 // quick-test URL options: ?fight=N starts at fight N (1 = first; past Jack it skips Vane's opening), ?gold=N sets your gold,
 // ?relics=all owns and fills every slot with relics (actives first), ?hp=N starts you at N HP. Combine with &, e.g.
 // ...?art=v2&fight=4&gold=500&relics=all
