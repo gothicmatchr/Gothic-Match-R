@@ -81,6 +81,13 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own theme done 4 Dec: Rust and Rope (track 16, make_suite.py kell); Dask (The Counting House) and Zabulon (Sunday Mass, cold) remade for the new story; moment themes now 17-20.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **4-5 Dec overnight, /next/ ONLY (branch ccr-1be670a4-3a59e6, not main; Jamil reviews before merging):** https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/next/
+  (pages.yml publishes main at / and this branch at /next/ with its own saves; Pages deploys from main only, so after a branch push run
+  `gh api -X POST repos/gothicmatchr/gothic-match-r-graphic-redesign/actions/workflows/pages.yml/dispatches -f ref=main`). New there:
+  idle board life (idleTick), failed-slide squash (failedLand), last gem holds before the kill (lastGemHold, LAST_HOLD .42),
+  route map lights/snuff (routemap.js lights()), journal history line (historyNote -> entry.n), weather (hd2d.js weather(): rain/drizzle/drip,
+  fog by day; ?wx=), shooting star (rare, ?rare=star; cat cut), Long Night rematch/keepsake barks (NIGHT_AGAIN/NIGHT_KEEP). Tested: all 16 foes
+  bot-played, kills, a 6-stop journey, Long Night barks: no errors. To ship: merge the branch into main.
 - **4 Dec, night (NEWEST, START HERE):** all live on main. Dask's summon = cult vial (hit + 2-turn poison), Harrow's = thrown stool,
   summons2_a/_b sheets imported; Aisling's red ribbons -> gold (aisling_ribbon.py); Zabulon wing specks filled (zabulon_wing_holes.py);
   ward = steel plates on the HP bar frame (see Timing pass "Ward"); Kostya = Jamil's new GPT set, all 3 states (see "Varro (4 Dec)"),
