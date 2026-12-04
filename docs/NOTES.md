@@ -196,7 +196,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   the satchel still carries over.
 - On the enemy's turn the board's gold frame dims (`.box.foeturn`, opacity only; toggled in frame()).
 - Rage signatures (Jamil 4 Dec, RAGE_ACT in game.js): after the rage board and the foe's blow, Jack/Gang loose Mutt/the dogs, Varro Andressa,
-  Morwen Silent, Dask a barrage, Lorcan a rubble crack, Isolde Jack, Miguel his men, Keller a club smash.
+  Morwen Silent, Dask a barrage, Lorcan a rubble crack, Isolde Jack, Miguel his men, Keller a club smash. A full summon bar is spent on it (no summon on top).
 - Stripping the last armour piece = a spoken reaction only (BARE_LINES in enemies.js, game.js armourSay; Jamil 4 Dec).
 - Rage once at 25% HP (`RAGE_AT`), just before the foe's turn, which it still takes (Jamil 4 Dec 2026; was: all armour off; non-clever foes then play loose, see CLEVER in game.js): enemy destroys ~30% of gems, refilled with Plus gems;
   music crossfades to the rage version. The cascade that follows is hers (`rageHeal`): its Plus matches heal **her** (green dust
