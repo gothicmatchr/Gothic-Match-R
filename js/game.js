@@ -264,7 +264,8 @@ const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLI
 const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],
   [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs|Wrist knife/,'#ff8a6a']];
 const hitCol=l=>{for(const[r,c]of HIT_COL)if(r.test(l||''))return c;return '#ff5a6a'};  // the foe's own blows: red
-const OWN_IMPACT=/^(His men strike|Arrow barrage|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
+const OWN_IMPACT=/^(His men strike|Arrow barrage|Arrow, Andressa|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
+const foeD=d=>{d=storyD(Math.round(d*FOE_DMG));return curseNow?Math.round(d/2):d};  // bites/Silent: same x1.3, story and curse as hurtMe (Jamil 4 Dec)
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
   if(!backlash&&phase==='enemy')d=Math.round(d*FOE_DMG);if(!backlash)d=storyD(d);
@@ -524,6 +525,7 @@ const LACKEY={name:'Andressa',radius:2,
   aim:["I see it. Hold still.","That one, then.","Steady... steady.","Breathe out. Loose."],
   special:["Pretty bauble. Mine now.","That glitter won't save you.","Trinket. Gone."],
   none:["No baubles to break. This'll do, then.","Nothing worth the arrow. Still."],
+  sorry:["Sorry. He pays me.","Forgive me. Hold still.","Not personal. Sorry."],
   // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
   cult:{special:["Forgive me. They have Varro.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
     none:["Don't make me do this twice.","Varro would laugh at the pair of us."]}};
@@ -578,11 +580,15 @@ function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave s
   setTimeout(()=>{if(state!=='lackey')return;const Q=tgt.cleaveShot?LACKEY.aim:tgt.special?LL.special:LL.none;sayL(Q[Math.floor(Math.random()*Q.length)])},900);
   setTimeout(()=>{if(state!=='lackey')return;Cameo.act(3);Sfx.snap();  // she looses: no arrow flies (Jamil), the gem just takes the strike
     const br=cv.getBoundingClientRect(),tx=br.left+(tgt.c+.5)*cell,ty=br.top+(tgt.r+.5)*cell;
-    setTimeout(()=>{if(state==='lackey')archerHit({tx,ty,tgt})},160)},1900);
+    setTimeout(()=>{if(state==='lackey')archerHit({tx,ty,tgt,again:!forced&&!cult&&foeHp<foe.hp*ARCHER_AGAIN_AT})},160)},1900);
 }
 let arrow=null;
+// Varro under ARCHER_AGAIN_AT of his HP (Jamil 4 Dec): he begs a second arrow and Andressa, sorry, aims it at my HP bar
+function archerAgain(){const L=foe.lines.again;setTimeout(()=>{if(L)sayText(L[Math.floor(Math.random()*L.length)]);Cameo.act(2)},500);
+  setTimeout(()=>{sayL(LACKEY.sorry[Math.floor(Math.random()*LACKEY.sorry.length)])},1100);
+  setTimeout(()=>{Cameo.act(3);Sfx.snap();hurtMe(ARCHER_DMG,'Arrow, Andressa');setTimeout(()=>Cameo.act(4),250);setTimeout(()=>Cameo.hide(),700)},2000)}
 function archerHit(A){fxAnim('strike',A.tx,A.ty);Sfx.hit(false);
-  setTimeout(()=>Cameo.act(4),250);setTimeout(()=>Cameo.hide(),700);const T=A.tgt,cells=[[T.r,T.c]];  // follow-through, then she fades out
+  setTimeout(()=>Cameo.act(4),250);if(A.again)archerAgain();else setTimeout(()=>Cameo.hide(),700);const T=A.tgt,cells=[[T.r,T.c]];  // follow-through, then she fades out
   if(T.cleaveShot){const g=grid[T.r][T.c];rings.push({x:A.tx,y:A.ty,t:0});shake('board');buzz([40,30,100]);
     if(!T.miss&&g.t===SP){vanishCleave(g,true);burstFx(A.tx,A.ty,['#ffffff','#eceef2','#c9a24a','#7a5a3a'],40,cell*7);Sfx.clunk(true);
       pop('<span style="color:#c8a070">'+LACKEY.name+' shatters a cleave gem.</span>','foe');setTimeout(()=>say('relief',true),500)}
@@ -844,7 +850,7 @@ function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';sa
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+(foe.dogs?'The dogs are loosed.':foe.key+' sets Mutt on me.')+'</span>','foe');
   const bite=()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+(foe.dogs?'The dogs\' teeth find only my ward':'Mutt\'s teeth find only my ward')+'</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
-      const d=Math.max(0,Math.min(storyD(foe.bite||16),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
+      const d=Math.max(0,Math.min(foeD(foe.bite||16),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;renderMe();flash($('vbMe'),'hurt');Sfx.hit(d>=BIG_HIT);
       if(d){floats.push({s:'-'+d,x:.75,y:N*.4,life:1.4,col:'#ff8a6a'});pop('<span style="color:#ff8a6a">'+(foe.dogs?'The dogs bite -':'Mutt bites -')+d+'</span>','foe')}};
   // the grey men's dogs (Jamil): a pack that bites three times
   Cameo.show(cameoArt(foe.dogs?'hounds':'mutt'),foe.dogs?'hounds':'mutt');  // in the summon frame now (Jamil), lunging at my HP bar
@@ -909,7 +915,7 @@ function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lack
   pop('<span style="color:#c89aff">'+foe.key+' sends Silent.</span>','foe');
   setTimeout(()=>Crow.swoop(()=>{if(state!=='lackey')return;buzz(30);
       if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>Silent\'s talons find only my ward</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}
-      const d=Math.max(0,Math.min(storyD(Math.round(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1))),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Silent takes more
+      const d=Math.max(0,Math.min(foeD(foe.steal*(foeHp<foe.hp*DANGER?DANGER_STEAL:1)),TURN_CAP-turnDmg,hp));turnDmg+=d;hp-=d;famD=d;renderMe();flash($('vbMe'),'hurt');Sfx.drain();buzz([40,30,80]);  // her danger state: Silent takes more
       if(d)floats.push({s:'-'+d,x:.75,y:N*.55,life:1.4,col:'#c89aff'});
       const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?8:16;
       for(let i=0;i<n;i++)wisps.push({sx:a.left+a.width/2,sy:a.top+a.height*(.3+.5*Math.random()),tx:f.left+f.width*(.4+.2*Math.random()),ty:f.top+f.height*.45,t:-i*.04,dur:.75,w:(Math.random()-.5)*120})},

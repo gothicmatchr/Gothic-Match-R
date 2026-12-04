@@ -2,7 +2,7 @@ const HEAD_DY=8;  // design units a man's head sits lower than the original rig
 // Enemy roster: stats, armour [weak gem, resisted gem, durability], looks, backdrop and dialogue.
 // To add an enemy: add an entry to FOES and a matching block in ENEMY_LINES.
 const FOES=[
- {key:'Jack',theme:7,wraps:1,name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','jackOwn'],knife:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,stash:1,bite:10,
+ {key:'Jack',theme:7,wraps:1,name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','jackOwn'],knife:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,stash:1,bite:8,
   expr:'weary',stubble:1,hp:460,hit:2,big:22,cap:16,healOnce:1,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
   style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c',alley:1},eye:'#1a1a10'},
  {key:'Harrow',rest:{rU:-20,rF:-170},padS:1.22,hood:1,counter:'smash',name:"Smilin' Harrow",theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','harrowOwn'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
@@ -30,7 +30,7 @@ const FOES=[
  {key:'Gang',rest:{rU:-20,rF:-170},name:'The Grey Men',mutt:1,dogs:1,twin:1,hood:1,faceless:1,noCollar:1,robe:1,knife:1,powerAll:1,theme:15,hp:520,hit:1.5,big:16,cap:18,arm:[[3,1,120],[4,5,130],[1,3,140],[5,4,160]],
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],skin:'#c8a088',hair:'#2a2620',cape:'#3a3a40',lining:'#5a5a60',gem:'#8a8a90',
   style:'crop',stubble:1,cloth:'#3a3a40',armour:'#4a4e58',iris:'#5a5a5a',trim:'#6e7684',scene:{bay:'fog',win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18'},eye:'#1a1a10',bite:5},
- {key:'Miguel',name:'Miguel Alberto Ibarra',cavalier:1,goatee:1,buckler:1,noCollar:1,top:'#d8cfc0',shirt:1,healFirst:1,henchmen:1,sumFill:.18,riposte:1,powerAll:1,theme:13,rest:{rU:-20,rF:-170},expr:'weary',
+ {key:'Miguel',name:'Miguel Alberto Ibarra',cavalier:1,goatee:1,buckler:1,noCollar:1,top:'#d8cfc0',shirt:1,healFirst:1,henchmen:1,sumFill:.25,riposte:1,powerAll:1,theme:13,rest:{rU:-20,rF:-170},expr:'weary',
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],
   hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,0],[5,1,170]],pieceNames:[,,,'Cuera'],
   skin:'#c8946c',hair:'#14100e',cape:'#1a1418',lining:'#2a2024',gem:'#c9a24a',style:'short',cloth:'#2a2024',armour:'#6a5038',iris:'#3a2a1a',trim:'#b89a5a',
@@ -54,7 +54,7 @@ const ENEMY_LINES={
   armour:["Mere scratch! I have... spare armour.","You'll pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","My humours are merely... restless."],
   attack:["Taste steel, knave!","Hah! Fear me! ...You do fear me, yes?"],heal:["A moment's respite. Not that I need it!","Every hero tends his wounds! Even the... great ones."],
   rage:["Enough! I'll not die on this cursed road.","Back! Back, I say! I've so much yet to live for!"],low:["Parley! Parley! Whatever you are, I yield it all!","You're no envoy. Envoys don't... do that."],beaten:["A draw! I declare it a draw!","Enough! Varro yields... this once."],broken:["Mercy! Mercy, O terrible one!","What manner of thing are you?!"],dread:["What are you? Nothing mortal hits like that!","That is no sword arm! That is a siege engine!","Andressa! Did you see that?!"],
-  lackey:["Andressa! To me, girl! Loose!","Andressa! Shoot their trinkets, quickly!","Andressa! Earn your keep!"],flinch:["Gah! Keep that devilry from me!"],fall:["Ha! Ha! Did you see? I am unbeatable!"]},
+  again:["Again, girl! Not the trinkets. Them!","Andressa! The other one! The heart!"],lackey:["Andressa! To me, girl! Loose!","Andressa! Shoot their trinkets, quickly!","Andressa! Earn your keep!"],flinch:["Gah! Keep that devilry from me!"],fall:["Ha! Ha! Did you see? I am unbeatable!"]},
  Morwen:{intro:["The candles whispered thy name, child. They always lie about the ending.","Come closer, child. The shadows here are old, and still hungry."],
   armour:["My wards crack. They were old when I was young.","Thou breakest silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Colder things than thee have touched me."],
   attack:["Little moth. The moon has been waiting.","Hush now. Let the dark do its work."],heal:["The night mends what thou tearest.","Warmth returns to me, as all things must."],
