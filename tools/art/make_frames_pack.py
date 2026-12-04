@@ -233,10 +233,11 @@ BRIEF['August3'] = dict(name='August',  # Jamil 4 Dec: the new August's face/bra
   note="The arms and the sword in the reference are rough code placeholders: paint proper arms (white quilted padded sleeves, "
        "brown leather bracers, bare hands) and a proper sword (in the idle pose it rests point-down across his body).",
   face_src=('art/raw/august_w0_gpt.png', (110, 40, 330, 260)),
-  pieces=[("the two gold engraved pauldrons", "the white quilted padding over his shoulders, under the dark blue cloak"),
-   ("the gold gorget round his neck", "his neck and the white quilted collar of the padding"),
+  # Jamil 4 Dec: GPT's reply 1 (segmented steel plate, bone greatsword with a red gem, two hands) kept
+  pieces=[("the two big segmented steel pauldrons", "his bare, muscular shoulders and upper arms, the same skin as his forearms"),
+   ("the steel gorget round his neck", "his bare neck and the top of his chest above the breastplate"),
    None,
-   ("the gold engraved breastplate", "the white quilted padded jacket over his chest, with its belt")])
+   ("the engraved steel breastplate and the plates hanging below his belt", "a plain undyed linen shirt over his chest, tucked into the belt, and the brown skirt below")])
 
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')

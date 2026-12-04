@@ -171,6 +171,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
   if(this.whole){let s=0;while(s<4&&(this.falls[s]||(this.arm[s]&&this.arm[s].classList.contains('off'))))s++;  // whole painted frames (Jamil 3 Dec): one picture per pose, armour already in it
     let fi=Pose.frame===4?4:f.classList.contains('flinch')?3:Pose.frame;if(!this.whole[fi])fi=fi===5?2:0;if(fi!==this.lastFi){this.lastFi=fi;window.compFrameAt=now}  /* hd2d's rim light rebuilds at once (it traced the old pose) */const W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
     if(sa>0&&gf!==fi&&W[gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(W[gf][s],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the wind-up lingers as a red ghost behind the blow
+    {const hi=typeof foe!=='undefined'&&foe&&HALO[foe.key],hp=hi&&hi.naturalWidth&&((ART_IMPORTED[foe.key]||{}).halo||[])[fi];if(hp)x.drawImage(hi,hp[0]-(hi.width>>1),hp[1]-(hi.height>>1))}  // behind his head
     x.drawImage(W[fi][s],18,30);
     }
   else{
@@ -447,7 +448,8 @@ FACES.August2=FACES.August;FACES.August3=FACES.August;
 // August risen (Jamil: biblical angel vibes, still a man): three pairs of pale feathered wings fanned behind him, a few
 // watching eyes set in the upper feathers, and a gold halo ring set with eyes above his head. Drawn behind the body.
 let angelC=null;
-const WINGS={};if(!/[?&]classic/.test(location.search)){const i=new Image();i.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};i.src='img/bodies/August3_wings.png?v=dev';WINGS.August3=i}  // tools/art/import_wings.py
+const WINGS={};if(!/[?&]classic/.test(location.search)){const i=new Image();i.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};i.src='img/bodies/August3_wings.png?v=dev';WINGS.August3=i}
+const HALO={};if(!/[?&]classic/.test(location.search)){const i=new Image();i.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};i.src='img/bodies/August3_halo.png?v=dev';HALO.August3=i}  // tools/art/august3_halo.py: the halo follows his head, frame by frame (Jamil 4 Dec)  // tools/art/import_wings.py
 function angelArt(){if(angelC)return angelC;const W='#f4ecdc',Wd='#d8ccb4',Wl='#eef2f8',G='#c9a24a',Gl='#e8d08a',I='#9a72c4',K='#2c2533',it=[];
   // one feather: a long leaf from its root to its tip
   const feather=(bx,by,ang,len,w,f)=>{const r=ang*Math.PI/180,tx=bx+Math.cos(r)*len,ty=by+Math.sin(r)*len,mx=(bx+tx)/2,my=(by+ty)/2,px=-Math.sin(r)*w,py=Math.cos(r)*w;

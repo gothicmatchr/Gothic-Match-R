@@ -74,7 +74,7 @@ k = (p0.shape[0] - ptop) / (H - gtop)
 # idle head top kept where the game had it; the extra legs fall below the cell
 # Jamil 3 Dec, one distance for the roster: eye lines at ~row 47 and faces about one size; 'floor' = scaled from the stage
 # floor (the head rises), 'head' = from the head top (the legs fall off). Measured: tools/art/floor_whole.py notes.
-SIZE = {'August': (1.2, 'head'), 'Oren': (1.2, 'head'), 'Dask': (1.4, 'head', 7), 'Miguel': (1.3, 'head', 14), 'Lorcan': (1.2, 'head', 16), 'Aisling': (1.3, 'head', 20), 'Harrow': (1.10, 'floor'), 'Varro': (1.04, 'floor'), 'Morwen': (1.05, 'floor'), 'Kell': (1.03, 'floor')}; D = 0
+SIZE = {'August': (1.2, 'head'), 'Oren': (1.2, 'head'), 'Dask': (1.4, 'head', 7), 'Miguel': (1.3, 'head', 14), 'Lorcan': (1.2, 'head', 16), 'Aisling': (1.3, 'head', 20), 'August3': (1.2, 'head', 16), 'Harrow': (1.10, 'floor'), 'Varro': (1.04, 'floor'), 'Morwen': (1.05, 'floor'), 'Kell': (1.03, 'floor')}; D = 0
 if KEY in SIZE:
   k /= SIZE[KEY][0]
   if len(SIZE[KEY]) > 2: gtop = SIZE[KEY][2]  # head top row in the cell (the old sprite's sat too low: Dask's coif)
