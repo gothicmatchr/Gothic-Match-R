@@ -44,7 +44,7 @@ const FOES=[
   scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'},
  // Kell (Jamil 2 Dec): Vane's missing agent, a captive "hand" forced to guard the cult's carts at the ropewalk, promised his freedom if he drives you off.
  // Civilian clothes, a felt cap and an old rusty breastplate (double durability); a wooden club with an iron-studded ball head. Summon: every Diamond flies at you; now and then his club smashes a 3x3.
- {key:'Kell',shove:1,armHide:1,armIcons:[['gloves','leather'],['cap','midnight'],null,['plate','crimson']],name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:0,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
+ {key:'Kell',shove:1,armHide:1,armIcons:[['gloves','leather'],['cap','midnight'],null,['plate','crimson']],name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:16,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','tan','kellOwn'],
   hp:400,hit:2,big:22,cap:15,arm:[[3,1,80],[4,5,100],[1,3,0],[5,4,300]],pieceNames:['Gloves','Cap',,'Breastplate'],
   skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',
@@ -56,7 +56,7 @@ const ENEMY_LINES={
   rage:["Enough! I'll not die on this cursed road.","Back! Back, I say! I've so much yet to live for!"],low:["Parley! Parley! I yield it all, the coach, the lot!","Envoys are meant to talk! Talk, I beg you!"],beaten:["A draw! I declare it a draw!","Enough! Kostya yields... this once."],broken:["Mercy! Mercy, O terrible one!","Andressa! Andressa, the coach!"],dread:["Steady, Kostya! It's only... a very strong arm!","That is no sword arm! That is a siege engine!","Andressa! Did you see that?!"],
   again:["Again, girl! Not the trinkets. Them!","Andressa! The other one! The heart!"],lackey:["Andressa! To me, girl! Loose!","Andressa! Shoot their trinkets, quickly!","Andressa! Earn your keep!"],flinch:["Gah! Keep that devilry from me!"],fall:["Ha! Ha! Did you see? I am unbeatable!"]},
  Morwen:{intro:["The candles whispered your name, child. They always lie about the ending.","Come closer, child. The shadows here are old, and still hungry."],
-  armour:["My wards crack. They were old when I was young.","You break silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Colder things than you have touched me."],
+  armour:["My wards crack. They were old when I was young.","You break silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Again. It is the only thing I still feel.","Mm. Colder things than you have touched me."],
   attack:["Little moth. The moon has been waiting.","Hush now. Let the dark do its work."],heal:["The night mends what you tear.","Warmth returns to me, as all things must."],
   rage:["Enough. Let this hall drink you whole, as it drank me.","Thread by thread, child. I have unpicked older things."],low:["I read your cards this morning. Every one was blank.","What made you? Tell me. I have waited so long to fall."],beaten:["Mm. The candles lied after all."],broken:["Stripped bare at last. What are you, that the dark steps aside?"],dread:["That was no mortal strength. What walks in your skin, child?","The candles gutter when you strike. They never gutter.","Ahh. So the cards were right to stay blank."],
   lackey:["Silent, my sweet... feed.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Silent."],
@@ -99,7 +99,7 @@ Object.assign(ENEMY_LINES.Varro,{
   missed:["Missed?! I'll dock your pay!","The one beside it?! Girl!","Andressa! The other one! The glinting one!"],
   triumph:["Ha! Did you see that? Kostya the Unbroken!","Feel that? That is legend, whelp!","Ha-ha! I meant that!"],
   taunt:["Well? Are you praying, or merely lost?","Take your time! I'm in no hurry.","Do you fear me? Wise."]});
-Object.assign(ENEMY_LINES.Morwen,{spell:['Let me watch it reach you, child.'],nuisance:['Tch. That nuisance again.'],
+Object.assign(ENEMY_LINES.Morwen,{spell:['Let me watch it reach you, child.','A little of the pit, child. Only a little.'],nuisance:['Tch. That nuisance again.'],
   triumph:["Ahh. I felt that, little moth.","There. The dark remembers you now.","The candles flare for you."],
   taunt:["So still. Like the ones I keep.","Linger, child. The dark is patient.","I have counted longer silences than yours, child."]});
 Object.assign(ENEMY_LINES.Dask,{
@@ -108,10 +108,10 @@ Object.assign(ENEMY_LINES.Dask,{
 // prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
   "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Kostya of Szarronetska, terror of the Szarron road!",
-  "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She does not look as if she chose this road either.)",
+  "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She keeps Kostya in the corner of her eye, the way one minds a younger brother near deep water.)",
   "Turn out your purse, or run. ...Running is fine. Kostya is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
-  "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
+  "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. I tended these candles when this chapel was new. Now they tend to me.",
   "(A crow watches from the broken altar. Silent. She has been waiting for you longer than Morwen has.)",
   "You smell of city soot and someone else's errands, child. Let us see what the candles make of you."]});
 Object.assign(ENEMY_LINES.Jack,{prelude:[
@@ -133,32 +133,32 @@ Object.assign(ENEMY_LINES.Oren,{prelude:[
   "(Behind him, crates with Gilt Anchor seals, stove in and empty. He doesn't look at them. He looks at you.)",
   "Don't talk. I don't."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
-  "Dask, warlord of this coast, at your service. Well, at the Lady's. I hold the road, the harbour and their men, and I keep good accounts.",
+  "Dask, warlord of this coast, at your service. Well, at the Lady's. I hold the road, the harbour and every cove up and down the Channel, and I keep good accounts.",
   "(Silk hangs on the walls of his hall, and every lamp burns sweet oil the Gilt Anchor once paid for.) Your Company's cargo, envoy. I do hope it was insured.",
   "You have come a long way to die in my parlour. Hear my offer first. You need not."]});
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure you. I measured. Now I finish it."],
   armour:["Real steel this time. It'll hold.","Cult scale, bought with stolen cargo. It holds."],hurt:["Poor Jack would've folded. I don't.","I know what you are. I planned for it."],
-  attack:["Nothing personal. Truly, this time.","For the Lady. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for you, not for them."],
+  attack:["Nothing personal. Truly, this time.","For the pay. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for you, not for them."],
   crack:["Mind the ground, city-folk.","That's what a pick's for.","Dig yourself out of that.","Real work, this. Not begging."],
   low:["They said you'd be weary by now. You're not. Nor am I.","I measured you short. I can still win this."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
   flinch:["Tch. That light."],triumph:["Didn't see that coming, did you?","Poor Jack never hit like that."],taunt:["Waiting won't save either of us.","Go on. I've seen you think."],
   dread:["That's the blow I saw in the alley. Only now you mean it.","So that's the full weight of it. Good. Now I know."],beaten:["Enough. You have it."],broken:["Toughest job I ever took. I thought I had it."],
   vial:["Cult brew this time. Worse than gutter water.","Breathe deep, city-folk!"],
   prelude:["(On the road down to the bay a familiar figure waits. Poor Jack. Only he stands straight now, no crutch, no limp, in real armour.) Surprised? The limp was for you. I was sent to measure you, and I did.",
-    "Jack Lorcan, captain of the Lady's faithful. The hunger was real, though. So is Mutt.",
+    "Jack Lorcan. The Lady hires swords, and I captain hers. The hunger was real, though. So is Mutt.",
     "I told them what you are. They sent me anyway. Hardest job I've had, city-folk, and I mean to win it."]};
 // Isolde: the cult's enforcer, Jack Lorcan's partner. Cold, precise, protective of Jack; she knows what the Envoy is and fights anyway.
-ENEMY_LINES.Isolde={intro:["You hurt him. Jack says you were kind about it. I won't be.","The Lady's enforcer, and you the thing she warned of. Good. A clear target."],
+ENEMY_LINES.Isolde={intro:["You hurt him. Jack says you were kind about it. I won't be.","The Lady pays me to stop the thing she warned of. Good. A clear target."],
   armour:["Leather mends. You won't.","Cut all you like. I was never one for armour."],hurt:["Noted.","Again, and I stop being polite."],
   attack:["Steel first.","And the dark after.","Hold still. It's kinder."],heal:["Breathe. Then finish it."],rage:["You should have let him go. Now I'll not let you."],
-  lackey2:["Andressa. Loose, or Kostya hangs.","Shoot, archer. Remember the cellar.","Your captain's breathing because you are shooting. Shoot."],lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
+  lackey2:["Andi. Loose.","Now, archer. I've got the front.","Like the old days, Andi. Shoot."],lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
   low:["I know what you are. I'm still not running.","Jack, take Mutt and go. I'll be right behind."],flinch:["Tch. Holy light. Of course."],
   triumph:["Steel and shadow. Feel both?","That's the edge they gave me. Like it?","I don't miss twice."],
   taunt:["Thinking about it won't make it hurt less.","Jack talks. I don't. Move.","Hurry. Someone's waiting for me."],
   dread:["That... was not a mortal's arm.","So that's what Jack saw in the alley.","Every rumour was true. Wonderful."],
   beaten:["Fine. Enough. ...Is he safe?"],broken:["Death in a cloak. ...Let me live. Jack's waiting."],
-  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Lady's enforcer. And Jack's, which matters more tonight.",
+  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Lady pays for my blade. Jack has the rest of me, and that matters more tonight.",
     "Jack told me about the alley. You walked off Mutt's teeth like nothing. He doesn't scare easy. He was scared.",
     "Turn back and live. One more step toward my Jack and we'll see how hard you are to kill."]};
 // Aisling: a temptress who would rather convert than kill. Silk-voiced, reasonable, cruel underneath.
@@ -168,7 +168,7 @@ ENEMY_LINES.Aisling={intro:["There you are. Heaven's hound, off the leash at las
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for you.","Stay. Good."],
   low:["You could stop. No one in Heaven is watching.","Why fight for them? They never once asked what you wanted."],
   flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now you know how we feel.","I told you I'd be gentle. I lied."],
-  taunt:["Take your time. Think about who sent you, and why.","Every cardinal you've guarded, every order you've carried out. Worth it?","I can wait. I've waited all my life for you."],
+  taunt:["Take your time. Think about who sent you, and why.","Hush. The candles are talking about you.","Every cardinal you've guarded, every order you've carried out. Worth it?","I can wait. I've waited all my life for you."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. You are beautiful angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made you perfect, and then they made you obey. I pity you."],
   prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in white and gold sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the Lady the faithful kneel to.",
@@ -271,18 +271,18 @@ ENEMY_LINES.Miguel={intro:["¿Qué? ¿Quién eres? Nobody comes to my rock! Nobo
   prelude:["(A rocky island off the coast, the next afternoon, under a grey sky. Dask's boat scrapes the shingle below an old fort; braziers smoke on the wall, and a man in a leather coat stands among them, a rapier at his hip.)",
     "¡Hombres! To the wall! A visitor on my rock, in Dask's boat.",
     "You will leave the way you came, extranjero. Over the wall. ¡En garde!"]};
-ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the first face I see is Heaven's hound!","You were so busy killing your own kin. I needed every hour of it."],
-  armour:["Steel! Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before your kind had names.","Curse you! You hit like a believer."],
+ENEMY_LINES.Zabulon={intro:["Raphon. Dragged up through their font, and the first face I see is Heaven's hound. How dreary.","You were so busy killing your own kin. I needed every hour of it."],
+  armour:["Steel. Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before your kind had names.","You hit like a believer. How common."],
   attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The font is deep. I drink.","Every blessing they ever said over this water, I swallow."],
-  rage:["Enough singing! Let them hear the sea instead.","I will pull this house into the bay, stone by stone."],low:["You would drown for them? For these?","Strange. I thought your kind could not be frightened."],
+  rage:["Enough singing. Let them hear the sea instead.","I will pull this house into the bay, stone by stone."],low:["You would drown for them? For these?","Strange. I thought your kind could not be frightened."],
   beaten:["The water is clean again. For now."],broken:["Bare. Like the day they threw me down. You were there for that too."],
   dread:["There it is. What they made you for.","Ah. Not a soldier. A sword."],
-  lackey:["The sea stands up.","Which way is down, Raphon? I say.","Let the tide decide."],flinch:["Your light! Out of my water!"],
-  triumph:["Kneel! Everyone kneels in deep water.","Sink, little lieutenant."],taunt:["Your hymns are running out. My tide is not.","Look at them, Raphon. They think it is part of the mass."],
+  lackey:["The sea stands up.","Which way is down, Raphon? I say.","Let the tide decide."],flinch:["Keep your light out of my water."],
+  triumph:["Kneel. Everyone kneels in deep water.","Sink, little lieutenant."],taunt:["Your hymns are running out. My tide is not.","Two of you on one coast. The air is thick with you.","Look at them, Raphon. They think it is part of the mass."],
   prelude:["(Sunday morning, the twelfth. The cathedral of the twelfth, across the bay. The bells have stopped and the Cardinal lifts the water to bless it.)",
     "(The font is black to the brim. It does not spill down. It spills sideways, along the nave, toward the sea.)",
     "You broke the glass, Raphon. An empty glass. Your kin saw to that, one hour at a time.",
-    "Twelve of you came down. One of me was dragged up!"]};
+    "Twelve of you came down to wipe their noses. One of me was dragged up. One was enough."]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 // bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
 const BARE_LINES={

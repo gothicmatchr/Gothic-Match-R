@@ -35,6 +35,9 @@ scene) is fine as it is: never edit it.
 - **Andressa** (Varro's archer): curt, cool, practical.
 - **Sister Morwen**: tired from a long life lived with eldritch darkness; not afraid of death; cryptic images; calls you
   "child". She badly wants to see your pain, said with cold appetite, never gore or screaming (age rating).
+  Jamil 4 Dec: on this coast far longer than anyone; older than people live, thanks to a dark pact; a little command of hell
+  magic and a familiar (Silent); pleasure only from pain, hers or anyone's. Close to Aisling somehow (Aisling visits her;
+  never say how they met).
 - **Silent** (her crow, renamed from Vesper 3 Dec: "it never chirps"): makes no sound at all (no caws).
 - **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
   tide, the bells across the bay: the delay; never say what).
@@ -45,9 +48,23 @@ scene) is fine as it is: never edit it.
 - **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again.
-- **Aisling**: soft questions that cut; calls Raphon "angel".
-- **Zabulon**: furious at being summoned, even more so at the sight of an angel; water imagery.
+- **Aisling**: soft questions that cut; calls Raphon "angel". The maddest of them all (Jamil 4 Dec): everyone, Dask and the
+  crew included, is afraid of her; nobody asks her anything. Hint it in others' lines (they go quiet, won't ask); she stays soft.
+- **Zabulon**: believes it is the highest being under God. Hates the sight of the two angels (Raphon, August), but shows
+  disgust and disdain, not rage: cold, bored, superior; full stops, no exclamation marks; water imagery (Jamil 4 Dec).
 - **Mutt**: no lines.
+
+## Who knows whom (Jamil 4 Dec): reveal it a little at a time
+- The cult hired a seasoned mercenary crew as its muscle, led by **Jack Lorcan and Isolde**, with **Andressa** and **Kostya**.
+  That is why they all know each other. They look after their own and never put each other in danger; Kostya is no good
+  alone (Andressa minds him; Isolde keeps him in the chapel cellar, out of harm). Nobody in the crew is coerced.
+- **Harrow** is a tier below: paid to keep Hastinges in line, off the shore and away from the caves; the hired swords look
+  down on him. **Harrow and Captain Oren** are smugglers together of twenty years (Oren's rum in Harrow's pub).
+- Seeds, early to late: Poor Jack's "Andi" slip; Harrow "Jack sent you?", "hired swords", "The Captain's rum"; Keller "the grey
+  men never touch them"; Andressa minding Kostya (prelude), Kostya's "Isolde? A cousin"; Oren names Harrow; Lorcan names
+  his crew; Isolde says it plainly (all four took the contract); Aisling "I hired swords; love bought them back".
+- **Dask** is the power Harrow and Oren answer to: a smuggling operation up and down the Channel. **Miguel** speaks for bigger
+  factions in Europe ("powers across the water"); never say more than that (Jamil 4 Dec).
 
 ## On-board text is Raphon's thoughts (Jamil)
 Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and

@@ -78,7 +78,7 @@ store assets, privacy policy, closed test).
   code-drawn; no faces sheet yet (GPT reply 3), no backdrop.
 - Backdrop = GPT ropewalk (3 Dec, img/bg/kell_ropewalk.png, import_bg.py kell_ropewalk; hd2d SCENE lantern + moon windows). Music still theme 0. GPT pack: tools/art/kell_gpt_prompt.txt (zip art/kell_gpt.zip; layout refs = Jack's
   framing). Import when back: body like `import_varro_gpt.py --key Kell` (may need a manifest entry first), faces import_faces3.py,
-  backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
+  backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own theme done 4 Dec: Rust and Rope (track 16, make_suite.py kell); Dask (The Counting House) and Zabulon (Sunday Mass, cold) remade for the new story; moment themes now 17-20.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
 - **4 Dec, late (NEWEST, START HERE):** all live on main. Zabulon wings 1.35x (tools/art/zabulon_wings.py); August3 = "August" until the

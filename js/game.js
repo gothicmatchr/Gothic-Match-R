@@ -524,9 +524,9 @@ const LACKEY={name:'Andressa',radius:2,
   aim:["I see it. Hold still.","That one, then.","Steady... steady.","Breathe out. Loose."],
   special:["Pretty bauble. Mine now.","That glitter won't save you.","Trinket. Gone."],
   none:["No baubles to break. This'll do, then.","Nothing worth the arrow. Still."],
-  sorry:["Sorry. He pays me.","Forgive me. Hold still.","Not personal. Sorry."],
-  // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
-  cult:{special:["Forgive me. They have Kostya.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
+  sorry:["Sorry. He needs me.","Forgive me. Hold still.","Not personal. Sorry."],
+  // for Isolde (Jamil 4 Dec): Andressa is in Jack and Isolde's hired crew; Kostya is kept safe in the chapel cellar
+  cult:{special:["For Isolde. Sorry.","Hold still. I'll make it clean.","Kostya's safe. You're not."],
     none:["Don't make me do this twice.","Kostya would laugh at the pair of us."]}};
 /* ---------- Morwen's eldritch blast ----------
    When one of her moves reaches a Third strike, the screen darkens and she screams the spell: a bolt of violet wisps
@@ -534,7 +534,7 @@ const LACKEY={name:'Andressa',radius:2,
    (not limited by TURN_CAP). A Ward that was up when her move began absorbs the damage (and is spent), even if it already blocked one of her strikes; the gems still go, and she curses it.
    The empty cells refill in place with gems that make no match, so the spell never hands her a cascade. */
 function sayText(t){const b=$('speech');b.firstChild.textContent=t;sayT=performance.now();b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3000)}
-function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9a72c4',.5,.4,1,1.6,.45);const dark=$('eldritch');dark.classList.add('on');{const f=$('foe').getBoundingClientRect();spellAnim(0,f.left+f.width/2,f.top+f.height*.42,0,9)}sayText(foe.lines.spell[0]);Sfx.fx('eldritch')||Sfx.drain();buzz([60,40,60]);
+function eldritch(){Stat.act('foe','spell: eldritch blast');state='spell';L8('#9a72c4',.5,.4,1,1.6,.45);const dark=$('eldritch');dark.classList.add('on');{const f=$('foe').getBoundingClientRect();spellAnim(0,f.left+f.width/2,f.top+f.height*.42,0,9)}sayText(foe.lines.spell[Math.random()*foe.lines.spell.length|0]);Sfx.fx('eldritch')||Sfx.drain();buzz([60,40,60]);
   pop('<span style="color:#c89aff">Eldritch blast.</span>','foe');
   setTimeout(()=>{if(state!=='spell')return;Sfx.boom(4);shake();
     const a=$('vbMe').getBoundingClientRect(),f=$('foe').getBoundingClientRect(),n=lowFx?10:22;
@@ -615,11 +615,11 @@ let volley=null;
 function runVolley(){Stat.act('foe','summon: cult vial');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#b48ae0">'+foe.key+' breaks a cult vial.</span>','foe');
   volley={t:0,hurt:false,a:[]};
-  Cameo.show(cameoArt('vial'),'vial');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley)Cameo.act(3)},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
+  Cameo.show(cameoArt('vial'),'vial');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley){Cameo.act(3);Sfx.vial()}},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
 function volleyTick(dt){const V=volley;V.t+=dt;
   if(!V.hurt&&V.t>=READ+.2){V.hurt=true;hurtMe(foe.vialDmg||8,'Black tendrils');flash($('vbMe'),'hurt');shake();Sfx.hit(false);buzz([30,20,60]);
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#16101c','#3a2450','#9a6ad0'],lowFx?8:16,r.width*.05);
-    poison=Math.max(poison,VIAL_POISON);renderMe();pop('<span style="color:#9ab060">Poisoned.</span><small>'+poison+' turns</small>','foe')}
+    poison=Math.max(poison,VIAL_POISON);setTimeout(()=>Sfx.poison(),350);renderMe();pop('<span style="color:#9ab060">Poisoned.</span><small>'+poison+' turns</small>','foe')}
   if(V.hurt&&V.t>READ+1){volley=null;Cameo.hide();popExtra=0;state='popping';popT=0}}
 function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=a.t/VOLLEY_FALL,u=Math.max(2,Math.round(cell/20)),x=Math.round((a.c+.5)*cell+(1-k)*cell*.8),y=Math.round((a.r+.5)*cell-(1-k)*cell*4),L=Math.round(cell*.9);
     if(spOk()){spr(ctx,13,Math.floor(a.t*12)%4,x,y-L/2);continue}
@@ -953,7 +953,7 @@ function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on');
 let uiArmAt=0,uiArmT;function uiArm(ms){ms=ms||350;uiArmAt=performance.now()+ms;document.body.classList.add('uiarm');clearTimeout(uiArmT);uiArmT=setTimeout(()=>document.body.classList.remove('uiarm'),ms)}  // dimmed and untouchable while armed, so a press never looks taken and then does nothing (Jamil)
 document.addEventListener('click',e=>{if(performance.now()<uiArmAt&&e.target.closest&&e.target.closest('#over button,#routemap button,#sceneBox .replies button,#finaleBtn,#jpage button')){e.stopPropagation();e.preventDefault()}},true);
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
-const MUS_VIGIL=16,MUS_PEDLAR=17,MUS_VICTORY=18,MUS_DEFEAT=19;let battleTrack=0;  // moment themes (audio.js TRACKS)
+const MUS_VIGIL=17,MUS_PEDLAR=18,MUS_VICTORY=19,MUS_DEFEAT=20;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
 let winTalked=false,auraK=0;
 const L8=(col,x,y,r,dur,a)=>{if(window.bgLight&&!lowFx)window.bgLight(col,x,y,r,dur,a)};  // a flare of light on the backdrop (pixel.js)
