@@ -385,6 +385,7 @@ Work in this order:
   keys magenta + its pink fringe, lifts frames 2-3 by 32 px; cells 77x103 art px, anchor (38,76). The thud fires on frame 4 (3/16 s in).
 - Rail charge (Jamil 4 Dec): during my move every match's sparks fly into the rail (its kind's segment; strikeQ s.held, railKind) and nothing hits the foe; when the board settles releaseCharge() sends them all rail -> foe ("Once." on a multi-strike), then each extra strike fires from the rail; extra-strike erupts shake the foe. Impact grows per strike (`surge` = r.n): more and longer cuts, bigger bursts, lower thuds, brighter flash, hitStop .03*n, Thrice+ shakes the screen. Each extra strike leaves the rail as the previous one erupts (no wait for its cuts to finish).
 - Multi-strike (Jamil 4 Dec): each extra strike replays the move's first match as a normal match at x1 (armour share with weak/resist, rest to HP); was x2/x3/x4 all onto armour. HUD armour icon shakes when its bar drops (chips, .segs i.hit).
+- Cleave age (Jamil 4 Dec): no cracks, no press-hint charge ring (pommel sink kept); a waiting cleave dims each turn (dark sprite over it, hd2d pool fades) and shivers on its last turn (cleaveShiver).
 - Rail light is one merged glow over the whole lit span (gradient ends), not one per segment.
 - Lit rail segments = strikes still to land (railStep): one steps down (right to left) as my move ends, one as each
   Twice./Thrice. hit lands (railOnErupt); the glow's end retreats with it.
