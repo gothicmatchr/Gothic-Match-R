@@ -230,7 +230,9 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     tx.globalCompositeOperation='source-in';tx.fillStyle='#c24a44';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over';
     x.globalCompositeOperation='destination-over';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(t,a,b);x.globalCompositeOperation='source-over'}
   // the grey men (twin): a second man stands behind and to the left, mirrored in the canvas (no CSS flip) and in shadow
-  if(typeof foe!=='undefined'&&foe&&foe.twin){let tc=this.twinC;if(!tc||!tc.isConnected){tc=document.createElement('canvas');tc.className='comp twin';tc.width=RIGW;tc.height=RIGH;this.fig.insertBefore(tc,this.fig.firstChild);this.twinC=tc}
+  const paintedTwin=this.whole||(typeof foe!=='undefined'&&foe&&(ART_IMPORTED[foe.key]||{}).whole);  // whole frames paint the second man in (Grey Men, Jamil 4 Dec)
+  if(paintedTwin&&this.twinC){this.twinC.remove();this.twinC=null}
+  if(typeof foe!=='undefined'&&foe&&foe.twin&&!paintedTwin){let tc=this.twinC;if(!tc||!tc.isConnected){tc=document.createElement('canvas');tc.className='comp twin';tc.width=RIGW;tc.height=RIGH;this.fig.insertBefore(tc,this.fig.firstChild);this.twinC=tc}
     const tx=tc.getContext('2d');tx.clearRect(0,0,RIGW,RIGH);tx.save();tx.translate(RIGW,0);tx.scale(-1,1);tx.drawImage(this.c,0,0);tx.restore();
     tx.globalCompositeOperation='source-atop';tx.fillStyle='rgba(8,6,12,.45)';tx.fillRect(0,0,RIGW,RIGH);tx.globalCompositeOperation='source-over'}};
 window.Comp=Comp;

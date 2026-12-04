@@ -161,6 +161,16 @@ BRIEF['Miguel'] = dict(exact=1, name='Miguel Alberto Ibarra',  # Jamil 3 Dec: ke
   pieces=[None, None,
    ("the banded leather skirt of his cuera below the belt", "the bottom of his loose cream linen shirt over dark breeches"),
    ("the brown leather cuera (sleeveless leather jerkin) over his chest", "his loose cream linen shirt, open at the neck, with the crossed leather straps still over it")])
+BRIEF['Gang'] = dict(name='The Grey Men',  # Jamil 4 Dec: GPT's reply-1 redesign kept (deep hood shading the eyes, spiked mace, a second hooded man
+  # painted behind him = the twin, the game's own twin copy goes); the chest plate is the ONLY armour piece
+  who="one of the Grey Men, a silent, drilled cult footman who walks the fog of the low-tide mudflats with his dogs; grim, cold, patient",
+  pr='he',
+  face="a hard face half lost in the shadow of his deep hood: only the heavy jaw, a thin unsmiling mouth and the nose show",
+  weapon="a spiked iron mace with a wooden haft, held in his fist", wname='mace', tip='mace head',
+  slash='swings the mace', stab='a short, hard jab with the mace head',
+  temper="He fights like a drilled soldier doing a dull job: short, heavy, emotionless blows, no flourish, no wasted motion.",
+  pieces=[None, None, None,
+   ("the riveted steel plate on his chest", "the dark grey-brown robe, plain, with the brown leather belt still around his waist")])
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
