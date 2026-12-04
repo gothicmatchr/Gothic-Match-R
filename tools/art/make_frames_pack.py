@@ -62,7 +62,7 @@ BRIEF['Varro'] = dict(  # Jamil 3 Dec redesign: ponytail, woodland-green coat, m
   who="Varro of Szarronetska, a boastful highwayman of the salt-marsh road, all swagger and flourish, secretly a coward",
   pr='he',
   face="a pudgy, round face with full, soft cheeks and smooth skin shading from under the eyes to the jaw, a slightly bulbous "
-       "nose, blue eyes, a short dark-brown beard; mousy light-brown hair pulled back tight into a ponytail; about forty; the blue "
+       "nose, clear, carefully drawn blue eyes (white of the eye, blue iris, dark pupil, a heavy upper lid; readable at this size, never dots or slits), a short dark-brown beard; mousy light-brown hair pulled back tight into a ponytail; about forty; the blue "
        "bandana covers his nose, mouth and beard while he wears it",
   weapon="a long serrated knife", wname='knife',
   temper="He fights like a showy duellist: big flourishes and posing, then a startled flinch when anything comes back at him.",
