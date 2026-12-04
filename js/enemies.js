@@ -133,7 +133,7 @@ Object.assign(ENEMY_LINES.Oren,{prelude:[
   "(Behind him, crates with Gilt Anchor seals, stove in and empty. He doesn't look at them. He looks at you.)",
   "Don't talk. I don't."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
-  "Dask, warlord of this coast, at your service. Well, at the Lady's. I hold the road, the harbour and their men, and I keep good accounts.",
+  "Dask, warlord of this coast, at your service. Well, at the Lady's. I hold the road, the harbour and every cove up and down the Channel, and I keep good accounts.",
   "(Silk hangs on the walls of his hall, and every lamp burns sweet oil the Gilt Anchor once paid for.) Your Company's cargo, envoy. I do hope it was insured.",
   "You have come a long way to die in my parlour. Hear my offer first. You need not."]});
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.

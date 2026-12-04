@@ -59,7 +59,8 @@ scene) is fine as it is: never edit it.
 - Seeds, early to late: Poor Jack's "Andi" slip; Harrow "Jack sent you?", "hired swords", "The Captain's rum"; Keller "the grey
   men never touch them"; Andressa minding Kostya (prelude), Kostya's "Isolde? A cousin"; Oren names Harrow; Lorcan names
   his crew; Isolde says it plainly (all four took the contract); Aisling "I hired swords; love bought them back".
-- Still to write (Jamil): Dask's and Miguel's stories.
+- **Dask** is the power Harrow and Oren answer to: a smuggling operation up and down the Channel. **Miguel** speaks for bigger
+  factions in Europe ("powers across the water"); never say more than that (Jamil 4 Dec).
 
 ## On-board text is Raphon's thoughts (Jamil)
 Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and
