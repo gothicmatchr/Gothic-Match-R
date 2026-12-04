@@ -50,6 +50,15 @@ for i in range(9):
             # the block's darkest quarter keeps outlines crisp: pull towards it a little where the block is mixed
             k = ((P - col) ** 2).sum(1).argmin()
             cell[oy + ty, ox + tx] = [*P[k].astype(int), 255]
+    # fill holes: transparent pixels the outside can't reach (light facets keyed out with the magenta; Jamil 4 Dec: the
+    # Square gem's 'black dots' were the board showing through 24 of them) take their commonest opaque neighbour
+    from scipy import ndimage
+    holes = (cell[..., 3] == 0) & ndimage.binary_fill_holes(cell[..., 3] > 0)
+    for _ in range(4):
+        for y, x in zip(*np.nonzero(holes & (cell[..., 3] == 0))):
+            n = [tuple(cell[b, a]) for a, b in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)) if 0 <= a < G and 0 <= b < G and cell[b, a, 3]]
+            if n:
+                cell[y, x] = max(set(n), key=n.count)
     out.paste(Image.fromarray(cell, 'RGBA'), (i * G, 0))
 out.save('img/gems.png', optimize=True)
 print('img/gems.png', out.size)
