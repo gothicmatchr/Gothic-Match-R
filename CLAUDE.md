@@ -364,7 +364,7 @@ Work in this order:
 - Gold sparks fly match → foe mark (drawWisp, WISP_LAG/WISP_FLY); erupt once every mark has sat MARK_BEAT. Ghost bars hold GHOST_HOLD.
 - Foe due: board locks at once, counter "Moves now" breathes (foeDue), foe waits for the tally to land, then ENEMY_PAUSE .4.
 - Toasts stay ~60 ms a letter (TOAST_*); "Five." before the thought; failed slide clunks; floats rise from their anchor.
-- Hit spots: each match strikes one cluster (strikeFx `spot`): on the armour piece it cuts, or the chest (figBox scans the figure).
+- Hit spots (Jamil 4 Dec): sparks spread over the whole figure, centred on chest/stomach (strikeFx: figBox x .5, y .58, soft spread, on painted pixels only); was one cluster per match.
 - Multi-strike counter = the board's top rail (Jamil): #rail canvas over the frame (drawKindRow, called every frame), 4 segments
   split by gold lozenge studs; each kind matched in a move warms a segment (gold only, subtle, slow breath); "Twice." shows
   under the rail, lit segments brighten, the extra strike's sparks rise from the rail (strikeFromRow, KROW_Y).

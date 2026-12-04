@@ -1770,12 +1770,11 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
    No blood: steel sparks where armour is hit, pale dust on the body. */
 function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*(foe.sumFill||SUMMON_FILL))*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;if(now)killBlow();else killPending=true}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
 const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strikeQ.length){killPending=false;killBlow()}return}const n=Math.max(1,Math.min(STRIKE_MAX+2*(surge-1),Math.round(d/STRIKE_HP*(1+.4*(surge-1))))),r=base.getBoundingClientRect();
-  const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
-  // each match strikes one spot (Jamil: they hit all sorts of weird areas): a cluster on the armour piece it cuts, or on the chest
-  const tpOn=tp&&!tp.classList.contains('off'),spot=(el,R,bx)=>{for(let k=0;k<40;k++){const x=R.left+R.width*(bx[0]+Math.random()*bx[1]),y=R.top+R.height*(bx[2]+Math.random()*bx[3]);if(pixHit(el,x,y))return[x,y]}return[R.left+R.width*(bx[0]+bx[1]/2),R.top+R.height*(bx[2]+bx[3]/2)]};
-  const armSpot=tpOn?spot(tp,tp.getBoundingClientRect(),[.2,.6,.2,.6]):null,fleshSpot=(()=>{const B=figBox(base,r);return spot(base,{left:B[0],top:B[1],width:B[2],height:B[3]},[.36,.28,.5,.2])})();
-  for(let i=0;i<n;i++){let x=0,y=0;const onArm=tpOn&&Math.random()<.8,el=onArm?tp:base,A=onArm?armSpot:fleshSpot,rad=cell*.5;
-    for(let k=0;k<30;k++){const a=Math.random()*6.283,q=Math.sqrt(Math.random())*rad;x=A[0]+Math.cos(a)*q;y=A[1]+Math.sin(a)*q;if(pixHit(el,x,y))break;if(k===29){x=A[0];y=A[1]}}
+  const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off'));
+  // sparks spread over the whole figure, most round the chest and stomach (Jamil 4 Dec; was one tight cluster per match on the piece it cut)
+  const B=figBox(base,r),gs=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5,onFig=(x,y)=>pixHit(base,x,y)||arms.some(el=>pixHit(el,x,y));
+  for(let i=0;i<n;i++){let x=B[0]+B[2]*.5,y=B[1]+B[3]*.58;
+    for(let k=0;k<30;k++){const tx=B[0]+B[2]*(.5+gs()*.42),ty=B[1]+B[3]*(.58+gs()*.4);if(onFig(tx,ty)){x=tx;y=ty;break}}
     const arm=arms.some(el=>pixHit(el,x,y)),dir=Math.random()<.5?-1:1;
     const s={x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)*(1+.22*(surge-1)),sg:surge};
     if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;
