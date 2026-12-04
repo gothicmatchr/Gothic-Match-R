@@ -208,3 +208,8 @@ Jamil's Claude doc "What Makes Match-3 Games Popular: Research Notes" holds the 
 - PC Gamer, Spirit Swap: https://www.pcgamer.com/games/puzzle/spirit-swap-lofi-beats-to-match-3-to-is-a-chill-haven-where-problems-melt-away
 - EA, Dynamic Difficulty Adjustment for Maximized Engagement: https://archives.iw3c2.org/www2017/proceedings/companion/p465.pdf
 - Columbia Business School, Easier games, more revenue: https://business.columbia.edu/research-brief/digital-future/easier-games-more-revenue
+
+## Sound-beating rates after the redesigns (4 Dec 2026, bots, 8 fights per foe)
+Human-style / armour bot: Morwen 29/29, Dask 57/38, Oren 88/0, Lorcan 88/33, Jack 86/63 (stripped at any point counts), Keller 100/38,
+Isolde 100/63, Harrow/Varro/Aisling/Grey Men/Miguel 88-100/100. All 87% / 65%. Keepsakes swapped (Jamil): Morwen -> Vitriol (S), Keller -> Chapel Candle (A).
+ARMOUR_WEAK kept at 2 (2.5 gave only +2-5 points).
