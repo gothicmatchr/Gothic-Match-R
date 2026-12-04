@@ -1163,10 +1163,8 @@ const EXPECT={Miguel:'a Spaniard on an island fort',Morwen:'the witch in the rui
 // August3 adds a page if you soundly beat Aisling (Jamil: he is upset; a hint of romance between them)
 const preLines=()=>foe.lines.prelude.concat(foe.key==='August3'&&Prog.flag('sound_Aisling')&&foe.lines.aislingPre||[]);
 function preludePage(){const nx=FOES[Prog.order().slice(fi+1).find(n=>n>=0)],L=preLines().map(t=>fourthText(t.replace('{next}',nx&&EXPECT[nx.key]||'someone else'))),i=pre.i,last=i===L.length-1,summon=i===1;
-  const who=summon&&foe.lackey?'Andressa':summon&&foe.familiar?'Silent':summon&&foe.mutt?'Mutt':summon&&foe.jackSummon?'Jack':'';
-  overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p>${who?'<div class="art"><span class="name">'+who+'</span></div>':''}<div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
+  overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p><div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
-  if(who){const c=foe.jackSummon?jackArt():foe.lackey?archerArt():foe.mutt?Mutt.frame('stand'):Crow.frame('caw');c.className='pre-art'+(foe.lackey?' archart':foe.mutt?' muttart':' crowart');if(foe.mutt)Sfx.bark();$('over').querySelector('.art').prepend(c);if(foe.familiar){Crow.fluster()}}
   $('pwBar').parentNode.classList.toggle('warn',summon);
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
