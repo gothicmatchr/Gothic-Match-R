@@ -43,7 +43,7 @@ scene) is fine as it is: never edit it.
   unimpressed; sea dialect (ye, yer, ta).
 - **Warlord Dask**: intelligent, courtly; hopes he can sway the player (reasons, offers, flatters); thou/thee.
 - **Miguel Alberto Ibarra**: surprised, interrupted, belligerent: nobody should be on his rock; Spanish words.
-- **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling what Raphon is, sent with the dogs to delay or stop the
+- **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again; thou/thee.
 - **Aisling**: soft questions that cut; thou/thee; calls Raphon "angel".

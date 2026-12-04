@@ -153,7 +153,7 @@ const STORY={
     // the grey men on the bay road (filler): no keepsake, a little gold, a line pointing on
     Gang:{plain:{h:'The grey men',t:"On the bay road a gang of grey men loosed their dogs on me. They broke and ran into the reeds.",lines:[{s:'npc',t:"That's enough. Back."},{fx:{gold:30}},{s:'npc',t:"We kept you an hour. That was the job."}]},
       h:'The grey men',t:"On the bay road a gang of grey men loosed their dogs on me. Soundly beaten, they broke and ran into the reeds, all but one, who told me plainly what they had been sent to do.",lines:[
-      {s:'npc',t:"Stop. The others are gone. I'm not running."},{s:'npc',t:"Aisling told us what you are. We weren't sent to win. Only to keep you here a while."},{fx:{gold:45}},
+      {s:'npc',t:"Stop. The others are gone. I'm not running."},{s:'npc',t:"Aisling told us who you are. We weren't sent to win. Only to keep you here a while."},{fx:{gold:45}},
       {ask:[{l:"What's in the horn?",fx:{relic:'shuffle'},then:[{s:'npc',t:"Powder. For the rocks on the causeway, to slow you. Won't need it now."}]},
             {l:"Hand over what you're carrying.",fx:{item:'draught'},then:[{s:'npc',t:"A draught. Aisling's. Take it."}]}]},
       {s:'npc',t:"The chapel's under the bay. Aisling keeps the glass there. Kill me or don't."}]},
