@@ -723,7 +723,7 @@ function stillTick(dt){const S=stillT,L=STILL_SECS;S.t+=dt;if(S.t<0){motion=0;re
     else{const d=STILL_COUNTER;foeHp=Math.max(1,foeHp-d);strikeFx(d,undefined,1);renderFoe();pop('<span style="color:#7ff5e1">'+foe.name+' overreaches.</span><small>My stillness opens a gap −'+d+'</small>');sayText('...Clever.')}
     setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},700)}}
 // his twist: the first time he falls, he gets up (he has died before; nothing changed)
-function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';Stat.note('August rises');hitStop=0;
+function augustRises(){augRisen=true;finaleHit=finaleShown=false;lastHeld=false;state='spell';Stat.note('August rises');hitStop=0;
   sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">'+foe.name+' rises.</span><small>'+foe.name+' has died before. Nothing changed.</small>','foe');
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
@@ -1245,7 +1245,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
-  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
+  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   const edges=[];  // logged after Stat.begin, so start-of-fight changes aren't counted as my damage
@@ -1333,7 +1333,7 @@ function step(){
   // (no "A cleave gem." / "A slingshot." label: Jamil 1 Dec, we watch it form)
   resolve(gs,bonus,sx/hit.size+.5,sy/hit.size+.5,true,1);slideHit=false;buzz(combo>1?30:15);
   if(big.length||combo>1||hit.size>=5){flash(cv.parentNode,'boom');Sfx.boom(Math.min(4,combo+big.length));const k0=[...hit][0],t0=grid[Math.floor(k0/N)][k0%N];L8(t0&&COLORS[t0.t]?COLORS[t0.t][0]:'#e8d08a',.5,1.02,.75,.6,.35+.1*Math.min(4,combo))}
-  if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);
+  if(ox===null){ox=sx/hit.size;oy=sy/hit.size}setPopOrder(ox,oy);lastGemHold();
   state='popping';popT=0;
 }
 let forges=[],delayQ=0;
@@ -1346,7 +1346,13 @@ const popDur=()=>phase==='enemy'?.65:POP;
 // Match timeline: gems light up one by one (chain), short hold, then swell and burst one by one in the same order.
 const pk=()=>phase==='enemy'?1.3:1;
 const burstT=g=>popExtra+(LIGHT_HOLD+SWELL)*pk()+(g.bAt||0);
-const popEnd=()=>popExtra*2+(LIGHT_HOLD+SWELL+POST)*pk();
+const popEnd=()=>popExtra*2+(LIGHT_HOLD+SWELL+POST)*pk()+popHold;
+// The last gem before the killing blow (Jamil 4 Dec, craft pass): in the match that takes the foe's last HP, the farthest gem stays
+// lit and trembles for a beat (LAST_HOLD) after the others burst, then goes. Once per fight, my moves only.
+let popHold=0,lastHeld=false;const LAST_HOLD=.42;
+function lastGemHold(){popHold=0;if(lastHeld||phase!=='player'||!(foeHp<=0)||foe.flees)return;let L=null;
+  for(const row of grid)for(const g of row)if(g&&g.pop&&g.dying===undefined&&(!L||(g.bAt||0)>(L.bAt||0)))L=g;if(!L)return;
+  lastHeld=true;L.bAt=(L.bAt||0)+LAST_HOLD;L.hold=LAST_HOLD;popHold=LAST_HOLD}
 let boxParts=[];
 let dust=[];
 // Gem dust (Jamil 4 Dec: the first-iteration squares read as confetti): one art pixel size, the gem's own jewel ramp (light/mid tones),
@@ -1390,7 +1396,7 @@ function boxTick(dt){for(const p of boxParts){p.life-=dt;if(p.settled)continue;p
     if(p.x<p.x0+p.s/2){p.x=p.x0+p.s/2;p.vx=-p.vx*.45}if(p.x>p.x1-p.s/2){p.x=p.x1-p.s/2;p.vx=-p.vx*.45}
     if(p.y>p.floor-p.s/2){p.y=p.floor-p.s/2;if(Math.abs(p.vy)>2.5){p.vy=-p.vy*.3;p.vx*=.6}else{p.vy=0;p.settled=true}}}
   boxParts=boxParts.filter(p=>p.life>0)}
-function collapse(){
+function collapse(){popHold=0;
   {const near=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(!g||!g.pop||g.rubble)continue;for(const[y,x]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&x>=0&&y<N&&x<N&&grid[y][x]&&grid[y][x].rubble&&!grid[y][x].pop)near.push(grid[y][x])}
    for(const h of near){h.pop=true;pixels(h.x+.5,h.y+.5,['#6e7684','#4a505e','#2e3240','#9aa2ae'],lowFx?4:8,1.1)}if(near.length){Sfx.clunk(true);buzz(20)}}  // Lorcan's rubble crumbles when a gem beside it goes
   diaN=0;for(const row of grid)for(const g of row)if(g&&g.t===RED&&!g.pop)diaN++;
@@ -2173,7 +2179,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=(g.sq||0)-(g.sqx||0)*.6,w=cell*s*(1+q*.6-(g.sqx||0)*.4),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=(g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0)+cleaveShiver(g);ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&g.born!==undefined&&!g.dark&&s===1&&myTurnN>g.born){ctx.globalAlpha=Math.min(.6,(myTurnN-g.born)/CLEAVE_LIFE*.8);ctx.drawImage(darkSprites[SP],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);ctx.globalAlpha=1}  // a waiting cleave dims each turn, like a guttering light (Jamil 4 Dec)
+    if(s>0){const q=(g.sq||0)-(g.sqx||0)*.6,w=cell*s*(1+q*.6-(g.sqx||0)*.4),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=(g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0)+cleaveShiver(g)+(g.hold&&state==='popping'&&burstT(g)-popT>0&&burstT(g)-popT<g.hold?Math.sin(popT*95)*cell*.035*(1-(burstT(g)-popT)/g.hold):0);ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&g.born!==undefined&&!g.dark&&s===1&&myTurnN>g.born){ctx.globalAlpha=Math.min(.6,(myTurnN-g.born)/CLEAVE_LIFE*.8);ctx.drawImage(darkSprites[SP],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);ctx.globalAlpha=1}  // a waiting cleave dims each turn, like a guttering light (Jamil 4 Dec)
 if(idleAct&&idleAct.g===g&&s===1&&!g.dark&&!g.pop)drawIdleAct((g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
