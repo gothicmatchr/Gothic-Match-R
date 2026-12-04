@@ -213,3 +213,10 @@ Jamil's Claude doc "What Makes Match-3 Games Popular: Research Notes" holds the 
 Human-style / armour bot: Morwen 29/29, Dask 57/38, Oren 88/0, Lorcan 88/33, Jack 86/63 (stripped at any point counts), Keller 100/38,
 Isolde 100/63, Harrow/Varro/Aisling/Grey Men/Miguel 88-100/100. All 87% / 65%. Keepsakes swapped (Jamil): Morwen -> Vitriol (S), Keller -> Chapel Candle (A).
 ARMOUR_WEAK kept at 2 (2.5 gave only +2-5 points).
+
+## Keepsakes and gold (Jamil 4 Dec 2026)
+- Story keepsakes (5): Dark Lantern (Jack), Pocket Revolver (Kostya), Mail Coif + Vial of Eldritch Liquid (Dask, was Miguel's Main-Gauche; id `gauche`), Powder Horn (Miguel, was the grey men's).
+- Long Night only (`night:1` in RELICS): Jerkin, Vitriol, Chapel Candle, Hip Flask, Medicine Chest, Transmuting Salt, Harrow's Marker. In the story their reply gives `fx.day` (gold, Aisling a draught) and its lines were rewritten (the Long Night shows no lines).
+- Gold (human bot, purse 400 carried, 6 fights each): fight net ≈ Jack 59, Harrow 127, Keller 57, Kostya 41, Morwen 84, August 79, Oren 84, Dask 69 → ~540 Jack to Dask.
+  Scene gold before Dask raised so a sound winner who always takes gold has ~1,100-1,150 at Dask's boat (960): room for one draught, not for potions every stop.
+  Plain wins: Jack 20, Harrow/Keller/Kostya/Morwen 25, Oren 30, Dask 40.
