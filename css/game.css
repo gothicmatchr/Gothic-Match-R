@@ -302,6 +302,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .segs i b{inset:auto auto 1px 1px;height:3px;max-width:calc(100% - 2px);background:linear-gradient(#e8d08a 0 1px,#c9a24a 1px)}
 .art2 .segs i.cur{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 2px #e8d08a}
 .art2 .segs i:has(b[style="width:0%"])::before{opacity:.22}
+.segs i.hit{animation:segHit .32s steps(1)}@keyframes segHit{0%{transform:translate(-2px,0)}20%{transform:translate(2px,-1px)}40%{transform:translate(-2px,1px)}60%{transform:translate(1px,0)}80%{transform:translate(-1px,0)}100%{transform:none}}  /* a piece's icon shakes as its bar drops (Jamil 4 Dec) */
 .art2 .chips{color:#d8ccb4}
 .art2 .stage>.mus{border-radius:0;background:rgba(10,8,12,.7);box-shadow:inset 0 0 0 1px #6b4e1e;color:#e8d08a}
 .art2 .pop{border-radius:0;background:rgba(10,8,12,.86);box-shadow:inset 0 0 0 1px #6b4e1e;color:#e8d08a;text-shadow:0 2px 0 #0a080c}

@@ -58,7 +58,9 @@ const TH=[.75,.5,.25],PIECES_STD=['Shoulders','Helmet','Lower chest','Upper ches
 const PIECES=new Proxy(PIECES_STD,{get:(t,k)=>typeof foe!=='undefined'&&foe&&foe.pieceNames&&foe.pieceNames[k]!==undefined&&/^\d$/.test(k)?foe.pieceNames[k]:t[k]});
 const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&&i>=1)?4:i};  // August: only his pauldrons can come off; past them his armour is unyielding
 function chips(){const p=piece(),a=foe.arm[p];
-  $('segs').innerHTML=armDur.map((d,i)=>'<i class="'+(i===p?'cur':'')+'"><b style="width:'+(d/(foe.arm[i][2]||1)*100)+'%"></b></i>').join('');
+  const sg=$('segs');if(sg.children.length!==4||chips.f!==foe){sg.innerHTML='<i><b></b></i>'.repeat(4);chips.f=foe;chips.d=armDur.slice()}  // updated in place, so a dropping piece can shake (Jamil 4 Dec)
+  armDur.forEach((d,i)=>{const e=sg.children[i];e.classList.toggle('cur',i===p);e.firstChild.style.width=(d/(foe.arm[i][2]||1)*100)+'%';
+    if(d<chips.d[i]){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}});chips.d=armDur.slice();
   $('chips').innerHTML=foe.unbreak&&p>=4&&armDur.some(d=>d>0)?'Unyielding armour':a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
 let boardSettled=true,qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
@@ -299,7 +301,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
   const healer=rageHeal;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
   if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
-  let ad=0,spill=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x1.5, resisted x0.5)
+  let ad=0,spill=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x2, resisted x0.5)
     for(const g of gs){if(!ATK.includes(g.t))continue;const pc=foe.arm[ap],m=pc[0]===g.t?ARMOUR_WEAK:pc[1]===g.t?ARMOUR_RESIST:1;ad+=DMG*ARMOUR_HIT*mult*cm*m}
     if(onArmour)ad+=hits*DMG*mult*cm;  // your extra multi-strikes land on the armour; only what is left once it is all gone reaches HP
     ad=Math.round(ad);const broke=[],left=armHit(ap,ad,broke);
@@ -345,7 +347,7 @@ function afterTurn(){rageHeal=false;
       Stat.multi(r.n);if(mine&&NIGHT_ON)nightF.multi+=({2:25,3:35,4:60})[r.n]||0;const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
-      resolve(r.gs,r.bonus,r.x,r.y,true,mine?r.n:1,false,mine);strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
+      resolve(r.gs,r.bonus,r.x,r.y,true,1,false,false);strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial&&learnLv()>0)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
