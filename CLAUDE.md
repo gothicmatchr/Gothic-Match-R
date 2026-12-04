@@ -567,8 +567,8 @@ Work in this order:
   figure (gold line and blue glow both rejected); the HUD armour row shows the current piece.
 
 ## Damage number colours (1 Dec 2026 late, Jamil)
-- Every damage number wears its source's colour: my per-match numbers the gem kind's (DMG_TINT, armour numbers mixed 45% toward
-  grey), the flying total the kind's colour when one kind made the move (else gold), gauge blasts their gem's, sling body hits
+- Every damage number wears its source's colour: my per-match numbers the gem kind's (DMG_TINT; armour numbers always plain grey
+  ARM_COL, Jamil 4 Dec, crush on armour too), the flying total the kind's colour when one kind made the move (else gold), gauge blasts their gem's, sling body hits
   teal (SLING_COL), crush bronze (CRUSH_COL); damage to me by source (hitCol(label): foe blows red, arrows wood, eldritch violet,
   flaming stones fire, powder amber, wind ice, Punish gold, chains grey, Jack/wrist knife coral; dogs, poison, Vesper keep theirs).
 

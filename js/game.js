@@ -269,7 +269,7 @@ let killBy=null,crossing=false;
 // hits that bring their own impact (a summon's knife, an arrow, the wind...) land as they hit: no foe swing, no held bar
 // damage numbers wear their source's colour (Jamil 1 Dec): my matches in the gem's colour (armour numbers a greyer shade of it),
 // the slingshot teal, the crush bronze; the foe's blows red, each summon/spell its own (arrows wood, knives steel, stones fire...)
-const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLING_COL='#7ff5e1',CRUSH_COL='#e0a050';
+const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLING_COL='#7ff5e1',CRUSH_COL='#e0a050',ARM_COL='#aeb6c2';
 const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],[/Black tendrils/,'#9a6ad0'],
   [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs/,'#ff8a6a'],[/Thrown stool/,'#c8a070']];
 const hitCol=l=>{for(const[r,c]of HIT_COL)if(r.test(l||''))return c;return '#ff5a6a'};  // the foe's own blows: red
@@ -1280,7 +1280,7 @@ function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe
   if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.t=performance.now();tal.kinds=tal.kinds||new Set();tal.kinds.add(kt===undefined?-1:kt);tal.lv=Math.max(tal.lv,combo||1);
   if(x!==undefined){const two=arm>=1&&flesh>=1;  // one small number per match, where it bursts
     if(flesh>=1)floats.push({s:String(Math.round(flesh)),x:x-(two?.3:0),y:y-.15,life:TAL_FLOAT,col:kt!==undefined&&kt>=0?DMG_TINT[kt]:'#e8d08a',tal:1});
-    if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:TAL_FLOAT,col:kt!==undefined&&kt>=0?mix(DMG_TINT[kt],'#aeb6c2',.45):'#aeb6c2',tal:1})}
+    if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:TAL_FLOAT,col:ARM_COL,tal:1})}  // armour numbers always grey (Jamil 4 Dec)
   plate()}
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
@@ -1474,7 +1474,7 @@ function hammerTick(dt){const h=hammer;h.t+=dt;
     foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:CRUSH_COL,big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
-      floats.push({s:(h.kind==='perfect'?'Crushed. ':'')+'-'+d,x:N/2,y:.6,life:1.5,big:h.kind==='perfect'});
+      floats.push({s:(h.kind==='perfect'?'Crushed. ':'')+'-'+d,x:N/2,y:.6,life:1.5,col:ARM_COL,big:h.kind==='perfect'});
       pop('<span style="color:#d8dde4">'+(h.kind==='perfect'?'Crushed.':'Crush')+'</span><small>'+PIECES[p]+(armDur[p]<=0?' broken.':' -'+d)+'</small>');
       if(armDur[p]<=0)armourSay();if(!rage&&rageDue())rageQueued=true}
     flinch();const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe()}
