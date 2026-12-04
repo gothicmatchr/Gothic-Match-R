@@ -55,6 +55,26 @@ const HD=(()=>{
     for(const p of splash){const k=p.t/(p.r?.7:.18);x.globalAlpha=(1-k)*.6;
       if(p.r){const w=1+Math.round(k*5);x.fillRect(p.x-w,p.y,1,1);x.fillRect(p.x+w,p.y,1,1)}else{x.fillRect(p.x-1,p.y-1,1,1);x.fillRect(p.x+1,p.y-1,1,1)}}
     x.globalAlpha=1}
+  // rare events (Jamil 4 Dec: only if they look good): never announced. A shooting star over an outdoor night sky, rolled once
+  // per stop; it only flies where the shown backdrop really is night sky (blue, dark), at the stage's sides, clear of the foe.
+  // (A cat crossing Jack's alley was tried and cut: at one pixel size it read as a speck.) ?rare=star forces one.
+  const STAR={Jack:.1,August:.12,Oren:.12,August2:.12,Lorcan:.12,Gang:.1};
+  let rare=null;
+  function skyPath(){const bg=$('bg');let d;try{d=bg.getContext('2d').getImageData(0,0,W,H).data}catch(e){return null}
+    const sky=(X,Y)=>{X=Math.round(X);Y=Math.round(Y);if(X<0||Y<0||X>=W||Y>=H)return false;const i=(Y*W+X)*4,r=d[i],g=d[i+1],b=d[i+2];return b>=r+6&&b>=g&&r+g+b<300};
+    let best=null;for(let n=0;n<60;n++){const dir=Math.random()<.5?1:-1,len=40,x0=dir>0?W*(.03+Math.random()*.2):W*(.97-Math.random()*.2),y0=HUD_Y+4+Math.random()*H*.25;
+      if(dir>0?x0+len>W*.42:x0-len<W*.58)continue;let ok=0;for(let k=0;k<=len;k+=2)if(sky(x0+dir*k,y0+k*.45)&&sky(x0+dir*k,y0+k*.45-3))ok++;
+      const sc=ok/(len/2+1);if(sc>.92&&(!best||sc>best.sc))best={x0,y0,dir,len,sc}}return best}
+  function rareRoll(){rare=null;const k=fk(),q=/[?&]rare=(\w+)/.exec(location.search);
+    if(q?q[1]==='star':STAR[k]&&Math.random()<STAR[k]&&wx!=='rain'&&wx!=='drizzle')rare={kind:'star',t:-(q?2.5:8+Math.random()*30)}}
+  function rareTick(x,dt){if(!rare)return;const R=rare;R.t+=dt;if(R.t<0)return;
+    if(!R.p){R.p=skyPath();if(!R.p){rare=null;return}}  // no clear sky on this stage (or crop): no star
+    const{x0,y0,dir,len}=R.p,T=.7,k=Math.min(1,R.t/T),fade=R.t<T?1:Math.max(0,1-(R.t-T)/.35);
+    for(let j=0;j<14;j++){const kk=k-j*.022;if(kk<0)break;const a=(1-j/14)*fade;if(a<=0)continue;
+      x.globalAlpha=a;x.fillStyle=j<2?RAMPS.bone[3]:RAMPS.moon[j<6?3:2];x.fillRect(Math.round(x0+dir*len*kk),Math.round(y0+len*.45*kk),1,1)}
+    if(R.t<T){const hx=Math.round(x0+dir*len*k),hy=Math.round(y0+len*.45*k);x.globalAlpha=.7;x.fillStyle=RAMPS.moon[3];  // a tiny cross of light at the head
+      x.fillRect(hx,hy-1,1,1);x.fillRect(hx,hy+1,1,1);x.fillRect(hx-1,hy,1,1);x.fillRect(hx+1,hy,1,1)}
+    x.globalAlpha=1;if(R.t>T+.4)rare=null}
   let layer=null,glow=null,fl=null,flames=null,flTry=0,fx=null,key='',motes=[],shaft=0,shaftCv=null,W=0,H=0,S={};
   function build(){const bg=$('bg');if(!bg||!bg.width)return;W=bg.width;H=bg.height;key=fk()+'|'+W+'x'+H+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0);S=SCENE[fk()]||{};const sy=typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0;if(sy){const m=a=>a&&a.map(q=>{const r=q.slice();r[1]-=sy;return r});S=Object.assign({},S,{light:S.light&&[S.light[0],S.light[1]-sy,S.light[2]],glows:m(S.glows),candles:m(S.candles),fires:m(S.fires),rays:S.rays&&Object.assign({},S.rays,{y:S.rays.y-sy})})}  // the backdrop was cropped from the top by sy
     if(!layer){layer=document.createElement('canvas');layer.id='hdLayer';glow=document.createElement('canvas');glow.id='hdGlow';bg.after(layer);layer.after(glow);
@@ -78,7 +98,7 @@ const HD=(()=>{
     const lx=S.light?S.light[0]:W/2,x0=W/2+(lx-W/2)*.35,x1=W/2,y1=H*.8;
     paint(sx,W,H,(X,Y)=>{if(Y<HUD_Y||Y>y1)return null;const t=(Y-HUD_Y)/(y1-HUD_Y),cx=x0+(x1-x0)*t,w=16+t*38,e=1-Math.abs(X-cx)/w;return e>0?[Gd[5],e*.6*(1-t*.6)*Math.min(1,(Y-HUD_Y)/12)]:null});
     const src=S.rays||{x:S.light?S.light[0]:W/2,y:S.light?S.light[1]:30};motes=[];if(!low())for(let i=0;i<22;i++)motes.push({x:src.x+(Math.random()-.5)*W*.5,y:src.y+Math.random()*H*.7,v:2+Math.random()*3,p:Math.random()*6});if(wx==='rain'||wx==='drizzle')motes=[];  // no dust hanging in the light while it rains
-    rimBuilt=null}
+    rimBuilt=null;rareRoll()}
   // rim light: edges of the foe that face the scene's light catch its colour
   let rim=null,rimAt=0,rimBuilt=null;
   function rimTick(now){if(low()||!S.light){if(rim){rim.remove();rim=null}return}  /* lowFx can switch on mid-fight: a frozen rim left a ghost outline of an old pose (Jamil 3 Dec) */const comp=document.querySelector('#foe .comp');if(!comp)return;
@@ -110,11 +130,11 @@ const HD=(()=>{
     if(!layer||key!==fk()+'|'+$('bg').width+'x'+$('bg').height+'|'+(typeof bgStatic!=='undefined'&&bgStatic&&bgStatic.sy||0)){build();if(!layer)return}
     flickT+=dt;if(glow.style.display!=='none'&&flickT>(low()?.25:.08)){flickT=0;glow.style.opacity=(.62+.24*Math.sin(t/170)+.14*Math.sin(t/53)).toFixed(2);flameTick()}
     rimTick(t);
-    if(!shaft&&!motes.length&&!drawn&&!wx)return;  // nothing moving: leave the fx canvas alone
-    const x=fx.getContext('2d');x.clearRect(0,0,W,H);drawn=shaft>0;
+    if(!shaft&&!motes.length&&!drawn&&!wx&&!rare)return;  // nothing moving: leave the fx canvas alone
+    const x=fx.getContext('2d');x.clearRect(0,0,W,H);drawn=shaft>0||!!rare;
     if(shaft>0){shaft=Math.max(0,shaft-dt/1.6);x.globalAlpha=Math.min(1,shaft*1.6);x.drawImage(shaftCv,0,0);x.globalAlpha=1}
     for(const m of motes){m.y+=m.v*dt;m.p+=dt;if(m.y>H*.82){m.y=H*.08;m.x=W*.25+Math.random()*W*.5}
-      const tw=.5+.5*Math.sin(m.p*1.7);x.globalAlpha=tw>.66?.9:tw>.33?.5:.2;x.fillStyle=m.v>4?RAMPS.gold[5]:RAMPS.moon[3];x.fillRect(Math.round(m.x+Math.sin(m.p)*2),Math.round(m.y),1,1)}x.globalAlpha=1;wxTick(x,dt)}
+      const tw=.5+.5*Math.sin(m.p*1.7);x.globalAlpha=tw>.66?.9:tw>.33?.5:.2;x.fillStyle=m.v>4?RAMPS.gold[5]:RAMPS.moon[3];x.fillRect(Math.round(m.x+Math.sin(m.p)*2),Math.round(m.y),1,1)}x.globalAlpha=1;wxTick(x,dt);rareTick(x,dt)}
   if(on){document.documentElement.classList.add('hd2d');requestAnimationFrame(tick)}
   // board: shadowed slab corners, pools of light under special gems, a sweep on fives
   const pools={};let sweep=0,corner=null;
@@ -136,5 +156,5 @@ const HD=(()=>{
     ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
   // bake: drawBackdrop draws the static light layer into #bg (one stage layer fewer; #hdLayer itself stays hidden)
   function bake(x){if(on&&layer&&layer.width===x.canvas.width&&layer.height===x.canvas.height)x.drawImage(layer,0,0)}
-  return{get on(){return on},bake,moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
+  return{get on(){return on},get rare(){return rare},bake,moment(){if(on)shaft=1},five(){if(on){shaft=Math.max(shaft,.7);sweep=1}},under,over}
 })();
