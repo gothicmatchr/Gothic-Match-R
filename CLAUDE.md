@@ -68,7 +68,8 @@ store assets, privacy policy, closed test).
   blue padded waistcoat, spiked club, gloves = bracer slot 80): art/raw/kell_w0,w1,w2,w4_gpt.png, `import_whole.py ramps.json Kell` (SWAP plate, HEADFREE cap; AA since removed).
 - Vane's lost agent, a captive "hand" guarding the cult's carts at the ropewalk (FOES last entry = fight=16, so other fight numbers stay).
   Felt cap + rusty breastplate (300, double), studded club (art.js `club`); summon `diaFly` (every Diamond flies at my HP bar, DIA_FLY_DMG 2;
-  none on the board = a plain power blow); `smash` (SMASH_CHANCE .25 a turn: a dashed 3x3 wind-up, then gone, no damage, no gain).
+  none on the board = a plain power blow); `smash` (SMASH_CHANCE .25 a turn: a dashed 3x3 wind-up, then gone, no damage; the refill's cascades count as his, Jamil 4 Dec);
+  `shove` (SHOVE_CHANCE .3, rolled with the smash: one row slides a cell sideways, never into a match: his 'go away'). HP 400 (Jamil 4 Dec).
   LEARN_AT Kell 2 (Varro/Morwen 2.5, so their chains don't drop twice). Harrow's scene now points to the ropewalk; the two roads moved
   to Kell's scene. Keepsake `credit` (merchant + Pedlar 20% less). Script follows VOICES.md (says you).
 - Body = GPT (3 Dec): art/raw/kell_body_*_src.png (GPT, facing front, 1360x1157) rescaled x0.936 onto Jack's 1360x1156 framing as *_gpt.png, then
