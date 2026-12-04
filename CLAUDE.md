@@ -378,6 +378,10 @@ Work in this order:
   in the plan phase; dropped if a new move or the foe's turn starts first; the foe's turn runs live; duplicates collapse.
 - Foe blows (Jamil 4 Dec): Dask hit 4 -> 3.5, August2 hit 5 -> 3.5 (his eldritch edge doubles every blow).
 - Summons (Jamil 4 Dec): Miguel sumFill .25, HENCH_DMG 8, STONE_DMG 4; bites + Silent go through foeD (x1.3, story, curse; Jack bite 8 = 10); Varro under 40% HP: Andressa's second arrow at my HP (archerAgain, ARCHER_DMG 14 = 18).
+- **Flurry** (Jamil 4 Dec) = the multi-strike's name from now on (say Flurry in notes, talk and any text). Banners Once./Twice./Thrice./**Final blow.**;
+  a Final blow ends in finalBlow() (game.js): one huge blow at the chest centre (figBox .5/.55), hitStop .22, crush+boom, screen shake, HD moment.
+  Art: GPT sheet img/final_blow.png (tools/art/final_blow_gpt_prompt.txt, zip art/final_blow_gpt.zip, ref art/refs/final_blow_ref.png;
+  `python3 tools/art/import_final_blow.py` after art/raw/final_blow.png arrives). Until then a placeholder: strikes.png gold sword + crush impact at 1.5x.
 - Rail charge (Jamil 4 Dec): during my move every match's sparks fly into the rail (its kind's segment; strikeQ s.held, railKind) and nothing hits the foe; when the board settles releaseCharge() sends them all rail -> foe ("Once." on a multi-strike), then each extra strike fires from the rail; extra-strike erupts shake the foe. Impact grows per strike (`surge` = r.n): more and longer cuts, bigger bursts, lower thuds, brighter flash, hitStop .03*n, Thrice+ shakes the screen. Each extra strike leaves the rail as the previous one erupts (no wait for its cuts to finish).
 - Multi-strike (Jamil 4 Dec): each extra strike replays the move's first match as a normal match at x1 (armour share with weak/resist, rest to HP); was x2/x3/x4 all onto armour. HUD armour icon shakes when its bar drops (chips, .segs i.hit).
 - Rail light is one merged glow over the whole lit span (gradient ends), not one per segment.

@@ -1215,7 +1215,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
 // live cascade multiplier badge on the board: grows with each link; red when it's the enemy's chain
 // the multi-strike banners share one spot mid-board: each new one replaces the last instead of piling on top of it
 // the build-up (Multi-strike xN) is smaller and pink; the strikes themselves (Second/Third/Fourth strike) bigger and pale gold
-const ORD_HIT=['','Once.','Twice.','Thrice.','Four times.'];  // multi-strike, one word on a banner, no pop (Jamil)
+const ORD_HIT=['','Once.','Twice.','Thrice.','Final blow.'];  // multi-strike, one word on a banner, no pop (Jamil)
 function strikeBanner(s,life,hit,y){floats=floats.filter(f=>!f.strike);floats.push({s,x:N/2,y:y===undefined?N/2:y,life,strike:1,title:true,col:hit?'#fff3c4':'#ff9ad5',tsz:hit?.37:.29})}  // multi-strike callout smaller (Jamil 3 Dec: was .46/.36; 2 Dec .58)
 function showMult(n,foeSide){Stat.chain(n);multN=n;multFoe=foeSide;plate(true)}
 function hideMult(){multN=0;plate()}
@@ -1639,12 +1639,22 @@ function wardIco(){if(!spOk())return icons[1];if(!wardIco.u){const c=document.cr
 const STK=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/strikes.png?v=dev'}),STC=48;
 const stkOk=()=>STK&&STK.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 function stk(c,row,f,x,y,ax,ay,sc){const z=cell/(sc||15),w=Math.round(STC*z);c.drawImage(STK,f*STC,row*STC,STC,STC,Math.round(x-ax*z),Math.round(y-ay*z),w,w)}
+/* Final blow (Jamil 4 Dec): the fourth strike of a Flurry ends in one huge blow to the centre of the chest. GPT's sheet
+   img/final_blow.png (tools/art/final_blow_gpt_prompt.txt -> import_final_blow.py): 4 x 3 cells of 80 art px, 12 frames,
+   anchor = art px (40,48), the impact point. Until it exists: the gold greatsword and the crush impact from strikes.png, twice their size. */
+const FBI=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/final_blow.png?v=dev'}),FBC=80,FBN=12;
+function finalBlow(){const base=$('foe').querySelector('.basec');if(!base)return;const r=base.getBoundingClientRect(),B=figBox(base,r),x=B[0]+B[2]*.5,y=B[1]+B[3]*.55;
+  Stat.note('final blow');hitStop=Math.max(hitStop,.22);shake('all',true);shake('foe',true);Sfx.crush(true);Sfx.boom(4);buzz([140,40,240]);HD.moment();
+  L8('#fff2c4',.7,.5,.4,.5,.95);burstFx(x,y,['#ffffff','#fff3c4','#e8d08a','#c9a24a'],lowFx?20:56,cell*11);
+  if(FBI&&FBI.naturalWidth)anims.push({fb:1,k:1,n:FBN,fps:16,x,y,t:0});
+  else if(stkOk()){anims.push({k:1,r:3,n:4,fps:18,x,y,ax:24,ay:46,sc:10,t:0});anims.push({k:1,r:1,n:6,fps:14,x,y:y+cell*.3,ax:24,ay:44,sc:10,t:-.12})}}
 function stkAnim(row,n,x,y,ax,ay,fps,delay){if(!stkOk()||anims.length>=(lowFx?6:14))return false;anims.push({k:1,r:row,n,fps:fps||14,x,y,ax,ay,t:-(delay||0)});return true}
 function spellAnim(row,x,y,delay,fps){if(!spOk()||anims.length>=(lowFx?6:14))return false;anims.push({s:1,r:row,n:6,fps:fps||12,x,y,t:-(delay||0)});return true}
 const fxOk=()=>FXS&&FXS.naturalWidth&&typeof ART2!=='undefined'&&ART2;
 function fxAnim(k,x,y,delay){if(!fxOk()||anims.length>=(lowFx?6:14))return;anims.push({r:FXR[k],g:!!FXGROUND[k],x,y,t:-(delay||0)})}
 function drawAnims(){const z=cell/30,w=Math.round(FXW*z),h=Math.round(FXH*z);
-  for(const a of anims){if(a.k){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)stk(fctx,a.r,f,a.x,a.y,a.ax,a.ay);continue}if(a.s){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)spr(fctx,a.r,f,a.x,a.y);continue}const f=Math.floor(a.t*14);if(f<0||f>=FXN[a.r])continue;
+  for(const a of anims){if(a.fb){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n){const z=cell/15,w=Math.round(FBC*z);fctx.drawImage(FBI,(f%4)*FBC,Math.floor(f/4)*FBC,FBC,FBC,Math.round(a.x-40*z),Math.round(a.y-48*z),w,w)}continue}
+    if(a.k){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)stk(fctx,a.r,f,a.x,a.y,a.ax,a.ay,a.sc);continue}if(a.s){const f=Math.floor(a.t*a.fps);if(f>=0&&f<a.n)spr(fctx,a.r,f,a.x,a.y);continue}const f=Math.floor(a.t*14);if(f<0||f>=FXN[a.r])continue;
     fctx.drawImage(FXS,f*FXW,a.r*FXH,FXW,FXH,Math.round(a.x-w/2),Math.round(a.g?a.y-h:a.y-h/2),w,h)}}
 function burstFx(x,y,cols,n,spd){if(lowFx)n=Math.ceil(n/2);const cs=cols.join(),chunk=fxOk()?FXMETAL.test(cs)?1:FXEARTH.test(cs)?0:-1:-1;let nc=0;
   for(let i=0;i<n;i++){if(fxp.length>=PCAP())break;const a=Math.random()*Math.PI*2,v=(.3+Math.random())*spd;fxp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.3,life:.5+Math.random()*.6,s:2+Math.random()*3.5,col:cols[Math.floor(Math.random()*cols.length)]});
@@ -1790,7 +1800,7 @@ function erupt(){const lv=Math.max(1,...strikeQ.map(s=>s.sg||1)),q=strikeQ.sort(
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
   L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6)+.12*(lv-1));
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
-  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(lv>1){shake('foe',true);if(lv>=3)shake('all',lv>=4);hitStop=Math.max(hitStop,.03*lv);buzz([25*lv,20,50*lv])}if(killPending){killPending=false;killBlow()}}
+  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(lv>=4&&phase!=='enemy')finalBlow();if(lv>1){shake('foe',true);if(lv>=3)shake('all',lv>=4);hitStop=Math.max(hitStop,.03*lv);buzz([25*lv,20,50*lv])}if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
   if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(!strikeQ.some(s=>s.held)&&(quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+.3))erupt()}  // not while the board refills (Jamil: watch the fill), but never held past ~1.5 s (Jamil 3 Dec: sparkles lingered up to 2.8 s)
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
