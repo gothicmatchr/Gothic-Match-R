@@ -2080,8 +2080,10 @@ if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.
     // Reliquary Seal: restore the broad, continuous blue timing zone; keep its brass work inside the old compass reach.
     ctx.globalAlpha=.9;ctx.strokeStyle='#10131b';ctx.lineWidth=Math.max(7*u,outer-inner+4*u);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
     ctx.globalAlpha=1;ctx.strokeStyle='#8fc8ff';ctx.lineWidth=Math.max(3*u,outer-inner);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();
+    if(!lowFx){const br=.5+.5*Math.sin(performance.now()/420),bw=Math.max(3*u,outer-inner);ctx.globalCompositeOperation='lighter';  // the azure band glows and breathes (Jamil 4 Dec): stacked soft strokes, no blur
+      for(const[k,a]of[[3.2,.07],[2.2,.1],[1.4,.14]]){ctx.globalAlpha=a*(.6+.4*br)*(inZone?1.6:1);ctx.strokeStyle=inZone?'#d8f2ff':'#5fb4ff';ctx.lineWidth=bw*k;ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke()}
+      ctx.globalAlpha=.35+.3*br;ctx.strokeStyle='#e6f6ff';ctx.lineWidth=Math.max(u,bw*.3);ctx.beginPath();ctx.arc(cx,cy,mid,0,Math.PI*2);ctx.stroke();ctx.globalCompositeOperation='source-over'}
     ctx.strokeStyle='#d7edfa';ctx.globalAlpha=.85;ctx.lineWidth=u;for(const rr of[outer,inner]){ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.stroke()}
-    ctx.globalAlpha=.85;ctx.strokeStyle='#6b4e1e';ctx.lineWidth=2*u;ctx.beginPath();ctx.arc(cx,cy,R1*.94,0,Math.PI*2);ctx.stroke();
     for(let i=0;i<4;i++){const a=i*Math.PI/2,rr=R1*.82,len=7*u,x1=Math.round((cx+Math.cos(a)*rr)/u)*u,y1=Math.round((cy+Math.sin(a)*rr)/u)*u,x2=Math.round((cx+Math.cos(a)*(rr+len))/u)*u,y2=Math.round((cy+Math.sin(a)*(rr+len))/u)*u;
       ctx.globalAlpha=1;ctx.strokeStyle='#e8d08a';ctx.lineWidth=2*u;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
       const tx=Math.round((cx+Math.cos(a)*(rr+len+2*u))/u)*u,ty=Math.round((cy+Math.sin(a)*(rr+len+2*u))/u)*u;ctx.fillStyle='#c9a24a';ctx.beginPath();ctx.moveTo(tx,ty-2*u);ctx.lineTo(tx+2*u,ty);ctx.lineTo(tx,ty+2*u);ctx.lineTo(tx-2*u,ty);ctx.closePath();ctx.fill()}
