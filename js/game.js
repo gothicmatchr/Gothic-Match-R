@@ -438,6 +438,9 @@ function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.cla
 let fightFives=0;const GILD_BOARD=10;
 function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;HD.five();Stat.note('five in a line');Prog.five();
   hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
+function gildBoard(){if((Prog.p.fives||0)<GILD_BOARD)return;const u=Math.max(1,Math.round(cell/30));
+  ctx.fillStyle='#a07a32';ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size);
+  ctx.fillStyle='#e8d08a';for(const[x,y]of[[0,0],[size-4*u,0],[0,size-u],[size-4*u,size-u]])ctx.fillRect(x,y,4*u,u);for(const[x,y]of[[0,0],[size-u,0],[0,size-4*u],[size-u,size-4*u]])ctx.fillRect(x,y,u,4*u)}
 function crossMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0)+.5)*cell),p=Math.sin(performance.now()/260)*.5+.5;
   ctx.fillStyle='#3a2410';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0)-u,Y-(i+1)*u-u,u*3,(i+1)*2*u+2*u);
   ctx.fillStyle=p>.5?'#ffd166':'#f5a623';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0),Y-(i+1)*u,u,(i+1)*2*u)}
