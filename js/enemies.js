@@ -21,7 +21,7 @@ const FOES=[
   eblade:1,mail:[1,2],jackSummon:1,stab:7,powerAll:1,hp:820,hit:2,big:28,cap:13,arm:[[3,5,150],[4,1,165],[1,3,175],[5,4,200]],rest:{rU:-10,rF:-150},
   skin:'#d8ac8c',hair:'#3a1418',cape:'#1a1420',lining:'#4a2a5a',gem:'#9a5ae0',style:'long',top:'#7ea6c8',cloth:'#24181c',armour:'#6e4a30',iris:'#6a8a7a',trim:'#8a6a4a',
   scene:{steps:1,win:['#0a0a18','#22224a','#8a8ab8'],stone:'#1e1a22'},eye:'#1a1018'},
- {key:'Aisling',armHide:1,pieceNames:[,'Circlet'],armIcons:[['pauldrons','gold'],['helm','gold'],null,['plate','gold']],counter:'freeze',name:'Aisling',theme:9,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose'],
+ {key:'Aisling',armHide:1,pieceNames:[,'Circlet'],armIcons:[['pauldrons','gold'],['helm','gold'],null,['plate','gold']],counter:'freeze',name:'Aisling',theme:9,pxFace:1,headDy:13.333,petite:1,fem:1,ramps:['obsidian','midnight','moon','oxblood','gold','violet','skin','bone','flush','rose','aislingOwn'],
   knife:1,circlet:1,portal:1,freeze:1,rageCoins:1,bust:1,powerAll:1,hp:860,hit:3,big:28,cap:12,arm:[[1,3,160],[4,5,170],[3,4,0],[5,1,195]],rest:{rU:8,rF:20},
   skin:'#ecc8aa',hair:'#a07a32',cape:'#eceef2',lining:'#c4cad2',gem:'#c8507a',style:'long',top:'#f4ecdc',cloth:'#f4ecdc',armour:'#d8ccb4',iris:'#9a72c4',trim:'#c9a24a',
   scene:{win:['#14060e','#3a1028','#c86a7a'],stone:'#1e1418',rose:1},eye:'#1a0a10'},
