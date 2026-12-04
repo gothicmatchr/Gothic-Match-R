@@ -101,6 +101,7 @@ store assets, privacy policy, closed test).
   kept; `import_whole.py ramps.json August --ps` (SIZE 1.2: GPT drew him to the thighs, so he is scaled up from the head top and the legs fall off), manifest whole; shared by August2 (ART_ALIAS). Reply 2 (pauldrons off) live; then tools/art/august_blade.py (GPT fattened the idle/hurt blades in w1) and tools/art/august_pauldrons.py (piece 0 = pauldrons only; the diff took his hair/cuirass/sword). Then `tools/art/blade_silver.py August` (rose/peach blade -> steel, per-row boxes); `blade_silver.py Isolde` (violet blade swap) after any Isolde re-import.
   Oren (3 Dec, live): GPT kept his look (tricorne, cutlass in image-LEFT hand), all four pieces; `import_whole.py ramps.json Oren --ps` (SIZE 1.2 head, GPT drew to the thighs), then tools/art/oren_pieces.py (piece shapes: the diff took coat/collar/sword).
   Dask (3 Dec, live): GPT redesign kept (no cloak; mail coif+cape, short-sleeved hauberk, bracers, shamshir in image-LEFT hand); `import_whole.py ramps.json Dask --ps` (SIZE (1.4,'head',7): 3rd value = head-top row, his old sprite sat low), then clean_strays.py Dask, tools/art/dask_pieces.py (hit shapes). Manifest cloak dropped. Then tools/art/whites_neutral.py Dask (GPT's cream whites + rose mail -> neutral grey; not the HD-2D light) and tools/art/blade_from_state0.py Dask (steel blade copied to every state), tools/art/dask_eyes.py (hurt-frame eye whites).
+  Miguel (4 Dec, live): GPT redesign kept (no hat, curly hair, red cloak, rapier in image-LEFT hand); armour = cuera skirt 60 + cuera chest 110 (Jamil); w0/w3/w4 only; `import_whole.py ramps.json Miguel --ps` (SIZE (1.3,'head',14)), clean_strays.py Miguel, tools/art/miguel_pieces.py (hit shapes; the skirt mostly falls below the stage).
   ONE DISTANCE (Jamil 3 Dec): every whole-frame foe's eye line sits at ~row 47 of the 159-row cell, faces about one size: import_whole.py SIZE
   (Harrow 1.10, Kell 1.03, Varro 1.04, Morwen 1.05 from the floor; August 1.2 from the head top), import_frames.py SC Isolde .93; Jack as is.
   Re-imports reproduce exactly; after one: varro_eyes.py --save, morwen_nohorns.py, morwen_pupil.py, morwen_pale.py, morwen_silver.py, august_blade.py, august_pauldrons.py, blade_silver.py August Isolde (coords are post-SIZE).
@@ -363,7 +364,7 @@ Work in this order:
 - Gold sparks fly match → foe mark (drawWisp, WISP_LAG/WISP_FLY); erupt once every mark has sat MARK_BEAT. Ghost bars hold GHOST_HOLD.
 - Foe due: board locks at once, counter "Moves now" breathes (foeDue), foe waits for the tally to land, then ENEMY_PAUSE .4.
 - Toasts stay ~60 ms a letter (TOAST_*); "Five." before the thought; failed slide clunks; floats rise from their anchor.
-- Hit spots: each match strikes one cluster (strikeFx `spot`): on the armour piece it cuts, or the chest (figBox scans the figure).
+- Hit spots (Jamil 4 Dec): sparks spread over the whole figure, centred on chest/stomach (strikeFx: figBox x .5, y .58, soft spread, on painted pixels only); was one cluster per match.
 - Multi-strike counter = the board's top rail (Jamil): #rail canvas over the frame (drawKindRow, called every frame), 4 segments
   split by gold lozenge studs; each kind matched in a move warms a segment (gold only, subtle, slow breath); "Twice." shows
   under the rail, lit segments brighten, the extra strike's sparks rise from the rail (strikeFromRow, KROW_Y).
@@ -375,8 +376,16 @@ Work in this order:
   (thoughtTick: idle, blows landed, tally gone), dropped if a new move starts (moveN), fades on the next board touch.
 - Strip = ticker (toast: lines slide in right, out left). Lines from my move wait while the board is busy (boardBusy) and play
   in the plan phase; dropped if a new move or the foe's turn starts first; the foe's turn runs live; duplicates collapse.
+- Foe blows (Jamil 4 Dec): Dask hit 4 -> 3.5, August2 hit 5 -> 3.5 (his eldritch edge doubles every blow).
 - Summons (Jamil 4 Dec): Miguel sumFill .25, HENCH_DMG 8, STONE_DMG 4; bites + Silent go through foeD (x1.3, story, curse; Jack bite 8 = 10); Varro under 40% HP: Andressa's second arrow at my HP (archerAgain, ARCHER_DMG 14 = 18).
+- **Flurry** (Jamil 4 Dec) = the multi-strike's name from now on (say Flurry in notes, talk and any text). Banners Once./Twice./Thrice./**Final blow.**;
+  a Final blow ends in finalBlow() (game.js): one huge blow at the chest centre (figBox .5/.55), hitStop .22, crush+boom, screen shake, HD moment.
+  Art: GPT sheet img/final_blow.png (tools/art/final_blow_gpt_prompt.txt, zip art/final_blow_gpt.zip, ref art/refs/final_blow_ref.png;
+  `python3 tools/art/import_final_blow.py`): GPT drew 4x3 cells of ~308x412 px at ~4 px/art px (not the asked format); the importer finds the grid,
+  keys magenta + its pink fringe, lifts frames 2-3 by 32 px; cells 77x103 art px, anchor (38,76). The thud fires on frame 4 (3/16 s in).
+- Rail charge (Jamil 4 Dec): during my move every match's sparks fly into the rail (its kind's segment; strikeQ s.held, railKind) and nothing hits the foe; when the board settles releaseCharge() sends them all rail -> foe ("Once." on a multi-strike), then each extra strike fires from the rail; extra-strike erupts shake the foe. Impact grows per strike (`surge` = r.n): more and longer cuts, bigger bursts, lower thuds, brighter flash, hitStop .03*n, Thrice+ shakes the screen. Each extra strike leaves the rail as the previous one erupts (no wait for its cuts to finish).
 - Multi-strike (Jamil 4 Dec): each extra strike replays the move's first match as a normal match at x1 (armour share with weak/resist, rest to HP); was x2/x3/x4 all onto armour. HUD armour icon shakes when its bar drops (chips, .segs i.hit).
+- Cleave age (Jamil 4 Dec): no cracks, no press-hint charge ring (pommel sink kept); a waiting cleave dims each turn (dark sprite over it, hd2d pool fades) and shivers on its last turn (cleaveShiver).
 - Rail light is one merged glow over the whole lit span (gradient ends), not one per segment.
 - Lit rail segments = strikes still to land (railStep): one steps down (right to left) as my move ends, one as each
   Twice./Thrice. hit lands (railOnErupt); the glow's end retreats with it.

@@ -33,7 +33,7 @@ const Stat=(()=>{
   function line(a,pn){pn=pn||PIECES;const K=Object.entries(a.kinds).map(([k,n])=>KN[k]+'×'+n).join(' '),ad=sum(a.ad,v=>v),bits=[];
     if(a.fd)bits.push('foe −'+r0(a.fd)+' HP');if(ad)bits.push('armour −'+r0(ad)+' ('+a.ad.map((v,i)=>v?pn[i].split(' ')[0]+' '+r0(v):'').filter(Boolean).join(', ')+')');
     if(a.fh)bits.push('foe +'+r0(a.fh)+' HP');if(a.md)bits.push('you −'+r0(a.md));if(a.mh)bits.push('you +'+r0(a.mh));if(a.gold)bits.push((a.gold>0?'+':'')+a.gold+' gold');
-    const extra=[K,a.chain>1?'chain x'+a.chain:'',a.multi?'multi x'+a.multi:'',...a.notes].filter(Boolean).join(' · ');
+    const extra=[K,a.chain>1?'chain x'+a.chain:'',a.multi?'flurry x'+a.multi:'',...a.notes].filter(Boolean).join(' · ');
     return`${a.t.toFixed(0).padStart(4)}s ${a.who==='you'?'YOU ':a.who==='foe'?'FOE ':'    '} ${a.label}${extra?' ['+extra+']':''}${bits.length?' → '+bits.join(', '):''}`}
   function report(b){if(!b)return'(no battle yet)';const A=b.acts,you=A.filter(a=>a.who==='you'),fo=A.filter(a=>a.who!=='you');
     const by=(xs,f)=>{const m={};for(const a of xs){const k=a.label.split(':')[0].split(' (')[0];const v=f(a);if(v)m[k]=(m[k]||0)+v}return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([k,v])=>k+' '+r0(v)).join(', ')||'0'};

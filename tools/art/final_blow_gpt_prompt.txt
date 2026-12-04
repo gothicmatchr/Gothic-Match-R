@@ -1,0 +1,47 @@
+Attach: final_blow_ref.png (where it plays, and how big), strikes.png and spells.png (style and pixel size to match),
+palette.js (the only colours allowed). Send this whole prompt. Ask for ONE image back: final_blow.png.
+
+Paint one sprite sheet of a single big finishing blow for a gothic pixel-art match-3 battle game (dark fantasy, Castlevania:
+Symphony of the Night mood, but original). It plays when the player lands a "Final blow": a huge spectral GOLD greatsword
+drives point-first into the CENTRE OF THE ENEMY'S CHEST with an enormous, heavy thud. It must feel like the payoff of the
+whole move: weight first, then light. Match the attached strikes.png and spells.png exactly in pixel size, outline weight
+and colour use. The sword is the gold spectral greatsword from strikes.png (row 4), only bigger.
+
+The green box in final_blow_ref.png is ONE cell of the sheet laid over the enemy; the green dot is the impact point.
+
+FORMAT (important):
+- Square, 1024 x 1024 pixels. Pixel art at exactly 3x3 screen pixels per art pixel: every 3x3 block is one flat colour.
+  One pixel size throughout.
+- Background flat magenta #FF00FF (it is keyed out). Never use magenta or pink inside a sprite.
+- A grid of 4 columns x 3 rows. Each cell is 240 x 240 pixels (80 x 80 art pixels), separated by 2-pixel dark purple
+  #800080 lines. Leftover space at the right and bottom stays magenta.
+- 12 frames, read left to right, top to bottom.
+- Every colour from palette.js (RAMPS) only. Hard pixels: no anti-aliasing, no gradients, no blur, no soft glow halos,
+  no transparency. Shade with hard steps and dithering. "Glow" = a bright core with stepped darker rings.
+- The game cannot rotate or scale pixel art: every frame is painted as it should look.
+- Rules: no blood, no red liquid, no wounds; no text, letters or runes; no skulls; no rapid strobing (never alternate
+  full bright and full dark frames). No labels on the sheet.
+
+ANCHOR (important): the impact point is the SAME spot in every frame: art pixel x 40, y 48 of the cell (a little below the
+centre). The sword comes straight down from above, point first, VERTICAL (point down), onto that spot.
+
+FRAMES:
+  1 a small gold glint high above the anchor (art y about 6);
+  2 the gold greatsword, point down, vertical, high: about 12 art px wide, 40 tall, its tip at art y 14;
+  3 a SMEAR frame: the sword stretched into a long streak of gold and white from the top of the cell down to the anchor
+    (hard-edged pixel-art motion smear), tip touching the anchor;
+  4 IMPACT: the tip buried at the anchor, the blade above it, a white-gold flash disc on the anchor (about 14 art px
+    across), a few pixels of squash;
+  5 the thud: a flat shockwave ring around the anchor, an ellipse about 40 x 24 art px (wider than tall: it hits a body
+    facing us), hard gold and white pixels, 8 short light shafts radiating out in stepped gold; the sword still standing;
+  6 the ring wider (about 60 x 34), shafts longer, a few jagged cracks of light running out from the anchor along the
+    ring; the sword starts to dither away from the top;
+  7 the ring breaking into arcs, gold sparks thrown outward, the sword half gone;
+  8 arc fragments and sparks further out, the sword gone, a small bright core left at the anchor;
+  9 sparks thinning, a faint broken ring;
+  10 a handful of gold motes drifting out;
+  11 two or three motes;
+  12 one mote by the anchor.
+  The big shapes (sword, ring) stay inside the cell: nothing touches the cell edges except a few sparks in frames 7-8.
+
+Return the one PNG image only (no scripts, no resizing of existing art).

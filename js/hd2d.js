@@ -106,7 +106,8 @@ const HD=(()=>{
     ctx.imageSmoothingEnabled=false;ctx.drawImage(corner,0,0,size,size);
     const now=performance.now()/1000;
     for(const row of grid)for(const g of row)if(g&&(g.t===SP||g.t===CR||g.t===SL)&&!g.pop){const w=.5+.5*Math.sin((now/BREATH[g.t]+(g.x*.37+g.y*.61))*Math.PI*2);
-      const p=pool(g.t,cell,RF[Math.min(2,Math.floor(w*3))]);ctx.globalAlpha=.6+.4*w;ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}ctx.globalAlpha=1}
+      const p=pool(g.t,cell,RF[Math.min(2,Math.floor(w*3))]);const age=g.t===SP&&g.born!==undefined&&typeof myTurnN!=='undefined'?Math.max(.15,1-(myTurnN-g.born)/CLEAVE_LIFE):1;  // a cleave's light dims each turn it waits (Jamil 4 Dec)
+      ctx.globalAlpha=(.6+.4*w)*age;ctx.drawImage(p,(g.x+.5)*cell-cell,(g.y+.5)*cell-cell,cell*2,cell*2)}ctx.globalAlpha=1}
   function over(ctx,size,dt){if(!on||sweep<=0)return;sweep=Math.max(0,sweep-dt/0.7);const X=(1-sweep)*size*1.6-size*.3,w=size*.18;
     ctx.fillStyle=RAMPS.gold[5];for(let i=0;i<3;i++){ctx.globalAlpha=[.12,.24,.12][i];ctx.fillRect(X+i*w/3,0,w/3,size)}ctx.globalAlpha=1}
   // bake: drawBackdrop draws the static light layer into #bg (one stage layer fewer; #hdLayer itself stays hidden)
