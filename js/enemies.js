@@ -202,15 +202,15 @@ ENEMY_LINES.Kell={intro:["I'm sorry. They'll let me go after this. They promised
     "Not another step. One crate gone without their say, and they'll have it out of my hide. Keep the carts safe tonight, they said, and they let me go.",
     "So please. Turn round. I want to go home."]};
 // Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
-ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to the bay.","Dogs first. Then the knives."],
-  attack:["Take it!","Together, lads!","Now!"],hurt:["Agh!","Hold the line!","Get up, Tam!"],heal:["Patch him up!","Bind it, quick."],
-  rage:["Loose every dog we've got!","All of you! Now!"],low:["It's not stopping. Why isn't it stopping?","Run! No! Hold!"],
-  flinch:["Gah!","Watch it!"],triumph:["That's how the bay road treats strangers.","Again! Again!"],
-  taunt:["The Lady sees you.","Nobody walks the bay road twice."],dread:["What did that? What did that?","That's no man. That's no man!"],
-  beaten:["Scatter! Scatter!"],broken:["Leave the dogs! Leave them!"],lackey:["Dogs! Loose!","Get it, girls!","Teeth!"],twin:["My turn.","Step aside, Tam.","Again, from this side."],
-  hoard:["It's saving something. Dogs, sniff it out."],chain:["What is that? What is it doing?!"],
-  prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes.)",
-    "We know the face. The Lady showed us. Turn round, or the dogs eat well tonight."]};
+ENEMY_LINES.Gang={intro:["We know what you are. Aisling told us.","We're not here to win. Only to keep you."],
+  attack:["Now.","Again.","Go."],hurt:["Keep on.","Up. Keep on."],heal:["Bind it.","Hold still."],
+  rage:["All of it. Now.","No holding back."],low:["Not long now.","A little longer."],
+  flinch:["Hn.","Steady."],triumph:["A minute bought.","That's one."],
+  taunt:["Take your time.","We can wait."],dread:["She said it'd be like this.","Steady. We knew."],
+  beaten:["Enough. We did what we could."],broken:["That's it, then."],lackey:["Dogs.","Loose them."],twin:["Mine.","Step aside, Tam.","My turn."],
+  hoard:["Saving them. Watch it."],chain:["Keep on. Keep on."],
+  prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes. Nobody shouts.)",
+    "We know what you are. We're only here to keep you a while."]};
 ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack sent you, city rat? I'll skin him after."],
   armour:["My shirt! That was clean on Sunday, you mangy cur!","Didn't think I'd come soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
@@ -294,7 +294,7 @@ const BARE_LINES={
   Oren:["Hm.","Lighter now."],
   Dask:["Stripped like a debtor. I have had men flogged for less.","My armourer charged a fortune. Clearly he lied."],
   Miguel:["¡Mi cuera! Now you have made it personal.","Bah! I have fought in my nightshirt before!"],
-  Gang:["Coats off, lads. It wants us bare.","Never mind the coats! Knives!"],
+  Gang:["Plate's gone. Keep on.","Doesn't matter. Keep on."],
   Lorcan:["Steel gone. I've fought in my shirt before. I won.","Fine work. Now it's only skill, thine and mine."],
   Isolde:["Leather's gone. Still standing. Jack would laugh.","There. Lighter. I'll be home sooner."],
   Aisling:["Undressed by an angel. How the Church would blush.","There. Now thou seest me. Dost thou like it?"],
