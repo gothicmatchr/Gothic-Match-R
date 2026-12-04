@@ -288,8 +288,10 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
   set('--pouch',icon(14,14,(X,Y)=>{const L=R_.leather;if(Y>=1&&Y<=3&&Math.abs(X-6.5)<=1.5+(Y===1?1:0))return Y===1?G[5]:L[3];
     if(Y===4&&Math.abs(X-6.5)<=3)return G[4];const r=Math.hypot((X-6.5)/5.6,(Y-9)/4.6);if(r>1||Y<5)return(X>=10&&X<=12&&Y>=2&&Y<=4)?(Y===2?G[6]:G[4]):null;
     const l=lit(X,Y,6.5,8);return l>2?L[5]:l>0?L[4]:l>-2.5?L[3]:L[2]}));
-  set('--coin',icon(10,10,(X,Y)=>{const r=Math.hypot(X-4.5,Y-4.5);if(r>4.4)return null;const l=lit(X,Y,4.5,4.5);
-    return r>3.3?(l>1?G[5]:l>-1.5?G[3]:G[2]):(l>1.5?G[6]:l>-1?G[4]:G[3])}));
+  // a struck gold coin (Jamil 4 Dec: the old blob read as a square): raised rim, a sunk ring inside it, a stamped crown
+  // hand-placed (Jamil 4 Dec: the shaded blob read as a square/bean): bright rim, darker sunk ring, lit face with a stamped bar
+  {const M=['..aaaa..','.abbbba.','abcddcba','abdeedca','abdeedca','abcddcba','.accccb.','..bbbb..'];  // a rim hi, b rim, c ring, d face, e mark
+   const K={a:G[6],b:G[4],c:G[2],d:G[5],e:G[3]};set('--coin',icon(8,8,(X,Y)=>{const ch=M[Y][X];return ch==='.'?null:K[ch]}))}
   // HP pip: a small heater shield
   set('--pip',icon(9,10,(X,Y)=>{const w=Y<5?4.4:4.4-(Y-4)*.8;if(Math.abs(X-4)>w||Y>8)return null;const l=lit(X,Y,4,4);
     return X===4?S[6]:l>1?S[5]:l>-1?S[4]:S[3]}));
