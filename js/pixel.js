@@ -94,6 +94,16 @@ function eldGlow(c){if(c._glow!==undefined&&c._glowv===c._up)return c._glow;c._g
   for(const[X,Y]of pts)for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const r=Math.abs(dx)+Math.abs(dy);if(r===0||r>4)continue;const x2=X+dx,y2=Y+dy;if(x2<0||y2<0||x2>=W||y2>=H||bl[y2*W+x2])continue;
     if(r>=3&&(x2+y2)%2)continue;ox.fillStyle=r>=3?V[3]:V[4];ox.fillRect(x2,y2,1,1)}
   o._rot={};return c._glow={c:o,pts}}
+// Eldritch edge on whole painted frames (Jamil 4 Dec: Isolde's sword never turned violet once the rig went): manifest `eblade` lists the
+// blade's own colours (dark..light, used nowhere else in her frames); they move onto the violet ramp and the blade gets eldGlow's halo
+// An object instead ({row:[[x0,y0,x1,y1],..]}, August2 via August's frames): the blade shares the silver ramp with nothing else
+// inside those boxes (tools/art/blade_silver.py BOX), so silver pixels there move onto the violet ramp by brightness.
+function wholeEld(c,cols,row){const x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data,V=RAMPS.violet,hv=h=>parseInt(h.slice(1),16),W=c.width;let n=0;
+  const to=Array.isArray(cols)?new Map(cols.map((h,i)=>[hv(h),hv(V[Math.min(5,3+i)])])):new Map(RAMPS.silver.slice(2).map((h,i)=>[hv(h),hv(V[Math.min(5,2+i)])]));
+  const box=Array.isArray(cols)?null:cols[row];if(!Array.isArray(cols)&&!box)return;
+  const inBox=i=>{if(!box)return true;const p=i>>2,X=p%W,Y=(p-X)/W;return box.some(b=>X>=b[0]&&X<b[2]&&Y>=b[1]&&Y<b[3])};
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const v=to.get(d[i]<<16|d[i+1]<<8|d[i+2]);if(v===undefined||!inBox(i))continue;d[i]=v>>16;d[i+1]=v>>8&255;d[i+2]=v&255;n++}
+  if(!n)return;x.putImageData(im,0,0);c._eld=eldGlow(c)}
 const RIGW=Math.round(240*PS),RIGH=Math.round(330*PS),OX=Math.round(20*PS),OY=Math.round(40*PS),J0={rS:[150,108],rE:[157,146],lS:[50,108],lE:[43,146]};
 const rp=([x,y])=>[(x+20)*PS,(y+40)*PS];
 const Comp={J:J0,on:false,acc:1,sig:'',flash:0,falls:{},tmp:null,motes:[]};
@@ -162,6 +172,7 @@ Comp.draw=function(){const x=this.x,f=$('foe'),now=performance.now(),cur=Pose.cu
     let fi=Pose.frame===4?4:f.classList.contains('flinch')?3:Pose.frame;if(!this.whole[fi])fi=fi===5?2:0;if(fi!==this.lastFi){this.lastFi=fi;window.compFrameAt=now}  /* hd2d's rim light rebuilds at once (it traced the old pose) */const W=this.whole,sm=Pose.smear,SM=smearOf(),sa=sm?1-(now-sm.t0)/SM.ms:0,gf=sm&&sm.gf!=null?sm.gf:1;  // 0 idle, 1 wind-up, 2 strike, 3 hurt
     if(sa>0&&gf!==fi&&W[gf]){x.globalAlpha=sa*.55;x.drawImage(redTint(W[gf][s],SM.lo,SM.ramp),18,30);x.globalAlpha=1}  // the wind-up lingers as a red ghost behind the blow
     {const hi=typeof foe!=='undefined'&&foe&&HALO[foe.key],hp=hi&&hi.naturalWidth&&((ART_IMPORTED[foe.key]||{}).halo||[])[fi];if(hp)x.drawImage(hi,hp[0]-(hi.width>>1),hp[1]-(hi.height>>1))}  // behind his head
+    {const g=W[fi][s]._eld;if(g){x.globalAlpha=.55+.25*Math.sin(now/1000*Math.PI*2/1.6);x.drawImage(g.c,18,30);x.globalAlpha=1}}  // eldritch edge: the blade's violet halo, pulsing slowly
     x.drawImage(W[fi][s],18,30);
     }
   else{
@@ -614,7 +625,7 @@ const artKey=k=>(typeof ART_ALIAS!=='undefined'&&ART_ALIAS[k])||k;
     load('img/bodies/'+ak+'_base.png?v=dev',bi=>{const x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);x.drawImage(bi,0,0);Comp.sig='';Comp.outl={};
       if(!AM.face)for(const k of['fn','ff','fa']){const c=fig.querySelector('.'+k);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}});  // the body under the armour; with no imported face its own face shows (August3: the old code-drawn face sat on it in blocks)
     if(AM.whole)load('img/bodies/'+ak+'_frames.png?v=dev',pi=>{Comp.whole=[...Array(Math.round(pi.height/159)).keys()].map(r=>[0,1,2,3,4].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // whole frames: rows = poses, columns = pieces broken (tools/art/import_frames.py)
-        c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Pose.useWhole();Comp.sig=''});
+        c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);if(AM.eblade&&typeof foe!=='undefined'&&foe&&(foe.eblade||foe.eblade2))wholeEld(c,AM.eblade,r);return c}));Pose.useWhole();Comp.sig=''});
     if(AM.poses)load('img/bodies/'+ak+'_poses.png?v=dev',pi=>{const F=[0,1].map(r=>[...Array(Math.round(pi.width/180)).keys()].map(i=>{const c=document.createElement('canvas');c.width=180;c.height=159;  // pose frames (Jamil 2 Dec): row 0 with pauldrons, row 1 without
         c.getContext('2d').drawImage(pi,i*180,r*159,180,159,0,0,180,159);return c}));Comp.frames=F;Pose.useFrames(true,F[0].length);Comp.sig=''});
     if(AM.cloak)load('img/bodies/'+ak+'_cloak.png?v=dev',ci=>{Comp.cloak=ci;Comp.sig=''});
