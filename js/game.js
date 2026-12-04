@@ -686,8 +686,9 @@ function noSensorHint(how){setTimeout(()=>{if(!motionSeen)pop('<span style="colo
 let mirrorTurn=false,augRisen=false,fourthN=0;
 function mirrorHands(){mirrorTurn=true;sayText(foe.lines.mirror[Math.floor(Math.random()*foe.lines.mirror.length)]);pop('<span style="color:#7ff5e1">Your hands are mine</span><small>Every swipe of mine goes the other way this turn</small>','foe');Sfx.drain();buzz([30,60,30])}
 function drawMirror(){if(bfx4Ok()){const z=cell/30,w=BFT*z,f=Math.floor(performance.now()/125)%6;  // the edge turns to silvered glass, a glint sliding round
-    for(let x=0;x<size;x+=w){bfx(ctx,0,f,x,-16*z,false,BFX4);bfx(ctx,0,f,x,size-33*z,false,BFX4)}
-    for(let y=0;y<size;y+=w){bfx(ctx,1,f,-16*z,y,false,BFX4);bfx(ctx,1,f,size-32*z,y,false,BFX4)}return}
+    const T=7,S=(r,sx,sy,sw,sh,dx,dy)=>ctx.drawImage(BFX4,f*BFT+sx,r*BFT+sy,sw,sh,Math.round(dx),Math.round(dy),Math.round(sw*z),Math.round(sh*z));ctx.imageSmoothingEnabled=false;  // Jamil 4 Dec: only the band's outer 7 rows, so the glass hugs the edge and leaves the gems clear
+    for(let x=0;x<size;x+=w){S(0,0,16,BFT,T,x,0);S(0,0,33-T,BFT,T,x,size-T*z)}
+    for(let y=0;y<size;y+=w){S(1,16,0,T,BFT,0,y);S(1,32-T,0,T,BFT,size-T*z,y)}return}
   const k=.5+.5*Math.sin(performance.now()/260),u=Math.max(2,Math.round(cell/16));ctx.fillStyle=`rgba(127,245,225,${(.25+.3*k).toFixed(2)})`;
   ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size)}
 // Chains: CHAINS gems bound in iron; shake the phone to snap them one by one (each shake buzzes harder), or tap one three times
