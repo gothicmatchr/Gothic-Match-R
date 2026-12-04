@@ -217,7 +217,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
 - **BRUTAL BLOW** (was MAX CHAIN; Jamil): the 5th perfect Cleave in a row (`CHAIN_MAX`) is a show, not a reward: a big
   "BRUTAL BLOW!" banner, long hit-stop, slam, double ring, sparks off the foe, boom + anvil, the foe flinches. No extra
   armour or gold (the escalating cuts already did the work). The chain then resets to 0.
-- **Crush gem** (`CR`): every 2nd perfect force hit in a row (chain links 2 and 4) earns one. Once that
+- **Crush gem** (`CR`): only the 3rd perfect force hit in a row (chain link 3) earns one (Jamil 4 Dec; was links 2 and 4). Once that
   burst settles it falls from the top of that column and smashes into the second force gem's spot
   (`dropCrush`, `Sfx.anvil`). **Golf-style aim**: hold it (after `HOLD`, like the force gem) and a meter appears across the board with an iron
   marker sweeping back and forth while you hold (`startAim`/`aimTick`/`drawAim`, `CRUSH_SWEEP` s per pass); let go to stop it.

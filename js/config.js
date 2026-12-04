@@ -23,7 +23,7 @@ const ITEMS={draught:{n:'Healing draught',p:105,d:'Restores 35 HP'},glass:{n:'Ho
   holy:{n:'Holy water',p:150,d:'Every diamond on the board shatters'},hammer:{n:'Warhammer',p:225,d:'A Crush gem drops onto the board'}};
 const SATCHEL=2,  // two slots, one of each kind (Jamil)
  EMERGENCY_MULT=2,DRAUGHT_HP=35;
-// Crush gem: made by every 2nd perfect force hit in a row; cuts the current armour piece by this share of its
+// Crush gem: made by the 3rd perfect force hit in a row (one per chain); cuts the current armour piece by this share of its
 // total (perfect release / outside the band / overshoot). Its ring charges at force-chain stage CRUSH_STAGE speed.
 const CRUSH_CUT={perfect:1,weak:.6,fizzle:.25},CRUSH_STAGE=3;  // a perfect Crush knocks the piece clean off
 // Gem matches hit the current armour piece as well as HP: each gem deals DMG x ARMOUR_HIT to it (x chain multiplier),
