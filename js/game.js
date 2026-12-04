@@ -68,7 +68,13 @@ function chips(){const p=piece(),a=foe.arm[p];
 let boardSettled=true,qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
-let debris=[],blades=[];
+let debris=[],blades=[],holy=[];const HOLY_T=.6;
+// holy light (Jamil 4 Dec): Raphon's one visible holiness is the cleave: a pale gold shaft down the cleaved column (and its row
+// for a Cross cleave), stepped bands, one fade in and out, under the spectral blade; a perfect cleave burns a little brighter
+function drawHoly(){for(const h of holy){const a=Math.sin(Math.min(1,h.t/HOLY_T)*Math.PI)*(h.gold?.55:.45);if(a<=0)continue;fctx.save();
+  for(const [fr,f,c] of [[1,.22,'#c9a24a'],[.62,.45,'#ffd166'],[.26,.85,'#fff2c4']]){fctx.globalAlpha=a*f;fctx.fillStyle=c;const w=Math.round(h.w*fr);
+    fctx.fillRect(Math.round(h.x-w/2),Math.round(h.top),w,Math.round(h.bot-h.top));if(h.ry!==undefined)fctx.fillRect(Math.round(h.l),Math.round(h.ry-w/2),Math.round(h.r-h.l),w)}
+  fctx.restore()}}
 function drawBlades(){for(const b of blades){const k=Math.min(1,b.t/.24),y=b.top+(b.bot-b.top)*k*k;fctx.save();fctx.globalAlpha=b.t>.3?Math.max(0,1-(b.t-.3)/.15):1;
   stk(fctx,b.gold?3:2,Math.floor(b.t*16)%4,b.x,y,24,46);fctx.restore()}}
 function smash(el,p,also){if(p===1&&!also){const bk=$('foe').querySelector('canvas.armback');if(bk)smash(bk,1,true)}const r=el.getBoundingClientRect(),W=el.width,H=el.height,sx=r.width/W,sy=r.height/H,d=el.getContext('2d').getImageData(0,0,W,H).data;
@@ -95,7 +101,7 @@ function renderFoe(){if(foe&&!rage&&state!=='over'&&rageDue())rageQueued=true;
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills
   if(!held)$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   {const w=!foe.noSummon&&power>=capOf()*SUMMON_WARN;if(w&&!renderFoe.w)Sfx.fx('power_full');renderFoe.w=w}  // warning shimmer as the Summon bar nears full
-  const tb=$('turns');tb.innerHTML=foeDue?'Moves <b>now</b>':'Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',!foeDue&&turns>(foe.every||EVERY));tb.classList.toggle('now',foeDue);
+  const tb=$('turns');tb.innerHTML=foeDue?'Moves <b>now</b>':'Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',!foeDue&&turns>(foeEvery()));tb.classList.toggle('now',foeDue);
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&Prog.on('glove')){addMoney(12);floats.push({s:'+12 gold',x:N/2,y:1,life:1.5,col:'#e8d08a'})}  // Cutpurse Glove
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
@@ -371,7 +377,7 @@ function afterTurn(){rageHeal=false;
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
     if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
-    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;if(rageQueued){rageQueued=false;rageMove=true;rageSig=true;return startRage()}const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
+    if(turns<=0||quiet>=QUIET_MAX){turns=foeEvery();quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;if(rageQueued){rageQueued=false;rageMove=true;rageSig=true;return startRage()}const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle.',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
@@ -938,7 +944,8 @@ function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lack
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function armourSay(){say(!foe.unbreak&&piece()>=4&&foe.lines.bare?'bare':'armour',true)}  // the last piece off: a reaction in the foe's own voice (BARE_LINES)
-function startRage(){Stat.act('foe','rage');rage=true;$('stage').classList.add('rage');renderFoe();
+function foeEvery(){return rage&&foe.rageEvery||foe.every||EVERY}  // Zabulon (Jamil 4 Dec): acts every 2 once raged, a second phase
+function startRage(){Stat.act('foe','rage');rage=true;turns=Math.min(turns,foeEvery());$('stage').classList.add('rage');renderFoe();
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
   if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
@@ -1513,6 +1520,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
   const gs=finishBlast(cells,20*rad+30*(n-1),c0+.5,r0+.5,true);
   if(burnt&&!perfect)hurtMe(burnOf(burnt,1),'Diamonds burn me',true);  // a perfect cleave cuts Diamonds clean, no burn (Jamil 1 Dec: chains are the way through a crowded board)
   for(const g of gs)if(g.t<TYPES)g.cut=perfect?2:1;
+  if(ok&&ok!=='tap'){const b=cv.getBoundingClientRect();holy.push({x:b.left+(c0+.5)*cell,top:b.top,bot:b.bottom,w:cell*.92,l:b.left,r:b.right,ry:grid[r0][c0].x2?b.top+(r0+.5)*cell:undefined,t:0,gold:!!perfect})}
   if(ok&&ok!=='tap'&&stkOk()){const b=cv.getBoundingClientRect();blades.push({x:b.left+(c0+.5)*cell,top:b.top-cell*1.5,bot:b.bottom,t:0,gold:!!perfect})}  // the spectral greatsword drops down the column  // cleaved gems split along the cut when they burst (splitGem), instead of popping
   if(ok==='tap'){pixels(c0+.5,r0+.5,[GOLD_R[5],GOLD_R[4]],10,.6);buzz(40)}
   else if(ok){
@@ -1617,7 +1625,7 @@ function endSling(hit){
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:SLING_COL});logIt('me','Slingshot on bare skin: '+d+' damage');
     pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
   else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give
-  else if(hit&&piece()>=4){turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
+  else if(hit&&piece()>=4){turns=Math.min((foeEvery())+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
     pop('<span style="color:#7ff5e1">Staggered.</span><small>'+foe.key+' reels: turn delayed</small>');floats.push({s:'Staggered.',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP<4&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
@@ -1729,7 +1737,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<(r.px?.3:.5));if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
+function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const h of holy)h.t+=dt;holy=holy.filter(h=>h.t<HOLY_T);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<(r.px?.3:.5));if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, dark purple torn edges, tapered ends; Jamil: no crimson)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -1745,7 +1753,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#5e3a8a':'#1e1030',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=ko||xslash||bfxA.length||talFly||knives||diaFly||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
+  const any=holy.length||ko||xslash||bfxA.length||talFly||knives||diaFly||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;fx.style.visibility=any?'':'hidden';  // an empty full-screen layer is not composited
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -1766,7 +1774,7 @@ function drawFx(){
     fctx.save();fctx.translate(Math.round(proj.x),Math.round(proj.y));  // the launched slingshot gem itself, never rotated (pixel art)
     if(lowFx)fctx.drawImage(im,-z/2,-z/2,z,z);else{const gs=glowSprite(SL,'#7ff5e1',12),gz=z*(1+2*gs.pad/cell);fctx.drawImage(gs,-gz/2,-gz/2,gz,gz)}fctx.restore();
     if(proj.hit){fctx.save();fctx.globalAlpha=Math.min(1,proj.hold*4);fctx.fillStyle='#fff';fctx.beginPath();fctx.arc(proj.x,proj.y,cell*.9,0,Math.PI*2);fctx.fill();fctx.restore()}}
-  drawHammer();drawBlades();
+  drawHammer();drawHoly();drawBlades();
   for(const w of wisps){if(w.t<0)continue;const k=w.t/w.dur,e=k*k*(3-2*k),x=w.sx+(w.tx-w.sx)*e+Math.sin(k*Math.PI)*w.w*.3,y=w.sy+(w.ty-w.sy)*e-Math.sin(k*Math.PI)*60;
     if(spOk()){spr(fctx,2,Math.floor(w.t*14)%6,x,y);continue}fctx.globalAlpha=Math.min(1,(1-k)*3)*.9;const z=cell*.5;fctx.drawImage(halo('#c89aff'),x-z/2,y-z/2,z,z);fctx.fillStyle='#f4e8ff';fctx.fillRect(Math.round(x-1.5),Math.round(y-1.5),3,3);fctx.globalAlpha=1}
   for(const sl of slashes)drawShred(sl);

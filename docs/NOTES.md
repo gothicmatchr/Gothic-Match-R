@@ -746,8 +746,8 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
   scene (`if:'gold:960'`, flag `boat`) and his boat takes you to the cult's island fort the next afternoon (Jamil 2 Dec) (ROUTE `{extra:'Miguel',flag:'boat'}`,
   skipped otherwise). A Spaniard, not expecting you: only a leather cuera, in two pieces since 3 Dec (Jamil): skirt 60 then chest 110 (`arm` [0,0,60,110]; rages when both are off, `rageDue`).
   `healFirst` (always goes for Plus gems), `henchmen` summon (`runHenchmen`: his men strike `HENCH_HITS` x `HENCH_DMG`, his real damage; bar fills at `sumFill` .18, Jamil 3 Dec), `riposte` (`RIPOSTE_DMG` 4 each chalice you fire).
-  Soundly beaten: Aisling's backstory (a fisherman's daughter, the relic given to her by a higher power) and the Main-Gauche
-  keepsake (`gauche`: perfect cleaves cut 5% more). Code-drawn art for now (no Gemini sheet yet).
+  Soundly beaten: Aisling's backstory (a fisherman's daughter, the relic given to her by a higher power) and the Powder Horn
+  keepsake (`shuffle`; Jamil 4 Dec: moved here from the grey men; the old Main-Gauche `gauche` is now Dask's Vial of Eldritch Liquid). Code-drawn art for now (no Gemini sheet yet).
 - **Eldritch blades** (Jamil, late Nov 2026): Isolde (`eblade`) and August2 (`eblade2`, his off-hand sword, now with the effect
   as intended) both add the Eldritch edge (a second hit unless your ward is up). Signposts: a pixel halo round the violet blade
   (`eldGlow` in pixel.js: built once per forearm canvas, drawn behind the arm with a slow 1.6 s alpha pulse; no live blur or

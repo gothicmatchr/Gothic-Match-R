@@ -11,18 +11,19 @@ const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
 // Keepsakes (Jamil: no supernatural relics): real period items a soundly beaten foe hands over when you pick that reply
 // (the other reply gives a potion: one item per win). Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
 const RELICS={
-  skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:'Beat Isolde soundly, and choose it.',col:'#7a5a3a',from:'Isolde'},
+  skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:'The Long Night: beat Isolde soundly, and choose it.',night:1,col:'#7a5a3a',from:'Isolde'},
   pistols:{n:'Pocket Revolver',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Kostya soundly, and choose it.',col:'#9aa2ae',from:'Varro'},
   lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Poor Jack soundly, and choose it.',col:'#e8d08a',act:{cd:3},from:'Poor Jack'},
-  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Beat Keller soundly, and choose it.',col:'#5e3a8a',from:'Kell'},
-  steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly, and choose it.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
-  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'Beat Sister Morwen soundly, and choose it.',col:'#4f8a7a',from:'Sister Morwen'},
-  shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat the grey men soundly, and choose it.',col:'#c24a44',act:{uses:1},from:'The grey men'},
-  flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly, and choose it.',col:'#b0a2c8',from:'Jack Lorcan'},
+  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'The Long Night: beat Keller soundly, and choose it.',night:1,col:'#5e3a8a',from:'Kell'},
+  steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'The Long Night: beat Captain Oren soundly, and choose it.',night:1,col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
+  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'The Long Night: beat Sister Morwen soundly, and choose it.',night:1,col:'#4f8a7a',from:'Sister Morwen'},
+  shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat Miguel soundly, and choose it.',col:'#c24a44',act:{uses:1},from:'Miguel'},
+  flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'The Long Night: beat Jack Lorcan soundly, and choose it.',night:1,col:'#b0a2c8',from:'Jack Lorcan'},
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Warlord Dask soundly, and choose it.',col:'#6e7684',from:'Warlord Dask'},
-  gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly, and choose it.',col:'#c9a24a',from:'Miguel'},
-  credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: every trader asks 20% less.",how:"Beat Smilin' Harrow soundly, and choose it.",col:'#c9a24a',from:"Smilin' Harrow"},
-  salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Beat Aisling soundly, and choose it.',col:'#c4cad2',act:{uses:1},from:'Aisling'}};
+  gauche:{n:'Vial of Eldritch Liquid',d:'Black, and it never dries on your sword: your perfect cleaves cut 5% more armour.',how:'Beat Warlord Dask soundly, and choose it.',col:'#7a5aa8',from:'Warlord Dask'},
+  credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: every trader asks 20% less.",how:"The Long Night: beat Smilin' Harrow soundly, and choose it.",night:1,col:'#c9a24a',from:"Smilin' Harrow"},
+  salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'The Long Night: beat Aisling soundly, and choose it.',night:1,col:'#c4cad2',act:{uses:1},from:'Aisling'}};
+// night:1 = a Long Night keepsake (Jamil 4 Dec: the strong ones made the story too easy); in the story its reply gives fx.day instead
 const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
 const BOONS={
@@ -45,7 +46,7 @@ const Prog=(()=>{
   p.owned=p.owned.filter(id=>RELICS[id]);p.equipped=p.equipped.filter(id=>RELICS[id]);p.runs=p.runs||0;  // the first relic set was replaced
   try{Object.assign(run,JSON.parse(localStorage.getItem(RKEY)||'{}'))}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p));localStorage.setItem(RKEY,JSON.stringify(run))}catch(e){}};
-  const on=id=>p.equipped.includes(id);
+  const on=id=>p.equipped.includes(id)&&!(RELICS[id]&&RELICS[id].night&&!NIGHT_ON);
   function grant(id){if(!RELICS[id]||p.owned.includes(id))return false;p.owned.push(id);if(p.equipped.length<relicSlots())p.equipped.push(id);save();return true}
   function toggle(id){if(!p.owned.includes(id))return;const i=p.equipped.indexOf(id);if(i>=0)p.equipped.splice(i,1);else if(p.equipped.length<relicSlots())p.equipped.push(id);else return false;save();return true}
   function record(v,ch){const old=p.bestMove||0;if(v<=old)return false;p.bestMove=v;p.bestChain=Math.max(p.bestChain||0,ch||0);save();return old>0}  // true only when an earlier best was beaten
@@ -64,7 +65,7 @@ const Prog=(()=>{
   function choose(i,k){run.picks=run.picks||{};run.picks[i]=k;save()}
   function order(){if(TEST_FOE>=0)return[TEST_FOE];return ROUTE.map((_,i)=>FOES.findIndex(f=>f.key===pickOf(i)))}
   // apply a story effect; returns the text shown to the player
-  function apply(fx){const out=[];
+  function apply(fx){const out=[];if(fx.relic&&RELICS[fx.relic]&&RELICS[fx.relic].night&&!NIGHT_ON)fx={...fx,relic:null,...(fx.day||{})};
     if(fx.gold){addMoney(fx.gold);out.push((fx.gold>0?'+':'')+fx.gold+' gold')}
     if(fx.item){if(satchel.length<SATCHEL&&!satchel.includes(fx.item)){satchel.push(fx.item);saveSatchel();renderSatchel();out.push('Received: '+ITEMS[fx.item].n)}else{addMoney(Math.round(ITEMS[fx.item].p/2));out.push((satchel.includes(fx.item)?'You already carry one: sold the ':'Your satchel is full: sold the ')+ITEMS[fx.item].n.toLowerCase()+' for '+Math.round(ITEMS[fx.item].p/2)+' gold')}}
     if(fx.next){run.next.push(fx.next);out.push(BOONS[fx.next].n)}
@@ -113,7 +114,7 @@ const Journal=(()=>{let el=null,tab='story';
     if(tab==='story'){const J=Prog.run.journal||[];
       b.innerHTML=J.length?J.map(e=>`<section>${e.d?`<p class="date">${e.d}</p>`:''}<h4>${e.h}</h4><p>${e.t}</p>${(e.c||[]).map(c=>`<p class="c">${c}</p>`).join('')}</section>`).join(''):'<p class="empty">Your journal is empty. The road has only begun.</p>'}
     else if(tab==='allies'){const A=Prog.run.allies||[];b.innerHTML=A.length?A.map(k=>`<div class="relic eq"><i style="--c:#c9a24a"></i><div><b>${ALLIES[k].n}</b><small>${ALLIES[k].d}</small></div></div>`).join(''):'<p class="empty">No keepsakes yet. Beat a foe soundly, every piece of armour off, and they may hand you something worth carrying.</p>'}
-    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. You keep every keepsake you earn; any ${relicSlots()===3?'three':'two'} can be active. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
+    else{const P=Prog.p;b.innerHTML=`<p class="slots">Equipped ${P.equipped.length} of ${relicSlots()} slot${relicSlots()>1?'s':''}. You keep every keepsake you earn; any ${relicSlots()===3?'three':'two'} can be active. Keepsakes last until your journey ends.</p>`+Object.entries(RELICS).filter(([id,r])=>NIGHT_ON||!r.night).map(([id,r])=>{const own=P.owned.includes(id),eq=P.equipped.includes(id);
       return own?`<div class="relic${eq?' eq':''}"><i style="--c:${r.col}"></i><div><b>${r.n}</b><small>${r.act?'<em>Active</em> · ':'<em>Passive</em> · '}${r.d}</small></div><button type="button" class="btn${eq?'':' alt'}" data-r="${id}">${eq?'Equipped':'Equip'}</button></div>`
         :`<div class="relic locked"><i></i><div><b>???</b><small>${r.how}</small></div></div>`}).join('')}}
   function open(t){ensure();tab=t||'story';const n=tab==='relics'?'Keepsakes':'Journal';el.querySelector('.jhead span').textContent=n;el.setAttribute('aria-label',n);render();el.hidden=false}
