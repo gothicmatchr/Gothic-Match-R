@@ -195,6 +195,27 @@ BRIEF['Lorcan'] = dict(name='Jack Lorcan',  # Jamil 4 Dec redesign: gold trim ->
    ("the crimson scale plates hanging at his waist and the leather flap in front", "his dark brown trousers below the leather belt, which stays"),
    ("the steel breastplate", "his bare chest and ribs wrapped in the clean, neat white bandages")],
   bare_fix=", but with the redesign: the clean white bandages wrapped round his chest, ribs and shoulders, and plain white bandages on his arms")
+BRIEF['Aisling'] = dict(exact=1, name='Aisling',  # Jamil 4 Dec: keep her look; all four pieces
+  who="Aisling, 'the Lady', the cult's priestess in the drowned chapel under the bay: a temptress of the occult, calm, soft-spoken "
+      "and cold, who tries to win the angel over before she fights",
+  pr='she',
+  face="a pale, fine-boned face: heavy-lidded grey-blue eyes, fine arched brows, a straight nose, dark red lips, a calm, faintly "
+       "pitying look; long wavy honey-gold hair falling past her shoulders, a long flat crimson ribbon down one side; about thirty",
+  weapon="a slim steel dagger held in an ICE-PICK grip (point DOWN, out of the little-finger side of the fist), in her image-RIGHT fist",
+  wname='dagger', tip='point',
+  slash='stabs', stab='a short, fast downward stab with the dagger point', wind_tip='the dagger point still DOWN in her ice-pick grip',
+  grip="The dagger is held point DOWN: the grip runs across the fist, the blade coming out of the little-finger side below the fist, "
+       "never along the forearm.",
+  temper="She fights like a cold, unhinged zealot: short, fast, repeated downward stabs, her face calm the whole time; the free arm still.",
+  hurt="she recoils from a blow: lips parted, brows drawn up in shock and contempt, hair swinging, the dagger hand pulled in to her chest",
+  note="The arms and the dagger in the reference are rough code placeholders: paint proper slender arms in torn white silk sleeves "
+       "with brown leather bracers, pale hands, and a proper slim dagger (in the idle pose her image-right hand hangs low by her side, "
+       "dagger point down).",
+  pieces=[("the two engraved ivory-and-gold pauldrons", "the shoulders of her torn white silk gown"),
+   ("the thin gold circlet across her brow", "her honey-gold hair and the crimson ribbon, unchanged"),
+   ("the ivory-and-gold plates at her waist below the breastplate", "the white silk gown and its thin gold belt"),
+   ("the engraved ivory-and-gold breastplate", "her torn white silk gown, high at the neck, with a small red jewel pendant")])
+
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -249,7 +270,7 @@ how much the poses move, nothing of her look.
 
 1. top left, IDLE: standing at rest as in the reference, {po} weapon held low, calm.
 2. top middle, WIND-UP: {pr} draws the weapon arm (image-RIGHT) up and back, the fist beside {po} image-right shoulder at chin
-   height, elbow out and down, {TIP} pointing up and back; shoulders turn a little to the image right, eyes narrowed, brows down.
+   height, elbow out and down, {B.get('wind_tip', TIP + ' pointing up and back')}; shoulders turn a little to the image right, eyes narrowed, brows down.
 3. top right, STRIKE: {pr} lunges and {B.get('slash', 'slashes')} down across {po} body to the image LEFT, the weapon arm nearly straight, the fist low
    by {po} image-left hip; torso leans forward and twists, head forward and a little down, teeth bared in effort.
 4. bottom left, HURT: {B.get('hurt', pr + ' recoils from a blow: head snapped back, eyes squeezed shut, brows pinched, mouth open in a grimace, shoulders hunched, arms pulled in close, fists low')}.
