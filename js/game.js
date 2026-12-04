@@ -1057,7 +1057,6 @@ $('over').addEventListener('click',e=>{
   if(act==='next'){$('over').classList.remove('shopping');fi=nextFi();if(fi===0)freshRun();Prog.at(fi);  // skip an extra stop not earned (the island); saved so a reload can continue here
     const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
   else if(act==='pedlar')pedlar();
-  else if(act==='buyrelic'){const R=RELICS[a.dataset.k],rp=credit(R.price);if(money<rp){nudge(a);Sfx.clunk();return}addMoney(-rp);Prog.grant(a.dataset.k);Sfx.gold(true,3);pedlar()}
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
@@ -1085,9 +1084,8 @@ function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The merchant</h3><p class="purse"><span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL} carried</p><div class="shop">${rows}</div><div class="btns">${inBattle?'<button class="btn alt" data-act="close">Back to the fight</button>':(Prog.p.trader?'<button class="btn alt" data-act="pedlar">The Pale Pedlar</button>':'')+'<button class="btn" data-act="next">Next battle</button>'}</div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=inBattle?1:''}
-// the Pale Pedlar (unlocked in the story): rarer wares, after a victory only
-function pedlar(){let rows='';for(const rk in RELICS){const R=RELICS[rk];if(!R.price||Prog.p.owned.includes(rk))continue;const rp=credit(R.price),can=money>=rp;  // keepsakes with a price: the salt, Morwen's candle, Oren's vitriol
-    rows+=`<div class="item relicitem"><i style="--c:${R.col}"></i><div><b>${R.n} (keepsake)</b><small>${R.d}</small></div><button class="btn buy" data-act="buyrelic" data-k="${rk}" ${can?'':'disabled'}>${rp}</button></div>`}for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
+// the Pale Pedlar (unlocked in the story): rarer wares, after a victory only; no keepsakes (Jamil 4 Dec: his real use is still to be decided)
+function pedlar(){let rows='';for(const k in PEDLAR_ITEMS){const it=PEDLAR_ITEMS[k],p=credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
   overlay(`<h3>The Pale Pedlar</h3><p class="purse">"Jack sent you? Then you may look." · <span class="coin">Gold <b>${money}</b></span> · ${satchel.length}/${SATCHEL}</p><div class="shop">${rows}</div><div class="btns"><button class="btn alt" data-act="merchant">The merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
   $('over').classList.add('shopping');$('over').dataset.battle=''}
