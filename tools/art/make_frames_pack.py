@@ -190,11 +190,11 @@ BRIEF['Lorcan'] = dict(name='Jack Lorcan',  # Jamil 4 Dec redesign: gold trim ->
          "smiling. Keep the steel helm shape, the steel and dark plate, the straps, the war pick and his face as they are.",
   note="The arms and the war pick in the reference are rough code placeholders laid over him: paint proper arms (bare forearms, with "
        "the crimson arm rings) and a proper war pick (in the idle pose it hangs low by his image-right side, head down).",
-  pieces=[("the two crimson-trimmed scale pauldrons", "his bare shoulders with the white bandages wrapped over them"),
-   ("the steel helm with its crimson bands", "his cropped grey-brown hair"),
-   ("the dark plates at his waist below the chest armour", "his dark trousers and plain dark belt"),
-   ("the dark plated chest armour with its straps", "his bare chest and ribs wrapped in the clean, neat white bandages")],
-  bare_fix=", but with the redesign: the clean white bandages wrapped round his chest, ribs and shoulders, and crimson arm rings instead of gold")
+  pieces=[("the two crimson scale pauldrons with their leather straps and buckles", "his bare shoulders and upper arms with the clean white bandages wrapped over them"),
+   ("the steel helm", "his cropped grey-brown hair and his whole face, grim as before"),
+   ("the crimson scale plates hanging at his waist and the leather flap in front", "his dark brown trousers below the leather belt, which stays"),
+   ("the steel breastplate", "his bare chest and ribs wrapped in the clean, neat white bandages")],
+  bare_fix=", but with the redesign: the clean white bandages wrapped round his chest, ribs and shoulders, and plain white bandages on his arms")
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
