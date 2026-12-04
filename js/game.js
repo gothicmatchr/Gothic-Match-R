@@ -730,7 +730,7 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';S
 // Aisling's "Be still" also wraps the whole board in chains (Jamil): shake the phone BIND_SHAKES times within BIND_SECS
 // (taps on the board count half, for phones without a motion sensor). Fail and they tighten, then snap off into your HP.
 let bind=null;
-function bindBoard(){bind={t:-READ,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
+function bindBoard(){Stat.act('foe','Be still: chains');bind={t:-READ,n:0,fail:0,done:0};state='bind';motion=0;Sfx.anvil();shake('board',true);buzz([80,40,80]);
   pop('<span style="color:#c4cad2">Bound.</span><small>Shake the phone to break free</small>','foe');noSensorHint('Tap the board fast to break free')}
 function bindShake(k){const B=bind;if(!B||B.fail||B.done)return;B.n+=k;Sfx.crush(false);bump(Math.random()*N,Math.random()*N,1.2,3);buzz(Array.from({length:Math.ceil(B.n)},()=>35));
   if(B.n>=BIND_SHAKES){B.done=B.t;const br=cv.getBoundingClientRect();burstFx(br.left+br.width/2,br.top+br.height/2,['#c4cad2','#6e7684','#ffffff'],40,cell*8);Sfx.boom(2);pop('<span style="color:#7ff5e1">Free.</span>')}}
@@ -1010,7 +1010,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
   let b=$('finaleBtn');if(!b){b=document.createElement('button');b.id='finaleBtn';b.type='button';b.className='btn';b.textContent='Continue';document.body.appendChild(b);
     b.addEventListener('click',()=>{if(state!=='finale')return;b.classList.remove('on');$('speech').classList.remove('on');win()})}
   setTimeout(()=>{if(state==='finale'){b.classList.add('on');uiArm()}},900)}
-function win(){fightClear();
+function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed (after-battle scene still open)');  // a log copied during the scene says who won
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
     Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});

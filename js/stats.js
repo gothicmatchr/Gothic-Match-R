@@ -17,7 +17,8 @@ const Stat=(()=>{
   function act(who,label){if(!B)return;if(cur)tick();open(who,label)}
   function open(who,label){const ph=(typeof phase!=='undefined'&&phase==='enemy')||(typeof state!=='undefined'&&/^enemy/.test(state))||(who==='foe'&&label==='move')?'foe':'you';cur={who,label,ph,turn:ph==='foe'?B.eturn:B.pturn,t:((now()-B.t0)/1000),
       fd:0,fh:0,ad:[0,0,0,0],md:0,mh:0,gold:0,chain:1,multi:0,kinds:{},notes:[]};B.acts.push(cur)}
-  function note(s){if(cur&&!cur.notes.includes(s))cur.notes.push(s)}
+  function note(s){if(!cur)return;const i=cur.notes.findIndex(n=>n===s||n.startsWith(s+' ×'));if(i<0)cur.notes.push(s);else{const k=+(cur.notes[i].split(' ×')[1]||1)+1;cur.notes[i]=s+' ×'+k}}  // a repeat counts (two steals in a double move: 'stole 9 gold ×2')
+  function mark(res){if(B&&!B.res)B.res=res}
   function chain(n){if(cur)cur.chain=Math.max(cur.chain,n)}
   function multi(n){if(cur)cur.multi=Math.max(cur.multi,n)}
   function kinds(gs){if(!cur)return;for(const g of gs)if(g.t<6)cur.kinds[g.t]=(cur.kinds[g.t]||0)+1}
@@ -53,5 +54,5 @@ const Stat=(()=>{
     out.push(`armour: ${br.join(', ')||'none broken'}`);
     return out.join('\n')}
   function full(){const xs=[...all.map(report)];if(B)xs.push(report(B));return xs.join('\n\n')}
-  return{begin,end,act,note,chain,multi,kinds,turn,tick,edge,report:()=>report(B||all[all.length-1]),full,get live(){return B}};
+  return{begin,end,mark,act,note,chain,multi,kinds,turn,tick,edge,report:()=>report(B||all[all.length-1]),full,get live(){return B}};
 })();
