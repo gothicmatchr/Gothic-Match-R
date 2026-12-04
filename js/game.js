@@ -310,7 +310,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     if(ad>=10)Scars.armour(ap,ad>=24);
     if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken.</span>');say('armour',true);Sfx.fx('armour_drop')}
     if(!rage&&rageDue()){rage=true;rageQueued=true;$('stage').classList.add('rage')}}
-  const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();  // the match's gem kind
+  const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();railKind=kt;  // the match's gem kind
   if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y,false,kt)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
   talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*(foe.take||1)):0,x,y,false,kt);
@@ -1251,7 +1251,7 @@ function step(){
       shake();buzz([30,40,60]);
       replay={left:hits-1,n:2,ph:'player',gs:mv.gs,bonus:mv.bonus,x:mv.x,y:mv.y,delay:0};if(mv.own>=FREE_KINDS)freeMove=true}  // free move: kinds in your own slide only
     if(kindRow){if(replay&&replay.ph==='player')railStep();else kindRow.end=performance.now()}
-    mv=null;afterTurn();return}
+    releaseCharge();mv=null;afterTurn();return}
   combo++;const made=new Set(),byCol={};
   if(combo>=2&&phase==='player'){  // match chain: a cascade from your own move (it no longer drains the summon bar: damage fills it now)
     renderFoe();
@@ -1778,24 +1778,29 @@ const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strik
     for(let k=0;k<30;k++){const a=Math.random()*6.283,q=Math.sqrt(Math.random())*rad;x=A[0]+Math.cos(a)*q;y=A[1]+Math.sin(a)*q;if(pixHit(el,x,y))break;if(k===29){x=A[0];y=A[1]}}
     const arm=arms.some(el=>pixHit(el,x,y)),dir=Math.random()<.5?-1:1;
     const s={x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)};
-    if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;if(strikeQ.length<24)strikeQ.push(s)}}
+    if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;
+      if(mv&&phase==='player'){const b=cv.getBoundingClientRect(),i=kindRow?kindRow.k.indexOf(railKind):-1;s.held=1;s.rx=b.left+(i>=0?(i+.5)*N/4:N/2)*b.width/N;s.ry=b.top+KROW_Y*b.height/N}  // charge (Jamil 4 Dec): during my move the sparks fly into the rail, not the foe
+      if(strikeQ.length<24)strikeQ.push(s)}}
   if(!now){quietT=0;if(strikeQ.length===n)holdT=0}}
 // the held blows go off: all at once in a rapid burst, then he reels; armour they broke smashes off after the last one
+// the move is over: the charged sparks leave the rail for the foe together, with "Once." on a multi-strike (Jamil 4 Dec)
+let railKind;function releaseCharge(){const H=strikeQ.filter(s=>s.held),g=Math.min(.035,.5/Math.max(1,H.length));H.forEach((s,i)=>{s.held=0;s.ox=s.rx;s.oy=s.ry;s.mark=-WISP_FLY-i*g});if(H.length){holdT=0;quietT=STRIKE_DELAY}}
 function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;wince(qDmg>=Math.max(40,foe.hp*.06)||q.length>=6);
   if(qDmg>0){const r=$('foe').getBoundingClientRect();if(!TALLY)dmgNums.push({x:r.left+r.width*(.42+Math.random()*.16),y:r.top+r.height*.28,t:0,s:'-'+Math.round(qDmg),big:qDmg>=40});logIt('me','Blows land: '+Math.round(qDmg)+' damage')}qDmg=0;
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
   L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6));
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
-  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(killPending){killPending=false;killBlow()}}
+  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep();shake('foe',true);buzz([30,20,60])}if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
-  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if((quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+.3))erupt()}  // not while the board refills (Jamil: watch the fill), but never held past ~1.5 s (Jamil 3 Dec: sparkles lingered up to 2.8 s)
+  if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(!strikeQ.some(s=>s.held)&&(quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+.3))erupt()}  // not while the board refills (Jamil: watch the fill), but never held past ~1.5 s (Jamil 3 Dec: sparkles lingered up to 2.8 s)
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
   for(const s of strikes){s.t+=dt;if(s.t>=0&&!s.fired){s.fired=1;
     burstFx(s.x,s.y,s.arm?['#eceef2','#c4cad2','#e8d08a','#ffffff']:['#f4ecdc','#d8ccb4','#a89880'],s.arm?6:4,cell*3);fxAnim('strike',s.x,s.y);
     if(s.arm)Sfx.play('anvil',1.6+Math.random()*.15,.14,30);else Sfx.play('hit',1.45+Math.random()*.15,.16,30)}}
   strikes=strikes.filter(s=>s.t<.28)}
 // a mark where a held blow will land: a small pixel glint that pops in and throbs while he stands still
-function drawMark(s){if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWisp(s);return}const u=Math.max(1,Math.round(cell/30)),X=Math.round(s.x/u)*u,Y=Math.round(s.y/u)*u,k=Math.min(1,s.mark/.08),L=Math.round(1+3*k)*u,pul=.88+.12*Math.sin(s.mark*5);
+function drawMark(s){if(s.held){if(s.ox!==undefined&&s.mark<0&&s.mark>=-WISP_FLY)drawWisp(s,s.rx,s.ry);return}  // charging: into the rail, then gone
+  if(s.mark<0){if(s.ox!==undefined&&s.mark>=-WISP_FLY)drawWisp(s);return}const u=Math.max(1,Math.round(cell/30)),X=Math.round(s.x/u)*u,Y=Math.round(s.y/u)*u,k=Math.min(1,s.mark/.08),L=Math.round(1+3*k)*u,pul=.88+.12*Math.sin(s.mark*5);
   fctx.globalAlpha=pul;fctx.fillStyle='#0a080c';fctx.fillRect(X-L-u,Y-u,2*L+3*u,3*u);fctx.fillRect(X-u,Y-L-u,3*u,2*L+3*u);  // dark outline so it reads on bright armour
   fctx.fillStyle=s.arm?'#e8d08a':'#f4ecdc';fctx.fillRect(X-L,Y,2*L+u,u);fctx.fillRect(X,Y-L,u,2*L+u);
   fctx.fillStyle='#fff6e0';fctx.fillRect(X-u,Y-u,3*u,3*u);fctx.fillStyle='#ffffff';fctx.fillRect(X,Y,u,u);fctx.globalAlpha=1}
@@ -1856,8 +1861,8 @@ function drawKindRow(){const R=kindRow,box=cv.parentNode;
     p(X-1,5,G[3],A);p(X,5,G[5],A);p(X+1,5,G[3],A);p(X,6,G[3],A)}
   x.globalAlpha=1}
 // a gold spark flies from the match up to the spot on the foe it will cut: the eye follows it from the board to the foe
-function drawWisp(s){const k=1+s.mark/WISP_FLY,e=k*k*(3-2*k),u=Math.max(1,Math.round(cell/30)),dx=s.x-s.ox,bow=Math.min(cell*1.2,Math.abs(dx)*.3+cell*.4)*(s.a>0?1:-1);
-  for(let j=3;j>=0;j--){const kk=Math.max(0,e-j*.06),x=s.ox+dx*kk+Math.sin(kk*Math.PI)*bow,y=s.oy+(s.y-s.oy)*kk,X=Math.round(x/u)*u,Y=Math.round(y/u)*u,z=(j?4-j:5)*u;
+function drawWisp(s,tx=s.x,ty=s.y){const k=1+s.mark/WISP_FLY,e=k*k*(3-2*k),u=Math.max(1,Math.round(cell/30)),dx=tx-s.ox,bow=Math.min(cell*1.2,Math.abs(dx)*.3+cell*.4)*(s.a>0?1:-1);
+  for(let j=3;j>=0;j--){const kk=Math.max(0,e-j*.06),x=s.ox+dx*kk+Math.sin(kk*Math.PI)*bow,y=s.oy+(ty-s.oy)*kk,X=Math.round(x/u)*u,Y=Math.round(y/u)*u,z=(j?4-j:5)*u;
     if(!j){const hz=cell*.9;fctx.globalAlpha=.8;fctx.drawImage(halo('#e8d08a'),X-hz/2,Y-hz/2,hz,hz)}
     fctx.globalAlpha=j?.7-j*.15:1;fctx.fillStyle=j?'#e8d08a':'#fff6e0';fctx.fillRect(X-z/2,Y-z/2,z,z);if(!j){fctx.fillStyle='#ffffff';fctx.fillRect(X-u/2,Y-u/2,u,u)}}
   fctx.globalAlpha=1}
