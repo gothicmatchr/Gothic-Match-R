@@ -348,7 +348,7 @@ function afterTurn(){rageHeal=false;
       Stat.multi(r.n);if(mine&&NIGHT_ON)nightF.multi+=({2:25,3:35,4:60})[r.n]||0;const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
-      resolve(r.gs,r.bonus,r.x,r.y,true,1,false,false);strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
+      surge=mine?r.n:1;resolve(r.gs,r.bonus,r.x,r.y,true,1,false,false);surge=1;strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial&&learnLv()>0)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
@@ -1769,7 +1769,7 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
 /* Damage to the enemy's HP lands as strikes on his body and armour (STRIKE_HP per strike), staggered into a flurry.
    No blood: steel sparks where armour is hit, pale dust on the body. */
 function strikeFx(d,p,now){if(d>0&&!foe.noSummon){power=Math.min(capOf(),power+d/(foePool*(foe.sumFill||SUMMON_FILL))*capOf())}if(!now)qDmg+=d||0;else if(phase!=='enemy')talAdd(0,d);if(foeHp<=0&&!finaleHit&&!foe.flees){finaleHit=true;if(now)killBlow();else killPending=true}if(d>=Math.max(40,foe.hp*.08)&&dreadN<2&&performance.now()-sayT>2600){dreadN++;say('dread',true)}  // they sense what the Envoy is
-const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strikeQ.length){killPending=false;killBlow()}return}const n=Math.max(1,Math.min(STRIKE_MAX,Math.round(d/STRIKE_HP))),r=base.getBoundingClientRect();
+const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strikeQ.length){killPending=false;killBlow()}return}const n=Math.max(1,Math.min(STRIKE_MAX+2*(surge-1),Math.round(d/STRIKE_HP*(1+.4*(surge-1))))),r=base.getBoundingClientRect();
   const arms=[...$('foe').querySelectorAll('.arm')].filter(el=>!el.classList.contains('off')),tp=p!==undefined&&p<4?$('foe').querySelector('.arm[data-p="'+p+'"]'):null;
   // each match strikes one spot (Jamil: they hit all sorts of weird areas): a cluster on the armour piece it cuts, or on the chest
   const tpOn=tp&&!tp.classList.contains('off'),spot=(el,R,bx)=>{for(let k=0;k<40;k++){const x=R.left+R.width*(bx[0]+Math.random()*bx[1]),y=R.top+R.height*(bx[2]+Math.random()*bx[3]);if(pixHit(el,x,y))return[x,y]}return[R.left+R.width*(bx[0]+bx[1]/2),R.top+R.height*(bx[2]+bx[3]/2)]};
@@ -1777,7 +1777,7 @@ const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strik
   for(let i=0;i<n;i++){let x=0,y=0;const onArm=tpOn&&Math.random()<.8,el=onArm?tp:base,A=onArm?armSpot:fleshSpot,rad=cell*.5;
     for(let k=0;k<30;k++){const a=Math.random()*6.283,q=Math.sqrt(Math.random())*rad;x=A[0]+Math.cos(a)*q;y=A[1]+Math.sin(a)*q;if(pixHit(el,x,y))break;if(k===29){x=A[0];y=A[1]}}
     const arm=arms.some(el=>pixHit(el,x,y)),dir=Math.random()<.5?-1:1;
-    const s={x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)};
+    const s={x,y,a:dir*(.55+Math.random()*.5),t:-i*STRIKE_GAP,arm,len:cell*(.65+Math.random()*.45)*(1+.22*(surge-1)),sg:surge};
     if(now)strikes.push(s);else{if(strikeFrom&&phase!=='enemy'){const b=cv.getBoundingClientRect();s.ox=b.left+strikeFrom.x*b.width/N;s.oy=b.top+strikeFrom.y*b.height/N;s.mark=-(WISP_LAG+WISP_FLY)-(strikeQ.length%10)*.03}else s.mark=-(strikeQ.length%10)*.05;
       if(mv&&phase==='player'){const b=cv.getBoundingClientRect(),i=kindRow?kindRow.k.indexOf(railKind):-1;s.held=1;s.rx=b.left+(i>=0?(i+.5)*N/4:N/2)*b.width/N;s.ry=b.top+KROW_Y*b.height/N}  // charge (Jamil 4 Dec): during my move the sparks fly into the rail, not the foe
       if(strikeQ.length<24)strikeQ.push(s)}}
@@ -1785,18 +1785,19 @@ const base=$('foe').querySelector('.basec');if(!base||!d){if(killPending&&!strik
 // the held blows go off: all at once in a rapid burst, then he reels; armour they broke smashes off after the last one
 // the move is over: the charged sparks leave the rail for the foe together, with "Once." on a multi-strike (Jamil 4 Dec)
 let railKind;function releaseCharge(){const H=strikeQ.filter(s=>s.held),g=Math.min(.035,.5/Math.max(1,H.length));H.forEach((s,i)=>{s.held=0;s.ox=s.rx;s.oy=s.ry;s.mark=-WISP_FLY-i*g});if(H.length){holdT=0;quietT=STRIKE_DELAY}}
-function erupt(){const q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4);strikeQ=[];holdT=0;wince(qDmg>=Math.max(40,foe.hp*.06)||q.length>=6);
+let surge=1;  // which extra strike is landing (2 Twice .. 4 Four times): the impact grows each time (Jamil 4 Dec)
+function erupt(){const lv=Math.max(1,...strikeQ.map(s=>s.sg||1)),q=strikeQ.sort(()=>Math.random()-.5).slice(0,STRIKE_MAX+4+4*(lv-1));strikeQ=[];holdT=0;wince(qDmg>=Math.max(40,foe.hp*.06)||q.length>=6);
   if(qDmg>0){const r=$('foe').getBoundingClientRect();if(!TALLY)dmgNums.push({x:r.left+r.width*(.42+Math.random()*.16),y:r.top+r.height*.28,t:0,s:'-'+Math.round(qDmg),big:qDmg>=40});logIt('me','Blows land: '+Math.round(qDmg)+' damage')}qDmg=0;
   q.forEach((s,i)=>{s.t=-i*STRIKE_GAP;strikes.push(s)});
-  L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6));
+  L8('#fff2c4',.5,.4,.36,.4,.3+.35*Math.min(1,q.length/6)+.12*(lv-1));
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(q.length>=5){Sfx.boom(1);shake()}buzz(q.length>=5?[20,20,20,20,60]:30);
-  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep();shake('foe',true);buzz([30,20,60])}if(killPending){killPending=false;killBlow()}}
+  smashT=pendingSmash.size?(q.length-1)*STRIKE_GAP+.1:-1;renderFoe();if(railOnErupt){railOnErupt=false;railStep()}if(lv>1){shake('foe',true);if(lv>=3)shake('all',lv>=4);hitStop=Math.max(hitStop,.03*lv);buzz([25*lv,20,50*lv])}if(killPending){killPending=false;killBlow()}}
 function strikeTick(dt){
   if(strikeQ.length){holdT+=dt;quietT+=dt;for(const s of strikeQ)s.mark+=dt;if(!strikeQ.some(s=>s.held)&&(quietT>=STRIKE_DELAY&&strikeQ.every(s=>s.mark>=MARK_BEAT)||holdT>=STRIKE_WAIT_MAX)&&!(state==='falling'&&!boardSettled&&holdT<STRIKE_WAIT_MAX+.3))erupt()}  // not while the board refills (Jamil: watch the fill), but never held past ~1.5 s (Jamil 3 Dec: sparkles lingered up to 2.8 s)
   if(smashT>=0){smashT-=dt;if(smashT<0){for(const p of pendingSmash){const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el&&armDur[p]<=0){smash(el,p);el.classList.add('off')}}pendingSmash.clear()}}
   for(const s of strikes){s.t+=dt;if(s.t>=0&&!s.fired){s.fired=1;
-    burstFx(s.x,s.y,s.arm?['#eceef2','#c4cad2','#e8d08a','#ffffff']:['#f4ecdc','#d8ccb4','#a89880'],s.arm?6:4,cell*3);fxAnim('strike',s.x,s.y);
-    if(s.arm)Sfx.play('anvil',1.6+Math.random()*.15,.14,30);else Sfx.play('hit',1.45+Math.random()*.15,.16,30)}}
+    const g=s.sg||1;burstFx(s.x,s.y,s.arm?['#eceef2','#c4cad2','#e8d08a','#ffffff']:['#f4ecdc','#d8ccb4','#a89880'],Math.round((s.arm?6:4)*(1+.5*(g-1))),cell*3*(1+.2*(g-1)));fxAnim('strike',s.x,s.y);
+    if(s.arm)Sfx.play('anvil',1.6-.1*(g-1)+Math.random()*.15,.14+.03*(g-1),30);else Sfx.play('hit',1.45-.1*(g-1)+Math.random()*.15,.16+.03*(g-1),30)}}  // each extra strike lands heavier (Jamil 4 Dec): more, longer, lower cuts
   strikes=strikes.filter(s=>s.t<.28)}
 // a mark where a held blow will land: a small pixel glint that pops in and throbs while he stands still
 function drawMark(s){if(s.held){if(s.ox!==undefined&&s.mark<0&&s.mark>=-WISP_FLY)drawWisp(s,s.rx,s.ry);return}  // charging: into the rail, then gone
