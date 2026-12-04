@@ -1751,13 +1751,14 @@ function drawFx(){
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
    forth while you hold. Let go to stop it: inside the azure zone = perfect blow, beside it = weak, anywhere else = a glancing
    blow. Then the warhammer swings as before (crushAt). The zone moves each time. */
-function startAim(D){aim={r:D.r,c:D.c,g:D.g,x:0,dir:1,z:.22+Math.random()*.56,stop:-1,t:0};state='crushAim';buzz(15);Sfx.snap();boardDirty=true}
-function aimKind(a){const d=Math.abs(a.stop-a.z);return d<=CRUSH_ZONE/2?'perfect':d<=CRUSH_ZONE/2+CRUSH_NEAR?'weak':'fizzle'}
+function startAim(D){aim={r:D.r,c:D.c,g:D.g,x:0,dir:1,pass:0,inz:false,z:.22+Math.random()*.56,stop:-1,t:0};state='crushAim';buzz(15);Sfx.snap();boardDirty=true}
+function aimKind(a){if(a.timeout)return'fizzle';const d=Math.abs(a.stop-a.z);return d<=CRUSH_ZONE/2?'perfect':d<=CRUSH_ZONE/2+CRUSH_NEAR?'weak':'fizzle'}
 function stopAim(){if(!aim||aim.stop>=0)return;aim.stop=aim.x;aim.t=0;const k=aimKind(aim);buzz(k==='perfect'?[30,20,60]:25);
   if(k==='perfect')Sfx.gold(true,2);else if(k==='fizzle'){aim.g.dark=true;Sfx.fizzle()}else Sfx.clunk()}
 function aimTick(dt){const a=aim;if(!a)return;
   if(a.stop>=0){a.t+=dt;if(a.t>=.45){aim=null;if(a.g)a.g.dark=false;crushAt({r:a.r,c:a.c},aimKind(a))}return}
-  a.x+=a.dir*dt/CRUSH_SWEEP;if(a.x>=1){a.x=2-a.x;a.dir=-1}else if(a.x<=0){a.x=-a.x;a.dir=1}}
+  a.x+=a.dir*dt/CRUSH_SWEEP;if(a.x>=1){a.x=2-a.x;a.dir=-1}else if(a.x<=0){a.x=-a.x;a.dir=1}
+  const inz=Math.abs(a.x-a.z)<=CRUSH_ZONE/2;if(a.inz&&!inz&&++a.pass>=3){a.timeout=1;drag=null;stopAim()}a.inz=inz}  // no waiting forever (Jamil 4 Dec): the third pass through the zone fails it
 // the meter: a dark plaque across the board above (or below) the Crush gem, gold zone, weak bands, iron marker
 // Drawn on the screen-wide fx layer, always just above the held gem (the thumb comes from below, so above is always
 // in view); for the top rows it rises above the board over the enemy panel.
