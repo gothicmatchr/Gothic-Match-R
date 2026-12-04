@@ -63,6 +63,7 @@ Then: Jamil's playtest feedback and battle reports; then the pre-launch checklis
 store assets, privacy policy, closed test).
 
 ## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
+- August3's shown name = **Augustine** (Jamil 4 Dec; key stays August3; journal prose still says August).
 - Name = **Keller** in every text (Jamil 3 Dec); the key, files and code stay `Kell`. Whole frames live (3 Dec, Jamil's GPT revision: blue tweed cap,
   blue padded waistcoat, spiked club, gloves = bracer slot 80): art/raw/kell_w0,w1,w2,w4_gpt.png, `import_whole.py ramps.json Kell` (SWAP plate, HEADFREE cap; AA since removed).
 - Vane's lost agent, a captive "hand" guarding the cult's carts at the ropewalk (FOES last entry = fight=16, so other fight numbers stay).
