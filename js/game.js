@@ -264,10 +264,10 @@ let killBy=null,crossing=false;
 // damage numbers wear their source's colour (Jamil 1 Dec): my matches in the gem's colour (armour numbers a greyer shade of it),
 // the slingshot teal, the crush bronze; the foe's blows red, each summon/spell its own (arrows wood, knives steel, stones fire...)
 const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLING_COL='#7ff5e1',CRUSH_COL='#e0a050';
-const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],
+const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],[/Black tendrils/,'#9a6ad0'],
   [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs|Wrist knife/,'#ff8a6a']];
 const hitCol=l=>{for(const[r,c]of HIT_COL)if(r.test(l||''))return c;return '#ff5a6a'};  // the foe's own blows: red
-const OWN_IMPACT=/^(His men strike|Arrow barrage|Arrow, Andressa|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
+const OWN_IMPACT=/^(His men strike|Arrow barrage|Black tendrils|Arrow, Andressa|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
 const foeD=d=>{d=storyD(Math.round(d*FOE_DMG));return curseNow?Math.round(d/2):d};  // bites/Silent: same x1.3, story and curse as hurtMe (Jamil 4 Dec)
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
@@ -610,21 +610,17 @@ let wisps=[],famT=null;
    stops it. Poison (poisonTick) hits for POISON_HIT (10%) of max HP at the end of each of your turns (not free moves). */
 let vialQ=false,poison=0;
 // Dask's barrage: a flight of arrows rains onto the board (each smashes a gem, no gain for you), and the last of them find
-// you: VOLLEY_N arrows on the board, then foe.volleyDmg to your HP (a ward blocks it)
+// Dask (Jamil 4 Dec): breaks a cult vial, black tendrils lash my HP bar once (foe.vialDmg), then poison for VIAL_POISON of my turns
 let volley=null;
-function runVolley(){Stat.act('foe','summon: arrow barrage');state='lackey';say('lackey',true);buzz(40);
-  pop('<span style="color:#e0a030">'+foe.key+' calls down the arrows.</span>','foe');
-  const first=savedCleaves().slice(0,2).map(g=>g.y*N+g.x);  // the first arrows find saved cleave gems
-  const ks=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t<TYPES&&!first.includes(r*N+c))ks.push(r*N+c);
-  for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}ks.unshift(...first);
-  volley={t:0,hurt:false,a:ks.slice(0,VOLLEY_N).map((k,i)=>({r:Math.floor(k/N),c:k%N,t:-READ-i*.09,hit:false}))};
+function runVolley(){Stat.act('foe','summon: cult vial');state='lackey';say('lackey',true);buzz(40);
+  pop('<span style="color:#b48ae0">'+foe.key+' breaks a cult vial.</span>','foe');
+  volley={t:0,hurt:false,a:[]};
   Cameo.show(cameoArt('archers'),'archers');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley)Cameo.act(3)},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
-function volleyTick(dt){const V=volley;V.t+=dt;let one=0;
-  for(const a of V.a){a.t+=dt;if(!a.hit&&a.t>=VOLLEY_FALL){a.hit=true;const g=grid[a.r][a.c],br=cv.getBoundingClientRect();if(g.t===SP)vanishCleave(g,true);else{g.pop=true;g.burst=true;burstCell(a.c,a.r,g.t,false,true)}
-    burstFx(br.left+(a.c+.5)*cell,br.top+(a.r+.5)*cell,['#ffffff','#c8a070','#7a5a3a'],8,cell*3);bump(a.c+.5,a.r+.5,1.2,1.8);if(!one++)Sfx.hit(false);buzz(10)}}
-  if(!V.hurt&&V.a.every(a=>a.hit)){V.hurt=true;hurtMe(foe.volleyDmg||20,'Arrow barrage');flash($('vbMe'),'hurt');shake();
-    const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#ffffff','#c8a070'],14,r.width*.04)}
-  if(V.hurt&&V.t>V.a.length*.09+VOLLEY_FALL+.6){volley=null;Cameo.hide();popExtra=0;state='popping';popT=0}}
+function volleyTick(dt){const V=volley;V.t+=dt;
+  if(!V.hurt&&V.t>=READ+.2){V.hurt=true;hurtMe(foe.vialDmg||8,'Black tendrils');flash($('vbMe'),'hurt');shake();Sfx.hit(false);buzz([30,20,60]);
+    const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#16101c','#3a2450','#9a6ad0'],lowFx?8:16,r.width*.05);
+    poison=Math.max(poison,VIAL_POISON);renderMe();pop('<span style="color:#9ab060">Poisoned.</span><small>'+poison+' turns</small>','foe')}
+  if(V.hurt&&V.t>READ+1){volley=null;Cameo.hide();popExtra=0;state='popping';popT=0}}
 function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=a.t/VOLLEY_FALL,u=Math.max(2,Math.round(cell/20)),x=Math.round((a.c+.5)*cell+(1-k)*cell*.8),y=Math.round((a.r+.5)*cell-(1-k)*cell*4),L=Math.round(cell*.9);
     if(spOk()){spr(ctx,13,Math.floor(a.t*12)%4,x,y-L/2);continue}
     ctx.fillStyle='#0a080c';ctx.fillRect(x-u*2,y-L-u,u*4,L+u*4);                                     // dark outline so it reads over any gem

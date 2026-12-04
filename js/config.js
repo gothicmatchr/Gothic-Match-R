@@ -134,7 +134,7 @@ const DANGER=.25;
 // In Morwen's danger state Silent's eyes burn red and she steals this many times her usual HP
 const DANGER_STEAL=1.5;
 // Poor Jack's vial: poisoned for POISON_TURNS of your turns, each ending with POISON_HIT of max HP lost (no ward stops it)
-const POISON_TURNS=3,POISON_HIT=.1;
+const POISON_TURNS=3,POISON_HIT=.1,VIAL_POISON=2;  // Dask's vial: 2 turns
 // August's Cross Slash: chance on each of his turns, and the weight of the shattered gems as his blows
 const CROSS_CHANCE=.6,CROSS_MULT=.5;
 // Secret assist (help only, game.js): ASSIST_MAX its ceiling (0..1), ASSIST_EASE how far it moves toward its target each of
