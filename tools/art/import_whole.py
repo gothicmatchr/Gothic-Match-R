@@ -28,7 +28,7 @@ import os
 S = []  # S[state][frame]; a state with no sheet (a piece the foe doesn't wear, e.g. Harrow's faulds) repeats the one before
 for s in range(5): S.append(panels(f'art/raw/{low}_w{s}_gpt.png') if os.path.exists(f'art/raw/{low}_w{s}_gpt.png') else S[-1])
 # GPT swings with the wrong hand in some frames: mirror them, then put the unmirrored head back (ponytail stays its side)
-MIRROR = {'Varro': ({2, 5}, .30)}  # frames, head depth as a share of the panel height below the head top
+MIRROR = {}  # Varro's old sheet: ({2, 5}, .30); the 4 Dec sheet keeps the knife in one hand  # frames, head depth as a share of the panel height below the head top
 if KEY in MIRROR:
   fr, hd = MIRROR[KEY]
   for st in {id(x): x for x in S}.values():
