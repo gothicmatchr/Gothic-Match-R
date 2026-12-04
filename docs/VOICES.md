@@ -46,8 +46,20 @@ scene) is fine as it is: never edit it.
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again.
 - **Aisling**: soft questions that cut; calls Raphon "angel".
-- **Zabulon**: furious at being summoned, even more so at the sight of an angel; water imagery.
+- **Zabulon**: believes it is the highest being under God. Hates the sight of the two angels (Raphon, August), but shows
+  disgust and disdain, not rage: cold, bored, superior; full stops, no exclamation marks; water imagery (Jamil 4 Dec).
 - **Mutt**: no lines.
+
+## Who knows whom (Jamil 4 Dec): reveal it a little at a time
+- The cult hired a seasoned mercenary crew as its muscle, led by **Jack Lorcan and Isolde**, with **Andressa** and **Kostya**.
+  That is why they all know each other. They look after their own and never put each other in danger; Kostya is no good
+  alone (Andressa minds him; Isolde keeps him in the chapel cellar, out of harm). Nobody in the crew is coerced.
+- **Harrow** is a tier below: paid to keep Hastinges in line, off the shore and away from the caves; the hired swords look
+  down on him. **Harrow and Captain Oren** are smugglers together of twenty years (Oren's rum in Harrow's pub).
+- Seeds, early to late: Poor Jack's "Andi" slip; Harrow "Jack sent you?", "hired swords", "The Captain's rum"; Keller "the grey
+  men never touch them"; Andressa minding Kostya (prelude), Kostya's "Isolde? A cousin"; Oren names Harrow; Lorcan names
+  his crew; Isolde says it plainly (all four took the contract); Aisling "I hired swords; love bought them back".
+- Still to write (Jamil): Dask's and Miguel's stories.
 
 ## On-board text is Raphon's thoughts (Jamil)
 Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and

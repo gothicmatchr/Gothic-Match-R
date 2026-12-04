@@ -524,9 +524,9 @@ const LACKEY={name:'Andressa',radius:2,
   aim:["I see it. Hold still.","That one, then.","Steady... steady.","Breathe out. Loose."],
   special:["Pretty bauble. Mine now.","That glitter won't save you.","Trinket. Gone."],
   none:["No baubles to break. This'll do, then.","Nothing worth the arrow. Still."],
-  sorry:["Sorry. He pays me.","Forgive me. Hold still.","Not personal. Sorry."],
-  // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
-  cult:{special:["Forgive me. They have Kostya.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
+  sorry:["Sorry. He needs me.","Forgive me. Hold still.","Not personal. Sorry."],
+  // for Isolde (Jamil 4 Dec): Andressa is in Jack and Isolde's hired crew; Kostya is kept safe in the chapel cellar
+  cult:{special:["For Isolde. Sorry.","Hold still. I'll make it clean.","Kostya's safe. You're not."],
     none:["Don't make me do this twice.","Kostya would laugh at the pair of us."]}};
 /* ---------- Morwen's eldritch blast ----------
    When one of her moves reaches a Third strike, the screen darkens and she screams the spell: a bolt of violet wisps

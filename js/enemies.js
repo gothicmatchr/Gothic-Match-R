@@ -108,7 +108,7 @@ Object.assign(ENEMY_LINES.Dask,{
 // prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
   "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Kostya of Szarronetska, terror of the Szarron road!",
-  "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She does not look as if she chose this road either.)",
+  "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She keeps Kostya in the corner of her eye, the way one minds a younger brother near deep water.)",
   "Turn out your purse, or run. ...Running is fine. Kostya is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
   "(A decrepit chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. Once I tended these candles. Now they tend to me.",
@@ -139,26 +139,26 @@ Object.assign(ENEMY_LINES.Dask,{prelude:[
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure you. I measured. Now I finish it."],
   armour:["Real steel this time. It'll hold.","Cult scale, bought with stolen cargo. It holds."],hurt:["Poor Jack would've folded. I don't.","I know what you are. I planned for it."],
-  attack:["Nothing personal. Truly, this time.","For the Lady. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for you, not for them."],
+  attack:["Nothing personal. Truly, this time.","For the pay. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for you, not for them."],
   crack:["Mind the ground, city-folk.","That's what a pick's for.","Dig yourself out of that.","Real work, this. Not begging."],
   low:["They said you'd be weary by now. You're not. Nor am I.","I measured you short. I can still win this."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
   flinch:["Tch. That light."],triumph:["Didn't see that coming, did you?","Poor Jack never hit like that."],taunt:["Waiting won't save either of us.","Go on. I've seen you think."],
   dread:["That's the blow I saw in the alley. Only now you mean it.","So that's the full weight of it. Good. Now I know."],beaten:["Enough. You have it."],broken:["Toughest job I ever took. I thought I had it."],
   vial:["Cult brew this time. Worse than gutter water.","Breathe deep, city-folk!"],
   prelude:["(On the road down to the bay a familiar figure waits. Poor Jack. Only he stands straight now, no crutch, no limp, in real armour.) Surprised? The limp was for you. I was sent to measure you, and I did.",
-    "Jack Lorcan, captain of the Lady's faithful. The hunger was real, though. So is Mutt.",
+    "Jack Lorcan. The Lady hires swords, and I captain hers. The hunger was real, though. So is Mutt.",
     "I told them what you are. They sent me anyway. Hardest job I've had, city-folk, and I mean to win it."]};
 // Isolde: the cult's enforcer, Jack Lorcan's partner. Cold, precise, protective of Jack; she knows what the Envoy is and fights anyway.
-ENEMY_LINES.Isolde={intro:["You hurt him. Jack says you were kind about it. I won't be.","The Lady's enforcer, and you the thing she warned of. Good. A clear target."],
+ENEMY_LINES.Isolde={intro:["You hurt him. Jack says you were kind about it. I won't be.","The Lady pays me to stop the thing she warned of. Good. A clear target."],
   armour:["Leather mends. You won't.","Cut all you like. I was never one for armour."],hurt:["Noted.","Again, and I stop being polite."],
   attack:["Steel first.","And the dark after.","Hold still. It's kinder."],heal:["Breathe. Then finish it."],rage:["You should have let him go. Now I'll not let you."],
-  lackey2:["Andressa. Loose, or Kostya hangs.","Shoot, archer. Remember the cellar.","Your captain's breathing because you are shooting. Shoot."],lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
+  lackey2:["Andi. Loose.","Now, archer. I've got the front.","Like the old days, Andi. Shoot."],lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
   low:["I know what you are. I'm still not running.","Jack, take Mutt and go. I'll be right behind."],flinch:["Tch. Holy light. Of course."],
   triumph:["Steel and shadow. Feel both?","That's the edge they gave me. Like it?","I don't miss twice."],
   taunt:["Thinking about it won't make it hurt less.","Jack talks. I don't. Move.","Hurry. Someone's waiting for me."],
   dread:["That... was not a mortal's arm.","So that's what Jack saw in the alley.","Every rumour was true. Wonderful."],
   beaten:["Fine. Enough. ...Is he safe?"],broken:["Death in a cloak. ...Let me live. Jack's waiting."],
-  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Lady's enforcer. And Jack's, which matters more tonight.",
+  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Lady pays for my blade. Jack has the rest of me, and that matters more tonight.",
     "Jack told me about the alley. You walked off Mutt's teeth like nothing. He doesn't scare easy. He was scared.",
     "Turn back and live. One more step toward my Jack and we'll see how hard you are to kill."]};
 // Aisling: a temptress who would rather convert than kill. Silk-voiced, reasonable, cruel underneath.
@@ -271,18 +271,18 @@ ENEMY_LINES.Miguel={intro:["¿Qué? ¿Quién eres? Nobody comes to my rock! Nobo
   prelude:["(A rocky island off the coast, the next afternoon, under a grey sky. Dask's boat scrapes the shingle below an old fort; braziers smoke on the wall, and a man in a leather coat stands among them, a rapier at his hip.)",
     "¡Hombres! To the wall! A visitor on my rock, in Dask's boat.",
     "You will leave the way you came, extranjero. Over the wall. ¡En garde!"]};
-ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the first face I see is Heaven's hound!","You were so busy killing your own kin. I needed every hour of it."],
-  armour:["Steel! Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before your kind had names.","Curse you! You hit like a believer."],
+ENEMY_LINES.Zabulon={intro:["Raphon. Dragged up through their font, and the first face I see is Heaven's hound. How dreary.","You were so busy killing your own kin. I needed every hour of it."],
+  armour:["Steel. Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["Again. I have been drowning since before your kind had names.","You hit like a believer. How common."],
   attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The font is deep. I drink.","Every blessing they ever said over this water, I swallow."],
-  rage:["Enough singing! Let them hear the sea instead.","I will pull this house into the bay, stone by stone."],low:["You would drown for them? For these?","Strange. I thought your kind could not be frightened."],
+  rage:["Enough singing. Let them hear the sea instead.","I will pull this house into the bay, stone by stone."],low:["You would drown for them? For these?","Strange. I thought your kind could not be frightened."],
   beaten:["The water is clean again. For now."],broken:["Bare. Like the day they threw me down. You were there for that too."],
   dread:["There it is. What they made you for.","Ah. Not a soldier. A sword."],
-  lackey:["The sea stands up.","Which way is down, Raphon? I say.","Let the tide decide."],flinch:["Your light! Out of my water!"],
-  triumph:["Kneel! Everyone kneels in deep water.","Sink, little lieutenant."],taunt:["Your hymns are running out. My tide is not.","Look at them, Raphon. They think it is part of the mass."],
+  lackey:["The sea stands up.","Which way is down, Raphon? I say.","Let the tide decide."],flinch:["Keep your light out of my water."],
+  triumph:["Kneel. Everyone kneels in deep water.","Sink, little lieutenant."],taunt:["Your hymns are running out. My tide is not.","Two of you on one coast. The air is thick with you.","Look at them, Raphon. They think it is part of the mass."],
   prelude:["(Sunday morning, the twelfth. The cathedral of the twelfth, across the bay. The bells have stopped and the Cardinal lifts the water to bless it.)",
     "(The font is black to the brim. It does not spill down. It spills sideways, along the nave, toward the sea.)",
     "You broke the glass, Raphon. An empty glass. Your kin saw to that, one hour at a time.",
-    "Twelve of you came down. One of me was dragged up!"]};
+    "Twelve of you came down to wipe their noses. One of me was dragged up. One was enough."]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 // bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
 const BARE_LINES={

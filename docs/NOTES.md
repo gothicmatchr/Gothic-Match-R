@@ -440,6 +440,8 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
   old under the bay (Aisling, "the Lady", served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
   Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
+- **The hired crew** (Jamil 4 Dec): Jack Lorcan and Isolde lead a seasoned mercenary crew (Andressa, Kostya) the cult hired
+  as muscle; Harrow is a paid local tier below them and Oren's smuggling partner. Who knows whom + where it is seeded: docs/VOICES.md.
 - **The finale declaration and endless lives** (Jamil): the Envoy says almost nothing all game; after August3's prelude a
   scene (`STORY.declare`, `{reveal}` node) shows their true self (hood thrown back, pale-gold hair, halo: `Envoy.art(true)`)
   declaring for God against August. In that fight you cannot lose: once the one cheat of death is spent, dying shows
