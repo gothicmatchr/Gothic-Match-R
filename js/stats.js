@@ -5,31 +5,34 @@
 // the chain length, multi-strike count and the gem kinds matched. Stat.report() writes a header (enemy, HP, relics, edges),
 // one line per action grouped by turn, and totals (damage dealt and taken by source, heals, gold, specials, breaks).
 const Stat=(()=>{
-  let B=null,cur=null,snap=null;const all=[];  // all: past battle reports this session (last 8)
+  let B=null,cur=null,lag=null,snap=null;const all=[];  // all: past battle reports this session (last 8)
   const KN=['Diamond','Shield','Plus','Coin','Square','Goblet'];
   const now=()=>performance.now();
   function take(){return{fh:foeHp,ar:armDur?armDur.slice():[],hp,g:money}}
   function begin(retry){if(B&&B.acts.length)end('abandoned');
     B={foe:foe.name,key:foe.key,pn:[0,1,2,3].map(i=>PIECES[i]),max:foe.hp,every:foe.every||EVERY,retry:!!retry,t0:now(),hp0:hp,g0:money,ar0:armDur.slice(),
-       relics:Prog.p.equipped.slice(),edges:[],acts:[],pturn:0,eturn:0,minHp:hp,res:null};cur=null;snap=take()}
+       relics:Prog.p.equipped.slice(),edges:[],acts:[],pturn:0,eturn:0,minHp:hp,res:null};cur=null;lag=null;snap=take()}
   function edge(n){if(B)B.edges.push(n)}
   // start a new labelled action (who: 'you' | 'foe' | 'sys')
-  function act(who,label){if(!B)return;if(cur)tick();open(who,label)}
+  function act(who,label){if(!B)return;if(cur||lag)tick();open(who,label)}
+  // a move whose blows are still in flight when its turn closes (a Flurry's last strikes, the final blow) keeps their damage
+  const flying=()=>typeof strikeQ!=='undefined'&&(strikeQ.length>0||!!replay||!!killPending||/^replay/.test(state));
+  const tg=()=>cur||(lag&&flying()?lag:null);
   function open(who,label){const ph=(typeof phase!=='undefined'&&phase==='enemy')||(typeof state!=='undefined'&&/^enemy/.test(state))||(who==='foe'&&label==='move')?'foe':'you';cur={who,label,ph,turn:ph==='foe'?B.eturn:B.pturn,t:((now()-B.t0)/1000),
-      fd:0,fh:0,ad:[0,0,0,0],md:0,mh:0,gold:0,chain:1,multi:0,kinds:{},notes:[]};B.acts.push(cur)}
-  function note(s){if(!cur)return;const i=cur.notes.findIndex(n=>n===s||n.startsWith(s+' ×'));if(i<0)cur.notes.push(s);else{const k=+(cur.notes[i].split(' ×')[1]||1)+1;cur.notes[i]=s+' ×'+k}}  // a repeat counts (two steals in a double move: 'stole 9 gold ×2')
+      fd:0,fh:0,ad:[0,0,0,0],md:0,mh:0,gold:0,chain:1,multi:0,kinds:{},notes:[]};B.acts.push(cur);lag=null}
+  function note(s){const c=tg();if(!c)return;const i=c.notes.findIndex(n=>n===s||n.startsWith(s+' ×'));if(i<0)c.notes.push(s);else{const k=+(c.notes[i].split(' ×')[1]||1)+1;c.notes[i]=s+' ×'+k}}  // a repeat counts (two steals in a double move: 'stole 9 gold ×2')
   function mark(res){if(B&&!B.res)B.res=res}
-  function chain(n){if(cur)cur.chain=Math.max(cur.chain,n)}
-  function multi(n){if(cur)cur.multi=Math.max(cur.multi,n)}
-  function kinds(gs){if(!cur)return;for(const g of gs)if(g.t<6)cur.kinds[g.t]=(cur.kinds[g.t]||0)+1}
-  function turn(who){if(!B)return;tick();if(who==='you')B.pturn++;else B.eturn++;cur=null}
+  function chain(n){const c=tg();if(c)c.chain=Math.max(c.chain,n)}
+  function multi(n){const c=tg();if(c)c.multi=Math.max(c.multi,n)}
+  function kinds(gs){const c=tg();if(!c)return;for(const g of gs)if(g.t<6)c.kinds[g.t]=(c.kinds[g.t]||0)+1}
+  function turn(who){if(!B)return;tick();if(who==='you')B.pturn++;else B.eturn++;lag=cur;cur=null}
   function tick(){if(!B||!snap||typeof foeHp==='undefined')return;const s=take();
-    if(!cur&&(s.fh!==snap.fh||s.hp!==snap.hp||s.g!==snap.g||s.ar.some((v,i)=>v!==snap.ar[i])))open('sys',typeof phase!=='undefined'&&phase==='enemy'?'(enemy)':'(slide)');
-    if(cur){const d=s.fh-snap.fh;if(d<0)cur.fd-=d;else cur.fh+=d;
-      s.ar.forEach((v,i)=>{const dd=(snap.ar[i]||0)-v;if(dd>0)cur.ad[i]+=dd;if(v<=0&&snap.ar[i]>0)cur.notes.push(PIECES[i]+' broken');if(v>0&&snap.ar[i]<=0)cur.notes.push(PIECES[i]+' restored')});
-      const h=s.hp-snap.hp;if(h<0)cur.md-=h;else cur.mh+=h;cur.gold+=s.g-snap.g}
+    let c=tg();if(!c&&(s.fh!==snap.fh||s.hp!==snap.hp||s.g!==snap.g||s.ar.some((v,i)=>v!==snap.ar[i]))){open('sys',typeof phase!=='undefined'&&phase==='enemy'?'(enemy)':'(slide)');c=cur}
+    if(c){const d=s.fh-snap.fh;if(d<0)c.fd-=d;else c.fh+=d;
+      s.ar.forEach((v,i)=>{const dd=(snap.ar[i]||0)-v;if(dd>0)c.ad[i]+=dd;if(v<=0&&snap.ar[i]>0)c.notes.push(PIECES[i]+' broken');if(v>0&&snap.ar[i]<=0)c.notes.push(PIECES[i]+' restored')});
+      const h=s.hp-snap.hp;if(h<0)c.md-=h;else c.mh+=h;c.gold+=s.g-snap.g}
     B.minHp=Math.min(B.minHp,s.hp);snap=s}
-  function end(res){if(!B)return;tick();B.res=res;B.t1=now();B.hp1=hp;B.fh1=foeHp;B.g1=money;all.push(B);if(all.length>8)all.shift();B=null;cur=null}
+  function end(res){if(!B)return;tick();B.res=res;B.t1=now();B.hp1=hp;B.fh1=foeHp;B.g1=money;all.push(B);if(all.length>8)all.shift();B=null;cur=null;lag=null}
   const sum=(xs,f)=>xs.reduce((a,x)=>a+f(x),0),r0=v=>Math.round(v);
   function line(a,pn){pn=pn||PIECES;const K=Object.entries(a.kinds).map(([k,n])=>KN[k]+'×'+n).join(' '),ad=sum(a.ad,v=>v),bits=[];
     if(a.fd)bits.push('foe −'+r0(a.fd)+' HP');if(ad)bits.push('armour −'+r0(ad)+' ('+a.ad.map((v,i)=>v?pn[i].split(' ')[0]+' '+r0(v):'').filter(Boolean).join(', ')+')');
