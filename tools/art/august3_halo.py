@@ -15,6 +15,23 @@ if not os.path.exists(HP):
   ys, xs = np.nonzero(keep); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
   h = np.zeros_like(w); h[keep] = w[keep]; Image.fromarray(h[y0:y1, x0:x1]).save(HP, optimize=True)
   w[keep] = 0; Image.fromarray(w).save(WP, optimize=True); print('halo', x1 - x0, 'x', y1 - y0)
+# Solid ring (Jamil 4 Dec: GPT's thin ring read faint): a band 3 px thick seen from slightly above, the near (lower) half
+# bright gold with a glint, the far half a shade darker, dark gold outline; colours = the cut halo's own gold.
+RX, RY, T = 22, 7, 3.2
+OUT, G = (42, 28, 10), [(107, 78, 30), (160, 122, 50), (201, 162, 74), (232, 208, 138), (255, 242, 196)]
+W2, H2 = 2 * RX + 2, 2 * RY + 2; cx, cy = W2 / 2 - .5, H2 / 2 - .5
+yy, xx = np.mgrid[0:H2, 0:W2]; d = np.hypot((xx - cx) / RX, (yy - cy) / RY)
+band = (d <= 1) & (d >= 1 - T / RY * .55 - (1 - abs(yy - cy) / RY) * 0) & (np.hypot((xx - cx) / (RX - T), (yy - cy) / (RY - T * .75)) >= 1)
+img = np.zeros((H2, W2, 4), np.uint8)
+for y, x in zip(*np.nonzero(band)):
+  near = yy[y, x] > cy; edge = 1 - abs(xx[y, x] - cx) / RX  # 0 at the sides, 1 at the middle
+  k = (3 if near else 2) + (1 if edge > .45 else 0) + (1 if near and edge > .8 else 0)
+  inner = np.hypot((x - cx) / (RX - T), (y - cy) / (RY - T * .75)) < 1.18
+  if inner and near: k = max(k - 1, 0)  # the inside lip of the near half sits in shade
+  img[y, x] = (*G[min(k, 4)], 255)
+m = img[..., 3] > 0; ring = ndimage.binary_dilation(m, np.ones((3, 3))) & ~m
+img[ring] = (*OUT, 255)
+Image.fromarray(img).save(HP, optimize=True); print('solid halo', W2, 'x', H2)
 f = np.asarray(Image.open(FP).convert('RGBA')).astype(int); out = []
 for k in range(f.shape[0] // 159):
   c = f[k * 159:(k + 1) * 159, 0:180]; r, g, b, a = (c[..., i] for i in range(4))
