@@ -168,7 +168,7 @@ ENEMY_LINES.Aisling={intro:["There you are. Heaven's hound, off the leash at las
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for you.","Stay. Good."],
   low:["You could stop. No one in Heaven is watching.","Why fight for them? They never once asked what you wanted."],
   flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now you know how we feel.","I told you I'd be gentle. I lied."],
-  taunt:["Take your time. Think about who sent you, and why.","Every cardinal you've guarded, every order you've carried out. Worth it?","I can wait. I've waited all my life for you."],
+  taunt:["Take your time. Think about who sent you, and why.","Hush. The candles are talking about you.","Every cardinal you've guarded, every order you've carried out. Worth it?","I can wait. I've waited all my life for you."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. You are beautiful angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made you perfect, and then they made you obey. I pity you."],
   prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in white and gold sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the Lady the faithful kneel to.",

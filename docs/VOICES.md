@@ -45,7 +45,8 @@ scene) is fine as it is: never edit it.
 - **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again.
-- **Aisling**: soft questions that cut; calls Raphon "angel".
+- **Aisling**: soft questions that cut; calls Raphon "angel". The maddest of them all (Jamil 4 Dec): everyone, Dask and the
+  crew included, is afraid of her; nobody asks her anything. Hint it in others' lines (they go quiet, won't ask); she stays soft.
 - **Zabulon**: believes it is the highest being under God. Hates the sight of the two angels (Raphon, August), but shows
   disgust and disdain, not rage: cold, bored, superior; full stops, no exclamation marks; water imagery (Jamil 4 Dec).
 - **Mutt**: no lines.
