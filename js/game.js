@@ -125,7 +125,7 @@ const ready=t=>shown[t]>=GEMS[t].cap;
 let myTurnN=0,fullAt={};
 function renderGauges(){for(const t of ATK){if(shown[t]>gauge[t])shown[t]=gauge[t];if(!ready(t))delete fullAt[t];else if(fullAt[t]===undefined)fullAt[t]=myTurnN}
   $('gauges').querySelectorAll('.g').forEach((b,j)=>{const t=ATK[j];b.querySelector('i').style.width=(shown[t]/GEMS[t].cap*100)+'%';b.style.setProperty('--f',Math.min(1,shown[t]/GEMS[t].cap));b.classList.toggle('full',ready(t));b.classList.toggle('chained',!powerOn(t)||arriving.has(t));const cc=b.querySelector('canvas.ch');if(cc){const a=chestArt(t,Math.min(1,shown[t]/GEMS[t].cap),ready(t));if(cc._a!==a){cc._a=a;cc.width=a.width;cc.height=a.height;cc.getContext('2d').drawImage(a,0,0)}}b.classList.toggle('nudge',ready(t)&&myTurnN-fullAt[t]>=2)})}
-function wardFx(){Sfx.fx('ward_block');const r=$('vbMe').getBoundingClientRect();fxAnim('block',r.left+r.width/2,r.top+r.height/2)}
+function wardFx(){Sfx.fx('ward_block');const v=$('vbMe'),r=v.getBoundingClientRect();fxAnim('block',r.left+r.width/2,r.top+r.height/2);if(ART2){v.classList.remove('shed');void v.offsetWidth;v.classList.add('shed');setTimeout(()=>v.classList.remove('shed'),550)}}
 function addMoney(d){money=Math.max(0,money+d);hud();try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}}
 function hud(){$('money').textContent=money}
 // Every enemy action also goes to the toast, queued so quick ones (gold stolen + heal + strike) each stay readable.
@@ -2234,7 +2234,7 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
       if(n<GOBLET_N){nudge(b);Sfx.clunk();buzz(15);pop('<span style="color:#ff9ad5">'+GEMS[STAR].n+' power</span><small>Needs '+GOBLET_N+' diamonds on the board</small>');return}}
     Stat.act('you','chalice ('+(t===STAR?'Goblet':GEMS[t].n)+')');gauge[t]=shown[t]=0;gq[t]=[];riposte();if(t===4)startSelect(t);else if(t===STAR)gobletBlast();else{Sfx.bucket();flash(b,'fire')}  // buckets no longer damage the enemy
     // bucket bonuses fly to where they land instead of being described
-    if(t===1){ward=1;Sfx.fx('ward');const w=ART2?$('vbMe'):$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}
+    if(t===1){ward=1;Sfx.fx('ward');if(ART2){const w=$('vbMe');w.classList.add('wwait');renderMe();flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('wwait');Sfx.clunk()})}else{const w=$('wardTag');renderMe();w.classList.add('due');flyIcon(b,w,wardIco(),1,()=>{w.classList.remove('due');const r=w.getBoundingClientRect();spellAnim(8,r.left+r.width/2,r.top+r.height/2)})}}
     if(t===3){money+=15;try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}flyIcon(b,$('money').parentNode,icons[3],5,hud)}
     const hl=Math.min(Math.round(roundMax*BUCKET_HEAL),MAXHP-hp);if(hl>0){hp+=hl;flyIcon(b,$('vbMe'),icons[GREEN],3,renderMe)}
     renderGauges();if(foeHp<=0)win()}));

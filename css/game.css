@@ -642,7 +642,20 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 
 /* the ward is the HP bar's frame (a bright steel-blue double rim), not a badge (Jamil, Dec 2026) */
 .art2 .hudL #wardTag{display:none}
-.art2 .vbar.warded{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #0a080c,0 0 0 3px #8fc8ff,0 0 0 5px #3e6ed0,0 0 0 6px #0a080c}
+/* Ward = steel plating (Jamil 4 Dec): segmented plates slide down over the bar's gold frame; when the ward blocks they fall away (.shed) */
+.vbar .plate{display:none}
+.art2 .vbar .plate{position:absolute;left:-4px;right:-4px;top:-6px;bottom:-6px;pointer-events:none;z-index:2;
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,4px 6px,4px calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) 6px,4px 6px)}
+.art2 .vbar .plate::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(#eceef2 0 1px,#9aa2ae 1px 4px,#2e3240 4px 6px) top/100% 6px no-repeat,linear-gradient(#2e3240 0 1px,#9aa2ae 1px 5px,#4a505e 5px 6px) bottom/100% 6px no-repeat,
+    linear-gradient(90deg,#1c1e26 0 1px,#c4cad2 1px 2px,#6e7684 2px 3px,#1c1e26 3px calc(100% - 3px),#6e7684 0 calc(100% - 2px),#4a505e 0 calc(100% - 1px),#1c1e26 0),
+    #1c1e26}
+.art2 .vbar .plate::after{content:"";position:absolute;left:0;right:0;top:6px;bottom:6px;
+  background:repeating-linear-gradient(transparent 0 10px,#c4cad2 10px 11px,#1c1e26 11px 12px)}
+.art2 .vbar.warded:not(.wwait) .plate{display:block;animation:plateOn .45s steps(9) both}
+.art2 .vbar.shed .plate{display:block;animation:plateOff .5s steps(5) forwards}
+@keyframes plateOn{from{transform:translateY(-14px);clip-path:polygon(evenodd,0 0,100% 0,100% 0,0 0,0 0,4px 6px,4px 6px,calc(100% - 4px) 6px,calc(100% - 4px) 6px,4px 6px)}}
+@keyframes plateOff{to{transform:translateY(18px);opacity:0}}
 /* Summon portrait (Jamil, Dec 2026): Jack and Andressa share one ornate frame, same size and place, hanging on two short chains
    under the summon bar, never over the foe's head (Varro's and Isolde's heads start 130+ px in). Content box = an 86x67 portrait
    at half the foes' pixel size (foes: stage width / 180 per art px, so 86 art px = 23.89% of the width); fades in and out; Jack's stab jolts the frame toward my HP bar (translate only). Silent and Mutt keep their own moving sprites. */
