@@ -398,8 +398,7 @@ Work in this order:
 - Message strip (toast on the board's top edge) = only what words alone can say: pop() lines matching STRIP_QUIET (strikes!, broken,
   cracks, Five., Free., Good.) skip it (still logged, numbers still in feeds); any line max STRIP_REPEAT (2) a fight (stripOk);
   thoughts and lessons go through the queue so nothing overwrites a line mid-read; "Five." is a board title now.
-- Raphon's thoughts (think) no longer use the boxed strip: #thought, box-less italic, shown only in the quiet after the move
-  (thoughtTick: idle, blows landed, tally gone), dropped if a new move starts (moveN), fades on the next board touch.
+- Raphon's thought box (#thought, THOUGHTS) REMOVED (Jamil 4 Dec). Strip lines name the foe by story name: fn()/fv() in game.js (SHORT map; Grey Men plural verbs).
 - Strip = ticker (toast: lines slide in right, out left). Lines from my move wait while the board is busy (boardBusy) and play
   in the plan phase; dropped if a new move or the foe's turn starts first; the foe's turn runs live; duplicates collapse.
 - Foe blows (Jamil 4 Dec): Dask hit 4 -> 3.5, August2 hit 5 -> 3.5 (his eldritch edge doubles every blow).

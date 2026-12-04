@@ -685,12 +685,8 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 .stage.ko #hdLayer,.stage.ko #hdGlow,.stage.ko #hdFlame{opacity:.12!important;transition:opacity .12s}
 .art2 #foe canvas.hdrim{pointer-events:none;opacity:1!important}
 #rail{position:absolute;left:-4px;top:-4px;z-index:4;pointer-events:none;image-rendering:pixelated}  /* the top rail counter (drawKindRow in game.js) */
-/* Raphon's thoughts: no box, soft italic, slow fade (thoughtTick in game.js); sits above the board's top edge in the quiet after a move */
-.thought{position:fixed;left:50%;z-index:19;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;max-width:94vw;
   font:italic 15px/1.2 Marcellus,Georgia,serif;color:#e8dcc0;text-shadow:1px 0 #0a080c,-1px 0 #0a080c,0 1px #0a080c,0 -1px #0a080c,1px 1px #0a080c;
   opacity:0;transition:opacity .35s}
-.thought.on{opacity:.92;transition:opacity .9s}
-body.scening .thought{display:none!important}
 /* the strip as a ticker (toast in game.js): lines slide in from the right, the last one slides out left */
 .toast .tk{display:inline-block;animation:tkIn .38s ease-out}
 .toast .tk.out{position:absolute;left:10px;top:2px;animation:tkOut .38s ease-in forwards}
