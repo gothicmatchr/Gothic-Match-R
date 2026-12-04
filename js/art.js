@@ -606,7 +606,7 @@ const CAM_W=86,CAM_H=67,JACK_P=/[?&]classic/.test(location.search)?null:Object.a
 // GPT summon portraits (img/summons.png, tools/art/import_summons.py): one row per summon, 5 frames of 86x67 (idle, breath,
 // wind-up, strike, follow-through). Jack keeps the Lorcan crop until his GPT portrait is redrawn to match his model.
 const SUMMON_IMG=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/summons.png?v=dev'}),
-  SUMMON_ROW={mutt:0,archer:2,archers:3,portal:4,hounds:5,soldiers:6,hell:7};
+  SUMMON_ROW={mutt:0,jack:1,archer:2,vial:3,archers:3,portal:4,hounds:5,soldiers:6,hell:7,stool:8};
 function cameoArt(kind){if(SUMMON_IMG&&SUMMON_IMG.naturalWidth&&SUMMON_ROW[kind]!==undefined){const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';
     const x=c.getContext('2d'),R=SUMMON_ROW[kind];c.frame=i=>{x.clearRect(0,0,CAM_W,CAM_H);x.drawImage(SUMMON_IMG,i*CAM_W,R*CAM_H,CAM_W,CAM_H,0,0,CAM_W,CAM_H)};c.frame(0);return c}
 const c=document.createElement('canvas');c.width=CAM_W;c.height=CAM_H;c.className='cameo-art';const x=c.getContext('2d');x.imageSmoothingEnabled=false;

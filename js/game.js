@@ -265,9 +265,9 @@ let killBy=null,crossing=false;
 // the slingshot teal, the crush bronze; the foe's blows red, each summon/spell its own (arrows wood, knives steel, stones fire...)
 const DMG_TINT=['#ff6a5a','#8cbcff','#7fe39a','#f0cc66','#c8a0ff','#ff86b8'],SLING_COL='#7ff5e1',CRUSH_COL='#e0a050';
 const HIT_COL=[[/Diamonds burn/,'#ff6a5a'],[/Eldritch/,'#c89aff'],[/Flaming stone/,'#ff8a3a'],[/Black powder/,'#ffb050'],[/Cold wind/,'#bfe8ff'],[/Arrow/,'#d8c090'],[/Black tendrils/,'#9a6ad0'],
-  [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs|Wrist knife/,'#ff8a6a']];
+  [/Punish/,'#e8d08a'],[/chains/,'#aeb6c2'],[/Riposte/,'#d8dde4'],[/Jack stabs/,'#ff8a6a'],[/Thrown stool/,'#c8a070']];
 const hitCol=l=>{for(const[r,c]of HIT_COL)if(r.test(l||''))return c;return '#ff5a6a'};  // the foe's own blows: red
-const OWN_IMPACT=/^(His men strike|Arrow barrage|Black tendrils|Arrow, Andressa|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
+const OWN_IMPACT=/^(His men strike|Arrow barrage|Black tendrils|Thrown stool|Arrow, Andressa|Jack stabs|Eldritch knife|Flaming stone|Black powder|Cold wind|Punish)/;
 const foeD=d=>{d=storyD(Math.round(d*FOE_DMG));return curseNow?Math.round(d/2):d};  // bites/Silent: same x1.3, story and curse as hurtMe (Jamil 4 Dec)
 function hurtMe(d,label,backlash){
   if(ward&&!backlash){Stat.note('ward blocked a hit');ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+label+', stopped by my ward</small>','foe');const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');buzz(30);if(!backlash)enemyStrikeFx(0);return}
@@ -615,7 +615,7 @@ let volley=null;
 function runVolley(){Stat.act('foe','summon: cult vial');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#b48ae0">'+foe.key+' breaks a cult vial.</span>','foe');
   volley={t:0,hurt:false,a:[]};
-  Cameo.show(cameoArt('archers'),'archers');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley)Cameo.act(3)},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
+  Cameo.show(cameoArt('vial'),'vial');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley)Cameo.act(3)},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
 function volleyTick(dt){const V=volley;V.t+=dt;
   if(!V.hurt&&V.t>=READ+.2){V.hurt=true;hurtMe(foe.vialDmg||8,'Black tendrils');flash($('vbMe'),'hurt');shake();Sfx.hit(false);buzz([30,20,60]);
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#16101c','#3a2450','#9a6ad0'],lowFx?8:16,r.width*.05);
@@ -845,13 +845,13 @@ function drawWind(){if(bfxOk())return drawWindArt();const W=wind,u=Math.max(2,Ma
       ctx.globalAlpha=layer?.62:.78;ctx.strokeStyle=layer?'#d8e8df':'#263b50';ctx.lineWidth=layer?u:cell*.13;ctx.lineCap='square';ctx.stroke()}}
   ctx.globalAlpha=1;ctx.lineCap='butt';
   const flecks=lowFx?4:9;for(let i=0;i<flecks;i++){const x=((W.t*cell*3+i*cell*1.31)%(size+cell))-cell*.5,y=((i*47+Math.sin(W.t*3+i)*cell*.4)%size),s=(i%3+1)*u;ctx.fillStyle=i%3?'#b9d6dc':'#e8d08a';ctx.globalAlpha=.45+(i%2)*.2;ctx.fillRect(Math.round(x),Math.round(y),s,u);ctx.fillRect(Math.round(x+s),Math.round(y-u),u,s)}ctx.globalAlpha=1}
-// Harrow's summon: a knife hidden up his sleeve flicks out and he goes at you with it (WRIST_STABS of WRIST_DMG; a ward stops one)
-function runWristKnife(){Stat.act('foe','summon: wrist knife');state='lackey';say('lackey',true);buzz(40);
-  pop('<span style="color:#c9d0d8">'+foe.key+' has a knife up his sleeve.</span>','foe');let n=0;
-  const stab=()=>{if(state!=='lackey')return;const f=$('foe');f.classList.remove('flinch');Pose.strike&&Pose.strike();hurtMe(WRIST_DMG,'Wrist knife');Sfx.hit(n===WRIST_STABS-1);shake('board');buzz([30,20,60]);
-    const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height*(.3+.4*Math.random()),['#ffffff','#c9d0d8'],10,r.width*.04);
-    if(++n<WRIST_STABS)setTimeout(stab,380);else setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},600)};
-  setTimeout(stab,READ*1000)}
+// Harrow's summon (Jamil 4 Dec): he hurls a tavern stool (Cameo 'stool'), one hit of STOOL_DMG at my HP bar
+function runWristKnife(){Stat.act('foe','summon: thrown stool');state='lackey';say('lackey',true);buzz(40);
+  pop('<span style="color:#c8a070">'+foe.key+' grabs a stool.</span>','foe');Cameo.show(cameoArt('stool'),'stool');
+  setTimeout(()=>{if(state==='lackey')Cameo.act(1)},READ*500);setTimeout(()=>{if(state==='lackey')Cameo.act(2)},READ*1000-150);
+  setTimeout(()=>{if(state!=='lackey')return;Cameo.act(3);hurtMe(STOOL_DMG,'Thrown stool');Sfx.hit(true);shake();buzz([30,20,60]);
+    const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#c8a070','#7a5634','#4a3020'],lowFx?8:14,r.width*.05);
+    setTimeout(()=>Cameo.act(4),250);setTimeout(()=>{Cameo.hide();if(state==='lackey'){state='idle';afterTurn()}},800)},READ*1000+150)}
 function runMutt(){Stat.act('foe','summon: Mutt');state='lackey';say('lackey',true);Sfx.bark();pop('<span style="color:#c8a070">'+(foe.dogs?'The dogs are loosed.':foe.key+' sets Mutt on me.')+'</span>','foe');
   const bite=()=>{if(state!=='lackey')return;Sfx.bark();buzz([30,20,60]);shake();
       if(ward){ward=0;renderMe();wardFx();pop('<span style="color:#8fc8ff">Blocked.</span><small>'+(foe.dogs?'The dogs\' teeth find only my ward':'Mutt\'s teeth find only my ward')+'</small>','foe');flash($('vbMe'),'heal');Sfx.clunk();return}

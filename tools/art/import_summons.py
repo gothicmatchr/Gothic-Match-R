@@ -6,8 +6,9 @@ import sys, json
 import numpy as np
 from PIL import Image
 W, H, F = 86, 67, 5
-ROWS = [('a', 0, 'mutt'), ('a', 1, 'jack'), ('a', 2, 'archer'), ('a', 4, 'archers'),  # a row 3 (wrist knife) dropped: hands
-        ('b', 0, 'portal'), ('b', 1, 'hounds'), ('b', 2, 'soldiers'), ('b', 3, 'hell')]
+# take 2 (Jamil 4 Dec): summons2_a = Mutt, Jack, Andressa, Harrow's thrown stool, Dask's vial; sheet b still take 1 until summons2_b
+ROWS = [('2_a', 0, 'mutt'), ('2_a', 1, 'jack'), ('2_a', 2, 'archer'), ('2_a', 4, 'vial'),
+        ('_b', 0, 'portal'), ('_b', 1, 'hounds'), ('_b', 2, 'soldiers'), ('_b', 3, 'hell'), ('2_a', 3, 'stool')]
 ramps = json.load(open(sys.argv[1]))
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in ramps[k]], float)
 def runs(v):
@@ -18,11 +19,11 @@ def runs(v):
     return out + [(s, p)]
 def cells(path):
     a = np.asarray(Image.open(path).convert('RGB')).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    line = (r > 90) & (r < 200) & (b > 90) & (b < 200) & (g < 60)
+    line = (r > 90) & (b > 90) & (g < 60) & (abs(r - b) < 50)  # take 1 purple #800080, take 2 bright magenta
     xs = runs(np.where(line.mean(0) > .5)[0]); ys = runs(np.where(line.mean(1) > .5)[0])
     I = 3  # inset: GPT's grid lines bleed a pixel or two into the cells
     return a, [(xs[i][1] + 1 + I, xs[i + 1][0] - I) for i in range(len(xs) - 1)], [(ys[i][1] + 1 + I, ys[i + 1][0] - I) for i in range(len(ys) - 1)]
-sheets = {k: cells(f'art/raw/summons_{k}.png') for k in 'ab'}
+sheets = {k: cells(f'art/raw/summons{k}.png') for k in {r[0] for r in ROWS}}
 out = np.zeros((H * len(ROWS), W * F, 4), np.uint8)
 for ri, (k, row, name) in enumerate(ROWS):
     a, cx, cy = sheets[k]; y0, y1 = cy[row]

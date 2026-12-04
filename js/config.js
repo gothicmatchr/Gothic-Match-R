@@ -103,7 +103,7 @@ const DIAMOND_CAP=9;  // refills bring no new Diamond while this many sit on the
 // (perfect cleaves, Grow, fives). Per foe so fight=N tests match the journey; fork foes take the middle of their stops.
 const DIAMOND_CAPS={Jack:7,Harrow:7,Varro:8,Morwen:8,August:9,Oren:9,Dask:10,Miguel:10,August2:10,Isolde:11,Gang:11,Lorcan:11,Aisling:12,August3:12,Zabulon:12};
 const diaCap=()=>foe&&DIAMOND_CAPS[foe.key]||DIAMOND_CAP;
-const WRIST_STABS=2,WRIST_DMG=9;  // Harrow's hidden wrist knife (his summon)
+const STOOL_DMG=18;  // Harrow's thrown stool (his summon; was a wrist knife 2 x 9)
 const DIA_FLY_DMG=2,DIA_FLY_T=.5,SMASH_CHANCE=.25,SHOVE_CHANCE=.3;  // SHOVE_CHANCE: Keller's 'go away' row shove (Jamil 4 Dec), rolled with the smash, never both
   // Kell (Jamil 2 Dec): his summon flings every Diamond at my HP bar; now and then his club smashes a 3x3 for no one's gain
 const BOMB_CHANCE=.2,BOMB_FALL=.35,BOMB_FUSE=.7,BOMB_DMG=12,WIND_N=7,WIND_DMG=14;  // Captain Oren: black powder (per move), the cold wind (his summon)
