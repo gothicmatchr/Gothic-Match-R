@@ -520,15 +520,15 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   Face `FACES.Isolde` (Morwen's head shape, scar, auburn hair). Lorcan went north, came back for her.
 - **Aisling** (fight 10, last before August's finale; named Aisling by Jamil, first drafted as Mirelle): a temptress of the
   occult who tries to win the Envoy to the occult's view (the Church burned her mother; Heaven never asked what the Envoy
-  wanted). Flowing white robes, honey-gold hair with a long flat crimson ribbon down the side (Jamil: she looked too like Morwen); silk and cloth armour
-  only (low durability), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
+  wanted). Flowing white robes, honey-gold hair with a long flat crimson ribbon down the side (Jamil: she looked too like Morwen). Armour = gilt (4 Dec, GPT revision: curly honey hair, bronze-gold
+  plate over a white robe, 3 pieces; bare = torn embroidered robe; supersedes the old silk and cloth armour), reverse-grip knives (`dagger`). Summon: a hellish portal opens over
   your board and `KNIVES` eldritch knives fly at your HP bar (`runPortal`, `KNIFE_DMG` each). **Eldritch freeze**
   (`freeze`, `FREEZE_CHANCE` at the start of your turn): "Be still." One gem kind (never diamonds) can't be picked up
   for your next move (it thaws once a move uses your turn; free moves don't), frosted violet (`frozen`, `drawFrozen`). It also **binds the board in chains** (`bindBoard`): shake the
   phone `BIND_SHAKES` times within `BIND_SECS` (board taps count half); fail and they tighten and snap off for `BIND_DMG`. Drawn as four real chains criss-crossing the board (`chainLine`: alternating
   face-on rings and edge-on links in whole pixels with a drop shadow), no frame. She never freezes a kind that would leave you no move
   (`hasMove(skip)`), and the no-move shuffle also counts frozen gems as unmovable. Kept tasteful for the age rating (bare arms, fitted silk, nothing
-  explicit; `bust`: her armour is the standard fem cuirass; once it's knocked off, a fuller figure in a white silk gown with a
+  explicit; old `bust` notes, superseded by the 4 Dec gilt whole frames: her armour is the standard fem cuirass; once it's knocked off, a fuller figure in a white silk gown with a
   gold-trimmed neckline and a garnet pendant shows, shredded away from her shoulders, collarbone and midriff; nothing more
   is shown, for the age rating). **Rage**: she refills the board with coins, not Plus gems, a
   temptation: each coin in her rage cascade pays you `RAGE_COIN_GOLD` (`rageCoins`). Soundly beaten: August promised the cult a choice; he has died before and it didn't take.
