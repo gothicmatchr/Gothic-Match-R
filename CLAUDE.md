@@ -63,6 +63,7 @@ Then: Jamil's playtest feedback and battle reports; then the pre-launch checklis
 store assets, privacy policy, closed test).
 
 ## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
+- August3 shows as **August** until the reveal (declare), **Augustine** after (realName; Jamil 4 Dec; journal prose still says August).
 - Name = **Keller** in every text (Jamil 3 Dec); the key, files and code stay `Kell`. Whole frames live (3 Dec, Jamil's GPT revision: blue tweed cap,
   blue padded waistcoat, spiked club, gloves = bracer slot 80): art/raw/kell_w0,w1,w2,w4_gpt.png, `import_whole.py ramps.json Kell` (SWAP plate, HEADFREE cap; AA since removed).
 - Vane's lost agent, a captive "hand" guarding the cult's carts at the ropewalk (FOES last entry = fight=16, so other fight numbers stay).
@@ -78,10 +79,18 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
-- **4 Dec, end of session (NEXT, START HERE):** whole frames live for Jack, Harrow, Keller, Varro, Isolde, Morwen, August (+August2 via ART_ALIAS),
+- **4 Dec, late (NEWEST, START HERE):** all live on main. Zabulon wings 1.35x (tools/art/zabulon_wings.py); August3 = "August" until the
+  declare reveal, "Augustine" after (enemies.js realName; game.js sets it in the declare callback + fightResume, resets on a fresh battle);
+  August3 mirror edge thinned to the glass band's outer 7 rows (drawMirror); still-bust code deleted; script pass done; NO thou/thee/thy
+  anywhere (everyone says you; VOICES.md updated); "It didn't take" -> "Nothing changed". Open questions from the script pass (Jamil hasn't
+  answered): Miguel's journal says the relic came "from the deep"/"family drowned" but his lines say "higher up"/mother taken by the Church;
+  Morwen's "why you have not aged a day" (hint or cut?); Zabulon is androgynous now but the journal says "drove him back down"; NOTES still
+  calls Aisling's armour silk (her lines now say gilt). Next candidates: cross-cleave joining animation, Keller's music theme, whites_neutral
+  for other foes, pre-launch checklist.
+- **4 Dec, end of earlier session:** whole frames live for Jack, Harrow, Keller, Varro, Isolde, Morwen, August (+August2 via ART_ALIAS),
   Oren, Dask, Miguel, Grey Men (4 Dec: GPT redesign kept: deep hood, mace, the second man painted in behind = the twin, so Comp skips
   its own twin canvas for whole frames; chest plate is the only piece, 550; w0/w4, no SIZE so the mace stays on stage; after any re-import run clean_strays.py Gang then tools/art/gang_backfill.py: GPT cut the back man at the panel edge; FULLSWAP: bare = w4 whole, GPT also took the leather band), Lorcan (4 Dec: Jamil's redesign: crimson scales for gold, clean white bandages under the armour, grim;
-  all four pieces; `import_whole.py ramps.json Lorcan --ps` SIZE (1.2,'head',16), PURGE = leftover piece colours the diff missed taken from the next sheet; clean_strays.py Lorcan, then tools/art/lorcan_face.py: red specks off his skin, hurt-frame gap tooth). Aisling (4 Dec, Jamil's GPT revision: curly honey hair, bronze-gold plate over a white robe, torn embroidered robe bare; 3 pieces, no waist plates: 160/170/0/195; dagger image-LEFT); `import_whole.py ramps.json Aisling --nq=64` WITHOUT --ps (the snapper turned her ribbon brown, faces blotchy), SIZE (1.3,'head',20), then clean_strays.py Aisling, tools/art/aisling_blade.py (lilac blade -> steel). Next: August3, Zabulon. Per foe: show Jamil the current look
+  all four pieces; `import_whole.py ramps.json Lorcan --ps` SIZE (1.2,'head',16), PURGE = leftover piece colours the diff missed taken from the next sheet; clean_strays.py Lorcan, then tools/art/lorcan_face.py: red specks off his skin, hurt-frame gap tooth). Aisling (4 Dec, Jamil's GPT revision: curly honey hair, bronze-gold plate over a white robe, torn embroidered robe bare; 3 pieces, no waist plates: 160/170/0/195; dagger image-LEFT); `import_whole.py ramps.json Aisling --nq=64` WITHOUT --ps (the snapper turned her ribbon brown, faces blotchy), SIZE (1.3,'head',20), then clean_strays.py Aisling, tools/art/aisling_blade.py (lilac blade -> steel). August3 (4 Dec, Jamil's GPT sheet: new August's braids, segmented steel plate, bone greatsword two-handed; 3 pieces, no faulds: 263/278/0/324): `import_whole.py ramps.json August3 --ps` (SIZE (1.35,'head',36): lowered to Lorcan's height, Jamil 4 Dec), clean_strays.py August3, tools/art/august3_halo.py (halo cut out of August3_wings.png into its own image, drawn above his head per frame: manifest halo = centres, wings = per-frame shifts, both printed by the script; it also redraws the halo as a solid ring; then tools/art/august3_eyes.py: GPT eyes kept (painted whites+pupils read stuck on, Jamil), only pink specks + a lone glint cleaned in frames 0,1,5; replies 2-4 imported 4 Dec). Zabulon (4 Dec, Jamil's GPT redesign: androgynous, grey skin, long wavy hair, long-handled scythe; no armour, w0 only): `import_whole.py ramps.json Zabulon --ps` SIZE (1.2,'head',22); wings = img/bodies/Zabulon_wings.png (tools/art/zabulon_wings.py 1.35 110 <old wings>: 1.35x from GPT hi-res, comp space) drawn behind, manifest wings = per-frame shift (gold halo centre, dy x.6). Roster done; still-bust code deleted (4 Dec). Per foe: show Jamil the current look
   (frames_refs.js rest_on/off side by side) and ask about redesign + armour slots; BRIEF in make_frames_pack.py; zip via SendUserFile; import.
   Import habits learned (3-4 Dec): GPT keeps drawing to the thighs -> SIZE head mode, 3rd value = head-top row in the cell (Dask 7, Miguel 14)
   so the eye line lands ~row 47-52 (compare frame 0 side by side with Oren/Dask); `--ps` needs the Pixel Snapper binary (rebuild in the
@@ -90,7 +99,7 @@ store assets, privacy policy, closed test).
   target outline: both removed, Jamil 3 Dec). GPT whites come out cream / steel rose: whites_neutral.py <Key> + blade_from_state0.py (BOX per
   frame); check hurt-frame eye whites (dask_eyes.py). Weapon hand is usually image-LEFT in GPT's sheets: fine if it never swaps.
   Idle: whole-frame foes move only by PERSONA idle offsets (pose.js); ty < ~1 rounds to 0 px (Dask stood still; now hz .28, ty 2.2, lean 1.4).
-  Still open: delete the still-bust dead code; cross-cleave joining animation; Keller's own music theme; Dask's mail colour (offered greyer, done
+  Still open: cross-cleave joining animation; Keller's own music theme; Dask's mail colour (offered greyer, done
   by whites_neutral); other foes' yellowed whites (offered whites_neutral roster-wide, Jamil to name them).
 - **3 Dec, ROSTER RECIPE (whole frames, Jack first, live):** `node tools/art/frames_refs.js <Key> <fight>` (server 8765) -> art/raw/<key>_rest_on/_off.png;
   brief in tools/art/make_frames_pack.py BRIEF -> `python3 tools/art/make_frames_pack.py <Key>` -> art/<key>_frames_gpt.zip (reply 1 = 3x2 sheet:

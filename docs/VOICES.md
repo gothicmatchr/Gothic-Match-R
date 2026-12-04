@@ -19,17 +19,16 @@ scene) is fine as it is: never edit it.
 - **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
   (Poor Jack, Harrow, Keller, Varro, Oren, Miguel, Isolde, the grey men) react to the force, never ask "what are you".
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
-  CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); thou/thee only for the cult (Dask, Lorcan, Isolde, Aisling), Morwen and Zabulon; everyone else says you
-  (1880s speech, Jamil 2 Dec): Poor Jack says you, Jack Lorcan thee, so the shift is the tell. The grey men are rank and file: you.
+  CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
 
 ## The cast (Jamil's dispositions, 30 Nov 2026)
 - **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a
-  woman: ordinary people can't tell, so no one genders Raphon (envoy, stranger, city-folk, "thou", "this one").
+  woman: ordinary people can't tell, so no one genders Raphon (envoy, stranger, city-folk, "this one").
 - **Factor Hollis Vane**: brisk. Clipped business sentences.
 - **Poor Jack**: cringing, cockney (nothin', don't; never "ser" or "sir": nobody genders Raphon), **with hidden strength**: the whine slips now and then and
   something steady shows (he is really Jack Lorcan, a cult captain; never say so outright).
 - **Jack Lorcan**: an experienced soldier; knows this will be his toughest fight but thinks he can win. Calm, sure,
-  professional; thou/thee. He calls Andressa **"Andi"** (Jamil 2 Dec); as Poor Jack it slips out once and he corrects it.
+  professional. He calls Andressa **"Andi"** (Jamil 2 Dec); as Poor Jack it slips out once and he corrects it.
 - **Smilin' Harrow**: ignorant, rude and punchy; the toughest goon in the village, not clever: when it goes wrong he gets flustered and mad, never thoughtful (Jamil 4 Dec). His scar: they came from behind him, drew a blade across his face and
   ran. He knows who they were, and they've been dealt with (never named in the game; he only hints it). Mild oaths only.
 - **Varro**: blustering, in over his head. Bravado that keeps cracking.
@@ -41,13 +40,13 @@ scene) is fine as it is: never edit it.
   tide, the bells across the bay: the delay; never say what).
 - **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,
   unimpressed; sea dialect (ye, yer, ta).
-- **Warlord Dask**: intelligent, courtly; hopes he can sway the player (reasons, offers, flatters); thou/thee.
+- **Warlord Dask**: intelligent, courtly; hopes he can sway the player (reasons, offers, flatters).
 - **Miguel Alberto Ibarra**: surprised, interrupted, belligerent: nobody should be on his rock; Spanish words.
 - **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
-- **Isolde**: blunt; wants to make it out alive to see Jack again; thou/thee.
-- **Aisling**: soft questions that cut; thou/thee; calls Raphon "angel".
-- **Zabulon**: furious at being summoned, even more so at the sight of an angel; water imagery; thou/thee.
+- **Isolde**: blunt; wants to make it out alive to see Jack again.
+- **Aisling**: soft questions that cut; calls Raphon "angel".
+- **Zabulon**: furious at being summoned, even more so at the sight of an angel; water imagery.
 - **Mutt**: no lines.
 
 ## On-board text is Raphon's thoughts (Jamil)

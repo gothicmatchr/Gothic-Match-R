@@ -248,7 +248,7 @@ function slashLand(d0,part,hitI,col){const d=part===undefined?d0:part;{const i=h
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
   const br=cv.getBoundingClientRect();const n=big?5:3;
-  const st0=Pose.style||'chop',st=st0==='pstab'||st0==='pfeint'||st0==='prise'||st0==='blunge'||st0==='bdouble'||st0==='wcut'||st0==='wdouble'||st0==='wthrust'?'thrust':st0==='pcross'?'slash':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
+  const st0=Pose.style||'chop',st=st0==='pstab'||st0==='pfeint'||st0==='prise'||st0==='wcut'||st0==='wdouble'||st0==='wthrust'?'thrust':st0==='pcross'?'slash':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
   if(st==='rend'){  // Zabulon's rend: the hack bites in short and steep; the rip drags a long tear trail down the board
     const rip=hitI>0,cx=br.left+br.width*(.4+.2*Math.random());
     for(let i=0;i<(rip?3:2);i++)slashes.push({x:cx+(i-1)*br.width*.06,y:br.top+br.height*(rip?.5:.22),a:-1.5+Math.random()*.08,len:br.height*(rip?.85:.3),t:-i*.05,w:rip?11:7});
@@ -686,8 +686,9 @@ function noSensorHint(how){setTimeout(()=>{if(!motionSeen)pop('<span style="colo
 let mirrorTurn=false,augRisen=false,fourthN=0;
 function mirrorHands(){mirrorTurn=true;sayText(foe.lines.mirror[Math.floor(Math.random()*foe.lines.mirror.length)]);pop('<span style="color:#7ff5e1">Your hands are mine</span><small>Every swipe of mine goes the other way this turn</small>','foe');Sfx.drain();buzz([30,60,30])}
 function drawMirror(){if(bfx4Ok()){const z=cell/30,w=BFT*z,f=Math.floor(performance.now()/125)%6;  // the edge turns to silvered glass, a glint sliding round
-    for(let x=0;x<size;x+=w){bfx(ctx,0,f,x,-16*z,false,BFX4);bfx(ctx,0,f,x,size-33*z,false,BFX4)}
-    for(let y=0;y<size;y+=w){bfx(ctx,1,f,-16*z,y,false,BFX4);bfx(ctx,1,f,size-32*z,y,false,BFX4)}return}
+    const T=7,S=(r,sx,sy,sw,sh,dx,dy)=>ctx.drawImage(BFX4,f*BFT+sx,r*BFT+sy,sw,sh,Math.round(dx),Math.round(dy),Math.round(sw*z),Math.round(sh*z));ctx.imageSmoothingEnabled=false;  // Jamil 4 Dec: only the band's outer 7 rows, so the glass hugs the edge and leaves the gems clear
+    for(let x=0;x<size;x+=w){S(0,0,16,BFT,T,x,0);S(0,0,33-T,BFT,T,x,size-T*z)}
+    for(let y=0;y<size;y+=w){S(1,16,0,T,BFT,0,y);S(1,32-T,0,T,BFT,size-T*z,y)}return}
   const k=.5+.5*Math.sin(performance.now()/260),u=Math.max(2,Math.round(cell/16));ctx.fillStyle=`rgba(127,245,225,${(.25+.3*k).toFixed(2)})`;
   ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size)}
 // Chains: CHAINS gems bound in iron; shake the phone to snap them one by one (each shake buzzes harder), or tap one three times
@@ -720,11 +721,11 @@ function stillTick(dt){const S=stillT,L=STILL_SECS;S.t+=dt;if(S.t<0){motion=0;re
   if(S.t>.35&&motion>STILL_MS2)S.moved=true;motion*=Math.exp(-dt*4);  // a short grace as the countdown appears
   const n=Math.ceil(L-S.t);if(n!==S.n&&n>0){S.n=n;strikeBanner(String(n),.9);Sfx.clunk(true);buzz(30)}
   if(S.moved||S.t>=L){stillT=null;if(S.moved){hurtMe(foe.big,'You moved');shake('board',true);sayText('I told you.')}
-    else{const d=STILL_COUNTER;foeHp=Math.max(1,foeHp-d);strikeFx(d,undefined,1);renderFoe();pop('<span style="color:#7ff5e1">August overreaches.</span><small>My stillness opens a gap −'+d+'</small>');sayText('...Clever.')}
+    else{const d=STILL_COUNTER;foeHp=Math.max(1,foeHp-d);strikeFx(d,undefined,1);renderFoe();pop('<span style="color:#7ff5e1">'+foe.name+' overreaches.</span><small>My stillness opens a gap −'+d+'</small>');sayText('...Clever.')}
     setTimeout(()=>{if(state==='lackey'){state='idle';afterTurn()}},700)}}
-// his twist: the first time he falls, he gets up (he has died before; it didn't take)
+// his twist: the first time he falls, he gets up (he has died before; nothing changed)
 function augustRises(){augRisen=true;finaleHit=finaleShown=false;state='spell';Stat.note('August rises');hitStop=0;
-  sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">August rises.</span><small>August has died before. It didn\'t take.</small>','foe');
+  sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">'+foe.name+' rises.</span><small>'+foe.name+' has died before. Nothing changed.</small>','foe');
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
 // Aisling's "Be still" also wraps the whole board in chains (Jamil): shake the phone BIND_SHAKES times within BIND_SECS
@@ -1173,7 +1174,7 @@ function preludeTap(btn){if(!pre)return;if(pre.timer){clearInterval(pre.timer);p
   if(pre.i<preLines().length-1){pre.i++;preludePage();buzz(8);return}
   if(!btn)return;pre=null;  // the last page only goes on with its 'To battle' button
   if(foe.key==='August3'&&STORY.declare){$('over').classList.remove('on','prelude-on','typed');$('over').innerHTML='';state='scene';Stat.act('sys','scene');  // the finale: the Envoy declares (story.js)
-    Story.play(STORY.declare.lines,foe.name,()=>{state='intro';dropBoard()});return}
+    Story.play(STORY.declare.lines,foe.name,()=>{if(foe.realName){foe.name=foe.realName;renderFoe()}state='intro';dropBoard()});return}  // Jamil 4 Dec: Augustine only from the reveal on
   dropBoard()}
 function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('over');o.classList.remove('on','prelude-on','typed');o.innerHTML='';box.classList.remove('intro');renderFoe();
   for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
@@ -1189,7 +1190,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
-  {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
+  {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
@@ -1469,7 +1470,7 @@ function burstAt(r0,c0,rad,ok,perfect){Stat.act('you',ok==='tap'?'cleave (tap)':
     pixels(c0+.5,r0+.5,perfect?[GOLD_R[6],GOLD_R[5],GOLD_R[4],GOLD_R[3]]:[SILV_R[6],SILV_R[5],SILV_R[4],GOLD_R[4]],24,1);  // palette sparks, fewer (Jamil: on brand)
     if(!(perfect&&chainN+1>=CHAIN_MAX))floats.push({s:(perfect?'Perfect cleave.':'Cleave.')+(n>1?' Chain x'+n:''),x:c0+.5,y:r0-.3,life:1.6});flinch();buzz(perfect?[60,40,120]:90);shake();bump(c0+.5,r0+.5,perfect?2.2:1.4,2.6);
     if(perfect){
-      chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN%2===0)crushQ={r:r0,c:c0};const pct=chainBase+4*(chainN-1)+(Prog.on('gauche')?5:0);
+      chainN=chainN+1;if(chainN===1)chainBase=FORCE_CUT[0]+Math.random()*(FORCE_CUT[1]-FORCE_CUT[0]);if(chainN===3)crushQ={r:r0,c:c0};  /* one crush, on the 3rd link only (Jamil 4 Dec; was every 2nd) */const pct=chainBase+4*(chainN-1)+(Prog.on('gauche')?5:0);
       let tot=0;const broke=[],ap=piece();if(ap<4){let left=Math.round(foe.arm[ap][2]*pct/100),i=ap;Scars.armour(ap,false);  // only the current piece is cut (Jamil); what's left over carries to the next
         while(left>0&&i<4&&!(foe.unbreak&&i>=1)){if(armDur[i]<=0){i++;continue}let d=Math.min(left,armDur[i]);if(d>=armDur[i]&&brkN>=brkCap)d=armDur[i]-1;armDur[i]-=d;left-=d;tot+=d;if(armDur[i]<=0){broke.push(PIECES[i]);brkN++;i++}else break}}
       let maxed=false;if(chainN>=CHAIN_MAX){maxed=true;  // BRUTAL BLOW (the 5th perfect cleave in a row): a show, not a reward (Jamil): no extra armour or gold
@@ -1643,7 +1644,7 @@ function stk(c,row,f,x,y,ax,ay,sc){const z=cell/(sc||15),w=Math.round(STC*z);c.d
 const FBI=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/final_blow.png?v=dev'}),FBW=77,FBH=103,FBN=12;
 function finalBlow(){const base=$('foe').querySelector('.basec');if(!base)return;const r=base.getBoundingClientRect(),B=figBox(base,r),x=B[0]+B[2]*.5,y=B[1]+B[3]*.55;
   Stat.note('final blow');const art=FBI&&FBI.naturalWidth;
-  if(art)anims.push({fb:1,k:1,n:FBN,fps:16,x,y,t:0});
+  if(art)anims.push({fb:1,k:1,n:FBN,fps:16,x,y:y+B[3]*.08,t:0});  // the painted blow sits a little lower (Jamil 4 Dec)
   else if(stkOk()){anims.push({k:1,r:3,n:4,fps:18,x,y,ax:24,ay:46,sc:10,t:0});anims.push({k:1,r:1,n:6,fps:14,x,y:y+cell*.3,ax:24,ay:44,sc:10,t:-.12})}
   setTimeout(()=>{hitStop=Math.max(hitStop,.22);shake('all',true);shake('foe',true);Sfx.crush(true);Sfx.boom(4);buzz([140,40,240]);HD.moment();  // the thud lands with the sword (frame 4)
     L8('#fff2c4',.7,.5,.4,.5,.95);burstFx(x,y,['#ffffff','#fff3c4','#e8d08a','#c9a24a'],lowFx?20:56,cell*11)},art?3000/16:0)}
@@ -1751,13 +1752,14 @@ function drawFx(){
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
    forth while you hold. Let go to stop it: inside the azure zone = perfect blow, beside it = weak, anywhere else = a glancing
    blow. Then the warhammer swings as before (crushAt). The zone moves each time. */
-function startAim(D){aim={r:D.r,c:D.c,g:D.g,x:0,dir:1,z:.22+Math.random()*.56,stop:-1,t:0};state='crushAim';buzz(15);Sfx.snap();boardDirty=true}
-function aimKind(a){const d=Math.abs(a.stop-a.z);return d<=CRUSH_ZONE/2?'perfect':d<=CRUSH_ZONE/2+CRUSH_NEAR?'weak':'fizzle'}
+function startAim(D){aim={r:D.r,c:D.c,g:D.g,x:0,dir:1,pass:0,inz:false,z:.22+Math.random()*.56,stop:-1,t:0};state='crushAim';buzz(15);Sfx.snap();boardDirty=true}
+function aimKind(a){if(a.timeout)return'fizzle';const d=Math.abs(a.stop-a.z);return d<=CRUSH_ZONE/2?'perfect':d<=CRUSH_ZONE/2+CRUSH_NEAR?'weak':'fizzle'}
 function stopAim(){if(!aim||aim.stop>=0)return;aim.stop=aim.x;aim.t=0;const k=aimKind(aim);buzz(k==='perfect'?[30,20,60]:25);
   if(k==='perfect')Sfx.gold(true,2);else if(k==='fizzle'){aim.g.dark=true;Sfx.fizzle()}else Sfx.clunk()}
 function aimTick(dt){const a=aim;if(!a)return;
   if(a.stop>=0){a.t+=dt;if(a.t>=.45){aim=null;if(a.g)a.g.dark=false;crushAt({r:a.r,c:a.c},aimKind(a))}return}
-  a.x+=a.dir*dt/CRUSH_SWEEP;if(a.x>=1){a.x=2-a.x;a.dir=-1}else if(a.x<=0){a.x=-a.x;a.dir=1}}
+  a.x+=a.dir*dt/CRUSH_SWEEP;if(a.x>=1){a.x=2-a.x;a.dir=-1}else if(a.x<=0){a.x=-a.x;a.dir=1}
+  const inz=Math.abs(a.x-a.z)<=CRUSH_ZONE/2;if(a.inz&&!inz&&++a.pass>=3){a.timeout=1;drag=null;stopAim()}a.inz=inz}  // no waiting forever (Jamil 4 Dec): the third pass through the zone fails it
 // the meter: a dark plaque across the board above (or below) the Crush gem, gold zone, weak bands, iron marker
 // Drawn on the screen-wide fx layer, always just above the held gem (the thumb comes from below, so above is always
 // in view); for the top rows it rises above the board over the enemy panel.
@@ -2242,7 +2244,7 @@ function fightClear(){fsaveLast='';try{localStorage.removeItem(FSAVE_KEY)}catch(
 function fightLoad(){try{const o=JSON.parse(localStorage.getItem(FSAVE_KEY)||'null');
   if(o&&o.v===FSAVE_V&&o.at===fi&&o.order===Prog.order().join(',')&&FOES[ORD()]&&FOES[ORD()].key===o.key&&o.grid&&o.grid.length===N)return o}catch(e){}return null}
 function fightResume(o){if(pre){clearInterval(pre.timer);pre=null}cv.parentNode.classList.remove('intro','drop');const ov=$('over');ov.classList.remove('on','prelude-on','typed','shopping');ov.innerHTML='';
-  battle({retry:1,resume:1});FSAVE.forEach((k,i)=>{if(k in o.vars)FSET[i](o.vars[k])});arriving=new Set(o.arriving||[]);
+  battle({retry:1,resume:1});if(foe.realName)foe.name=foe.realName;FSAVE.forEach((k,i)=>{if(k in o.vars)FSET[i](o.vars[k])});arriving=new Set(o.arriving||[]);
   grid=o.grid.map((row,r)=>row.map((c,x)=>({...c,x,y:r,pop:false})));shown=gauge.slice();gq=[[],[],[],[],[],[]];
   try{localStorage.setItem('gothicmatchr-gold',money)}catch(e){}saveSatchel();renderSatchel();$('stage').classList.toggle('rage',!!rage);
   Stat.note('resumed: the app was closed');state='idle';phase='player';boardDirty=true;renderFoe();renderMe();renderGauges();renderRelics();hud();fightSave()}
