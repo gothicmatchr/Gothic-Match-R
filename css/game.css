@@ -698,7 +698,7 @@ main .art2 .g,.art2 main .g,.art2 .g,.art2 .g.full{box-sizing:border-box;height:
 /* learning stops (2 Dec): a power not yet earned wears a chain; it falls off in the fight the power arrives (game.js chainDrop) */
 .art2 .g.chest .chain{display:none;position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;image-rendering:pixelated;pointer-events:none;z-index:1}
 .art2 .g.chest.chained .chain,.art2 .g.chest.unchain .chain{display:block}
-.art2 .g.chest.chained .ch{opacity:.55}
+.art2 .g.chest.chained .ch{opacity:.22}
 .art2 .g.chest.unchain .chain{animation:chainfall .8s steps(8) forwards}
 @keyframes chainfall{30%{transform:translateY(-2px)}100%{transform:translateY(18px);opacity:0}}
 
@@ -792,6 +792,6 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 /* gold box (Jamil 4 Dec): the satchel on top, gold under it, one small frame; the satchel lost its own square */
 .art2 .hudR .score{flex-direction:column;align-items:center;padding:1px 4px 2px}
 .ui-img.art2 .hudR .score{padding:0 2px 1px}
-.art2 .hudR .merch,.art2 .hudR .merch:active{order:-1;margin:0;width:28px;height:22px;background:var(--pouch) center/19px 19px no-repeat;box-shadow:none;transform:none}
+.art2 .hudR .merch,.art2 .hudR .merch:active{order:-1;margin:0;width:28px;height:28px;background:var(--pouch) center/28px 28px no-repeat;box-shadow:none;transform:none}
 .art2 .hudR .coin::before{width:20px;height:20px;margin-right:3px;vertical-align:-4px}
 .art2 .hudR .coin b{font-size:14px;line-height:1}
