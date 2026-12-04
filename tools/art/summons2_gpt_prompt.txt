@@ -1,6 +1,6 @@
 SUMMON PORTRAITS, take 2 (Jamil 4 Dec). Repaint every summon portrait so they match today's character designs and read at phone size.
 Attached: summons_now.png (the current sheet: keep this framing, size and 5-frame acting, but repaint), palette.js (colours),
-and the current character sheets: lorcan_w0_gpt.png, harrow_w0_gpt.png, gang_w0_gpt.png, dask_w0_gpt.png, miguel_w0_gpt.png,
+and the current character sheets: jack_w0_gpt.png (Poor Jack), isolde_frames3_gpt.png (Isolde), lorcan_w0_gpt.png, harrow_w0_gpt.png, gang_w0_gpt.png, dask_w0_gpt.png, miguel_w0_gpt.png,
 aisling_w0_gpt.png, zabulon_w0_gpt.png, andressa.png. Copy faces, costumes and colours from those exactly.
 Reply with TWO images: summons_a.png (5 rows) and summons_b.png (4 rows).
 
@@ -33,20 +33,22 @@ FORMAT (important, both sheets):
 SHEET A (summons_a.png), 5 rows:
 1. MUTT, a scruffy brown-and-grey street mongrel, one torn ear, a rope collar. Dark alley wall behind. (1) alert, ears up;
    (2) ear twitch; (3) head low, hackles up, lips curled; (4) lunging right, jaws wide (teeth white, no red); (5) landing.
-2. JACK LORCAN exactly as in lorcan_w0_gpt.png: grim, crimson scale armour, clean white bandages showing under it, his helmet.
-   A war pick rests on his right shoulder, handle going down out of frame. Dark stone wall behind. (1) steady, watchful;
+2. JACK, called in by Isolde in her fight (isolde_frames3_gpt.png shows her: this is her ally). He is ONE man: the face, hair
+   and build of Poor Jack (jack_w0_gpt.png), now standing straight in Jack Lorcan's gear (lorcan_w0_gpt.png): grim, crimson scale
+   armour, clean white bandages showing under it, his helmet. Copy his face from jack_w0_gpt.png. A war pick rests on his right shoulder, handle going down out of frame. Dark stone wall behind. (1) steady, watchful;
    (2) a slow blink; (3) pick lifted high, leaning back; (4) lunging right, pick swung down and forward; (5) pick back to the shoulder.
 3. ANDRESSA exactly as in andressa.png: young woman archer, mossy green hood, brown leather, longbow held out to the right.
    Dusk sky behind. (1) arrow nocked, bow low; (2) a breath, hood stirring; (3) full draw (draw hand = a simple gloved fist);
    (4) the loose: string straight, arrow gone, a faint streak going right; (5) bow lowering.
 4. HARROW'S THUG (NEW, replaces the wrist knife): a big pub brawler from Harrow's fishermen's tavern (match the tavern look of
-   harrow_w0_gpt.png: rolled shirt sleeves, braces, flat cap, stubble), holding a heavy wooden tavern STOOL by its legs over
+   harrow_w0_gpt.png): a BLUE shirt with rolled sleeves, braces, a ROUND FAT FACE with stubble and SCRUFFY BLONDE HAIR (no cap), holding a heavy wooden tavern STOOL by its legs over
    his shoulder (his hands hidden behind the stool seat or below the frame). Warm dark tavern wall behind. (1) glowering,
    stool on his shoulder; (2) a sniff, shifting his weight; (3) stool raised high behind his head, leaning back;
    (4) swinging the stool down and forward to the right, a wooden leg cracking off; (5) recovering, the broken stool lowered.
-5. DASK'S ARCHERS: two hooded archers matching Dask's men in dask_w0_gpt.png (mail and cloth), side-on, facing right, longbows
-   raised. Smoky dark sky behind. (1) arrows nocked; (2) one glances along the line; (3) full draw, aimed high;
-   (4) the loose: strings straight, arrows gone, streaks going up and right; (5) reaching for the next arrows.
+5. DASK'S ARCHERS, INDOORS: we fight Dask inside his seized counting house, so two hooded archers (mail and cloth like Dask's
+   men in dask_w0_gpt.png) stand on the hall's dark inner gallery, by a wooden rail and shelves of ledgers, side-on, facing right,
+   short bows aimed level across the hall (no sky). (1) arrows nocked; (2) one glances along the rail; (3) full draw, aimed right;
+   (4) the loose: strings straight, arrows gone, streaks going right; (5) reaching for the next arrows.
 
 SHEET B (summons_b.png), 4 rows:
 1. AISLING'S PORTAL: dark drowned-chapel stone behind; a door "to somewhere worse" tearing open in the air, seen side-on (a flat
