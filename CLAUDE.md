@@ -59,7 +59,7 @@ Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rewor
 Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rests now lower the arm across the chest (2 Dec),
 THREAT still holds the blade upright by the shoulder so it stays on stage (stage shows comp x 18..198, y <189). Harrow's head grown 1.3x. To playtest: Varro + Andressa, Lorcan's
 rubble, August2's mocking heal, the three strike styles, the new killing blow (bell, music cut) and the finale reveal sprite.
-Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
+Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 37 + Play adaptive/foldable rules in NOTES,
 store assets, privacy policy, closed test).
 
 ## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
