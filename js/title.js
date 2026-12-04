@@ -43,8 +43,8 @@ const Title=(()=>{
     const ng=el.querySelector('#nightBtn');ng.addEventListener('click',()=>{if(ng.disabled)return;
       if(!N.open){note('Finish the story to open the Long Night.');return}
       if(o.cont&&!ng.dataset.sure){ng.dataset.sure=1;note('Tap again: this ends your journey.');setTimeout(()=>delete ng.dataset.sure,3200);return}go(N.go)});  // it ends a journey in progress: a second tap
-    const gb=el.querySelector('#galleryBtn');gb.addEventListener('click',()=>{if(!Gl.open){note('Survive the Long Night to open the Gallery.');return}
-      note('The Gallery is still being painted.')});  // not built yet (docs/NOTES.md "Score mode": cards + backstory pages)
+    const gb=el.querySelector('#galleryBtn');gb.addEventListener('click',()=>{if(!Gl.open){note('Beat a foe soundly to open the Gallery.');return}
+      Gallery.show()});  // cards + backstory pages over the title (js/gallery.js)
     addEventListener('resize',()=>{if(el){paint(el.querySelector('canvas'));plaque(el.querySelector('.tplq canvas'))}})}
   return{show,get on(){return !!el}};
 })();

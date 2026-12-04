@@ -796,3 +796,7 @@ Off in the finale and with `?noassist` (balance/stress/perf pass it). Logged in 
   backstory page (who they were before the story; Claude drafts per docs/VOICES.md, Jamil approves). Proposed order (18):
   Vane, Jack, Vesper, Harrow, Varro, Andressa, Morwen, August (all three fights), Oren, Dask, Miguel, Isolde, Mutt,
   the Grey Men, Lorcan, Aisling, Zabulon, Raphon last. Locked cards show a dark silhouette and "Clear the Long Night".
+- Gallery BUILT 4 Dec (js/gallery.js, GALLERY = cards + backstory drafts awaiting Jamil's approval). Jamil changed the unlock: a SOUND beating
+  (story or Long Night) earns the foe's card for good (Prog.p.gallery, survives New journey); allies come with their foe (Mutt: Jack/Lorcan,
+  Andressa: Kostya, Silent: Morwen), Vane with the first card, Raphon with Zabulon; Keller added (19 cards). The title's Gallery opens with the
+  first card. Card art = game sprites 1:1 (whole frame 0 over the backdrop, summon portraits in a Cameo-style frame, crow 2x). `?gallery` = all.
