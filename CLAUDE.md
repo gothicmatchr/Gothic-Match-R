@@ -81,7 +81,13 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own theme done 4 Dec: Rust and Rope (track 16, make_suite.py kell); Dask (The Counting House) and Zabulon (Sunday Mass, cold) remade for the new story; moment themes now 17-20.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
-- **4 Dec, late (NEWEST, START HERE):** all live on main. Zabulon wings 1.35x (tools/art/zabulon_wings.py); August3 = "August" until the
+- **4 Dec, night (NEWEST, START HERE):** all live on main. Dask's summon = cult vial (hit + 2-turn poison), Harrow's = thrown stool,
+  summons2_a/_b sheets imported; Aisling's red ribbons -> gold (aisling_ribbon.py); Zabulon wing specks filled (zabulon_wing_holes.py);
+  ward = steel plates on the HP bar frame (see Timing pass "Ward"); Kostya = Jamil's new GPT set, all 3 states (see "Varro (4 Dec)"),
+  tears via varro_tears.py; his line now "terror of the coast road" (Szarronetska = his made-up home town, Russian-sounding).
+  Play links: `fight=N` uses FOES order (1 Jack, 2 Harrow, 3 Varro, 4 August, 5 Morwen, ... 16 Kell); `from=N` starts the journey at that
+  stop (from=4 gave August). Waiting on Jamil: phone test of Kostya + the ward plates (plates are thin: offered to widen).
+- **4 Dec, late:** all live on main. Zabulon wings 1.35x (tools/art/zabulon_wings.py); August3 = "August" until the
   declare reveal, "Augustine" after (enemies.js realName; game.js sets it in the declare callback + fightResume, resets on a fresh battle);
   August3 mirror edge thinned to the glass band's outer 7 rows (drawMirror); still-bust code deleted; script pass done; NO thou/thee/thy
   anywhere (everyone says you; VOICES.md updated); "It didn't take" -> "Nothing changed". Open questions from the script pass (Jamil hasn't
@@ -132,7 +138,8 @@ store assets, privacy policy, closed test).
   by PS_C/k (PS_C 3.65), colours locked to the foe's own ramp, placed where the old sampler puts the figure. Cleaner faces: no hand eyes needed.
   Varro eyes (3 Dec): `import_whole.py ramps.json Varro --dk=.25` (dark face lines kept, not over eye whites/irises), then tools/art/varro_eyes.py --save (hand eyes, hurt frame 3 untouched). Morwen: tools/art/morwen_eyes.py --save after import (gold eyes; hurt/defeated untouched).
   MIRROR (import_whole.py): Varro's strike + thrust (frames 2, 5) mirrored so the knife stays in one hand; head pasted back unmirrored, mirrored ponytail erased.
-  Varro (3 Dec, live): Jamil's redesign (ponytail, green coat, mail mantle = one piece, bowler+bandana = Hat); w0/w2/w4 only, GREY limits the mantle's piece shape to the mail.
+  Varro (4 Dec, live): Jamil's new GPT set (glasses, red waistcoat, brown collar under the mail, torn coat bare; knife in one hand, MIRROR off); import `--dk=.25`, clean_strays.py Varro, then tools/art/varro_tears.py (skin-coloured tears -> dark holes + frayed thread); varro_eyes.py no longer used.
+  Varro (3 Dec, old): Jamil's redesign (ponytail, green coat, mail mantle = one piece, bowler+bandana = Hat); w0/w2/w4 only, GREY limits the mantle's piece shape to the mail.
   GPT tip (Jamil 3 Dec, built in): make_frames_pack.py marks every ref panel (green arrow = weapon arm, image right; red cross = empty arm) and the prompt says to remove the markings.
   Jack re-run (3 Dec): import_whole.py SWAP (per-foe lower swap threshold; piece shape = the swap area) for armour that shares tones with what's under it (his belt, cuirass).
 - **3 Dec, defeat frame (frame 4) live:** art/raw/isolde_defeat(_noplates,_bare)_gpt.png, imported by import_frames.py (FSC 1.2 / FDY 33 match GPT's smaller framing to idle);

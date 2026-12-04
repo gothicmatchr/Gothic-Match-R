@@ -107,7 +107,7 @@ Object.assign(ENEMY_LINES.Dask,{
   taunt:["Take your time. I so enjoy watching a mind at work.","Thinking? Good. Think on my offer while you are at it.","I keep a little vial on my desk. Do not make me open it."]});
 // prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
-  "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Kostya of Szarronetska, terror of the Szarron road!",
+  "(The coast road at dusk, the dunes running down to a grey sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Kostya of Szarronetska, terror of the coast road!",
   "(Half-hidden in the dune grass, a young woman with a bow watches you with tired eyes. Andressa. She keeps Kostya in the corner of her eye, the way one minds a younger brother near deep water.)",
   "Turn out your purse, or run. ...Running is fine. Kostya is a reasonable terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
