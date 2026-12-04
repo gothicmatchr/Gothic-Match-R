@@ -219,7 +219,7 @@ ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack se
   low:["Ain't hurt this bad since the night some cowards cut me this grin from behind and ran.","Can't kill me, worm. Ask the ones who cut me. If you can find 'em.","Knifed, drowned and hanged, and I'm still here, you sorry sod!"],flinch:["Argh! Damn you!"],
   triumph:["Ha! How'd that taste, you rat?","Somebody get the mop. And a sack for this one.","That's Hastinges, city scum!"],
   taunt:["Stop gawping and fight, you useless lump.","Can't stand the sight of you. Hurry up and die.","Barkeep. Another. This rat's taking forever."],
-  dread:["Oi! That ain't fair! That ain't... right, that's it!","Stand still, you slippery git! Stand still!"],lackey:["Surprise, you prat.","Always keep one up the sleeve, rat.","Didn't see that, did you, you thick sod?"],
+  dread:["Oi! That ain't fair! That ain't... right, that's it!","Stand still, you slippery git! Stand still!","You ain't from the city. You ain't from anywhere good."],lackey:["Surprise, you prat.","Always keep one up the sleeve, rat.","Didn't see that, did you, you thick sod?"],
   beaten:["This ain't over, you rat. Nothing kills me."],broken:["Get up, Harrow. Get up! ...Me legs won't listen."],
   prelude:["(The Old Golden Cross: low beams, a smoking fire, every table gone quiet. A bald man in a leather jerkin is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so even scowling he seems to grin.) Smilin' Harrow. These are my streets.",
     "(Nobody in the pub moves. Somebody quietly slides a broken bottle along the bar to him. He looks you up and down and spits.)",
@@ -287,7 +287,7 @@ for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LI
 // bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
 const BARE_LINES={
   Jack:["Me coat... that was all I had. ...Mind, I've fought in less.","There. Nothin' left to take. Happy?"],
-  Harrow:["My good leather! Right. Right, that's it!","Look what you done! I'll have your guts for garters!"],
+  Harrow:["My good leather! Right. Right, that's it!","Look what you done!"],
   Kell:["Nothing left they gave me. Good.","There. Now I look like what I am."],
   Varro:["My armour! That was... the good set!","No matter! A gentleman fights best in his shirtsleeves!"],
   Morwen:["Bare as a candle, child. Now look closer.","Let the silver go. It was never what kept me."],
