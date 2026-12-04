@@ -1643,7 +1643,7 @@ function stk(c,row,f,x,y,ax,ay,sc){const z=cell/(sc||15),w=Math.round(STC*z);c.d
 const FBI=/[?&]classic/.test(location.search)?null:Object.assign(new Image(),{src:'img/final_blow.png?v=dev'}),FBW=77,FBH=103,FBN=12;
 function finalBlow(){const base=$('foe').querySelector('.basec');if(!base)return;const r=base.getBoundingClientRect(),B=figBox(base,r),x=B[0]+B[2]*.5,y=B[1]+B[3]*.55;
   Stat.note('final blow');const art=FBI&&FBI.naturalWidth;
-  if(art)anims.push({fb:1,k:1,n:FBN,fps:16,x,y,t:0});
+  if(art)anims.push({fb:1,k:1,n:FBN,fps:16,x,y:y+B[3]*.08,t:0});  // the painted blow sits a little lower (Jamil 4 Dec)
   else if(stkOk()){anims.push({k:1,r:3,n:4,fps:18,x,y,ax:24,ay:46,sc:10,t:0});anims.push({k:1,r:1,n:6,fps:14,x,y:y+cell*.3,ax:24,ay:44,sc:10,t:-.12})}
   setTimeout(()=>{hitStop=Math.max(hitStop,.22);shake('all',true);shake('foe',true);Sfx.crush(true);Sfx.boom(4);buzz([140,40,240]);HD.moment();  // the thud lands with the sword (frame 4)
     L8('#fff2c4',.7,.5,.4,.5,.95);burstFx(x,y,['#ffffff','#fff3c4','#e8d08a','#c9a24a'],lowFx?20:56,cell*11)},art?3000/16:0)}
