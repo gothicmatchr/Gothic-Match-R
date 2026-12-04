@@ -171,6 +171,30 @@ BRIEF['Gang'] = dict(name='The Grey Men',  # Jamil 4 Dec: GPT's reply-1 redesign
   temper="He fights like a drilled soldier doing a dull job: short, heavy, emotionless blows, no flourish, no wasted motion.",
   pieces=[None, None, None,
    ("the riveted steel plate on his chest", "the dark grey-brown robe, plain, with the brown leather belt still around his waist")])
+BRIEF['Lorcan'] = dict(name='Jack Lorcan',  # Jamil 4 Dec redesign: gold trim -> crimson, clean professional bandages under the armour, grim not smirking
+  who="Jack Lorcan, the cult captain who played the beggar Poor Jack, now in his real armour with a war pick; a hard veteran who is "
+      "already hurt and knows this will be a very hard fight",
+  pr='he',
+  face="a long, lean, weathered face: deep-set tired eyes under heavy level brows, a long straight nose, hollow cheeks, short grey-brown "
+       "stubble, a thin scar across his nose and cheek; cropped grey-brown hair; about forty-five. GRIM and set: mouth a hard flat line, "
+       "jaw clenched, never smiling or smirking in any panel",
+  weapon="a war pick (a short wooden haft with a steel pick head), held in his image-RIGHT fist", wname='war pick', tip='pick head',
+  slash='swings the war pick', stab='a short, hard downward chop with the pick point',
+  grip="The haft runs across the fist, the head out of the thumb side, never along the forearm.",
+  temper="He fights like a hurt veteran saving his strength: short, heavy, economical blows, every one meant, no wasted motion.",
+  hurt="he grits his teeth and hunches over the old wound: eyes narrowed, brows drawn hard, the empty hand pressed to his bandaged side, "
+       "the war pick held low",
+  design="REDESIGN (the reference shows his old look; change only this): every gold band, trim, rim and scale on his armour and arm rings "
+         "becomes a deep CRIMSON RED instead (no gold anywhere). Under the armour he wears no shirt: clean, fresh, white linen bandages, "
+         "neatly and professionally wrapped round his chest, ribs and shoulders, tidy overlapping layers, no stains at all. He is grim, not "
+         "smiling. Keep the steel helm shape, the steel and dark plate, the straps, the war pick and his face as they are.",
+  note="The arms and the war pick in the reference are rough code placeholders laid over him: paint proper arms (bare forearms, with "
+       "the crimson arm rings) and a proper war pick (in the idle pose it hangs low by his image-right side, head down).",
+  pieces=[("the two crimson-trimmed scale pauldrons", "his bare shoulders with the white bandages wrapped over them"),
+   ("the steel helm with its crimson bands", "his cropped grey-brown hair"),
+   ("the dark plates at his waist below the chest armour", "his dark trousers and plain dark belt"),
+   ("the dark plated chest armour with its straps", "his bare chest and ribs wrapped in the clean, neat white bandages")],
+  bare_fix=", but with the redesign: the clean white bandages wrapped round his chest, ribs and shoulders, and crimson arm rings instead of gold")
 B = BRIEF[KEY]; WN = B.get('wname', 'weapon'); TIP = B.get('tip', 'blade')
 GRIP = B.get('grip', 'The blade comes out of the thumb side, square across the fist, never along the forearm.')
 pr = B['pr']; po = {'he': 'his', 'she': 'her'}[pr]; PO = po.capitalize(); P = pr.capitalize(); ob = {'he': 'him', 'she': 'her'}[pr]
@@ -239,7 +263,7 @@ how much the poses move, nothing of her look.
 
 MOST IMPORTANT:
 {EXACT}- The SAME {'woman' if pr == 'she' else 'man'} in all six panels, the same size as the reference: same face, same clothes, same armour, same
-  colours. Copy {ob} from the reference and only move what the pose needs. Head stays about where it is in the reference.
+  colours{' (after the REDESIGN above)' if B.get('design') and not B.get('exact') else ''}. Copy {ob} from the reference and only move what the pose needs. Head stays about where it is in the reference.
 - {PO} face is the face in {low}_face_ref.png: {B['face']}. Keep {po} character; do NOT make {ob} younger, prettier, smoother or
   more heroic, and no big anime eyes. Only the expression changes from panel to panel.
 - Weapon: {B['weapon']}, in the hand on the RIGHT side of the image as we look at {ob}, in every panel. {GRIP} Fingers wrap
@@ -248,7 +272,7 @@ MOST IMPORTANT:
   the arm marked with a RED cross stays empty in every panel. Remove all markings from the finished artwork.
 - Arms as thick as in the reference.{' The shoulder armour sits on the shoulders and turns with the arms.' if B['pieces'][0] else ''}
 - What {pr} wears, layer by layer (break order; later replies take these off one at a time): {gone(n)}. Under them: what
-  {low}_bare_ref.png shows. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
+  {low}_bare_ref.png shows{B.get('bare_fix', '')}. Nothing else: no extra garments, no undershirt, no jewellery that is not in the reference.
 - Fully inside each panel, same panel size and layout as the reference, plain magenta gaps, no borders, no text, no numbers.
 - The figure is cut off at the SAME height in all six panels (the bottom edge of each panel cuts the body at the same line).
 - Same framing as the reference: the bottom edge cuts the body at the SAME line as in the reference; do not show more of
