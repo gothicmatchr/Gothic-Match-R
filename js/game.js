@@ -95,7 +95,7 @@ function renderFoe(){if(foe&&!rage&&state!=='over'&&rageDue())rageQueued=true;
   power=Math.min(power,capOf()*(foe.noSummon?.96:1));  // August's '???' bar never quite fills
   if(!held)$('pwBar').style.width=Math.min(100,power/capOf()*100)+'%';$('pwBar').parentNode.classList.toggle('full',power>=capOf());$('pwBar').parentNode.classList.toggle('warn',power>=foe.cap*SUMMON_WARN&&power<foe.cap);
   {const w=!foe.noSummon&&power>=capOf()*SUMMON_WARN;if(w&&!renderFoe.w)Sfx.fx('power_full');renderFoe.w=w}  // warning shimmer as the Summon bar nears full
-  const tb=$('turns');tb.innerHTML=foeDue?'Moves <b>now</b>':'Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',!foeDue&&turns>(foe.every||EVERY));tb.classList.toggle('now',foeDue);
+  const tb=$('turns');tb.innerHTML=foeDue?'Moves <b>now</b>':'Moves in <b>'+turns+'</b>';tb.classList.toggle('frozen',!foeDue&&turns>(foeEvery()));tb.classList.toggle('now',foeDue);
   $('foe').querySelectorAll('.arm').forEach(g=>{const p=+g.dataset.p,off=armDur[p]<=0;
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&Prog.on('glove')){addMoney(12);floats.push({s:'+12 gold',x:N/2,y:1,life:1.5,col:'#e8d08a'})}  // Cutpurse Glove
     if(off&&!g.classList.contains('off')&&lastDur[p]>0&&!pendingSmash.has(p)){if(strikeQ.length)pendingSmash.add(p);else smash(g,p)}  // held blows: it breaks after the last one
@@ -371,7 +371,7 @@ function afterTurn(){rageHeal=false;
   else{const used=pendingTurn;pendingTurn=false;if(used){if(freeMove){Stat.note('free move');Stat.turn('you');const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}else{turns--;quiet++;myTurnN++;tideStep();renderGauges();crackCleaves();Stat.turn('you');if(frozen>=0){frozen=-1;boardDirty=true}mirrorTurn=false;if(lanternCd>0){lanternCd--;renderRelics()}if(poison>0){poisonTick();if(hp<=0)return lose()}}}freeMove=false;if(delayQ){turns=Math.max(turns,Math.min(foe.every||MAX_TURNS,turns+delayQ));delayQ=0;const tb=$('turns');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
     if(crackedNow){crackedNow=false;setPopOrder(N/2,N/2);state='popping';popT=0;return}
     if(foe.cleaveArcher&&archerTurn!==myTurnN&&savedCleaves().length>=4){archerTurn=myTurnN;return runLackey(cleaveShot())}  // Varro: four cleaves and Andressa shoots one  // shattered cleaves: gems fall in, cascades resolve, then afterTurn again
-    if(turns<=0||quiet>=QUIET_MAX){turns=foe.every||EVERY;quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;if(rageQueued){rageQueued=false;rageMove=true;rageSig=true;return startRage()}const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
+    if(turns<=0||quiet>=QUIET_MAX){turns=foeEvery();quiet=0;foeDue=true;state='enemyWait';renderFoe();const due=()=>{if(state!=='enemyWait')return;if(tal||talFly||strikeQ.length)return setTimeout(due,100);setTimeout(()=>{if(state!=='enemyWait')return;if(rageQueued){rageQueued=false;rageMove=true;rageSig=true;return startRage()}const ct=cleaveCounter();if(!ct)cleaveTaunt();if(ct)setTimeout(()=>{if(state==='enemyWait')enemyMove()},1400);else enemyMove()},ENEMY_PAUSE*1000)};due();return}}  // a breath before the enemy acts
   renderFoe();
   if(!hasMove(frozen)){floats.push({s:'Shuffle.',x:N/2,y:N/2,life:1.2});
     const slots=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t<SP)slots.push([r,c])}const pool=slots.map(([r,c])=>grid[r][c]);
@@ -938,7 +938,8 @@ function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lack
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
 function armourSay(){say(!foe.unbreak&&piece()>=4&&foe.lines.bare?'bare':'armour',true)}  // the last piece off: a reaction in the foe's own voice (BARE_LINES)
-function startRage(){Stat.act('foe','rage');rage=true;$('stage').classList.add('rage');renderFoe();
+function foeEvery(){return rage&&foe.rageEvery||foe.every||EVERY}  // Zabulon (Jamil 4 Dec): acts every 2 once raged, a second phase
+function startRage(){Stat.act('foe','rage');rage=true;turns=Math.min(turns,foeEvery());$('stage').classList.add('rage');renderFoe();
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
   if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
@@ -1617,7 +1618,7 @@ function endSling(hit){
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:SLING_COL});logIt('me','Slingshot on bare skin: '+d+' damage');
     pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
   else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give
-  else if(hit&&piece()>=4){turns=Math.min((foe.every||EVERY)+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
+  else if(hit&&piece()>=4){turns=Math.min((foeEvery())+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
     pop('<span style="color:#7ff5e1">Staggered.</span><small>'+foe.key+' reels: turn delayed</small>');floats.push({s:'Staggered.',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
     Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP<4&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
