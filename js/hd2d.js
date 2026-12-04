@@ -62,7 +62,7 @@ const HD=(()=>{
     if(!rim||rim.parentNode!==comp.parentNode){if(rim)rim.remove();rim=document.createElement('canvas');rim.className='comp hdrim';comp.after(rim)}
     if(rim.width!==comp.width||rim.height!==comp.height){rim.width=comp.width;rim.height=comp.height}
     rim.classList.toggle('twin',comp.classList.contains('twin'));
-    const smr=typeof Pose!=='undefined'&&Pose.smear&&typeof smearOf==='function'&&now-Pose.smear.t0<smearOf().ms;rim.style.visibility=smr?'hidden':'';if(smr)return;  // no rim round the red afterimages of a strike
+    const smr=typeof Pose!=='undefined'&&Pose.smear&&typeof smearOf==='function'&&now-Pose.smear.t0<smearOf().ms;const fc=document.getElementById('foe').classList,dn=fc.contains('down')||fc.contains('stagger');rim.style.visibility=smr||dn?'hidden':'';if(smr||dn)return;  // no moonlit rim on a beaten foe (Jamil 4 Dec: light specks round the defeated Grey Men)  // no rim round the red afterimages of a strike
     if(now-rimAt<140&&!(window.compFrameAt>rimAt))return;rimAt=now;  // a new painted frame: rebuild now, not up to 140 ms later
     const w=comp.width,h=comp.height,a=comp.getContext('2d').getImageData(0,0,w,h).data,r=rim.getContext('2d');r.clearRect(0,0,w,h);
     const side=S.light[0]<W*.42?-1:S.light[0]>W*.58?1:0,up=S.light[1]<H*.6,col=TONE[S.light[2]]();r.fillStyle=col;r.globalAlpha=.5;
