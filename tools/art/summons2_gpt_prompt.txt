@@ -1,6 +1,6 @@
 SUMMON PORTRAITS, take 2 (Jamil 4 Dec). Repaint every summon portrait so they match today's character designs and read at phone size.
 Attached: summons_now.png (the current sheet: keep this framing, size and 5-frame acting, but repaint), palette.js (colours),
-and the current character sheets: jack_w0_gpt.png (Poor Jack), isolde_frames3_gpt.png (Isolde), lorcan_w0_gpt.png, harrow_w0_gpt.png, gang_w0_gpt.png, dask_w0_gpt.png, miguel_w0_gpt.png,
+and the current character sheets: jack_w0_gpt.png (Poor Jack), isolde_frames3_gpt.png (Isolde), lorcan_w0_gpt.png, harrow_w0_gpt.png, gang_w0_gpt.png, dask_w0_gpt.png (Dask), miguel_w0_gpt.png,
 aisling_w0_gpt.png, zabulon_w0_gpt.png, andressa.png. Copy faces, costumes and colours from those exactly.
 Reply with TWO images: summons_a.png (5 rows) and summons_b.png (4 rows).
 
@@ -45,10 +45,12 @@ SHEET A (summons_a.png), 5 rows:
    his shoulder (his hands hidden behind the stool seat or below the frame). Warm dark tavern wall behind. (1) glowering,
    stool on his shoulder; (2) a sniff, shifting his weight; (3) stool raised high behind his head, leaning back;
    (4) swinging the stool down and forward to the right, a wooden leg cracking off; (5) recovering, the broken stool lowered.
-5. DASK'S ARCHERS, INDOORS: we fight Dask inside his seized counting house, so two hooded archers (mail and cloth like Dask's
-   men in dask_w0_gpt.png) stand on the hall's dark inner gallery, by a wooden rail and shelves of ledgers, side-on, facing right,
-   short bows aimed level across the hall (no sky). (1) arrows nocked; (2) one glances along the rail; (3) full draw, aimed right;
-   (4) the loose: strings straight, arrows gone, streaks going right; (5) reaching for the next arrows.
+5. DASK'S VIAL (NEW, replaces the archers): inside Dask's room in his seized counting house (dark panelled wall, a ledger shelf,
+   one candle; keep it quiet and dark). Dask himself as in dask_w0_gpt.png (mail coif, his face), head and shoulders, facing
+   right, holding up a small black-glass cult vial in a simple closed fist (no separate fingers). (1) the vial raised, eyeing
+   it; (2) a slow breath, the vial's black liquid stirring; (3) the vial dashed down, glass breaking, black smoke boiling up;
+   (4) BLACK TENDRILS (smoky, oily black with a thin violet edge, no faces, no eyes) lash out of the smoke to the right edge;
+   (5) the tendrils sinking back into the smoke, Dask grinning.
 
 SHEET B (summons_b.png), 4 rows:
 1. AISLING'S PORTAL: dark drowned-chapel stone behind; a door "to somewhere worse" tearing open in the air, seen side-on (a flat
