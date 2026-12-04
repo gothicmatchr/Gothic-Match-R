@@ -46,7 +46,8 @@ main.hurt{animation:hurt .4s}
 @keyframes glowp{50%{opacity:1}}
 .stage.rage #foe:not(.down) .fig{filter:drop-shadow(0 0 10px #ff4d5e) saturate(1.5)}
 .armrow{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.segs{flex:1;min-width:80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.segs{flex:1;min-width:80px;display:grid;grid-template-columns:repeat(var(--sn,4),minmax(0,1fr));gap:3px}
+.segs i.none{display:none}
 .segs i{position:relative;height:8px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}
 .segs i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(#e6ecf2,#9aa3ad);transition:width .35s}
 .segs i.cur{box-shadow:0 0 0 1.5px var(--gold)}
@@ -294,7 +295,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .pw .bar.full i{animation:none;background:linear-gradient(#fff2c4 0 1px,#e07a60 1px 5px,#9a2a2e 5px)}
 .art2 .pw .bar.full{box-shadow:inset 0 0 0 1px #2c2533,0 0 0 1px #c24a44,0 0 8px rgba(194,74,68,.7)}
 /* armour: four pixel armour icons with a durability strip; the current piece ringed in gold, broken pieces dark */
-.art2 .segs{flex:none;display:grid;grid-template-columns:repeat(4,24px);gap:4px}
+.art2 .segs{flex:none;display:grid;grid-template-columns:repeat(var(--sn,4),24px);gap:4px}
 .art2 .segs i{height:24px;overflow:visible;background:#0a080c;box-shadow:inset 0 0 0 1px #2c2533}
 .art2 .segs i::before{content:"";position:absolute;left:1.6px;top:1px;width:20.8px;height:17.6px;background:center/100% 100% no-repeat;image-rendering:pixelated}
 .art2 .segs i:nth-child(1)::before{background-image:var(--a0)}.art2 .segs i:nth-child(2)::before{background-image:var(--a1)}
