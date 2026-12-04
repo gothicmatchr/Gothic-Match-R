@@ -1769,7 +1769,7 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
   S(zx+u,by+u,Math.max(u,zw-2*u),Math.max(u,bh-2*u),'#8fc8ff');S(zx+u,by+u,Math.max(u,zw-2*u),u,'#e6f6ff');
   if(!lowFx){const br=.5+.5*Math.sin(performance.now()/420);fctx.globalCompositeOperation='lighter';  // the zone glows and breathes like the cleave's band
     for(const[e,al]of[[5,.07],[3,.1],[1.5,.14]]){fctx.globalAlpha=al*(.6+.4*br);S(zx-e*u,by-e*u,zw+2*e*u,bh+2*e*u,'#5fb4ff')}fctx.globalAlpha=1;fctx.globalCompositeOperation='source-over'}
-  for(let i=1;i<8;i++){const tx=bx+bw*i/8;S(tx-u/2,by+2*u,u,Math.max(u,bh-4*u),'#3d3445')}
+  for(let i=1;i<8;i++){const tx=bx+bw*i/8;if(tx>zx-nw-u&&tx<zx+zw+nw+u)continue;S(tx-u/2,by+2*u,u,Math.max(u,bh-4*u),'#3d3445')}
   const done=a.stop>=0,mx=bx+bw*(done?a.stop:a.x),k=done?aimKind(a):'';
   if(done&&Math.floor(a.t*12)%2===0){S(zx,by,zw,bh,k==='perfect'?'#ffffff':k==='weak'?'#d8f2ff':'#8fc8ff')}
   // marker: a bright iron needle with a distinct pointer and hammer-head cap
