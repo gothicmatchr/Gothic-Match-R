@@ -881,7 +881,7 @@ function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const 
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-let startPiece=0;const rageDue=()=>foe.noArmour?foeHp>0&&foeHp<=foe.hp*ZAB_RAGE:!foe.unbreak&&piece()>=4;  // Zabulon rages once, low on HP  // rage once every piece is off (Jamil, Nov 2026; was one piece left); a foe who starts on his last piece (Miguel's cuera) rages when it breaks
+let startPiece=0;const rageDue=()=>foe.noArmour?foeHp>0&&foeHp<=foe.hp*ZAB_RAGE:!foe.unbreak&&piece()>=4;  // Zabulon rages once, low on HP  // rage once every piece is off (Jamil, Nov 2026; was one piece left); Miguel wears only skirt + cuera (Jamil 4 Dec)
 const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, I rise again from death.')+'</small>');return}
