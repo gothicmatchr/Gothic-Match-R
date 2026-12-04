@@ -358,7 +358,7 @@ function afterTurn(){rageHeal=false;
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
       phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?100:700)};  // mine (Jamil 4 Dec): the next strike leaves the rail as the last one lands
     const wait=()=>{if(state!=='replay')return;if(strikeQ.length||!mine&&strikes.length)return setTimeout(wait,30);setTimeout(go,Math.max(mine?0:900,r.onceAt?600-(performance.now()-r.onceAt):0))};wait();return}  // the last strike's blows land before the next banner
-  if(phase==='enemy'&&rageSig){rageSig=false;const f=RAGE_ACT[foe.key];if(f)return f()}  // the rage turn ends in the foe's own signature (RAGE_ACT)
+  if(phase==='enemy'&&rageSig){rageSig=false;const f=RAGE_ACT[foe.key];if(f){if(!foe.noSummon&&power>=capOf()){power-=capOf();summoned=true;renderFoe()}return f()}}  // a full summon bar goes into the signature (Jamil 4 Dec): no summon on top  // the rage turn ends in the foe's own signature (RAGE_ACT)
   if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
   if(phase==='enemy'&&foe.smash&&!smashDone){smashDone=true;if(Math.random()<assisted(SMASH_CHANCE))return clubSmash()}  // Kell: now and then the club comes down on the board
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
@@ -867,8 +867,8 @@ function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,storyD(M
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
 // Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
 // sight, a cloud of grime puffs up, and the piece is strapped back on at full strength.
-let stashUsed=false,foeHealed=false;
-function stashArmour(){Stat.act('foe','hidden breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+let stashUsed=false,foeHealed=false,stripped=false;  // stripped: every piece came off this fight (Jack's hidden breastplate doesn't undo a sound beating, Jamil 4 Dec)
+function stashArmour(){stripped=true;Stat.act('foe','hidden breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   pop('<span style="color:#c8a070">'+foe.key+' straps on a hidden breastplate.</span>','foe');Sfx.clunk(true);
   const f=$('foe'),fr=f.getBoundingClientRect();fxAnim('puff',fr.left+fr.width*.2,fr.bottom-4);burstFx(fr.left+fr.width*.2,fr.bottom-10,['#6e4a30','#4a3020','#a89880','#2a1a12'],lowFx?14:30,cell*5);
   setTimeout(()=>{if(state!=='spell')return;const p=3;armDur[p]=Math.round(foe.arm[p][2]*STASH_ARM);lastDur[p]=armDur[p];renderFoe();Sfx.anvil();shake();buzz([40,30,80]);
@@ -1005,13 +1005,13 @@ function sparks(k){const r=$('foe').getBoundingClientRect(),x=r.left+r.width/2,y
   for(let i=0;i<k;i++)setTimeout(()=>burstFx(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,['#ffffff','#ffd166','#e8a040','#c9a24a'],22,r.width*.05),i*160)}
 // beaten: the foe reacts (a different line if soundly beaten), and the player taps Continue for the scene
 function finale(){state='finale';$('foe').classList.remove('flinch','threat');$('stage').classList.remove('rage');sparks(2);
-  say(armDur.every(d=>d<=0)?'broken':'beaten',true);clearTimeout(sayHide);
+  say(stripped||armDur.every(d=>d<=0)?'broken':'beaten',true);clearTimeout(sayHide);
   let b=$('finaleBtn');if(!b){b=document.createElement('button');b.id='finaleBtn';b.type='button';b.className='btn';b.textContent='Continue';document.body.appendChild(b);
     b.addEventListener('click',()=>{if(state!=='finale')return;b.classList.remove('on');$('speech').classList.remove('on');win()})}
   setTimeout(()=>{if(state==='finale'){b.classList.add('on');uiArm()}},900)}
 function win(){fightClear();
   if(!finaleShown){finaleShown=true;return finale()}
-  if(!winTalked){winTalked=true;const extra=[],sound=armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
+  if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
     Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});
     if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
@@ -1020,9 +1020,9 @@ function win(){fightClear();
     if(S&&!/noprelude/.test(location.search)&&SL.length){state='scene';$('speech').classList.remove('on');$('foe').classList.remove('flinch','threat');
       Stat.act('sys','after-battle scene');Music.setTrack(MUS_VIGIL);Story.play(SL,foe.name,()=>win(),NIGHT_ON?null:{key:foe.key,h:S.h,t:S.t});return}
     for(const e of extra)Prog.apply(e.fx)}
-  winTalked=false;Stat.end('WIN, '+armDur.filter(d=>d<=0).length+'/4 armour destroyed');
+  winTalked=false;Stat.end('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed');
   $('speech').classList.remove('on');Music.setTrack(MUS_VICTORY);
-  const n=armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
+  const n=stripped?4:armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
   if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`));return}
@@ -1189,7 +1189,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
+  ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -2221,7 +2221,7 @@ function nightEnd(won){const R=Night.run()||{total:0},b=Night.best(),e={s:R.tota
 const FSAVE_KEY='gothicmatchr-fight',FSAVE_V=1;
 const FSAVE=['hp','foeHp','armDur','gauge','power','turns','quiet','ward','poison','vialQ','ammo','fireBoost','relicUses','lanternCd','myTurnN','fullAt',
   'summonN','mockN','archerTurn','zabN','undertowN','tide','grav','fourthN','augRisen','rage','rageLeft','rageHeal','rageQueued','rageMove','rageSig','frozen','mirrorTurn',
-  'stashUsed','punishQ','assist','battleRetry','foePool','score','battleScore','fightBest','fightBestChain','fightFives','money','satchel','brkN','brkCap',
+  'stashUsed','stripped','punishQ','assist','battleRetry','foePool','score','battleScore','fightBest','fightBestChain','fightFives','money','satchel','brkN','brkCap',
   'cursed','curseNow','delayQ','freeMove','hoardSaid','lowSaid','triumphSaid','chainsBroken','foeHealed','startPiece','chainDue','bombDone','crackDone',
   'tideDone','crossDone','twinNow','summoned','nightF'];
 const FGET=FSAVE.map(k=>Function('return '+k)),FSET=FSAVE.map(k=>Function('v',k+'=v'));
