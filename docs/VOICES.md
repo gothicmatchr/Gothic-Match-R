@@ -16,6 +16,8 @@ scene) is fine as it is: never edit it.
 - **Keep the lines.** Every fact, name, place, date, clue and gameplay hint stays (hints tell the player about the next
   fight: keep the mechanic in it). Keep the meaning and the jokes that carry character; change only how it is said.
 - Keep the structure: `ask`/`then`/`if`/`fx` nodes, keys, reply counts. A reply label is Raphon speaking: short too.
+- **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
+  (Poor Jack, Harrow, Keller, Varro, Oren, Miguel, Isolde, the grey men) react to the force, never ask "what are you".
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
   CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); thou/thee only for the cult (Dask, Lorcan, Isolde, Aisling), Morwen and Zabulon; everyone else says you
   (1880s speech, Jamil 2 Dec): Poor Jack says you, Jack Lorcan thee, so the shift is the tell. The grey men are rank and file: you.
