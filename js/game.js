@@ -1007,8 +1007,8 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
 const RETURN_ENTRY={key:'Return',h:'The old art',t:"I'm to fight again. Long have I laid my tools to rest but the art does not leave me. I shall recall the basics in due course."};
 function returnPage(then){const e={...RETURN_ENTRY,c:[],d:journalDate('Vane')};Prog.log(e);JPage.show(e,then)}
 function basicsPage(then){const el=document.createElement('div');el.id='jpage';el.className='basics';el.setAttribute('role','dialog');el.setAttribute('aria-label','The basics');
-  // pictures only (Jamil 4 Dec): a match lights a rail segment, an L and a T forge a cleave, cleave onto cleave = a Cross cleave, hold the cleave and let go
-  const rows=['m3','L','T','cross','hold'];
+  // pictures only (Jamil 4 Dec): a match lights a rail segment, an L and a T forge a cleave, hold the cleave and let go: the gems beyond split (Cross cleave row dropped, Jamil 4 Dec)
+  const rows=['m3','L','T','hold'];
   el.innerHTML='<div class="leaf">'+rows.map(k=>`<div class="brow"><canvas data-k="${k}"></canvas></div>`).join('')+
     '<p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><button type="button" class="btn" aria-label="Continue">&#10148;</button></div>';
   document.body.appendChild(el);const C=30,W=C*7,H=C*3,R=window.devicePixelRatio||1,G=RAMPS.gold,O=RAMPS.obsidian,GOLD=G[3],ON={m3:[[0,1],[1,1],[2,1]],L:[[0,0],[0,1],[0,2],[1,2],[2,2]],T:[[0,0],[1,0],[2,0],[1,1],[1,2]]},KIND={m3:1,L:3,T:4};
@@ -1027,7 +1027,10 @@ function basicsPage(then){const el=document.createElement('div');el.id='jpage';e
       x.drawImage(sprites[SP],cx-C/2+1,cy-C/2+1,C-2,C-2);arrow(x,10,cy);  // the arrow points at the cleave
       x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,a0,a1);x.stroke();  // the hold: a line running round it, its arrowhead leading
       const hx=cx+Math.cos(a1)*r,hy=cy+Math.sin(a1)*r,tx=-Math.sin(a1),ty=Math.cos(a1);x.fillStyle=GOLD;x.beginPath();x.moveTo(hx+tx*6,hy+ty*6);x.lineTo(hx-tx*1+Math.cos(a1)*5,hy-ty*1+Math.sin(a1)*5);x.lineTo(hx-tx*1-Math.cos(a1)*5,hy-ty*1-Math.sin(a1)*5);x.fill();
-      arrow(x,C*3.6);if(ph>.6)blow(x,C*5.6,1-(ph-.6)/.4);continue}
+      arrow(x,C*3.3);const sp=ph<.6?0:Math.min(1,(ph-.6)/.25),fd=ph<.85?1:1-(ph-.85)/.15;  // let go: the blade sweeps the row, three gems split top from bottom
+      [1,3,4].forEach((t,i)=>{const s0=sprites[t],sw=s0.width,sh=s0.height,gx=C*(4.05+i*.98)+1,gy=H/2-C/2+1,g=C-2,d=sp*7;
+        if(!sp){x.drawImage(s0,gx,gy,g,g);return}x.save();x.globalAlpha=fd;x.drawImage(s0,0,0,sw,sh/2,gx-d*.4,gy-d,g,g/2);x.drawImage(s0,0,sh/2,sw,sh/2,gx+d*.4,gy+g/2+d,g,g/2);x.restore()});
+      if(ph>.6&&ph<.8){x.save();x.globalAlpha=1-(ph-.6)/.2;x.fillStyle=G[4];x.fillRect(C*3.95,H/2-1,C*3,2);x.restore()}continue}
     if(k==='cross'){gemAt(x,SP,0,1);plus(x,C*1.5);gemAt(x,SP,1.95,1);arrow(x,C*3.6);const cx=C*5.6,cy=H/2;
       x.save();x.globalAlpha=.55+.35*br;x.fillStyle=G[3];x.fillRect(cx-C*1.3,cy-2,C*2.6,4);x.fillRect(cx-2,cy-C*1.3,4,C*2.6);x.restore();  // the Cross cleave: its row and its column
       x.drawImage(sprites[SP],cx-C/2+1,cy-C/2+1,C-2,C-2);continue}
