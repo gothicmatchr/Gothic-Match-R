@@ -1256,7 +1256,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
-  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>say('intro',true),700);$('stage').classList.remove('rage');  // ?noprelude: test tools
+  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>{const n=NIGHT_ON&&!(opt&&opt.retry)&&nightLine();if(n)sayText(n);else say('intro',true)},700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   const edges=[];  // logged after Stat.begin, so start-of-fight changes aren't counted as my damage
@@ -2316,6 +2316,32 @@ $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=
 const NIGHT_KEY='gothicmatchr-night',NIGHT_BEST='gothicmatchr-nightbest';
 let nightF={link:0,dia:0,five:0,multi:0};  // this fight's scored moments (kept by the fight save)
 const noScenes=()=>NIGHT_ON||/noprelude/.test(location.search);
+// the Long Night remembers (Jamil 4 Dec): every foe has met you before, so the opening bark is a rematch line; a foe whose own
+// keepsake you have equipped notices it first (once a night). Voices per docs/VOICES.md; barks under ~55 characters.
+const NIGHT_AGAIN={Jack:["You again. ...I've nothin' left to take.","Back for more? I only just stood up."],
+  Lorcan:["Again, then. I've had time to think.","Andi said you'd come back. She's never wrong."],
+  Harrow:["You! My face still hurts from last time.","Back, are you? Right. Round two."],
+  Kell:["You again. I still have orders.","I'm sorry. Again. They never let me go."],
+  Varro:["Ha! I let you win last time. Obviously.","You again? Kostya fears no one. ...Mostly."],
+  Morwen:["Back, child? Good. I kept your pain warm.","The night is long, child. So am I."],
+  August:["Again, pup? You're stubborn. I like it.","Back so soon? Didn't learn, pup?"],
+  August2:["Round two, pup. Or is it three?","You again. I'd hoped you'd gone home."],
+  August3:["You again. ...Be quick about it.","Again, pup. The bells won't wait for us."],
+  Oren:["Ye again.","Thought the sea had ye."],
+  Dask:["You return. Perhaps now you'll hear my offer.","Welcome back. Your page in the ledger stayed open."],
+  Miguel:["¡Otra vez! My rock. Mine!","You! Again! Nobody comes twice!"],
+  Gang:["Again. Same job.","We were told you'd come back."],
+  Isolde:["You again. Make it quick. Jack's waiting.","I got out alive once. Twice, then."],
+  Aisling:["Back again, angel? Did you miss me?","Angel. Why do you keep coming back?"],
+  Zabulon:["You again. The tide returns too. Tedious.","Again. Even the sea tires of you."]};
+const NIGHT_KEEP={Jack:"That's my lantern. ...Keep it lit, then.",Lorcan:"That's my flask. Andi gave me that.",Harrow:"Is that my mark? Oi. That's mine.",
+  Kell:"That's my candle. I'm glad someone has it.",Varro:"My revolver! Careful. It pulls left.",Morwen:"My vitriol, child. Does it burn you yet?",
+  Oren:"That's my chest. Ye'll want the brown bottle.",Dask:"My gifts suit you. I did say we'd get along.",Miguel:"¡Mi cuerno! My powder horn! ¡Ladrón!",
+  Isolde:"That's my jerkin. Jack bought me that.",Aisling:"My salt, angel. What will you change?"};
+function nightLine(){const k=foe.key,R=Night.run()||{},kept=R.kept||[];
+  const mine=Prog.p.equipped.some(id=>{const f=RELICS[id]&&RELICS[id].from;return f&&(f===k||FOES.some(F=>F.key===k&&F.name===f))});
+  if(mine&&NIGHT_KEEP[k]&&!kept.includes(k)){R.kept=[...kept,k];Night.put(R);return NIGHT_KEEP[k]}
+  const L=NIGHT_AGAIN[k];return L?L[Math.random()*L.length|0]:null}
 const Night={
   run(){try{return JSON.parse(localStorage.getItem(NIGHT_KEY)||'null')}catch(e){return null}},
   put(o){try{localStorage.setItem(NIGHT_KEY,JSON.stringify(o))}catch(e){}},
