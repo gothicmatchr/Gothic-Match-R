@@ -8,7 +8,9 @@ gabber, boom-bap, a half-speed heartbeat). Battle tracks also get a rage version
 brass stabs on top), the same length so the game can crossfade bar for bar. Every track loops seamlessly.
 
   oren     Garrison Bell      Captain Oren: resolute march, 150 BPM, brass, low strings, snare rudiments.
-  dask     Warlord's Pyre     Warlord Dask: brutal, 180 BPM, distorted guitar, taiko, choir, Neapolitan Eb, gabber.
+  dask     The Counting House Warlord Dask (remade 4 Dec): suave noir kingpin, 170 BPM, muted trumpet, harpsichord, cello.
+  zabulon  Sunday Mass        Zabulon (remade 4 Dec): cold disdain, 172 BPM, organ lead, harp, choir, tolling bell.
+  kell     Rust and Rope      Keller (4 Dec): the captive clerk, 156 BPM, clarinet, bassoon, pizzicato, soft jungle.
   vesper   Vesper's Prowl     the familiar: sly, stalking jungle, 165 BPM, pizzicato, celesta, clarinet.
   andressa Andressa's Quarrel the archer: quick and nimble, 172 BPM, harpsichord, flute, nylon guitar, two-step breaks.
   vigil    Vigil              prelude dialogue: still and tense, 84 BPM, music box, choir, cello, soft half-time break.
@@ -335,11 +337,13 @@ SUITE = [
          sections=[(8, 1), (16, 3), (8, 2), (16, 4), (8, 2), (8, 1)],
          inst=dict(pad=48, bass=43, arp=14, lead=60, counter=57, bell=14), bass='march', arp_step=4, arp_lo='D4', arp_hi='A5',
          lead_range=(nn('A3'), nn('D5')), lead_start='D4', stabs=(0, 4, 8, 12), warm=7000, tex=(.02, .2)),
-    dict(key='dask', file='theme_dask', title="Warlord's Pyre", bpm=180, bars=64, seed=180, rage=True, rhy='brute', drums='hard', swing=.02,
-         prog=[('D', '5', 2), ('Eb', 'M', 1), ('D', '5', 1), ('Bb', 'M', 2), ('A', '7b9', 2)],
-         sections=[(8, 2), (16, 4), (8, 1), (16, 4), (8, 3), (8, 2)],
-         inst=dict(pad=52, bass=34, arp=30, lead=29, counter=57, bell=116), bass='sync', arp_step=2, arp_lo='D3', arp_hi='D4', arp_shape='up',
-         lead_range=(nn('D4'), nn('A5')), lead_start='A4', bell_every=2, bell_from=2, stabs=(0, 3, 6, 10, 12), warm=8500, drum_gain=.32),
+    # Dask (remade 4 Dec 2026, Jamil: the courtly kingpin of the Channel's smuggling, not a brute): a suave noir crime-lord
+    # walk. Muted trumpet lead, harpsichord counting coins, cello answering, celesta glints, a Neapolitan Eb for the menace.
+    dict(key='dask', file='theme_dask', title='The Counting House', bpm=170, bars=64, seed=181, rage=True, rhy='sly', drums='jungle', swing=.1,
+         prog=[('D', 'm', 1), ('Bb', 'maj7', 1), ('G', 'm7', 1), ('A', '7b9', 1), ('D', 'm', 1), ('Eb', 'M', 1), ('E', 'm7b5', 1), ('A', '7', 1)],
+         sections=[(8, 1), (16, 3), (8, 2), (16, 4), (16, 3)],
+         inst=dict(pad=48, bass=32, arp=6, lead=59, counter=42, bell=8), bass='walk', arp_step=2, arp_sparse=True, arp_lo='D4', arp_hi='D6',
+         lead_range=(nn('A3'), nn('A5')), lead_start='D4', bell_every=4, stabs=(0, 6, 10), warm=8000, drum_gain=.28, tex=(.0, .35)),
     dict(key='vesper', file='theme_vesper', title="Vesper's Prowl", bpm=165, bars=64, seed=165, rage=True, rhy='sly', drums='jungle', swing=.12,
          prog=[('D', 'm6', 2), ('E', '7b9', 2), ('G', 'm6', 2), ('A', '7', 2)],
          sections=[(8, 1), (16, 3), (8, 2), (16, 4), (16, 2)],
@@ -400,13 +404,21 @@ SUITE = [
          sections=[(8, 2), (16, 3), (8, 1), (16, 4), (16, 3)],
          inst=dict(pad=48, bass=32, arp=24, lead=56, counter=42, bell=None), bass='sync', arp_step=2, arp_lo='D4', arp_hi='D5',
          lead_range=(nn('D4'), nn('D5')), lead_start='A4', stabs=(0, 3, 6, 10, 12), warm=8500, tex=(.0, .3)),
-    # Zabulon (Dec 2026): hell's lieutenant at Sunday mass, the real finale. Church organ and choir, a distorted guitar lead,
-    # a tolling bell every bar, Neapolitan Eb and a C# diminished; hard breaks with gabber at the peak.
-    dict(key='zabulon', file='theme_zabulon', title='Sunday Mass', bpm=180, bars=64, seed=666, rage=True, rhy='brute', drums='hard', swing=.02,
-         prog=[('D', '5', 2), ('Eb', 'M', 2), ('C#', 'dim7', 2), ('A', '7b9', 2)],
-         sections=[(8, 2), (16, 4), (8, 2), (16, 4), (16, 3)],
-         inst=dict(pad=19, bass=34, arp=52, lead=30, counter=60, bell=14), bass='sync', arp_step=4, arp_lo='D4', arp_hi='A5',
-         lead_range=(nn('D4'), nn('A5')), lead_start='A4', bell_every=1, stabs=(0, 4, 8, 12), warm=9000, drum_gain=.32),
+    # Zabulon (remade 4 Dec 2026, Jamil: disgust and disdain, the highest being under God, not fury): a cold, haughty processional.
+    # Church organ lead in long lines, harp ostinato, choir answering, a tolling bell every bar; organ-style breaks, no gabber.
+    dict(key='zabulon', file='theme_zabulon', title='Sunday Mass', bpm=172, bars=64, seed=667, rage=True, rhy='lyric', drums='organ', swing=.02,
+         prog=[('D', 'm', 2), ('Eb', 'maj7', 2), ('C#', 'dim7', 2), ('A', '7b9', 2)],
+         sections=[(8, 2), (16, 3), (8, 2), (16, 4), (16, 3)],
+         inst=dict(pad=50, bass=34, arp=46, lead=19, counter=52, bell=14), bass='long', arp_step=2, arp_lo='D4', arp_hi='D6', arp_shape='up',
+         lead_range=(nn('D4'), nn('D6')), lead_start='A4', bell_every=1, stabs=(0, 8), warm=8500, drum_gain=.3),
+    # Keller (4 Dec 2026): Vane's lost clerk, a captive guarding the cult's carts at the ropewalk; frightened, sorry, homesick.
+    # Steady driving eighths (the rope being twisted), pizzicato ticking like a ledger, clarinet lead, bassoon answering,
+    # an F major that keeps reaching for home; soft jungle breaks, lamp-lit rain.
+    dict(key='kell', file='theme_kell', title='Rust and Rope', bpm=156, bars=64, seed=156, rage=True, rhy='drive', drums='jungle', swing=.06,
+         prog=[('D', 'm', 1), ('F', 'M', 1), ('G', 'm6', 1), ('A', '7', 1), ('D', 'm', 1), ('Bb', 'maj7', 1), ('E', 'm7b5', 1), ('A', '7b9', 1)],
+         sections=[(8, 1), (16, 2), (8, 3), (16, 4), (16, 2)],
+         inst=dict(pad=49, bass=32, arp=45, lead=71, counter=70, bell=None), bass='pulse', arp_step=2, arp_lo='D4', arp_hi='A5',
+         lead_range=(nn('D4'), nn('D6')), lead_start='F4', stabs=(0, 8), warm=7000, tex=(.04, .3)),
     # The Grey Men (Dec 2026): faceless, mechanical, cold. A plodding march, oboe lead over synth strings and harp, cello counter,
     # a half-diminished E that never warms.
     dict(key='grey', file='theme_grey', title='The Grey Men', bpm=150, bars=64, seed=151, rage=True, rhy='march', drums='military', swing=0,

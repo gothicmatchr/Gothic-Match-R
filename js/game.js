@@ -615,11 +615,11 @@ let volley=null;
 function runVolley(){Stat.act('foe','summon: cult vial');state='lackey';say('lackey',true);buzz(40);
   pop('<span style="color:#b48ae0">'+foe.key+' breaks a cult vial.</span>','foe');
   volley={t:0,hurt:false,a:[]};
-  Cameo.show(cameoArt('vial'),'vial');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley)Cameo.act(3)},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
+  Cameo.show(cameoArt('vial'),'vial');setTimeout(()=>{if(volley)Cameo.act(2)},READ*1000-500);setTimeout(()=>{if(volley){Cameo.act(3);Sfx.vial()}},READ*1000-150);setTimeout(()=>{if(volley)Cameo.act(4)},READ*1000+500)}
 function volleyTick(dt){const V=volley;V.t+=dt;
   if(!V.hurt&&V.t>=READ+.2){V.hurt=true;hurtMe(foe.vialDmg||8,'Black tendrils');flash($('vbMe'),'hurt');shake();Sfx.hit(false);buzz([30,20,60]);
     const r=$('vbMe').getBoundingClientRect();burstFx(r.left+r.width/2,r.top+r.height/2,['#16101c','#3a2450','#9a6ad0'],lowFx?8:16,r.width*.05);
-    poison=Math.max(poison,VIAL_POISON);renderMe();pop('<span style="color:#9ab060">Poisoned.</span><small>'+poison+' turns</small>','foe')}
+    poison=Math.max(poison,VIAL_POISON);setTimeout(()=>Sfx.poison(),350);renderMe();pop('<span style="color:#9ab060">Poisoned.</span><small>'+poison+' turns</small>','foe')}
   if(V.hurt&&V.t>READ+1){volley=null;Cameo.hide();popExtra=0;state='popping';popT=0}}
 function drawVolley(){for(const a of volley.a){if(a.hit||a.t<0)continue;const k=a.t/VOLLEY_FALL,u=Math.max(2,Math.round(cell/20)),x=Math.round((a.c+.5)*cell+(1-k)*cell*.8),y=Math.round((a.r+.5)*cell-(1-k)*cell*4),L=Math.round(cell*.9);
     if(spOk()){spr(ctx,13,Math.floor(a.t*12)%4,x,y-L/2);continue}
@@ -953,7 +953,7 @@ function overlay(html){const o=$('over');o.innerHTML=html;o.classList.add('on');
 let uiArmAt=0,uiArmT;function uiArm(ms){ms=ms||350;uiArmAt=performance.now()+ms;document.body.classList.add('uiarm');clearTimeout(uiArmT);uiArmT=setTimeout(()=>document.body.classList.remove('uiarm'),ms)}  // dimmed and untouchable while armed, so a press never looks taken and then does nothing (Jamil)
 document.addEventListener('click',e=>{if(performance.now()<uiArmAt&&e.target.closest&&e.target.closest('#over button,#routemap button,#sceneBox .replies button,#finaleBtn,#jpage button')){e.stopPropagation();e.preventDefault()}},true);
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('gothicmatchr-best',best)}catch(e){}}hud()}
-const MUS_VIGIL=16,MUS_PEDLAR=17,MUS_VICTORY=18,MUS_DEFEAT=19;let battleTrack=0;  // moment themes (audio.js TRACKS)
+const MUS_VIGIL=17,MUS_PEDLAR=18,MUS_VICTORY=19,MUS_DEFEAT=20;let battleTrack=0;  // moment themes (audio.js TRACKS)
 // story scenes (js/story.js): the opening in the city before the first fight of a new game, and a talk with each beaten foe
 let winTalked=false,auraK=0;
 const L8=(col,x,y,r,dur,a)=>{if(window.bgLight&&!lowFx)window.bgLight(col,x,y,r,dur,a)};  // a flare of light on the backdrop (pixel.js)
