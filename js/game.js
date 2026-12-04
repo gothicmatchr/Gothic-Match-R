@@ -1214,9 +1214,11 @@ function preludePage(){const nx=FOES[Prog.order().slice(fi+1).find(n=>n>=0)],L=p
   overlay(`<div class="prelude"><div class="who">${foe.name}</div><p class="line"></p><div class="next">${last?'<button class="btn" data-act="fight">To battle</button>':'<span class="more" aria-label="Tap to continue">▼</span>'}</div></div>`);
   $('over').classList.add('prelude-on');
   $('pwBar').parentNode.classList.toggle('warn',summon);
-  const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);
+  const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);preFit(el,txt);
   pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
   $('over').classList.remove('typed')}
+// small phones (Jamil 4 Dec: text ran past the parchment at 360-375 wide): the whole page is measured first, its text steps down until it fits
+function preFit(el,txt){const o=$('over');el.style.fontSize='';el.textContent=txt;for(let f=18;o.scrollHeight>o.clientHeight+1&&f>=13;f--)el.style.fontSize=f+'px';el.textContent=''}
 function preludeTap(btn){if(!pre)return;if(pre.timer){clearInterval(pre.timer);pre.timer=null;pre.n=pre.txt.length;$('over').querySelector('.line').textContent=pre.txt;$('over').classList.add('typed');return}
   if(pre.i<preLines().length-1){pre.i++;preludePage();buzz(8);return}
   if(!btn)return;pre=null;  // the last page only goes on with its 'To battle' button
