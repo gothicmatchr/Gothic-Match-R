@@ -416,8 +416,8 @@ function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy
 // buffed slingshot: one teal pip per merged L/T (up to SLING_BUFF_MAX) along its bottom edge, like the cleave chain pips
 function slingPips(g){const u=Math.max(1,Math.round(cell/30)),n=g.lv,X=Math.round((g.x+(g.jx||0)+.5)*cell),Y=Math.round((g.y+(g.jy||0)+1)*cell)-u*5,w=u*3,gap=u*2,x0=X-Math.round((n*w+(n-1)*gap)/2);
   for(let i=0;i<n;i++){const x=x0+i*(w+gap);ctx.fillStyle='#0e2a2a';ctx.fillRect(x-u,Y-u,w+2*u,w+2*u);ctx.fillStyle='#3fd6c0';ctx.fillRect(x,Y,w,w);ctx.fillStyle='#bffff4';ctx.fillRect(x,Y,u,u)}}
-/* Five in a line (Jamil): no extra power, so the balance holds. A beat of stillness, a bell, a gold banner, one of Raphon's
-   thoughts, and the cleave it forges is gilded (gold corners; plays exactly like any cleave). Counted per fight (win screen,
+/* Five in a line (Jamil): no extra power, so the balance holds. A beat of stillness, a bell and the light sweep
+   (Jamil 4 Dec: no board words, no gilded corners). Counted per fight (win screen,
    battle report) and for life (Prog.p.fives); ten lifetime fives gild the board's edge for good. L and T matches get a thought. */
 // Raphon enjoys the fight (Jamil): an age away from it, and the bigger blows bring a quiet, cold relish. Still plain, full stops.
 const THOUGHTS={five:['Five. I had missed this.','Five. Yes.','Five in a line. That was a pleasure.','Clean. Again.','Five. Sweet work.'],
@@ -437,14 +437,7 @@ function thoughtTick(){const P=thoughtPend;if(!P)return;if(P.mv!==moveN){thought
 function thoughtHide(){clearTimeout(thoughtT);const el=$('thought');if(el)el.classList.remove('on')}
 let fightFives=0;const GILD_BOARD=10;
 function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;HD.five();Stat.note('five in a line');Prog.five();
-  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');floats.push({s:'Five.',x:N/2,y:N/2,life:1.6,title:1,tsz:.5,col:'#e8d08a'});{const mine=phase!=='enemy';setTimeout(()=>{if(!mine)return;thoughtAt=0;think('five')},1300)}if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
-function gildMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell),n=5,G=['#6b4e1e','#e8d08a','#fff2c4'][Math.floor(performance.now()/500)%3===2?2:1];
-  for(const[cx,cy,dx,dy]of[[X+2*u,Y+2*u,1,1],[X+cell-3*u,Y+2*u,-1,1],[X+2*u,Y+cell-3*u,1,-1],[X+cell-3*u,Y+cell-3*u,-1,-1]]){
-    ctx.fillStyle='#3a2a10';ctx.fillRect(cx-(dx<0?(n-1)*u:0)-u*dx*0,cy-(dy<0?u:0)+dy*u,n*u,u);ctx.fillRect(cx-(dx<0?u:0)+dx*u,cy-(dy<0?(n-1)*u:0),u,n*u);  // dark backing
-    ctx.fillStyle=G;ctx.fillRect(cx-(dx<0?(n-1)*u:0),cy,n*u,u);ctx.fillRect(cx,cy-(dy<0?(n-1)*u:0),u,n*u)}}
-function gildBoard(){if((Prog.p.fives||0)<GILD_BOARD)return;const u=Math.max(1,Math.round(cell/30));
-  ctx.fillStyle='#a07a32';ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size);
-  ctx.fillStyle='#e8d08a';for(const[x,y]of[[0,0],[size-4*u,0],[0,size-u],[size-4*u,size-u]])ctx.fillRect(x,y,4*u,u);for(const[x,y]of[[0,0],[size-u,0],[0,size-4*u],[size-u,size-4*u]])ctx.fillRect(x,y,u,4*u)}
+  hitStop=Math.max(hitStop||0,.14);Sfx.fx('bell',1.35,.55);buzz([20,30,50]);pop('<span style="color:#e8d08a">Five.</span>');if(Prog.p.fives===GILD_BOARD)setTimeout(()=>toast('Ten fives. My board is gilded.'),1600)}
 function crossMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0)+.5)*cell),p=Math.sin(performance.now()/260)*.5+.5;
   ctx.fillStyle='#3a2410';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0)-u,Y-(i+1)*u-u,u*3,(i+1)*2*u+2*u);
   ctx.fillStyle=p>.5?'#ffd166':'#f5a623';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0),Y-(i+1)*u,u,(i+1)*2*u)}
@@ -1266,7 +1259,7 @@ function step(){
     const bl={x:cx,y:cy};for(const q of a){const g=grid[Math.floor(q/N)][q%N];if(g)g.blast=bl}}
   let ox=null,oy=null;if(lastMoved){ox=lastMoved.x;oy=lastMoved.y}
   lastMoved=null;let sx=0,sy=0;const gs=[];
-  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(gild.has(k))g.gild=1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
+  hit.forEach(k=>{const g=grid[Math.floor(k/N)][k%N];sx+=k%N;sy+=Math.floor(k/N);if(made.has(k)){gs.push({t:g.t});g.t=mk.get(k);g.forge=0;if(g.t===SP){g.born=myTurnN;g.iced=-1;if(!TAUGHT.cleave&&teach&&teach.step>=2&&stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}const grp=big.find(a=>a.includes(k))||[k];Sfx.forge();forges.push({x:k%N,y:Math.floor(k/N),t:0,sl:g.t===SL,src:grp.filter(q=>q!==k).map(q=>({x:q%N,y:Math.floor(q/N),col:COLORS[gs[0]?.t??0]}))})}else{g.pop=true;gs.push(g)}});
   shat.forEach(k=>{grid[Math.floor(k/N)][k%N].pop=true;bfxPlay(0,...atCell(k%N,Math.floor(k/N)),.05,16,BFX3)});if(shat.size)Stat.note('five shattered '+shat.size+' diamonds');
   const kinds=Object.keys(byCol).filter(t=>phase==='enemy'||+t!==RED).length,dbl=phase==='enemy'&&firstStep&&kinds>=2;
   const ord=gs.filter(g=>g.t<TYPES&&g.t!==RED).map(g=>({t:g.t,x:g.x,y:g.y}));  // what an extra strike replays: ordinary gems only
@@ -2066,7 +2059,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.gild&&g.t===SP&&s===1)gildMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0;ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
