@@ -2014,8 +2014,8 @@ function frame(now){
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();boardSettled=settled;
   fxTick(dt);
-  shineTick(dt);
-  const busy=state==='intro'?false:boardDirty||now<fxBusyUntil||cleaveHint()||grid&&grid.some(r=>r.some(lastTurnCleave))||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
+  shineTick(dt);idleTick(dt,now);
+  const busy=state==='intro'?false:boardDirty||!!idleAct||now<fxBusyUntil||cleaveHint()||grid&&grid.some(r=>r.some(lastTurnCleave))||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawKindRow();drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
   perfWatch(dt,busy&&(state!=='idle'||dust.length>0||fxp.length>0||anims.length>0));requestAnimationFrame(frame);
@@ -2100,6 +2100,37 @@ function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
     T.step=2}
   else if(T.step===2&&armDur[0]<=0){toast('One piece gone. The rest fall in turn, then him.');learnt('armour');T.step=3;T.at=now}
   if(!TAUGHT.cleave&&!T.said&&T.step>=2&&now-T.at>900&&grid.some(r=>r.some(g=>g&&g.t===SP&&!g.pop))){T.said=1;if(stripOk('Hold the cleave. Let go on the azure.'))foeToast('Hold the cleave. Let go on the azure.')}}
+/* Idle board life (Jamil 4 Dec, craft pass): while I think (my turn, board still, nothing held) a gem now and then does a small
+   thing of its own, one at a time, drawn at the gems' art pixel size over the sprite: the wine in a Goblet catches a slow light along
+   its surface, a Coin turns a glint across its face, the other jewels let a band of light run across their facets. Never during a
+   move, never twice in a row on one gem. */
+let idleAct=null,idleSince=0,idleNext=0;const IDLE_AFTER=1.6,IDLE_GAP=[2.4,4.2],IDLE_T=.75,idleArt={};
+function idleOk(){return state==='idle'&&phase==='player'&&!drag&&!locked&&boardSettled&&!replay&&!strikeQ.length&&!talFly&&!tal&&!charge&&ART2}
+function idleTick(dt,now){if(!grid||!idleOk()){idleAct=null;idleSince=now;return}
+  if(idleAct){idleAct.t+=dt;if(idleAct.t>=IDLE_T){idleAct=null;idleNext=now+1000*(IDLE_GAP[0]+Math.random()*(IDLE_GAP[1]-IDLE_GAP[0]))}return}
+  if(now-idleSince<IDLE_AFTER*1000||now<idleNext)return;
+  const L=[];for(const row of grid)for(const g of row)if(g&&g.t<TYPES&&!g.pop&&!g.chained&&!g.rubble&&g.t!==frozen&&g!==idleTick.last)L.push(g);if(!L.length)return;
+  const g=L[Math.floor(Math.random()*L.length)];idleTick.last=g;idleAct={g,t:0}}
+// the overlay for kind t at step k (0..IDLE_STEPS-1), built once from the gem's own 28 px art and cached
+const IDLE_STEPS=10;
+function idleOverlay(t,k){const key=t+'|'+k;if(idleArt[key]!==undefined)return idleArt[key];
+  const a=typeof gemArt==='function'&&gemArt(t);if(!a||!a.width)return idleArt[key]=null;const S=a.width,src=a.getContext('2d').getImageData(0,0,S,S).data;
+  const o=document.createElement('canvas');o.width=o.height=S;const x=o.getContext('2d'),im=x.createImageData(S,S),d=im.data,hv=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const R=t===0?RAMPS.silver:RAMPS[DUST_GR[t]],hi=hv(R[R.length-1]),mid=hv(R[R.length-2]),on=i=>i>=0&&i<S*S&&src[i*4+3]>0,
+    inner=i=>{const X=i%S;return on(i)&&(X>0&&on(i-1))&&(X<S-1&&on(i+1))&&on(i-S)&&on(i+S)},lum=i=>.3*src[i*4]+.59*src[i*4+1]+.11*src[i*4+2],
+    put=(i,c,al)=>{d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=al};
+  const f=k/(IDLE_STEPS-1);
+  if(t===5){  // Goblet: a slow light slides along the wine's surface (its top red rows), left to right
+    let top=-1;for(let Y=0;Y<S&&top<0;Y++)for(let X=0;X<S;X++){const i=Y*S+X;if(inner(i)&&src[i*4]>src[i*4+1]+60&&src[i*4]>src[i*4+2]+20&&src[i*4+1]<100){top=Y;break}}
+    if(top<0)return idleArt[key]=null;const cx=Math.round(-2+f*(S+4));
+    for(let Y=top;Y<=top+1;Y++)for(let X=cx-2;X<=cx+2;X++){const i=Y*S+X;if(X<0||X>=S||!inner(i)||!(src[i*4]>src[i*4+1]+40))continue;put(i,Math.abs(X-cx)<=1&&Y===top?hi:mid,Math.abs(X-cx)<=1?235:150)}}
+  else{  // a band of light runs across the facets, top-left to bottom-right; the Coin's narrower and brighter
+    const pos=-4+f*(2*S+4),wB=t===3?1:2;
+    for(let i=0;i<S*S;i++){if(!inner(i))continue;const X=i%S,Y=(i-X)/S,dd=Math.abs(X+Y-pos);if(dd>wB)continue;if(lum(i)<40)continue;  // dark facet lines stay dark
+      put(i,dd<1?hi:mid,dd<1?230:140)}}
+  x.putImageData(im,0,0);return idleArt[key]=o}
+function drawIdleAct(X,Y,w,h){const A=idleAct,k=Math.min(IDLE_STEPS-1,Math.floor(A.t/IDLE_T*IDLE_STEPS)),o=idleOverlay(A.g.t,k);if(!o)return;
+  const px=w,g=Math.round(px*(A.g.t===0?-.02:.015)),ww=px-2*g;ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(o,X+g,Y+g*(h/w),ww,ww*(h/w));ctx.restore()}
 let shines=[];const SHINE_T=.6,SHINE_RATE=.33;  // glints per second across the board
 function shineTick(dt){for(const s of shines)s.t+=dt;if(shines.length)shines=shines.filter(s=>s.t<SHINE_T&&!s.g.pop);
   if(grid&&state!=='intro'&&shines.length<3&&Math.random()<dt*SHINE_RATE){const g=grid[Math.floor(Math.random()*N)][Math.floor(Math.random()*N)];
@@ -2138,7 +2169,7 @@ function draw(){
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
     if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=(g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0)+cleaveShiver(g);ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&g.born!==undefined&&!g.dark&&s===1&&myTurnN>g.born){ctx.globalAlpha=Math.min(.6,(myTurnN-g.born)/CLEAVE_LIFE*.8);ctx.drawImage(darkSprites[SP],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);ctx.globalAlpha=1}  // a waiting cleave dims each turn, like a guttering light (Jamil 4 Dec)
-if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+if(idleAct&&idleAct.g===g&&s===1&&!g.dark&&!g.pop)drawIdleAct((g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));
