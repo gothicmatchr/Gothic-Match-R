@@ -284,6 +284,22 @@ ENEMY_LINES.Zabulon={intro:["Raphon! Dragged up through their font, and the firs
     "Thou brokest the glass, Raphon. An empty glass. Thy kin saw to that, one hour at a time.",
     "Twelve of thee came down. One of me was dragged up!"]};
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
+// bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
+const BARE_LINES={
+  Jack:["Me coat... that was all I had. ...Mind, I've fought in less.","There. Nothin' left to take. Happy?"],
+  Harrow:["Off it comes, then. Didn't need it to break your face.","Leather's for show, rat. Scar's for real."],
+  Kell:["Nothing left they gave me. Good.","There. Now I look like what I am."],
+  Varro:["My armour! That was... the good set!","No matter! A gentleman fights best in his shirtsleeves!"],
+  Morwen:["Bare as a candle, child. Now look closer.","Let the silver go. It was never what kept me."],
+  Oren:["Hm.","Lighter now."],
+  Dask:["Stripped like a debtor. I have had men flogged for less.","My armourer charged a fortune. Clearly he lied."],
+  Miguel:["¡Mi cuera! Now you have made it personal.","Bah! I have fought in my nightshirt before!"],
+  Gang:["Coats off, lads. It wants us bare.","Never mind the coats! Knives!"],
+  Lorcan:["Steel gone. I've fought in my shirt before. I won.","Fine work. Now it's only skill, thine and mine."],
+  Isolde:["Leather's gone. Still standing. Jack would laugh.","There. Lighter. I'll be home sooner."],
+  Aisling:["Undressed by an angel. How the Mother would blush.","There. Now thou seest me. Dost thou like it?"],
+  August3:["Ha. All of it, pup? Show-off.","There goes the polish. Still me under it, pup."]};
+for(const k in BARE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),bare:BARE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
 // Jamil: front on, only an inch or two of neck shows: men's heads sit lower on the shoulders (women's already use 13.333)
 for(const f of FOES)if(f.headDy===undefined)f.headDy=HEAD_DY;

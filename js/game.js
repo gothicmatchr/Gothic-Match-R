@@ -220,7 +220,7 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   const G=GEMS[t],pc=foe.arm[p],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1;
   let dmg=Math.round(G.dmg*m*fireBoost);const broke=[];Scars.armour(p,m>1);if(m>1)Scars.armour(p,false);armHit(p,dmg,broke);
   pop('<span style="color:'+DMG_TINT[t]+'">'+G.atk+' '+dmg+(t===3?' (3 hits)':'')+'</span><small>'+(m>1?'Weak. ':m<1?'Resisted ':'')+(broke.length?broke.join(' and ')+' broken.':'')+'</small>');
-  if(broke.length){say('armour',true);Sfx.fx('armour_drop')}else if(Math.random()<.4)say('hurt');
+  if(broke.length){armourSay();Sfx.fx('armour_drop')}else if(Math.random()<.4)say('hurt');
   const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40||broke.length>0);
   const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire');
   buzz(broke.length?70:25);if(broke.length)shake();
@@ -310,7 +310,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     ad=Math.round(ad);const broke=[],left=armHit(ap,ad,broke);
     if(onArmour){ad-=left;spill=left}
     if(ad>=10)Scars.armour(ap,ad>=24);
-    if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken.</span>');say('armour',true);Sfx.fx('armour_drop')}
+    if(broke.length){pop('<span style="color:#d8dde4">'+broke.join(' and ')+' broken.</span>');armourSay();Sfx.fx('armour_drop')}
     if(!rage&&rageDue())rageQueued=true}
   const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();railKind=kt;  // the match's gem kind
   if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y,false,kt)}
@@ -917,6 +917,7 @@ function runFamiliar(){Stat.act('foe','summon: Silent');state='lackey';say('lack
       if(h)pop('<span style="color:#c89aff">Morwen drinks my life +'+h+'</span>','foe');endFamiliar(300)}),READ*1000)}
 let famD=0;
 function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on','pounce');if(state!=='lackey')return;state='idle';afterTurn()},ms)}
+function armourSay(){say(!foe.unbreak&&piece()>=4&&foe.lines.bare?'bare':'armour',true)}  // the last piece off: a reaction in the foe's own voice (BARE_LINES)
 function startRage(){Stat.act('foe','rage');rage=true;$('stage').classList.add('rage');renderFoe();
   state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
   if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
@@ -1422,7 +1423,7 @@ function hammerTick(dt){const h=hammer;h.t+=dt;
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
       floats.push({s:(h.kind==='perfect'?'Crushed. ':'')+'-'+d,x:N/2,y:.6,life:1.5,big:h.kind==='perfect'});
       pop('<span style="color:#d8dde4">'+(h.kind==='perfect'?'Crushed.':'Crush')+'</span><small>'+PIECES[p]+(armDur[p]<=0?' broken.':' -'+d)+'</small>');
-      if(armDur[p]<=0)say('armour',true);if(!rage&&rageDue())rageQueued=true}
+      if(armDur[p]<=0)armourSay();if(!rage&&rageDue())rageQueued=true}
     flinch();const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');renderFoe()}
   if(h.t>=.62){hammer=null;const ch=h.ch;finishBlast(new Set([ch.r*N+ch.c]),0,ch.c+.5,ch.r+.5,true)}}
 // the warhammer: haft and an iron head with a spike, swung down onto the armour piece
