@@ -570,7 +570,7 @@ body:has(#jpage) #sceneBox{visibility:hidden}
 @keyframes ink{to{opacity:1}}
 #jpage .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 12px}#jpage .orn i{width:60px;height:1px;background:#6b4e1e}#jpage .orn b{width:7px;height:7px;background:#6e1a22;transform:rotate(45deg)}
 #jpage .btn{display:block;margin:0 auto;opacity:.35;transition:opacity .3s}#jpage.done .btn{opacity:1}
-#jpage.basics .brow{display:flex;align-items:center;gap:12px;margin:10px 0 0}#jpage.basics .brow canvas{flex:none}#jpage.basics .brow span{font-size:15px;font-style:italic;color:#4a3020}
+#jpage.basics .brow{display:flex;justify-content:center;margin:12px 0 0}#jpage.basics .brow canvas{flex:none}#jpage.basics .brow span{font-size:15px;font-style:italic;color:#4a3020}
 
 /* the finale's endless rising (riseAgain): black, then the words slowly come up out of it; no flashing */
 #rise{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:#050306;opacity:0;transition:opacity .9s}

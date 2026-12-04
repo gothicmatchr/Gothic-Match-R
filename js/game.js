@@ -986,20 +986,32 @@ function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe')
 const RETURN_ENTRY={key:'Return',h:'The old art',t:"I'm to fight again. Long have I laid my tools to rest but the art does not leave me. I shall recall the basics in due course."};
 function returnPage(then){const e={...RETURN_ENTRY,c:[],d:journalDate('Vane')};Prog.log(e);JPage.show(e,then)}
 function basicsPage(then){const el=document.createElement('div');el.id='jpage';el.className='basics';el.setAttribute('role','dialog');el.setAttribute('aria-label','The basics');
-  const rows=[['Three in a line','m3'],['An L','L'],['A T','T'],['Hold, then let go','hold']];
-  el.innerHTML='<div class="leaf"><div class="jtop"><span>Journal</span><span class="jd">The basics</span></div>'+rows.map(([t,k])=>`<div class="brow"><canvas data-k="${k}"></canvas><span>${t}</span></div>`).join('')+
-    '<p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><button type="button" class="btn">To the coast</button></div>';
-  document.body.appendChild(el);const C=30,W=C*7,H=C*3,R=window.devicePixelRatio||1,GOLD='#d4af37',ON={m3:[[0,1],[1,1],[2,1]],L:[[0,0],[0,1],[0,2],[1,2],[2,2]],T:[[0,0],[1,0],[2,0],[1,1],[1,2]]},KIND={m3:1,L:3,T:4};
+  // pictures only (Jamil 4 Dec): a match lights a rail segment, an L and a T forge a cleave, cleave onto cleave = a Cross cleave, hold the cleave and let go
+  const rows=['m3','L','T','cross','hold'];
+  el.innerHTML='<div class="leaf">'+rows.map(k=>`<div class="brow"><canvas data-k="${k}"></canvas></div>`).join('')+
+    '<p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><button type="button" class="btn" aria-label="Continue">&#10148;</button></div>';
+  document.body.appendChild(el);const C=30,W=C*7,H=C*3,R=window.devicePixelRatio||1,G=RAMPS.gold,O=RAMPS.obsidian,GOLD=G[3],ON={m3:[[0,1],[1,1],[2,1]],L:[[0,0],[0,1],[0,2],[1,2],[2,2]],T:[[0,0],[1,0],[2,0],[1,1],[1,2]]},KIND={m3:1,L:3,T:4};
   const cvs=[...el.querySelectorAll('canvas')];cvs.forEach(c=>{c.width=W*R;c.height=H*R;c.style.width=W+'px';c.style.height=H+'px'});
-  const gemAt=(x,t,a,col,row)=>{x.drawImage(sprites[t],col*C+1,row*C+1,C-2,C-2)};
-  const arrow=(x,cx)=>{x.fillStyle=GOLD;for(let i=0;i<4;i++){x.fillRect(cx+i*2,H/2-6+i*2,2,2);x.fillRect(cx+i*2,H/2+4-i*2,2,2)}x.fillRect(cx-8,H/2-1,14,2)};
-  const blow=(x,cx,f)=>{x.save();x.globalAlpha=f;x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(cx-14,H/2+14);x.lineTo(cx+14,H/2-14);x.stroke();  // a gold cut: the blow on the foe
-    x.fillStyle='#fff3c4';for(const[a,b]of[[-10,-10],[10,10],[-12,8],[12,-8]])x.fillRect(cx+a*(.6+f*.4)-1,H/2+b*(.6+f*.4)-1,3,3);x.restore()};
+  const gemAt=(x,t,col,row)=>x.drawImage(sprites[t],col*C+1,row*C+1,C-2,C-2);
+  const arrow=(x,cx,cy)=>{cy=cy===undefined?H/2:cy;x.fillStyle=GOLD;x.fillRect(cx-8,cy-1,14,2);for(let i=0;i<4;i++){x.fillRect(cx+i*2,cy-6+i*2,2,2);x.fillRect(cx+i*2,cy+4-i*2,2,2)}};
+  const plus=(x,cx)=>{x.fillStyle=GOLD;x.fillRect(cx-5,H/2-1,10,2);x.fillRect(cx-1,H/2-5,2,10)};
+  // a rail segment between two gold lozenge studs, as on the board's top rail; lit = warm gold core and glow
+  const seg=(x,x0,w,lit,br)=>{const y=H/2-5;if(lit){x.save();x.globalAlpha=.3+.25*br;x.fillStyle=G[4];x.fillRect(x0+3,y-8,w-6,26);x.globalAlpha=.5+.3*br;x.fillRect(x0+4,y-4,w-8,18);x.restore()}
+    x.fillStyle=O[0]||'#0a080c';x.fillRect(x0,y,w,10);x.fillStyle=lit?G[3]:O[2];x.fillRect(x0+1,y+1,w-2,8);if(lit){x.fillStyle=G[5];x.fillRect(x0+4,y+3,w-8,4)}
+    for(const sx of[x0,x0+w]){x.fillStyle=G[1];for(let k=0;k<6;k++){x.fillRect(sx-k,y+5-k-1,2*k+1,1);x.fillRect(sx-k,y+5+k,2*k+1,1)}x.fillStyle=G[4];x.fillRect(sx-1,y+3,3,4)}};
+  const blow=(x,cx,f)=>{x.save();x.globalAlpha=f;x.strokeStyle=G[2];x.lineWidth=4;x.beginPath();x.moveTo(cx-14,H/2+14);x.lineTo(cx+14,H/2-14);x.stroke();x.restore()};
   let raf=0;const t0=performance.now();
-  const draw=now=>{const ph=((now-t0)/1600)%1;for(const c of cvs){const x=c.getContext('2d'),k=c.dataset.k;x.setTransform(R,0,0,R,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);
-    if(k==='hold'){const f=Math.min(1,ph/.6);gemAt(x,SP,1,1,1);x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.arc(C*1.5,C*1.5,C*.62,-Math.PI/2,-Math.PI/2+f*Math.PI*2);x.stroke();arrow(x,C*3.2);if(ph>.6)blow(x,C*5.5,1-(ph-.6)/.4);continue}
-    for(const[col,row]of ON[k])gemAt(x,KIND[k],1,col,row);arrow(x,C*3.2);
-    if(k==='m3')blow(x,C*5.5,.5+.5*Math.abs(Math.sin(ph*Math.PI)));else gemAt(x,SP,1,5,1)}
+  const draw=now=>{const ph=((now-t0)/1600)%1,br=.5+.5*Math.sin(ph*Math.PI*2);for(const c of cvs){const x=c.getContext('2d'),k=c.dataset.k;x.setTransform(R,0,0,R,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);
+    if(k==='hold'){const f=Math.min(1,ph/.6),cx=C*1.5+6,cy=H/2,r=C*.68,a0=-Math.PI/2,a1=a0+f*Math.PI*1.75;
+      x.drawImage(sprites[SP],cx-C/2+1,cy-C/2+1,C-2,C-2);arrow(x,10,cy);  // the arrow points at the cleave
+      x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,a0,a1);x.stroke();  // the hold: a line running round it, its arrowhead leading
+      const hx=cx+Math.cos(a1)*r,hy=cy+Math.sin(a1)*r,tx=-Math.sin(a1),ty=Math.cos(a1);x.fillStyle=GOLD;x.beginPath();x.moveTo(hx+tx*6,hy+ty*6);x.lineTo(hx-tx*1+Math.cos(a1)*5,hy-ty*1+Math.sin(a1)*5);x.lineTo(hx-tx*1-Math.cos(a1)*5,hy-ty*1-Math.sin(a1)*5);x.fill();
+      arrow(x,C*3.6);if(ph>.6)blow(x,C*5.6,1-(ph-.6)/.4);continue}
+    if(k==='cross'){gemAt(x,SP,0,1);plus(x,C*1.5);gemAt(x,SP,1.95,1);arrow(x,C*3.6);const cx=C*5.6,cy=H/2;
+      x.save();x.globalAlpha=.55+.35*br;x.fillStyle=G[3];x.fillRect(cx-C*1.3,cy-2,C*2.6,4);x.fillRect(cx-2,cy-C*1.3,4,C*2.6);x.restore();  // the Cross cleave: its row and its column
+      x.drawImage(sprites[SP],cx-C/2+1,cy-C/2+1,C-2,C-2);continue}
+    for(const[col,row]of ON[k])gemAt(x,KIND[k],col,row);arrow(x,C*3.6);
+    if(k==='m3'){seg(x,C*4.25,C*.9,false,0);seg(x,C*5.7,C*.9,true,br)}else gemAt(x,SP,5.1,1)}
     raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);
   let gone=false;const btn=el.querySelector('.btn');btn.addEventListener('click',()=>{if(gone)return;gone=true;cancelAnimationFrame(raf);el.classList.add('out');then&&then();setTimeout(()=>el.remove(),380)});
   requestAnimationFrame(()=>{el.classList.add('on','done');if(window.uiArm)uiArm()})}
