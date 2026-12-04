@@ -442,9 +442,6 @@ function fiveMoment(k){fightFives++;if(NIGHT_ON)nightF.five+=50;HD.five();Stat.n
 function gildBoard(){if((Prog.p.fives||0)<GILD_BOARD)return;const u=Math.max(1,Math.round(cell/30));
   ctx.fillStyle='#a07a32';ctx.fillRect(0,0,size,u);ctx.fillRect(0,size-u,size,u);ctx.fillRect(0,0,u,size);ctx.fillRect(size-u,0,u,size);
   ctx.fillStyle='#e8d08a';for(const[x,y]of[[0,0],[size-4*u,0],[0,size-u],[size-4*u,size-u]])ctx.fillRect(x,y,4*u,u);for(const[x,y]of[[0,0],[size-u,0],[0,size-4*u],[size-u,size-4*u]])ctx.fillRect(x,y,u,4*u)}
-function crossMark(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0)+.5)*cell),p=Math.sin(performance.now()/260)*.5+.5;
-  ctx.fillStyle='#3a2410';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0)-u,Y-(i+1)*u-u,u*3,(i+1)*2*u+2*u);
-  ctx.fillStyle=p>.5?'#ffd166':'#f5a623';for(const[sx,dx]of[[X+u,1],[X+cell-u,-1]])for(let i=0;i<4;i++)ctx.fillRect(sx+dx*i*u-(dx<0?u:0),Y-(i+1)*u,u,(i+1)*2*u)}
 function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x+(g.jx||0))*cell),Y=Math.round((g.y+(g.jy||0))*cell);
   if(g.iced>=myTurnN&&(bfx2Ok()||spOk())){const f=Math.min(5,Math.floor((performance.now()-(g.icedAt||0))/85)),w=BFT*cell/30;  // August3: a gold seal; Aisling: frost
     if(g.iceKind==='still'&&bfx2Ok())bfx(ctx,3,f,X+cell/2-w/2,Y+cell/2-w/2,false,BFX2);else if(spOk())spr(ctx,17,f,X+cell/2,Y+cell/2)}
@@ -2067,7 +2064,7 @@ function draw(){
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
     if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=(g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0)+cleaveShiver(g);ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&g.born!==undefined&&!g.dark&&s===1&&myTurnN>g.born){ctx.globalAlpha=Math.min(.6,(myTurnN-g.born)/CLEAVE_LIFE*.8);ctx.drawImage(darkSprites[SP],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);ctx.globalAlpha=1}  // a waiting cleave dims each turn, like a guttering light (Jamil 4 Dec)
-if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.x2&&g.t===SP&&s===1)crossMark(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
+if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
     const cx=Math.min(size-m,Math.max(m,(charge.c+.5)*cell)),cy=Math.min(size-m,Math.max(m,(charge.r+.5)*cell));

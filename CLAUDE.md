@@ -53,7 +53,7 @@ img/bodies/Vane_scene.png, img/bg/vane.png), title key art with painted letterin
 music hush, dark stage, gold stroke, synth bell, board ripple, slack arm + stagger, feathers).
 30 Nov 2026 (see AGENTS.md log + docs/RESEARCH_FINDINGS.md): resume journeys, defeat "how close", secret assist (`?noassist`),
 shorter enemy turns, Story mode (Options > Mode, blows ×0.75), one slingshot at a time (extra L/T buffs it, teal pips), Cross cleave
-(cleave slid onto cleave also clears its row, gold side arrows), special-forming lean-in, Square gem lightened (colour-blind check),
+(cleave slid onto cleave also clears its row, gold glow under it, Jamil 4 Dec: side arrows removed), special-forming lean-in, Square gem lightened (colour-blind check),
 helmet covers the face for slingshot skin hits. Waiting on Jamil: Morwen balance, Original vs Remix sound default, where curse.ogg plays.
 Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rework Jack's alley and Varro's road).
 Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rests now lower the arm across the chest (2 Dec),
