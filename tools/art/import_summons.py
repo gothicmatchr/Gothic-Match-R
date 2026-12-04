@@ -6,9 +6,9 @@ import sys, json
 import numpy as np
 from PIL import Image
 W, H, F = 86, 67, 5
-# take 2 (Jamil 4 Dec): summons2_a = Mutt, Jack, Andressa, Harrow's thrown stool, Dask's vial; sheet b still take 1 until summons2_b
+# take 2 (Jamil 4 Dec): summons2_a = Mutt, Jack, Andressa, Harrow's thrown stool, Dask's vial; summons2_b = portal, hounds, soldiers, hell
 ROWS = [('2_a', 0, 'mutt'), ('2_a', 1, 'jack'), ('2_a', 2, 'archer'), ('2_a', 4, 'vial'),
-        ('_b', 0, 'portal'), ('_b', 1, 'hounds'), ('_b', 2, 'soldiers'), ('_b', 3, 'hell'), ('2_a', 3, 'stool')]
+        ('2_b', 0, 'portal'), ('2_b', 1, 'hounds'), ('2_b', 2, 'soldiers'), ('2_b', 3, 'hell'), ('2_a', 3, 'stool')]
 ramps = json.load(open(sys.argv[1]))
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in ramps[k]], float)
 def runs(v):
