@@ -1079,7 +1079,7 @@ function renderSatchel(){const el=$('satchel');let h='';
   for(let i=0;i<SATCHEL;i++){const k=satchel[i];h+=k?`<button class="slot" data-i="${i}" aria-label="${ITEMS[k].n}"><img src="${itemIcons[k]}" alt=""></button>`:'<span class="slot empty" aria-label="Empty slot"><img src="'+itemIcons.draught+'" alt=""></span>'}
   el.innerHTML=h}  // no buying mid-fight (Jamil): items come from the merchant between fights
 // the merchant (between battles, normal price) or the satchel shop (mid-battle, EMERGENCY_MULT x)
-const credit=p=>Prog.on('credit')?Math.round(p*.8/5)*5:p;  // Kell's letter of credit: the merchant and the Pedlar take 20% less
+const credit=p=>Prog.on('credit')?Math.round(p*.8/5)*5:p;  // Harrow's marker: the merchant and the Pedlar take 20% less
 function shop(inBattle){if(!inBattle)Music.setTrack(MUS_PEDLAR);const m=inBattle?EMERGENCY_MULT:1;let rows='';
   for(const k in ITEMS){if(ITEMS[k].special)continue;const it=ITEMS[k],p=inBattle?it.p*m:credit(it.p),can=money>=p&&satchel.length<SATCHEL&&!satchel.includes(k);
     rows+=`<div class="item"><img src="${itemIcons[k]}" alt=""><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn buy" data-act="buy" data-k="${k}" data-p="${p}" ${can?'':'disabled'}>${p}</button></div>`}
@@ -1387,7 +1387,7 @@ function starPick(t,r0,c0){Stat.act('you','Goblet power ('+GEMS[t].n+')');const 
   let vx=0;if(Prog.on('pistols')){const ds=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c],k=r*N+c;if(g&&g.t===RED&&!g.pop&&g.dying===undefined&&!pick.includes(k))ds.push(k)}  // Varro's pistols: 3 more Diamonds
     for(let i=0;i<3&&ds.length;i++){pick.push(ds.splice(Math.floor(Math.random()*ds.length),1)[0]);vx++}}
   clearLog();Sfx.bucket();floats.push({s:'×1.25',x:c0+.5,y:r0-.2,life:1.4});
-  pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · Pistols shoot '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
+  pop('<span style="color:#ff9ad5">'+(pick.length-vx)+' '+GEMS[t].n+(pick.length-vx===1?'':'s')+' shattered</span><small>Worth 1.25x'+(vx?' · My revolver shoots '+vx+' Diamond'+(vx>1?'s':''):'')+'</small>');
   state='idle';$('choose').classList.remove('on');const gs=finishBlast(pick,0,c0+.5,r0+.5,true,true,true,1.25);
   if(t===RED){for(let i=gs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gs[i],gs[j]]=[gs[j],gs[i]]}gs.forEach((g,i)=>{g.bAt=i*GOBLET_GAP;bfxPlay(0,...atCell(g.x,g.y),g.bAt,14,BFX3)});popExtra=0}}  // the Goblet's diamonds go one by one, in random order, so you can watch
 // Goblet, crush, cleave and slingshot blasts start a move of their own: their cascades count towards multi-strike (Jamil),
