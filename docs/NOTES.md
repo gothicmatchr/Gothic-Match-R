@@ -742,6 +742,15 @@ TEST_SLINGS is off (keep it so); title screen + settings; lock portrait; test sm
 Capacitor Android project (API 36); icon, screenshots, privacy policy page; Play Console
 account + identity verification; closed test with 15–20 testers for 14 days; content rating,
 target audience (teens and adults, to confirm), data safety and ads forms; apply for production.
+- **Play adaptive quality (Google, 18 Nov 2026; games post):** foldable screenshots required from **April 2027** (3 foldable:
+  1:1 inner and 4:3/3:4 + 16:10/10:16, plus 1 phone shot in portrait; emulator captures OK). Games Tier 3 "Ready" from **Aug 2027**:
+  full screen in the supported orientation (portrait), no system letterbox/compat mode; rotated to landscape = our own in-app pillarbox.
+  New apps/updates must target **API 37** (Android 17) from Aug 2027 (bump from 36; API 37 drops large-screen orientation opt-outs
+  for apps, games post silent: the portrait lock may not hold on tablets/foldables). Failing = no publishing/updates + less visibility.
+  To do: (1) side panels for wide screens (main is a 520 px column, game.css:12/517): painted gothic panels or a dimmed backdrop
+  blow-up, never a bigger pixel size; (2) Capacitor manifest configChanges orientation|screenSize|smallestScreenSize|screenLayout
+  so a fold/rotate never recreates the WebView mid-fight; (3) emulator test: tablet portrait + landscape, 1:1 and 4:3 foldables,
+  split-screen, fold/unfold mid-fight (fight state kept); (4) foldable screenshots for the store listing.
 - **Miguel Alberto Ibarra** (secret extra stop after Dask; Jamil): soundly beat Dask, then pay him `BOAT_PRICE` (960) in his
   scene (`if:'gold:960'`, flag `boat`) and his boat takes you to the cult's island fort the next afternoon (Jamil 2 Dec) (ROUTE `{extra:'Miguel',flag:'boat'}`,
   skipped otherwise). A Spaniard, not expecting you: only a leather cuera, in two pieces since 3 Dec (Jamil): skirt 60 then chest 110 (`arm` [0,0,60,110]; rages when both are off, `rageDue`).
@@ -787,3 +796,7 @@ Off in the finale and with `?noassist` (balance/stress/perf pass it). Logged in 
   backstory page (who they were before the story; Claude drafts per docs/VOICES.md, Jamil approves). Proposed order (18):
   Vane, Jack, Vesper, Harrow, Varro, Andressa, Morwen, August (all three fights), Oren, Dask, Miguel, Isolde, Mutt,
   the Grey Men, Lorcan, Aisling, Zabulon, Raphon last. Locked cards show a dark silhouette and "Clear the Long Night".
+- Gallery BUILT 4 Dec (js/gallery.js, GALLERY = cards + backstory drafts awaiting Jamil's approval). Jamil changed the unlock: a SOUND beating
+  (story or Long Night) earns the foe's card for good (Prog.p.gallery, survives New journey); allies come with their foe (Mutt: Jack/Lorcan,
+  Andressa: Kostya, Silent: Morwen), Vane with the first card, Raphon with Zabulon; Keller added (19 cards). The title's Gallery opens with the
+  first card. Card art = game sprites 1:1 (whole frame 0 over the backdrop, summon portraits in a Cameo-style frame, crow 2x). `?gallery` = all.

@@ -170,7 +170,7 @@ const STORY={
         else:[{s:'you',t:"I don't have that kind of gold."},{s:'npc',t:"Then the island keeps its secrets. Pity."}]},
       {s:'you',t:"Then that is where I'm going."}]},
     Miguel:{plain:{h:'Miguel Ibarra, beaten',t:"On the island fort, Miguel Alberto Ibarra, sent by powers across the water, lowered his rapier and let me go. He would say nothing of Aisling.",lines:[{s:'npc',t:"Go! Take Dask's boat and get off my rock. I have said nothing, ¿entiendes? Nada."},{fx:{gold:40}}]},
-      h:'Miguel Alberto Ibarra',t:"On the island fort, Miguel Alberto Ibarra, who guards the cult's secrets, told me who Aisling was before the glass: a girl from this coast whose family drowned, given the relic by a higher power, from somewhere far above.",lines:[
+      h:'Miguel Alberto Ibarra',t:"On the island fort, Miguel Alberto Ibarra, who guards the cult's secrets, told me who Aisling was before the glass: a fisherman's daughter from this coast; the sea took her father and brothers, the Church her mother, and a higher power, from somewhere far above, put the relic in her hands.",lines:[
       {s:'npc',t:"¡Basta! Nobody comes to my rock. Nobody. And now my cuera is in ribbons and my men are on the floor. Ask, then."},
       {s:'npc',t:"Aisling was born on this coast. A fisherman's daughter. The sea took her father and her brothers in one night. The Church took her mother the next spring."},
       {s:'npc',t:"She went down to the water every evening after, to ask it why. One evening someone answered."},

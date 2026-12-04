@@ -59,7 +59,7 @@ Open: backdrops (drowned chapel for Aisling/August3, Miguel's island fort, rewor
 Arms (late Nov 2026): ARM_S 1.25 for every figure (config.js), arm sheets baked at that size; rests now lower the arm across the chest (2 Dec),
 THREAT still holds the blade upright by the shoulder so it stays on stage (stage shows comp x 18..198, y <189). Harrow's head grown 1.3x. To playtest: Varro + Andressa, Lorcan's
 rubble, August2's mocking heal, the three strike styles, the new killing blow (bell, music cut) and the finale reveal sprite.
-Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 36,
+Then: Jamil's playtest feedback and battle reports; then the pre-launch checklist (portrait lock, Capacitor API 37 + Play adaptive/foldable rules in NOTES,
 store assets, privacy policy, closed test).
 
 ## Kell (Jamil 2 Dec, late): new fight 3 August, after Harrow
@@ -128,7 +128,7 @@ store assets, privacy policy, closed test).
   Dask (3 Dec, live): GPT redesign kept (no cloak; mail coif+cape, short-sleeved hauberk, bracers, shamshir in image-LEFT hand); `import_whole.py ramps.json Dask --ps` (SIZE (1.4,'head',7): 3rd value = head-top row, his old sprite sat low), then clean_strays.py Dask, tools/art/dask_pieces.py (hit shapes). Manifest cloak dropped. Then tools/art/whites_neutral.py Dask (GPT's cream whites + rose mail -> neutral grey; not the HD-2D light) and tools/art/blade_from_state0.py Dask (steel blade copied to every state), tools/art/dask_eyes.py (hurt-frame eye whites).
   Miguel (4 Dec, live): GPT redesign kept (no hat, curly hair, red cloak, rapier in image-LEFT hand); armour = cuera skirt 60 + cuera chest 110 (Jamil); w0/w3/w4 only; `import_whole.py ramps.json Miguel --ps` (SIZE (1.3,'head',14)), clean_strays.py Miguel, tools/art/miguel_pieces.py (hit shapes; the skirt mostly falls below the stage).
   ONE DISTANCE (Jamil 3 Dec): every whole-frame foe's eye line sits at ~row 47 of the 159-row cell, faces about one size: import_whole.py SIZE
-  (Harrow 1.10, Kell 1.03, Varro 1.04, Morwen 1.05 from the floor; August 1.2 from the head top), import_frames.py SC Isolde .93; Jack as is.
+  (Harrow 1.10, Kell 1.03, Varro 1.04, Morwen 1.05 from the floor; August 1.35 from head-top row 31, Jamil 4 Dec: was 1.2, small beside August3), import_frames.py SC Isolde .93; Jack as is.
   Re-imports reproduce exactly; after one: varro_eyes.py --save, morwen_nohorns.py, morwen_pupil.py, morwen_pale.py, morwen_silver.py, august_blade.py, august_pauldrons.py, blade_silver.py August Isolde (coords are post-SIZE).
   FLOOR (Jamil 3 Dec: foes floated): tools/art/floor_whole.py <Key> moves each frame cell down onto the stage floor (hurt/defeated rows also down so the head never rises above idle) and rebuilds _base/.png; import_whole.py calls it, run it by hand after import_frames.py.
   STRAYS (Jamil 3 Dec): `tools/art/clean_strays.py <Key>` clears detached clusters of <=4 px (horn remnants, outline dots) from _frames/_base/.png; run it last after any whole-frame import (not Zabulon: his wing tips are small clusters).

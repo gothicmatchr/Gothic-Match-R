@@ -1059,7 +1059,8 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
 function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed (after-battle scene still open)');  // a log copied during the scene says who won
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
-    Prog.beat(foe.key);if(sound)Prog.apply({flag:'sound_'+foe.key});
+    Prog.beat(foe.key);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
+   
     if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(!NIGHT_ON&&foe.key==='Zabulon')Night.open();  // the story's end opens the Long Night on the title
@@ -2327,7 +2328,7 @@ else if(QS.get('from')){const k=(FOES[+QS.get('from')-1]||{}).key,i=ROUTE.findIn
 battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
 if((Prog.p.wins&&Prog.p.wins.Zabulon)||QS.has('night'))Night.open();  // ?night: opens the Long Night on the title (testing)
 const nightOpt=()=>{const b=Night.best();return{open:!!b.open,best:b.top&&b.top[0]?b.top[0].s:0,go:()=>{freshRun();Night.start();score=0;fi=0;battle()}}};
-const galleryOpt=()=>({open:(Night.best().cleared||0)>0});  // the Gallery opens after the first Long Night cleared
+const galleryOpt=()=>({open:Gallery.open()});  // the Gallery opens with the first card earned (a foe soundly beaten; js/gallery.js)
 if(resumeAt||fsave){const fo=Prog.forkOpts(fi),unpicked=!fsave&&fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
     {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(NIGHT_ON?'The Long Night · ':'')+(unpicked?'':FOES[ORD()].name+' · ')+(NIGHT_ON?'score '+((Night.run()||{}).total||0):journalDateFor(fi)),night:nightOpt(),gallery:galleryOpt()})}

@@ -795,3 +795,15 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 .art2 .hudR .merch,.art2 .hudR .merch:active{order:-1;margin:0;width:28px;height:28px;background:var(--pouch) center/28px 28px no-repeat;box-shadow:none;transform:none}
 .art2 .hudR .coin::before{width:20px;height:20px;margin-right:3px;vertical-align:-4px}
 .art2 .hudR .coin b{font-size:14px;line-height:1}
+
+/* the Gallery (js/gallery.js): Journal chrome over the title; cards = pixel canvases scaled whole */
+#journal.gallery{z-index:210}
+#journal.gallery .gcount{margin:0 0 10px;color:#a89880;font-size:14px;text-align:center}
+#journal.gallery .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#journal.gallery .gcard{font:inherit;display:flex;flex-direction:column;gap:4px;padding:3px 3px 6px;background:#141018;border:0;box-shadow:inset 0 0 0 1px #6b4e1e;color:#e8d08a;cursor:pointer}
+#journal.gallery .gcard canvas,#journal.gallery .gpage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:pan-y}  /* the game's canvases take no touch scrolling; the cards must */
+#journal.gallery .gcard span{font-size:12px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center}
+#journal.gallery .gcard.locked{box-shadow:inset 0 0 0 1px #2c2533;color:#5d536a;cursor:default}
+#journal.gallery .gcard.nope{animation:nudge .3s}
+#journal.gallery .gpage canvas{box-shadow:0 0 0 1px #0a080c,0 0 0 3px #6b4e1e;margin:4px 0 14px}
+#journal.gallery .gpage .gback{display:block;margin:0 auto}

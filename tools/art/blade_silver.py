@@ -9,7 +9,7 @@ import numpy as np
 hx=lambda h:[int(h[i:i+2],16) for i in (1,3,5)]
 SIL=[hx(h) for h in ['#4a505e','#6e7684','#9aa2ae','#c4cad2','#eceef2']]
 SWAP={'Isolde':{'#6c3b55':'#6e7684','#a56d85':'#9aa2ae'}}
-BOX={'August':{0:[(52,92,60,146)],1:[(38,10,49,68,1)],3:[(53,86,62,152)],5:[(53,147,68,159,1)]}}  # 5th value 1 = no skin in the box: every light pixel
+BOX={'August':{0:[(46,102,57,159)],1:[(31,10,45,75,1)],3:[(47,95,59,159)]}}  # 4 Dec: August SIZE 1.2 -> 1.35 (boxes scaled; frame 5's blade tip now below the cell)  # 5th value 1 = no skin in the box: every light pixel
 PW,PH=180,159
 for key in sys.argv[1:]:
     P='img/bodies/%s_frames.png'%key;a=np.array(Image.open(P).convert('RGBA'));n=0
