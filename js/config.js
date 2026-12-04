@@ -116,7 +116,7 @@ const GOBLET_N=3,GOBLET_GAP=.32;  // GOBLET_GAP: seconds between each diamond sh
 const LIT_MS=350;  // a Diamond's red core fades in over this once it settles on the board (it falls in dark)
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const STASH_ARM=.5,STASH_AT=.1;  // Jack's hidden breastplate: only when bare and under 10% HP, on his own turn (Jamil 2 Dec)
-const JACK_STABS=3,JACK_LINES=['For thee, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times
+const JACK_STABS=3,JACK_LINES=['For you, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times
 const VOLLEY_N=8,VOLLEY_FALL=.32;  // Dask's arrow barrage: arrows onto the board, seconds each takes to fall  // Jack's hidden breastplate comes back at half strength  // seconds between the end of your move and the enemy's turn
 // Idle taunts: seconds of no input on your turn before the enemy may taunt (min, random extra).
 const IDLE_TAUNT=[14,10];
