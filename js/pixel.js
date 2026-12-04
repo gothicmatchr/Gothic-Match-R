@@ -449,6 +449,7 @@ FACES.August2=FACES.August;FACES.August3=FACES.August;
 // watching eyes set in the upper feathers, and a gold halo ring set with eyes above his head. Drawn behind the body.
 let angelC=null;
 const WINGS={};if(!/[?&]classic/.test(location.search)){const i=new Image();i.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};i.src='img/bodies/August3_wings.png?v=dev';WINGS.August3=i}
+if(!/[?&]classic/.test(location.search)){const z=new Image();z.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};z.src='img/bodies/Zabulon_wings.png?v=dev';WINGS.Zabulon=z}  // Jamil 4 Dec: his black wings cut out of the old sprite, own layer behind his whole frames (manifest wings = per-frame shift, scythe frames lean)
 const HALO={};if(!/[?&]classic/.test(location.search)){const i=new Image();i.onload=()=>{if(typeof Comp!=='undefined')Comp.sig=''};i.src='img/bodies/August3_halo.png?v=dev';HALO.August3=i}  // tools/art/august3_halo.py: the halo follows his head, frame by frame (Jamil 4 Dec)  // tools/art/import_wings.py
 function angelArt(){if(angelC)return angelC;const W='#f4ecdc',Wd='#d8ccb4',Wl='#eef2f8',G='#c9a24a',Gl='#e8d08a',I='#9a72c4',K='#2c2533',it=[];
   // one feather: a long leaf from its root to its tip
