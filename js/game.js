@@ -1186,6 +1186,11 @@ function matchesIn(T,mode){
 const isSp=v=>v===SP||(v&&v.t===SP);
 function span(line,o,axis){return[0,N-1]}  // force gems no longer block: other gems slide through them like regular gems
 const lineOf=(T,axis,i)=>axis==='h'?T[i]:T.map(r=>r[i]);
+// A failed slide (Jamil 4 Dec, craft pass): the gem doesn't just ease home, it lands: squashed flat against the way it came back,
+// a small overshoot on its spring, and the gem it bumps into gives a little.
+function failedLand(g){const R=g.ret;delete g.ret;if(R.ax==='h'){g.sqx=.2;g.jvx=(g.jvx||0)+R.dir*1.6}else{g.sq=.2;g.jv=(g.jv||0)+R.dir*1.6}
+  const X=Math.round(g.x)+(R.ax==='h'?R.dir:0),Y=Math.round(g.y)+(R.ax==='v'?R.dir:0),n=X>=0&&Y>=0&&X<N&&Y<N&&grid[Y][X];
+  if(n&&!n.pop){if(R.ax==='h')n.jvx=(n.jvx||0)+R.dir*.9;else n.jv=(n.jv||0)+R.dir*.9}boardDirty=true}
 function setLine(T,axis,i,arr){if(axis==='h')T[i]=arr;else arr.forEach((v,r)=>T[r][i]=v)}
 function slide(arr,o,t){const a=arr.slice(),[g]=a.splice(o,1);a.splice(t,0,g);return a}
 function hasMove(skip=-1){  // skip: a gem kind you can't pick up (Aisling's freeze)
@@ -1984,8 +1989,8 @@ function frame(now){
       if((tx-g.x)*grav<=0){g.x=tx;if(g.gx>2.2)g.sq=Math.min(.22,g.gx*.018);g.gx=0}settled=false}
     if(g.jv||g.jy){g.jv=(g.jv||0)+(-220*(g.jy||0)-14*g.jv)*dt;g.jy=(g.jy||0)+g.jv*dt;if(Math.abs(g.jy)<.003&&Math.abs(g.jv)<.05){g.jy=0;g.jv=0}else settled=false}
     if(g.jvx||g.jx){g.jvx=(g.jvx||0)+(-220*(g.jx||0)-14*g.jvx)*dt;g.jx=(g.jx||0)+g.jvx*dt;if(Math.abs(g.jx)<.003&&Math.abs(g.jvx)<.05){g.jx=0;g.jvx=0}else settled=false}  // sideways spring from bump()
-    if(g.sq){g.sq=Math.max(0,g.sq-dt*1.6);if(g.sq)settled=false}
-    if(!side)g.x+=(tx-g.x)*kk;if(Math.abs(tx-g.x)>.01||Math.abs(ty-g.y)>.01)settled=false;else{g.x=tx;g.y=ty}
+    if(g.sq){g.sq=Math.max(0,g.sq-dt*1.6);if(g.sq)settled=false}if(g.sqx){g.sqx=Math.max(0,g.sqx-dt*1.6);if(g.sqx)settled=false}
+    if(!side)g.x+=(tx-g.x)*kk;if(g.ret&&Math.abs(tx-g.x)+Math.abs(ty-g.y)<.08)failedLand(g);if(Math.abs(tx-g.x)>.01||Math.abs(ty-g.y)>.01)settled=false;else{g.x=tx;g.y=ty}
     if(g.wig!==undefined){g.wig+=dt;settled=false;if(g.wig>.35)delete g.wig}
     if(g.grow!==undefined||g.forge!==undefined||g.dying!==undefined||g.shrink!==undefined)settled=false;
     if(g.grow!==undefined){g.grow+=dt;if(g.grow>.3)delete g.grow}
@@ -2168,7 +2173,7 @@ function draw(){
     if(drag&&!drag.enemy&&drag.g===g&&!drag.axis&&state==='idle')s*=1.18;
     if(g.shrink!==undefined)s*=g.shrink;else if(charge&&charge.g===g&&state==='charging')s*=1+Math.sin(charge.f*40)*.05+charge.f*.15;
     if(g.t===SL&&s===1&&!g.dark)slingBow(g,tug);
-    if(s>0){const q=g.sq||0,w=cell*s*(1+q*.6),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=(g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0)+cleaveShiver(g);ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&g.born!==undefined&&!g.dark&&s===1&&myTurnN>g.born){ctx.globalAlpha=Math.min(.6,(myTurnN-g.born)/CLEAVE_LIFE*.8);ctx.drawImage(darkSprites[SP],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);ctx.globalAlpha=1}  // a waiting cleave dims each turn, like a guttering light (Jamil 4 Dec)
+    if(s>0){const q=(g.sq||0)-(g.sqx||0)*.6,w=cell*s*(1+q*.6-(g.sqx||0)*.4),h=cell*s*(1-q),yy=(g.y+(g.jy||0)+(g.t===SL&&s===1?tug*.09:0))*cell;const wx=(g.wig!==undefined?Math.sin(g.wig*50)*(1-g.wig/.35)*cell*.07:0)+cleaveShiver(g);ctx.drawImage((g.dark?darkSprites:sprites)[ch&&ch.g===g&&ch.p<.35?9:g.t],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&g.born!==undefined&&!g.dark&&s===1&&myTurnN>g.born){ctx.globalAlpha=Math.min(.6,(myTurnN-g.born)/CLEAVE_LIFE*.8);ctx.drawImage(darkSprites[SP],(g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);ctx.globalAlpha=1}  // a waiting cleave dims each turn, like a guttering light (Jamil 4 Dec)
 if(idleAct&&idleAct.g===g&&s===1&&!g.dark&&!g.pop)drawIdleAct((g.x+(g.jx||0))*cell+(cell-w)/2+wx,yy+cell-h-(cell-cell*s)/2,w,h);if(g.t===SP&&chainN>0&&s===1)chainPips(g);if(g.t===SP&&s===1)cleaveWear(g);if(g.t===SL&&g.lv&&s===1)slingPips(g);if(g.t===RED&&s===1&&!g.pop)diamondCore(g)}}
   HD.over(ctx,size,1/60);
   if(charge){const R1=VR*cell,m=.8*R1+6,u=cell/28;
@@ -2259,7 +2264,7 @@ function release(e){
   if(D.special&&!D.crush&&D.axis==='h'&&state==='idle'){const T=grid[D.r][t];if(T.t===SP&&!T.x2&&!D.g.x2){crossMerge(D,T);return}}  // cleave onto cleave: a Cross cleave
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
   if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling';moveN++}
-  else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8);Sfx.clunk(true)}
+  else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8);Sfx.clunk(true);D.g.ret={ax:D.axis,dir:Math.sign(D.o-t)}}  // it slides home and lands with a squash (failedLand)
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>{if(drag&&drag.sling&&e.pointerId===drag.id&&!slingOk(drag)){setTarget(false);slack(drag);drag=null;return}release(e)});cv.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)release(e)});
 
