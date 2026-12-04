@@ -1749,7 +1749,7 @@ function drawFx(){
   drawKO(fctx);
 }
 /* Crush aim, golf style: hold the Crush gem and a meter appears across the board with a marker sweeping back and
-   forth while you hold. Let go to stop it: inside the gold zone = perfect blow, beside it = weak, anywhere else = a glancing
+   forth while you hold. Let go to stop it: inside the azure zone = perfect blow, beside it = weak, anywhere else = a glancing
    blow. Then the warhammer swings as before (crushAt). The zone moves each time. */
 function startAim(D){aim={r:D.r,c:D.c,g:D.g,x:0,dir:1,z:.22+Math.random()*.56,stop:-1,t:0};state='crushAim';buzz(15);Sfx.snap();boardDirty=true}
 function aimKind(a){const d=Math.abs(a.stop-a.z);return d<=CRUSH_ZONE/2?'perfect':d<=CRUSH_ZONE/2+CRUSH_NEAR?'weak':'fizzle'}
@@ -1765,13 +1765,15 @@ function drawAim(){const a=aim;if(!a)return;const br=cv.getBoundingClientRect(),
   S(x0-3*u,y0-3*u,W+6*u,H+6*u,'#0a080c');S(x0-2*u,y0-2*u,W+4*u,H+4*u,'#a07a32');S(x0-u,y0-u,W+2*u,H+2*u,'#0a080c');S(x0,y0,W,H,'#1f1a24');
   const bx=x0+4*u,bw=W-8*u,by=y0+H*.3,bh=H*.4,zw=bw*CRUSH_ZONE,nw=bw*CRUSH_NEAR,zx=bx+bw*a.z-zw/2;
   S(bx-u,by-u,bw+2*u,bh+2*u,'#0a080c');S(bx,by,bw,bh,'#141018');
-  S(zx-nw,by,nw,bh,'#3a2a10');S(zx+zw,by,nw,bh,'#3a2a10');S(zx,by,zw,bh,'#a07a32');
-  S(zx+u,by+u,Math.max(u,zw-2*u),Math.max(u,bh-2*u),'#c9a24a');S(zx+u,by+u,Math.max(u,zw-2*u),u,'#fff2c4');
+  S(zx-nw,by,nw,bh,'#1c3a55');S(zx+zw,by,nw,bh,'#1c3a55');S(zx,by,zw,bh,'#d7edfa');  // the cleave's azure (Jamil 4 Dec): one timing colour for both games
+  S(zx+u,by+u,Math.max(u,zw-2*u),Math.max(u,bh-2*u),'#8fc8ff');S(zx+u,by+u,Math.max(u,zw-2*u),u,'#e6f6ff');
+  if(!lowFx){const br=.5+.5*Math.sin(performance.now()/420);fctx.globalCompositeOperation='lighter';  // the zone glows and breathes like the cleave's band
+    for(const[e,al]of[[5,.07],[3,.1],[1.5,.14]]){fctx.globalAlpha=al*(.6+.4*br);S(zx-e*u,by-e*u,zw+2*e*u,bh+2*e*u,'#5fb4ff')}fctx.globalAlpha=1;fctx.globalCompositeOperation='source-over'}
   for(let i=1;i<8;i++){const tx=bx+bw*i/8;S(tx-u/2,by+2*u,u,Math.max(u,bh-4*u),'#3d3445')}
   const done=a.stop>=0,mx=bx+bw*(done?a.stop:a.x),k=done?aimKind(a):'';
-  if(done&&Math.floor(a.t*12)%2===0){S(zx,by,zw,bh,k==='perfect'?'#fff2c4':k==='weak'?'#e8d08a':'#c9a24a')}
+  if(done&&Math.floor(a.t*12)%2===0){S(zx,by,zw,bh,k==='perfect'?'#ffffff':k==='weak'?'#d8f2ff':'#8fc8ff')}
   // marker: a bright iron needle with a distinct pointer and hammer-head cap
-  const pin=Math.round(mx/u)*u,metal=done?(k==='perfect'?'#fff2c4':k==='weak'?'#e8d08a':'#c24a44'):'#eceef2';
+  const pin=Math.round(mx/u)*u,metal=done?(k==='perfect'?'#ffffff':k==='weak'?'#d8f2ff':'#c24a44'):'#eceef2';
   S(pin-u,y0-4*u,2*u,H+5*u,'#0a080c');S(pin-u*.5,y0-3*u,u,H+3*u,metal);
   S(pin-3*u,y0-5*u,6*u,3*u,'#0a080c');S(pin-2*u,y0-4*u,4*u,2*u,'#9aa2ae');S(pin-u,y0-4*u,2*u,u,'#eceef2');
   S(pin-2*u,y0+H+u,4*u,u,'#0a080c')}
