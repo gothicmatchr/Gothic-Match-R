@@ -132,7 +132,8 @@ store assets, privacy policy, closed test).
   by PS_C/k (PS_C 3.65), colours locked to the foe's own ramp, placed where the old sampler puts the figure. Cleaner faces: no hand eyes needed.
   Varro eyes (3 Dec): `import_whole.py ramps.json Varro --dk=.25` (dark face lines kept, not over eye whites/irises), then tools/art/varro_eyes.py --save (hand eyes, hurt frame 3 untouched). Morwen: tools/art/morwen_eyes.py --save after import (gold eyes; hurt/defeated untouched).
   MIRROR (import_whole.py): Varro's strike + thrust (frames 2, 5) mirrored so the knife stays in one hand; head pasted back unmirrored, mirrored ponytail erased.
-  Varro (3 Dec, live): Jamil's redesign (ponytail, green coat, mail mantle = one piece, bowler+bandana = Hat); w0/w2/w4 only, GREY limits the mantle's piece shape to the mail.
+  Varro (4 Dec, live): Jamil's new GPT set (glasses, red waistcoat, brown collar under the mail, torn coat bare; knife in one hand, MIRROR off); import `--dk=.25`, clean_strays.py Varro, then tools/art/varro_tears.py (skin-coloured tears -> dark holes + frayed thread); varro_eyes.py no longer used.
+  Varro (3 Dec, old): Jamil's redesign (ponytail, green coat, mail mantle = one piece, bowler+bandana = Hat); w0/w2/w4 only, GREY limits the mantle's piece shape to the mail.
   GPT tip (Jamil 3 Dec, built in): make_frames_pack.py marks every ref panel (green arrow = weapon arm, image right; red cross = empty arm) and the prompt says to remove the markings.
   Jack re-run (3 Dec): import_whole.py SWAP (per-foe lower swap threshold; piece shape = the swap area) for armour that shares tones with what's under it (his belt, cuirass).
 - **3 Dec, defeat frame (frame 4) live:** art/raw/isolde_defeat(_noplates,_bare)_gpt.png, imported by import_frames.py (FSC 1.2 / FDY 33 match GPT's smaller framing to idle);
