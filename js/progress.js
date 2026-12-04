@@ -3,26 +3,26 @@
 //
 // Relics: permanent, kept after a defeat and across new games. The drip-feed (Jamil: manageable, never too easy too soon):
 //  - two slots; a third once Aisling is soundly beaten (relicSlots), so the finale can wear three;
-//  - each relic comes from exactly one place: a first win over an enemy, one dialogue reply, or one costly Pedlar purchase;
+//  - each relic comes from exactly one place: one reply in a soundly beaten foe's scene (the Pedlar sells none, Jamil 4 Dec);
+//  - the harder a foe is to beat soundly, the stronger its keepsake (Jamil 4 Dec; tiers from the bots, docs/RESEARCH_FINDINGS.md);
 //  - actives have limited uses (once per fight, or a cooldown in your turns), passives are modest;
 //  - relics persist, so every completed run (Dask beaten) makes enemies RUN_SCALE tougher (HP), up to RUN_SCALE_MAX.
 const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
 // Keepsakes (Jamil: no supernatural relics): real period items a soundly beaten foe hands over when you pick that reply
-// (the other reply gives a potion: one item per win), or sold by the Pale Pedlar (price). Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
+// (the other reply gives a potion: one item per win). Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
 const RELICS={
-  skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:"Beat Smilin' Harrow soundly.",col:'#7a5a3a',from:"Smilin' Harrow"},
-  pistols:{n:'Brace of Flintlock Pistols',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly, and choose it.',col:'#9aa2ae',from:'Varro'},
-  lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Sister Morwen soundly, and choose it.',col:'#e8d08a',act:{cd:3},from:'Sister Morwen'},
-  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Sold by the Pale Pedlar, at a price.',col:'#5e3a8a',price:350},
+  skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:'Beat Isolde soundly, and choose it.',col:'#7a5a3a',from:'Isolde'},
+  pistols:{n:'Pocket Revolver',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly, and choose it.',col:'#9aa2ae',from:'Varro'},
+  lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Poor Jack soundly, and choose it.',col:'#e8d08a',act:{cd:3},from:'Poor Jack'},
+  hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Beat Sister Morwen soundly, and choose it.',col:'#5e3a8a',from:'Sister Morwen'},
   steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly, and choose it.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
-  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'Sold by the Pale Pedlar, at a price.',col:'#4f8a7a',price:350},
-  shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat Warlord Dask soundly, and choose it.',col:'#c24a44',act:{uses:1},from:'Warlord Dask'},
+  oil:{n:'Flask of Vitriol',d:"Enemies start each fight with their armour 15% weaker.",how:'Beat Keller soundly, and choose it.',col:'#4f8a7a',from:'Kell'},
+  shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat the grey men soundly, and choose it.',col:'#c24a44',act:{uses:1},from:'The grey men'},
   flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'Beat Jack Lorcan soundly, and choose it.',col:'#b0a2c8',from:'Jack Lorcan'},
-  coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Isolde soundly, and choose it.',col:'#6e7684',from:'Isolde'},
-  salts:{n:'Smelling Salts',d:'Once a fight: restore 25 HP and clear poison.',how:'Beat Aisling soundly, and choose it.',col:'#f08ab0',act:{uses:1},from:'Aisling'},
+  coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Warlord Dask soundly, and choose it.',col:'#6e7684',from:'Warlord Dask'},
   gauche:{n:'Main-Gauche',d:'A parrying dagger: your perfect cleaves cut 5% more armour.',how:'Beat Miguel soundly, and choose it.',col:'#c9a24a',from:'Miguel'},
-  credit:{n:'Letter of Credit',d:'A Gilt Anchor letter of credit: the merchant and the Pale Pedlar ask 20% less.',how:'Beat Keller soundly, and choose it.',col:'#c9a24a',from:'Kell'},
-  salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Sold by the Pale Pedlar, at a price.',col:'#c4cad2',act:{uses:1},price:400}};
+  credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: every trader asks 20% less.",how:"Beat Smilin' Harrow soundly, and choose it.",col:'#c9a24a',from:"Smilin' Harrow"},
+  salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'Beat Aisling soundly, and choose it.',col:'#c4cad2',act:{uses:1},from:'Aisling'}};
 const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
 // one-off edges for the next fight only, for you (good) or the enemy (bad)
 const BOONS={
@@ -31,7 +31,7 @@ const BOONS={
   foeHurt:{n:'The next enemy starts the fight wounded.',good:1},
   foeSummon:{n:"The next enemy's Summon bar starts half full.",good:0},
   foeQuick:{n:'The next enemy will strike first.',good:0}};
-// special trader's wares (sold only by the Pale Pedlar once unlocked)
+// the Pale Pedlar's old potions: no longer sold (he only mends in the Long Night, Jamil 4 Dec); kept so satchels holding them still work
 const PEDLAR_ITEMS={salt:{n:'Tide salt',p:90,d:'Cures poison and restores 20 HP'},bell:{n:"Saint's bell",p:120,d:'The enemy waits two more turns'},
   bcandle:{n:'Black candle',p:110,d:"Snuffs out the enemy's Summon bar"}};
 Object.assign(ITEMS,Object.fromEntries(Object.entries(PEDLAR_ITEMS).map(([k,v])=>[k,{...v,special:1}])));

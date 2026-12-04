@@ -93,7 +93,8 @@ const ENEMY_PAUSE=.4;  // was 1.2, then .6 (Jamil 30 Nov); .4 since 1 Dec: the f
 const STORY_DMG=.75;let STORYMODE=false;try{STORYMODE=localStorage.getItem('gothicmatchr-story')==='1'}catch(e){}
 // The Long Night (score mode): on while gothicmatchr-night holds a run; Story mode and the secret assist are off in it
 let NIGHT_ON=false;try{NIGHT_ON=!!(JSON.parse(localStorage.getItem('gothicmatchr-night')||'null')||{}).on}catch(e){}
-const NIGHT_HEAL=.2,NIGHT_SECRET=1.5;  // HP healed between fights (of max); Miguel and Lorcan's wins x1.5
+const NIGHT_HEAL=.2,NIGHT_SECRET=1.5,MEND_HP=15,MEND_P=50,MEND_STEP=35;  // MEND_*: the Pale Pedlar's mending in the Long Night (+15 HP for 50 gold, 35 dearer each time that night; Jamil 4 Dec)
+   // HP healed between fights (of max); Miguel and Lorcan's wins x1.5
 const NIGHT_PAR=[10,12,14,16,14,16,16,14,16,16,18,20,22];  // par turns per route stop: first guesses, to measure with the bot
 const storyD=d=>STORYMODE&&!NIGHT_ON?Math.round(d*STORY_DMG):d;
 const START_DIAMONDS=5;
