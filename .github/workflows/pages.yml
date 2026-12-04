@@ -1,10 +1,11 @@
 # Publishes the game to GitHub Pages on every push to main, so each build can be played on a phone.
 # The work-in-progress build (Jamil 4 Dec: "a new URL so the current build is safe") = the NEXT branch, served at /next/
-# with its own save keys (gothicmatchr-next-*), so it never touches the main build or its saves.
+# with its own save keys (gothicmatchr-next-*), so it never touches the main build or its saves. Pages only deploys from main, so
+# every run (a push to main, or a manual dispatch on main after a push to the branch) publishes both builds.
 name: Publish to GitHub Pages
 on:
   push:
-    branches: [main, ccr-1be670a4-3a59e6]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
