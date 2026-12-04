@@ -526,8 +526,8 @@ const LACKEY={name:'Andressa',radius:2,
   none:["No baubles to break. This'll do, then.","Nothing worth the arrow. Still."],
   sorry:["Sorry. He pays me.","Forgive me. Hold still.","Not personal. Sorry."],
   // for Isolde (Jamil): the cult holds Varro, and Andressa shoots for his life, hating every arrow
-  cult:{special:["Forgive me. They have Varro.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
-    none:["Don't make me do this twice.","Varro would laugh at the pair of us."]}};
+  cult:{special:["Forgive me. They have Kostya.","Hold still. Please. I'll make it clean.","He'd tell me to miss. I can't."],
+    none:["Don't make me do this twice.","Kostya would laugh at the pair of us."]}};
 /* ---------- Morwen's eldritch blast ----------
    When one of her moves reaches a Third strike, the screen darkens and she screams the spell: a bolt of violet wisps
    streams into your HP bar, every Plus (health) gem on the board withers away, and you lose a third of your base HP
@@ -571,7 +571,7 @@ const Cameo={idleT:null,
 function runLackey(forced){Stat.act('foe','summon: Andressa'+(forced?' (cleave shot)':''));const cult=foe.key!=='Varro',LL=cult?LACKEY.cult:LACKEY;
   state='lackey';if(forced)say('worry',true);else say(cult&&foe.lines.lackey2?'lackey2':'lackey',true);const L=$('lackey');
   Cameo.show(cameoArt('archer'),'archer');setTimeout(()=>{if(state==='lackey')Cameo.act(2)},1300);  // she waits (idle), draws (1.3 s), and looses with the shot
-  pop('<span style="color:#c8a070">'+(forced?'Varro panics: '+LACKEY.name+'.</span><small>Four cleave gems. He fears what comes':cult?foe.name+' calls '+LACKEY.name+'.</span><small>Varro\'s archer, shooting for his life':'Varro calls '+LACKEY.name+'.</span><small>His archer')+'</small>','foe');
+  pop('<span style="color:#c8a070">'+(forced?'Kostya panics: '+LACKEY.name+'.</span><small>Four cleave gems. He fears what comes':cult?foe.name+' calls '+LACKEY.name+'.</span><small>Kostya\'s archer, shooting for his life':'Kostya calls '+LACKEY.name+'.</span><small>His archer')+'</small>','foe');
   const specials=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=grid[r][c].t;if(t>=SP)specials.push({r,c})}
   let tgt=forced;
   if(tgt){}else if(specials.length){tgt={...specials[Math.floor(Math.random()*specials.length)],special:true}}

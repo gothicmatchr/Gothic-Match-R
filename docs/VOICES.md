@@ -31,7 +31,7 @@ scene) is fine as it is: never edit it.
   professional. He calls Andressa **"Andi"** (Jamil 2 Dec); as Poor Jack it slips out once and he corrects it.
 - **Smilin' Harrow**: ignorant, rude and punchy; the toughest goon in the village, not clever: when it goes wrong he gets flustered and mad, never thoughtful (Jamil 4 Dec). His scar: they came from behind him, drew a blade across his face and
   ran. He knows who they were, and they've been dealt with (never named in the game; he only hints it). Mild oaths only.
-- **Varro**: blustering, in over his head. Bravado that keeps cracking.
+- **Kostya** (key/code `Varro`; Jamil 4 Dec: Kostya in every text): blustering, in over his head. Bravado that keeps cracking.
 - **Andressa** (Varro's archer): curt, cool, practical.
 - **Sister Morwen**: tired from a long life lived with eldritch darkness; not afraid of death; cryptic images; calls you
   "child". She badly wants to see your pain, said with cold appetite, never gore or screaming (age rating).

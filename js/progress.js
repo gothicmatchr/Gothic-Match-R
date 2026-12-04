@@ -12,7 +12,7 @@ const RUN_SCALE=.1,RUN_SCALE_MAX=.5;
 // (the other reply gives a potion: one item per win). Still RELICS / Prog.p.owned / equipped in code; equip them in slots (Journal > Keepsakes).
 const RELICS={
   skin:{n:'Leather Jerkin',d:'Boiled leather under your coat: Diamonds burn you for half as much.',how:'Beat Isolde soundly, and choose it.',col:'#7a5a3a',from:'Isolde'},
-  pistols:{n:'Pocket Revolver',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Varro soundly, and choose it.',col:'#9aa2ae',from:'Varro'},
+  pistols:{n:'Pocket Revolver',d:'Your Goblet power also shatters 3 more Diamonds.',how:'Beat Kostya soundly, and choose it.',col:'#9aa2ae',from:'Varro'},
   lantern:{n:'Dark Lantern',d:'A shuttered bullseye lantern: tap to light your best move. Every 3 of your turns.',how:'Beat Poor Jack soundly, and choose it.',col:'#e8d08a',act:{cd:3},from:'Poor Jack'},
   hush:{n:'Chapel Candle',d:"The enemy's Summon or Power bar fills 45% slower.",how:'Beat Keller soundly, and choose it.',col:'#5e3a8a',from:'Kell'},
   steward:{n:"Ship's Medicine Chest",d:'Once a fight: tend your wounds while the enemy waits a turn.',how:'Beat Captain Oren soundly, and choose it.',col:'#c9a24a',act:{uses:1},from:'Captain Oren'},
