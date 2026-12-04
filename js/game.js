@@ -1277,7 +1277,7 @@ function plate(kick){const m=$('mult'),t=tal&&tal.foe===multFoe||tal&&!multN?Mat
 function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe's red tally is gone (Jamil 1 Dec): its blows show on my bar and the -d floats
   const v=(arm||0)+(flesh||0);if(v<=0)return;
   if(tal&&tal.foe!==!!foeSide)talEnd();
-  if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.t=performance.now();tal.kinds=tal.kinds||new Set();tal.kinds.add(kt===undefined?-1:kt);tal.lv=Math.max(tal.lv,combo||1);
+  if(!tal)tal={v:0,show:0,foe:!!foeSide,lv:1,t:0};tal.v+=v;tal.fl=(tal.fl||0)+(flesh||0);tal.t=performance.now();tal.kinds=tal.kinds||new Set();tal.kinds.add(kt===undefined?-1:kt);tal.lv=Math.max(tal.lv,combo||1);
   if(x!==undefined){const two=arm>=1&&flesh>=1;  // one small number per match, where it bursts
     if(flesh>=1)floats.push({s:String(Math.round(flesh)),x:x-(two?.3:0),y:y-.15,life:TAL_FLOAT,col:kt!==undefined&&kt>=0?DMG_TINT[kt]:'#e8d08a',tal:1});
     if(arm>=1)floats.push({s:String(Math.round(arm)),x:x+(two?.3:0),y:y-.15,life:TAL_FLOAT,col:ARM_COL,tal:1})}  // armour numbers always grey (Jamil 4 Dec)
@@ -1285,7 +1285,7 @@ function talAdd(arm,flesh,x,y,foeSide,kt){if(!TALLY||foeSide)return;  // the foe
 function talEnd(){const T=tal;tal=null;if(!T)return;plate();
   if(T.foe)return;const v=Math.round(T.v);if(v>fightBest)fightBest=v;fightBestChain=Math.max(fightBestChain,T.lv);
   const a=$('mult').getBoundingClientRect(),r=$('foe').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
-  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-6,big:v>=40,col:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // rests on the stage's lower bar, never up on the foe (Jamil 2 Dec)
+  talFly={t:0,v,x0:a.left+a.width/2,y0:a.top+a.height/2,x1:r.left+r.width*.5,y1:st.bottom-6,big:v>=40,col:(T.fl||0)<1?ARM_COL:T.kinds&&T.kinds.size===1&&[...T.kinds][0]>=0?DMG_TINT[[...T.kinds][0]]:null}}  // one kind's move: its colour; mixed: gold  // rests on the stage's lower bar, never up on the foe (Jamil 2 Dec)
 function talTick(dt){if(talFly&&(talFly.t+=dt)>=TAL_FLY){const f=talFly;talFly=null;dmgNums.push({x:f.x1,y:f.y1,t:0,s:'-'+f.v,big:f.big,low:1,col:f.col})}
   if(!tal)return;tal.show=Math.min(tal.v,tal.show+Math.max(60*dt,(tal.v-tal.show)*dt*9));plate();  // counts up, never jumps
   const idle=((performance.now()-tal.t)/1000>TAL_IDLE||state==='enemyWait')&&!replay&&!strikeQ.length&&!['replay','replayWait','popping','falling'].includes(state);
