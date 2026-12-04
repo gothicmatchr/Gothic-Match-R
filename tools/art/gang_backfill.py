@@ -4,8 +4,14 @@ Run after import_whole.py ramps.json Gang --ps and clean_strays.py Gang."""
 import numpy as np
 from PIL import Image
 W, H, E, R = 180, 159, 13, 22  # how far the cloak grows out, over how many rows the shoulder slopes
+def slits(c):  # 1-2 px see-through slits inside the figure (frame 4's crouched man): closed from the left
+  c = c.copy(); al = c[..., 3] > 0
+  for y in range(c.shape[0]):
+    for x in range(1, W - 2):
+      if not al[y, x] and al[y, x - 1] and (al[y, x + 1] or al[y, x + 2]): c[y, x] = c[y, x - 1]; al[y, x] = True
+  return c
 def fill(c):
-  al = c[..., 3] > 0; h = c.shape[0]
+  c = slits(c); al = c[..., 3] > 0; h = c.shape[0]
   lx = np.array([np.argmax(al[y]) if al[y].any() else -1 for y in range(h)])
   low = lx[h // 2:]; low = low[low >= 0]
   if not len(low): return c
@@ -27,7 +33,7 @@ def fill(c):
   for x in range(max(0, xc - E), xc):
     col = np.nonzero(o[:, x, 3])[0]
     if len(col) and not al[col[0], x]: o[col[0], x] = dark
-  return o
+  return slits(o)
 a = np.asarray(Image.open('img/bodies/Gang_frames.png').convert('RGBA')).copy()
 for f in range(a.shape[0] // H):
   for s in range(a.shape[1] // W): a[f * H:(f + 1) * H, s * W:(s + 1) * W] = fill(a[f * H:(f + 1) * H, s * W:(s + 1) * W])
