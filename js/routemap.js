@@ -49,15 +49,38 @@ const RouteMap=(()=>{
     const mark=([X,Y],col,big)=>{px(X,Y,col);px(X-1,Y,col);px(X+1,Y,col);px(X,Y-1,col);px(X,Y+1,col);
       if(big){px(X-2,Y,col);px(X+2,Y,col);px(X,Y-2,col);px(X,Y+2,col);px(X,Y,R.bone[3])}};
     const ring=([X,Y],col)=>{for(let a=0;a<40;a++){const t=a/40*Math.PI*2;px(Math.round(X+Math.cos(t)*5),Math.round(Y+Math.sin(t)*5),col)}};
-    for(const k of trail)if(!icon(k,R.gold[5],R.bone[3],R.gold[3]))mark(PLACE[k],R.gold[5]);
+    // places already beaten are spent (Jamil: the map changes as you win): dim gold, their light out; the newest one snuffs in live (lights())
+    for(const k of trail)if(!icon(k,R.bone[0],R.bone[1],R.obsidian[4]))mark(PLACE[k],R.bone[0]);
+    c.icon=(g,k,main,light,dark)=>{const I=ICON[k];if(!I)return;const[X,Y]=PLACE[k];  // the same icon onto another canvas (lights())
+      for(let r=0;r<7;r++)for(let q=0;q<7;q++){const ch=I[r][q];if(ch==='.')continue;g.fillStyle=ch==='+'?light:ch==='#'?main:dark;g.fillRect(X-3+q,Y-3+r,1,1)}};
     opts.forEach(k=>{if(ODD[k]){mark(PLACE[k],R.obsidian[4]);return}ring(PLACE[k],R.oxblood[5]);if(!icon(k,R.oxblood[6]||R.oxblood[5],R.bone[3],R.oxblood[3]))mark(PLACE[k],R.oxblood[5],true)});
     icon('August3',R.violet?R.violet[4]:R.oxblood[3],R.violet?R.violet[6]:R.bone[3],R.midnight[1]);  // the black water, always waiting  // the black water, always waiting
     return c}
+  // the living layer over the map: a lamp at every place still waiting, the old town's windows going dark one a day toward Sunday,
+  // the place just beaten snuffing out (its icon fades from bright to spent, a curl of smoke), the road on offer breathing
+  const LAMPS=['Harrow','Kell','Varro','Morwen','August','Oren','Dask','Isolde','Gang','Aisling'];  // no secret places
+  const TOWN=[[8,10],[11,7],[13,12],[9,15],[25,9],[28,12],[31,16],[8,21],[12,24],[31,7]];
+  function lights(c,base,trail,opts,t){const x=c.getContext('2d'),R=RAMPS,px=(X,Y,col,a)=>{x.globalAlpha=a==null?1:a;x.fillStyle=col;x.fillRect(X,Y,1,1)};
+    x.globalAlpha=1;x.drawImage(base,0,0);const fl=k=>.75+.25*Math.sin(t*(5+k%3)+k*2.1)*Math.sin(t*1.7+k);
+    const last=trail[trail.length-1],busy=new Set([...trail,...opts]);
+    LAMPS.forEach((k,i)=>{if(busy.has(k)||(k==='August'&&trail.includes('August2')))return;const[X,Y]=PLACE[k],f=fl(i);
+      px(X,Y,R.gold[6],f);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])px(X+dx,Y+dy,R.gold[3],.45*f)});
+    const lit=Math.max(1,TOWN.length-trail.length+1);
+    TOWN.forEach(([X,Y],i)=>{if(i<lit-1)px(X,Y,R.gold[5],.6+.4*fl(i+3));
+      else if(i===lit-1&&trail.length>1){const k=Math.max(0,1-(t-.9)/.5);if(k>0)px(X,Y,R.gold[5],k)}});
+    if(last&&trail.length>1){const k=Math.max(0,Math.min(1,1-(t-.4)/1));  // snuff: bright over spent
+      if(k>0){x.globalAlpha=k;base.icon(x,last,R.gold[5],R.bone[3],R.gold[3]);x.globalAlpha=1}
+      const[X,Y]=PLACE[last];for(let j=0;j<4;j++){const s=t-.7-j*.22;if(s<0||s>1.6)continue;  // smoke rising from the place
+        px(X+Math.round(Math.sin(s*4+j)*1.5),Y-4-Math.round(s*7),j&1?R.obsidian[5]:R.silver[3],.8*(1-s/1.6))}}
+    const b=.5+.5*Math.sin(t*3.2);opts.forEach(k=>{if(ODD[k])return;const[X,Y]=PLACE[k];  // the roads on offer breathe
+      for(let a=0;a<16;a++){const q=a/16*Math.PI*2;px(Math.round(X+Math.cos(q)*6),Math.round(Y+Math.sin(q)*6),R.oxblood[6],.35*b)}});
+    x.globalAlpha=1}
   function show(i,opts,then){const order=Prog.order(),trail=order.slice(0,i).filter(n=>n>=0).map(n=>FOES[n].key);
     const el=document.createElement('div');el.id='routemap';el.setAttribute('role','dialog');el.setAttribute('aria-label','Choose your road');
     el.innerHTML=`<div class="leaf"><div class="jtop"><span>The road on</span><span class="jd">${journalDateFor(i)}</span></div><div class="mapbox"></div>`+
       `<p class="hint">${opts.length>2||opts.some(k=>ODD[k])?'The roads part. Something else is out there, too.':'Two roads. You will not walk both.'}</p><div class="roads">${opts.map(k=>ODD[k]?`<button type="button" class="road odd" data-k="${k}"><small>${ODD[k]}</small></button>`:`<button type="button" class="road" data-k="${k}"><b>${PLACE[k][2]}</b><small>${DESC[k]||''}</small></button>`).join('')}</div></div>`;
-    document.body.appendChild(el);const c=art(trail,opts),box=el.querySelector('.mapbox');box.appendChild(c);
+    document.body.appendChild(el);const base=art(trail,opts),box=el.querySelector('.mapbox'),c=document.createElement('canvas');
+    c.width=AW;c.height=AH;box.appendChild(c);const t0=performance.now(),tick=()=>{if(!el.isConnected)return;lights(c,base,trail,opts,(performance.now()-t0)/1000);requestAnimationFrame(tick)};tick();
     const fit=()=>{const s=Math.max(1,Math.floor(Math.min(box.clientWidth,innerHeight*.42)/AW));c.style.width=AW*s+'px';c.style.height=AH*s+'px'};fit();
     requestAnimationFrame(()=>el.classList.add('on'));if(window.uiArm)uiArm();Sfx.forge&&Sfx.forge();
     el.querySelectorAll('.road').forEach(b=>b.addEventListener('click',()=>{Prog.choose(i,b.dataset.k);el.classList.remove('on');
