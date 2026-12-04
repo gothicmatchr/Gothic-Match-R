@@ -81,7 +81,7 @@ store assets, privacy policy, closed test).
 - **4 Dec, end of session (NEXT, START HERE):** whole frames live for Jack, Harrow, Keller, Varro, Isolde, Morwen, August (+August2 via ART_ALIAS),
   Oren, Dask, Miguel, Grey Men (4 Dec: GPT redesign kept: deep hood, mace, the second man painted in behind = the twin, so Comp skips
   its own twin canvas for whole frames; chest plate is the only piece, 550; w0/w4, no SIZE so the mace stays on stage; after any re-import run clean_strays.py Gang then tools/art/gang_backfill.py: GPT cut the back man at the panel edge; FULLSWAP: bare = w4 whole, GPT also took the leather band), Lorcan (4 Dec: Jamil's redesign: crimson scales for gold, clean white bandages under the armour, grim;
-  all four pieces; `import_whole.py ramps.json Lorcan --ps` SIZE (1.2,'head',16), PURGE = leftover piece colours the diff missed taken from the next sheet; clean_strays.py Lorcan). Next: Aisling, August3, Zabulon. Per foe: show Jamil the current look
+  all four pieces; `import_whole.py ramps.json Lorcan --ps` SIZE (1.2,'head',16), PURGE = leftover piece colours the diff missed taken from the next sheet; clean_strays.py Lorcan, then tools/art/lorcan_face.py: red specks off his skin, hurt-frame gap tooth). Next: Aisling, August3, Zabulon. Per foe: show Jamil the current look
   (frames_refs.js rest_on/off side by side) and ask about redesign + armour slots; BRIEF in make_frames_pack.py; zip via SendUserFile; import.
   Import habits learned (3-4 Dec): GPT keeps drawing to the thighs -> SIZE head mode, 3rd value = head-top row in the cell (Dask 7, Miguel 14)
   so the eye line lands ~row 47-52 (compare frame 0 side by side with Oren/Dask); `--ps` needs the Pixel Snapper binary (rebuild in the
