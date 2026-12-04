@@ -51,4 +51,15 @@ for row in range(2):
             for u in range(T):
                 y, x = (u, t) if axis == 0 else (t, u)
                 if out[row * T + y, 2 * T + x, 3]: out[row * T + y, 2 * T + x] = dk
+# the empty purse (Jamil 4 Dec: it looked full from the start): GPT painted it brown like the charged one; grey it like the
+# other empty icons, each colour onto the silver ramp by brightness rank, the outline (obsidian) kept
+sil = [[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramps['silver']]
+ob = {tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in ramps['obsidian']}
+cell = out[0:T, T:2 * T]; cols = sorted({tuple(v[:3]) for v in cell.reshape(-1, 4) if v[3] and tuple(v[:3]) not in ob}, key=lambda c: .3 * c[0] + .59 * c[1] + .11 * c[2])
+lum = lambda c: .3 * c[0] + .59 * c[1] + .11 * c[2]; lo, hi = lum(cols[0]), lum(cols[-1])
+m = {c: sil[1 + round((lum(c) - lo) / max(1, hi - lo) * (len(sil) - 3))] for c in cols}
+for y in range(T):
+    for x in range(T):
+        v = cell[y, x]
+        if v[3] and tuple(v[:3]) in m: cell[y, x, :3] = m[tuple(v[:3])]
 Image.fromarray(out).save('img/ui/power_icons.png'); print('scale', round(Q, 1), 'px per art px')
