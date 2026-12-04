@@ -298,6 +298,52 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
 if(!/[?&]classic/.test(location.search)){const st=document.documentElement.style,u=n=>'url('+new URL('img/ui/'+n+'.png?v=dev',location.href).href+')';document.documentElement.classList.add('ui-img');  // full URLs: a relative one in a CSS variable resolves against the stylesheet
   st.setProperty('--frame',u('frame'));st.setProperty('--frameG',u('frame_gem')+' 9');st.setProperty('--chalice',u('chalice'));st.setProperty('--pip',u('pip'));
   st.setProperty('--pouch',u('pouch'));for(const p of[0,1,2,3])st.setProperty('--a'+p,u('a'+p))}
+/* ---------- per-foe armour icons (Jamil 4 Dec): one shape per kind of piece, in the piece's own material ----------
+   foe.armIcons = [[shape, ramp], ...] per slot (0 pauldrons, 1 helm, 2 lower chest, 3 upper chest); none = the steel set above.
+   Shapes: pauldrons helm cap hat hood coif plate leather faulds skirt mantle bracers gloves braces gorget. Ramps from js/palette.js. */
+window.armIcon=(()=>{const cache={},ink=[10,8,12],W=13,H=11;
+  const draw=f=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),im=x.createImageData(W,H),d=im.data,on=new Uint8Array(W*H);
+    for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const col=f(X,Y);if(!col)continue;const v=parseInt(col.slice(1),16),i=(Y*W+X)*4;d[i]=v>>16;d[i+1]=(v>>8)&255;d[i+2]=v&255;d[i+3]=255;on[Y*W+X]=1}
+    for(let i=0;i<W*H;i++){if(on[i])continue;const X=i%W;if((X>0&&on[i-1])||(X<W-1&&on[i+1])||(i>=W&&on[i-W])||(i<W*H-W&&on[i+W])){d[i*4]=ink[0];d[i*4+1]=ink[1];d[i*4+2]=ink[2];d[i*4+3]=255}}
+    x.putImageData(im,0,0);return'url('+c.toDataURL()+')'};
+  const lit=(X,Y,cx,cy)=>(cx-X)*.6+(cy-Y)*.8;
+  const SH={  // f(X,Y,m,R): m(l) = the ramp shaded by light l, R = the ramp itself
+    pauldrons:(X,Y,m,R)=>{const r=Math.hypot(X-6,Y-11);if(r>9||r<3.5||Y>9)return null;if(Math.abs(r-6.8)<.5||Math.abs(r-5.4)<.5)return R[1];return m(lit(X,Y,6,6)+1-(r>6.8?0:r>5.4?1:2)*.6)},
+    helm:(X,Y,m,R)=>{const dome=Y<6&&Math.hypot((X-6)/5.6,(Y-6)/5.4)<=1,lo=Y>=6&&Y<=10&&Math.abs(X-6)<=5.6-(Y-6)*.3;if(!dome&&!lo)return null;
+      if(Y===6&&Math.abs(X-6)>1)return R_.obsidian[1];if(X===6&&Y>=1&&Y<=8)return R[R.length-1];return m(lit(X,Y,6,4))},
+    cap:(X,Y,m,R)=>{const dome=Y>=2&&Y<=7&&Math.hypot((X-6)/5.2,(Y-7)/5)<=1,peak=Y>=7&&Y<=8&&X>=1&&X<=11-(Y-7)*2;if(!dome&&!peak)return null;
+      if(peak&&Y>=7&&!dome)return m(lit(X,Y,6,8)-1);if(Y===7)return R[1];if(X===6&&Y===2)return R[R.length-1];return m(lit(X,Y,6,4)+((X+Y)%3===0?-.8:0))},  // flat cap: a tweed dome, the peak out front
+    hat:(X,Y,m,R)=>{const crown=Y>=1&&Y<=6&&Math.abs(X-6)<=3.4+(Y>4?.6:0)&&!(Y===1&&Math.abs(X-6)>2.4),brim=Y>=7&&Y<=8&&Math.abs(X-6)<=6-(Y===8?1:0);if(!crown&&!brim)return null;
+      if(Y===5||Y===6&&crown)return R_.oxblood[3];return brim?m(lit(X,Y,6,6)-.5):m(lit(X,Y,6,2))},  // bowler / wide hat with a band
+    hood:(X,Y,m,R)=>{const w=Y<1?0:Y<4?(Y-.5)*1.4:Y<9?4.8+(Y-4)*.25:6;if(Y>10||Math.abs(X-6)>w)return null;const face=Y>=4&&Y<=9&&Math.abs(X-6)<=2.4-(Y>7?(Y-7)*.6:0);
+      if(face)return R_.obsidian[0];return m(lit(X,Y,6,3)+(Math.abs(X-6)>w-1.2?-1:0))},
+    coif:(X,Y,m,R)=>{const r=Math.hypot((X-6)/5.6,(Y-6)/5.6);if(r>1||Y>10)return null;if(Y>=4&&Y<=8&&Math.abs(X-6)<=2.2)return R_.skin[3];
+      return(X+Y*2)%3===0?R[1]:m(lit(X,Y,6,4))},  // mail hood round a face
+    plate:(X,Y,m,R)=>{if(Y>10)return null;const w=Y<6?5.6:5.6-(Y-5)*1.05;if(Math.abs(X-6)>w||Y===0&&Math.abs(X-6)<3)return null;
+      if(Y<=1&&Math.abs(X-6)<=3)return R_.gold[4];if(X===6)return R[R.length-1];return m(lit(X,Y,6,3)+(X<6?.6:-.6))},
+    leather:(X,Y,m,R)=>{if(Y>10)return null;const w=Y<6?5.6:5.6-(Y-5)*.7;if(Math.abs(X-6)>w||Y===0&&Math.abs(X-6)<3)return null;
+      if((Y===4||Y===7)&&Math.abs(X-6)<w-.5)return R[1];if(Math.abs(X-6+(Y-5)*.9)<.6&&Y>1&&Y<10)return R_.leather[1];return m(lit(X,Y,6,3)+(X<6?.4:-.4))},  // jerkin/cuera: stitched panels, a crossed belt
+    faulds:(X,Y,m,R)=>{if(Y<1||Y>9)return null;const band=Math.floor((Y-1)/3);if(Math.abs(X-6)>5.4+band*.4)return null;if((Y-1)%3===2)return R[1];if(X===6)return R_.gold[4];return m(lit(X,Y,6,band*3+1))},
+    skirt:(X,Y,m,R)=>{if(Y<1||Y>10)return null;if(Y<=2){if(Math.abs(X-6)>5)return null;return X===6||X===7?R_.gold[4]:R[1]}const w=5+(Y-3)*.3;if(Math.abs(X-6)>w)return null;
+      if(Math.round(X-6+(X<6?.5:0))%3===0)return R[1];return m(lit(X,Y,6,4))},  // a belted skirt of leather tabs
+    mantle:(X,Y,m,R)=>{if(Y<1||Y>9)return null;const w=Y<3?3+Y:Y<7?6:6-(Y-6)*1.2;if(Math.abs(X-6)>w)return null;if(Y<=2&&Math.abs(X-6)<2)return null;
+      return(X+Y)%2===0?m(lit(X,Y,6,3)):R[2]},  // a mail capelet over the shoulders
+    bracers:(X,Y,m,R)=>{const L=X>=1&&X<=5,Rr=X>=7&&X<=11;if(!(L||Rr)||Y<1||Y>9)return null;if(Y===2||Y===8)return R[1];if(Y===5&&(X===3||X===9))return R_.gold[4];
+      return m(lit(X,Y,L?3:9,3))},  // two cuffs
+    gloves:(X,Y,m,R)=>{const g=(cx)=>{const dx=X-cx;if(Y>=4&&Y<=9&&Math.abs(dx)<=2.4)return true;if(Y>=1&&Y<=3&&(dx===-2||dx===0||dx===2))return true;if(Y>=5&&Y<=6&&dx===-3)return true;return false};
+      if(!g(3)&&!g(9))return null;if(Y===8)return R[1];return m(lit(X,Y,X<6?3:9,4))},
+    braces:(X,Y,m,R)=>{const s1=Math.abs(X-(3+Y*.25))<1.5,s2=Math.abs(X-(9-Y*.25))<1.5;if(Y>=9&&Y<=10&&Math.abs(X-6)<=5)return R[2];if(!(s1||s2)||Y>10)return null;
+      if(Y===4)return R_.gold[4];return m(lit(X,Y,6,3))},  // a pair of braces on a belt
+    bicorne:(X,Y,m,R)=>{const w=Y<2?0:Y<=6?2+(Y-2)*1.1:Y<=8?6:0;if(Math.abs(X-6)>w||Y>8)return null;if(Y===8&&Math.abs(X-6)>4)return null;
+      if(Y===6||Y===7&&Math.abs(X-6)>4.5)return R_.gold[4];if(Y>=3&&Y<=4&&X>=8&&X<=9)return R_.oxblood[5];return m(lit(X,Y,6,3))},  // a two-pointed hat, gold trim, red cockade
+    belt:(X,Y,m,R)=>{if(Y<3||Y>7)return null;const ring=Math.hypot(X-6,Y-5);if(ring<=2.6&&ring>=1.3)return R_.gold[ring<2?5:4];if(ring<1.3)return m(lit(X,Y,6,4)-1.5);
+      if(Y===3||Y===7)return R[1];return m(lit(X,Y,6,4)+(X%4===0?-.6:0))},  // a broad belt with a ring buckle
+    hauberk:(X,Y,m,R)=>{if(Y>10)return null;const w=Y<1?3:Y<5?6:4.6;if(Math.abs(X-6)>w||Y===0&&Math.abs(X-6)<2)return null;if(Y<5&&Math.abs(X-6)>4.6&&Y>3)return null;
+      return(X+Y)%2===0?m(lit(X,Y,6,3)):R[2]},  // a short-sleeved mail shirt
+    gorget:(X,Y,m,R)=>{const r=Math.hypot((X-6)/6,(Y-2)/7.5);if(r>1||r<.55||Y<2)return null;if(Math.abs(r-.78)<.07)return R[1];return m(lit(X,Y,6,4))}};
+  return(shape,ramp)=>{const k=shape+'/'+ramp;if(cache[k])return cache[k];const R=R_[ramp]||SCENE_RAMPS[ramp]||R_.silver,n=R.length,
+      m=l=>R[Math.max(1,Math.min(n-1,Math.round((n-1)*.62+l*.55)))];
+    return cache[k]=draw((X,Y)=>(SH[shape]||SH.plate)(X,Y,m,R))}})();
 /* ---------- parchment: a tiling pixel texture (bone ramp, fibres, foxing) for speech, end screens and the prelude ---------- */
 {const W=112,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),B=R_.bone;let seed=21;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   x.fillStyle=B[2];x.fillRect(0,0,W,W);

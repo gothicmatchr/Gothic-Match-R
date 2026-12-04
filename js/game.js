@@ -59,7 +59,8 @@ const PIECES=new Proxy(PIECES_STD,{get:(t,k)=>typeof foe!=='undefined'&&foe&&foe
 const piece=()=>{const i=armDur.findIndex(d=>d>0);return i<0||(foe&&foe.unbreak&&i>=1)?4:i};  // August: only his pauldrons can come off; past them his armour is unyielding
 function chips(){const p=piece(),a=foe.arm[p];
   const sg=$('segs');if(sg.children.length!==4||chips.f!==foe){sg.innerHTML='<i><b></b></i>'.repeat(4);chips.f=foe;chips.d=armDur.slice();
-    const hid=i=>!!foe.armHide&&!(foe.arm[i]&&foe.arm[i][2]);[...sg.children].forEach((e,i)=>e.classList.toggle('none',hid(i)));sg.style.setProperty('--sn',[0,1,2,3].filter(i=>!hid(i)).length)}  // armHide: unworn slots leave the armour row (Miguel, Jamil 4 Dec)  // updated in place, so a dropping piece can shake (Jamil 4 Dec)
+    const hid=i=>!!foe.armHide&&!(foe.arm[i]&&foe.arm[i][2]);[...sg.children].forEach((e,i)=>{e.classList.toggle('none',hid(i));const ic=foe.armIcons&&foe.armIcons[i];e.classList.toggle('k',!!ic);if(ic)e.style.setProperty('--ai',armIcon(ic[0],ic[1]))});  // armIcons: each foe's own pieces (Jamil 4 Dec)
+    sg.style.setProperty('--sn',[0,1,2,3].filter(i=>!hid(i)).length)}  // armHide: unworn slots leave the armour row (Miguel, Jamil 4 Dec)  // updated in place, so a dropping piece can shake (Jamil 4 Dec)
   armDur.forEach((d,i)=>{const e=sg.children[i];e.classList.toggle('cur',i===p);e.firstChild.style.width=(d/(foe.arm[i][2]||1)*100)+'%';
     if(d<chips.d[i]){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}});chips.d=armDur.slice();
   $('chips').innerHTML=foe.unbreak&&p>=4&&armDur.some(d=>d>0)?'Unyielding armour':a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
