@@ -251,7 +251,7 @@ const Story=(()=>{
   // the scene stays up until the next foe is built in the same task, so the old speaker never shows in their place
   // a scene that writes a journal entry shows it as a page first (JPage, progress.js), then the game carries on
   function end(){clearInterval(typing);typing=null;box.innerHTML='';const d=done;done=null;let entry=null;
-    if(meta){entry={key:meta.key,h:meta.h,t:meta.t,c:picks,d:journalDate(meta.key)};Prog.log(entry)}meta=null;
+    if(meta){entry={key:meta.key,h:meta.h,t:meta.t,c:picks,d:journalDate(meta.key)};if(typeof fightNote!=='undefined'&&fightNote&&fightNote.k===meta.key)entry.n=fightNote.s;Prog.log(entry)}meta=null;
     const fin=()=>{document.body.classList.remove('scening','fx');try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()};
     setTimeout(()=>{if(entry&&entry.t&&typeof JPage!=='undefined')JPage.show(entry,fin);else fin()},30)}
   // play a script: lines = nodes, name = who the Envoy is talking to (already on stage), then()

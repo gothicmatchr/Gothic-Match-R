@@ -978,7 +978,7 @@ function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.li
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
     phase='enemy';combo=1;crossing=true;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);crossing=false;combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},READ*1000)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
-function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);
+function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);if(!NIGHT_ON)historyNote(armDur.every(d=>d<=0),true);
   const leave=()=>{state='over';Stat.end('DRIVEN OFF');if(TEST_FOE<0)Prog.at(nextFi());$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
     overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p>${NIGHT_ON?nightTally(armDur.every(d=>d<=0)):'<p class="q">“Go home, pup.”</p>'}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
   const SL=S&&(NIGHT_ON?condense(S.lines):S.lines);
@@ -1050,6 +1050,17 @@ function drawKO(c){if(!ko)return;const t=(performance.now()-ko.t0)/1000,P=Math.m
 function sparks(k){const r=$('foe').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;
   for(let i=0;i<k;i++)fxAnim('strike',x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,i*.16);
   for(let i=0;i<k;i++)setTimeout(()=>burstFx(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,['#ffffff','#ffd166','#e8a040','#c9a24a'],22,r.width*.05),i*160)}
+// the journal keeps your history (Jamil 4 Dec): a line or two in Raphon's hand on how the fight went, written into that
+// stop's journal entry (Story.end reads fightNote). Cold and plain (VOICES.md, Raphon): the most telling fact first.
+let fightFalls=0,fightNote=null;const NUMW=['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+function historyNote(sound,driven){const nw=n=>NUMW[n]||String(n),B=Stat.live,low=B?B.minHp:hp,un=B&&B.minHp>=B.hp0,a=[];
+  if(hp<=5)a.push('One more blow and it would have been me.');else if(hp<=20||low<=10)a.push('I finished it with little left in me.');
+  if(fightFalls)a.push(fightFalls===1?'I fell once before it was done.':'I fell '+nw(fightFalls)+' times before it was done.');
+  if(!a.length&&un)a.push('Nothing landed on me.');
+  if(a.length<2&&myTurnN&&myTurnN<=7)a.push('Done in '+nw(myTurnN)+' moves.');else if(a.length<2&&myTurnN>=26)a.push('A long fight: '+myTurnN+' moves.');
+  if(a.length<2&&fightFives)a.push(fightFives===1?'A five in a line.':nw(fightFives)[0].toUpperCase()+nw(fightFives).slice(1)+' fives in a line.');
+  if(a.length<2)a.push(driven?'August walked away.':sound?'Every piece of armour came off.':'Some of the armour stayed on.');
+  fightNote={k:foe.key,s:a.slice(0,2).join(' ')}}
 // beaten: the foe reacts (a different line if soundly beaten), and the player taps Continue for the scene
 function finale(){state='finale';$('foe').classList.remove('flinch','threat');$('stage').classList.remove('rage');sparks(2);
   say(stripped||armDur.every(d=>d<=0)?'broken':'beaten',true);clearTimeout(sayHide);
@@ -1059,7 +1070,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
 function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed (after-battle scene still open)');  // a log copied during the scene says who won
   if(!finaleShown){finaleShown=true;return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
-    Prog.beat(foe.key);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
+    Prog.beat(foe.key);if(!NIGHT_ON)historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
    
     if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
@@ -1239,7 +1250,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
   cv.addEventListener('animationend',land)}
 window.__skipIntro=()=>{if(state!=='intro')return;clearInterval(pre&&pre.timer);pre=null;dropBoard()};
-function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&opt.retry);assist=battleRetry?.1:0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
+function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRetry=!!(opt&&opt.retry);fightFalls=battleRetry?fightFalls+1:0;fightNote=null;assist=battleRetry?.1:0;mockN=0;archerTurn=-1;punishQ=!(opt&&opt.retry)&&FOES[ORD()].key==='August3'&&Prog.flag('sound_Aisling');hoardSaid=false;myTurnN=0;fullAt={};
   battleTrack=FOES[ORD()].theme!==undefined?FOES[ORD()].theme:Math.floor(Math.random()*Music.count);
   if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
