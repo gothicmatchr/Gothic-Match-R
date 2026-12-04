@@ -352,8 +352,8 @@ function afterTurn(){rageHeal=false;
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial&&learnLv()>0)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
-      phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?420:700)};
-    const wait=()=>{if(state!=='replay')return;if(strikeQ.length||strikes.length)return setTimeout(wait,60);setTimeout(go,Math.max(mine?300:900,r.onceAt?600-(performance.now()-r.onceAt):0))};wait();return}  // the last strike's blows land before the next banner
+      phase=prev;combo=0;state='replayWait';setTimeout(()=>{if(state==='replayWait'){state='idle';afterTurn()}},mine?100:700)};  // mine (Jamil 4 Dec): the next strike leaves the rail as the last one lands
+    const wait=()=>{if(state!=='replay')return;if(strikeQ.length||!mine&&strikes.length)return setTimeout(wait,30);setTimeout(go,Math.max(mine?0:900,r.onceAt?600-(performance.now()-r.onceAt):0))};wait();return}  // the last strike's blows land before the next banner
   if(phase==='enemy'&&foe.crack&&!crackDone){crackDone=true;if(Math.random()<assisted(CRACK_CHANCE))return crackColumn()}  // Jack Lorcan: the war pick cracks a column to rubble
   if(phase==='enemy'&&foe.smash&&!smashDone){smashDone=true;if(Math.random()<assisted(SMASH_CHANCE))return clubSmash()}  // Kell: now and then the club comes down on the board
   if(phase==='enemy'&&foe.bomb&&!bombDone){bombDone=true;if(Math.random()<assisted(BOMB_CHANCE))return throwBomb()}  // Oren: now and then a black powder bomb
