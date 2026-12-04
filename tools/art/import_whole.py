@@ -74,7 +74,7 @@ k = (p0.shape[0] - ptop) / (H - gtop)
 # idle head top kept where the game had it; the extra legs fall below the cell
 # Jamil 3 Dec, one distance for the roster: eye lines at ~row 47 and faces about one size; 'floor' = scaled from the stage
 # floor (the head rises), 'head' = from the head top (the legs fall off). Measured: tools/art/floor_whole.py notes.
-SIZE = {'August': (1.2, 'head'), 'Oren': (1.2, 'head'), 'Dask': (1.4, 'head', 7), 'Miguel': (1.3, 'head', 14), 'Harrow': (1.10, 'floor'), 'Varro': (1.04, 'floor'), 'Morwen': (1.05, 'floor'), 'Kell': (1.03, 'floor')}; D = 0
+SIZE = {'August': (1.2, 'head'), 'Oren': (1.2, 'head'), 'Dask': (1.4, 'head', 7), 'Miguel': (1.3, 'head', 14), 'Lorcan': (1.2, 'head', 16), 'Harrow': (1.10, 'floor'), 'Varro': (1.04, 'floor'), 'Morwen': (1.05, 'floor'), 'Kell': (1.03, 'floor')}; D = 0
 if KEY in SIZE:
   k /= SIZE[KEY][0]
   if len(SIZE[KEY]) > 2: gtop = SIZE[KEY][2]  # head top row in the cell (the old sprite's sat too low: Dask's coif)
@@ -163,6 +163,7 @@ SWAP = {'Jack': {2: 40, 3: 30}, 'Kell': {3: 60}}
 # the face oval stays out of piece shapes, except the head piece where a big bare head puts the oval up into the hat (Keller's cap)
 GREY = {('Varro', 3): 40}
 FULLSWAP = {'Gang'}
+PURGE = {'Lorcan'}
 HEADFREE = {'Kell', 'Varro'}  # Varro: the bandana covers the lower face
 def strong(nw, old, pc=None, t=22):  # a real removal changes colour a lot over solid areas; GPT's repaint drift is faint or a thin outline shift
   de = np.sqrt(((tolab(nw[..., :3]) - tolab(old[..., :3])) ** 2).sum(-1)); de[(nw[..., 3] > 0) != (old[..., 3] > 0)] = 99
@@ -203,7 +204,9 @@ for f in range(NF):
     sw = SWAP.get(KEY, {}).get(s - 1)
     m = ndimage.binary_dilation(solid(changed(A[s][f], cur, sw or 60)), iterations=1)
     nxt = np.where(m[..., None], A[s][f], cur).astype(np.uint8)
-    if KEY in FULLSWAP and s == 4: nxt = A[s][f].copy()  # GPT took more off than the diff catches (the Grey Men's leather band): bare = its own sheet
+    if KEY in FULLSWAP and s == 4: nxt = A[s][f].copy()
+    if KEY in PURGE:  # leftovers of the piece's own colours the diff missed (Lorcan's crimson scales at the panel edge): GPT's next sheet there
+      pm_ = inPC(nxt, s - 1) & ~inPC(A[s][f], s - 1); nxt[pm_] = A[s][f][pm_]  # GPT took more off than the diff catches (the Grey Men's leather band): bare = its own sheet
     # piece shape: the change, near the old piece, minus the face (a 5x5 opening to cut drift strips also ate the hood's thin crown)
     if f == 0:
       sh = solid(ndimage.binary_opening(m, np.ones((5, 5))) & ~FACE, .99) if sw else strong(A[s][f], cur, inPC(cur, s - 1), DE.get(KEY, {}).get(s - 1, 22))
