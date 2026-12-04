@@ -78,12 +78,18 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own music theme still to make.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
-- **3 Dec, end of session (NEXT):** whole frames live for Jack, Harrow, Keller, Varro, Isolde. Next foe in route order: Morwen, then August,
-  Oren, Dask, Miguel, August2, Gang/Lorcan, Aisling, August3, Zabulon. Per foe: ask Jamil about any redesign/slots first (he tweaks looks in GPT),
-  BRIEF entry in make_frames_pack.py (one-sheet format; refs carry green arrow/red cross arm marks), refs via frames_refs.js, zip to Jamil,
-  import_whole.py (no AA; SWAP/HEADFREE/GREY/MIRROR per foe as needed), manifest `whole`, render check, push to main, link with fresh=43+.
-  If GPT flips the weapon hand in some frames: MIRROR them in import_whole.py rather than another GPT round.
-  Still open: delete the still-bust dead code; cross-cleave joining animation; Keller's own music theme.
+- **4 Dec, end of session (NEXT, START HERE):** whole frames live for Jack, Harrow, Keller, Varro, Isolde, Morwen, August (+August2 via ART_ALIAS),
+  Oren, Dask, Miguel. Next in route order: Gang / Lorcan (ask Jamil which first), Aisling, August3, Zabulon. Per foe: show Jamil the current look
+  (frames_refs.js rest_on/off side by side) and ask about redesign + armour slots; BRIEF in make_frames_pack.py; zip via SendUserFile; import.
+  Import habits learned (3-4 Dec): GPT keeps drawing to the thighs -> SIZE head mode, 3rd value = head-top row in the cell (Dask 7, Miguel 14)
+  so the eye line lands ~row 47-52 (compare frame 0 side by side with Oren/Dask); `--ps` needs the Pixel Snapper binary (rebuild in the
+  scratchpad in a fresh container, see PIXEL SNAPPER) and `pip install scipy`. The importer's piece diff usually takes in coat/sword/specks:
+  write a small <key>_pieces.py (oren/dask/miguel_pieces.py = templates); piece shapes are only the slingshot's hit areas now (no rim, no
+  target outline: both removed, Jamil 3 Dec). GPT whites come out cream / steel rose: whites_neutral.py <Key> + blade_from_state0.py (BOX per
+  frame); check hurt-frame eye whites (dask_eyes.py). Weapon hand is usually image-LEFT in GPT's sheets: fine if it never swaps.
+  Idle: whole-frame foes move only by PERSONA idle offsets (pose.js); ty < ~1 rounds to 0 px (Dask stood still; now hz .28, ty 2.2, lean 1.4).
+  Still open: delete the still-bust dead code; cross-cleave joining animation; Keller's own music theme; Dask's mail colour (offered greyer, done
+  by whites_neutral); other foes' yellowed whites (offered whites_neutral roster-wide, Jamil to name them).
 - **3 Dec, ROSTER RECIPE (whole frames, Jack first, live):** `node tools/art/frames_refs.js <Key> <fight>` (server 8765) -> art/raw/<key>_rest_on/_off.png;
   brief in tools/art/make_frames_pack.py BRIEF -> `python3 tools/art/make_frames_pack.py <Key>` -> art/<key>_frames_gpt.zip (reply 1 = 3x2 sheet:
   idle, wind-up, strike, hurt, defeated, thrust; replies 2-5 = text-only edits, one piece off each, break order) -> art/raw/<key>_w0..w4_gpt.png ->
