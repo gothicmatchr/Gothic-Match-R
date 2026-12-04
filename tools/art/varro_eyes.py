@@ -7,10 +7,15 @@ h=lambda s:[int(s[i:i+2],16) for i in (0,2,4)]
 D,Wt,Ir,Lid,Cn=h('161212'),h('c8bdb1'),h('2d2e47'),h('2e2018'),h('492f1f')
 # eye patch, relative to cell (4,0) coords; base cell origin x=720 (3 Dec: after SIZE 1.04 + floor)
 E_={}
-for x in range(802,807): E_[(x,46)]=Lid
-for x in range(814,819): E_[(x,46)]=Lid
-for x,c in zip(range(802,807),[Wt,Ir,D,Wt,Cn]): E_[(x,47)]=c
-for x,c in zip(range(814,819),[Cn,Wt,D,Ir,Wt]): E_[(x,47)]=c
+# 4 Dec (Jamil: "idling eyes look cheap"): 6 wide, heavy upper lid that drops at the outer corner, blue iris round the pupil
+# (sapphire ramp, like GPT's painting), soft lower lid under the white
+Ib,Il=h('2a48a8'),h('3e6ed0')
+for x in range(802,808): E_[(x,46)]=Lid
+for x in range(813,819): E_[(x,46)]=Lid
+for x,c in zip(range(802,808),[Lid,Wt,Ib,D,Il,Wt]): E_[(x,47)]=c
+for x,c in zip(range(813,819),[Wt,Il,D,Ib,Wt,Lid]): E_[(x,47)]=c
+for x in (803,804,805,806): E_[(x,48)]=Cn
+for x in (814,815,816,817): E_[(x,48)]=Cn
 ref=im[30:62,780:845]; refm=ref[...,3]>0
 out=im.copy(); rep=[]; CR=[]
 for f in range(6):
@@ -32,7 +37,7 @@ for f in range(6):
     CR.append((f,s,dx,dy))
     for (x,y),c in E_.items():
       X,Y=x+dx,y+dy; q=im[Y,X]
-      skin=q[3]>0 and q[0]-q[2]>40 or tuple(q[:3])in{tuple(D),tuple(Wt),tuple(h('bf9765')),tuple(h('5e5254')),tuple(h('2e2018')),tuple(h('492f1f'))}
+      skin=q[3]>0 and q[0]-q[2]>40 or tuple(q[:3])in{tuple(D),tuple(Wt),tuple(h('bf9765')),tuple(h('5e5254')),tuple(h('2e2018')),tuple(h('492f1f')),tuple(h('2a48a8')),tuple(h('3e6ed0'))}
       if skin: out[Y,X]=[*c,255]
 print(rep)
 if '--save' in sys.argv: Image.fromarray(out.astype(np.uint8)).save(P)
