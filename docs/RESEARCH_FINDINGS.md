@@ -220,3 +220,29 @@ ARMOUR_WEAK kept at 2 (2.5 gave only +2-5 points).
 - Gold (human bot, purse 400 carried, 6 fights each): fight net ≈ Jack 59, Harrow 127, Keller 57, Kostya 41, Morwen 84, August 79, Oren 84, Dask 69 → ~540 Jack to Dask.
   Scene gold before Dask raised so a sound winner who always takes gold has ~1,100-1,150 at Dask's boat (960): room for one draught, not for potions every stop.
   Plain wins: Jack 20, Harrow/Keller/Kostya/Morwen 25, Oren 30, Dask 40.
+
+## Benchmark 2: against premium puzzle games on the store today (Claude, 4 Dec 2026)
+Comparators (paid, no ads/IAP): Balatro ($10, replay king), Monument Valley ($4, cohesive craft), Baba Is You ($7, depth),
+Cut the Rope Remastered (one-off, 3 Dec 2026), 10000000 / You Must Build A Boat ($3, match-3 RPG that ends), Ticket to Earth
+($5, story + tactics match-3), Titanium Court (PC 2026 match-3 roguelite; critics: writing lifts it, the match-3 "can drag",
+"you need to love match-three"), Spirit Swap (lofi + Chill difficulty). Price band for "complete" premium games: $5-10;
+free opening + one unlock purchase is now common.
+
+| Area | Premium bar | Gothic Match R now | Verdict |
+| --- | --- | --- | --- |
+| Board, gems, feel | Cut the Rope / Balatro readable juice | Flurry rail, final blow, foley, gem materials | At bar |
+| Audio | Spirit Swap | Own theme per foe, looping suite | At bar |
+| Character art | Monument Valley: one hand, one style | Whole GPT frames for all 15, each with its own fix scripts; not yet seen side by side on the phone | Near: needs a roster consistency pass |
+| Readability of systems | Baba: one rule at a time | 6 gems, cleave/cross/sling/crush, 4 powers, ward, keepsakes, boons, per-foe counters; staggered by LEARN_AT | Unknown: no new-player test yet (biggest risk) |
+| Pace | Titanium Court's critique: fights drag | Holds trimmed 2 Dec; fight length not measured on phone | Measure (turns + minutes per fight) |
+| Writing | Titanium Court: writing sells it | VOICES pass done; 4 open contradictions (Miguel's journal, Morwen "not aged", Zabulon "him", Aisling silk) | Near: fix the four |
+| Length/replay | Balatro: hundreds of runs | 13 fights, branches, secrets, Long Night (par = guesses), no gallery | Gap: replay unproven |
+| Difficulty options | Spirit Swap Chill mode | Story mode (x0.75), secret assist | At bar |
+| Fair, no pressure | pay once, no timers | Offline, no ads/IAP, resume, fight save | At bar |
+| Store package | trailer, screenshots, tablets | No Android build, screenshots, trailer; tablet/foldable rules (Aug 2027) | Gap |
+| Weak phones | runs anywhere | ~19 canvases/frame, untested on Mali | Unknown |
+
+Order of work (Claude's recommendation): (1) new-player test, 3-5 people, watch silently; (2) measure fight minutes/turns
+and cut anything over ~6 min; (3) roster consistency sheet (all 15 idle frames side by side at phone scale); (4) fix the four
+script contradictions; (5) replay: measure Long Night par, build the gallery; (6) Android build + weak-phone test +
+store pack (trailer, foldable screenshots); decide price (~$4.99-6.99) or free opening (Jack-August) + one unlock.
