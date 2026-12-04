@@ -436,7 +436,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   rage waits `RAGE_READ` (2 s) before tearing up the board.
   the coast). Reports speak of wild murderous beasts, or something worse. Morwen knows the occult is behind it: a cult
   (grey-clad, a sigil under the sleeve) needs goods and unwilling captives ("hands") to build its strength for something
-  old under the bay (the Tide-Mother, served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
+  old under the bay (Aisling, "the Lady", served by Dask; a drowned chapel). Locals like Poor Jack just don't like outsiders.
   Keep it consistent with the age rating (no blood; menace, captives and the occult are fine).
 - **The finale declaration and endless lives** (Jamil): the Envoy says almost nothing all game; after August3's prelude a
   scene (`STORY.declare`, `{reveal}` node) shows their true self (hood thrown back, pale-gold hair, halo: `Envoy.art(true)`)
@@ -534,7 +534,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (`volley`, `runVolley`): `VOLLEY_N` arrows smash gems, then `volleyDmg` (20) to your HP; a ward blocks it.
 - **Twelve** (Jamil): the number runs through the story, after the twelve disciples. Twelve fights in a journey; Heaven
   sent twelve lieutenants (the Envoy and August among them; August says "count how many are left"; Aisling repeats it);
-  Dask names the date. (Vane's and Morwen's twelves were removed, Jamil.) The Mother rises and **the final fight with
+  Dask names the date. (Vane's and Morwen's twelves were removed, Jamil.) Aisling strikes and **the final fight with
   August falls on 12 August 18xx**. The Journal is dated (`journalDate`): the briefing 31st July, then one fight a day
   (fight N on N August), the year always "18xx".
 - **August's finale** (`August3`, last fight; Jamil's twist): he reaches through the screen at the person holding the
@@ -548,17 +548,18 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   (`revive`, `augustRises`: back to `RISE_HP` of his HP; "I've died before. It didn't take."). Ending scene is a first
   draft: the glass broken, the Cardinal safe, the status quo kept. **Risen form** (Jamil: biblical angel vibes, still a man):
   three pairs of pale feathered wings and a gold halo ring set with watching eyes behind him (`angelArt` in pixel.js).
-- **The plan, settled** (Jamil): **Aisling** holds the relic and is the face who leads the cult; she has never told
-  anyone why: an angel, August, asked her to. On **Sunday 12 August** she means to walk into the cathedral during mass
+- **The plan, settled** (Jamil): **Aisling** holds the relic and is the face who leads the cult; she does it from her own hatred of the
+  Church (it took her mother), and got this far with August's help and the relic (Jamil 4 Dec: **there is no Mother**;
+  cultists call Aisling "the Lady"; Dask knows Raphon from the coast's old songs). On **Sunday 12 August** she means to walk into the cathedral during mass
   and release the relic (the hell's lieutenant she summons; the Cardinal dies). **No Cardinal's barge**: he isn't coming
   to a backwater village (Oren, Dask, Isolde and August's lines were rewritten to match).
 - **Jamil's script edits** (Google Doc "Gothic Match R: Script", edited through August's second meeting, applied):
   the cargoes are bolts of cloth and machinery; the cult's mark is a **burn** under the sleeve; Oren's ship is the
-  *Eleanor* and he has a lass to get home to; the **Tide-Mother is a servant of the pit**, not the lieutenant: she means
+  *Eleanor* and he has a lass to get home to; (old: a Tide-Mother; removed 4 Dec) Aisling means
   to bring a lieutenant of hell and loose it on the Cardinal (Jamil: Aisling summons the hell's lieutenant, it isn't her).
   August's first meeting is warmer and more mocking (his second meeting and finale keep the older lines, `AUGUST_LATER`).
 - **Conspiracy** (Jamil): the cult holds a real *fluid relic* (black water in a weeping glass ampulla) to summon a lieutenant
-  of hell (the Tide-Mother) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
+  of hell (Zabulon) and kill the Church's Cardinal, then overthrow the Church. The Church rebuffed three earlier
   attempts (false relics); this time they hide under the bay. Morwen reveals the relic, Oren the Cardinal's barge, August2
   says it matters more than the cargo, Dask the full plan.
 - **Undying** (Jamil): part of the Envoy's hidden power. Once per journey you rise again after a defeat ("Rise again",

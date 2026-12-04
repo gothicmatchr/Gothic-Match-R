@@ -90,7 +90,7 @@ const ENEMY_LINES={
   lackey:["Archers. Be generous.","Loose. Every last one.","Let the sky fall on our guest."],
   low:["Ah. So the songs were true. Thou art the pale one.","Let us be reasonable, thou and I. Name thy price. I can be very useful."],
   beaten:["A draw, shall we say? No? ...No, I suppose not."],broken:["Death in a traveller's cloak. I should have read the omens, not the ledgers."],
-  dread:["That was not a man's blow. I would know.","How remarkable. How very... alarming.","The Mother warned of a blow like that."],
+  dread:["That was not a man's blow. I would know.","How remarkable. How very... alarming.","The old songs warned of a blow like that."],
   flinch:["Crude. Effective, but crude."],fall:["Stay down, there's a dear. Then we may talk terms."]}};
 // triumph: shouted after a big blow lands. taunt: now and then when the player sits idle on their turn.
 Object.assign(ENEMY_LINES.Varro,{
@@ -133,23 +133,23 @@ Object.assign(ENEMY_LINES.Oren,{prelude:[
   "(Behind him, crates with Gilt Anchor seals, stove in and empty. He doesn't look at them. He looks at you.)",
   "Don't talk. I don't."]});
 Object.assign(ENEMY_LINES.Dask,{prelude:[
-  "Dask, warlord of this coast, at thy service. Well, at the Mother's. I hold the road, the harbour and their men, and I keep good accounts.",
+  "Dask, warlord of this coast, at thy service. Well, at the Lady's. I hold the road, the harbour and their men, and I keep good accounts.",
   "(Silk hangs on the walls of his hall, and every lamp burns sweet oil the Gilt Anchor once paid for.) Thy Company's cargo, envoy. I do hope it was insured.",
   "Thou hast come a long way to die in my parlour. Hear my offer first. Thou needst not."]});
 // Jack Lorcan: Poor Jack without the act. Captain of the cult; regrets being sent against the Envoy.
 ENEMY_LINES.Lorcan={intro:["No limp tonight. No act. Just me, Mutt and the steel.","They sent me to measure thee. I measured. Now I finish it."],
   armour:["Real steel this time. It'll hold.","Cult silver, bought with stolen cargo. It holds."],hurt:["Poor Jack would've folded. I don't.","I know what thou art. I planned for it."],
-  attack:["Nothing personal. Truly, this time.","For the Mother. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for thee, not for them."],
+  attack:["Nothing personal. Truly, this time.","For the Lady. Steady."],heal:["Breathe, Jack. Steady."],rage:["I don't go quiet. Not for thee, not for them."],
   crack:["Mind the ground, city-folk.","That's what a pick's for.","Dig thyself out of that.","Real work, this. Not begging."],
   low:["They said thou'd be weary by now. Thou'rt not. Nor am I.","I measured thee short. I can still win this."],lackey:["Mutt! Go, boy!","Mutt! The ankles, boy!"],
   flinch:["Tch. That light."],triumph:["Didn't see that coming, didst thou?","Poor Jack never hit like that."],taunt:["Waiting won't save either of us.","Go on. I've seen thee think."],
   dread:["That's the blow I saw in the alley. Only now thou meanest it.","So that's the full weight of it. Good. Now I know."],beaten:["Enough. Thou hast it."],broken:["Toughest job I ever took. I thought I had it."],
   vial:["Cult brew this time. Worse than gutter water.","Breathe deep, city-folk!"],
   prelude:["(On the road down to the bay a familiar figure waits. Poor Jack. Only he stands straight now, no crutch, no limp, in real armour.) Surprised? The limp was for thee. I was sent to measure thee, and I did.",
-    "Jack Lorcan, captain of the Mother's faithful. The hunger was real, though. So is Mutt.",
+    "Jack Lorcan, captain of the Lady's faithful. The hunger was real, though. So is Mutt.",
     "I told them what thou art. They sent me anyway. Hardest job I've had, city-folk, and I mean to win it."]};
 // Isolde: the cult's enforcer, Jack Lorcan's partner. Cold, precise, protective of Jack; she knows what the Envoy is and fights anyway.
-ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I won't be.","The Mother's enforcer, and thou the thing she warned of. Good. A clear target."],
+ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I won't be.","The Lady's enforcer, and thou the thing she warned of. Good. A clear target."],
   armour:["Leather mends. Thou won't.","Cut all thou likest. I was never one for armour."],hurt:["Noted.","Again, and I stop being polite."],
   attack:["Steel first.","And the dark after.","Hold still. It's kinder."],heal:["Breathe. Then finish it."],rage:["Thou shouldst have let him go. Now I'll not let thee."],
   lackey2:["Andressa. Loose, or Varro hangs.","Shoot, archer. Remember the cellar.","Thy captain's breathing because thou art shooting. Shoot."],lackey:["Jack! Now, love!","Jack, the throat!","Together, love. Like the old days."],
@@ -158,20 +158,20 @@ ENEMY_LINES.Isolde={intro:["Thou hurt him. Jack says thou wert kind about it. I 
   taunt:["Thinking about it won't make it hurt less.","Jack talks. I don't. Move.","Hurry. Someone's waiting for me."],
   dread:["That... was not a mortal's arm.","So that's what Jack saw in the alley.","Every rumour was true. Wonderful."],
   beaten:["Fine. Enough. ...Is he safe?"],broken:["Death in a cloak. ...Let me live. Jack's waiting."],
-  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Mother's enforcer. And Jack's, which matters more tonight.",
+  prelude:["(The sea-steps end in a cave under the seabed. In its first chamber, between a torch and a tunnel lit green, a woman in dark leather and a feathered cap bars the way to the drowned chapel.) Isolde. The Lady's enforcer. And Jack's, which matters more tonight.",
     "Jack told me about the alley. Thou walked off Mutt's teeth like nothing. He doesn't scare easy. He was scared.",
     "Turn back and live. One more step toward my Jack and I'll find out what thou art the hard way."]};
 // Aisling: a temptress who would rather convert than kill. Silk-voiced, reasonable, cruel underneath.
 ENEMY_LINES.Aisling={intro:["There thou art. Heaven's hound, off the leash at last.","Sit with me a while. I only want to talk. The knives are for later."],
   armour:["Silk tears. So do vows.","Careful. I bruise prettily, and I never forget."],hurt:["Mm. Is that how they taught thee to touch?","Ah. There's the Church's mercy."],
-  attack:["Come here.","A little closer.","Hush. It's only steel."],heal:["The Mother keeps me lovely."],rage:["Enough sweetness. Let me show thee the door I came through."],
+  attack:["Come here.","A little closer.","Hush. It's only steel."],heal:["Hatred keeps me lovely."],rage:["Enough sweetness. Let me show thee the door I came through."],
   lackey:["Open.","Come through, my darlings.","Find the heart."],freeze:["Be still.","Not that one. Not for thee.","Stay. Good."],
   low:["Thou couldst stop. No one in Heaven is watching.","Why fight for them? They never once asked what thou wanted."],
   flinch:["That light again. How very holy."],triumph:["Did that hurt? Good. Now thou knowest how we feel.","I told thee I'd be gentle. I lied."],
   taunt:["Take thy time. Think about who sent thee, and why.","Every cardinal thou'st guarded, every order thou'st carried out. Worth it?","I can wait. I've waited all my life for thee."],
   dread:["So it's true. They sent an angel to do a butcher's work.","Oh. Thou art beautiful angry."],
   beaten:["Fine. Go and kneel, then."],broken:["They made thee perfect, and then they made thee obey. I pity thee."],
-  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the face of the Mother's faithful.",
+  prelude:["(Beneath the bay the drowned chapel breathes. Candles float on black water, and a woman in silk sits on the altar steps as if she had been waiting for a lover.) Aisling. Keeper of the glass, the Lady the faithful kneel to.",
     "Thou hast walked a long way over graves that aren't thine, angel. For a Church that burns heretics and calls it mercy.",
     "Sit with me. Let me show thee the world from down here. Then, if thou still wishest, we fight."]};
 // August's finale: he talks to the person holding the phone. {hour}/{mins} are filled from the phone's own clock (nothing leaves it).
@@ -206,11 +206,11 @@ ENEMY_LINES.Gang={intro:["Grey coats, boys. Look at it. Thinks it's walking to t
   attack:["Take it!","Together, lads!","Now!"],hurt:["Agh!","Hold the line!","Get up, Tam!"],heal:["Patch him up!","Bind it, quick."],
   rage:["Loose every dog we've got!","All of you! Now!"],low:["It's not stopping. Why isn't it stopping?","Run! No! Hold!"],
   flinch:["Gah!","Watch it!"],triumph:["That's how the bay road treats strangers.","Again! Again!"],
-  taunt:["The Mother sees you.","Nobody walks the bay road twice."],dread:["What did that? What did that?","That's no man. That's no man!"],
+  taunt:["The Lady sees you.","Nobody walks the bay road twice."],dread:["What did that? What did that?","That's no man. That's no man!"],
   beaten:["Scatter! Scatter!"],broken:["Leave the dogs! Leave them!"],lackey:["Dogs! Loose!","Get it, girls!","Teeth!"],twin:["My turn.","Step aside, Tam.","Again, from this side."],
   hoard:["It's saving something. Dogs, sniff it out."],chain:["What is that? What is it doing?!"],
   prelude:["(The bay road, low tide. Grey coats step out of the reeds on both sides, a dozen of them, and their dogs pull at the leashes.)",
-    "We know the face. The Mother showed us. Turn round, or the dogs eat well tonight."]};
+    "We know the face. The Lady showed us. Turn round, or the dogs eat well tonight."]};
 ENEMY_LINES.Harrow={intro:["You. Get over here so I can fix that face.","Jack sent you, city rat? I'll skin him after."],
   armour:["My shirt! That was clean on Sunday, you mangy cur!","Didn't think I'd come soft, did you, you stupid sod?","My good leather! I'll take it out of your teeth!"],
   hurt:["That all? My nan hits harder, and she's dead.","You'll pay for that, you smirking little rat."],
@@ -297,7 +297,7 @@ const BARE_LINES={
   Gang:["Coats off, lads. It wants us bare.","Never mind the coats! Knives!"],
   Lorcan:["Steel gone. I've fought in my shirt before. I won.","Fine work. Now it's only skill, thine and mine."],
   Isolde:["Leather's gone. Still standing. Jack would laugh.","There. Lighter. I'll be home sooner."],
-  Aisling:["Undressed by an angel. How the Mother would blush.","There. Now thou seest me. Dost thou like it?"],
+  Aisling:["Undressed by an angel. How the Church would blush.","There. Now thou seest me. Dost thou like it?"],
   August3:["Ha. All of it, pup? Show-off.","There goes the polish. Still me under it, pup."]};
 for(const k in BARE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),bare:BARE_LINES[k]};
 for(const f of FOES)f.lines=ENEMY_LINES[f.key]||{};
