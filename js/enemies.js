@@ -31,8 +31,8 @@ const FOES=[
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],skin:'#c8a088',hair:'#2a2620',cape:'#3a3a40',lining:'#5a5a60',gem:'#8a8a90',
   style:'crop',stubble:1,cloth:'#3a3a40',armour:'#4a4e58',iris:'#5a5a5a',trim:'#6e7684',scene:{bay:'fog',win:['#060a14','#141e34','#6a7a8a'],stone:'#1c1a18'},eye:'#1a1a10',bite:5},
  {key:'Miguel',name:'Miguel Alberto Ibarra',cavalier:1,goatee:1,buckler:1,noCollar:1,top:'#d8cfc0',shirt:1,healFirst:1,henchmen:1,sumFill:.25,riposte:1,powerAll:1,theme:13,rest:{rU:-20,rF:-170},expr:'weary',
-  ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver'],
-  hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,0],[5,1,170]],pieceNames:[,,,'Cuera'],
+  ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','miguelOwn'],
+  hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,60],[5,1,110]],pieceNames:[,,'Cuera skirt','Cuera'],
   skin:'#c8946c',hair:'#14100e',cape:'#1a1418',lining:'#2a2024',gem:'#c9a24a',style:'short',cloth:'#2a2024',armour:'#6a5038',iris:'#3a2a1a',trim:'#b89a5a',
   scene:{win:['#0a1424','#1e3a54','#8aa6b8'],stone:'#262022'},eye:'#1a120c'},
  // Zabulon (Jamil): hell's lieutenant, called up through the cathedral's font at Sunday mass; the real final fight.
