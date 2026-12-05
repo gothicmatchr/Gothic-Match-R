@@ -822,3 +822,15 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #interlude .btn{opacity:0;transition:opacity .6s}#interlude.done .btn{opacity:1}
 #journal .paper{margin:10px 0 2px;padding:10px 12px;background:#d8cdb4;box-shadow:inset 0 0 0 1px #544a5c;color:#2c2533}
 #journal .paper p{font-size:14px;font-style:italic;margin:0 0 5px}#journal .paper p.ip-w{font-style:normal;font-size:11px}#journal .paper p.ip-h{font-style:normal;font-size:16px}
+/* August's return in the Zabulon fight (js/augreturn.js, Jamil 5 Dec): the stage darkens, Zabulon fades, a canvas laid over
+   the foe's draws August in a shaft of light, a caption at the stage foot carries the lines (tap to move on) */
+#augDim{position:absolute!important;inset:0;z-index:7!important;background:#06050a;opacity:0;transition:opacity .9s;pointer-events:auto}
+#augDim.on{opacity:.82}
+.stage.augcut #foe{opacity:0;transition:opacity .9s}
+.stage #foe{transition:opacity .6s}
+#augCv{position:absolute!important;z-index:8!important;image-rendering:pixelated;pointer-events:none;transition:opacity .6s}
+#augCv.out{opacity:0}
+#augCap{position:absolute!important;left:8%;right:8%;bottom:10px;z-index:9!important;padding:6px 10px;background:rgba(10,8,12,.86);box-shadow:inset 0 0 0 1px #6b4e1e;
+  color:#e8dcc8;font-size:14px;line-height:1.3;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;pointer-events:auto}
+#augCap.on{opacity:1;transform:none}
+#augCap b{display:block;color:#e8d08a;font-weight:normal;font-variant:small-caps;letter-spacing:.05em;font-size:12px}

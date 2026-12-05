@@ -283,6 +283,8 @@ ENEMY_LINES.Zabulon={intro:["Raphon. Heaven's hound, the first face I see. How d
     "(The font is black to the brim. It does not spill down. It spills sideways, along the nave, toward the sea.)",
     "You broke the glass, Raphon. An empty glass. Your kin saw to that, one hour at a time.",
     "Twelve of you came down to wipe their noses. One of me was dragged up. One was enough."]};
+// Jamil 5 Dec: Zabulon rises whole a second time; then August, forgiven, smites him (augreturn.js)
+ENEMY_LINES.Zabulon.rise=["Did you think I would drown in my own water?"];ENEMY_LINES.Zabulon.smitten=["Augustine. You were ours."];
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 // bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
 const BARE_LINES={

@@ -3,7 +3,7 @@
 const T0=performance.now(),HOURS=['midnight','one','two','three','four','five','six','seven','eight','nine','ten','eleven','noon'];
 function fourthText(t){if(!/\{(hour|mins)\}/.test(t))return t;const d=new Date(),h=d.getHours(),w=h===0?'Past midnight':h===12?'Past noon':'Past '+HOURS[h%12]+(h<5?' in the morning':h<12?' in the morning':h<18?' in the afternoon':' at night'),m=Math.max(1,Math.round((performance.now()-T0)/60000));
   return t.replace('{hour}',w).replace('{mins} minutes',m===1?'A minute':m+' minutes').replace('{mins}',String(m))}
-let sayT=0,sayHide,lowSaid=false,dreadN=0,finaleHit=false,finaleShown=false;
+let sayT=0,sayHide,lowSaid=false,dreadN=0,finaleHit=false,finaleShown=false,zabSaved=false,augLit=false;  // Zabulon: August's light shown, August's smite done (augreturn.js)
 function say(kind,force){const L=foe.lines;if(!L||!L[kind])return;const now=performance.now();
   if(!force&&now-sayT<2600)return;sayT=now;const b=$('speech');b.firstChild.textContent=fourthText(L[kind][Math.floor(Math.random()*L[kind].length)]);placeSpeech(b);
   b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(sayHide);sayHide=setTimeout(()=>b.classList.remove('on'),3400)}
@@ -343,9 +343,11 @@ function afterTurn(){rageHeal=false;
   if(foe.flees&&foeHp<foe.hp*DANGER)return driveOff();  // August withdraws rather than fall
   if((foeHp<=0&&(killPending||strikeQ.length||performance.now()-killAt<KILL_HOLD*1000))||(hp<=0&&heldQ.length)){state='replayWait';return setTimeout(afterTurn,100)}  // the finisher lands before the win (or the last blow before the loss)
   if(foeHp<=0&&foe.revive&&!augRisen)return augustRises();
+  if(foeHp<=0&&foe.zab&&!zabSaved)return zabRises();  // Zabulon will not die: he rises whole again, and August steps in (Jamil 5 Dec)
   if(foeHp<=0)return win();
   if(!lowSaid&&foeHp<foe.hp*.25){lowSaid=true;say('low',true)}
   if(hp<=0)return lose();  // (the enemy no longer straps a broken armour piece back on)
+  if(foe.zab&&rage&&!augLit&&!replay){augLit=true;state='spell';return AugReturn.light(()=>{if(state==='spell'){state='idle';afterTurn()}})}  // after his first full heal: the light falls on August
   if(rageMove&&!replay){rageMove=false;foeDue=true;state='enemyWait';renderFoe();setTimeout(()=>{if(state==='enemyWait')enemyMove()},ENEMY_PAUSE*1000);return}  // rage precedes the foe's turn (Jamil 4 Dec): once its board settles, the foe still moves
   if(spellQ){spellQ=false;return eldritch()}
   if(vialQ){vialQ=false;return throwVial()}
@@ -727,6 +729,15 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;lastHeld=false;
   sayText(foe.lines.rise[0]);pop('<span style="color:#7ff5e1">'+foe.name+' rises.</span><small>'+foe.name+' has died before. Nothing changed.</small>','foe');
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
+// Zabulon beaten (Jamil 5 Dec): he rises whole a second time, then August, repentant, smites him for SMITE_PART of it (augreturn.js)
+function zabRises(){zabSaved=true;finaleHit=finaleShown=false;lastHeld=false;state='spell';Stat.note('Zabulon rises whole');hitStop=0;
+  const L=foe.lines.rise;if(L)sayText(L[0]);pop('<span style="color:#ff4d5e">'+foe.name+' rises whole.</span><small>Again.</small>','foe');
+  sparks(3);Sfx.drain();shake('foe',true);buzz([100,60,300]);
+  setTimeout(()=>{foeHp=foe.hp;renderFoe();flinch();const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10);
+    setTimeout(()=>{const go=()=>AugReturn.smite(smiteHit,()=>{if(state==='spell'){state='idle';afterTurn()}});if(augLit)go();else{augLit=true;AugReturn.light(go)}},1800)},1400)}
+function smiteHit(){const d=Math.min(foeHp-1,Math.round(foe.hp*SMITE_PART));foeHp-=d;Stat.note('August smites: -'+d);finalBlow();sparks(3);HD.moment();
+  floats.push({s:'-'+d,x:N/2,y:N*.25,life:2,col:'#ffe9a8'});renderFoe();flinch();
+  pop('<span style="color:#ffe9a8">Augustine smites '+foe.name+'.</span>','foe');setTimeout(()=>{const l=foe.lines.smitten;if(l)sayText(l[0])},900)}
 // Aisling's "Be still" also wraps the whole board in chains (Jamil): shake the phone BIND_SHAKES times within BIND_SECS
 // (taps on the board count half, for phones without a motion sensor). Fail and they tighten, then snap off into your HP.
 let bind=null;
@@ -889,7 +900,7 @@ function stashArmour(){stripped=true;Stat.act('foe','hidden breastplate');state=
    Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
-let startPiece=0;const rageDue=()=>!foe.unbreak&&foeHp>0&&foeHp<=foe.hp*RAGE_AT;  // rage once at RAGE_AT of HP, as the foe's whole next turn (Jamil 4 Dec; was: every armour piece off, Zabulon 30%)
+let startPiece=0;const rageDue=()=>!foe.unbreak&&!zabSaved&&foeHp>0&&foeHp<=foe.hp*RAGE_AT;  // rage once at RAGE_AT of HP, as the foe's whole next turn (Jamil 4 Dec; was: every armour piece off, Zabulon 30%)
 const burnOf=(n,self)=>Math.max(1,Math.round(n*foe.hit*(self?SELF_BURN:1)*(Prog.on('skin')?.5:1)));  // Leather Jerkin halves diamond burns; diamonds you burst yourself burn less (SELF_BURN) than the enemy's
 function renderRelics(){const L=document.querySelector('.hudL');if(!L)return;let bar=$('relicBar');if(!bar){bar=document.createElement('span');bar.id='relicBar';L.prepend(bar);
     bar.addEventListener('click',e=>{if(e.target.closest('[data-u]')){pop('<span style="color:#e8e0ff">Undying</span><small>'+(Prog.run.revived?'Spent. Death will not be cheated twice.':'Once each journey, I rise again from death.')+'</small>');return}
@@ -1257,7 +1268,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
+  ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;zabSaved=false;augLit=false;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>{const n=NIGHT_ON&&!(opt&&opt.retry)&&nightLine();if(n)sayText(n);else say('intro',true)},700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -2372,7 +2383,7 @@ function nightEnd(won){const R=Night.run()||{total:0},b=Night.best(),e={s:R.tota
 // saved whenever the board rests on my turn (and as the app goes to the background); gold and potions roll back with it (no reload gold farm)
 const FSAVE_KEY='gothicmatchr-fight',FSAVE_V=1;
 const FSAVE=['hp','foeHp','armDur','gauge','power','turns','quiet','ward','poison','vialQ','ammo','fireBoost','relicUses','lanternCd','myTurnN','fullAt',
-  'summonN','mockN','archerTurn','zabN','undertowN','tide','grav','fourthN','augRisen','rage','rageLeft','rageHeal','rageQueued','rageMove','rageSig','frozen','mirrorTurn',
+  'summonN','mockN','archerTurn','zabN','zabSaved','augLit','undertowN','tide','grav','fourthN','augRisen','rage','rageLeft','rageHeal','rageQueued','rageMove','rageSig','frozen','mirrorTurn',
   'stashUsed','stripped','punishQ','assist','battleRetry','foePool','score','battleScore','fightBest','fightBestChain','fightFives','money','satchel','brkN','brkCap',
   'cursed','curseNow','delayQ','freeMove','hoardSaid','lowSaid','triumphSaid','chainsBroken','foeHealed','startPiece','chainDue','bombDone','crackDone',
   'tideDone','crossDone','twinNow','summoned','nightF'];

@@ -674,8 +674,8 @@ function eldritchBlade(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.
   for(const key in ink){const X=key%W;x.fillStyle=ink[key];x.fillRect(X,(key-X)/W,1,1)}
   x.globalCompositeOperation='source-over'}
 /* ---------- chapel backdrop ---------- */
-const CATH_BG=new Image();CATH_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Zabulon'){bgStatic=backdrop(foe);drawBackdrop(1)}};CATH_BG.src='img/bg/cathedral.png?v=dev';  // GPT's cathedral nave (Zabulon, tools/art/import_cathedral.py)
-const BG_ART={Jack:'jack_alley',Kell:'kell_ropewalk',Harrow:'harrow_pub',Varro:'varro_road',August:'august_cliff',Morwen:'morwen_chapel',Oren:'oren_cove',Dask:'dask_hall',August2:'august2_bay',Lorcan:'lorcan_town',Isolde:'isolde_cave',Aisling:'aisling_chapel',August3:'august3_altar',Gang:'gang_fog',Miguel:'miguel_fort'},BG_IMG={},BG_FOCUS={August:0,Lorcan:0};  // BG_FOCUS: where a short stage crops (0 = keep the top, .5 = even); August's moon sits high  // GPT backdrops in the alley style (tools/art/import_bg.py)
+// Zabulon now fights in the drowned chapel, by August's altar (Jamil 5 Dec): the cathedral backdrop (img/bg/cathedral.png) is unused
+const BG_ART={Jack:'jack_alley',Kell:'kell_ropewalk',Harrow:'harrow_pub',Varro:'varro_road',August:'august_cliff',Morwen:'morwen_chapel',Oren:'oren_cove',Dask:'dask_hall',August2:'august2_bay',Lorcan:'lorcan_town',Isolde:'isolde_cave',Aisling:'aisling_chapel',August3:'august3_altar',Zabulon:'august3_altar',Gang:'gang_fog',Miguel:'miguel_fort'},BG_IMG={},BG_FOCUS={August:0,Lorcan:0};  // BG_FOCUS: where a short stage crops (0 = keep the top, .5 = even); August's moon sits high  // GPT backdrops in the alley style (tools/art/import_bg.py)
 for(const k in BG_ART){const im=new Image();im.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key===k){bgStatic=backdrop(foe);drawBackdrop(1)}};im.src='img/bg/'+BG_ART[k]+'.png?v=dev';BG_IMG[k]=im}
 const VANE_BG=new Image();VANE_BG.onload=()=>{if(typeof foe!=='undefined'&&foe&&foe.key==='Vane'){bgStatic=backdrop(foe);drawBackdrop(1)}};VANE_BG.src='img/bg/vane.png?v=dev';  // the opening scene's room
 const BGW=256;
@@ -693,7 +693,6 @@ function tiltShift(c){const W=c.width,H=c.height,x=c.getContext('2d');let im;try
   x.putImageData(im,0,0)}
 function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
 function backdropV2(e){const st=$('stage').getBoundingClientRect(),H=Math.max(150,Math.min(300,Math.round(BGW*(st.height||323)/(st.width||385))));
-  if(e.key==='Zabulon'&&CATH_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(CATH_BG,0,0);c.noFlame=1;return c}
   if(BG_IMG[e.key]&&!BG_IMG[e.key].naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.fillStyle=RAMPS.obsidian[0];x.fillRect(0,0,BGW,H);c.noFlame=1;return c}  // dark until the painting loads (no flash of the old code scene)
   if(BG_IMG[e.key]&&BG_IMG[e.key].naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;c.sy=Math.max(0,Math.round((BG_IMG[e.key].naturalHeight-H)*(BG_FOCUS[e.key]??.5)));x.drawImage(BG_IMG[e.key],0,-c.sy);c.noFlame=1;if(DOF)tiltShift(c);return c}  // short stages (Jamil's phone shows ~210 of 300 rows): crop top and bottom evenly, not just the bottom; hd2d shifts its lights by sy
   if(e.key==='Vane'&&VANE_BG.naturalWidth&&!/[?&]classic/.test(location.search)){const c=document.createElement('canvas');c.width=BGW;c.height=H;  // GPT's counting room (tools/art/import_vane.py)

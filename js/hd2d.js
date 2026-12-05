@@ -30,14 +30,14 @@ const HD=(()=>{
     August3:{light:[70,138,'green'],glows:[[70,138,22,'verdigris',.45],[242,142,12,'verdigris',.3]],candles:[[19,121],[17,187],[127,199],[68,229],[26,293],[125,288],[233,281]]},
     Gang:{light:[215,12,'cool'],glows:[[215,12,20,'moon',.3]]},
     Miguel:{light:[59,18,'cool'],fires:[[97,160,14],[205,125,9]]},
-    Zabulon:{light:[128,34,'cool'],rays:{x:128,y:34,beams:[[.22,9,.3],[.42,6,.22],[.05,5,.16],[-.16,7,.13]]},candles:[[18,162],[238,162],[88,154],[168,154]]}};
+  };SCENE.Zabulon=SCENE.August3;  // Zabulon fights by August's altar (Jamil 5 Dec)
   const CANDLE_R=18;
   const TONE={warm:()=>RAMPS.gold[5],cool:()=>RAMPS.moon[3],rose:()=>RAMPS.rose[3],green:()=>RAMPS.verdigris[4]};
   const HUD_Y=44;  // the shaft starts below the name, summon bar and armour row
   // weather and time (Jamil 4 Dec): rain on the coast road, now and then elsewhere outdoors (decided once per stop per journey,
   // kept in Prog.run.wx so a resumed fight has the same sky), drips in the sea-caves, the floor fog thickening day by day
   // toward Sunday (baked, free). Rain = short 1-px streaks on the fx canvas; weak phones get fewer. ?wx=rain|drizzle|drip|none
-  const OUT={Jack:.25,Varro:1,August:.3,Oren:.3,August2:.3,Lorcan:.35,Gang:.3,Miguel:.4},CAVE={Isolde:1,Aisling:1,August3:1};
+  const OUT={Jack:.25,Varro:1,August:.3,Oren:.3,August2:.3,Lorcan:.35,Gang:.3,Miguel:.4},CAVE={Isolde:1,Aisling:1,August3:1,Zabulon:1};
   function dayOf(k){const i=typeof ROUTE==='undefined'?-1:ROUTE.findIndex(r=>r===k||(r&&(r.opts&&r.opts.includes(k)||r.extra===k)));return i>=0&&typeof ROUTE_DAY!=='undefined'?ROUTE_DAY[i]:6}
   function weather(k){const q=/[?&]wx=(\w+)/.exec(location.search);if(q)return q[1]==='none'?null:q[1];if(CAVE[k])return 'drip';if(!OUT[k])return null;
     const R=typeof Prog!=='undefined'&&Prog.run;if(R){R.wx=R.wx||{};if(!(k in R.wx)){R.wx[k]=Math.random()<OUT[k]?(Math.random()<.5?'rain':'drizzle'):0;try{Prog.save()}catch(e){}}return R.wx[k]||null}

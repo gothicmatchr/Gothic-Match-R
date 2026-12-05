@@ -81,6 +81,7 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own theme done 4 Dec: Rust and Rope (track 16, make_suite.py kell); Dask (The Counting House) and Zabulon (Sunday Mass, cold) remade for the new story; moment themes now 17-20.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **5 Dec, finale rework (Jamil):** Zabulon fights in the drowned chapel (backdrop/light = August3's altar). He rises whole at 25% (rage), then a light falls on August (js/augreturn.js light(), after the first rage); at 0 HP he rises whole again (zabRises) and August, repentant, smites him for SMITE_PART .8 (augreturn.js smite(): August3's bare frames, halo+wings back, bone blade recoloured to gold light, finalBlow on Zabulon), says sorry, player finishes. Script doc (Google Doc 1ikmO5...) holds the new finale lines; story.js/enemies.js not yet imported from it (Jamil to say when). August/Raphon: not family, no 'pup' (memory note).
 - **4-5 Dec overnight, /next/ ONLY (branch ccr-1be670a4-3a59e6, not main; Jamil reviews before merging):** https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/next/
   (pages.yml publishes main at / and this branch at /next/ with its own saves; Pages deploys from main only, so after a branch push run
   `gh api -X POST repos/gothicmatchr/gothic-match-r-graphic-redesign/actions/workflows/pages.yml/dispatches -f ref=main`). New there:
