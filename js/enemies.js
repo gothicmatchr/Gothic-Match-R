@@ -186,7 +186,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, envoy.
     "She never asked me why. Not once. Do you know how rare that is? ...No. You wouldn't."],
   punish:["That's for her.","Every piece you took off her. Count them.","You broke her. Now hold still."],
   risen:["His will, then. Again, and for eternity.","He won't even let you lose. Where's your choice now?","I'll keep dying for a freedom you're never allowed.","Put it down, if you like. He'll only pick you back up."],
-  prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it weeps. August waits in front of it, with nothing held back now.) Hello, envoy. It's the twelfth. Hear the tide?",
+  prelude:["(The water stands up like a wall behind the altar, black and still, and the glass on it drips. August waits in front of it, with nothing held back now.) Hello, envoy. It's the twelfth. Hear the tide?",
     "Twelve of us came down. I mean to be the first who walks away. Break the Church, and Heaven's chain breaks with it.",
     "And you, holding the envoy up to the light. What is it, {hour}? Don't you want to see what happens when no one holds the strings?"]};
 // Kell (Jamil 2 Dec): Vane's lost agent, a captive "hand" made to guard the cult's carts; promised his freedom, threatened with a beating. Says you.
@@ -273,7 +273,7 @@ ENEMY_LINES.Miguel={intro:["Who are you? Nobody comes to my rock!","Dask's boat?
     "You leave the way you came, stranger. Over the wall."]};
 ENEMY_LINES.Zabulon={intro:["Light. So much of it. ...And you.","You were busy. I needed the hours."],
   armour:["Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["I have been drowning since before your kind had names.","You hit like a believer. How common."],
-  attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The water is deep. I drink.","A year of her tears. I drink them all."],
+  attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The water is deep. I drink.","A year of my sea, a drop at a time. I drink it back."],
   rage:["Enough. Let the sea in.","I will pull this house into the sea, stone by stone."],low:["You would drown for them? For these?","Strange. I thought your kind could not be frightened."],
   beaten:["The water is clean again. For now."],broken:["Bare, like the day they threw me down."],
   dread:["There it is. What they made you for.","Ah. Not a soldier. A sword."],

@@ -613,6 +613,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   beaten foe panting); the parchment preludes stay. Dialogue is Claude's first draft for Jamil to edit. `?noprelude`
   skips the scenes. Music: Vigil during scenes.
 
+- **The black water** (Jamil 5 Dec): never tears. Nobody can say what it is; it drips into the relic a drop a night. It is Zabulon's own sea seeping up from below: the full glass is a door (like the game's portals), not a summons. Only Zabulon says so, at the end ("It is where I live"). Aisling asked the water and kept the glass; she never filled it.
 - **Zabulon, the real finale** (Jamil, 30 Nov 2026): after August3, hell's lieutenant **Zabulon** is called up anyway at
   Sunday mass in the cathedral of the twelfth (across the bay, in the city) and is the last fight (13th stop, same day,
   `ROUTE_DAY` 12). **How**: the glass weeps one drop a night at low tide (its black water has its own "down", toward the
