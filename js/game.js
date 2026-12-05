@@ -10,7 +10,7 @@ function say(kind,force){const L=foe.lines;if(!L||!L[kind])return;const now=perf
 const cv=document.getElementById('c'),ctx=cv.getContext('2d',{willReadFrequently:false}),$=id=>document.getElementById(id);
 let size=300,cell=size/N,dpr=1,sprites=[],icons=[];
 let grid,score=0,best=0,battleScore=0,state='idle',combo=0,popT=0,drag=null,floats=[],lastMoved=null;
-let ammo=0,summoned=false,summonN=0,twinNow=false,ward=0,lackeyQ=false,roundMax=MAXHP,money=0,replay=null,firstStep=false,chainN=0,chainBase=0,locked=false,preview=null,charge=null,fz=0,parts=[],flT,em=null,noGauge=false,fi=0,foe,foeHp,hp,turns,cursed,curseNow,gauge,power,pendingTurn,phase,rage,rageQueued,armDur,toastT,hl=null,rq=null;
+let summoned=false,summonN=0,twinNow=false,ward=0,lackeyQ=false,roundMax=MAXHP,money=0,replay=null,firstStep=false,chainN=0,chainBase=0,locked=false,preview=null,charge=null,fz=0,parts=[],flT,em=null,noGauge=false,fi=0,foe,foeHp,hp,turns,cursed,curseNow,gauge,power,pendingTurn,phase,rage,rageQueued,armDur,toastT,hl=null,rq=null;
 try{best=+localStorage.getItem('gothicmatchr-best')||0}catch(e){}
 try{money=+localStorage.getItem('gothicmatchr-gold')||0}catch(e){}
 
@@ -118,7 +118,7 @@ function barPulse(id,v,key){if(lastV[key]===undefined||lastV[key]===v){lastV[key
   el.classList.remove('dmg','heal');void el.offsetWidth;el.classList.add(cls)}
 // Heals from green matches fill the HP bar only as their green dust lands in it (pendHeal: amount still on the way)
 const pendHeal={me:0,foe:0};let healWait={me:0,foe:0};
-function renderMe(){$('vbMe').classList.toggle('warded',!!ward);{const at=$('ammoTag');at.hidden=!ammo;at.textContent='Pierce ×'+ammo;at.dataset.n=ammo}$('wardTag').hidden=!ward;{const pt=$('poisonTag');pt.hidden=!poison;pt.dataset.n=poison}$('vbMe').classList.toggle('poisoned',poison>0);
+function renderMe(){$('vbMe').classList.toggle('warded',!!ward);$('wardTag').hidden=!ward;{const pt=$('poisonTag');pt.hidden=!poison;pt.dataset.n=poison}$('vbMe').classList.toggle('poisoned',poison>0);
   const hs=Math.min(MAXHP,hp+heldQ.reduce((a,h)=>a+h.d,0));  // a foe's blow shows on my bar when it lands (slashLand), not when the match is found
   {const v=Math.max(0,hs-pendHeal.me),pct=v/MAXHP*100;$('meBar').style.height=pct+'%';ghostLater('meGhost',pct);barPulse('vbMe',Math.round(v),'lm')}$('meHp').textContent=hs+' / '+MAXHP;
   const f=hs/MAXHP;[...$('pips').children].forEach((p,i)=>p.classList.toggle('off',f<=TH[i]));
@@ -255,7 +255,7 @@ function slashLand(d0,part,hitI,col){const d=part===undefined?d0:part;{const i=h
   const fl=$('hurtflash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   const vb=document.querySelector('.vbar.me');vb.classList.remove('hurt');void vb.offsetWidth;vb.classList.add('hurt');
   const br=cv.getBoundingClientRect();const n=big?5:3;
-  const st0=Pose.style||'chop',st=st0==='pstab'||st0==='pfeint'||st0==='prise'||st0==='wcut'||st0==='wdouble'||st0==='wthrust'?'thrust':st0==='pcross'?'slash':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
+  const st0=Pose.style||'chop',st=st0==='wcut'||st0==='wdouble'||st0==='wthrust'?'thrust':st0,ang=st==='slash'?-.12:st==='thrust'?-1.35:-.9,ln=st==='thrust'?.55:1;  // painted-frame stabs tear like thrusts
   if(st==='rend'){  // Zabulon's rend: the hack bites in short and steep; the rip drags a long tear trail down the board
     const rip=hitI>0,cx=br.left+br.width*(.4+.2*Math.random());
     for(let i=0;i<(rip?3:2);i++)slashes.push({x:cx+(i-1)*br.width*.06,y:br.top+br.height*(rip?.5:.22),a:-1.5+Math.random()*.08,len:br.height*(rip?.85:.3),t:-i*.05,w:rip?11:7});
@@ -898,7 +898,7 @@ function stashArmour(){stripped=true;Stat.act('foe','hidden breastplate');state=
     burstFx(fr.left+fr.width/2,fr.top+fr.height*.6,['#c4945e','#9a6a44','#e8d08a'],lowFx?10:22,cell*4);
     setTimeout(()=>{if(state!=='spell')return;state='idle';afterTurn()},700)},900)}
 /* ---------- active relics (js/progress.js RELICS with act) ----------
-   Shown as buttons beside the Ward/Pierce badges on your turn. Lantern: lights your best move (cooldown in your turns);
+   Shown as buttons beside the Ward badge on your turn. Lantern: lights your best move (cooldown in your turns);
    Medicine Chest, Smelling Salts, Transmuting Salt, Powder Horn: once per fight. Free actions. */
 let relicUses={},lanternCd=0,hint=null;
 let startPiece=0;const rageDue=()=>!foe.unbreak&&!zabSaved&&foeHp>0&&foeHp<=foe.hp*RAGE_AT;  // rage once at RAGE_AT of HP, as the foe's whole next turn (Jamil 4 Dec; was: every armour piece off, Zabulon 30%)
@@ -1269,7 +1269,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   if(!(!(opt&&opt.retry)&&!noScenes()&&FOES[ORD()].lines&&FOES[ORD()].lines.prelude))Music.setTrack(battleTrack);
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
-  ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;zabSaved=false;augLit=false;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
+  mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;zabSaved=false;augLit=false;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
   $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre&&!(opt&&opt.won))setTimeout(()=>{const n=NIGHT_ON&&!(opt&&opt.retry)&&nightLine();if(n)sayText(n);else say('intro',true)},700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
@@ -1649,7 +1649,7 @@ function fireSling(D){Stat.act('you','slingshot');
   const land=slingLand(D),ox0=br.left+(D.c+.5)*cell,oy0=br.top+(D.r+.5)*cell,LL=Math.hypot(land.x-ox0,land.y-oy0)||1;
   proj={tx:land.x,ty:land.y,x:ox0,y:oy0,vx:(land.x-ox0)/LL*sp,vy:(land.y-oy0)/LL*sp,cells:new Set([D.r*N+D.c]),pushed:new Set(),trail:[],spin:0,lv:D.g.lv||0};
   if(foe&&foe.familiar)Crow.dodge(land.x,land.y,LL/sp*1000-180);  // Silent hops out of the stone's way (Jamil 2 Dec)
-  D.g.dying=0;state='sling';buzz(30);Sfx.sling();if(ammo>0){ammo--;proj.pierce=true;renderMe()}
+  D.g.dying=0;state='sling';buzz(30);Sfx.sling();
 }
 function endSling(hit){
   const p=proj;proj=null;
@@ -2300,11 +2300,11 @@ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>
 
 icons=[0,1,2,3,4,5].map(t=>{try{return gemCanvas(t,64).toDataURL()}catch(e){return ''}});  // (an imported gem sheet opened from file:// taints the canvas)
 $('pwIcon').src=icons[RED];
-$('wardTag').style.setProperty('--ico','url('+wardIco()+')');if(SPS&&!SPS.naturalWidth)SPS.addEventListener('load',()=>$('wardTag').style.setProperty('--ico','url('+wardIco()+')'));$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');$('ammoTag').style.setProperty('--ico','url('+icons[4]+')');  // V2 shows these tags as gem badges
-if(ART2){  // V2 has no top bar: HP lives on the board's side bars; keepsake buttons and Pierce/Poison sit in the stage's bottom-left,
+$('wardTag').style.setProperty('--ico','url('+wardIco()+')');if(SPS&&!SPS.naturalWidth)SPS.addEventListener('load',()=>$('wardTag').style.setProperty('--ico','url('+wardIco()+')'));$('poisonTag').style.setProperty('--ico','url('+JackArt.icon()+')');  // V2 shows these tags as gem badges
+if(ART2){  // V2 has no top bar: HP lives on the board's side bars; keepsake buttons and Ward/Poison sit in the stage's bottom-left,
   // gold + pouch bottom-right (Jamil: a row under the board stole the stage's height); the ward is the HP bar's frame, not a badge
   const st=$('stage'),L=document.createElement('div'),R=document.createElement('div');L.className='hudL';R.className='hudR';
-  L.append($('wardTag'),$('ammoTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
+  L.append($('wardTag'),$('poisonTag'));R.append(document.querySelector('.top .score'));st.append(L,R)}
 $('gauges').innerHTML=ATK.map(t=>ART2&&window.chestArt?`<button class="g chest" aria-label="${GEMS[t].n} chest"><canvas class="ch"></canvas><canvas class="chain"></canvas><div class="bar"><i></i></div></button>`:`<button class="g" aria-label="${GEMS[t].n} gauge"><img src="${icons[t]}" alt=""><span class="fill"><img src="${icons[t]}" alt=""></span><div class="bar"><i></i></div></button>`).join('');
 if(window.chainArt)$('gauges').querySelectorAll('canvas.chain').forEach(c=>{const a=chainArt();c.width=a.width;c.height=a.height;c.getContext('2d').drawImage(a,0,0)});
 $('gauges').querySelectorAll('.g').forEach((b,j)=>b.addEventListener('click',()=>{const t=ATK[j],G=GEMS[t];
@@ -2381,7 +2381,7 @@ function nightEnd(won){const R=Night.run()||{total:0},b=Night.best(),e={s:R.tota
 /* ---------- fight save (Jamil 2 Dec): Android may close the app in the background; Continue brings the fight back at the start of my last turn ---------- */
 // saved whenever the board rests on my turn (and as the app goes to the background); gold and potions roll back with it (no reload gold farm)
 const FSAVE_KEY='gothicmatchr-fight',FSAVE_V=1;
-const FSAVE=['hp','foeHp','armDur','gauge','power','turns','quiet','ward','poison','vialQ','ammo','fireBoost','relicUses','lanternCd','myTurnN','fullAt',
+const FSAVE=['hp','foeHp','armDur','gauge','power','turns','quiet','ward','poison','vialQ','fireBoost','relicUses','lanternCd','myTurnN','fullAt',
   'summonN','mockN','archerTurn','zabN','zabSaved','augLit','undertowN','tide','grav','fourthN','augRisen','rage','rageLeft','rageHeal','rageQueued','rageMove','rageSig','frozen','mirrorTurn',
   'stashUsed','stripped','punishQ','assist','battleRetry','foePool','score','battleScore','fightBest','fightBestChain','fightFives','money','satchel','brkN','brkCap',
   'cursed','curseNow','delayQ','freeMove','hoardSaid','lowSaid','triumphSaid','chainsBroken','foeHealed','startPiece','chainDue','bombDone','crackDone',

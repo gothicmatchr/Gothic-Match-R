@@ -79,18 +79,6 @@ const Pose=(()=>{
       K(.40,'in',{rU:120,rF:20,lU:60,lF:80,lean:3,ty:3,sc:1.07},1),                // hacked in, halfway down: the first hit
       K(.95,'in',{rU:62,rF:12,lU:60,lF:60,lean:10,ty:12,sc:1.16},1),              // held a beat, hooked in... then ripped down the rest: the second hit, a tear trail
       K(1.12,'out',{rU:70,rF:16,lU:60,lF:60,lean:11,ty:13,sc:1.16})]},
-    // pose frames (Jamil 2 Dec): painted key frames swapped whole, no rotation. p.f = frame (0 rest, 1 guard, 2 pulled back, 3 stab)
-    pstab:{k:[K(.24,'out',{lean:-3,ty:-1,sc:.99,f:2}),K(.34,'in',{lean:7,ty:4,sc:1.1,f:3},1),K(.56,'out',{lean:7,ty:4,sc:1.1,f:3})]},
-    // the double stab (Jamil 2 Dec: a second strike): a quick first thrust, snapped back to the coil, then the real one; two hits
-    pfeint:{k:[K(.20,'out',{lean:-3,ty:-1,sc:.99,f:2}),K(.28,'in',{lean:4,ty:2,sc:1.05,f:3},1),K(.42,'out',{lean:-4,ty:-1,sc:.99,f:2}),
-      K(.52,'in',{lean:8,ty:4,sc:1.11,f:3},1),K(.74,'out',{lean:8,ty:4,sc:1.11,f:3})]},
-    // second sheet (frames 4-7): the cross cut out to the side and the backhand return to the far shoulder (two hits);
-    // the rising thrust from a low coil at the hip
-    pcross:{k:[K(.22,'out',{lean:-4,ty:-1,sc:.99,f:4}),K(.32,'in',{lean:6,ty:2,sc:1.06,f:5},1),K(.46,'out',{lean:6,ty:2,sc:1.06,f:5}),
-      K(.54,'in',{lean:-3,ty:1,sc:1.05,f:4},1),K(.72,'out',{lean:-3,ty:1,sc:1.05,f:4})]},
-    prise:{k:[K(.24,'out',{lean:-2,ty:1,sc:.99,f:6}),K(.36,'in',{lean:8,ty:2,sc:1.1,f:7},1),K(.58,'out',{lean:8,ty:2,sc:1.1,f:7})]},
-    // still bust (Jamil 2 Dec: "show portraits idling, speaking and attacking" without moving arms): the painted figure stays whole,
-    // the blow is staged: she rises and trembles (knife glint) = the tell, then snaps down at the board in whole pixels, red ghosts behind
     // whole painted frames (Jamil 3 Dec): f 0 idle, 1 wind-up, 2 strike, 3 hurt; the whole figure swaps, nothing rotates
     wcut:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.40,'in',{lean:2,ty:2,sc:1.03,f:2},1),K(.72,'out',{lean:2,ty:2,sc:1.03,f:2})]},
     wthrust:{k:[K(.06,'out',{lean:-1,ty:-1,sc:1,f:1}),K(.40,'in',{lean:1,ty:3,sc:1.05,f:5},1),K(.72,'out',{lean:1,ty:3,sc:1.05,f:5})]},  // stab at the viewer (frame 5; whole sheets from import_whole.py)
@@ -122,9 +110,7 @@ const Pose=(()=>{
     Miguel:{rest:{rU:5,rF:80,lean:3},idle:{hz:1.1,ty:1,rF:5,lean:.8},styles:['hook','flail','thrust','slash']},
     Zabulon:{rest:{rU:5,rF:80},idle:{hz:.7,ty:1,rF:2,jit:1.2},styles:['reap','chop','rend']}};  // Zabulon: a sickle only hooks and chops down (Jamil 1 Dec: no slash)
   let PER={};
-  const NOBARE2=true;  // Isolde's second sheet has no pauldrons-broken row from GPT yet (row 1 = the armoured arms): its strikes wait for it
-  let FRM=false;  // the foe is drawn from painted pose frames (Comp.frames): its strikes are pstab / pfeint
-  function useFrames(v,n){FRM=!!v;if(FRM)PER={...PER,styles:n>=8?['pstab','pfeint','pcross','prise']:['pstab','pfeint']}}  // 8 frames: the second sheet's cross cut and rising thrust
+  let FRM=false;  // the foe is drawn from whole painted frames (useWhole)
   let WH=false,DOWN=false;function setDown(v){DOWN=!!v}function useWhole(){FRM=true;WH=true;PER={...PER,styles:['wcut','wdouble','wthrust']}}
   function frame(){if(WH&&DOWN&&Comp.whole&&Comp.whole[4])return 4;if(WH)return strike&&snapI>=0?STRIKE[snapI].p.f||0:0;if(strike){const k=snapI>=0?STRIKE[snapI]:STRIKE[0];return k.p.f==null?2:k.p.f}return on?1:0}
   function setFoe(key){FRM=false;WH=false;DOWN=false;PER=PERSONA[key]||{};if(PER.rest){REST={...REST,...PER.rest};cur={...REST};settled=false;if(el.rU)apply()}}
@@ -133,7 +119,7 @@ const Pose=(()=>{
   const OFF=.2;for(const st of Object.values(STRIKES))for(const k of st.k){k.p.lU*=OFF;k.p.lF*=OFF}THREAT.lU*=OFF;THREAT.lF*=OFF;
   let STRIKE=STRIKES.chop.k,style='chop';
   const FORCE=(location.search.match(/[?&]style=(\w+)/)||[])[1];  // ?style=sweep forces one strike style (render checks)
-  function pickStyle(){if(FORCE&&STRIKES[FORCE]){style=FORCE;STRIKE=STRIKES[FORCE].k;return}if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=(PER.styles||['chop','slash','thrust']).filter(k=>!(NOBARE2&&(k==='pcross'||k==='prise')&&typeof armDur!=='undefined'&&armDur[0]<=0)),ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
+  function pickStyle(){if(FORCE&&STRIKES[FORCE]){style=FORCE;STRIKE=STRIKES[FORCE].k;return}if(typeof foe!=='undefined'&&foe&&foe.behindBack){style='backstab';STRIKE=STRIKES.backstab.k;return}const all=PER.styles||['chop','slash','thrust'],ks=all.length>1?all.filter(k=>k!==style):all;style=ks[Math.floor(Math.random()*ks.length)];STRIKE=STRIKES[style].k}
 
   const RECOVER=.45;
   const keys=['rU','rF','lU','lF','lean','ty','sc','wr'];
@@ -197,5 +183,5 @@ const Pose=(()=>{
   function setLimp(v){limp=!!v}
   function breath(){return tk>.5?Math.sin(t*2*Math.PI*1.3):0}
   function reset(){strike=null;queue=[];cur={...REST};if(el.rU)apply()}
-  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useFrames,useWhole,setDown,get frame(){return frame()},get frames(){return FRM},get whole(){return WH},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
+  return{build,setFace,setFoe,tick,strike:doStrike,reset,setRest,setTired,setLimp,breath,get tired(){return tk},useWhole,setDown,get frame(){return frame()},get frames(){return FRM},get whole(){return WH},get busy(){return !!strike||queue.length>0},get style(){return style},get cur(){return cur},get smear(){return smear}};
 })();
