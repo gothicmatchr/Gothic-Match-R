@@ -33,8 +33,16 @@ const Music=(()=>{
   const on=()=>Vol.bgm>0&&audioUnlocked&&!document.hidden;
   let duck=1,duckT=null;  // the killing blow cuts the music, then it comes back (hush)
   function hush(hold,back){clearInterval(duckT);duck=0;apply();const t0=performance.now()+hold*1000;duckT=setInterval(()=>{const k=(performance.now()-t0)/(back*1000);if(k<0)return;duck=Math.min(1,k);apply();if(k>=1){clearInterval(duckT);duckT=null}},60)}
+  // the music thinks with you (Jamil 5 Dec): after a long pause on your turn the theme closes down to its low end (a low-pass in
+  // Web Audio, no visual filter), and opens again the moment you move. game.js calls muffle(true/false).
+  let lp=null,muffled=false;
+  function route(){if(lp||!Sfx.ctx)return!!lp;try{const c=Sfx.ctx;lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;lp.connect(c.destination);
+    c.createMediaElementSource(calm).connect(lp);c.createMediaElementSource(rageEl).connect(lp)}catch(e){lp=null}return!!lp}
+  function muffle(m){if(m===muffled||!route())return;muffled=m;const c=Sfx.ctx;if(c.state==='suspended')c.resume();
+    lp.frequency.cancelScheduledValues(c.currentTime);lp.frequency.setValueAtTime(lp.frequency.value,c.currentTime);
+    lp.frequency.exponentialRampToValueAtTime(m?650:20000,c.currentTime+(m?2.4:.35))}
   function apply(){const v=VOL*Vol.bgm*BGM_FULL*duck;calm.volume=v*(1-mixT);rageEl.volume=v*mixT}
-  function play(){if(!on()){if(Vol.bgm<=0)stop();return}
+  function play(){if(!on()){if(Vol.bgm<=0)stop();return}if(lp&&Sfx.ctx.state==='suspended')Sfx.ctx.resume();
     for(const a of (mixT>0&&mixT<1)?[calm,rageEl]:[cur]){const p=a.play();if(p&&p.catch)p.catch(()=>{})}apply()}
   function stop(){calm.pause();rageEl.pause()}
   function setRage(r){if(r===raging)return;raging=r;
@@ -55,7 +63,7 @@ const Music=(()=>{
   const NAMES=['Requiem',"Kostya's theme","Morwen's theme",'Garrison Bell (Oren)','The Counting House (Dask)',"Silent's Prowl","Andressa's Quarrel",'Two Faces (Jack)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Harrow)',"The General's Oath (August)",'Oath Unbroken (August, finale)','The Island Fort (Miguel)','Sunday Mass (Zabulon)','The Grey Men','Rust and Rope (Keller)',
     'Vigil (prelude)',"The Pedlar's Lantern",'Candles Gutter (victory)','Ashen Requiem (defeat)'];
   function next(){setTrack((ti+1)%TRACKS.length,true);document.dispatchEvent(new Event('trackchange'))}
-  return{hush,play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
+  return{hush,muffle,play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
 })();
 
 const Sfx=(()=>{

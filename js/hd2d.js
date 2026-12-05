@@ -43,14 +43,14 @@ const HD=(()=>{
     const R=typeof Prog!=='undefined'&&Prog.run;if(R){R.wx=R.wx||{};if(!(k in R.wx)){R.wx[k]=Math.random()<OUT[k]?(Math.random()<.5?'rain':'drizzle'):0;try{Prog.save()}catch(e){}}return R.wx[k]||null}
     return Math.random()<OUT[k]?'rain':null}
   let wx=null,drops=[],splash=[],dripT=0;
-  function wxBuild(){wx=weather(fk());drops=[];splash=[];const n=wx==='rain'?(low()?30:64):wx==='drizzle'?(low()?14:28):0;
+  function wxBuild(){wx=weather(fk());if(typeof Amb!=='undefined')Amb.set(fk(),wx);drops=[];splash=[];const n=wx==='rain'?(low()?30:64):wx==='drizzle'?(low()?14:28):0;
     for(let i=0;i<n;i++)drops.push({x:Math.random()*W*1.2,y:Math.random()*H,v:(wx==='rain'?190:120)+Math.random()*70,l:wx==='rain'?6+(Math.random()*4|0):4,c:Math.random()<.3})}
   function wxTick(x,dt){if(!wx)return;const M=RAMPS.moon,floor=H*.8;
     for(const d of drops){d.y+=d.v*dt;d.x-=d.v*dt*.22;if(d.y>floor+Math.random()*H*.18){if(splash.length<12&&Math.random()<.5)splash.push({x:Math.round(d.x),y:Math.round(d.y),t:0});d.y=-6-Math.random()*20;d.x=Math.random()*W*1.2}
       x.globalAlpha=wx==='rain'?.55:.4;x.fillStyle=d.c?M[3]:M[2];for(let j=0;j<d.l;j++)x.fillRect(Math.round(d.x+j*.22),Math.round(d.y-j),1,1)}  // a streak slanting with the wind, one art px wide
     if(wx==='drip'){dripT-=dt;if(dripT<=0&&drops.length<3){dripT=.9+Math.random()*2.2;drops.push({x:Math.round(W*.12+Math.random()*W*.76),y:HUD_Y+4,v:0,l:1,d:1})}
       for(const d of drops){d.v+=260*dt;d.y+=d.v*dt;x.globalAlpha=.75;x.fillStyle=M[2];x.fillRect(d.x,Math.round(d.y),1,2)}
-      drops=drops.filter(d=>{if(d.y<floor+6)return true;splash.push({x:d.x,y:Math.round(floor+6),t:0,r:1});return false})}
+      drops=drops.filter(d=>{if(d.y<floor+6)return true;splash.push({x:d.x,y:Math.round(floor+6),t:0,r:1});if(typeof Amb!=='undefined')Amb.drip();return false})}
     splash=splash.filter(p=>(p.t+=dt)<(p.r?.7:.18));x.fillStyle=M[2];
     for(const p of splash){const k=p.t/(p.r?.7:.18);x.globalAlpha=(1-k)*.6;
       if(p.r){const w=1+Math.round(k*5);x.fillRect(p.x-w,p.y,1,1);x.fillRect(p.x+w,p.y,1,1)}else{x.fillRect(p.x-1,p.y-1,1,1);x.fillRect(p.x+1,p.y-1,1,1)}}
