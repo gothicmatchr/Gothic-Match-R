@@ -756,6 +756,11 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
   localStorage (offline play after buying); gate screen when Prog.at would pass August (ROUTE fork 2), Buy + Restore, journey carries
   on from the same save; the Long Night behind the same flag. Web/Pages build = stub, always owned; `?locked` shows the gate.
   Play Pass members should read as owned (confirm). Data safety: purchase history. Listing: "Free to try, one purchase unlocks the full story".
+  Unlock points (Jamil 5 Dec: buy when impressed, not only at the wall), all via one Store.buy(): title menu row "Full story" (+ Options;
+  becomes Restore once owned); win screens from Jack on, one small line under the reward ("The road goes on past August..."), once
+  per win; route map shows the locked stops past August dimmed, a tap offers the unlock; journal shows later foes' pages as locked
+  silhouettes (no spoilers). The gate after August stays the hard stop. Rules: never mid-fight, no pop-up to dismiss, nothing timed,
+  once per screen, gothic UI style, no flashing; every trace gone once bought.
 - **Google Play Pass (Jamil 5 Dec 2026):** register interest in the Play Console (Google curates; no ads, no IAP for Pass members,
   so the full-game unlock must open for them). Paid by engagement share. Check current terms/payout before launch; fits the
   free opening + one unlock plan. Also pitch for Play editorial featuring.
