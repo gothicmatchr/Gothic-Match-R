@@ -144,7 +144,10 @@ store assets, privacy policy, closed test).
   Re-imports reproduce exactly; after one: varro_eyes.py --save, morwen_nohorns.py, morwen_pupil.py, morwen_pale.py, morwen_silver.py, august_blade.py, august_pauldrons.py, blade_silver.py August Isolde (coords are post-SIZE).
   FLOOR (Jamil 3 Dec: foes floated): tools/art/floor_whole.py <Key> moves each frame cell down onto the stage floor (hurt/defeated rows also down so the head never rises above idle) and rebuilds _base/.png; import_whole.py calls it, run it by hand after import_frames.py.
   EYE WHITES (Jamil 5 Dec: GPT's eye whites came out cream/orange): `python3 tools/art/eye_whites.py [--preview out.png] <Key>` whitens only the light
-  pixels between each eye's lids/pupil (teeth too), every frame; run on Jack Harrow Kell August Miguel Isolde Aisling August3 (re-run after a re-import).
+  pixels between each eye's lids/pupil (teeth too), every frame; run on Jack Harrow Kell August Miguel Isolde Aisling (re-run after a re-import).
+  August3's eyes OPENED (Jamil 5 Dec, they read closed): GPT repainted only the eyes on close-ups of his heads (art/raw/august3_heads_ref.png/.json ->
+  august3_heads_gpt.png; a full-sheet edit redrew his whole look, never do that); `python3 tools/art/august3_open_eyes.py` matches each frame x state
+  and takes only an oval round each eye. Re-import order: import_whole --ps, clean_strays, august3_halo, august3_eyes, august3_open_eyes.
   Not for Oren/Dask/Lorcan/Varro/Morwen/Gang/Zabulon: shadowed eyes or pale faces, it caught helmets/glasses (preview first).
   STRAYS (Jamil 3 Dec): `tools/art/clean_strays.py <Key>` clears detached clusters of <=4 px (horn remnants, outline dots) from _frames/_base/.png; run it last after any whole-frame import (not Zabulon: his wing tips are small clusters).
   Harrow pupils (Jamil 3 Dec): `tools/art/harrow_eyes.py` repaints each open eye slit as white + brown iris + black pupil (frames 0,1,2,5); run after any Harrow import.
