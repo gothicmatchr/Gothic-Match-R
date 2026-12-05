@@ -835,3 +835,6 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 /* the slash moment (Jamil 5 Dec): killing blow (.ko) and Final blow (.slash) dim the whole stage, foe too; the talk after comes back to full light */
 .stage.ko #foe,.stage.slash #foe{opacity:.42;transition:opacity .12s}
 .stage.slash #bg{opacity:.2;transition:opacity .12s}.stage.slash #hdLayer,.stage.slash #hdGlow,.stage.slash #hdFlame{opacity:.2!important;transition:opacity .12s}
+
+/* the message strip (black ticker over the board) is hidden for now (Jamil 5 Dec: plays without it); ?strip brings it back */
+body:not(.strip) .toast{display:none!important}

@@ -157,6 +157,7 @@ function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.cr
   for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}{const t=ErrLog.text();if(t){const d=document.createElement('div');d.className='l rep';d.textContent=t;f.appendChild(d)}}L.appendChild(f);L.scrollTop=L.scrollHeight}
 $('journalBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open()});
 // Options > Gems: Switch cycles Gothic (default), Classic (always free) and any secret skins found
+if(/[?&]strip\b/.test(location.search))document.body.classList.add('strip');  // the message strip is hidden unless ?strip (Jamil 5 Dec)
 function gemRow(){const b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Gothic';b.disabled=false;b.textContent='Switch'}  // Gothic, Classic (free), then secrets once found
 $('gemBtn').addEventListener('click',()=>{const o=['',...Skins.list().filter(Skins.own)];Skins.use(o[(o.indexOf(Skins.on)+1)%o.length]);gemRow()});gemRow();
 $('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
