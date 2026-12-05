@@ -48,18 +48,18 @@ const AugReturn=(()=>{
   const seq=steps=>{const next=()=>{const s=steps.shift();if(s)s(next)};next()};
   const wait=ms=>n=>setTimeout(n,ms);
   const name=()=>foe&&foe.key==='Zabulon'?'Augustine':'August';
-  function light(then){if(!C||!mount())return then();Music.quiet(true,2);
+  function light(then){if(!C||!mount())return then();  // the music plays on through (Jamil 5 Dec: the fades kept turning it down)
     st={t0:performance.now(),light:1,f:4,c:frame(4),fig:0,dy:4,blessed:0,flash:0};raf=requestAnimationFrame(draw);
     const fade=()=>{const k=Math.min(1,(performance.now()-st.t0-600)/900);if(st)st.fig=Math.max(0,k);if(k<1&&st)requestAnimationFrame(fade)};fade();
     seq([wait(1800),n=>{Sfx.bell&&Sfx.bell();n()},wait(900),n=>{if(st){st.dy=2}line(name(),"...",n)},n=>line(name(),"...I hear You.",n),wait(300),
-      n=>unmount(()=>{Music.quiet(false,1.5);then()})])}
-  function smite(hit,then){if(!C||!mount()){hit();return then()}Music.quiet(true,1.2);
+      n=>unmount(then)])}
+  function smite(hit,then){if(!C||!mount()){hit();return then()}
     st={t0:performance.now(),light:1,f:4,c:frame(4),fig:1,dy:4,blessed:0,flash:0};raf=requestAnimationFrame(draw);
     const bless=()=>{if(!st)return;st.blessed=Math.min(1,st.blessed+.03);if(st.blessed<1)requestAnimationFrame(bless)};
-    seq([wait(900),n=>line(name(),"Enough.",n),n=>{st.f=0;st.c=frame(0);st.dy=0;st.flash=.5;Sfx.bell&&Sfx.bell();bless();n()},wait(1300),
+    seq([wait(900),n=>line(name(),"Enough.",n),n=>{st.f=0;st.c=frame(0);st.dy=0;st.flash=.5;Sfx.fx('feathers');bless();n()},wait(1300),
       n=>line(name(),"Not one more hour. Not in my name.",n),
-      n=>{st.f=1;st.c=frame(1,true);Sfx.fx&&Sfx.fx('summon');n()},wait(1100),
-      n=>{st.f=2;st.c=frame(2);st.flash=1;Sfx.boom(4);Sfx.anvil();buzz([120,60,300]);n()},wait(380),
+      n=>{st.f=1;st.c=frame(1,true);Sfx.fx('blade_draw');n()},wait(1100),
+      n=>{st.f=2;st.c=frame(2);st.flash=1;Sfx.crush(true);buzz([120,60,300]);n()},wait(380),
       n=>unmount(n),
       n=>{hit();n()},wait(2200),
       n=>{mount();st={t0:performance.now(),light:.6,f:0,c:frame(0),fig:1,dy:0,blessed:1,flash:0};raf=requestAnimationFrame(draw);n()},wait(700),
@@ -67,5 +67,5 @@ const AugReturn=(()=>{
       n=>line(name(),"He showed me what I'd done. Every hour of it.",n),
       n=>line(name(),"Finish it. It's yours to finish.",n),
       n=>line('Raphon',"Rest, Augustine. We'll talk after. We have time.",n),
-      n=>unmount(()=>{Music.quiet(false,1.5);then()})])}
+      n=>unmount(then)])}
   return{light,smite}})();
