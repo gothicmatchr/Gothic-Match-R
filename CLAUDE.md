@@ -18,6 +18,10 @@ When back: read the "Log while Claude was away" section at the end of `AGENTS.md
   5 Dec: Jamil's audition picks (audio/try, audio/try2; tools/music/audition.py) are specs in foundry_sfx.py, same room chain; Fantasy SFX
   sampler sources sit gitignored in tools/music/foley_private (no-redistribution licence: re-upload to rebuild them); levels in audio.js EXTRA + TRIM. Falling gems clack in their own material on landing (Sfx.land).
 - Visual signposting over text tutorials. `TEST_SLINGS` stays off.
+- Pre-v1 housekeeping (5 Dec): `git config core.hooksPath tools/hooks` in every fresh clone (pre-commit: parse + swallowed-comment check;
+  prose false positives go in tools/hooks/swallowed_ok.txt). `node tools/tests/smoke.js [full]` before a push that changes rules (PASS/FAIL).
+  Save shape changed? bump SAVE_VER + SAVE_MIG (config.js). Crashes on a phone: errlog.js keeps them, shown at the end of the Battle log.
+  Version = GAME_VERSION (config.js) + CHANGELOG.md; release steps docs/RELEASE.md; licences docs/CREDITS.md.
 
 ## File map (classic scripts, load order = index.html)
 config (constants, ITEMS) · palette (ART2, RAMPS/PAL) · audio (Music/Sfx, TRACKS) · enemies (FOES, armour, lines) · art_manifest (ART_IMPORTED) ·
