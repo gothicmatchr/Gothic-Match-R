@@ -27,7 +27,7 @@ const Stat=(()=>{
   function kinds(gs){const c=tg();if(!c)return;for(const g of gs)if(g.t<6)c.kinds[g.t]=(c.kinds[g.t]||0)+1}
   function turn(who){if(!B)return;tick();if(who==='you')B.pturn++;else B.eturn++;lag=cur;cur=null}
   function tick(){if(!B||!snap||typeof foeHp==='undefined')return;const s=take();
-    let c=tg();if(!c&&(s.fh!==snap.fh||s.hp!==snap.hp||s.g!==snap.g||s.ar.some((v,i)=>v!==snap.ar[i]))){open('sys',typeof phase!=='undefined'&&phase==='enemy'?'(enemy)':'(slide)');c=cur}
+    let c=tg();if(!c&&(s.fh!==snap.fh||s.hp!==snap.hp||s.g!==snap.g||s.ar.some((v,i)=>v!==snap.ar[i]))){open('sys',typeof phase!=='undefined'&&phase==='enemy'?'(enemy)':s.g!==snap.g&&s.hp===snap.hp&&s.fh===snap.fh?'(scene)':'(slide)');c=cur}
     if(c){const d=s.fh-snap.fh;if(d<0)c.fd-=d;else c.fh+=d;
       s.ar.forEach((v,i)=>{const dd=(snap.ar[i]||0)-v;if(dd>0)c.ad[i]+=dd;if(v<=0&&snap.ar[i]>0)c.notes.push(PIECES[i]+' broken');if(v>0&&snap.ar[i]<=0)c.notes.push(PIECES[i]+' restored')});
       const h=s.hp-snap.hp;if(h<0)c.md-=h;else c.mh+=h;c.gold+=s.g-snap.g}

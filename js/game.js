@@ -401,7 +401,7 @@ function dropCleave(g){let R=-1,C=-1;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(
 let crackedNow=false;
 function crackCleaves(){let n=0;for(const g of savedCleaves()){if(g.born===undefined)g.born=myTurnN;if(myTurnN-g.born>=CLEAVE_LIFE){
     vanishCleave(g,true);crackedNow=true;n++}}
-  if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems crack':'A cleave gem cracks')+'</span><small>Held too long</small>');Stat.note(n+' cleave gem(s) cracked')}}
+  if(n){Sfx.clunk(true);pop('<span style="color:#c4cad2">'+(n>1?n+' cleave gems shatter':'A cleave gem shatters')+'</span><small>Held too long</small>');Stat.note(n+' cleave gem(s) shattered, held too long')}}
 const iceCleave=g=>{g.iced=myTurnN+1;g.icedAt=performance.now();g.iceKind=foe&&foe.counter;fxBusyUntil=g.icedAt+600;boardDirty=true};
 // the enemy's counter at the start of its turn: certain with 3+ cleaves saved, likelier the more you hoard
 const COUNTER_TXT={smash:'smashes a bottle on my cleave gem',snatch:'Silent snatches a cleave gem',dig:'Mutt digs up a cleave gem',
@@ -2118,7 +2118,7 @@ let teach=null;
 // Each system arrives in its own fight and is shown, not told: powers not yet earned sit CHAINED on their trunks (no fill,
 // a tap rattles), and in the fight a power arrives its chain falls off once the board is in play. Slingshot shapes make a
 // cleave until the third stop. Jack (stop 0) holds back his vial and the gold steal. Keyed by foe so test links behave.
-const LEARN_AT={Jack:0,Harrow:1,Kell:2,Varro:2.5,Morwen:2.5,August:3},POWER_AT={1:1,3:1,4:2,5:3},SLING_AT=2;  // Ward+Gold: Harrow, Grow: stop 3, Shatter: August
+const LEARN_AT={Jack:0,Harrow:1,Kell:2,Varro:2.5,Morwen:2.5,August:3},POWER_AT={1:1,3:0,4:2,5:3},SLING_AT=2;  // Gold: Jack (Jamil 5 Dec), Ward: Harrow, Grow: stop 3, Shatter: August
 const learnLv=()=>foe&&LEARN_AT[foe.key]!==undefined?LEARN_AT[foe.key]:9,powerOn=t=>learnLv()>=(POWER_AT[t]||0),slingOn=()=>learnLv()>=SLING_AT;
 let chainDue=false,arriving=new Set();
 function chainDrop(){const G=$('gauges');for(const t of arriving){const b=G.children[ATK.indexOf(t)];if(!b)continue;b.classList.add('unchain');
