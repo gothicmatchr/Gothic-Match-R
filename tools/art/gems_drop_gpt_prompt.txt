@@ -1,0 +1,25 @@
+ATTACH: drop_ref.png. Use a NEW chat.
+
+This is for a gothic pixel-art match-3 game. drop_ref.png has two rows:
+- top row = the GOTHIC gem set: a shield gem, a goblet gem, and the black water drop mockup (right)
+- bottom row = the CATHEDRAL gem set: the same shield and goblet in their rich gilded style, and a drop on a round plate (right)
+
+The black drop is the enemy gem: a drop of cursed black water seeping up from below. Paint it again, twice, as a finished gem:
+
+1. LEFT: the GOTHIC drop. Same style as the top-row shield and goblet.
+2. RIGHT: the CATHEDRAL drop. Same rich style as the bottom-row shield and goblet, but NO round plate and NO medallion
+   (round plates belong to the special gems): the bare drop, with a thin silver rim along its outline and, at most,
+   a tiny silver cap or a few silver studs at its tip.
+
+For both:
+- a FAT, round teardrop: the round belly fills most of the cell, the point at the top. It must fill about 85% of its cell
+  and look as big and heavy as the shield and goblet next to it (the mockup drop is too thin and too small)
+- glossy black oil: near-black body, a cold blue-grey sheen, one bright white highlight top-left (the same light as the
+  other gems), a 1-pixel dark outline all round. No red, no purple, no green.
+- no small extra droplets around it (they vanish at game size)
+- simple big shapes: it is shown at only 28 x 28 pixels in the game
+
+Pixel rules: each cell is 28 x 28 art pixels, one art pixel = one 12 x 12 block; hard edges, no anti-aliasing, no blur,
+no gradients, no noise or grain; 3-4 flat tones plus the outline. No text, no shadows outside the gem, no grid lines.
+Background: flat pure magenta (#FF00FF) everywhere outside the drops.
+Reply with one image: 672 x 336, two cells of 336 x 336, one drop centred in each (Gothic left, Cathedral right).
