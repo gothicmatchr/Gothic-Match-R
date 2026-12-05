@@ -1,0 +1,490 @@
+[
+ {
+  "label": "Foe blows",
+  "desc": "a foe hits you",
+  "cur": [
+   "hit_a",
+   "hit_b",
+   "hit_c",
+   "hit_d"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNImpt_MELEE_Hit_Taken_01",
+    "n": "DSGNImpt-MELEE_Hit Taken 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNImpt_MELEE_Hit_Taken_03",
+    "n": "DSGNImpt-MELEE_Hit Taken 03",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNImpt_MELEE_Hit_Taken_05",
+    "n": "DSGNImpt-MELEE_Hit Taken 05",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNImpt_MELEE_Hit_Taken_07",
+    "n": "DSGNImpt-MELEE_Hit Taken 07",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "t_sword_clash_02",
+    "n": "sword-clash-02",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Foe swing",
+  "desc": "the whoosh under every foe blow",
+  "cur": [
+   "swing"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNMisc_MELEE_Axe_Woosh_01",
+    "n": "DSGNMisc-MELEE_Axe Woosh 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNMisc_MELEE_Sword_Slash_01",
+    "n": "DSGNMisc-MELEE_Sword Slash 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNMisc_MELEE_Dodge_Woosh",
+    "n": "DSGNMisc-MELEE_Dodge Woosh",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Smite and final blow",
+  "desc": "August smites Zabulon; a Final blow",
+  "cur": [
+   "crush",
+   "boom"
+  ],
+  "cands": [
+   {
+    "k": "l_MAGSpel_MAGIC_Fireball_Impact_01",
+    "n": "MAGSpel-MAGIC_Fireball Impact 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNMisc_COMBAT_Enemy_Defeated_01",
+    "n": "DSGNMisc-COMBAT_Enemy Defeated 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNMisc_COMBAT_Enemy_Defeated_03",
+    "n": "DSGNMisc-COMBAT_Enemy Defeated 03",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Killing blow",
+  "desc": "the toll when a foe falls",
+  "cur": [
+   "bell"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNMisc_COMBAT_Enemy_Defeated_02",
+    "n": "DSGNMisc-COMBAT_Enemy Defeated 02",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNStngr_USABLE_Checkpoint_Stinger_01",
+    "n": "DSGNStngr-USABLE_Checkpoint Stinger 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Fight start",
+  "desc": "a fight begins (none now)",
+  "cur": [],
+  "cands": [
+   {
+    "k": "l_DSGNStngr_Combat_Start_01",
+    "n": "DSGNStngr_Combat Start 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNStngr_Combat_Start_02",
+    "n": "DSGNStngr_Combat Start 02",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNStngr_Combat_Start_03",
+    "n": "DSGNStngr_Combat Start 03",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Ward block",
+  "desc": "your ward stops a blow",
+  "cur": [
+   "ward_block_a",
+   "ward_block_b"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNImpt_MELEE_Shield_Block_01",
+    "n": "DSGNImpt-MELEE_Shield Block 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNMisc_MELEE_Shield_Deflection_01",
+    "n": "DSGNMisc-MELEE_Shield Deflection 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNImpt_MELEE_Parry_01",
+    "n": "DSGNImpt-MELEE_Parry 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "t_sword_clash_04",
+    "n": "sword-clash-04",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Ward on",
+  "desc": "the ward plates slide down",
+  "cur": [
+   "ward"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNMisc_MELEE_Shield_Raised_01",
+    "n": "DSGNMisc-MELEE_Shield Raised 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Freeze",
+  "desc": "Aisling's frost on a cleave",
+  "cur": [
+   "freeze"
+  ],
+  "cands": [
+   {
+    "k": "l_MAGSpel_MAGIC_Freeze_Cast_01",
+    "n": "MAGSpel-MAGIC_Freeze Cast 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_MAGSpel_MAGIC_Freeze_Impact_01",
+    "n": "MAGSpel-MAGIC_Freeze Impact 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_MAGSpel_MAGIC_Freeze_Break_01",
+    "n": "MAGSpel-MAGIC_Freeze Break 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Summon",
+  "desc": "a summon arrives",
+  "cur": [
+   "summon"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNStngr_COMBAT_Enemy_Summoned_01",
+    "n": "DSGNStngr-COMBAT_Enemy Summoned 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_MAGSpel_MAGIC_Fireball_Cast_01",
+    "n": "MAGSpel-MAGIC_Fireball Cast 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Heal and draught",
+  "desc": "you heal or drink the draught",
+  "cur": [
+   "heal"
+  ],
+  "cands": [
+   {
+    "k": "l_DSGNStngr_USABLE_Potion_Use_01",
+    "n": "DSGNStngr-USABLE_Potion Use 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNStngr_USABLE_Potion_Use_02",
+    "n": "DSGNStngr-USABLE_Potion Use 02",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DSGNStngr_USABLE_Vitality_Pickup_01",
+    "n": "DSGNStngr-USABLE_Vitality Pickup 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "t_vial_glass_uncork_01",
+    "n": "vial-glass-uncork-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_bottle_glass_uncork_01",
+    "n": "bottle-glass-uncork-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Vial / poison",
+  "desc": "Dask's cult vial",
+  "cur": [
+   "vial"
+  ],
+  "cands": [
+   {
+    "k": "t_vial_glass_open_01",
+    "n": "vial-glass-open-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_bottle_glass_cork_twist_01",
+    "n": "bottle-glass-cork-twist-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Plus gem (liquid)",
+  "desc": "a health gem clacks (now a stand-in plop)",
+  "cur": [
+   "pop2_a",
+   "pop2_b",
+   "pop2_c"
+  ],
+  "cands": [
+   {
+    "k": "t_water_drop_01",
+    "n": "water-drop-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_water_drop_02",
+    "n": "water-drop-02",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_water_drop_03",
+    "n": "water-drop-03",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_water_vial_fill_01",
+    "n": "water-vial-fill-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Gold",
+  "desc": "gold gained",
+  "cur": [
+   "gold_a",
+   "gold_b"
+  ],
+  "cands": [
+   {
+    "k": "t_coins_shake_01",
+    "n": "coins-shake-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_coin_spin_fall_01",
+    "n": "coin-spin-fall-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_coinflip_01",
+    "n": "coinflip-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_cloth_pouch_shake_01",
+    "n": "cloth-pouch-shake-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Blade draw",
+  "desc": "August raises the lit blade",
+  "cur": [
+   "blade_draw"
+  ],
+  "cands": [
+   {
+    "k": "t_seax_unsheathe_01",
+    "n": "seax-unsheathe-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_knife_unsheathe_02",
+    "n": "knife-unsheathe-02",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Cleave forged",
+  "desc": "a cleave gem is made",
+  "cur": [
+   "forge"
+  ],
+  "cands": [
+   {
+    "k": "t_metal_hammer_hit_01",
+    "n": "metal-hammer-hit-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_metal_knife_scrape_01",
+    "n": "metal-knife-scrape-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_handsaw_knife_scrape_01",
+    "n": "handsaw-knife-scrape-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Journal",
+  "desc": "opening the journal",
+  "cur": [
+   "book"
+  ],
+  "cands": [
+   {
+    "k": "t_book_page_01",
+    "n": "book-page-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_book_page_02",
+    "n": "book-page-02",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Satchel and keepsakes",
+  "desc": "using an item, equipping a keepsake",
+  "cur": [
+   "belt"
+  ],
+  "cands": [
+   {
+    "k": "t_cloth_pouch_shake_02",
+    "n": "cloth-pouch-shake-02",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_drawer_open_01",
+    "n": "drawer-open-01",
+    "pack": "Tinysized (CC0)"
+   },
+   {
+    "k": "t_quiver_leather_squeeze_01",
+    "n": "quiver-leather-squeeze-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Footsteps",
+  "desc": "a foe steps in",
+  "cur": [
+   "footstep_a",
+   "footstep_b"
+  ],
+  "cands": [
+   {
+    "k": "l_FEETHmn_FOOTSTEPS_Heavy_Boots_01",
+    "n": "FEETHmn-FOOTSTEPS_Heavy Boots 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_FEETHmn_FOOTSTEPS_Heavy_Boots_02",
+    "n": "FEETHmn-FOOTSTEPS_Heavy Boots 02",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "t_boots_leather_step_01",
+    "n": "boots-leather-step-01",
+    "pack": "Tinysized (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Scene doors",
+  "desc": "a scene opens",
+  "cur": [
+   "door"
+  ],
+  "cands": [
+   {
+    "k": "l_DOORDungn_Squeaky_Prison_Door_01",
+    "n": "DOORDungn_Squeaky Prison Door 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DOORDungn_Door_Unlock_01",
+    "n": "DOORDungn_Door Unlock 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_DOORDungn_Dungeon_Door_Closed_01",
+    "n": "DOORDungn_Dungeon Door Closed 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Buttons",
+  "desc": "menu taps",
+  "cur": [
+   "tap",
+   "tap_soft"
+  ],
+  "cands": [
+   {
+    "k": "l_UIMisc_UI_Confirm_01",
+    "n": "UIMisc-UI_Confirm 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_UIMisc_UI_Cancel_01",
+    "n": "UIMisc-UI_Cancel 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   },
+   {
+    "k": "l_UIMisc_UI_Hover_01",
+    "n": "UIMisc-UI_Hover 01",
+    "pack": "Lo-Fi Lo-Fantasy (CC0)"
+   }
+  ]
+ }
+]
