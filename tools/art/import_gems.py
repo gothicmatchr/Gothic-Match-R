@@ -3,6 +3,7 @@ in game order (Diamond, Shield, Plus, Coin, Square, Goblet, Cleave, Slingshot, C
 
 Usage: python3 tools/art/import_gems.py art/raw/gems.jpg ramps.json [out.png] [--wide] [--strict]
   5 Dec gothic set: import_gems.py art/raw/gems_gothic_gpt.png ramps.json --wide --strict --lift=4:2 --cold0
+  5 Dec Cathedral skin: import_gems.py art/raw/gems_cathedral_gpt.png ramps.json img/gems_cathedral.png --strict --cold0 --swap=2:silver>emerald --swap=3:silver>gold --swap=4:emerald>amethyst
   out.png other than img/gems.png = a gem skin (e.g. img/gems_reliquary.png): every gem but the Diamond may also use gold, silver, bone (mounts).
   ramps.json: RAMPS from js/palette.js (export it with node; see the session notes).
 Steps per cell: magenta -> transparent (with JPEG tolerance), crop to the gem, area-average down to fit 26x26 (one pixel
@@ -22,6 +23,12 @@ FLAGS = {a for a in sys.argv if a.startswith('--')}; sys.argv = [a for a in sys.
 OUT = sys.argv[3] if len(sys.argv) > 3 else 'img/gems.png'
 WIDE = OUT != 'img/gems.png' or '--wide' in FLAGS  # mounts in gold/silver/bone (skins, and the 5 Dec gothic set)
 if WIDE: FAM = [f + ['silver'] if i == 0 else f + [k for k in ('gold', 'silver', 'bone') if k not in f] for i, f in enumerate(FAM)]
+# --swap=I:src>dst (repeatable): gem I is painted in src (snapped there), then moved to dst by ramp position; keeps every
+# kind's colour when GPT repaints a skin in other hues (5 Dec Cathedral set: silver cross, silver coin, green square)
+SWAP = [(int(a[7:].split(':')[0]), *a.split(':')[1].split('>')) for a in FLAGS if a.startswith('--swap=')]
+for i, a, b in SWAP:
+    if a not in FAM[i]: FAM[i] = [a] + FAM[i]
+    FAM[i] = [k for k in FAM[i] if k != 'bone' and not (k == 'gold' and b == 'gold')]  # greys must land on src, not bone; a gold target keeps gold out of the snap
 hexes = lambda ks: np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ks for c in ramps[k]], float)
 
 im = np.asarray(Image.open(src).convert('RGB'), float)
@@ -82,6 +89,13 @@ for i in range(9):
                     for xx in range(G):
                         t = tuple(int(v) for v in cell[yy, xx, :3])
                         if cell[yy, xx, 3] and t in R: cell[yy, xx, :3] = R[min(len(R) - 1, R.index(t) + n)]
+    for si, a_, b_ in SWAP:
+        if si == i:
+            A = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps[a_]]; B = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps[b_]]
+            for yy in range(G):
+                for xx in range(G):
+                    t = tuple(int(v) for v in cell[yy, xx, :3])
+                    if cell[yy, xx, 3] and t in A: cell[yy, xx, :3] = B[round(A.index(t) * (len(B) - 1) / (len(A) - 1))]
     if i == 0 and '--cold0' in FLAGS:  # Diamond's heart red -> cold pale moon light (Jamil 5 Dec: too close to the Goblet's wine)
         mo = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps['moon']]
         ob = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps['obsidian']]

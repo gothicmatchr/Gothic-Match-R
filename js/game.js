@@ -157,7 +157,7 @@ function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.cr
   for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}{const t=ErrLog.text();if(t){const d=document.createElement('div');d.className='l rep';d.textContent=t;f.appendChild(d)}}L.appendChild(f);L.scrollTop=L.scrollHeight}
 $('journalBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open()});
 // Options > Gems: "Secret" (disabled) until a skin is found, then cycles Classic and the found skins
-function gemRow(){const own=Skins.list().filter(Skins.own),b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Classic';b.disabled=!own.length;b.textContent=own.length?'Switch':'Secret'}
+function gemRow(){const own=Skins.list().filter(Skins.own),b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Gothic';b.disabled=!own.length;b.textContent=own.length?'Switch':'Secret'}
 $('gemBtn').addEventListener('click',()=>{const o=['',...Skins.list().filter(Skins.own)];Skins.use(o[(o.indexOf(Skins.on)+1)%o.length]);gemRow()});gemRow();
 $('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
 $('logClose').addEventListener('click',()=>{$('logView').hidden=true});

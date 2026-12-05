@@ -4,9 +4,9 @@
 // The board is carved stone with gold studs, and panels get a gold 9-slice frame (CSS var --frame).
 // gem skins (Jamil 5 Dec: secrets for the store page): a secret unlocks an alternate gem sheet, Options > Gems switches it.
 // Unlocks are permanent, in their own key (gothicmatchr-skins), so a new journey keeps them. Same 9-gem layout as img/gems.png.
-const GEMSKINS={reliquary:{n:'Reliquary',src:'img/gems_reliquary.png',from:'Miguel'}};
+const GEMSKINS={cathedral:{n:'Cathedral',src:'img/gems_cathedral.png',from:'Miguel'}};  // GPT 5 Dec, hues swapped to each kind's colour (import_gems.py --swap)
 const Skins=(()=>{const K='gothicmatchr-skins';let s;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||typeof s!=='object')s={};
-  s.own=Array.isArray(s.own)?s.own.filter(k=>GEMSKINS[k]):[];if(!s.own.includes(s.on))s.on='';const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+  s.own=Array.isArray(s.own)?s.own.map(k=>k==='reliquary'?'cathedral':k).filter(k=>GEMSKINS[k]):[];if(s.on==='reliquary')s.on='cathedral';if(!s.own.includes(s.on))s.on='';const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
   return{list:()=>Object.keys(GEMSKINS),own:k=>s.own.includes(k),get on(){return s.on},
     unlock(k){if(!GEMSKINS[k]||s.own.includes(k))return false;s.own.push(k);save();return true},
     use(k){s.on=s.own.includes(k)?k:'';save();if(window.loadGems)loadGems()}}})();
