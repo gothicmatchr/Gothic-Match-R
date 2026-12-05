@@ -63,6 +63,8 @@ const Title=(()=>{
         const c=e===0||f===0||y===0||y===H-1?O[0]:e===1||f===1||y===1||y===H-2?(top?G[4]:G[2]):y===2?O[3]:O[1];P(X,y,c)}}
     for(let y=1;y<H-1;y++){const a=ins(y);if(Math.abs(y-mid)<1){P(a+1,y,G[5]);P(W-2-a,y,G[5])}}  // a glint at each point
     const lz=(cx,cy)=>{P(cx,cy-1,G[4]);P(cx-1,cy,G[3]);P(cx,cy,G[5]);P(cx+1,cy,G[3]);P(cx,cy+1,G[2])};lz(Math.round(H*.75)+3,Math.round(mid));lz(W-1-Math.round(H*.75)-3,Math.round(mid))}
+  // the build shown small in the corner (Jamil 5 Dec): the commit the Pages build stamps into <meta name=build>; the store version goes here at 1.0
+  function ver(){const m=document.querySelector('meta[name=build]'),v=m&&m.content||'dev';return 'build '+v.replace(/[^\w.-]/g,'')}
   function show(then,o){o=o||{};
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     // mock A (Jamil 2 Dec): one plaque and a row of small-caps links on the path below the heroes; locked modes greyed, a tap says
@@ -71,7 +73,7 @@ const Title=(()=>{
       row=[o.cont?'<button type="button" id="newBtn">New journey</button>':'',`<button type="button" id="nightBtn"${N.open?'':' class="locked"'}>The Long Night</button>`,
         `<button type="button" id="galleryBtn"${Gl.open?'':' class="locked"'}>Gallery</button>`].filter(Boolean).join('<i aria-hidden="true">◆</i>');
     el=document.createElement('div');el.id='title';el.innerHTML='<canvas aria-hidden="true"></canvas><canvas class="tlight" aria-hidden="true"></canvas><div class="tshade" aria-hidden="true"></div><div class="tbox"><p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><h1>Gothic Match R</h1><p class="orn" aria-hidden="true"><i></i><b></b><i></i></p></div>'+
-      `<div class="tmenu"><button type="button" id="beginBtn" class="tplq"><canvas aria-hidden="true"></canvas><span>${o.cont?'Continue':'Begin'}</span></button><p class="where" id="modeNote">${rest}</p><div class="trow">${row}</div></div>`;
+      `<div class="tmenu"><button type="button" id="beginBtn" class="tplq"><canvas aria-hidden="true"></canvas><span>${o.cont?'Continue':'Begin'}</span></button><p class="where" id="modeNote">${rest}</p><div class="trow">${row}</div></div><p class="tver">${ver()}</p>`;
     document.body.appendChild(el);paint(el.querySelector('canvas'));plaque(el.querySelector('.tplq canvas'));if(!raf)lightTick(el.querySelector('.tlight'));
     try{Music.setTrack(MUS_VIGIL)}catch(e){}
     // the opening scene is built under the title first (a slow phone takes a moment), then the title fades off it

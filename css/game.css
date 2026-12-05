@@ -728,6 +728,7 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #title .tplq canvas{display:block;position:static;image-rendering:pixelated}
 #title .tplq span{position:absolute;inset:0;display:grid;place-items:center;font:21px Marcellus,serif;letter-spacing:.08em;color:#f0dca0;text-shadow:0 1px 0 #0a080c}
 #title .tplq:active{transform:translateY(1px)}#title .tplq:active span{color:#fff2c4}
+#title .tver{position:absolute;right:8px;bottom:calc(var(--sab) + 3px);margin:0;font:10px/1 Marcellus,serif;letter-spacing:.04em;color:#8a93a6;opacity:.7;pointer-events:none;text-shadow:0 1px 0 #0a080c}
 #title .tmenu .where{margin:.45em 0 .1em;min-height:1.35em}
 #title .trow{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
 #title .trow button{all:unset;cursor:pointer;padding:11px 2px;font:clamp(13px,3.9vw,15px) Marcellus,serif;font-variant:small-caps;letter-spacing:.06em;color:#e8d8a8;text-shadow:0 2px 0 #0a080c}
