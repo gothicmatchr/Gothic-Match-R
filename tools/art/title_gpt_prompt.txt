@@ -1,9 +1,9 @@
-TITLE SCREEN KEY ART: two replies (attach every file in this pack)
+TITLE SCREEN KEY ART: three replies (attach every file in this pack)
 
 Paint the title screen of a gothic pixel-art match-3 battle game for phones, "Gothic Match R". It is the first thing
 a player sees, and also the store's key art, so it must look hand-crafted and premium, never like generic AI art.
-1_title_now.png is the current version: keep its idea (two travellers seen from behind at the head of a road that
-winds down to a coastal town at night) but repaint it to match the new map and story below, with better lettering.
+1_title_now.png is the current version: keep its craft and mood, but the idea changes: ONE lone stranger arrives at
+night at the head of a road that winds down to a coastal town, where trade goods have been going missing.
 
 SIZE AND PIXELS
 - Portrait 9:16, exactly 1080 x 1920 pixels. It is pixel art of 360 x 640 art pixels, each art pixel a clean 3 x 3 block.
@@ -17,22 +17,25 @@ LAYOUT (8_layout_ref.png)
 - C, bottom 22%: quiet dark ground (grass, stones, the road's start) with no detail that matters: menu buttons sit there.
 
 THE SCENE (the geography follows 2_route_map.png, seen from the hill above the town)
-- Foreground, centre: the two travellers seen from BEHIND, standing side by side at the top of the road, looking down
-  at the town and the bay. Small enough that the place matters as much as they do (about a quarter of the image height).
-  - Left: the Envoy (3_raphon_back.png): deep navy hooded cloak, hood UP, brown leather satchel on a strap. Nothing of
-    the face or hair shows. No halo, no light around them, nothing holy: just a hooded traveller.
-  - Right: August (4_august_front.png shows the front): long dirty-blond hair in many thin braids, bronze-grey
-    segmented plate armour with big rounded pauldrons, bare muscular arms with leather bracers, a sword hanging at
-    the side. Seen from behind: the braids over the back plate. No cloak, no circlet.
+- Foreground, a little left of centre: the Envoy, ALONE, seen from BEHIND, standing at the top of the road looking down
+  at the town and the bay (3_raphon_back.png): deep navy hooded cloak, hood UP, brown leather satchel on a strap.
+  Nothing of the face or hair shows. No halo, no light around them, nothing holy: just a hooded traveller. Small
+  enough that the place matters as much as they do (about a fifth of the image height).
+- Beside the road, just right of the Envoy: an abandoned merchant's cart tipped on its side, one wheel off, crates
+  split open and goods spilled in the grass (bolts of cloth, a cask, sacks). No horse, no people, no blood: the
+  goods were simply taken and the cart left. It is the mystery the stranger has come to solve.
 - Below them the road winds down the hill (a pale track) to the old town: steep timber-framed houses packed in narrow
   lanes, a few warm lit windows, chimney smoke, and the castle ruin on its crag just above the town (5_town_ref.png).
 - Beyond the town: the coast, salt-marsh pools catching moonlight, sandstone cliffs, a ruined chapel's broken gable
   on a cliff top, a long low ropewalk shed. On the bay's cliff a dark sea-cave mouth with a faint GREEN glow inside
   (6_bay_ref.png): the one cold, eerie light in the picture. Out at sea a small island fort with one brazier.
+- THE WATCHER: far away on a cliff top across the bay, one tiny dark standing figure, a plain silhouette only
+  (about 8-10 art pixels tall), unlit, half lost against the night, facing the Envoy. Easy to miss: a player should
+  only notice it on a second look. No detail, no glowing eyes, no weapon showing.
 - The far headland on the right stays DARK: plain land and cliffs, no buildings, no lights.
-- Sky: in the upper LEFT, below the lettering, a THIN waxing crescent moon (lit on its RIGHT side, a narrow sliver, not full), low clouds, a few stars.
-  Moonlight from the upper left: cool blue-grey on the sea and the travellers' shoulders; warm gold only in the
-  town's windows. Calm, foreboding, beautiful: the start of a journey.
+- Sky: in the upper LEFT, below the lettering, a THIN waxing crescent moon (lit on its RIGHT side, a narrow sliver,
+  not full), low clouds, a few stars. Moonlight from the upper left: cool blue-grey on the sea, the cart and the
+  Envoy's shoulders; warm gold only in the town's windows. Calm, foreboding, lonely: the start of a journey.
 
 LETTERING ("Gothic Match R", two lines: "Gothic" above, "Match R" below)
 - Blackletter (gothic) capitals and lowercase, hand-lettered as PIXEL ART on the same 3 x 3 grid as the scene, strokes
@@ -45,7 +48,10 @@ LETTERING ("Gothic Match R", two lines: "Gothic" above, "Match R" below)
 REPLY 2 (after the first): the SAME image, every pixel identical, with the lettering and filigree removed and the sky
 painted in where they were. (So the game can redo or rename the title without a new painting.)
 
+REPLY 3 (after the second): reply 2's image again, every pixel identical, with only the watcher on the far cliff removed
+and the cliff painted in where it stood.
+
 DO NOT
 - No text other than the title, no logo badges, no UI, no buttons, no frame or border, no signature or watermark.
-- No blood, no gore. No halo or wings on anyone. No faces visible on the travellers.
+- No blood, no gore. Only one traveller. No halo or wings on anyone. No face visible on the Envoy.
 - No full moon. No likeness of any real town, street or person.
