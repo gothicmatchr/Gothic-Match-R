@@ -9,6 +9,7 @@ W, H, F = 86, 67, 5
 # take 2 (Jamil 4 Dec): summons2_a = Mutt, Jack, Andressa, Harrow's thrown stool, Dask's vial; summons2_b = portal, hounds, soldiers, hell
 ROWS = [('2_a', 0, 'mutt'), ('2_a', 1, 'jack'), ('2_a', 2, 'archer'), ('2_a', 4, 'vial'),
         ('2_b', 0, 'portal'), ('2_b', 1, 'hounds'), ('2_b', 2, 'soldiers'), ('2_b', 3, 'hell'), ('2_a', 3, 'stool')]
+BIAS = {'mutt': 1}  # where the 86:67 window sits in GPT's wider cell (0 left, .5 centred, 1 right); Mutt's snout left the frame (Jamil 5 Dec)
 ramps = json.load(open(sys.argv[1]))
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in ramps[k]], float)
 def runs(v):
@@ -30,7 +31,7 @@ for ri, (k, row, name) in enumerate(ROWS):
     for f in range(F):
         x0, x1 = cx[f]; cw, ch = x1 - x0, y1 - y0
         tw = min(cw, round(ch * W / H)); th = min(ch, round(tw * H / W))  # trim to 86:67, centred
-        X0, Y0 = x0 + (cw - tw) // 2, y0 + (ch - th) // 2
+        X0, Y0 = x0 + round((cw - tw) * BIAS.get(name, .5)), y0 + (ch - th) // 2
         cell = Image.fromarray(a[Y0:Y0 + th, X0:X0 + tw].astype(np.uint8)).resize((W, H), Image.BOX)
         c = np.asarray(cell).astype(float)
         q = P[((c[..., None, :] - P[None, None]) ** 2).sum(-1).argmin(-1)]
