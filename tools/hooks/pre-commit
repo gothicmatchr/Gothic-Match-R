@@ -1,0 +1,16 @@
+#!/bin/sh
+# Blocks a commit when a staged js/*.js file fails to parse, or a // comment swallowed code (three bugs in Nov 2026).
+# Turn on once per clone: git config core.hooksPath tools/hooks
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '^js/.*\.js$')
+[ -z "$files" ] && exit 0
+bad=0
+for f in $files; do
+  git show ":$f" > /tmp/.precommit_check.js
+  node -e "new Function(require('fs').readFileSync('/tmp/.precommit_check.js','utf8'))" 2>/dev/null || { echo "pre-commit: $f does not parse"; bad=1; }
+done
+if [ -d /opt/node-tools/node_modules/acorn ]; then
+  out=$(node tools/tests/swallowed_code.js $files | grep -v -F -f tools/hooks/swallowed_ok.txt)
+  [ -n "$out" ] && { echo "pre-commit: code hidden in a // comment (add the line to tools/hooks/swallowed_ok.txt if it is prose):"; echo "$out"; bad=1; }
+fi
+rm -f /tmp/.precommit_check.js
+exit $bad
