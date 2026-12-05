@@ -19,7 +19,7 @@ input{width:26px;height:26px;accent-color:#c9a04a}
 <div id="g"></div>
 <div id="bar"><span id="cnt">0 ticked</span><button id="copy">Copy picks</button></div>
 <script>
-const KEY='gothicmatchr-sfxtry',pick=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));let cur=null,curB=null;
+const KEY='gothicmatchr-sfxtry'+location.pathname,pick=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));let cur=null,curB=null;
 function play(src,b){if(cur){cur.pause();curB&&curB.classList.remove('on')}cur=new Audio(src);curB=b;b.classList.add('on');cur.onended=()=>b.classList.remove('on');cur.play()}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify([...pick]));document.getElementById('cnt').textContent=pick.size+' ticked'};
 fetch('groups.json?'+Date.now()).then(r=>r.json()).then(G=>{const g=document.getElementById('g');

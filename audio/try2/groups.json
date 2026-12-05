@@ -1,0 +1,392 @@
+[
+ {
+  "label": "Foe blows",
+  "desc": "a foe hits you",
+  "cur": [
+   "hit_a",
+   "hit_b",
+   "hit_c"
+  ],
+  "cands": [
+   {
+    "k": "i_impactPunch_heavy_000",
+    "n": "impactPunch_heavy_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactPunch_heavy_001",
+    "n": "impactPunch_heavy_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactPlate_heavy_001",
+    "n": "impactPlate_heavy_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactMetal_heavy_001",
+    "n": "impactMetal_heavy_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactWood_heavy_000",
+    "n": "impactWood_heavy_000",
+    "pack": "Kenney Impact (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Smite and final blow",
+  "desc": "August smites Zabulon; a Final blow",
+  "cur": [
+   "crush",
+   "boom"
+  ],
+  "cands": [
+   {
+    "k": "i_impactBell_heavy_001",
+    "n": "impactBell_heavy_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactPlate_heavy_003",
+    "n": "impactPlate_heavy_003",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactMetal_heavy_003",
+    "n": "impactMetal_heavy_003",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactPunch_heavy_004",
+    "n": "impactPunch_heavy_004",
+    "pack": "Kenney Impact (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Ward block",
+  "desc": "your ward stops a blow",
+  "cur": [
+   "ward_block"
+  ],
+  "cands": [
+   {
+    "k": "i_impactMetal_medium_001",
+    "n": "impactMetal_medium_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactPlate_medium_002",
+    "n": "impactPlate_medium_002",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactTin_medium_000",
+    "n": "impactTin_medium_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactBell_heavy_002",
+    "n": "impactBell_heavy_002",
+    "pack": "Kenney Impact (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Armour breaks",
+  "desc": "a piece of the foe's armour falls",
+  "cur": [
+   "armour_drop"
+  ],
+  "cands": [
+   {
+    "k": "i_impactPlate_heavy_000",
+    "n": "impactPlate_heavy_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactMetal_heavy_002",
+    "n": "impactMetal_heavy_002",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactTin_medium_002",
+    "n": "impactTin_medium_002",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "r_metalPot1",
+    "n": "metalPot1",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Not yet",
+  "desc": "a locked or failed move",
+  "cur": [
+   "clunk_a",
+   "clunk_b"
+  ],
+  "cands": [
+   {
+    "k": "i_impactWood_light_001",
+    "n": "impactWood_light_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactGeneric_light_000",
+    "n": "impactGeneric_light_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "r_metalClick",
+    "n": "metalClick",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_metalLatch",
+    "n": "metalLatch",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Cleave forged",
+  "desc": "a cleave gem is made",
+  "cur": [
+   "forge"
+  ],
+  "cands": [
+   {
+    "k": "r_drawKnife1",
+    "n": "drawKnife1",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_drawKnife2",
+    "n": "drawKnife2",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_knifeSlice",
+    "n": "knifeSlice",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_knifeSlice2",
+    "n": "knifeSlice2",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Blade draw",
+  "desc": "August raises the lit blade",
+  "cur": [
+   "blade_draw"
+  ],
+  "cands": [
+   {
+    "k": "r_drawKnife2",
+    "n": "drawKnife2",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_drawKnife3",
+    "n": "drawKnife3",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_chop",
+    "n": "chop",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Slingshot hit",
+  "desc": "the stone hits the foe",
+  "cur": [
+   "drain"
+  ],
+  "cands": [
+   {
+    "k": "i_impactPunch_medium_000",
+    "n": "impactPunch_medium_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactPunch_medium_001",
+    "n": "impactPunch_medium_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactSoft_heavy_000",
+    "n": "impactSoft_heavy_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactWood_medium_002",
+    "n": "impactWood_medium_002",
+    "pack": "Kenney Impact (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Gem shove",
+  "desc": "a dragged gem pushes its neighbour",
+  "cur": [
+   "nudge_a",
+   "nudge_b",
+   "nudge_c"
+  ],
+  "cands": [
+   {
+    "k": "i_impactSoft_medium_000",
+    "n": "impactSoft_medium_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactGeneric_light_002",
+    "n": "impactGeneric_light_002",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "r_cloth1",
+    "n": "cloth1",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Footsteps",
+  "desc": "a foe steps in",
+  "cur": [
+   "footstep_a",
+   "footstep_b"
+  ],
+  "cands": [
+   {
+    "k": "i_footstep_wood_000",
+    "n": "footstep_wood_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_footstep_concrete_001",
+    "n": "footstep_concrete_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_footstep_carpet_000",
+    "n": "footstep_carpet_000",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "r_footstep02",
+    "n": "footstep02",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Journal",
+  "desc": "opening the journal, turning a page (none now)",
+  "cur": [],
+  "cands": [
+   {
+    "k": "r_bookOpen",
+    "n": "bookOpen",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_bookFlip2",
+    "n": "bookFlip2",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_bookClose",
+    "n": "bookClose",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_bookPlace1",
+    "n": "bookPlace1",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Satchel and keepsakes",
+  "desc": "using an item, equipping a keepsake (none now)",
+  "cur": [],
+  "cands": [
+   {
+    "k": "r_handleSmallLeather",
+    "n": "handleSmallLeather",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_beltHandle1",
+    "n": "beltHandle1",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_clothBelt",
+    "n": "clothBelt",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_dropLeather",
+    "n": "dropLeather",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Rubble",
+  "desc": "Lorcan's war-pick breaks rock",
+  "cur": [],
+  "cands": [
+   {
+    "k": "i_impactMining_001",
+    "n": "impactMining_001",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactMining_003",
+    "n": "impactMining_003",
+    "pack": "Kenney Impact (CC0)"
+   },
+   {
+    "k": "i_impactWood_heavy_002",
+    "n": "impactWood_heavy_002",
+    "pack": "Kenney Impact (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Scene doors",
+  "desc": "a scene opens (none now)",
+  "cur": [],
+  "cands": [
+   {
+    "k": "r_doorOpen_1",
+    "n": "doorOpen_1",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_creak1",
+    "n": "creak1",
+    "pack": "Kenney RPG (CC0)"
+   },
+   {
+    "k": "r_doorClose_2",
+    "n": "doorClose_2",
+    "pack": "Kenney RPG (CC0)"
+   }
+  ]
+ }
+]
