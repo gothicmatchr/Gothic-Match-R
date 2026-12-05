@@ -246,3 +246,5 @@ Order of work (Claude's recommendation): (1) new-player test, 3-5 people, watch 
 and cut anything over ~6 min; (3) roster consistency sheet (all 15 idle frames side by side at phone scale); (4) fix the four
 script contradictions; (5) replay: measure Long Night par, build the gallery; (6) Android build + weak-phone test +
 store pack (trailer, foldable screenshots); decide price (~$4.99-6.99) or free opening (Jack-August) + one unlock.
+**Decided (Jamil 5 Dec 2026): free opening (Jack to August) + one unlock** (non-consumable `full_game`, ~$4.99; gate when the road
+leaves August; plan in docs/NOTES.md pre-launch checklist).
