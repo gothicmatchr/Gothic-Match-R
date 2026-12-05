@@ -1,0 +1,30 @@
+ATTACH: gems_ref.png (the nine game gems now, 3x3 on magenta) and board_now.png (how they look on the board). Use a NEW chat.
+
+This is the gem set of a gothic pixel-art match-3 battle game (dark, candlelit, Castlevania-like mood). Repaint all nine gems so they
+read better on a phone AND feel more gothic. Keep the layout of gems_ref.png: one gem per cell, same order.
+
+Match-3 readability rules (most important):
+- every gem has its own silhouette; the six top-and-middle gems must still be told apart in black and white
+- every gem has its own main hue, spread apart: black (top left), blue, green, gold, violet, wine red
+- strong value contrast against the dark board: bright, saturated jewel tones, a 1-pixel dark outline all round
+- one clear highlight on each, top-left (candlelight), the same light direction on all nine
+- big simple shapes, no fine detail that disappears at 40 screen pixels; same visual size and weight for all six basic gems,
+  each filling about 85% of its cell
+- the bottom row are special gems: they must look different in kind from the basic gems (a dark round plate under each)
+
+Gothic look, one idea per gem (keep the shape family so players recognise them):
+1. top left, the ENEMY gem: a black obsidian lozenge with a red ember glowing in its heart, set in blackened iron with small thorn
+   points at the four tips. It must look hostile and not like a treasure.
+2. blue SHIELD: a sapphire cut as a heater shield, a pointed-arch top edge, one facet line down the middle
+3. green CROSS: an emerald cross with flared, gothic arm ends (cross pattee), slightly rounded so it reads as a gem, not a sign
+4. gold COIN: an old gold coin with a raised rim and a small crown stamped on it, worn at one edge
+5. violet SQUARE: a cushion-cut amethyst in four short iron claws, a tiny quatrefoil facet in the centre
+6. wine-red CHALICE: a garnet-glass chalice with dark wine, a gold rim and a gothic knop on the stem
+7. CLEAVE (special): an upright sword with a ruby pommel on a dark round plate, the plate's rim carved like gothic tracery
+8. SLINGSHOT (special): a pale verdigris glass stone with chevrons on it, on a dark round plate with an iron rim
+9. CRUSH (special): a war hammer on a dark round plate with a deep red-bronze rim
+
+Pixel rules: each cell is 28 x 28 art pixels, one art pixel = one 12 x 12 block; hard edges, no anti-aliasing, no blur, no gradients,
+no noise or grain; 3-4 flat tones per material plus the outline. No text, no shadows outside the gem, no grid lines.
+Background: flat pure magenta (#FF00FF) everywhere outside the gems.
+Reply with one image: 1008 x 1008, 3 x 3 cells of 336 x 336, one gem centred in each cell.
