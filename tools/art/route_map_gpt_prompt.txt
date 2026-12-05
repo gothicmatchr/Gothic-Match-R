@@ -26,7 +26,7 @@ LAYOUT (follow route_map_layout_ref.png closely; it is only a guide, repaint it 
   11 a dark cave mouth in the bay cliff with a faint green glow inside
   12 a small stone fort on the island, a brazier on its wall
   13 the bay's black water: just a darker patch and a faint ring of ripples, nothing visible under it
-  14 a tall gothic cathedral spire on the far headland, lit windows
+  14 nothing: the far headland stays dark, plain unlit land and cliffs, no buildings, no lights
 - Between the places: open moorland, low hills, a few trees, cliffs along the coast. Keep it quiet and dark so small
   gold lines and icons drawn on top later stay readable. No roads or paths between the places (the game draws those).
 - Moonlight from the upper right: cool blue-grey light on the sea, a few glints on the water. No moon in the picture.
