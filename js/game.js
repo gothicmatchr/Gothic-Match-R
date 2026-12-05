@@ -1048,7 +1048,7 @@ function killBlow(){killAt=performance.now();hitStop=Math.max(hitStop,1.1);HD.mo
   try{if(!(foe.zab&&!zabSaved))Music.hush(1.4,2)}catch(e){}$('stage').classList.add('ko');bump(N/2,N/2,2.4,8);
   const r=$('foe').getBoundingClientRect(),now=performance.now(),rises=foe.revive&&!augRisen;
   ko={t0:now,x:r.left+r.width*.5,y:r.top+r.height*.55,L:Math.min(innerWidth,r.width)*.75,feathers:[]};
-  setTimeout(()=>Sfx.bell(),350);
+  setTimeout(()=>{Sfx.bell();Sfx.fx('kill')},350);
   setTimeout(()=>{$('stage').classList.remove('ko');if(rises||!ko)return;try{Pose.setRest({});Pose.setDown(true)}catch(e){}$('foe').classList.add('stagger');Sfx.fx('footstep',.9)||Sfx.play('clunk',.7,1)},1200);
   for(let i=0;i<3;i++)setTimeout(()=>{if(!ko)return;if(!i)Sfx.fx('feathers');const s=$('stage').getBoundingClientRect();ko.feathers.push({t0:performance.now(),x:s.left+s.width*(.25+Math.random()*.5),y:s.top+s.height*.22,ph:Math.random()*6})},1300+i*700);
   const me=ko;setTimeout(()=>{if(ko===me)ko=null},7500)}
@@ -1258,7 +1258,7 @@ function dropBoard(){Music.setTrack(battleTrack);const box=cv.parentNode,o=$('ov
   for(const row of grid)for(const g of row)if(g){g.y-=N+1.5;g.vy=0}  // gems wait above until the slab lands
   state='introDrop';box.classList.add('drop');buzz(20);
   const land=()=>{cv.removeEventListener('animationend',land);box.classList.remove('drop');
-    shake('board',true);bump(N/2,0,1.6,7);Sfx.anvil();Sfx.boom(4);buzz([90,40,180]);hitStop=.08;
+    shake('board',true);bump(N/2,0,1.6,7);Sfx.anvil();Sfx.boom(4);Sfx.fx('start');buzz([90,40,180]);hitStop=.08;
     const r=box.getBoundingClientRect(),cols=['#3d3445','#2c2533','#544a5c','#a89880','#6a5e4e'];
     for(let k=0;k<=6;k++){burstFx(r.left+r.width*k/6,r.bottom-4,cols,6,cell*3.5);burstFx(r.left+r.width*k/6,r.top+4,cols,3,cell*2.2)}
     rings.push({x:r.left+r.width/2,y:r.bottom,t:0});state='falling';boardDirty=true};
@@ -1736,7 +1736,7 @@ function finalBlow(){const base=$('foe').querySelector('.basec');if(!base)return
   Stat.note('final blow');const art=FBI&&FBI.naturalWidth;
   if(art)anims.push({fb:1,k:1,n:FBN,fps:16,x,y:y+B[3]*.08,t:0});  // the painted blow sits a little lower (Jamil 4 Dec)
   else if(stkOk()){anims.push({k:1,r:3,n:4,fps:18,x,y,ax:24,ay:46,sc:10,t:0});anims.push({k:1,r:1,n:6,fps:14,x,y:y+cell*.3,ax:24,ay:44,sc:10,t:-.12})}
-  setTimeout(()=>{hitStop=Math.max(hitStop,.22);shake('all',true);shake('foe',true);Sfx.crush(true);Sfx.boom(4);buzz([140,40,240]);HD.moment();  // the thud lands with the sword (frame 4)
+  setTimeout(()=>{hitStop=Math.max(hitStop,.22);shake('all',true);shake('foe',true);Sfx.crush(true);Sfx.boom(4);Sfx.fx('blast');buzz([140,40,240]);HD.moment();  // the thud lands with the sword (frame 4)
     L8('#fff2c4',.7,.5,.4,.5,.95);burstFx(x,y,['#ffffff','#fff3c4','#e8d08a','#c9a24a'],lowFx?20:56,cell*11)},art?3000/16:0)}
 function stkAnim(row,n,x,y,ax,ay,fps,delay){if(!stkOk()||anims.length>=(lowFx?6:14))return false;anims.push({k:1,r:row,n,fps:fps||14,x,y,ax,ay,t:-(delay||0)});return true}
 function spellAnim(row,x,y,delay,fps){if(!spOk()||anims.length>=(lowFx?6:14))return false;anims.push({s:1,r:row,n:6,fps:fps||12,x,y,t:-(delay||0)});return true}

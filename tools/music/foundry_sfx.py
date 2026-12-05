@@ -46,12 +46,17 @@ R = {
  'pop':     ('s', [('impactWood_light_001', 0, 1.1, 0, 0)], 6000, 0, .12),
  'pop0':    takes('s', ['impactGlass_medium_000', 'impactGlass_medium_001', 'impactGlass_medium_002'], .85, 4500, .14, .25),  # Diamond: thick glass
  'pop1':    takes('s', ['impactPlate_medium_000', 'impactPlate_medium_001', 'impactPlate_medium_002'], 1, 6000, .14, .25),    # Shield: iron plate
- 'pop2':    [('s', [('~impactSoft_medium_001', 0, r, 0, 0), ('~impactSoft_heavy_000', 25, r * 1.2, -7, 0), ('impactGlass_light_001', 0, .9, -10, 0)], 4500, 0, .2)
-             for r in (1, .9, 1.12)],  # Plus (health): liquid, a potion plopping in a glass vial (stand-in until a real recording)
+ 'pop2': [('s', [('~impactSoft_medium_001', 0, r, 0, 0), ('~impactSoft_heavy_000', 25, r * 1.2, -7, 0), ('impactGlass_light_001', 0, .9, -10, 0)], 4500, 0, .2)
+             for r in (1, .9, 1.12)] + [('s', [('water-drop-01', 0, 1, 0, 0)], 6000, 0, .14)],  # Plus: liquid plops; d = Jamil's round-3 water drop
  'nudge': takes('s', ['chip-lay-1', 'chip-lay-2', 'chip-lay-3', 'impactSoft_medium_000'], .8, 3500, .1, .15),  # d: Jamil's pick
- 'gold': takes('m', ['coin_pickup_01', 'coins_pouch_01'], 1, 7000, .12),  # Jamil's audition picks (5 Dec, Fantasy SFX sampler)
+ 'gold': [('m', [('coin_pickup_01', 0, 1, 0, 0)], 7000, 0, 0.12),
+             ('m', [('coins_pouch_01', 0, 1, 0, 0)], 7000, 0, 0.12),
+             ('m', [('coins-shake-01', 0, 1, 0, 0)], 7000, 0, 0.12),
+             ('m', [('coinflip-01', 0, 1, 0, 0)], 7000, 0, 0.12)],  # Jamil's round-3 picks (5 Dec)
  'gold_perfect': ('m', [('coins_pouch_01', 0, 1, 0, 0), ('impactBell_heavy_002', 30, .8, -12, 0)], 7000, 0, .2),
- 'forge':   ('b', [('impactMetal_medium_000', 0, .9, 0, 0), ('metalLatch', 40, 1, -4, 0), ('impactPunch_heavy_001', 0, .7, -4, 0)], 6000, .6, .22),
+ 'forge': [('b', [('impactMetal_medium_000', 0, .9, 0, 0), ('metalLatch', 40, 1, -4, 0), ('impactPunch_heavy_001', 0, .7, -4, 0)], 6000, .6, .22),
+             ('b', [('metal-knife-scrape-01', 0, 1, 0, 0)], 6500, 0.3, 0.2),
+             ('b', [('handsaw-knife-scrape-01', 0, 1, 0, 0)], 6500, 0.3, 0.2)],  # Jamil's round-3 picks (5 Dec)
  'fizzle':  ('s', [('impactSoft_medium_001', 0, .9, 0, 0), ('cloth1', 0, 1, -6, 0)], 4000, 0, .12),
  'sling': ('m', [('sword_swing_02', 0, 1, 0, 0)], 7000, 0, .1),
  'bucket':  ('m', [('metalPot2', 0, 1, 0, 0), ('impactBell_heavy_001', 60, .7, -10, 0)], 5000, .3, .22),
@@ -61,7 +66,9 @@ R = {
  'hit': [('b', [('impactPunch_medium_000', 0, 1, 0, 0), ('impactPlate_light_000', 20, 1, -8, .25)], 6000, .4, .16),
              ('b', [('impactPunch_heavy_001', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 10, 1, -10, 0)], 6000, .4, .16),
              ('b', [('impactPunch_heavy_003', 0, 1, 0, 0), ('impactPlate_light_002', 15, 1, -9, .25)], 6000, .4, .16),
-             ('b', [('impactPunch_heavy_000', 0, 1, 0, 0)], 6000, .4, .16)],  # d: Jamil's pick
+             ('b', [('impactPunch_heavy_000', 0, 1, 0, 0)], 6000, .4, .16),
+             ('b', [('lofi_hit05', 0, 1, 0, 0)], 6000, 0.4, 0.16),
+             ('b', [('sword-clash-02', 0, 1, 0, 0)], 7000, 0.3, 0.16)],  # Jamil's round-3 picks (5 Dec)
  'crush':   ('b', [('impactPlate_heavy_000', 0, 1, 0, 0), ('impactMetal_heavy_002', 15, 1, -3, 0), ('impactPunch_heavy_001', 0, .7, -3, 0)], 6000, .7, .2),
  'anvil':   ('b', [('impactMetal_heavy_000', 0, 1, 0, 0), ('impactBell_heavy_003', 0, .8, -7, 0)], 5500, .5, .22),
  'boom':    ('b', [('impactPunch_heavy_001', 0, .75, 0, 0), ('impactWood_heavy_000', 10, .7, -3, 0), ('impactMining_002', 0, .7, -6, .5)], 4500, .8, .25),
@@ -75,24 +82,41 @@ R = {
  'feathers':('s', [('cloth1', 0, 1, 0, 0), ('bookFlip1', 40, 1.2, -4, 0)], 5000, 0, .14),
  'foe_heal': ('m', [('heal_01', 0, 1, 0, 0)], 6000, 0, .22),  # played at .84 in game.js: the foe's heal, deeper
  'footstep':takes('s', ['footstep_concrete_000', 'footstep_concrete_002'], .85, 3000, .14),
- 'freeze': ('m', [('ice_spell_02', 0, 1, 0, 0)], 7000, 0, .22),
- 'heal': ('m', [('heal_01', 0, 1, 0, 0)], 7000, 0, .2),
+ 'freeze': [('m', [('ice_spell_02', 0, 1, 0, 0)], 7000, 0, .22),
+             ('m', [('lofi_freeze_break01', 0, 1, 0, 0)], 7000, 0, 0.2)],  # Jamil's round-3 picks (5 Dec)
+ 'heal': [('m', [('heal_01', 0, 1, 0, 0)], 7000, 0, .2),
+             ('m', [('lofi_potion_use01', 0, 1, 0, 0)], 7000, 0, 0.18),
+             ('m', [('lofi_potion_use02', 0, 1, 0, 0)], 7000, 0, 0.18),
+             ('m', [('lofi_vitality01', 0, 1, 0, 0)], 7000, 0, 0.18),
+             ('m', [('vial-glass-uncork-01', 0, 1, 0, 0)], 7000, 0, 0.18),
+             ('m', [('bottle-glass-uncork-01', 0, 1, 0, 0)], 7000, 0, 0.18)],  # Jamil's round-3 picks (5 Dec)
  'portal': ('b', [('lightning_01', 0, .85, 0, 0)], 5000, .3, .28),
  'power_full': ('m', [('metalLatch', 0, 1, 0, 0), ('impactBell_heavy_003', 30, .9, -10, 0)], 5500, 0, .18),
  'star':    ('s', [('impactGlass_light_002', 0, .8, 0, 0)], 6000, 0, .16),
- 'summon': ('m', [('lightning_01', 0, 1, 0, 0)], 6500, 0, .22),
- 'ward':    ('m', [('impactPlate_medium_003', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .6, -12, 0)], 4500, 0, .2),
+ 'summon': [('m', [('lightning_01', 0, 1, 0, 0)], 6500, 0, .22),
+             ('m', [('lofi_enemy_summoned01', 0, 1, 0, 0)], 6500, 0, 0.2),
+             ('m', [('lofi_fireball_cast01', 0, 1, 0, 0)], 6500, 0, 0.2)],  # Jamil's round-3 picks (5 Dec)
+ 'ward': [('m', [('impactPlate_medium_003', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .6, -12, 0)], 4500, 0, .2),
+             ('m', [('lofi_shield_raised01', 0, 1, 0, 0)], 6500, 0, 0.18)],  # Jamil's round-3 picks (5 Dec)
  'ward_block': [('m', [('impactPlate_heavy_000', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 0, 1, -6, 0)], 6000, .3, .16),
-                ('m', [('impactBell_heavy_002', 0, 1, 0, 0)], 6000, .2, .22)],  # b: Jamil's pick
+                ('m', [('impactBell_heavy_002', 0, 1, 0, 0)], 6000, .2, .22),
+             ('m', [('lofi_shield_deflect01', 0, 1, 0, 0)], 6500, 0.2, 0.18)],  # Jamil's round-3 picks (5 Dec)
  'wind':    ('m', [('cloth1', 0, .5, 0, 0), ('clothBelt', 80, .5, -3, 0)], 2500, 0, .3),
- 'swing':    ('s', [('sword_swing_02', 0, 1.05, 0, 0)], 6000, 0, .1),  # under every foe blow
+ 'swing': [('s', [('sword_swing_02', 0, 1.05, 0, 0)], 6000, 0, .1),
+             ('s', [('lofi_axe_woosh01', 0, 1, 0, 0)], 6000, 0, 0.1),
+             ('s', [('lofi_dodge_woosh', 0, 1, 0, 0)], 6000, 0, 0.1)],  # Jamil's round-3 picks (5 Dec)
  'slinghit': ('m', [('impactWood_medium_002', 0, 1, 0, 0)], 6000, .2, .16),
  'rubble':   ('b', [('impactMining_003', 0, 1, 0, 0)], 5500, .3, .2),
- 'book':     ('s', [('bookFlip2', 0, 1, 0, 0)], 7000, 0, .08),
+ 'book': [('s', [('bookFlip2', 0, 1, 0, 0)], 7000, 0, .08),
+             ('s', [('book-page-02', 0, 1, 0, 0)], 7000, 0, 0.08)],  # Jamil's round-3 picks (5 Dec)
  'belt':     ('s', [('beltHandle1', 0, 1, 0, 0)], 7000, 0, .08),
- 'door':     ('m', [('doorOpen_1', 0, 1, 0, 0)], 5000, 0, .25),
+ 'door': [('m', [('doorOpen_1', 0, 1, 0, 0)], 5000, 0, .25),
+             ('m', [('lofi_door_closed01', 0, 1, 0, 0)], 5000, 0, 0.25)],  # Jamil's round-3 picks (5 Dec)
  'tap':      ('u', [('click_002', 0, 1, 0, 0)], 8000, 0, 0),  # buttons: dry, quiet
  'tap_soft': ('u', [('click_soft_01', 0, 1, 0, 0)], 7000, 0, 0),
+ 'blast':    ('b', [('lofi_fireball_impact01', 0, 1, 0, 0)], 6000, .5, .22),  # layered on the smite and every Final blow
+ 'kill':     ('m', [('lofi_checkpoint_stinger01', 0, 1, 0, 0)], 7000, 0, .25),  # with the bell when a foe falls
+ 'start':    ('m', [('lofi_combat_start03', 0, 1, 0, 0)], 7000, 0, .2),  # the board drops in, the fight begins
 }
 
 def plop(x, f0=380, f1=1150, ms=70, q=9):
@@ -104,7 +128,9 @@ def plop(x, f0=380, f1=1150, ms=70, q=9):
         v = x[n] - a1 * z1 - a2 * z2; y[n] = b0 * v + b2 * z2; z2, z1 = z1, v
     return y
 
-TRIM = {'gold_a': -4, 'nudge_d': -4, 'ward_block_b': -2}  # dB, measured 5 Dec (ebur128 momentary max)
+TRIM = {'gold_a': -4, 'gold_b': -2, 'gold_c': 4, 'gold_d': 4, 'nudge_d': -4, 'ward_block_b': -2, 'ward_block_c': -2.5, 'hit_e': -2,
+        'swing_b': -3, 'swing_c': -3, 'ward_b': -6, 'freeze_b': -4, 'summon_b': -1.5, 'summon_c': -2, 'heal_a': -2, 'heal_b': 3, 'heal_c': 2.5,
+        'heal_d': 3, 'heal_e': 3, 'heal_f': 3, 'pop2_d': -2.5, 'forge_b': -2.5, 'book_a': 5, 'book_b': -5, 'door_b': -2}  # dB, measured 5 Dec (ebur128 momentary max)
 
 def build(name, spec):
     tier, layers, lp, weight, wet = spec
@@ -133,7 +159,7 @@ def build(name, spec):
 for n, s in R.items():
     if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
     if isinstance(s, list):
-        for i, t in enumerate(s): build(n + '_' + 'abcde'[i], t)
+        for i, t in enumerate(s): build(n + '_' + 'abcdefgh'[i], t)
     else: build(n, s)
     print(n, end=' ')
 print()
