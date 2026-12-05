@@ -990,11 +990,11 @@ function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.li
     for(const g of cells){g.pop=true;burstFx(cv.getBoundingClientRect().left+(g.x+.5)*cell,cv.getBoundingClientRect().top+(g.y+.5)*cell,['#eaf6ff','#8cc0d8','#9a72c4'],lowFx?2:4,cell*3)}
     phase='enemy';combo=1;crossing=true;resolve(cells,0,N/2,N/2,true,foe.crossMult||CROSS_MULT);crossing=false;combo=0;setPopOrder(N/2-.5,N/2-.5);state='popping';popT=0},READ*1000)}
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
-function driveOff(){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];Prog.beat(foe.key);if(!NIGHT_ON)historyNote(armDur.every(d=>d<=0),true);
+function driveOff(skipScene){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];if(!(Prog.pend()||{}).talked){pendWin('off');Prog.beat(foe.key);pendTalked()}
   const leave=()=>{state='over';Stat.end('DRIVEN OFF');if(TEST_FOE<0)Prog.at(nextFi());$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
     overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p>${NIGHT_ON?nightTally(armDur.every(d=>d<=0)):'<p class="q">“Go home, pup.”</p>'}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
   const SL=S&&(NIGHT_ON?condense(S.lines):S.lines);
-  if(S&&!/noprelude/.test(location.search)&&SL.length){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(SL,'August',leave,NIGHT_ON?null:{key:foe.key,h:S.h,t:S.t})}else leave()}
+  if(S&&!skipScene&&!/noprelude/.test(location.search)&&SL.length){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(SL,'August',leave,NIGHT_ON?null:{key:foe.key,h:S.h,t:S.t})}else leave()}
 const VANE_IMG=new Image();if(!/[?&]classic/.test(location.search))VANE_IMG.src='img/bodies/Vane_scene.png?v=dev';  // preloaded under the title screen
 function opening(){const real=foe;foe=VANE;state='scene';buildFoe(VANE);$('foe').querySelectorAll('.arm').forEach(a=>a.classList.add('off'));
   if(!/[?&]classic/.test(location.search)&&ART2){const fig0=$('foe').querySelector('.fig');if(fig0)fig0.style.visibility='hidden';  // GPT's Vane bust (tools/art/import_vane.py): the code-drawn Vane never shows
@@ -1080,11 +1080,10 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
     b.addEventListener('click',()=>{if(state!=='finale')return;b.classList.remove('on');$('speech').classList.remove('on');win()})}
   setTimeout(()=>{if(state==='finale'){b.classList.add('on');uiArm()}},900)}
 function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed (after-battle scene still open)');  // a log copied during the scene says who won
-  if(!finaleShown){finaleShown=true;return finale()}
+  if(!finaleShown){finaleShown=true;pendWin('won');return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
-    Prog.beat(foe.key);if(!NIGHT_ON)historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
-   
-    if(fi===Prog.order().length-1)Prog.finishedRun();  // relics persist, so each finished run makes the next one tougher (runScale)
+    if(!pendTalked()){Prog.beat(foe.key);if(!NIGHT_ON&&!(fightNote&&fightNote.k===foe.key))historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
+    if(fi===Prog.order().length-1)Prog.finishedRun()}  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(!NIGHT_ON&&foe.key==='Zabulon')Night.open();  // the story's end opens the Long Night on the title
     const SL=S&&(NIGHT_ON?condense([...S.lines,...extra]):[...S.lines,...extra]);  // the Long Night: no scenes, only the choices (keepsake or potion, the boat)
@@ -1110,9 +1109,10 @@ function lose(){fightClear();
     overlay(`<h3>The night takes you</h3><p>${foe.name} stands over you.</p><p>Fights won: ${R.stops}</p><p class="ntot">Score <b>${R.total}</b></p>${nightEnd(false)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`);return}
   if(foe.key==='August3'&&Prog.run.revived){state='over';Stat.end('LOSS, risen');riseAgain();return}  // the finale (Jamil): endless lives, never signposted
   state='over';Stat.end('LOSS');Music.setTrack(MUS_DEFEAT);saveBest();say('fall',true);  // the foe's line as I go down
-  const near=howClose();
-  if(!Prog.run.revived)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p>${near}<p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
-  else{Prog.at(0);overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p>${near}<p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`)}
+  const near=howClose(),canRise=!Prog.run.revived;
+  if(canRise){Prog.revive();if(TEST_FOE<0)Prog.pend({at:fi,key:foe.key,kind:'fall'})}  // spent as I fall (Jamil 5 Dec): closing the app here only brings back Rise again
+  if(canRise)overlay(`<h3>You fall…</h3><p>${foe.name} stands over you. But something in you will not stay down. Not yet.</p>${near}<p class="q">Once each journey, you may cheat death.</p><div class="btns"><button class="btn" data-act="retry">Rise again</button></div>`);
+  else{Prog.at(0);Prog.pend(null);overlay(`<h3>You were defeated</h3><p>${foe.name} stands over you. Death is not cheated twice. Score ${score}</p>${near}<p class="q">Your journey ends. Gold, satchel and keepsakes are lost.</p><div class="btns"><button class="btn" data-act="anew">Begin anew</button></div>`)}
 }
 // the defeat screen shows how close you came (the foe's HP bar and armour left) and, when chance landed the deciding
 // blow (an enemy cascade, Oren's powder keg, August's Cross Slash), says so: a loss to luck reads as "again", not "I can't"
@@ -1133,7 +1133,7 @@ $('over').addEventListener('click',e=>{
   else if(act==='merchant')shop(false);
   else if(act==='buy')buy(a.dataset.k,a);
   else if(act==='close'){$('over').classList.remove('on','shopping')}
-  else if(act==='retry'){Prog.revive();score=battleScore;battle({retry:1})}  // the one cheat of death (the HUD token dims)
+  else if(act==='retry'){Prog.revive();Prog.pend(null);score=battleScore;battle({retry:1})}  // the one cheat of death (the HUD token dims)
   else if(act==='nightend'){location.href=location.pathname}  // back to a fresh title
   else if(act==='anew'){freshRun();score=0;fi=0;battle();if(!/noprelude/.test(location.search))opening()}
 });
@@ -1270,7 +1270,7 @@ function battle(opt){chainDue=true;summonN=0;killBy=null;crossing=false;battleRe
   if(fi===0&&!(opt&&opt.retry)){money=0;addMoney(0)}  // a new game starts with an empty purse; gold carries between fights
   {const F=FOES[ORD()],k=runScale();if(F.realName&&!(opt&&opt.retry))F.name='August';foe=k>1?{...F,hp:Math.round(F.hp*k)}:F}foeHp=foe.hp;arriving=new Set(ATK.filter(t=>POWER_AT[t]===learnLv()));hp=NIGHT_ON&&fi>0&&!(opt&&opt.retry)?Math.max(1,Math.min(MAXHP,(Night.run()||{}).hp||MAXHP)):MAXHP;nightF={link:0,dia:0,five:0,multi:0};Sfx.fx('blade_draw');renderFoe.w=false;logIt('turn','════ '+foe.name+(opt&&opt.resume?' (resumed)':opt&&opt.retry?' (retry)':'')+' ════');turns=foe.every||EVERY;quiet=0;cursed=false;curseNow=false;gauge=Array(TYPES).fill(0);shown=Array(TYPES).fill(0);gq=[[],[],[],[],[],[]];gaugeWait=Array(TYPES).fill(0);power=0;pendingTurn=false;battleScore=score;
   ammo=0;mv=null;volley=null;knives=null;diaFly=null;clubS=null;smashDone=false;frozen=-1;bind=null;bomb=null;wind=null;wash=null;grav=0;tide=0;undertowN=0;zabN=0;zabSaved=false;augLit=false;bombDone=false;mirrorTurn=false;augRisen=false;fourthN=0;stillT=null;qDmg=0;poison=0;vialQ=false;stashUsed=Prog.marked('stash');stripped=false;pendHeal.me=0;pendHeal.foe=0;dmgNums=[];tal=null;talFly=null;multN=0;fightBest=0;fightFives=0;fightBestChain=0;spellQ=false;$('eldritch').classList.remove('on');freeMove=false;aim=null;strikes=[];debris=[];lastDur=[];strikeQ=[];holdT=0;quietT=0;smashT=-1;pendingSmash.clear();$('choose').classList.remove('on');flares=[];crushQ=null;crushFall=null;hammer=null;phase='player';forges=[];popExtra=0;delayQ=0;ward=0;lackeyQ=false;arrow=null;wisps=[];clearTimeout(famT);em=null;slashes=[];fxp=[];rings=[];preview=null;$('lackey').classList.remove('on','shoot');$('speech').classList.remove('on');sayT=0;noGauge=false;rage=false;rageMove=false;rageSig=false;charge=null;proj=null;chainN=0;replay=null;boxParts=[];dust=[];parts=[];rageQueued=false;brkN=0;brkCap=1;armDur=foe.arm.map(a=>a[2]);startPiece=piece();rq=null;hl=null;combo=0;drag=null;floats=[];lastMoved=null;twinNow=false;summoned=false;turnDmg=0;ko=null;  // a durability of 0 = that piece isn't worn (Harrow: chest leather only)
-  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre)setTimeout(()=>{const n=NIGHT_ON&&!(opt&&opt.retry)&&nightLine();if(n)sayText(n);else say('intro',true)},700);$('stage').classList.remove('rage');  // ?noprelude: test tools
+  $('foe').className='';buildFoe(foe);clearLog();lowSaid=false;dreadN=0;zDreadN=0;$('stage').classList.remove('dread');finaleHit=finaleShown=false;lastHeld=false;const pre=!(opt&&opt.retry)&&!noScenes()&&foe.lines.prelude&&foe.lines.prelude.length;if(!pre&&!(opt&&opt.won))setTimeout(()=>{const n=NIGHT_ON&&!(opt&&opt.retry)&&nightLine();if(n)sayText(n);else say('intro',true)},700);$('stage').classList.remove('rage');  // ?noprelude: test tools
   $('over').classList.remove('on');fill();if(TEST_SLINGS)[[6,1],[6,3],[6,5]].forEach(([r,c])=>grid[r][c].t=SL);state='falling';renderFoe();renderMe();renderGauges();hud();
   // relics (permanent) and one-fight edges won or lost in story scenes
   const edges=[];  // logged after Stat.begin, so start-of-fight changes aren't counted as my damage
@@ -2398,6 +2398,17 @@ function fightSave(){if(!fightStable())return;
   o.grid=grid.map(row=>row.map(g=>{const c={};for(const k in g)if(!GEM_ANIM.has(k)&&typeof g[k]!=='object')c[k]=g[k];return c}));
   const s=JSON.stringify(o);if(s===fsaveLast)return;fsaveLast=s;try{localStorage.setItem(FSAVE_KEY,s)}catch(e){}}
 function fightClear(){fsaveLast='';try{localStorage.removeItem(FSAVE_KEY)}catch(e){}}
+// a result already decided (Prog.pend, Jamil 5 Dec): the kill is saved at once, so a closed app resumes in the finale/scene, never the fight
+function pendWin(kind){fightClear();if(!NIGHT_ON)historyNote(stripped||armDur.every(d=>d<=0),kind==='off');if(TEST_FOE>=0)return;Prog.pend({note:fightNote,at:fi,key:foe.key,kind,arm:armDur.slice(),stripped,score,hp,turnN:myTurnN,nightF:{...nightF},real:foe.name===foe.realName})}
+function pendTalked(){const p=Prog.pend();if(p&&p.talked)return true;if(p&&p.at===fi&&p.key===foe.key){p.talked=1;p.note=fightNote;Prog.save()}return false}
+function pendLoad(){const p=Prog.pend();return p&&p.at===fi&&FOES[ORD()]&&FOES[ORD()].key===p.key?p:null}
+function pendResume(p){if(pre){clearInterval(pre.timer);pre=null}cv.parentNode.classList.remove('intro','drop');const ov=$('over');ov.classList.remove('on','prelude-on','typed','shopping');ov.innerHTML='';
+  if(p.kind==='fall'){Prog.pend(null);battle({retry:1});Stat.note('resumed: closed on the fall screen, the cheat of death already spent');return}
+  battle({retry:1,resume:1,won:1});fightFalls=0;if(p.real&&foe.realName)foe.name=foe.realName;armDur=p.arm.slice();stripped=!!p.stripped;foeHp=0;score=p.score||0;hp=p.hp||MAXHP;myTurnN=p.turnN||0;
+  if(p.nightF)nightF=p.nightF;fightNote=p.note||null;finaleShown=true;state='finale';$('foe').classList.add('down');renderFoe();renderMe();hud();Stat.note('resumed after the win: the app was closed');
+  const skip=!!p.took;  // a reward already paid: no scene again; its journal page is written if the scene never got that far
+  if(skip&&!p.logged&&!NIGHT_ON){const A=STORY.after[foe.key],S=A&&!(p.stripped||p.arm.every(d=>d<=0))&&A.plain?A.plain:A;if(S&&S.t)Prog.log({key:foe.key,h:S.h,t:S.t,c:[],d:journalDate(foe.key),...(fightNote&&fightNote.k===foe.key?{n:fightNote.s}:{})})}
+  setTimeout(()=>{if(p.kind==='off'){state='spell';driveOff(skip)}else{winTalked=skip;win()}},500)}
 function fightLoad(){try{const o=JSON.parse(localStorage.getItem(FSAVE_KEY)||'null');
   if(o&&o.v===FSAVE_V&&o.at===fi&&o.order===Prog.order().join(',')&&FOES[ORD()]&&FOES[ORD()].key===o.key&&o.grid&&o.grid.length===N)return o}catch(e){}return null}
 function fightResume(o){if(pre){clearInterval(pre.timer);pre=null}cv.parentNode.classList.remove('intro','drop');const ov=$('over');ov.classList.remove('on','prelude-on','typed','shopping');ov.innerHTML='';
@@ -2409,7 +2420,7 @@ setInterval(fightSave,1000);document.addEventListener('visibilitychange',()=>{if
 const QS=new URLSearchParams(location.search);
 const testQ=QS.has('fight')||QS.has('from')||QS.has('notitle')||/noprelude/.test(location.search);
 const resumeAt=(()=>{if(testQ)return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
-fi=resumeAt;const fsave=testQ?null:fightLoad();  // a fight left mid-way (even the first, Jack's) is offered on the title's Continue
+fi=resumeAt;const wsave=testQ?null:pendLoad(),fsave=testQ||wsave?null:fightLoad();  // a fight left mid-way (even the first, Jack's) is offered on the title's Continue
 if(!resumeAt&&!fsave)freshRun();
 // playtest build (gone with ?release): Skip beside Battle log in Options drops the foe to 1 HP (armour stays) for testing later fights (Jamil 5 Dec: moved off the stage)
 if(!QS.has('release')){{const cell=$('logBtn').previousElementSibling;cell.style.cssText='text-align:right;overflow:visible';cell.innerHTML='<button type="button" class="vnext" id="testKill">Skip</button>'}
@@ -2424,7 +2435,7 @@ battle();if(QS.get('gold')){money=Math.min(1e6,+QS.get('gold')||0);addMoney(0)}i
 if((Prog.p.wins&&Prog.p.wins.Zabulon)||QS.has('night'))Night.open();  // ?night: opens the Long Night on the title (testing)
 const nightOpt=()=>{const b=Night.best();return{open:!!b.open,best:b.top&&b.top[0]?b.top[0].s:0,go:()=>{freshRun();Night.start();score=0;fi=0;battle()}}};
 const galleryOpt=()=>({open:Gallery.open()});  // the Gallery opens with the first card earned (a foe soundly beaten; js/gallery.js)
-if(resumeAt||fsave){const fo=Prog.forkOpts(fi),unpicked=!fsave&&fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
+if(resumeAt||fsave||wsave){const fo=Prog.forkOpts(fi),unpicked=!fsave&&!wsave&&fo&&fo.length>1&&!(Prog.run.picks&&Prog.run.picks[fi]);  // closed on the route map: show it again
   Title.show(()=>{freshRun();score=0;fi=0;battle();opening()},
-    {cont:()=>{if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(NIGHT_ON?'The Long Night · ':'')+(unpicked?'':FOES[ORD()].name+' · ')+(NIGHT_ON?'score '+((Night.run()||{}).total||0):journalDateFor(fi)),night:nightOpt(),gallery:galleryOpt()})}
+    {cont:()=>{if(wsave)pendResume(wsave);else if(fsave)fightResume(fsave);else if(unpicked)RouteMap.show(fi,fo,()=>battle())},where:(NIGHT_ON?'The Long Night · ':'')+(unpicked?'':FOES[ORD()].name+' · ')+(NIGHT_ON?'score '+((Night.run()||{}).total||0):journalDateFor(fi)),night:nightOpt(),gallery:galleryOpt()})}
 else if(fi===0&&!/noprelude/.test(location.search)&&!(+QS.get('fight')>1)&&!QS.get('from')){if(!QS.has('notitle')&&!QS.has('fight'))Title.show(opening,{night:nightOpt(),gallery:galleryOpt()});else opening()}requestAnimationFrame(frame);  // a fresh load opens on the title screen
