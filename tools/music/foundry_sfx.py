@@ -14,12 +14,17 @@ from scipy.signal import butter, sosfilt
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.join(ROOT, 'tools', 'music', 'foley_src')
+# Clips whose licence forbids resharing the files (AHTu20's Fantasy SFX sampler: free in games, no redistribution) live here,
+# gitignored; the processed .ogg in audio/sfx_gpt ships in the game. Missing in a fresh container: their sounds are skipped (kept).
+PRIV = os.path.join(ROOT, 'tools', 'music', 'foley_private')
 OUT = os.path.join(ROOT, 'audio', 'sfx_gpt')
 SR = 44100
-TIER = {'s': -7, 'm': -4, 'b': -1}  # peak dBFS: routine board sounds sit low, hits and specials loud
+TIER = {'u': -12, 's': -7, 'm': -4, 'b': -1}  # peak dBFS: routine board sounds sit low, hits and specials loud
 
 def load(name, rate):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SRC, name + '.ogg'), '-ac', '1', '-ar', str(int(SR * rate)),
+    f = os.path.join(SRC, name + '.ogg')
+    if not os.path.exists(f): f = os.path.join(PRIV, name + '.ogg')
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(int(SR * rate)),
                           '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).astype(np.float64)  # resampled at SR*rate, played at SR: pitch and speed x rate
 
@@ -43,26 +48,24 @@ R = {
  'pop1':    takes('s', ['impactPlate_medium_000', 'impactPlate_medium_001', 'impactPlate_medium_002'], 1, 6000, .14, .25),    # Shield: iron plate
  'pop2':    [('s', [('~impactSoft_medium_001', 0, r, 0, 0), ('~impactSoft_heavy_000', 25, r * 1.2, -7, 0), ('impactGlass_light_001', 0, .9, -10, 0)], 4500, 0, .2)
              for r in (1, .9, 1.12)],  # Plus (health): liquid, a potion plopping in a glass vial (stand-in until a real recording)
- 'nudge':   takes('s', ['chip-lay-1', 'chip-lay-2', 'chip-lay-3'], .8, 3500, .1, .15),  # a dragged gem shoves its neighbour one cell
- 'pop3':    takes('s', ['handleCoins2', 'chips-collide-1', 'chips-stack-2'], .9, 7000, .12, .25),                              # Coin: coins
- 'pop4':    takes('s', ['impactMining_000', 'impactMining_001', 'impactMining_002'], 1.1, 5500, .14, .3),                      # Square: masonry
- 'pop5':    takes('s', ['impactTin_medium_000', 'impactTin_medium_001', 'impactTin_medium_002'], .9, 5500, .14, .3),           # Goblet: pewter
- 'gold':    takes('m', ['handleCoins', 'handleCoins2'], 1, 7000, .12, .5),
- 'gold_perfect': ('m', [('handleCoins', 0, 1, 0, 0), ('chips-stack-4', 60, .9, -4, 0), ('impactBell_heavy_002', 30, .8, -9, 0)], 6500, 0, .2),
+ 'nudge': takes('s', ['chip-lay-1', 'chip-lay-2', 'chip-lay-3', 'impactSoft_medium_000'], .8, 3500, .1, .15),  # d: Jamil's pick
+ 'gold': takes('m', ['coin_pickup_01', 'coins_pouch_01'], 1, 7000, .12),  # Jamil's audition picks (5 Dec, Fantasy SFX sampler)
+ 'gold_perfect': ('m', [('coins_pouch_01', 0, 1, 0, 0), ('impactBell_heavy_002', 30, .8, -12, 0)], 7000, 0, .2),
  'forge':   ('b', [('impactMetal_medium_000', 0, .9, 0, 0), ('metalLatch', 40, 1, -4, 0), ('impactPunch_heavy_001', 0, .7, -4, 0)], 6000, .6, .22),
  'fizzle':  ('s', [('impactSoft_medium_001', 0, .9, 0, 0), ('cloth1', 0, 1, -6, 0)], 4000, 0, .12),
- 'sling':   ('m', [('beltHandle1', 0, 1, 0, 0)], 6000, 0, .1),
+ 'sling': ('m', [('sword_swing_02', 0, 1, 0, 0)], 7000, 0, .1),
  'bucket':  ('m', [('metalPot2', 0, 1, 0, 0), ('impactBell_heavy_001', 60, .7, -10, 0)], 5000, .3, .22),
  'clunk':   takes('s', ['impactPlank_medium_000', 'impactPlank_medium_001'], .85, 2500, .12, .3),  # "not yet": a dull muffled thud
  'snap':    ('s', [('metalLatch', 0, 1, 0, 0)], 6000, 0, .12),
  'spill':   ('s', [('impactMining_003', 0, .9, 0, .4)], 5000, 0, .14),
- 'hit':     [('b', [('impactPunch_medium_000', 0, 1, 0, 0), ('impactPlate_light_000', 20, 1, -8, .25)], 6000, .4, .16),
+ 'hit': [('b', [('impactPunch_medium_000', 0, 1, 0, 0), ('impactPlate_light_000', 20, 1, -8, .25)], 6000, .4, .16),
              ('b', [('impactPunch_heavy_001', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 10, 1, -10, 0)], 6000, .4, .16),
-             ('b', [('impactPunch_heavy_003', 0, 1, 0, 0), ('impactPlate_light_002', 15, 1, -9, .25)], 6000, .4, .16)],
+             ('b', [('impactPunch_heavy_003', 0, 1, 0, 0), ('impactPlate_light_002', 15, 1, -9, .25)], 6000, .4, .16),
+             ('b', [('impactPunch_heavy_000', 0, 1, 0, 0)], 6000, .4, .16)],  # d: Jamil's pick
  'crush':   ('b', [('impactPlate_heavy_000', 0, 1, 0, 0), ('impactMetal_heavy_002', 15, 1, -3, 0), ('impactPunch_heavy_001', 0, .7, -3, 0)], 6000, .7, .2),
  'anvil':   ('b', [('impactMetal_heavy_000', 0, 1, 0, 0), ('impactBell_heavy_003', 0, .8, -7, 0)], 5500, .5, .22),
  'boom':    ('b', [('impactPunch_heavy_001', 0, .75, 0, 0), ('impactWood_heavy_000', 10, .7, -3, 0), ('impactMining_002', 0, .7, -6, .5)], 4500, .8, .25),
- 'vial':    ('m', [('impactGlass_heavy_001', 0, .9, 0, 0)], 5500, 0, .16),
+ 'vial': ('m', [('slime_01', 0, 1, 0, 0)], 6000, 0, .16),
  'drain':   ('m', [('cloth1', 0, .7, 0, 0), ('metalPot2', 0, .6, -10, 0)], 3500, 0, .25),
  'bell':    ('b', [('impactBell_heavy_001', 0, .5, 0, 0), ('impactBell_heavy_000', 15, .5, -4, 0)], 3500, .4, .35),  # low toll
  'armour_drop': ('b', [('impactPlate_heavy_002', 0, .95, 0, 0), ('impactMetal_heavy_000', 90, .9, -4, 0), ('dropLeather', 40, .9, -6, 0)], 5500, .4, .2),
@@ -70,17 +73,26 @@ R = {
  'curse':   ('m', [('impactBell_heavy_000', 0, .45, 0, 0)], 1500, .3, .35),
  'eldritch':('m', [('impactBell_heavy_001', 0, .4, 0, 0), ('cloth1', 0, .6, -6, 0)], 1200, .3, .35),
  'feathers':('s', [('cloth1', 0, 1, 0, 0), ('bookFlip1', 40, 1.2, -4, 0)], 5000, 0, .14),
- 'foe_heal':('m', [('impactSoft_medium_001', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .7, -12, 0)], 3500, 0, .25),
+ 'foe_heal': ('m', [('heal_01', 0, 1, 0, 0)], 6000, 0, .22),  # played at .84 in game.js: the foe's heal, deeper
  'footstep':takes('s', ['footstep_concrete_000', 'footstep_concrete_002'], .85, 3000, .14),
- 'freeze':  ('m', [('impactGlass_light_000', 0, .7, 0, 0), ('impactGlass_heavy_001', 20, .6, -6, 0)], 5000, 0, .22),
- 'heal':    ('m', [('cloth1', 0, 1, 0, 0), ('impactBell_heavy_002', 0, .8, -14, 0)], 4000, 0, .22),
- 'portal':  ('b', [('impactMining_002', 0, .6, 0, 0), ('impactBell_heavy_001', 0, .45, -10, 0)], 3500, .5, .3),
+ 'freeze': ('m', [('ice_spell_02', 0, 1, 0, 0)], 7000, 0, .22),
+ 'heal': ('m', [('heal_01', 0, 1, 0, 0)], 7000, 0, .2),
+ 'portal': ('b', [('lightning_01', 0, .85, 0, 0)], 5000, .3, .28),
  'power_full': ('m', [('metalLatch', 0, 1, 0, 0), ('impactBell_heavy_003', 30, .9, -10, 0)], 5500, 0, .18),
  'star':    ('s', [('impactGlass_light_002', 0, .8, 0, 0)], 6000, 0, .16),
- 'summon':  ('m', [('clothBelt', 0, .8, 0, 0), ('impactPunch_heavy_001', 0, .6, -6, 0)], 4500, .3, .2),
+ 'summon': ('m', [('lightning_01', 0, 1, 0, 0)], 6500, 0, .22),
  'ward':    ('m', [('impactPlate_medium_003', 0, .8, 0, 0), ('impactBell_heavy_002', 0, .6, -12, 0)], 4500, 0, .2),
- 'ward_block': ('m', [('impactPlate_heavy_000', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 0, 1, -6, 0)], 6000, .3, .16),
+ 'ward_block': [('m', [('impactPlate_heavy_000', 0, 1.1, 0, 0), ('impactMetal_heavy_002', 0, 1, -6, 0)], 6000, .3, .16),
+                ('m', [('impactBell_heavy_002', 0, 1, 0, 0)], 6000, .2, .22)],  # b: Jamil's pick
  'wind':    ('m', [('cloth1', 0, .5, 0, 0), ('clothBelt', 80, .5, -3, 0)], 2500, 0, .3),
+ 'swing':    ('s', [('sword_swing_02', 0, 1.05, 0, 0)], 6000, 0, .1),  # under every foe blow
+ 'slinghit': ('m', [('impactWood_medium_002', 0, 1, 0, 0)], 6000, .2, .16),
+ 'rubble':   ('b', [('impactMining_003', 0, 1, 0, 0)], 5500, .3, .2),
+ 'book':     ('s', [('bookFlip2', 0, 1, 0, 0)], 7000, 0, .08),
+ 'belt':     ('s', [('beltHandle1', 0, 1, 0, 0)], 7000, 0, .08),
+ 'door':     ('m', [('doorOpen_1', 0, 1, 0, 0)], 5000, 0, .25),
+ 'tap':      ('u', [('click_002', 0, 1, 0, 0)], 8000, 0, 0),  # buttons: dry, quiet
+ 'tap_soft': ('u', [('click_soft_01', 0, 1, 0, 0)], 7000, 0, 0),
 }
 
 def plop(x, f0=380, f1=1150, ms=70, q=9):
@@ -91,6 +103,8 @@ def plop(x, f0=380, f1=1150, ms=70, q=9):
         b0, b2, a1, a2 = al / a0, -al / a0, -2 * np.cos(w) / a0, (1 - al) / a0
         v = x[n] - a1 * z1 - a2 * z2; y[n] = b0 * v + b2 * z2; z2, z1 = z1, v
     return y
+
+TRIM = {'gold_a': -4, 'nudge_d': -4, 'ward_block_b': -2}  # dB, measured 5 Dec (ebur128 momentary max)
 
 def build(name, spec):
     tier, layers, lp, weight, wet = spec
@@ -112,6 +126,7 @@ def build(name, spec):
     k = np.flatnonzero(np.abs(y) > np.max(np.abs(y)) * 10 ** (-55 / 20)); y = y[:k[-1] + 1]
     f = min(len(y), int(.03 * SR)); y[-f:] *= np.linspace(1, 0, f)
     y = y / np.max(np.abs(y)) * 10 ** (TIER[tier] / 20)
+    y *= 10 ** (TRIM.get(name, 0) / 20)  # takes of one sound evened out by loudness (peak alone left them 2-4 dB apart)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libvorbis', '-q:a', '4',
                     os.path.join(OUT, name + '.ogg')], input=y.astype(np.float32).tobytes(), check=True)
 

@@ -14,7 +14,9 @@ When back: read the "Log while Claude was away" section at the end of `AGENTS.md
 - Weak phones (Mali-G57 class): no live shadowBlur, no CSS/canvas filters, capped particles, music streamed via `<audio>`.
 - Art: gothic SotN-inspired pixel art, palette-only (`js/palette.js`), one pixel size, never CSS-scale/rotate pixel art.
 - Audio: gothic lofi breakcore, D harmonic minor; sound effects = the one Remix set (real Kenney CC0 foley, `tools/music/foundry_sfx.py` → audio/sfx_gpt;
-  old Original set and its switch deleted 1 Dec); caw/bark/hiss/poison still synth in audio/sfx. Falling gems clack in their own material on landing (Sfx.land).
+  old Original set and its switch deleted 1 Dec); caw/bark/hiss/poison still synth in audio/sfx.
+  5 Dec: Jamil's audition picks (audio/try, audio/try2; tools/music/audition.py) are specs in foundry_sfx.py, same room chain; Fantasy SFX
+  sampler sources sit gitignored in tools/music/foley_private (no-redistribution licence: re-upload to rebuild them); levels in audio.js EXTRA + TRIM. Falling gems clack in their own material on landing (Sfx.land).
 - Visual signposting over text tutorials. `TEST_SLINGS` stays off.
 
 ## File map (classic scripts, load order = index.html)
