@@ -1,0 +1,40 @@
+STORE FEATURE GRAPHIC: two replies (attach every file in this pack)
+
+Paint the Google Play feature graphic (the wide banner on the store page) for a gothic pixel-art match-3 battle game,
+"Gothic Match R". It is the landscape companion of the game's title screen, 1_title_style.png: the SAME scene, the
+SAME style, colours, lettering and mood, recomposed for a wide frame. Match 1_title_style.png closely in style.
+
+LESS DETAIL THAN USUAL (important)
+- Use noticeably LESS fine detail than you normally would. Big simple shapes, broad flat areas of colour, few small
+  marks. No texture on grass, rock, cloth or water beyond a few deliberate shapes. No tiny stones, blades of grass,
+  planks, roof tiles or window frames drawn one by one. Simplify every object to its readable silhouette plus 2-3
+  flat tones. When in doubt, leave it out. The banner is seen small on a phone: it must read at a glance.
+
+SIZE AND PIXELS
+- Exactly 1024 x 500 pixels. It is pixel art of 256 x 125 art pixels, each art pixel a clean 4 x 4 block.
+- ONE pixel size everywhere, lettering included. Hard edges, flat shading, no soft gradients, no blur, no glow haze,
+  no grain or noise, no painterly texture.
+- Use only the colours in 5_palette.txt.
+
+LAYOUT (4_layout_ref.png; keep everything important inside the red safe area, the store may crop the edges)
+- A, left: the lettering "Gothic Match R" on two lines ("Gothic" above, "Match R" below), as in 1_title_style.png,
+  with its slim gold filigree above and below, over dark night sky and the dark hill.
+- B, centre-right foreground: the Envoy (3_raphon_back.png), ALONE, seen from BEHIND, looking right, down at the town
+  and the bay: deep navy hooded cloak, hood UP, brown leather satchel. No face, no hair, no halo. Beside them the
+  abandoned merchant's cart tipped on its side, a wheel off, a few crates, a cask and a sack spilled (just a few big
+  shapes). No horse, no people, no blood.
+- C, right: the view from 1_title_style.png: the old town of timber-framed houses with a few warm lit windows, the
+  castle ruin on its hill, the ruined chapel, the long ropewalk shed, the bay, the cliff with the GREEN-glowing cave
+  mouth, the island fort with one brazier. The geography follows 2_route_map.png. On the cliff, below the skyline,
+  one tiny dark standing figure (the watcher), barely noticeable.
+- D, bottom: dark hillside; the pale road starts at the Envoy's feet and winds down toward the town.
+- Sky: a THIN waxing crescent moon lit on its RIGHT side (a narrow sliver, never full), a few low clouds, few stars.
+  Cool blue moonlight; warm gold only in the town's windows; the cave's green the one eerie light.
+
+REPLY 2 (after the first): the SAME image, every pixel identical, with the lettering and filigree removed and the sky
+and hill painted in where they were.
+
+DO NOT
+- No text other than the title, no logo badges, no UI, no buttons, no frame or border, no signature or watermark.
+- No blood, no gore. Only one traveller. No halo or wings. No face visible on the Envoy.
+- No full moon. No likeness of any real town, street or person.
