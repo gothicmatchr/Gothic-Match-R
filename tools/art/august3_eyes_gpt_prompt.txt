@@ -1,0 +1,14 @@
+ATTACH: august3_w0_gpt.png (your own sheet from before) and august3_eyes_closeup.png (a close-up of his face as it is now).
+
+This is the sheet you painted earlier: one warrior, six poses in a 3x2 grid on flat magenta (idle, wind-up, strike / hurt, defeated, thrust).
+
+One change only: OPEN HIS EYES. In the close-up his eyes read as closed: heavy lids, dark slits, no whites. Paint them clearly open:
+- visible whites (clean, neutral white, not cream or orange) on both sides of a brown iris, with a dark pupil and a thin dark upper lid line
+- a steady, calm gaze straight at the viewer in idle (top left) and thrust (bottom right); fierce and focused, still clearly open, in wind-up and strike (top middle, top right)
+- hurt (bottom left): eyes narrowed in pain, but the whites still show a little; defeated (bottom middle): eyes open, looking down
+- the eyes must read at small size: keep them simple, a few clean pixels each, the same pixel-art style as the rest of the face
+
+Change NOTHING else. Same sheet size, same grid, same magenta background, the same poses, positions, framing and scale, the same armour,
+braids, beard, sword, colours and lighting. Do not redraw or move the body, the head or the sword; only the eyes (and the lids touching them).
+
+Reply with the whole edited sheet as one image.
