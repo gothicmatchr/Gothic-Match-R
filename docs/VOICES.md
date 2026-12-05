@@ -20,7 +20,7 @@ scene) is fine as it is: never edit it.
   cleave (Aisling's chain line); flinch lines react to the blow itself.
 - Keep the structure: `ask`/`then`/`if`/`fx` nodes, keys, reply counts. A reply label is Raphon speaking: short too.
 - **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
-  (Poor Jack, Harrow, Keller, Varro, Oren, Miguel, Isolde, the grey men) react to the force, never ask "what are you".
+  (Poor Jack, Harrow, Keller, Varro, Oren, Isolde, the grey men) react to the force, never ask "what are you".
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
   CHILD"); angels have no gender; August wears a bearded man's form, so calling him "he" is fine where "they" would read oddly (Jamil 5 Dec); **nobody can tell what Raphon or Zabulon are: never he/she for either** (name, "this one", envoy); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
 
@@ -47,7 +47,7 @@ scene) is fine as it is: never edit it.
 - **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,
   unimpressed; sea dialect (ye, yer, ta).
 - **Warlord Dask**: intelligent, courtly; hopes he can sway the player (reasons, offers, flatters).
-- **Miguel Alberto Ibarra**: surprised, interrupted, belligerent: nobody should be on his rock. Plain English; Spanish only rarely and low-key (Dios, madre), never as a caricature (Jamil 5 Dec).
+- **Miguel Alberto Ibarra** (Jamil 5 Dec): the Church's man, high up, sent to see if this coast needs a false relic burned out again. Ready to call the Church's might but can't work out what this is (August on the cliffs, Dask genuinely powerful and in it, with Oren and Harrow). Attacks Raphon out of surprise, taking Raphon for a cultist. Beaten, can choose to warn the Cardinal without orders (flag `warned`: one line in the ending). Plain English; Spanish only rarely and low-key (Dios, madre), never as a caricature (Jamil 5 Dec).
 - **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again.
@@ -66,8 +66,7 @@ scene) is fine as it is: never edit it.
 - Seeds, early to late: Poor Jack's "Andi" slip; Harrow "Jack sent you?", "hired swords", "The Captain's rum"; Keller "the grey
   men never touch them"; Andressa minding Kostya (prelude), Kostya's "Isolde? A cousin"; Oren names Harrow; Lorcan names
   his crew; Isolde says it plainly (all four took the contract); Aisling "I hired swords; love bought them back".
-- **Dask** is the power Harrow and Oren answer to: a smuggling operation up and down the Channel. **Miguel** speaks for bigger
-  factions in Europe ("powers across the water"); never say more than that (Jamil 4 Dec).
+- **Dask** is the power Harrow and Oren answer to: a smuggling operation up and down the Channel. **Miguel** is the Church's own man, watching the coast from the island (Jamil 5 Dec; was "powers across the water").
 
 ## On-board text is Raphon's thoughts (Jamil)
 Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and
