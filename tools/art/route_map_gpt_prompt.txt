@@ -1,0 +1,38 @@
+ROUTE MAP: one image (attach: route_map_layout_ref.png, backdrop_style_ref.png, palette.txt)
+
+Paint the map of a small Victorian-gothic English coast at night, seen from straight above like an old sea chart,
+as crisp pixel art in the same style as backdrop_style_ref.png. It is the road map of a pixel-art game: the player
+picks their next road on it. Use only the colours listed in palette.txt.
+
+SIZE AND PIXELS
+- Exactly 1152 x 792 pixels. It is pixel art of 192 x 132 art pixels, each art pixel a clean 6 x 6 block.
+- Flat shading, 3-4 tones per material, hard edges, no soft gradients, no blur, no grain or noise, no painterly texture.
+
+LAYOUT (follow route_map_layout_ref.png closely; it is only a guide, repaint it properly)
+- Land on the left, the sea on the right, the coastline where the reference has it, with pale surf along it.
+  A bay at the bottom right, closed in by a headland on the far right. A small rocky island out at sea (12).
+- Each numbered red circle is a place. Paint a SMALL landmark centred exactly on each circle, about 8-12 art pixels
+  across (48-72 real pixels), each with one tiny lit window, lamp or fire so it reads at night:
+  1 old town: a cluster of steep timber-framed roofs in narrow lanes, a castle ruin on the hill just above
+  2 a single old inn among the roofs, a little apart
+  3 the ropewalk: one very long, low, narrow shed
+  4 a pale track crossing salt marsh (pools, reeds)
+  5 a ruined chapel on the cliff top, broken gable, by the cliff edge
+  6 a road along the cliff top: only the cliff edge and a lone milestone, nothing built
+  7 a small shingle cove cut into the cliffs, a dark ship at anchor in it
+  8 a squat stone counting house behind a walled yard
+  9 a track winding down toward the bay
+  10 reeds and mudflats along the bay shore, a few weir stakes
+  11 a dark cave mouth in the bay cliff with a faint green glow inside
+  12 a small stone fort on the island, a brazier on its wall
+  13 the bay's black water: just a darker patch and a faint ring of ripples, nothing visible under it
+  14 a tall gothic cathedral spire on the far headland, lit windows
+- Between the places: open moorland, low hills, a few trees, cliffs along the coast. Keep it quiet and dark so small
+  gold lines and icons drawn on top later stay readable. No roads or paths between the places (the game draws those).
+- Moonlight from the upper right: cool blue-grey light on the sea, a few glints on the water. No moon in the picture.
+
+DO NOT
+- No text, letters, numbers, labels, compass rose, border, frame, legend or paper edges.
+- Remove the red circles, numbers and labels of the reference completely.
+- No characters, no people, no animals.
+- No likeness of any real town or street.
