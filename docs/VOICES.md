@@ -47,7 +47,7 @@ scene) is fine as it is: never edit it.
 - **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,
   unimpressed; sea dialect (ye, yer, ta).
 - **Warlord Dask**: intelligent, courtly; hopes he can sway the player (reasons, offers, flatters).
-- **Miguel Alberto Ibarra**: surprised, interrupted, belligerent: nobody should be on his rock; Spanish words.
+- **Miguel Alberto Ibarra**: surprised, interrupted, belligerent: nobody should be on his rock. Plain English; Spanish only rarely and low-key (Dios, madre), never as a caricature (Jamil 5 Dec).
 - **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again.

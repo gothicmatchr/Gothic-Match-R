@@ -2342,14 +2342,14 @@ const NIGHT_AGAIN={Jack:["You again. ...I've nothin' left to take.","Back for mo
   August3:["You again. ...Be quick about it.","Again, envoy. The water won't wait for us."],
   Oren:["Ye again.","Thought the sea had ye."],
   Dask:["You return. Perhaps now you'll hear my offer.","Welcome back. Your page in the ledger stayed open."],
-  Miguel:["¡Otra vez! My rock. Mine!","You! Again! Nobody comes twice!"],
+  Miguel:["Again! My rock. Mine!","You! Again! Nobody comes twice!"],
   Gang:["Again. Same job.","We were told you'd come back."],
   Isolde:["You again. Make it quick. Jack's waiting.","I got out alive once. Twice, then."],
   Aisling:["Back again? Did you miss me?","Angel. Why do you keep coming back?"],
   Zabulon:["You again. The tide returns too. Tedious.","Again. Even the sea tires of you."]};
 const NIGHT_KEEP={Jack:"That's my lantern. ...Keep it lit, then.",Lorcan:"That's my flask. Andi gave me that.",Harrow:"Is that my mark? Oi. That's mine.",
   Kell:"That's my candle. I'm glad someone has it.",Varro:"My revolver! Careful. It pulls left.",Morwen:"My vitriol. Does it burn you yet?",
-  Oren:"That's my chest. Ye'll want the brown bottle.",Dask:"My gifts suit you. I did say we'd get along.",Miguel:"¡Mi cuerno! My powder horn! ¡Ladrón!",
+  Oren:"That's my chest. Ye'll want the brown bottle.",Dask:"My gifts suit you. I did say we'd get along.",Miguel:"My powder horn! Thief!",
   Isolde:"That's my jerkin. Jack bought me that.",Aisling:"My salt, angel. What will you change?"};
 function nightLine(){const k=foe.key,R=Night.run()||{},kept=R.kept||[];
   const mine=Prog.p.equipped.some(id=>{const f=RELICS[id]&&RELICS[id].from;return f&&(f===k||FOES.some(F=>F.key===k&&F.name===f))});

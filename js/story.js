@@ -182,14 +182,14 @@ const STORY={
             {l:"Keep my gold.",then:[{s:'npc',t:"Then the island keeps its secrets. The offer stands."}]}]}],
         else:[{s:'you',t:"I don't have that kind of gold."},{s:'npc',t:"Then the island keeps its secrets."}]},
       {s:'you',t:"Then that is where I'm going."}]},
-    Miguel:{plain:{h:'Miguel Ibarra, beaten',t:"On the island fort, Miguel Alberto Ibarra, sent by masters in Spain, lowered his rapier and let me go. He would say nothing of Aisling.",lines:[{s:'npc',t:"Go! Take Dask's boat and get off my rock. I have said nothing, ¿entiendes? Nada."},{fx:{gold:40}}]},
+    Miguel:{plain:{h:'Miguel Ibarra, beaten',t:"On the island fort, Miguel Alberto Ibarra, sent by masters in Spain, lowered his rapier and let me go. He would say nothing of Aisling.",lines:[{s:'npc',t:"Go! Take Dask's boat and get off my rock. I have said nothing, understand? Nothing."},{fx:{gold:40}}]},
       h:'Miguel Alberto Ibarra',t:"On the island fort, Miguel Alberto Ibarra, who guards the cult's secrets, told me who Aisling was before the glass: a fisherman's daughter from this coast; the sea took her father and brothers, the Church her mother, and a higher power, from somewhere far above, put the relic in her hands.",lines:[
-      {s:'npc',t:"¡Basta! My cuera in ribbons, my men on the floor. Ask, then."},
+      {s:'npc',t:"Enough! My cuera in ribbons, my men on the floor. Ask, then."},
       {s:'npc',t:"Aisling was born on this coast. A fisherman's daughter. The sea took her father and her brothers in one night. The Church took her mother the next spring."},
       {s:'npc',t:"She went down to the water every evening after, to ask it why. One evening, she says, something answered."},
-      {ask:[{l:"Who answered her?",fx:{relic:'shuffle'},then:[{s:'npc',t:"Not the sea. Only her own anger, year on year. Then help came from higher up, she says. Much higher."},{s:'npc',t:"Toma. A powder horn from my gunners. You will think of something."}]},
-            {l:"And the relic?",fx:{item:'draught'},then:[{s:'npc',t:"The glass was given to her. Not found, not stolen. Put in her hands, she says, by someone from very high up."},{s:'npc',t:"Toma. A draught from the fort's surgeon. You will need it more than I."}]}]},
-      {s:'npc',t:"She believes it. ¡Dios! So do I. That frightens me."},
+      {ask:[{l:"Who answered her?",fx:{relic:'shuffle'},then:[{s:'npc',t:"Not the sea. Only her own anger, year on year. Then help came from higher up, she says. Much higher."},{s:'npc',t:"Here. A powder horn from my gunners. You will think of something."}]},
+            {l:"And the relic?",fx:{item:'draught'},then:[{s:'npc',t:"The glass was given to her. Not found, not stolen. Put in her hands, she says, by someone from very high up."},{s:'npc',t:"Here. A draught from the fort's surgeon. You will need it more than I."}]}]},
+      {s:'npc',t:"She believes it. Madre de Dios, so do I. That frightens me."},
       {s:'npc',t:"My masters in Spain sent me to watch her. I stayed because I have seen what she can do. Go to the chapel if you must. You will fight her. Fear what stands behind her."},
       {s:'you',t:"Then I'll meet what stands behind her."}]}}};
 // milestone relics: the first time each enemy is soundly beaten (every armour piece stripped)
