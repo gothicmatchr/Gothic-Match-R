@@ -4,12 +4,13 @@
 // The board is carved stone with gold studs, and panels get a gold 9-slice frame (CSS var --frame).
 // gem skins (Jamil 5 Dec: secrets for the store page): a secret unlocks an alternate gem sheet, Options > Gems switches it.
 // Unlocks are permanent, in their own key (gothicmatchr-skins), so a new journey keeps them. Same 9-gem layout as img/gems.png.
-const GEMSKINS={cathedral:{n:'Cathedral',src:'img/gems_cathedral.png',from:'Miguel'}};  // GPT 5 Dec, hues swapped to each kind's colour (import_gems.py --swap)
+const GEMSKINS={classic:{n:'Classic',src:'img/gems_classic.png',free:1,lift:1,core:'red'},  // the pre-5 Dec set, always free (Jamil)
+  cathedral:{n:'Cathedral',src:'img/gems_cathedral.png',from:'Miguel'}};  // GPT 5 Dec, hues swapped to each kind's colour (import_gems.py --swap)
 const Skins=(()=>{const K='gothicmatchr-skins';let s;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||typeof s!=='object')s={};
-  s.own=Array.isArray(s.own)?s.own.map(k=>k==='reliquary'?'cathedral':k).filter(k=>GEMSKINS[k]):[];if(s.on==='reliquary')s.on='cathedral';if(!s.own.includes(s.on))s.on='';const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
-  return{list:()=>Object.keys(GEMSKINS),own:k=>s.own.includes(k),get on(){return s.on},
-    unlock(k){if(!GEMSKINS[k]||s.own.includes(k))return false;s.own.push(k);save();return true},
-    use(k){s.on=s.own.includes(k)?k:'';save();if(window.loadGems)loadGems()}}})();
+  s.own=Array.isArray(s.own)?s.own.map(k=>k==='reliquary'?'cathedral':k).filter(k=>GEMSKINS[k]):[];if(s.on==='reliquary')s.on='cathedral';const has=k=>!!GEMSKINS[k]&&(GEMSKINS[k].free||s.own.includes(k));if(!has(s.on))s.on='';const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+  return{list:()=>Object.keys(GEMSKINS),own:has,get on(){return s.on},
+    unlock(k){if(!GEMSKINS[k]||GEMSKINS[k].free||s.own.includes(k))return false;s.own.push(k);save();return true},
+    use(k){s.on=has(k)?k:'';save();if(window.loadGems)loadGems()}}})();
 (()=>{if(!ART2)return;
 const GS=28,LX=-.62,LY=-.78,R_=RAMPS;
 const hexv=h=>{const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]};
@@ -136,8 +137,8 @@ if(GEMIMG){GEMIMG.onload=()=>{for(const k in cache)delete cache[k];try{resize();
 // the Diamond (enemy gem) on the dark board (Jamil, Royal Match study): its obsidian body lifted a step, a pale silver rim
 // lit top-left, then a black outline outside it, so it never reads as an empty tile. ?gems=old keeps it as painted.
 // 5 Dec (Jamil: "blacker"): the gothic set's Diamond has its own iron rim, so it is drawn as painted; the lift stays for older sheets (LIFT_DIA).
-const LIFT_DIA=false;
-function liftDiamond(c){if(!LIFT_DIA||/[?&]gems=old/.test(location.search))return c;const x=c.getContext('2d'),im=x.getImageData(0,0,GS,GS),d=im.data,O=R_.obsidian,UP={};
+const LIFT_DIA=()=>!!(Skins.on&&GEMSKINS[Skins.on].lift);  // the Classic sheet keeps it
+function liftDiamond(c){if(!LIFT_DIA()||/[?&]gems=old/.test(location.search))return c;const x=c.getContext('2d'),im=x.getImageData(0,0,GS,GS),d=im.data,O=R_.obsidian,UP={};
   for(let i=1;i<O.length;i++)UP[O[i-1]]=O[i];UP[O[O.length-1]]=R_.silver[3];const hx=i=>'#'+((d[i]<<16)|(d[i+1]<<8)|d[i+2]).toString(16).padStart(6,'0'),on=i=>i>=0&&i<GS*GS&&d[i*4+3]>0,set=(i,h)=>{const v=parseInt(h.slice(1),16);d[i*4]=v>>16;d[i*4+1]=(v>>8)&255;d[i*4+2]=v&255;d[i*4+3]=255};
   const was=[...Array(GS*GS)].map((_,i)=>on(i));
   for(let i=0;i<GS*GS;i++){if(!was[i])continue;const X=i%GS,Y=(i-X)/GS,edge=!(X>0&&was[i-1])||!(X<GS-1&&was[i+1])||!(Y>0&&was[i-GS])||!(Y<GS-1&&was[i+GS]);

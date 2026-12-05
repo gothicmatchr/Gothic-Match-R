@@ -156,8 +156,8 @@ function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.cr
   if(logMode==='report'){const d=document.createElement('div');d.className='l rep';d.textContent=logText();f.appendChild(d);L.appendChild(f);L.scrollTop=L.scrollHeight;return}
   for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}{const t=ErrLog.text();if(t){const d=document.createElement('div');d.className='l rep';d.textContent=t;f.appendChild(d)}}L.appendChild(f);L.scrollTop=L.scrollHeight}
 $('journalBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open()});
-// Options > Gems: "Secret" (disabled) until a skin is found, then cycles Classic and the found skins
-function gemRow(){const own=Skins.list().filter(Skins.own),b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Gothic';b.disabled=!own.length;b.textContent=own.length?'Switch':'Secret'}
+// Options > Gems: Switch cycles Gothic (default), Classic (always free) and any secret skins found
+function gemRow(){const b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Gothic';b.disabled=false;b.textContent='Switch'}  // Gothic, Classic (free), then secrets once found
 $('gemBtn').addEventListener('click',()=>{const o=['',...Skins.list().filter(Skins.own)];Skins.use(o[(o.indexOf(Skins.on)+1)%o.length]);gemRow()});gemRow();
 $('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
 $('logClose').addEventListener('click',()=>{$('logView').hidden=true});
@@ -423,12 +423,12 @@ let hoardSaid=false;
 function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
 // the Diamond's core (Jamil): a pale cold heart (5 Dec: red read too close to the Goblet's wine) that softly pulses (a slow 2.4 s breath, each gem out of step; never
 // flashes). Whole art pixels over the gem art, code-drawn or imported.
-function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
+function diamondCore(g){const C=Skins.on&&GEMSKINS[Skins.on].core==='red'?['#9a2a2e','#c24a44','#e07a60','#ffd0b0']:['#6f86ab','#8fa6c8','#c4d2e6','#eef2f8'],u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
   k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u,lit=g.unlit?0:g.litAt?Math.min(1,(performance.now()-g.litAt)/LIT_MS):1;if(!lit)return;
-  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle='#6f86ab';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
-  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle='#8fa6c8';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
-  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle='#c4d2e6';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
-  ctx.globalAlpha=lit*.5*k;ctx.fillStyle='#eef2f8';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
+  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle=C[0];ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
+  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle=C[1];ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
+  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle=C[2];ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
+  ctx.globalAlpha=lit*.5*k;ctx.fillStyle=C[3];ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
 // a cleave gem's wear: frost while a counter has it frozen (whole art pixels). Its age shows in its light pool (hd2d.js, dims each turn)
 // and, on its last turn, a guttering shiver (cleaveShiver; Jamil 4 Dec: the hairline cracks looked janky)
 // Cross cleave mark: gold arrowheads on its left and right edges (it cleaves sideways too); no text (signposting rule)

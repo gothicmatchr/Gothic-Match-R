@@ -90,7 +90,7 @@ store assets, privacy policy, closed test).
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
 - **5 Dec, gem skins (secrets for the store page):** GEMSKINS/Skins at the top of js/board2.js (unlocks in gothicmatchr-skins, kept across journeys);
-  Options > Gems reads "Secret" until one is found. Cathedral = soundly beat Miguel (win(): GEMSKINS[k].from), told once in the win overlay.
+  Options > Gems cycles Gothic, Classic (free, GEMSKINS free/lift/core red) and found secrets. Cathedral = soundly beat Miguel (win(): GEMSKINS[k].from), told once in the win overlay.
   Default gems = GPT's gothic set (5 Dec; the Diamond drawn as painted, LIFT_DIA false). Cathedral skin: art/raw/gems_cathedral_gpt.png ->
   `python3 tools/art/import_gems.py art/raw/gems_cathedral_gpt.png ramps.json img/gems_cathedral.png --strict --cold0 --swap=2:silver>emerald --swap=3:silver>gold --swap=4:emerald>amethyst` (kind colours kept).
 - **5 Dec, finale rework (Jamil):** Zabulon fights in the drowned chapel (backdrop/light = August3's altar). He rises whole at 25% (rage), then a light falls on August (js/augreturn.js light(), after the first rage); at 0 HP he rises whole again (zabRises) and August, repentant, smites him for SMITE_PART .8 (augreturn.js smite(): August3's bare frames, halo+wings back, bone blade recoloured to gold light, finalBlow on Zabulon), says sorry, player finishes. Script doc (Google Doc 1ikmO5...) holds the new finale lines; story.js/enemies.js not yet imported from it (Jamil to say when). August/Raphon: not family, no 'pup' (memory note).
