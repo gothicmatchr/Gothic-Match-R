@@ -29,6 +29,8 @@ SWAP = [(int(a[7:].split(':')[0]), *a.split(':')[1].split('>')) for a in FLAGS i
 for i, a, b in SWAP:
     if a not in FAM[i]: FAM[i] = [a] + FAM[i]
     FAM[i] = [k for k in FAM[i] if k != 'bone' and not (k == 'gold' and b == 'gold')]  # greys must land on src, not bone; a gold target keeps gold out of the snap
+for a in FLAGS:  # --fam=I:ramp adds a colour family to gem I (5 Dec Diamond tests: the thorn knot is brown)
+    if a.startswith('--fam='): FAM[int(a[6:].split(':')[0])].append(a.split(':')[1])
 hexes = lambda ks: np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ks for c in ramps[k]], float)
 
 im = np.asarray(Image.open(src).convert('RGB'), float)
