@@ -42,7 +42,7 @@ scene) is fine as it is: never edit it.
   magic and a familiar (Silent); pleasure only from pain, hers or anyone's. Close to Aisling somehow (Aisling visits her;
   never say how they met).
 - **Silent** (her crow, renamed from Vesper 3 Dec: "it never chirps"): makes no sound at all (no caws).
-- **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
+- **August**: teasing, dry; calls Raphon "envoy", never pup/brother/kin (Jamil 5 Dec); modern "you". **In the finale, a little nervous about something else** (the time, the
   tide, the bells across the bay: the delay; never say what).
 - **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,
   unimpressed; sea dialect (ye, yer, ta).
