@@ -58,7 +58,11 @@ const Prog=(()=>{
   function finishedRun(){p.runs=(p.runs||0)+1;save()}
   function newRun(){p.owned=[];p.equipped=[];p.wins={};p.trader=false;run={picks:{},next:[],journal:[],allies:[],revived:false};save()}  // nothing outlives a journey (Jamil): relics, wins, the Pedlar, allies
   function revive(){run.revived=true;save()}  // the Envoy's one cheat of death per journey
-  function at(i){if(i===undefined)return run.at||0;run.at=i;save()}  // the route stop to resume at on the next load (0 = no journey to continue)
+  function at(i){if(i===undefined)return run.at||0;run.at=i;if(run.pend&&run.pend.at!==i)run.pend=null;save()}
+  // a result already decided but not yet carried to the next stop (Jamil 5 Dec): a win whose finale/scene was still open, or a fall;
+  // saved the moment it happens, so closing the app never replays a won fight, pays a scene twice or hands back the cheat of death
+  function pend(o){if(o===undefined)return run.pend||null;run.pend=o;save()}
+  function took(){if(run.pend){run.pend.took=1;save()}}  // a scene reward was paid: a resume skips the scene  // the route stop to resume at on the next load (0 = no journey to continue)
   // the journey (Jamil: you don't meet everyone in one run): ROUTE slots, three of them forks chosen on the map (run.picks);
   // an unpicked fork shows its first option until the map is answered. ?fight=N plays FOES[N-1] alone (testing).
   function pickOf(i){const s=ROUTE[i];if(typeof s==='string')return s;if(s.extra)return flag(s.flag)?s.extra:null;  // an extra stop only for those who earned it (the island)
@@ -85,10 +89,10 @@ const Prog=(()=>{
   function takeNext(){const n=run.next;run.next=[];save();return n}
   function beat(key){const first=!p.wins[key];p.wins[key]=(p.wins[key]||0)+1;save();return first}
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
-  function log(entry){run.journal.push(entry);save()}
+  function log(entry){run.journal.push(entry);if(run.pend&&entry&&entry.key===run.pend.key)run.pend.logged=1;save()}
   function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events (Jack's breastplate)
   function five(){p.fives=(p.fives||0)+1;save();return p.fives}  // lifetime fives in a line (ten gild the board's edge)
-  return{save,on,record,five,revive,at,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
+  return{save,on,record,five,revive,at,pend,took,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();
 // the route: fixed stops and forks. Fork 2 offers Oren or whichever of Varro/Morwen you passed by ('*').
 // ROUTE_DAY: the journal date of each stop; the days between are travel, so the finale still falls on 12 August.

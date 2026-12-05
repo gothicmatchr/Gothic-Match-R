@@ -246,7 +246,7 @@ const Story=(()=>{
   function step(){const node=q.shift();if(!node)return end();
     if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'?Prog.beaten(v):k==='flag'?Prog.flag(v):k==='gold'?money>=+v:false;q=[...(ok?node.then:node.else||[]),...q];return step()}
     if(node.reveal){revealed=true;drawEnvoy();Sfx.boom(3);Music.hush(3.5,2.5);  /* silence on purpose: the music cuts at the reveal, then returns */buzz([60,40,120]);return step()}
-    if(node.fx){const t=Prog.apply(node.fx);if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
+    if(node.fx){const t=Prog.apply(node.fx);Prog.took();if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
     if(node.ask)ask(node);else show(node)}
   // the scene stays up until the next foe is built in the same task, so the old speaker never shows in their place
   // a scene that writes a journal entry shows it as a page first (JPage, progress.js), then the game carries on
