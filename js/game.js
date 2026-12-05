@@ -1199,6 +1199,7 @@ function span(line,o,axis){return[0,N-1]}  // force gems no longer block: other 
 const lineOf=(T,axis,i)=>axis==='h'?T[i]:T.map(r=>r[i]);
 // A failed slide (Jamil 4 Dec, craft pass): the gem doesn't just ease home, it lands: squashed flat against the way it came back,
 // a small overshoot on its spring, and the gem it bumps into gives a little.
+let snapT=-1e9;  // a failed slide snaps home at nearly twice the usual speed (Jamil 5 Dec: the bounce back was a tad slow)
 function failedLand(g){const R=g.ret;delete g.ret;if(R.ax==='h'){g.sqx=.2;g.jvx=(g.jvx||0)+R.dir*1.6}else{g.sq=.2;g.jv=(g.jv||0)+R.dir*1.6}
   const X=Math.round(g.x)+(R.ax==='h'?R.dir:0),Y=Math.round(g.y)+(R.ax==='v'?R.dir:0),n=X>=0&&Y>=0&&X<N&&Y<N&&grid[Y][X];
   if(n&&!n.pop){if(R.ax==='h')n.jvx=(n.jvx||0)+R.dir*.9;else n.jv=(n.jv||0)+R.dir*.9}boardDirty=true}
@@ -1992,7 +1993,7 @@ function frame(now){
   if(auraK>.5&&Math.random()<dt*.4*auraK){const fo=$('foe');fo.classList.add('glint');clearTimeout(frame.gt);frame.gt=setTimeout(()=>fo.classList.remove('glint'),450)}Mutt.tick(dt);Vial.tick(dt);
   {const tr=!!foe&&!foe.flees&&(foeHp>0&&foeHp<foe.hp*DANGER&&state!=='over'||state==='scene'&&foeHp<=0);  // beaten foes pant through their scene
    if(tr!==frame.tr){frame.tr=tr;Pose.setTired(tr);$('foe').classList.toggle('tired',tr)}
-    if(tr){const b=Pose.breath();if(b<-.6&&frame.bp>=-.6)breathPuff();frame.bp=b}}{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*16);let settled=true;
+    if(tr){const b=Pose.breath();if(b<-.6&&frame.bp>=-.6)breathPuff();frame.bp=b}}{const ft=(phase==='enemy'||state==='enemy'||state==='enemyAnim'||state==='lackey'||state==='spell')&&state!=='over';if(ft!==frame.ft){frame.ft=ft;cv.parentNode.classList.toggle('foeturn',ft)}}const tg=targets(),kk=1-Math.exp(-dt*(performance.now()-snapT<400?30:16));let settled=true;
   const holdGems=state==='intro'||state==='introDrop';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const g=grid[r][c];if(!g||holdGems)continue;const[tx,ty]=tg[r][c];
@@ -2281,7 +2282,7 @@ function release(e){
   if(D.special&&!D.crush&&D.axis==='h'&&state==='idle'){const T=grid[D.r][t];if(T.t===SP&&!T.x2&&!D.g.x2){crossMerge(D,T);return}}  // cleave onto cleave: a Cross cleave
   setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),D.o,t));
   if(matchesIn(types(),'p').hit.size){Stat.act('you','slide');clearLog();chainN=0;firstStep=true;mvSlide=true;lastMoved=D.g;pendingTurn=true;phase='player';combo=0;state='falling';moveN++}
-  else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8);Sfx.clunk(true);D.g.ret={ax:D.axis,dir:Math.sign(D.o-t)}}  // it slides home and lands with a squash (failedLand)
+  else{setLine(grid,D.axis,D.i,slide(lineOf(grid,D.axis,D.i),t,D.o));buzz(8);Sfx.clunk(true);D.g.ret={ax:D.axis,dir:Math.sign(D.o-t)};snapT=performance.now()}  // it slides home and lands with a squash (failedLand)
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',e=>{if(drag&&drag.sling&&e.pointerId===drag.id&&!slingOk(drag)){setTarget(false);slack(drag);drag=null;return}release(e)});cv.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)release(e)});
 
