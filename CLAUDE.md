@@ -102,10 +102,7 @@ store assets, privacy policy, closed test).
 - **4 Dec, late:** all live on main. Zabulon wings 1.35x (tools/art/zabulon_wings.py); August3 = "August" until the
   declare reveal, "Augustine" after (enemies.js realName; game.js sets it in the declare callback + fightResume, resets on a fresh battle);
   August3 mirror edge thinned to the glass band's outer 7 rows (drawMirror); still-bust code deleted; script pass done; NO thou/thee/thy
-  anywhere (everyone says you; VOICES.md updated); "It didn't take" -> "Nothing changed". Open questions from the script pass (Jamil hasn't
-  answered): Miguel's journal says the relic came "from the deep"/"family drowned" but his lines say "higher up"/mother taken by the Church;
-  Morwen's "why you have not aged a day" (hint or cut?); Zabulon is androgynous now but the journal says "drove him back down"; NOTES still
-  calls Aisling's armour silk (her lines now say gilt). Next candidates: cross-cleave joining animation, Keller's music theme, whites_neutral
+  anywhere (everyone says you; VOICES.md updated); "It didn't take" -> "Nothing changed". Script open questions closed 5 Dec (Jamil's doc import + Claude's continuity pass: Kostya/Keller/Dask/Miguel slips, Kostya's journal no longer assumes the revolver). Next candidates: cross-cleave joining animation, Keller's music theme, whites_neutral
   for other foes, pre-launch checklist.
 - **4 Dec, end of earlier session:** whole frames live for Jack, Harrow, Keller, Varro, Isolde, Morwen, August (+August2 via ART_ALIAS),
   Oren, Dask, Miguel, Grey Men (4 Dec: GPT redesign kept: deep hood, mace, the second man painted in behind = the twin, so Comp skips

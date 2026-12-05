@@ -58,7 +58,7 @@ const ENEMY_LINES={
  Morwen:{intro:["The candles have told me your name.","Come closer. The shadows here want to see you."],
   armour:["My wards crack. They were old when I was young.","You break silver. Silver remembers."],hurt:["Pain is but a door. I know every hinge.","Mm. Again. It is the only thing I still feel.","Mm. Colder things than you have touched me."],
   attack:["The moon guides my hand.","Hush now. Let the dark do its work."],heal:["The night mends what you tear.","Warmth returns to me, as I ask it."],
-  rage:["Enough. Let this hall drink you whole, as it drank me.","Thread by thread, child. I have unpicked older things."],low:["I read you in the cards this morning, but I didn\'t believe.","What made you? Tell me. I have waited so long to see."],beaten:["Mm. The cards spake true after all."],broken:["A new sensation! What are you, that the dark steps aside?"],dread:["No man\'s strength. What walks in your skin, child?","The candles gutter when you strike. They have never.","Ahh. So the cards... I see now."],
+  rage:["Enough. Let this chapel drink you whole, as it drank me.","Thread by thread, child. I have unpicked older things."],low:["I read you in the cards this morning, but I didn\'t believe.","What made you? Tell me. I have waited so long to see."],beaten:["Mm. The cards spake true after all."],broken:["A new sensation! What are you, that the dark steps aside?"],dread:["No man\'s strength. What walks in your skin, child?","The candles gutter when you strike. They have never.","Ahh. So the cards... I see now."],
   lackey:["Silent, my sweet bird... go.","Go on, my dark one. Take a little of their warmth.","Fetch me their heartbeat, Silent."],
   flinch:["Mm. Again."],fall:["Rise, if you can. I have, too often."]},
  August:{triumph:["Still slow on the left.","Again? I can do this all night.","Corner to corner. I taught you that."],
@@ -84,13 +84,13 @@ const ENEMY_LINES={
   flinch:["Agh!"],fall:["Stay down."],lackey:["Wind's turning.","Feel that? Off the sea.","Blow, damn ye."],bomb:["Catch Hell.","Powder's dry.","Burn."],
   triumph:["I'll kill ye.","Told ye.","Yer head next."],taunt:["Move.","Waiting's for the dead.","Drowned men for less."]},
  Dask:{intro:["Welcome, envoy. Do sit. Guests who talk tend to leave.","A guest from the city. How civilised. Let us keep it so."],
-  armour:["A fine cut. My armourer will work.","Mail is only rings, envoy. I have more."],hurt:["Mm. You have manners after all.","Pain is a tutor. I was always a good student."],
+  armour:["A fine cut. My armourer will be busy.","Mail is only rings, envoy. I have more."],hurt:["Mm. You have manners after all.","Pain is a tutor. I was always a good student."],
   attack:["Forgive me. No, I take that back.","I do so hate to rush a guest."],heal:["Patience. The night is young, and so am I.","A moment. Elegance takes effort."],
   rage:["Enough charm. Now see what monster I am.","Kinder men than you refused me, envoy. They burned."],
-  lackey:["A gift from the Lady. I wished not open it.","Let us see what they bottled then.","Now you\'ll suffer the terrible dark."],
+  lackey:["A gift from the Lady. I had hoped not to open it.","Let us see what they bottled then.","Now, the dark. Do forgive me."],
   low:["Ah. So the songs were true. You are the pale one.","Let us be reasonable. Name your price."],
   beaten:["A draw, shall we say? No? ...No, I suppose not."],broken:["Death in a traveller's cloak. I read ledgers, not omens."],
-  dread:["That was not a man's blow. I would know.","How remarkable. How very... alarming.","The old songs sung of a blow like that."],
+  dread:["That was not a man's blow. I would know.","How remarkable. How very... alarming.","The old songs sang of a blow like that."],
   flinch:["Crude. Effective, but crude."],fall:["Stay down, there's a dear. Then we may talk terms."]}};
 // triumph: shouted after a big blow lands. taunt: now and then when the player sits idle on their turn.
 Object.assign(ENEMY_LINES.Varro,{
@@ -107,11 +107,11 @@ Object.assign(ENEMY_LINES.Dask,{
   taunt:["Take your time. I so enjoy watching a mind at work.","Thinking? Good. Think on my offer while you are at it.","I keep a little vial on my desk. Do not make me open it."]});
 // prelude: shown on parchment before each new fight: scene and story only, never their mechanics (Jamil: those are learnt through other dialogue) (or power attack).
 Object.assign(ENEMY_LINES.Varro,{prelude:[
-  "(The coast road at dusk, small sand dunes full of weeds running down to an almost green, foamy sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Kostya of Szarronetska, terror of the coast road and to you!",
-  "(Half-hidden in the dune grass, a young woman with a bow watches you with alertness. That\'ll be Andressa. She keeps Kostya in sight, the way one minds a younger brother near deep water.)",
+  "(The coast road at dusk, small sand dunes full of weeds running down to an almost green, foamy sea. A painted coach waits in the ruts, and a man in a bowler hat steps out before it as if onto a stage.) Halt! You stand before Kostya of Szarronetska, terror of the coast road, and now of you!",
+  "(Half-hidden in the dune grass, a young woman with a bow watches you, unblinking. That\'ll be Andressa. She keeps Kostya in sight, the way one minds a younger brother near deep water.)",
   "Turn out your purse, or run. ...Running is fine, I say. Kostya is a reasonable sort of terror."]});
 Object.assign(ENEMY_LINES.Morwen,{prelude:[
-  "(A half-crumbled chapel on the cliff road. Candles burn in every niche, though no one has climbed up here to light them in years.) I am Sister Morwen. I tended these candles when this chapel was new. Now they tend to me.",
+  "(A half-crumbled chapel on the cliff road. Candles burn in every niche, though no one in Hastinges will say who climbs up here to light them.) I am Sister Morwen. I tended these candles when this chapel was new. Now they tend to me.",
   "(A crow watches from the broken altar. Silent. She has been waiting for you longer than Morwen has.)",
   "You smell of city soot and someone else's errands, child. Let us see what the candles make of you."]});
 Object.assign(ENEMY_LINES.Jack,{prelude:[
@@ -194,12 +194,12 @@ ENEMY_LINES.Kell={intro:["I'm sorry. They'll let me go after this. They promised
   armour:["That cap was the only warm thing they gave me.","Rust. All of it rust. They knew it would be."],hurt:["I've had worse from them. Every morning.","Go on, then. They'll only finish it."],
   attack:["Forgive me.","Please, stay down.","I have to."],heal:["A moment. They never give us one."],
   rage:["They'll beat me either way. Then I'll earn it.","No more sorry. I want to go home."],
-  low:["If one crate goes missing, so do I. Do you understand that??","Let me go home. That's all I asked them."],flinch:["Agh!"],
+  low:["If one crate goes missing, so do I. Do you understand that?","Let me go home. That's all I asked them."],flinch:["Agh!"],
   triumph:["I didn't know I could do that.","Is that enough? Will they let me go now?"],taunt:["Please decide. They're watching from the loft.","The carts come at midnight. Don't be here."],
-  dread:["Nobody hits like that. That\'s strange.","I'm a city clerk. You're not."],beaten:["Enough. Enough. I'm done."],broken:["Bare as the day they took me. Let me go."],
+  dread:["Nobody hits like that. Nobody.","I'm a city clerk. You're not."],beaten:["Enough. Enough. I'm done."],broken:["Bare as the day they took me. Let me go."],
   lackey:["Take them. Every one.","The grey men's trick. God forgive me, it works.","Fly, then."],smash:["Out of my way!","Clear the floor!","Sorry. Sorry."],shove:["Go away!","Back! Get back!","Just leave me be."],
   prelude:["(The ropewalk at the edge of Hastinges: a shed a furlong long, lit by one lamp. Crates with Gilt Anchor seals wait for the carts. A man in a tweed cap and a rusted breastplate stands guard, gripping a club as if he has never held one.)",
-    "Not another step. One crate gone without their say, and they'll have it out of my hide. Keep the carts safe tonight, they said, and they let me go.",
+    "Not another step. One crate gone without their say, and they'll have it out of my hide. Keep the carts safe tonight, they said, and they'll let me go.",
     "So please. Turn round. I want to go home."]};
 // Smilin' Harrow: nasty, cocky, thinks nothing can kill him. Uses whatever's to hand: a broken bottle, a chair leg, the fire poker.
 ENEMY_LINES.Gang={intro:["That\'s the one. Get round \'em.","We ain't here to win. Just to keep you."],
@@ -221,7 +221,7 @@ ENEMY_LINES.Harrow={intro:["Alright. Get over here so I can smash that face.","J
   taunt:["Stop gawping and fight, you useless lump.","Can't stand the sight of you. Hurry up and die.","Barkeep. Another. This rat's taking forever."],
   dread:["Oi! That ain't fair! That ain't... right, that's it!","Stand still, you slippery git! Stand still!","You ain't from the city. You ain't from anywhere good."],lackey:["Have a seat, you prat.","Catch, rat.","Didn't see that, did you, you thick sod?"],
   beaten:["This ain't over, you rat. Nothing kills me."],broken:["Get up, Harrow. Get up!"],
-  prelude:["(The Old Golden Cross: fisherman, all. The place is a local. Low beams, a small fire... and every table gone quiet. An obviously important man in a flat cap and braces is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so he seems to always grin. He's already seen me.) I'm Harrow. What are you doin' here?",
+  prelude:["(The Old Golden Cross: Fishermen, all. The place is a local. Low beams, a small fire... and every table gone quiet. An obviously important man in a flat cap and braces is drinking at the bar. An old knife scar runs from the corner of his mouth to his ear, so he seems to always grin. He's already seen you.) I'm Harrow. What are you doin' here?",
     "(Nobody in the pub moves. The barman quietly places a broken bottle from under the bar in front of him. He looks you up and down.)",
     "City type in my pub, asking about carts? I effin\' hate you already. Get out, or go down."]};
 // Cleave chains (Jamil): hoard = you sit on 3+ cleave gems (once a fight); chain = you land a cleave chain of 3 or more;
@@ -264,7 +264,7 @@ ENEMY_LINES.Miguel={intro:["¿Quién eres? Nobody comes to my rock!","Dask's boa
   hurt:["¡Ay! My fencing master did worse!","Heavy hand, extranjero."],
   attack:["En garde.","Watch the point, idiota!","Toca."],heal:["¡Un momento! Let me bind this.","I am not finished with you!"],
   rage:["¡Basta! Now I fight properly.","Off my rock!"],low:["They swore this island was safe.","Not like this. Not on this rock."],
-  beaten:["Enough! Put up your blade! I will talk."],broken:["My cuera... it was my father's."],dread:["Aisling warned me about you. I laughed at her."],
+  beaten:["Enough! Put up your blade! I will talk."],broken:["My cuera... it was my father's."],dread:["Aisling warned me about you. I should have listened."],
   lackey:["¡Hombres! Take this one!","Muchachos! Get it off my rock!","¡A él! All of you!"],flinch:["¡Ay!"],
   triumph:["¿Ves? That is for landing on my rock!","Touché, as the French say."],taunt:["Well? You came all this way. Fight!","Whatever you try, I answer."],
   riposte:["¡Riposte!","Your trick opens your guard.","Too slow."],
@@ -289,12 +289,12 @@ for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LI
 // bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
 const BARE_LINES={
   Jack:["Me coat... all I had. ...Mind, I've fought in less.","There. Nothin' left to take. Happy?"],
-  Harrow:["My good leather! Right!! That's it!","Look what you done!"],
-  Kell:["Nothing left what they gave me.","That was never going to last, was it."],
-  Varro:["This armour is no help.","No matter! A gentleman fights best in his shirtsleeves!"],
+  Harrow:["My good leather! Right! That's it!","Look what you done!"],
+  Kell:["Nothing left of what they gave me.","That was never going to last, was it."],
+  Varro:["Bah! This armour was never any help.","No matter! A gentleman fights best in his shirtsleeves!"],
   Morwen:["Bare as a candle, child. Now look closer.","Let the silver go. It was not what kept me."],
   Oren:["Hm.","Lighter now."],
-  Dask:["It\'s no matter, I\'ve fought with nothing all my life","My armourer charged a fortune. Clearly he lied."],
+  Dask:["No matter. I have fought with nothing all my life.","My armourer charged a fortune. Clearly he lied."],
   Miguel:["¡Mi cuera! Now you have made it personal.","Bah! I have fought in my nightshirt before!"],
   Gang:["Plate's gone. Keep on.","Don't matter. Keep on."],
   Lorcan:["Steel gone. I've fought in my shirt before. I won.","Fine work. Now it's only skill, yours and mine."],
