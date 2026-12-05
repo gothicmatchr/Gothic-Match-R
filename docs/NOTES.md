@@ -759,9 +759,9 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
 - **Google Play Pass (Jamil 5 Dec 2026):** register interest in the Play Console (Google curates; no ads, no IAP for Pass members,
   so the full-game unlock must open for them). Paid by engagement share. Check current terms/payout before launch; fits the
   free opening + one unlock plan. Also pitch for Play editorial featuring.
-- **Google Play Indie Games Festival (Jamil 5 Dec 2026):** yearly, regional (Europe has run alongside Japan/Korea), for small studios;
-  entries usually open mid-year and may accept games in testing. Check the current year's rules, regions and dates; time the release
-  or closed test so the game qualifies. A finalist spot = featuring + press.
+- **Google Play Indie Games Festival (Jamil 5 Dec 2026):** research (5 Dec) found no European edition after ~2021 (Japan/Korea still
+  ran; 2026 indie fund was Sub-Saharan Africa only). Watch for a new European/global call; if one opens, time the closed test to qualify.
+  Marketing plan: docs/MARKETING_PLAYBOOK.md.
 - **Miguel Alberto Ibarra** (secret extra stop after Dask; Jamil): soundly beat Dask, then pay him `BOAT_PRICE` (960) in his
   scene (`if:'gold:960'`, flag `boat`) and his boat takes you to the cult's island fort the next afternoon (Jamil 2 Dec) (ROUTE `{extra:'Miguel',flag:'boat'}`,
   skipped otherwise). A Spaniard, not expecting you: only a leather cuera, in two pieces since 3 Dec (Jamil): skirt 60 then chest 110 (`arm` [0,0,60,110]; rages when both are off, `rageDue`).
