@@ -8,4 +8,8 @@ from PIL import Image
 ramps = json.load(open(sys.argv[1]))
 P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in ramps[k]], float)
 a = np.asarray(Image.open('art/raw/title_gpt.png').convert('RGB').resize((360, 640), Image.BOX), float)
-Image.fromarray(P[((a[:, :, None] - P[None, None]) ** 2).sum(-1).argmin(-1)].astype(np.uint8)).save('img/title.png'); print('title 360 640')
+out = P[((a[:, :, None] - P[None, None]) ** 2).sum(-1).argmin(-1)].astype(np.uint8)
+# GPT painted the crescent lit on the LEFT (waning); the journey starts on a waxing moon lit on the RIGHT: mirror its box.
+x0, x1, y0, y1 = 29, 63, 147, 186
+out[y0:y1, x0:x1] = out[y0:y1, x0:x1][:, ::-1]
+Image.fromarray(out).save('img/title.png'); print('title 360 640')
