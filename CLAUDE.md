@@ -364,8 +364,8 @@ Work in this order:
    Staggered 2 Dec (Jamil: "the game up to August 1 is about learning; then you fight on your own merit"; show, don't tell):
    learning stops by foe key (LEARN_AT in game.js: Jack 0, Harrow 1, Varro/Morwen 2, August 3, the rest all on). Powers not yet
    earned sit chained (chainArt in board2.js; no fill, a tap rattles); in the fight one arrives its chain falls off once the board
-   is in play (chainDrop, armour_drop clank, gold dust). POWER_AT: Ward+Gold Harrow, Grow stop 3, Shatter August. Slingshot
-   shapes make a cleave until stop 3 (SLING_AT). Jack holds back his vial and the gold steal. The first special ever formed
+   is in play (chainDrop, armour_drop clank, gold dust). POWER_AT (Jamil 5 Dec, one per stop): Gold Jack, Ward Harrow, Grow Keller, Shatter Kostya/Morwen. Slingshot
+   shapes make a cleave until August (SLING_AT 3). Jack holds back his vial and the gold steal. The first special ever formed
    (cleave, then slingshot) holds the board .45 s under the light shaft (firstForge, TAUGHT formCleave/formSling; ?teach resets).
 5. **Diamonds rethink**: an unmatchable gem fights the genre's core habit; consider a readable way to clear them.
 6. **Pacing**: trim holds (READ 1.4 s, ENEMY_PAUSE, KILL_HOLD) so waiting never reads as lag.
