@@ -2,8 +2,9 @@
 in game order (Diamond, Shield, Plus, Coin, Square, Goblet, Cleave, Slingshot, Crush), snapped to the master palette.
 
 Usage: python3 tools/art/import_gems.py art/raw/gems.jpg ramps.json [out.png] [--wide] [--strict]
-  5 Dec gothic set: import_gems.py art/raw/gems_gothic_gpt.png ramps.json --wide --strict --lift=4:2 --cold0
-  5 Dec Cathedral skin: import_gems.py art/raw/gems_cathedral_gpt.png ramps.json img/gems_cathedral.png --strict --cold0 --swap=2:silver>emerald --swap=3:silver>gold --swap=4:emerald>amethyst
+  5 Dec gothic set (Diamond = GPT's black water drop pasted into cell 0: art/raw/gems_drop_gpt.png -> gems_gothic2/cathedral2_gpt.png):
+  import_gems.py art/raw/gems_gothic2_gpt.png ramps.json --wide --strict --lift=4:2 --cold0
+  5 Dec Cathedral skin: import_gems.py art/raw/gems_cathedral2_gpt.png ramps.json img/gems_cathedral.png --strict --cold0 --fam=0:bone --swap=2:silver>emerald --swap=3:silver>gold --swap=4:emerald>amethyst
   out.png other than img/gems.png = a gem skin (e.g. img/gems_reliquary.png): every gem but the Diamond may also use gold, silver, bone (mounts).
   ramps.json: RAMPS from js/palette.js (export it with node; see the session notes).
 Steps per cell: magenta -> transparent (with JPEG tolerance), crop to the gem, area-average down to fit 26x26 (one pixel

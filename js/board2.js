@@ -5,7 +5,7 @@
 // gem skins (Jamil 5 Dec: secrets for the store page): a secret unlocks an alternate gem sheet, Options > Gems switches it.
 // Unlocks are permanent, in their own key (gothicmatchr-skins), so a new journey keeps them. Same 9-gem layout as img/gems.png.
 const GEMSKINS={classic:{n:'Classic',src:'img/gems_classic.png',free:1,lift:1,core:'red'},  // the pre-5 Dec set, always free (Jamil)
-  cathedral:{n:'Cathedral',src:'img/gems_cathedral.png',from:'Miguel'}};  // GPT 5 Dec, hues swapped to each kind's colour (import_gems.py --swap)
+  cathedral:{n:'Cathedral',src:'img/gems_cathedral.png',glint:1,from:'Miguel'}};  // GPT 5 Dec, hues swapped to each kind's colour (import_gems.py --swap)
 const Skins=(()=>{const K='gothicmatchr-skins';let s;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||typeof s!=='object')s={};
   s.own=Array.isArray(s.own)?s.own.map(k=>k==='reliquary'?'cathedral':k).filter(k=>GEMSKINS[k]):[];if(s.on==='reliquary')s.on='cathedral';const has=k=>!!GEMSKINS[k]&&(GEMSKINS[k].free||s.own.includes(k));if(!has(s.on))s.on='';const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
   return{list:()=>Object.keys(GEMSKINS),own:has,get on(){return s.on},

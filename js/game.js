@@ -421,14 +421,17 @@ function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TX
 // taunts as the fight gets intense: once a fight when you hoard 3+ cleave gems, and at each cleave chain of 3 or more
 let hoardSaid=false;
 function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
-// the Diamond's core (Jamil): a pale cold heart (5 Dec: red read too close to the Goblet's wine) that softly pulses (a slow 2.4 s breath, each gem out of step; never
-// flashes). Whole art pixels over the gem art, code-drawn or imported.
-function diamondCore(g){const C=Skins.on&&GEMSKINS[Skins.on].core==='red'?['#9a2a2e','#c24a44','#e07a60','#ffd0b0']:['#6f86ab','#8fa6c8','#c4d2e6','#eef2f8'],u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
+// the Diamond's core (Jamil): breathes softly (a slow 2.4 s breath, each gem out of step; never flashes). Classic: its red heart
+// at the centre. Gothic/Cathedral (5 Dec, a drop of black water): the drop's painted shine brightens and dims (DROP_GLINT, art px).
+const DROP_GLINT=[[11,9],[10,10],[11,10],[10,11],[9,12],[10,12],[9,13],[9,14]];
+function diamondCore(g){const red=Skins.on&&GEMSKINS[Skins.on].core==='red',u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
   k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u,lit=g.unlit?0:g.litAt?Math.min(1,(performance.now()-g.litAt)/LIT_MS):1;if(!lit)return;
-  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle=C[0];ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
-  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle=C[1];ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
-  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle=C[2];ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
-  ctx.globalAlpha=lit*.5*k;ctx.fillStyle=C[3];ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
+  if(!red){const dx=(Skins.on&&GEMSKINS[Skins.on].glint)||0,x0=cx-14*u,y0=cy-14*u;ctx.fillStyle='#eef2f8';ctx.globalAlpha=lit*.45*k;
+    for(const[a,b]of DROP_GLINT)ctx.fillRect(q(x0+(a+dx)*u),q(y0+b*u),q(u),q(u));ctx.globalAlpha=1;return}
+  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle='#9a2a2e';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
+  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle='#c24a44';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
+  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
+  ctx.globalAlpha=lit*.5*k;ctx.fillStyle='#ffd0b0';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
 // a cleave gem's wear: frost while a counter has it frozen (whole art pixels). Its age shows in its light pool (hd2d.js, dims each turn)
 // and, on its last turn, a guttering shiver (cleaveShiver; Jamil 4 Dec: the hairline cracks looked janky)
 // Cross cleave mark: gold arrowheads on its left and right edges (it cleaves sideways too); no text (signposting rule)
