@@ -151,10 +151,10 @@ function logIt(side,text){if(!text)return;const L=LOG[LOG.length-1];if(L&&L.x===
   if(LOG.length>1000)LOG.shift();if(!$('logView').hidden)renderLogView()}
 const logLine=e=>e.s==='turn'?e.x:`${e.t}s  ${e.s==='foe'?'ENEMY':e.s==='me'?'YOU  ':'     '}  ${e.x}   [HP ${e.hp} | foe ${e.f} | armour ${e.a}]`;
 let logMode='report';  // Options > Battle log: 'report' (Stat, per action and totals) or 'raw' (every line)
-const logText=()=>logMode==='report'?Stat.full():LOG.map(logLine).join('\n');
+const logText=()=>(logMode==='report'?Stat.full():LOG.map(logLine).join('\n'))+ErrLog.text();  // + crashes kept on the device (errlog.js)
 function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.createDocumentFragment();$('logMode').textContent=logMode==='report'?'Raw':'Report';$('logTitle').textContent=logMode==='report'?'Battle report':'Battle log';
-  if(logMode==='report'){const d=document.createElement('div');d.className='l rep';d.textContent=Stat.full();f.appendChild(d);L.appendChild(f);L.scrollTop=L.scrollHeight;return}
-  for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}L.appendChild(f);L.scrollTop=L.scrollHeight}
+  if(logMode==='report'){const d=document.createElement('div');d.className='l rep';d.textContent=logText();f.appendChild(d);L.appendChild(f);L.scrollTop=L.scrollHeight;return}
+  for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}{const t=ErrLog.text();if(t){const d=document.createElement('div');d.className='l rep';d.textContent=t;f.appendChild(d)}}L.appendChild(f);L.scrollTop=L.scrollHeight}
 $('journalBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open()});
 $('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
 $('logClose').addEventListener('click',()=>{$('logView').hidden=true});

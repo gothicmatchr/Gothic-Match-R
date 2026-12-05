@@ -1,6 +1,12 @@
 // Gothic Match R: game settings and balance values. Tune numbers here.
 // Saved data moved from the old name's keys (gemslide-*) to gothicmatchr-*, once, keeping players' gold and settings.
 try{for(const k of['gold','best','vol','music']){const o=localStorage.getItem('gemslide-'+k);if(o!==null){if(localStorage.getItem('gothicmatchr-'+k)===null)localStorage.setItem('gothicmatchr-'+k,o);localStorage.removeItem('gemslide-'+k)}}}catch(e){}
+// Save format version (5 Dec): bump SAVE_VER when a release changes the shape of any gothicmatchr-* save, and add a step to
+// SAVE_MIG[old version] that converts it. On any bump the mid-fight save is dropped (its many per-fight vars are not migrated):
+// the player restarts that fight, never a broken one.
+const SAVE_VER=1,SAVE_MIG={0:()=>{}};
+try{const v=+localStorage.getItem('gothicmatchr-ver')||0;if(v<SAVE_VER){for(let i=v;i<SAVE_VER;i++)try{(SAVE_MIG[i]||(()=>{}))()}catch(e){}
+  if(v>0)localStorage.removeItem('gothicmatchr-fight');localStorage.setItem('gothicmatchr-ver',SAVE_VER)}}catch(e){}
 // Board: N x N grid. Gem types: 0 Diamond (enemy), 1 Shield, 2 Plus (heal), 3 Coin, 4 Square, 5 Star. SP = force gem, SL = slingshot gem.
 const TEST_SLINGS=false;// testing: start each battle with 3 slingshot gems
 const N=7,TYPES=6,SP=6,SL=7,CR=8,POP=0.5,MAXHP=100,EVERY=3,DMG=2.5,RED=0,GREEN=2,COIN=3,STAR=5,COIN_GOLD=1,ATK=[1,3,4,5];
