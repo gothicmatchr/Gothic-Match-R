@@ -22,7 +22,7 @@ scene) is fine as it is: never edit it.
 - **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
   (Poor Jack, Harrow, Keller, Varro, Oren, Isolde, the grey men) react to the force, never ask "what are you".
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
-  CHILD"); angels have no gender; August wears a bearded man's form, so calling him "he" is fine where "they" would read oddly (Jamil 5 Dec); **nobody can tell what Raphon or Zabulon are: never he/she for either** (name, "this one", envoy); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
+  CHILD"); angels have no gender; August wears a bearded man's form, so calling him "he" is fine where "they" would read oddly (Jamil 5 Dec); **nobody can tell what Raphon or Zabulon are: never he/she for either** (name, "this one", envoy); exception (Jamil 5 Dec): Raphon knows Zabulon and may say "he"/"his" (journal); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
 
 ## The cast (Jamil's dispositions, 30 Nov 2026)
 - **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a
