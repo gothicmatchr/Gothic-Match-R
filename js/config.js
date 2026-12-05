@@ -152,3 +152,5 @@ const ASSIST_MAX=.6,ASSIST_EASE=.35,ASSIST_GAP=.15,ASSIST_HEAVY=25,ASSIST_MISJUD
 try{if(new URLSearchParams(location.search).get('reset'))for(const k of['gothicmatchr-progress','gothicmatchr-run','gothicmatchr-satchel','gothicmatchr-gold'])localStorage.removeItem(k)}catch(e){}
 const ARM_S=1.25;  // arm size for every figure (enemies may set their own armS); imported arm sheets are scaled to match
 const FORE_S=1.15;  // forearms and hands grown again about the elbow (Jamil: Jack's, the template, looked small); imported sheets are baked to match
+// the Final blow (a Flurry's 4th strike, Jamil 5 Dec): it skips armour and lands on HP at this multiple of a normal strike
+const FINAL_MULT=2;

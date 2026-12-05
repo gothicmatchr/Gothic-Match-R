@@ -428,7 +428,7 @@ Work in this order:
 - Foe blows (Jamil 4 Dec): Dask hit 4 -> 3.5, August2 hit 5 -> 3.5 (his eldritch edge doubles every blow).
 - Summons (Jamil 4 Dec): Dask = cult vial (summons row 3): tendrils hit once (vialDmg 8 = 10), then VIAL_POISON 2 turns (10 each); Harrow = thrown stool (STOOL_DMG 18, row 8; GPT couldn't paint the thug, Jamil kept the stool alone); summons2_a.png + summons2_b.png = Jamil's take 2 sheets (every portrait repainted; Jack now from the sheet); Miguel sumFill .25, HENCH_DMG 8, STONE_DMG 4; bites + Silent go through foeD (x1.3, story, curse; Jack bite 8 = 10); Varro under 40% HP: Andressa's second arrow at my HP (archerAgain, ARCHER_DMG 14 = 18).
 - **Flurry** (Jamil 4 Dec) = the multi-strike's name from now on (say Flurry in notes, talk and any text). Banners Once./Twice./Thrice./**Final blow.**;
-  a Final blow ends in finalBlow() (game.js): one huge blow at the chest centre (figBox .5/.55), hitStop .22, crush+boom, screen shake, HD moment.
+  a Final blow skips armour and lands on HP at FINAL_MULT 2 (Jamil 5 Dec: it barely moved Kostya's HP; `pierce` in resolve) and ends in finalBlow() (game.js): one huge blow at the chest centre (figBox .5/.55), hitStop .22, crush+boom, screen shake, HD moment.
   Art: GPT sheet img/final_blow.png (tools/art/final_blow_gpt_prompt.txt, zip art/final_blow_gpt.zip, ref art/refs/final_blow_ref.png;
   `python3 tools/art/import_final_blow.py`): GPT drew 4x3 cells of ~308x412 px at ~4 px/art px (not the asked format); the importer finds the grid,
   keys magenta + its pink fringe, lifts frames 2-3 by 32 px; cells 77x103 art px, anchor (38,76). The thud fires on frame 4 (3/16 s in).
