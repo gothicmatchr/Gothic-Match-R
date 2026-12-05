@@ -2,7 +2,10 @@
 // A small pixel map of the coast in palette colours, drawn at a whole-number scale: the road travelled so far in gold,
 // the two roads on offer as dotted lines to marked places, and a parchment card with one button per road.
 const RouteMap=(()=>{
-  const AW=128,AH=88;  // art pixels
+  // GPT's painted map (Jamil 5 Dec; img/ui/route_map.png, tools/art/import_map.py): 192 x 132 art px, a landmark painted at every
+  // place, so no code icons on it; beaten places' lit windows go dark. V1 / no image: the old code-drawn map at 128 x 88.
+  const MAP=new Image();let painted=false;if(ART2){MAP.onload=()=>{painted=true};MAP.src='img/ui/route_map.png?v=dev'}
+  let AW=128,AH=88;  // art pixels
   const PLACE={Jack:[18,16,'Hastinges alleys'],Harrow:[26,22,'The Old Golden Cross'],Kell:[22,34,'The ropewalk'],Varro:[12,48,'The salt-marsh road'],
     Morwen:[56,10,'The cliff chapel'],August:[44,30,'The cliff road'],Oren:[86,30,"The smugglers' cove"],Dask:[58,54,"Dask's fort"],
     August2:[72,62,'The road to the bay'],Lorcan:[86,70,'The road to the bay'],Isolde:[100,64,'The sea-caves'],
@@ -13,8 +16,29 @@ const RouteMap=(()=>{
     Lorcan:'A man who limps when it suits him watches the road down to the bay.',
     Isolde:"The cult's enforcer stands guard where the sea-caves begin.",
     Gang:'Grey coats and dogs wait in the reeds along the bay road.',Lorcan:''};
+  const PLACE2={Jack:[66,27],Harrow:[51,40],Kell:[97,34],Varro:[84,51],Morwen:[130,21],August:[129,39],Oren:[122,69],Dask:[58,76],
+    August2:[70,86],Lorcan:[80,82],Gang:[48,107],Isolde:[93,94],Miguel:[173,74],Aisling:[110,110],August3:[118,115],Zabulon:[150,112]};
   const ODD={Lorcan:'Where the gulls will not fly'};  // a secret road: faint on the map, no description
-  function art(trail,opts){const c=document.createElement('canvas');c.width=AW;c.height=AH;const x=c.getContext('2d');
+  // the painted map: windows = the lit pixels (gold/flame) round each place; the town's go dark a few a day toward Sunday
+  const LIT=()=>{const R=RAMPS;return new Set([R.gold[4],R.gold[5],R.gold[6],R.oxblood[5],R.oxblood[6]].map(h=>h.toLowerCase()))};
+  function windows(x,k){const[X,Y]=PLACE2[k],r=k==='Jack'?14:7,d=x.getImageData(0,0,AW,AH).data,L=LIT(),out=[];
+    for(let y=Math.max(0,Y-r);y<Math.min(AH,Y+r);y++)for(let q=Math.max(0,X-r);q<Math.min(AW,X+r);q++){const i=(y*AW+q)*4;
+      const h='#'+[d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('');if(L.has(h))out.push([q,y,h])}
+    return out.sort((a,b)=>((a[0]*7+a[1]*13)%17)-((b[0]*7+b[1]*13)%17))}  // a fixed, scattered order for the town's lights going out
+  function artPainted(trail,opts){AW=192;AH=132;const c=document.createElement('canvas');c.width=AW;c.height=AH;const x=c.getContext('2d'),R=RAMPS;
+    x.drawImage(MAP,0,0);const px=(X,Y,col)=>{x.fillStyle=col;x.fillRect(X,Y,1,1)};c.win={};
+    for(const k of Object.keys(PLACE2))c.win[k]=windows(x,k);
+    const last=trail[trail.length-1],dark=R.obsidian[2],days=trail.length;
+    c.townOut=Math.round(c.win.Jack.length*Math.min(1,days/13));  // the old town darkens window by window toward Sunday
+    c.win.Jack.slice(0,c.townOut).forEach(([q,y])=>px(q,y,dark));
+    for(const k of trail)if(k!=='Jack'&&(k!==last||trail.length<2))(c.win[k]||[]).forEach(([q,y])=>px(q,y,dark));
+    if(last&&last!=='Jack'&&trail.length>1)(c.win[last]||[]).forEach(([q,y])=>px(q,y,dark));  // drawn lit again over this live (lights())
+    const line=(a,b,col,dot)=>{const[x0,y0]=a,[x1,y1]=b,n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
+      for(let i=0;i<=n;i++){if(dot&&(i%3)===2)continue;const X=Math.round(x0+(x1-x0)*i/n),Y=Math.round(y0+(y1-y0)*i/n);px(X,Y+1,R.obsidian[0]);px(X,Y,col)}};  // a dark underline so the road reads on the painting
+    for(let i=1;i<trail.length;i++)line(PLACE2[trail[i-1]],PLACE2[trail[i]],R.gold[5]);
+    const here=PLACE2[last]||PLACE2.Jack;for(const k of opts)line(here,PLACE2[k],ODD[k]?R.obsidian[4]:R.bone[3],true);
+    return c}
+  function art(trail,opts){if(painted)return artPainted(trail,opts);AW=128;AH=88;const c=document.createElement('canvas');c.width=AW;c.height=AH;const x=c.getContext('2d');
     const R=RAMPS,px=(X,Y,col)=>{x.fillStyle=col;x.fillRect(X,Y,1,1)};
     // sea, then land: a coast that runs from the top right down to the bay at the bottom right
     x.fillStyle=R.midnight[1];x.fillRect(0,0,AW,AH);
@@ -60,7 +84,18 @@ const RouteMap=(()=>{
   // the place just beaten snuffing out (its icon fades from bright to spent, a curl of smoke), the road on offer breathing
   const LAMPS=['Harrow','Kell','Varro','Morwen','August','Oren','Dask','Isolde','Gang','Aisling'];  // no secret places
   const TOWN=[[8,10],[11,7],[13,12],[9,15],[25,9],[28,12],[31,16],[8,21],[12,24],[31,7]];
-  function lights(c,base,trail,opts,t){const x=c.getContext('2d'),R=RAMPS,px=(X,Y,col,a)=>{x.globalAlpha=a==null?1:a;x.fillStyle=col;x.fillRect(X,Y,1,1)};
+  function lightsPainted(c,base,trail,opts,t){const x=c.getContext('2d'),R=RAMPS;x.globalAlpha=1;x.drawImage(base,0,0);
+    const px=(X,Y,col,a)=>{x.globalAlpha=a==null?1:a;x.fillStyle=col;x.fillRect(X,Y,1,1)},last=trail[trail.length-1],busy=new Set(trail);
+    let n=0;for(const k in base.win){if(busy.has(k)&&k!=='Jack')continue;base.win[k].forEach(([q,y,h],i)=>{if(k==='Jack'&&i<base.townOut)return;  // lit windows breathe
+      if(((i+n)%3)===0)px(q,y,R.gold[6],.35+.3*Math.sin(t*(3+(i%4))+i*1.7))});n++}
+    if(last&&last!=='Jack'&&trail.length>1){const k=Math.max(0,Math.min(1,1-(t-.5)/1.1));  // the place just beaten: its lights go out, a curl of smoke
+      if(k>0)base.win[last].forEach(([q,y,h])=>px(q,y,h,k));const[X,Y]=PLACE2[last];
+      for(let j=0;j<4;j++){const s=t-.8-j*.22;if(s<0||s>1.6)continue;px(X+Math.round(Math.sin(s*4+j)*1.5),Y-5-Math.round(s*7),j&1?R.obsidian[5]:R.silver[3],.8*(1-s/1.6))}}
+    if(trail.length>1){const i=base.townOut-1,w=base.win.Jack[i];if(w){const k=Math.max(0,1-(t-.9)/.5);if(k>0)px(w[0],w[1],w[2],k)}}  // tonight's town window goes out
+    const b=.5+.5*Math.sin(t*3.2);opts.forEach(k=>{const[X,Y]=PLACE2[k];const col=ODD[k]?R.obsidian[5]:R.oxblood[6];  // the roads on offer breathe
+      for(let a=0;a<48;a++){const q=a/48*Math.PI*2,cx=Math.cos(q),sy=Math.sin(q);if(!ODD[k])px(Math.round(X+cx*8),Math.round(Y+sy*8),R.obsidian[0],.6);px(Math.round(X+cx*7),Math.round(Y+sy*7),col,(ODD[k]?.3:.5)*b+(ODD[k]?.2:.5))}});
+    x.globalAlpha=1}
+  function lights(c,base,trail,opts,t){if(base.win)return lightsPainted(c,base,trail,opts,t);const x=c.getContext('2d'),R=RAMPS,px=(X,Y,col,a)=>{x.globalAlpha=a==null?1:a;x.fillStyle=col;x.fillRect(X,Y,1,1)};
     x.globalAlpha=1;x.drawImage(base,0,0);const fl=k=>.75+.25*Math.sin(t*(5+k%3)+k*2.1)*Math.sin(t*1.7+k);
     const last=trail[trail.length-1],busy=new Set([...trail,...opts]);
     LAMPS.forEach((k,i)=>{if(busy.has(k)||(k==='August'&&trail.includes('August2')))return;const[X,Y]=PLACE[k],f=fl(i);
@@ -81,7 +116,7 @@ const RouteMap=(()=>{
       `<p class="hint">${opts.length>2||opts.some(k=>ODD[k])?'The roads part. Something else is out there, too.':'Two roads. You will not walk both.'}</p><div class="roads">${opts.map(k=>ODD[k]?`<button type="button" class="road odd" data-k="${k}"><small>${ODD[k]}</small></button>`:`<button type="button" class="road" data-k="${k}"><b>${PLACE[k][2]}</b><small>${DESC[k]||''}</small></button>`).join('')}</div></div>`;
     document.body.appendChild(el);const base=art(trail,opts),box=el.querySelector('.mapbox'),c=document.createElement('canvas');
     c.width=AW;c.height=AH;box.appendChild(c);const t0=performance.now(),tick=()=>{if(!el.isConnected)return;lights(c,base,trail,opts,(performance.now()-t0)/1000);requestAnimationFrame(tick)};tick();
-    const fit=()=>{const s=Math.max(1,Math.floor(Math.min(box.clientWidth,innerHeight*.42)/AW));c.style.width=AW*s+'px';c.style.height=AH*s+'px'};fit();
+    const fit=()=>{const dp=devicePixelRatio||1,s=Math.max(1,Math.floor(Math.min(box.clientWidth,innerHeight*.42)*dp/AW))/dp;c.style.width=AW*s+'px';c.style.height=AH*s+'px'};fit();  // a whole number of device pixels per art pixel
     requestAnimationFrame(()=>el.classList.add('on'));if(window.uiArm)uiArm();Sfx.forge&&Sfx.forge();
     el.querySelectorAll('.road').forEach(b=>b.addEventListener('click',()=>{Prog.choose(i,b.dataset.k);el.classList.remove('on');
       setTimeout(()=>{el.remove();then&&then()},350)}))}
