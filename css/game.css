@@ -834,3 +834,6 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
   color:#e8dcc8;font-size:14px;line-height:1.3;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;pointer-events:auto}
 #augCap.on{opacity:1;transform:none}
 #augCap b{display:block;color:#e8d08a;font-weight:normal;font-variant:small-caps;letter-spacing:.05em;font-size:12px}
+/* the slash moment (Jamil 5 Dec): killing blow (.ko) and Final blow (.slash) dim the whole stage, foe too; the talk after comes back to full light */
+.stage.ko #foe,.stage.slash #foe{opacity:.42;transition:opacity .12s}
+.stage.slash #bg{opacity:.2;transition:opacity .12s}.stage.slash #hdLayer,.stage.slash #hdGlow,.stage.slash #hdFlame{opacity:.2!important;transition:opacity .12s}

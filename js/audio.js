@@ -80,7 +80,7 @@ const Sfx=(()=>{
   let GPT=true;  // 1 Dec 2026 (Jamil): Remix is the only set; the old foley set and the Original/Remix switch are gone
   const BASE=Object.assign({},FILES),TAKES={match:3,clunk:2,hit:6,ward_block:3,gold:4,footstep:2,pop0:3,pop1:3,pop2:4,swing:3,ward:2,freeze:2,summon:3,heal:6,forge:3,book:2,door:2,pop3:3,pop4:3,pop5:3,nudge:4};  // Jamil 5 Dec: audition picks (rounds 1-3) added as extra takes; hit_d, ward_block_b, nudge_d = his audition picks, added as extra takes
   // levels evened 5 Dec (Jamil): each sound's loudness measured (ebur128 / 50 ms RMS) against its peers; buttons sit under the board's gem clacks
-  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.42,foe_heal:.34,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.38,wind:.5,tap:.78,tap_soft:.19,swing:.6,slinghit:.6,rubble:.6,book:.31,belt:.5,door:.45,blast:.5,kill:.45,start:.4};  // tap/tap_soft: button sounds (Jamil 5 Dec, audio/try picks)
+  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.42,foe_heal:.34,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.38,wind:.5,tap:.78,tap_soft:.19,swing:.6,slinghit:.6,rubble:.6,book:.31,belt:.5,door:.45,blast:.5,final:.7,kill:.45,start:.4};  // tap/tap_soft: button sounds (Jamil 5 Dec, audio/try picks)
   if(GPT)Object.assign(FILES,EXTRA);
   let ctx=null,master=null;let buf={};const last={};let voices=0;
   function load(name){if(GPT&&TAKES[name]){for(let i=0;i<TAKES[name];i++)get(name,name+'_'+'abcdefgh'[i]);return}get(name,name)}

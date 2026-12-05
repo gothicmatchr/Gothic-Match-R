@@ -115,6 +115,7 @@ R = {
  'tap':      ('u', [('click_002', 0, 1, 0, 0)], 8000, 0, 0),  # buttons: dry, quiet
  'tap_soft': ('u', [('click_soft_01', 0, 1, 0, 0)], 7000, 0, 0),
  'blast':    ('b', [('lofi_fireball_impact01', 0, 1, 0, 0)], 6000, .5, .22),  # layered on the smite and every Final blow
+ 'final':    ('b', [('lofi_slash04', 0, .85, 0, 0), ('sword-clash-02', 70, .8, -3, 0), ('impactMetal_heavy_000', 70, .75, -5, 0), ('lofi_hit05', 70, .8, -4, 0)], 6500, .6, .26),  # Final blow (Jamil 5 Dec: a weapon, not the fireball): slash, then steel bites
  'kill':     ('m', [('lofi_checkpoint_stinger01', 0, 1, 0, 0)], 7000, 0, .25),  # with the bell when a foe falls
  'start':    ('m', [('lofi_combat_start03', 0, 1, 0, 0)], 7000, 0, .2),  # the board drops in, the fight begins
 }
