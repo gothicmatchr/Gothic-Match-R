@@ -23,7 +23,7 @@ Run top to bottom for every store release. Tick in the release's commit message 
 
 ## 4. Store
 - [ ] Phone + foldable screenshots, icon, feature graphic (store/), privacy policy page, content rating, data safety form.
-- [ ] docs/CREDITS.md current; the AHTu20 note there resolved.
+- [ ] docs/CREDITS.md current.
 - [ ] Closed test (15-20 testers, 14 days) before the first production release.
 
 ## 5. After a tester report
