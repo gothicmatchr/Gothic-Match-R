@@ -2399,8 +2399,9 @@ const testQ=QS.has('fight')||QS.has('from')||QS.has('notitle')||/noprelude/.test
 const resumeAt=(()=>{if(testQ)return 0;const a=Prog.at(),o=Prog.order();return a>0&&a<o.length&&o[a]>=0?a:0})();
 fi=resumeAt;const fsave=testQ?null:fightLoad();  // a fight left mid-way (even the first, Jack's) is offered on the title's Continue
 if(!resumeAt&&!fsave)freshRun();
-if(!QS.has('release')){const b=document.createElement('button');b.id='testKill';b.type='button';b.textContent='Skip';document.body.appendChild(b);  // playtest build: shown unless ?release;  // ?test: a button that drops the enemy to 1 HP (armour stays) for testing later fights
-  b.addEventListener('click',()=>{if(!foe||foeHp<=1||state==='over'||state==='scene')return;foeHp=1;renderFoe();Stat.note('test: foe to 1 HP')})}
+// playtest build (gone with ?release): Skip beside Battle log in Options drops the foe to 1 HP (armour stays) for testing later fights (Jamil 5 Dec: moved off the stage)
+if(!QS.has('release')){{const cell=$('logBtn').previousElementSibling;cell.style.cssText='text-align:right;overflow:visible';cell.innerHTML='<button type="button" class="vnext" id="testKill">Skip</button>'}
+  $('testKill').addEventListener('click',()=>{if(!foe||foeHp<=1||state==='over'||state==='scene')return;foeHp=1;renderFoe();Stat.note('test: foe to 1 HP');$('volClose').click()})}
 if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.Varro=Prog.p.wins.Varro||1;Prog.p.wins.Dask=Prog.p.wins.Dask||1;
   Prog.p.equipped=Object.keys(RELICS).filter(id=>RELICS[id].act).slice(0,3)}
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();

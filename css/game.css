@@ -525,7 +525,6 @@ body.scening #sceneBox{display:flex;flex-direction:column;gap:8px;position:absol
 #finaleBtn.on{display:block}
 
 /* ?test: drop the enemy to 1 HP */
-#testKill{position:fixed;left:50%;top:30px;transform:translateX(-50%);z-index:70;font:11px sans-serif;padding:3px 6px;background:#5a1a22;color:#fff;border:1px solid #c9a24a;border-radius:4px;opacity:.85}
 
 /* local shakes: the enemy stage and your board shake separately (shake() in game.js) */
 .shk{animation:hurt .4s}.shk2{animation:slam .5s}
@@ -740,7 +739,6 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #jpage,#routemap{padding:max(16px,var(--sat)) 16px max(16px,var(--sab))}
 #rise{padding:max(24px,var(--sat)) 24px max(24px,var(--sab))}
 #finaleBtn{bottom:calc(24% + var(--sab))}
-#testKill{top:calc(30px + var(--sat))}
 
 /* Options panel, pixel style (Jamil 3 Dec, after the Impeccable check: it read as a stock web settings box). 2 px = one art
    pixel; palette only (obsidian, gold, bone); hard edges, notched corners, no blur, no rounding. */
