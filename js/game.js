@@ -807,7 +807,7 @@ function crackColumn(){Stat.act('foe','war pick: rubble');state='spell';const L=
     for(const c of cols){const r0=N-CRACK_N-Math.floor(Math.random()*3),run=[];for(let r=r0;r<r0+CRACK_N;r++)if(grid[r][c]&&grid[r][c].t<TYPES&&!grid[r][c].rubble)run.push(grid[r][c]);
       if(run.length<CRACK_N-1)continue;for(const g of run){g.rubble=true;g.wig=0}const br=cv.getBoundingClientRect();run.forEach((g,i)=>bfxPlay(5,br.left+(g.x+.5)*cell,br.top+(g.y+.5)*cell,i*.08,14,BFX2));
       burstFx(br.left+(c+.5)*cell,br.top+(r0+CRACK_N/2)*cell,['#9aa2ae','#6e7684','#4a505e','#ffffff'],30,cell*6);break}
-    Sfx.crush(true);shake('board',true);buzz([60,30,120]);boardDirty=true;setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},700)},READ*1000)}
+    Sfx.crush(true);Sfx.fx('rubble');shake('board',true);buzz([60,30,120]);boardDirty=true;setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},700)},READ*1000)}
 function throwBomb(){Stat.act('foe','black powder bomb');state='spell';const L=foe.lines.bomb;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   const S=savedCleaves(),tg=S.length?S[Math.floor(Math.random()*S.length)]:null,cl=v=>Math.max(1,Math.min(N-2,v));  // aims at a saved cleave gem
   const r=tg?cl(tg.y):1+Math.floor(Math.random()*(N-2)),c=tg?cl(tg.x):1+Math.floor(Math.random()*(N-2));setTimeout(()=>{if(state==='spell')bomb={r,c,t:0}},READ*1000);pop('<span style="color:#e8a040">'+fn()+' throws black powder.</span>','foe');Sfx.snap()}
@@ -1168,7 +1168,7 @@ function buy(k,btn){const p=+btn.dataset.p;if(money<p||satchel.length>=SATCHEL||
   flyIcon(btn,slotEl,itemIcons[k],1,renderSatchel);if(PEDLAR_ITEMS[k])pedlar();else shop(!!$('over').dataset.battle)}
 function useItem(i,el){const k=satchel[i];if(!k)return;
   if(state!=='idle'||locked||drag){nudge(el);Sfx.clunk(locked);return}
-  Stat.act('you','item: '+ITEMS[k].n);
+  Stat.act('you','item: '+ITEMS[k].n);Sfx.fx('belt');
   let ok=true;
   if(k==='draught'){if(hp>=MAXHP)ok=false;else{hp=Math.min(MAXHP,hp+DRAUGHT_HP);flyIcon(el,$('vbMe'),icons[GREEN],3,()=>{renderMe();healBloom()});Sfx.fx('heal')||Sfx.match(4)}}
   else if(k==='glass'){turns=Math.min(EVERY+1,turns+1);quiet=Math.max(0,quiet-1);renderFoe();flash($('turns'),'bump');Sfx.forge();{const r=$('turns').getBoundingClientRect();bfxPlay(3,r.left-cell*.6,r.top+r.height/2+cell*.3,0,8,BFX3)}}
@@ -1656,11 +1656,11 @@ function endSling(hit){
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
   if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:SLING_COL});logIt('me','Slingshot on bare skin: '+d+' damage');
-    pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();buzz([40,30,90])}
+    pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();Sfx.fx('slinghit');buzz([40,30,90])}
   else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give
   else if(hit&&piece()>=4){turns=Math.min((foeEvery())+1,turns+1);renderFoe();flash($('turns'),'bump');  // a bare enemy is staggered (Jamil): their turn one later (the summon bar is untouched: damage fills it)
     pop('<span style="color:#7ff5e1">Staggered.</span><small>'+fn()+' '+fv('reels')+': turn delayed</small>');floats.push({s:'Staggered.',x:N/2,y:N*.3,life:1.8,title:true,col:'#7ff5e1'});
-    Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();buzz([40,30,90])}
+    Stat.note('sling stagger');say('flinch',true);flinch();shake('foe',true);sparks(2);Sfx.drain();Sfx.fx('slinghit');buzz([40,30,90])}
   else if(hit&&p.hitP!==undefined&&p.hitP<4&&p.hitP>piece()){const q=p.hitP,w=foe.arm[q][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[q]+' takes a '+GEMS[w].n+' blast</small>');fire(w,undefined,q);flinch();shake();buzz([40,30,90])}
   else if(hit){const w=foe.arm[piece()][0];pop('<span style="color:#7ff5e1">Direct hit.</span><small>'+PIECES[piece()]+' takes a '+GEMS[w].n+' blast</small>');fire(w);flinch();shake();buzz([40,30,90])}
   else floats.push({s:'Missed.',x:N/2,y:.6,life:1.2});

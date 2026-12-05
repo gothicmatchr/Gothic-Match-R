@@ -78,8 +78,8 @@ const Sfx=(()=>{
   // The Remix set (audio/sfx_gpt, tools/music/foundry_sfx.py: real foley, one material per gem, shared stone room) replaces the recorded set, and the
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
   let GPT=true;  // 1 Dec 2026 (Jamil): Remix is the only set; the old foley set and the Original/Remix switch are gone
-  const BASE=Object.assign({},FILES),TAKES={match:3,clunk:2,hit:3,gold:2,footstep:2,pop0:3,pop1:3,pop2:3,pop3:3,pop4:3,pop5:3,nudge:3};
-  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5,tap:.35,tap_soft:.35,swing:.4};  // tap/tap_soft: button sounds (Jamil 5 Dec, audio/try picks)
+  const BASE=Object.assign({},FILES),TAKES={match:3,clunk:2,hit:4,ward_block:2,gold:2,footstep:2,pop0:3,pop1:3,pop2:3,pop3:3,pop4:3,pop5:3,nudge:4};  // Jamil 5 Dec: hit_d, ward_block_b, nudge_d = his audition picks, added as extra takes
+  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5,tap:.35,tap_soft:.35,swing:.4,slinghit:.6,rubble:.6,book:.5,belt:.5,door:.45};  // tap/tap_soft: button sounds (Jamil 5 Dec, audio/try picks)
   if(GPT)Object.assign(FILES,EXTRA);
   let ctx=null,master=null;let buf={};const last={};let voices=0;
   function load(name){if(GPT&&TAKES[name]){for(let i=0;i<TAKES[name];i++)get(name,name+'_'+'abcde'[i]);return}get(name,name)}

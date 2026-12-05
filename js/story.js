@@ -255,7 +255,7 @@ const Story=(()=>{
     const fin=()=>{document.body.classList.remove('scening','fx');try{bgStatic=backdrop(foe&&foe.scene?foe:VANE);drawBackdrop(1)}catch(e){}d&&d()};
     setTimeout(()=>{if(entry&&entry.t&&typeof JPage!=='undefined')JPage.show(entry,fin);else fin()},30)}
   // play a script: lines = nodes, name = who the Envoy is talking to (already on stage), then()
-  function play(lines,name,then,m){ensure();q=lines.slice();npcName=name;done=then;meta=m||null;picks=[];document.body.classList.add('scening');
+  function play(lines,name,then,m){ensure();Sfx.fx('door',1,.8);q=lines.slice();npcName=name;done=then;meta=m||null;picks=[];document.body.classList.add('scening');
     requestAnimationFrame(()=>{size();fit();try{bgStatic=backdrop(foe);drawBackdrop(1)}catch(e){}step()})}
   // one parchment size for every scene in the game (Jamil 2 Dec): tall enough for the longest line or reply set in STORY, measured once per width
   let fitW=0,fitH=0;
