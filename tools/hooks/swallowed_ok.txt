@@ -1,0 +1,3 @@
+// sideways spring from bump()
+// art-pixel steps of Jack's own pixel size.
+// play a script: lines = nodes, name = who the Envoy
