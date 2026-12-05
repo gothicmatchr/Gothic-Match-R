@@ -3,7 +3,7 @@ in game order (Diamond, Shield, Plus, Coin, Square, Goblet, Cleave, Slingshot, C
 
 Usage: python3 tools/art/import_gems.py art/raw/gems.jpg ramps.json [out.png] [--wide] [--strict]
   5 Dec gothic set (Diamond = GPT's black water drop pasted into cell 0: art/raw/gems_drop_gpt.png -> gems_gothic2/cathedral2_gpt.png):
-  import_gems.py art/raw/gems_gothic2_gpt.png ramps.json --wide --strict --lift=4:2 --cold0
+  import_gems.py art/raw/gems_gothic2_gpt.png ramps.json --wide --strict --lift=4:2 --cold0 --lift=6:1:bone,silver --swap=6:leather>gold
   5 Dec Cathedral skin: import_gems.py art/raw/gems_cathedral2_gpt.png ramps.json img/gems_cathedral.png --strict --cold0 --fam=0:bone --swap=2:silver>emerald --swap=3:silver>gold --swap=4:emerald>amethyst
   out.png other than img/gems.png = a gem skin (e.g. img/gems_reliquary.png): every gem but the Diamond may also use gold, silver, bone (mounts).
   ramps.json: RAMPS from js/palette.js (export it with node; see the session notes).
@@ -29,7 +29,7 @@ if WIDE: FAM = [f + ['silver'] if i == 0 else f + [k for k in ('gold', 'silver',
 SWAP = [(int(a[7:].split(':')[0]), *a.split(':')[1].split('>')) for a in FLAGS if a.startswith('--swap=')]
 for i, a, b in SWAP:
     if a not in FAM[i]: FAM[i] = [a] + FAM[i]
-    FAM[i] = [k for k in FAM[i] if k != 'bone' and not (k == 'gold' and b == 'gold')]  # greys must land on src, not bone; a gold target keeps gold out of the snap
+    FAM[i] = [k for k in FAM[i] if not (k == 'bone' and a != 'leather') and not (k == 'gold' and b == 'gold')]  # greys must land on src, not bone; a gold target keeps gold out of the snap
 for a in FLAGS:  # --fam=I:ramp adds a colour family to gem I (5 Dec Diamond tests: the thorn knot is brown)
     if a.startswith('--fam='): FAM[int(a[6:].split(':')[0])].append(a.split(':')[1])
 hexes = lambda ks: np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ks for c in ramps[k]], float)
@@ -85,9 +85,9 @@ for i in range(9):
                 cell[y, x] = max(set(n), key=n.count)
     for fl in FLAGS:  # --lift=4:1: gem 4's own first-family tones moved N steps up their ramp (GPT painted the gothic amethyst dark)
         if fl.startswith('--lift='):
-            gi, n = map(int, fl[7:].split(':'))
-            if gi == i:
-                R = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps[FAM[i][0]]]
+            pp = fl[7:].split(':'); gi, n = int(pp[0]), int(pp[1])  # --lift=I:N[:ramp,ramp] (default: the gem's first family)
+            for rk in (pp[2].split(',') if len(pp) > 2 else [FAM[i][0]]) if gi == i else []:
+                R = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps[rk]]
                 for yy in range(G):
                     for xx in range(G):
                         t = tuple(int(v) for v in cell[yy, xx, :3])
