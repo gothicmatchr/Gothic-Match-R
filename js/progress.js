@@ -43,8 +43,13 @@ const Prog=(()=>{
   const KEY='gothicmatchr-progress',RKEY='gothicmatchr-run';
   let p={owned:[],equipped:[],wins:{},strip:false,trader:false},run={order:null,next:[],journal:[],allies:[]};
   try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  {const A=v=>Array.isArray(v)?v:[],O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};  // a damaged save never stops the game loading (chaos test 5 Dec)
+   p.owned=A(p.owned);p.equipped=A(p.equipped);p.wins=O(p.wins);if(p.gallery!==undefined)p.gallery=A(p.gallery);for(const k of['runs','fives','bestMove','bestChain'])if(p[k]!==undefined&&!isFinite(p[k]))p[k]=0}
   p.owned=p.owned.filter(id=>RELICS[id]);p.equipped=p.equipped.filter(id=>RELICS[id]);p.runs=p.runs||0;  // the first relic set was replaced
   try{Object.assign(run,JSON.parse(localStorage.getItem(RKEY)||'{}'))}catch(e){}
+  {const A=v=>Array.isArray(v)?v:[],O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:undefined;
+   run.next=A(run.next);run.journal=A(run.journal);run.allies=A(run.allies);for(const k of['picks','flags','marks','papers'])if(run[k]!==undefined)run[k]=O(run[k]);
+   if(run.order!=null&&!Array.isArray(run.order))run.order=null;if(run.at!==undefined&&!(Number.isInteger(run.at)&&run.at>=0))run.at=0}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p));localStorage.setItem(RKEY,JSON.stringify(run))}catch(e){}};
   const on=id=>p.equipped.includes(id)&&!(RELICS[id]&&RELICS[id].night&&!NIGHT_ON);
   function grant(id){if(!RELICS[id]||p.owned.includes(id))return false;p.owned.push(id);if(p.equipped.length<relicSlots())p.equipped.push(id);save();return true}
@@ -91,7 +96,7 @@ const Prog=(()=>{
 // (soundly beat Poor Jack + feed his dog (flag bread) + hear Dask's hint (flag lorcan) + take the odd path on the map).
 const ROUTE=['Jack','Harrow','Kell',{fork:1,opts:['Varro','Morwen']},'August',{fork:2,opts:['Oren','*']},'Dask',{extra:'Miguel',flag:'boat'},'August2',{fork:3,opts:['Gang','Lorcan'],secret:{Lorcan:'lorcan'}},'Isolde','Aisling','August3','Zabulon'];
 const ROUTE_DAY=[1,2,3,4,5,6,7,8,8,9,10,11,12,12];  // Zabulon: mass, the same Sunday  // Miguel's island: the afternoon after Dask (Jamil 2 Dec)
-const TEST_FOE=(()=>{try{const n=+new URLSearchParams(location.search).get('fight');return n>0?n-1:-1}catch(e){return -1}})();
+const TEST_FOE=(()=>{try{const n=+new URLSearchParams(location.search).get('fight');return n>0&&n<=FOES.length?Math.floor(n)-1:-1}catch(e){return -1}})();
 const ORD=()=>Prog.order()[fi];
 // Journal dates (Jamil): the Gilt Anchor briefing on 31 July, then one fight a day, so the twelfth falls on 12 August 18xx
 const ordinal=d=>d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th');
