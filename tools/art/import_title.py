@@ -10,6 +10,8 @@ P = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ramps for c in r
 a = np.asarray(Image.open('art/raw/title_gpt.png').convert('RGB').resize((360, 640), Image.BOX), float)
 out = P[((a[:, :, None] - P[None, None]) ** 2).sum(-1).argmin(-1)].astype(np.uint8)
 # GPT painted the crescent lit on the LEFT (waning); the journey starts on a waxing moon lit on the RIGHT: mirror its box.
-x0, x1, y0, y1 = 29, 63, 147, 186
-out[y0:y1, x0:x1] = out[y0:y1, x0:x1][:, ::-1]
+x0, x1, y0, y1 = 25, 51, 159, 188
+m, k = out[y0:y1, x0:x1][:, ::-1].copy(), 24  # ...and moved k px right: tall phones crop ~32 px off each side
+out[y0:y1, x0:x0 + k] = out[y0:y1, x0 - k:x0]  # the spot it leaves takes the sky just left of it
+out[y0:y1, x0 + k:x1 + k] = m
 Image.fromarray(out).save('img/title.png'); print('title 360 640')
