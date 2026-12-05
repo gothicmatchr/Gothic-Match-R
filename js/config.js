@@ -4,6 +4,7 @@ try{for(const k of['gold','best','vol','music']){const o=localStorage.getItem('g
 // Save format version (5 Dec): bump SAVE_VER when a release changes the shape of any gothicmatchr-* save, and add a step to
 // SAVE_MIG[old version] that converts it. On any bump the mid-fight save is dropped (its many per-fight vars are not migrated):
 // the player restarts that fight, never a broken one.
+const GAME_VERSION='0.9.0';  // the store version (versionName in the Android build must match; see docs/RELEASE.md), shown on the title
 const SAVE_VER=1,SAVE_MIG={0:()=>{}};
 try{const v=+localStorage.getItem('gothicmatchr-ver')||0;if(v<SAVE_VER){for(let i=v;i<SAVE_VER;i++)try{(SAVE_MIG[i]||(()=>{}))()}catch(e){}
   if(v>0)localStorage.removeItem('gothicmatchr-fight');localStorage.setItem('gothicmatchr-ver',SAVE_VER)}}catch(e){}
