@@ -33,6 +33,9 @@ const Music=(()=>{
   const on=()=>Vol.bgm>0&&audioUnlocked&&!document.hidden;
   let duck=1,duckT=null;  // the killing blow cuts the music, then it comes back (hush)
   function hush(hold,back){clearInterval(duckT);duck=0;apply();const t0=performance.now()+hold*1000;duckT=setInterval(()=>{const k=(performance.now()-t0)/(back*1000);if(k<0)return;duck=Math.min(1,k);apply();if(k>=1){clearInterval(duckT);duckT=null}},60)}
+  // the quiet beat between fights (Jamil 5 Dec): the music fades right down and stays down until quiet(false) brings it back
+  function quiet(q,sec){clearInterval(duckT);const d0=duck,d1=q?0:1,t0=performance.now(),T=(sec||(q?2.5:1.5))*1000;
+    duckT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/T);duck=d0+(d1-d0)*k;apply();if(k>=1){clearInterval(duckT);duckT=null}},60)}
   // the music thinks with you (Jamil 5 Dec): after a long pause on your turn the theme closes down to its low end (a low-pass in
   // Web Audio, no visual filter), and opens again the moment you move. game.js calls muffle(true/false).
   let lp=null,muffled=false;
@@ -63,7 +66,7 @@ const Music=(()=>{
   const NAMES=['Requiem',"Kostya's theme","Morwen's theme",'Garrison Bell (Oren)','The Counting House (Dask)',"Silent's Prowl","Andressa's Quarrel",'Two Faces (Jack)','Steel and Shadow (Isolde)','Vigil, Aisling remix','Last Orders (Harrow)',"The General's Oath (August)",'Oath Unbroken (August, finale)','The Island Fort (Miguel)','Sunday Mass (Zabulon)','The Grey Men','Rust and Rope (Keller)',
     'Vigil (prelude)',"The Pedlar's Lantern",'Candles Gutter (victory)','Ashen Requiem (defeat)'];
   function next(){setTrack((ti+1)%TRACKS.length,true);document.dispatchEvent(new Event('trackchange'))}
-  return{hush,muffle,play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
+  return{hush,quiet,muffle,play,stop,apply,setRage,setTrack,next,get el(){return cur},get count(){return BATTLE},get all(){return TRACKS.length},get track(){return ti},get name(){return NAMES[ti]||''},get playing(){return !cur.paused},get time(){return cur.currentTime},get rage(){return raging},get mix(){return mixT}};
 })();
 
 const Sfx=(()=>{

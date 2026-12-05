@@ -1113,8 +1113,9 @@ function howClose(){const pct=Math.max(1,Math.min(100,Math.ceil(foeHp/foe.hp*100
 $('over').addEventListener('click',e=>{
   if(state==='intro'){preludeTap(!!e.target.closest('[data-act="fight"]'));return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
-  if(act==='next'){$('over').classList.remove('shopping');fi=nextFi();if(fi===0)freshRun();Prog.at(fi);  // skip an extra stop not earned (the island); saved so a reload can continue here
-    const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()}
+  if(act==='next'){$('over').classList.remove('shopping');const was=foe&&foe.key;fi=nextFi();if(fi===0)freshRun();Prog.at(fi);  // skip an extra stop not earned (the island); saved so a reload can continue here
+    const go=()=>{const fo=Prog.forkOpts(fi);if(fo&&fo.length>1&&TEST_FOE<0)RouteMap.show(fi,fo,()=>battle());else battle()};
+    if(fi!==0&&Interlude.has(was)){$('over').style.visibility='hidden';Interlude.show(was,()=>{$('over').style.visibility='';go()})}else go()}  // the quiet beat: a paper found here, or one line (papers.js)
   else if(act==='pedlar')pedlar();
   else if(act==='mend'){const R=Night.run(),p=mendPrice();if(!R||money<p||R.hp>=MAXHP){nudge(a);Sfx.clunk();return}addMoney(-p);R.hp=Math.min(MAXHP,R.hp+MEND_HP);R.mend=(R.mend||0)+1;Night.put(R);hp=R.hp;renderMe();Sfx.gold(true,2);Stat.note('Long Night: mended to '+R.hp+' HP');pedlar()}
   else if(act==='merchant')shop(false);

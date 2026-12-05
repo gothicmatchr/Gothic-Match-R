@@ -809,3 +809,18 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #journal.gallery .gcard.nope{animation:nudge .3s}
 #journal.gallery .gpage canvas{box-shadow:0 0 0 1px #0a080c,0 0 0 3px #6b4e1e;margin:4px 0 14px}
 #journal.gallery .gpage .gback{display:block;margin:0 auto}
+/* the quiet beat between fights (js/papers.js): the beaten place stays on screen, darkened; a found paper or one line inks in */
+#interlude{position:fixed;inset:0;z-index:64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,var(--sat)) 18px max(16px,var(--sab));background:rgba(10,8,12,.72);opacity:0;transition:opacity 1.2s}
+#interlude.on{opacity:1}#interlude.out{opacity:0;transition:opacity .7s;pointer-events:none}
+#interlude .sheet{width:100%;max-width:380px;max-height:76%;overflow:auto;box-sizing:border-box;padding:16px 18px 14px;color:#2c2533;text-align:left;
+  background:linear-gradient(transparent 49.6%,rgba(84,74,92,.35) 49.6%,rgba(84,74,92,.35) 50.4%,transparent 50.4%),#d8cdb4;box-shadow:inset 0 0 22px rgba(84,74,92,.45),0 0 0 2px #0a080c;transform:translateY(8px);transition:transform 1.2s}
+#interlude.on .sheet{transform:none}
+#interlude .ip-w,.paper .ip-w{margin:0 0 2px;font-size:12px;letter-spacing:.14em;font-variant:small-caps;color:#6e1a22}
+#interlude .ip-h,.paper .ip-h{margin:0 0 10px;font:400 19px/1.2 Marcellus,serif;color:#1f1a24}
+#interlude .sheet p:not(.ip-w):not(.ip-h){margin:0 0 8px;font-size:16px;line-height:1.45;font-style:italic}
+#interlude .ip-s,.paper .ip-s{text-align:right;font-style:italic}
+#interlude .quiet{max-width:340px;margin:0;color:#c4d2e6;font-size:18px;line-height:1.55;font-style:italic;text-align:center}
+#interlude span{opacity:0;animation:ink .7s ease-out forwards}#interlude.done span{animation:none;opacity:1}
+#interlude .btn{opacity:0;transition:opacity .6s}#interlude.done .btn{opacity:1}
+#journal .paper{margin:10px 0 2px;padding:10px 12px;background:#d8cdb4;box-shadow:inset 0 0 0 1px #544a5c;color:#2c2533}
+#journal .paper p{font-size:14px;font-style:italic;margin:0 0 5px}#journal .paper p.ip-w{font-style:normal;font-size:11px}#journal .paper p.ip-h{font-style:normal;font-size:16px}
