@@ -275,16 +275,20 @@ itemArt=function(k){const c=document.createElement('canvas');c.width=c.height=IS
   const lit=(X,Y,cx,cy)=>(cx-X)*.6+(cy-Y)*.8;  // >0 toward the upper-left light
   const set=(k,v)=>document.documentElement.style.setProperty(k,v);
   // merchant: a leather coin pouch tied with gold cord, a coin peeking out
-  // options (Jamil, 1 Dec 2026: "something more on brand, a wrap"): a strip of dark oxblood leather wound tight round the
-  // stage's top gold rim like a sword-grip binding, slanted turns with a gold stitch, its loose end tucked and hanging
-  set('--cloth',icon(36,18,(X,Y)=>{const O=R_.oxblood;
-    if(X>=27&&X<=30&&Y>=9&&Y<=15){const l=27+Math.round((Y-9)*.35);if(X<l||X>l+2||(Y===15&&X!==l+1))return null;return X===l?O[1]:X===l+2?O[2]:Y%3?O[3]:O[2]}  // the tucked end
-    if(X<2||X>33||Y<1||Y>9)return null;if((X===2||X===33)&&(Y===1||Y===9))return null;
-    const u=((X+Y*.8)%7+7)%7;                                         // place inside one slanted turn (7 px wide)
-    if(u<1)return O[0];                                               // the crease between turns
-    if(Y===1)return u>4?O[4]:O[3];if(Y===9)return O[1];
-    if(Y===5&&X%3===0&&u>2&&u<6)return G[3];                          // gold stitch along the middle
-    return u<2.2?O[1]:u<4.6?O[2]:u<6?O[3]:O[4]}));
+  // options (Jamil 5 Dec: "more on brand"): an oxblood wax seal hanging from the stage's top gold rim on two ribbon tails,
+  // like the seal on a letter of the papers; a gilded cross pressed into the wax, lit from the upper left
+  set('--cloth',icon(22,20,(X,Y)=>{const O=R_.oxblood,M=R_.midnight;
+    const cx=10.5,cy=11.5,dx=X-cx,dy=Y-cy,an=Math.atan2(dy,dx),rim=7.6+.6*Math.sin(an*5+1)+.35*Math.sin(an*9);  // a poured, uneven edge
+    const r=Math.hypot(dx,dy);
+    const CR=new Set(['10,7','9,7','11,7','10,8','10,9','10,10','10,11','10,12','10,13','10,14','9,14','11,14','7,10','7,9','7,11','8,10','9,10','11,10','12,10','13,10','13,9','13,11']);  // a flared cross, gilt
+    if(r<=rim){const l=lit(X,Y,cx,cy);
+      if(r>rim-1.2)return l>1?O[5]:l>-2?O[3]:O[1];                     // the raised wax lip
+      if(CR.has(X+','+Y))return(X===10&&Y<10)||(Y===10&&X<10)?G[6]:G[4];  // pressed in and gilded
+      if(CR.has((X-1)+','+(Y-1)))return O[1];                          // the die's shadow below-right of each stroke
+      return l>2?O[4]:l>-2?O[3]:O[2]}
+    // two ribbon tails from the rim (y 0) down behind the seal, splayed
+    for(const[x0,k]of[[7,-.25],[14,.25]]){const x=x0+k*Y;if(Y<=6&&X>=Math.round(x)&&X<=Math.round(x)+1)return X===Math.round(x)?M[3]:M[1]}
+    return null}));
   set('--pouch',icon(14,14,(X,Y)=>{const L=R_.leather;if(Y>=1&&Y<=3&&Math.abs(X-6.5)<=1.5+(Y===1?1:0))return Y===1?G[5]:L[3];
     if(Y===4&&Math.abs(X-6.5)<=3)return G[4];const r=Math.hypot((X-6.5)/5.6,(Y-9)/4.6);if(r>1||Y<5)return(X>=10&&X<=12&&Y>=2&&Y<=4)?(Y===2?G[6]:G[4]):null;
     const l=lit(X,Y,6.5,8);return l>2?L[5]:l>0?L[4]:l>-2.5?L[3]:L[2]}));

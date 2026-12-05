@@ -4,10 +4,11 @@
 // The ♪ button opens a panel with Music and Effects volume sliders (remembered).
 // Both sliders start at 100 (Jamil, 1 Dec 2026). 100 on BGM = 20% under the old 28% default he settled on; 100 on SFX = the old 80%.
 const BGM_FULL=.224,SFX_FULL=.8;
-const Vol=(()=>{let bgm=1,sfx=1;
-  try{const v=JSON.parse(localStorage.getItem('gothicmatchr-vol2')||'null');
-    if(v){bgm=+v.bgm;sfx=+v.sfx}else if(localStorage.getItem('gothicmatchr-music')==='off'){bgm=0;sfx=0}}catch(e){}
-  const save=()=>{try{localStorage.setItem('gothicmatchr-vol2',JSON.stringify({bgm,sfx}))}catch(e){}};
+// Music starts at 50 (Jamil 5 Dec); the key moved to vol3 so his saved 100 resets once (effects keep their saved level).
+const Vol=(()=>{let bgm=.5,sfx=1;
+  try{const v=JSON.parse(localStorage.getItem('gothicmatchr-vol3')||'null'),o=JSON.parse(localStorage.getItem('gothicmatchr-vol2')||'null');
+    if(v){bgm=+v.bgm;sfx=+v.sfx}else if(o)sfx=+o.sfx;else if(localStorage.getItem('gothicmatchr-music')==='off'){bgm=0;sfx=0}}catch(e){}
+  const save=()=>{try{localStorage.setItem('gothicmatchr-vol3',JSON.stringify({bgm,sfx}))}catch(e){}};
   return{get bgm(){return bgm},get sfx(){return sfx},set bgm(v){bgm=v;save()},set sfx(v){sfx=v;save()}};
 })();
 let audioUnlocked=false;

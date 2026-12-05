@@ -418,10 +418,10 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .art2 .hudR .coin b{font-size:16px;text-shadow:0 2px 0 #0a080c;font-variant-numeric:tabular-nums}
 .art2 .hudR .merch{width:30px;height:30px;background-size:19px 19px,auto}
 .art2 .hudL .ward{width:24px;height:24px;background-size:18px 18px,auto}
-/* Options: a crimson cloth wrapped round the stage's top rim (V2); it opens the Options panel (sound, battle log).
+/* Options: a wax seal hanging from the stage's top rim (V2); it opens the Options panel (sound, battle log).
    The ♪ button is the V1 way in. */
 .cloth{display:none}
-.art2 .stage>.cloth{display:block;position:absolute!important;top:-2px;left:calc(50% - 29px);width:57.6px;height:28.8px;z-index:6!important;border:0;padding:0;margin:0;cursor:pointer;
+.art2 .stage>.cloth{display:block;position:absolute!important;top:-2px;left:calc(50% - 17.6px);width:35.2px;height:32px;z-index:6!important;border:0;padding:0;margin:0;cursor:pointer;
   background:var(--cloth) 0 0/100% 100% no-repeat;image-rendering:pixelated;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .art2 .stage>.cloth::before{content:"";position:absolute;inset:-6px -10px -8px}  /* a bigger tap area */
 .art2 .stage>.cloth:active{transform:translateY(1.6px)}
