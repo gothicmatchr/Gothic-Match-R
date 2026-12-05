@@ -313,7 +313,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     if(t===RED){reds++;if(!isMatch)pts+=GEMS[RED].pts;continue}
     pts+=GEMS[t].pts;if(t===GREEN)greens++;else add[t]+=GEMS[t].pts;if(t===COIN)coins++}
   pts*=Math.max(1,combo)*mult;
-  const healer=rageHeal;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
+  const healer=rageHeal;let hits=0;for(const g of gs){if(g.t===COIN){hits+=COIN_HIT;continue}if(g.t!==RED&&g.t<SP&&!(g.t===GREEN&&isMatch&&healer))hits++}  // a Coin hits for COIN_HIT of a gem (Jamil 5 Dec: coin-only moves were dead turns)
   if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
   let ad=0,spill=0,ap=piece();if(isMatch&&ap<4&&!pierce){  // matches also hammer the current armour piece (weakness x2, resisted x0.5)

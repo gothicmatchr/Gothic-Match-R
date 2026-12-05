@@ -174,7 +174,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   renderFoe, for every source): it bursts into chunks of its own pixels that tumble away (no spin in V2), with steel
   sparks, a ring, `Sfx.crush` and a shake. Goal: strip all armour before the
   enemy dies (bonus 300 per piece + 1000 for a full strip; less reward with armour left).
-- Coins: your coin matches give 1 gold per coin gem, no damage, still fill the Coin bucket.
+- Coins: your coin matches give 1 gold per coin gem, hit HP at half a gem's blow (`COIN_HIT` .5, Jamil 5 Dec; was no damage), still fill the Coin bucket.
   Enemy coin matches take half that (rounded) from your gold, no damage, and it is made obvious (`robbed()`): the gold
   counter jolts and flashes red, a red -N drops off it, coins fly from your purse into the enemy, a sour low clink, and
   the toast says "<Name> steals N of your gold!" (messages use `foe.key`, e.g. Morwen, not "Sister").

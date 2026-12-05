@@ -154,3 +154,5 @@ const ARM_S=1.25;  // arm size for every figure (enemies may set their own armS)
 const FORE_S=1.15;  // forearms and hands grown again about the elbow (Jamil: Jack's, the template, looked small); imported sheets are baked to match
 // the Final blow (a Flurry's 4th strike, Jamil 5 Dec): it skips armour and lands on HP at this multiple of a normal strike
 const FINAL_MULT=2;
+// your Coin gems also hit HP, at this share of a normal gem's blow (Jamil 5 Dec; was 0: coin-only moves were dead turns)
+const COIN_HIT=.5;
