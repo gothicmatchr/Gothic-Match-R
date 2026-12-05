@@ -2050,7 +2050,7 @@ function frame(now){
   else if(state==='hammer'&&hammer)hammerTick(dt);
   else if(state==='popping'){popT+=dt;if(popT>=popEnd())collapse()}else if(state==='falling'&&settled)step();boardSettled=settled;
   fxTick(dt);
-  shineTick(dt);idleTick(dt,now);planT=state==='idle'&&phase==='player'&&!drag&&!locked?planT+dt:0;Music.muffle(planT>PLAN_MUFFLE);
+  shineTick(dt);idleTick(dt,now);
   const busy=state==='intro'?false:boardDirty||!!idleAct||now<fxBusyUntil||cleaveHint()||grid&&grid.some(r=>r.some(lastTurnCleave))||(now-lastFull>66&&grid&&grid.some(r=>r.some(g=>g&&g.t===RED)))||shines.length||volley||knives||frozen>=0||mirrorTurn||grav||wash||stillT||bind||bomb||wind||grid&&grid.some(r=>r.some(g=>g&&g.chained))||!settled||flares.length||(slingOnBoard()&&slingTugging())||state!=='idle'||drag||charge||hl||floats.length||parts.length||boxParts.length||forges.length||now-lastFull>500;
   if(busy){boardDirty=false;if(now-lastFull>500)lastFull=now;draw()}
   drawKindRow();drawFx();drawBackdrop(dt);floats=floats.filter(f=>(f.life-=dt)>0);
@@ -2140,7 +2140,7 @@ function teachTick(now){if(state!=='idle'||phase!=='player'||!foe)return;
    thing of its own, one at a time, drawn at the gems' art pixel size over the sprite: the wine in a Goblet catches a slow light along
    its surface, a Coin turns a glint across its face, the other jewels let a band of light run across their facets. Never during a
    move, never twice in a row on one gem. */
-let planT=0;const PLAN_MUFFLE=6;  // seconds of thinking on my turn before the music closes down (Music.muffle)
+// (Jamil 5 Dec: the thinking muffle, Music.muffle after 6 s idle, is off: it read as the music turning down)
 let idleAct=null,idleSince=0,idleNext=0;const IDLE_AFTER=1.6,IDLE_GAP=[2.4,4.2],IDLE_T=.75,idleArt={};
 function idleOk(){return state==='idle'&&phase==='player'&&!drag&&!locked&&boardSettled&&!replay&&!strikeQ.length&&!talFly&&!tal&&!charge&&ART2}
 function idleTick(dt,now){if(!grid||!idleOk()){idleAct=null;idleSince=now;return}
