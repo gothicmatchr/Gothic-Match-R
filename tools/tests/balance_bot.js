@@ -17,7 +17,8 @@ window.__bal={pt:0,et:0,falls:0,minHp:100,taken:0,foeHeal:0,maxHit:0,hits:[]};
 window.__botAct=function(){
   if(state!=='idle'||locked)return 'wait';const P0=window.__PROF||'greedy',R=Math.random,danger=hp<=45;
   const P=P0==='human'?(danger?'greedy':'humanPlay'):P0,H=P0==='human';
-  if(P==='hoard'||P==='weak'&&R()<.5||P==='humanPlay'&&R()<.3){}else for(const t of ATK)if(ready(t)){$('gauges').children[ATK.indexOf(t)].click();if(state==='select'){const g=grid[3][3];starPick(g.t<TYPES?g.t:1,3,3)}return 'gauge'}
+  // (gauges) the Goblet refuses under GOBLET_N diamonds: tapping it forever stalled the bot (5 Dec)
+  if(P==='hoard'||P==='weak'&&R()<.5||P==='humanPlay'&&R()<.3){}else for(const t of ATK)if(ready(t)&&!(t===STAR&&grid.flat().filter(g=>g&&g.t===RED&&!g.pop).length<GOBLET_N)){$('gauges').children[ATK.indexOf(t)].click();if(state==='select'){const g=grid[3][3];starPick(g.t<TYPES?g.t:1,3,3)}return 'gauge'}
   const sl=[],sp=[],cr=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(grid[r][c].t===CR)cr.push([r,c]);if(grid[r][c].t===SL)sl.push([r,c]);if(grid[r][c].t===SP)sp.push([r,c])}
   if(P==='hoard'){sl.length=0;cr.length=0;sp.length=0}
   if(sl.length){const[r,c]=sl[0];fireSling({r,c,g:grid[r][c],px:0,py:cell*1.5});return 'sling'}
