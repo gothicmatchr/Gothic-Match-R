@@ -183,7 +183,8 @@ const FEED_MAX=3,FEED_LIFE=3,BANNER_RX=/^(Multi-strike x\d|Once\.|Twice\.|Thrice
   NUM_RX=/(?<![x\d])[+-]?\d+%?(?:\s*(?:gold|HP|armour))?(?!.*\d)/;
 function clearLog(){roundMax=MAXHP;$('feed-me').innerHTML='';$('feed-foe').innerHTML=''}
 // small shake on an element: "not yet"
-function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f)})}
+function flash(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);const k='_fl'+c;if(el[k])el.removeEventListener('animationend',el[k]);  // one listener per element+class: rapid re-flashes stacked hundreds (chaos test 5 Dec)
+  el.addEventListener('animationend',el[k]=function f(e){if(e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',f);el[k]=null})}
 function nudge(el){flash(el,'nope')}
 // icons arc from one element to another (compositor-only transform animation); done() runs when the last one lands
 // The enemy's coin matches steal your gold: the counter jolts red, a "-N" drops off it, coins fly out of your purse
@@ -1234,7 +1235,7 @@ function fill(){
    their summon or power attack (its Summon bar pulses, and Andressa or Silent is shown). Tap to finish a line or go on.
    Then the board drops in like a slab of stone: it falls, slams down (shake, dust, a deep thud) and the gems rain in. */
 let pre=null;
-function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');pre={i:0,n:0,timer:null};preludePage()}
+function prelude(){const box=cv.parentNode;state='intro';box.classList.add('intro');if(pre)clearInterval(pre.timer);pre={i:0,n:0,timer:null};preludePage()}
 const EXPECT={Miguel:'a Spaniard on an island fort',Morwen:'the witch in the ruined chapel',Oren:'the captain in the smugglers\' cove',Dask:'the warlord',Varro:'the highwayman on the marsh road'};
 // August3 adds a page if you soundly beat Aisling (Jamil: he is upset; a hint of romance between them)
 const preLines=()=>foe.lines.prelude.concat(foe.key==='August3'&&Prog.flag('sound_Aisling')&&foe.lines.aislingPre||[]);
@@ -1243,7 +1244,7 @@ function preludePage(){const nx=FOES[Prog.order().slice(fi+1).find(n=>n>=0)],L=p
   $('over').classList.add('prelude-on');
   $('pwBar').parentNode.classList.toggle('warn',summon);
   const el=$('over').querySelector('.line'),txt=L[i];pre.n=0;pre.txt=txt;clearInterval(pre.timer);preFit(el,txt);
-  pre.timer=setInterval(()=>{pre.n=Math.min(txt.length,pre.n+2);el.textContent=txt.slice(0,pre.n);if(pre.n>=txt.length){clearInterval(pre.timer);pre.timer=null;$('over').classList.add('typed')}},38);
+  const P=pre;P.timer=setInterval(()=>{if(pre!==P){clearInterval(P.timer);return}P.n=Math.min(txt.length,P.n+2);el.textContent=txt.slice(0,P.n);if(P.n>=txt.length){clearInterval(P.timer);P.timer=null;$('over').classList.add('typed')}},38);  // a prelude restarted or left mid-typing stops its old typist
   $('over').classList.remove('typed')}
 // small phones (Jamil 4 Dec: text ran past the parchment at 360-375 wide): the whole page is measured first, its text steps down until it fits
 function preFit(el,txt){const o=$('over');el.style.fontSize='';el.textContent=txt;for(let f=18;o.scrollHeight>o.clientHeight+1&&f>=13;f--)el.style.fontSize=f+'px';el.textContent=''}
@@ -2418,8 +2419,8 @@ if(QS.get('relics')==='all'){for(const id in RELICS)Prog.grant(id);Prog.p.wins.V
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();sizeFx();
 if(QS.get('fight'))fi=0;  // ?fight=N: Prog.order() is just FOES[N-1]
 else if(QS.get('from')){const k=(FOES[+QS.get('from')-1]||{}).key,i=ROUTE.findIndex(s=>s===k||s.extra===k||(s.opts&&s.opts.includes(k)));  // ?from=N: a fresh journey that starts at FOES[N-1]'s route stop and carries on (Jamil)
-  if(i>=0){freshRun();if(typeof ROUTE[i]!=='string'&&!ROUTE[i].extra)Prog.choose(i,k);fi=i}}
-battle();if(QS.get('gold')){money=+QS.get('gold')||0;addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')));renderMe()}
+  if(i>=0){freshRun();if(typeof ROUTE[i]!=='string'){if(ROUTE[i].extra)Prog.apply({flag:ROUTE[i].flag});else Prog.choose(i,k)}fi=i}}  // from= an extra stop (the island) grants its flag, or its stop has no foe
+battle();if(QS.get('gold')){money=Math.min(1e6,+QS.get('gold')||0);addMoney(0)}if(QS.get('hp')){hp=Math.max(1,Math.min(MAXHP,+QS.get('hp')||MAXHP));renderMe()}
 if((Prog.p.wins&&Prog.p.wins.Zabulon)||QS.has('night'))Night.open();  // ?night: opens the Long Night on the title (testing)
 const nightOpt=()=>{const b=Night.best();return{open:!!b.open,best:b.top&&b.top[0]?b.top[0].s:0,go:()=>{freshRun();Night.start();score=0;fi=0;battle()}}};
 const galleryOpt=()=>({open:Gallery.open()});  // the Gallery opens with the first card earned (a foe soundly beaten; js/gallery.js)
