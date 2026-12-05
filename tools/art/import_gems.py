@@ -1,7 +1,8 @@
 """Import a generated gem sheet (3x3 grid on flat magenta) into img/gems.png: 9 gems of 28x28 art pixels in a row,
 in game order (Diamond, Shield, Plus, Coin, Square, Goblet, Cleave, Slingshot, Crush), snapped to the master palette.
 
-Usage: python3 tools/art/import_gems.py art/raw/gems.jpg ramps.json [out.png]
+Usage: python3 tools/art/import_gems.py art/raw/gems.jpg ramps.json [out.png] [--wide] [--strict]
+  5 Dec gothic set: import_gems.py art/raw/gems_gothic_gpt.png ramps.json --wide --strict --lift=4:2 --cold0
   out.png other than img/gems.png = a gem skin (e.g. img/gems_reliquary.png): every gem but the Diamond may also use gold, silver, bone (mounts).
   ramps.json: RAMPS from js/palette.js (export it with node; see the session notes).
 Steps per cell: magenta -> transparent (with JPEG tolerance), crop to the gem, area-average down to fit 26x26 (one pixel
@@ -17,20 +18,30 @@ src, ramps = sys.argv[1], json.load(open(sys.argv[2]))
 FAM = [['obsidian', 'oxblood'], ['sapphire', 'obsidian', 'moon'], ['emerald', 'obsidian'], ['gold', 'obsidian'],
        ['amethyst', 'obsidian'], ['garnet', 'gold', 'obsidian', 'bone'], ['silver', 'obsidian', 'gold', 'garnet', 'leather'],
        ['verdigris', 'moon', 'obsidian'], ['obsidian', 'silver', 'oxblood', 'leather']]
+FLAGS = {a for a in sys.argv if a.startswith('--')}; sys.argv = [a for a in sys.argv if not a.startswith('--')]
 OUT = sys.argv[3] if len(sys.argv) > 3 else 'img/gems.png'
-if OUT != 'img/gems.png': FAM = [f if i == 0 else f + [k for k in ('gold', 'silver', 'bone') if k not in f] for i, f in enumerate(FAM)]
+WIDE = OUT != 'img/gems.png' or '--wide' in FLAGS  # mounts in gold/silver/bone (skins, and the 5 Dec gothic set)
+if WIDE: FAM = [f + ['silver'] if i == 0 else f + [k for k in ('gold', 'silver', 'bone') if k not in f] for i, f in enumerate(FAM)]
 hexes = lambda ks: np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for k in ks for c in ramps[k]], float)
 
 im = np.asarray(Image.open(src).convert('RGB'), float)
 H, W, _ = im.shape
 # background: close to magenta (pure #FF00FF, but JPEG smears it)
 d = np.sqrt(((im - [255, 0, 255]) ** 2).sum(-1))
-fg = (d > 130) & ~((im[..., 0] > 170) & (im[..., 2] > 170) & (im[..., 1] < 120))
+STRICT = '--strict' in FLAGS  # GPT PNG: only near-pure magenta is background (bright violet facets were keyed out)
+fg = (d > 130) & ~((im[..., 0] > 170) & (im[..., 2] > 170) & (im[..., 1] < 120)) if not STRICT else (d > 90)
 out = Image.new('RGBA', (G * 9, G), (0, 0, 0, 0))
 for i in range(9):
     r, c = divmod(i, 3)
     y0, y1, x0, x1 = r * H // 3, (r + 1) * H // 3, c * W // 3, (c + 1) * W // 3
     m = fg[y0:y1, x0:x1]
+    if STRICT:  # keep the cell's main gem and what touches its box: spikes of the gem below poking into this cell are dropped
+        from scipy import ndimage
+        lab, n = ndimage.label(m)
+        if n > 1:
+            big = np.bincount(lab.ravel())[1:].argmax() + 1; by, bx = np.where(lab == big)
+            keep = [big] + [j for j, sl in enumerate(ndimage.find_objects(lab), 1) if j != big and sl[0].start >= by.min() - 6 and sl[0].stop <= by.max() + 6 and sl[1].start >= bx.min() - 6 and sl[1].stop <= bx.max() + 6]
+            m = np.isin(lab, keep)
     P = hexes(FAM[i])
     ys, xs = np.where(m)
     if not len(ys):
@@ -62,6 +73,24 @@ for i in range(9):
             n = [tuple(cell[b, a]) for a, b in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)) if 0 <= a < G and 0 <= b < G and cell[b, a, 3]]
             if n:
                 cell[y, x] = max(set(n), key=n.count)
+    for fl in FLAGS:  # --lift=4:1: gem 4's own first-family tones moved N steps up their ramp (GPT painted the gothic amethyst dark)
+        if fl.startswith('--lift='):
+            gi, n = map(int, fl[7:].split(':'))
+            if gi == i:
+                R = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps[FAM[i][0]]]
+                for yy in range(G):
+                    for xx in range(G):
+                        t = tuple(int(v) for v in cell[yy, xx, :3])
+                        if cell[yy, xx, 3] and t in R: cell[yy, xx, :3] = R[min(len(R) - 1, R.index(t) + n)]
+    if i == 0 and '--cold0' in FLAGS:  # Diamond's heart red -> cold pale moon light (Jamil 5 Dec: too close to the Goblet's wine)
+        mo = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps['moon']]
+        ob = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in ramps['obsidian']]
+        for yy in range(G):
+            for xx in range(G):
+                r, g, b = (int(v) for v in cell[yy, xx, :3])
+                if cell[yy, xx, 3] and r > g + 35:
+                    L = .3 * r + .59 * g + .11 * b
+                    cell[yy, xx, :3] = ob[3] if L < 45 else ob[4] if L < 70 else mo[0] if L < 95 else mo[1] if L < 120 else mo[2] if L < 160 else mo[3]
     out.paste(Image.fromarray(cell, 'RGBA'), (i * G, 0))
 out.save(OUT, optimize=True)
 print(OUT, out.size)

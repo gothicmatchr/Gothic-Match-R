@@ -421,14 +421,14 @@ function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TX
 // taunts as the fight gets intense: once a fight when you hoard 3+ cleave gems, and at each cleave chain of 3 or more
 let hoardSaid=false;
 function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
-// the Diamond's core (Jamil): a brighter red heart that softly pulses (a slow 2.4 s breath, each gem out of step; never
+// the Diamond's core (Jamil): a pale cold heart (5 Dec: red read too close to the Goblet's wine) that softly pulses (a slow 2.4 s breath, each gem out of step; never
 // flashes). Whole art pixels over the gem art, code-drawn or imported.
 function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
   k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u,lit=g.unlit?0:g.litAt?Math.min(1,(performance.now()-g.litAt)/LIT_MS):1;if(!lit)return;
-  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle='#9a2a2e';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
-  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle='#c24a44';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
-  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
-  ctx.globalAlpha=lit*.5*k;ctx.fillStyle='#ffd0b0';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
+  ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle='#6f86ab';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
+  ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle='#8fa6c8';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
+  ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle='#c4d2e6';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
+  ctx.globalAlpha=lit*.5*k;ctx.fillStyle='#eef2f8';ctx.fillRect(q(cx-u),q(cy-u),q(u),q(u));ctx.globalAlpha=1}
 // a cleave gem's wear: frost while a counter has it frozen (whole art pixels). Its age shows in its light pool (hd2d.js, dims each turn)
 // and, on its last turn, a guttering shiver (cleaveShiver; Jamil 4 Dec: the hairline cracks looked janky)
 // Cross cleave mark: gold arrowheads on its left and right edges (it cleaves sideways too); no text (signposting rule)
@@ -1387,7 +1387,7 @@ let dust=[];
 // Gem dust (Jamil 4 Dec: the first-iteration squares read as confetti): one art pixel size, the gem's own jewel ramp (light/mid tones),
 // mostly 1-px specks and 2-px chips, a few four-point glints that twinkle once; fast specks leave a 1-px trail early on. ?classic keeps the old look.
 const DUST_GR=['','sapphire','emerald','gold','amethyst','garnet'];  // board2.js GR (inside its own closure)
-const DUST_RAMP=t=>t===0?[RAMPS.silver[3],RAMPS.silver[4],RAMPS.oxblood[4],RAMPS.oxblood[5],RAMPS.silver[6]]:(r=>[r[3],r[4],r[4],r[5],r[6]])(RAMPS[DUST_GR[t]]);
+const DUST_RAMP=t=>t===0?[RAMPS.silver[3],RAMPS.silver[4],RAMPS.moon[1],RAMPS.moon[2],RAMPS.silver[6]]:(r=>[r[3],r[4],r[4],r[5],r[6]])(RAMPS[DUST_GR[t]]);
 function dustLook(t,col){if(!ART2||t<0||t>5)return {s:Math.max(2,cell*(.06+Math.random()*.06)),col:Math.random()<.2?'#ffffff':col[Math.floor(Math.random()*3)]};
   const R=DUST_RAMP(t),q=Math.random(),k=q<.07?'g':q<.32?'c':'p';
   return {k,col:k==='g'?R[4]:R[Math.floor(Math.random()*4)],hi:R[4],o:Math.random()<.5?1:0,age:0}}
