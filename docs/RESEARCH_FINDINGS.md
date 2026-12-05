@@ -45,7 +45,7 @@ Sources are listed in section 9. Player sentiment came from app-store review stu
 
 ### Meta and live events
 - Success formula: a fun core plus a metagame with a clean sense of progression (story, renovation, RPG, PvP).
-- Dense live events are now the baseline in free-to-play (not relevant to Gothic Match R's premium-style design).
+- Dense live events are now the baseline in free-to-play (not relevant to Gothic Match R: I Remember Your Name's premium-style design).
 
 ### What players complain about (Unstar study of 1–3 star reviews of the top five match-3 games, June 2026)
 | Complaint | Share of negative reviews |
@@ -228,7 +228,7 @@ Cut the Rope Remastered (one-off, 3 Dec 2026), 10000000 / You Must Build A Boat 
 "you need to love match-three"), Spirit Swap (lofi + Chill difficulty). Price band for "complete" premium games: $5-10;
 free opening + one unlock purchase is now common.
 
-| Area | Premium bar | Gothic Match R now | Verdict |
+| Area | Premium bar | Gothic Match R: I Remember Your Name now | Verdict |
 | --- | --- | --- | --- |
 | Board, gems, feel | Cut the Rope / Balatro readable juice | Flurry rail, final blow, foley, gem materials | At bar |
 | Audio | Spirit Swap | Own theme per foe, looping suite | At bar |

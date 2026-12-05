@@ -1,6 +1,6 @@
-# Gothic Match R — detailed design notes (moved from CLAUDE.md; read only when a task needs them)
+# Gothic Match R: I Remember Your Name — detailed design notes (moved from CLAUDE.md; read only when a task needs them)
 
-Gothic Match R (formerly "Gem Slide", renamed to avoid clashing with other games of that name)
+Gothic Match R: I Remember Your Name (formerly "Gem Slide", renamed to avoid clashing with other games of that name; then "Gothic Match R"; full name from 5 Dec 2026)
 is a gothic match-3 battle game for Android, built by Jamil entirely from his phone
 (Xiaomi 13T). Plain JavaScript + HTML + CSS on a 2D canvas, no framework, no build step.
 Target: Google Play (wrap with Capacitor, AAB, target API 36).

@@ -1,4 +1,4 @@
-// Gothic Match R: game settings and balance values. Tune numbers here.
+// Gothic Match R: I Remember Your Name: game settings and balance values. Tune numbers here.
 // Saved data moved from the old name's keys (gemslide-*) to gothicmatchr-*, once, keeping players' gold and settings.
 try{for(const k of['gold','best','vol','music']){const o=localStorage.getItem('gemslide-'+k);if(o!==null){if(localStorage.getItem('gothicmatchr-'+k)===null)localStorage.setItem('gothicmatchr-'+k,o);localStorage.removeItem('gemslide-'+k)}}}catch(e){}
 // Save format version (5 Dec): bump SAVE_VER when a release changes the shape of any gothicmatchr-* save, and add a step to

@@ -4,7 +4,7 @@ Read `CLAUDE.md` first: it holds the working rules, file map, game state and URL
 `docs/NOTES.md` has the full design history and rules for each mechanic. Read only the section your task needs.
 
 ## Who and what
-- Jamil builds "Gothic Match R", a gothic match-3 battle game for Android (tests on a Xiaomi 13T).
+- Jamil builds "Gothic Match R: I Remember Your Name", a gothic match-3 battle game for Android (tests on a Xiaomi 13T).
 - Plain JS/HTML/CSS on a 2D canvas, classic `<script>` tags, no build step and no npm.
 - Live build: https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/?art=v2 (GitHub Pages deploys `main`).
 - Jamil's budget is limited. Keep replies short, make targeted edits and don't rewrite whole files.

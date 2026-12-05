@@ -1,4 +1,4 @@
-# Gothic Match R (V2 art redesign) — lean notes for Claude
+# Gothic Match R: I Remember Your Name (V2 art redesign) — lean notes for Claude
 Gothic match-3 battle game for Android by Jamil (tests on a Xiaomi 13T). Plain JS/HTML/CSS on 2D canvas, no build step.
 Full design history and rules per mechanic: `docs/NOTES.md` (read only the section a task needs).
 Match-3 research, benchmark, balance findings and open items (30 Nov 2026): `docs/RESEARCH_FINDINGS.md`.

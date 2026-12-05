@@ -1,4 +1,4 @@
-// Gothic Match R V2 art: master palette and the art switch.
+// Gothic Match R: I Remember Your Name V2 art: master palette and the art switch.
 // ?art=v2 turns the new pixel-art pipeline on, ?art=v1 turns it off; the choice is remembered.
 let ART2=false;
 try{const q=new URLSearchParams(location.search).get('art');if(q==='v1'||q==='v2')localStorage.setItem('gothicmatchr-art',q);

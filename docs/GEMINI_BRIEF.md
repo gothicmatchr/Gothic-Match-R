@@ -1,4 +1,4 @@
-# Brief for Gemini — Gothic Match R (art + code)
+# Brief for Gemini — Gothic Match R: I Remember Your Name (art + code)
 
 Paste this whole file to Gemini, then attach the files it names.
 

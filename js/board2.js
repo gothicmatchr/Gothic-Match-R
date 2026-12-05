@@ -1,4 +1,4 @@
-// Gothic Match R V2 art: board and gems (active only with ?art=v2, see palette.js).
+// Gothic Match R: I Remember Your Name V2 art: board and gems (active only with ?art=v2, see palette.js).
 // Gems are 28 px faceted jewels in the master palette (same pixel size as the enemy: one gem pixel is about
 // 1.5 CSS px), keeping the six silhouettes so the board reads without colour. Special gems are shaded pixel orbs.
 // The board is carved stone with gold studs, and panels get a gold 9-slice frame (CSS var --frame).
