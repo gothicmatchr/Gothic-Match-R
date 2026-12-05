@@ -992,7 +992,7 @@ function crossSlash(){Stat.act('foe','cross slash');state='spell';const L=foe.li
 // August is driven off, never defeated: at his danger state he says his piece (a story scene) and leaves. No Spare/Kill.
 function driveOff(skipScene){if(state==='over'||state==='scene')return;$('speech').classList.remove('on');const S=STORY.after[foe.key];if(!(Prog.pend()||{}).talked){pendWin('off');Prog.beat(foe.key);pendTalked()}
   const leave=()=>{state='over';Stat.end('DRIVEN OFF');if(TEST_FOE<0)Prog.at(nextFi());$('foe').classList.add('leaving');saveBest();Music.setTrack(MUS_VICTORY);
-    overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p>${NIGHT_ON?nightTally(armDur.every(d=>d<=0)):'<p class="q">“Go home, pup.”</p>'}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
+    overlay(`<h3>August withdraws</h3><p>August sheathes the blade and steps back into the dark, untouched where it counts.</p>${NIGHT_ON?nightTally(armDur.every(d=>d<=0)):'<p class="q">“Go home.”</p>'}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`)};
   const SL=S&&(NIGHT_ON?condense(S.lines):S.lines);
   if(S&&!skipScene&&!/noprelude/.test(location.search)&&SL.length){state='scene';Stat.act('sys','scene');Music.setTrack(MUS_VIGIL);Story.play(SL,'August',leave,NIGHT_ON?null:{key:foe.key,h:S.h,t:S.t})}else leave()}
 const VANE_IMG=new Image();if(!/[?&]classic/.test(location.search))VANE_IMG.src='img/bodies/Vane_scene.png?v=dev';  // preloaded under the title screen
@@ -2335,19 +2335,19 @@ const NIGHT_AGAIN={Jack:["You again. ...I've nothin' left to take.","Back for mo
   Harrow:["You! My face still hurts from last time.","Back, are you? Right. Round two."],
   Kell:["You again. I still have orders.","I'm sorry. Again. They never let me go."],
   Varro:["Ha! I let you win last time. Obviously.","You again? Kostya fears no one. ...Mostly."],
-  Morwen:["Back, child? Good. I kept your pain warm.","The night is long, child. So am I."],
-  August:["Again, pup? You're stubborn. I like it.","Back so soon? Didn't learn, pup?"],
-  August2:["Round two, pup. Or is it three?","You again. I'd hoped you'd gone home."],
-  August3:["You again. ...Be quick about it.","Again, pup. The bells won't wait for us."],
+  Morwen:["Back? Good. I kept your pain warm.","The night is long. So am I."],
+  August:["Again? You're stubborn. I like it.","Back so soon? Didn't learn?"],
+  August2:["Round two, envoy. Or is it three?","You again. I'd hoped you'd gone home."],
+  August3:["You again. ...Be quick about it.","Again, envoy. The water won't wait for us."],
   Oren:["Ye again.","Thought the sea had ye."],
   Dask:["You return. Perhaps now you'll hear my offer.","Welcome back. Your page in the ledger stayed open."],
   Miguel:["¡Otra vez! My rock. Mine!","You! Again! Nobody comes twice!"],
   Gang:["Again. Same job.","We were told you'd come back."],
   Isolde:["You again. Make it quick. Jack's waiting.","I got out alive once. Twice, then."],
-  Aisling:["Back again, angel? Did you miss me?","Angel. Why do you keep coming back?"],
+  Aisling:["Back again? Did you miss me?","Angel. Why do you keep coming back?"],
   Zabulon:["You again. The tide returns too. Tedious.","Again. Even the sea tires of you."]};
 const NIGHT_KEEP={Jack:"That's my lantern. ...Keep it lit, then.",Lorcan:"That's my flask. Andi gave me that.",Harrow:"Is that my mark? Oi. That's mine.",
-  Kell:"That's my candle. I'm glad someone has it.",Varro:"My revolver! Careful. It pulls left.",Morwen:"My vitriol, child. Does it burn you yet?",
+  Kell:"That's my candle. I'm glad someone has it.",Varro:"My revolver! Careful. It pulls left.",Morwen:"My vitriol. Does it burn you yet?",
   Oren:"That's my chest. Ye'll want the brown bottle.",Dask:"My gifts suit you. I did say we'd get along.",Miguel:"¡Mi cuerno! My powder horn! ¡Ladrón!",
   Isolde:"That's my jerkin. Jack bought me that.",Aisling:"My salt, angel. What will you change?"};
 function nightLine(){const k=foe.key,R=Night.run()||{},kept=R.kept||[];
