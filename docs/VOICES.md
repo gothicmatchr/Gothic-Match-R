@@ -55,6 +55,9 @@ scene) is fine as it is: never edit it.
   crew included, is afraid of her; nobody asks her anything. Hint it in others' lines (they go quiet, won't ask); she stays soft.
 - **Zabulon**: believes it is the highest being under God. Hates the sight of the two angels (Raphon, August), but shows
   disgust and disdain, not rage: cold, bored, superior; full stops, no exclamation marks; water imagery (Jamil 4 Dec).
+  Tragedy (Jamil 5 Dec): once kept the waters and sang over them before the first morning; fell for asking God why, once, and
+  watched August, who did worse, forgiven. Came up only to see one morning. Raphon, God's enforcer since always, held the door at
+  the fall. The kindness Raphon gives at the end is Zabulon's old name, never written (the box shows "…").
 - **Mutt**: no lines.
 
 ## Who knows whom (Jamil 4 Dec): reveal it a little at a time

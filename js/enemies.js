@@ -272,11 +272,11 @@ ENEMY_LINES.Miguel={intro:["Who are you? Nobody comes to my rock!","Dask's boat?
     "Men! To the wall! Someone's come in Dask's boat.",
     "You leave the way you came, stranger. Over the wall."]};
 ENEMY_LINES.Zabulon={intro:["Light. So much of it. ...And you.","You were busy. I needed the hours."],
-  armour:["Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["I have been drowning since before your kind had names.","You hit like a believer. How common."],
+  armour:["Steel means nothing in deep water.","Take it. The sea will give me more."],hurt:["I have been drowning since before your kind had names.","You hit like a believer. How common.","I kept these waters once. Before the first morning."],
   attack:["Under.","Down, Raphon. My down.","Sink."],heal:["The water is deep. I drink.","A year of my sea, a drop at a time. I drink it back."],
-  rage:["Enough. Let the sea in.","I will pull this house into the sea, stone by stone."],low:["You would drown for them? For these?","Strange. I thought your kind could not be frightened."],
+  rage:["Enough. Let the sea in.","I will pull this house into the sea, stone by stone."],low:["You would drown for them? For these?","I only asked why. Once.","Do you remember the light, Raphon? I do. Every day."],
   beaten:["The water is clean again. For now."],broken:["Bare, like the day they threw me down."],
-  dread:["There it is. What they made you for.","Ah. Not a soldier. A sword."],
+  dread:["There it is. What they made you for.","Ah. Not a soldier. A sword.","You held the door with that arm. I remember."],
   lackey:["The sea stands up.","Which way is down, Raphon? I say.","Let the tide decide."],flinch:["How crude."],
   triumph:["Kneel. Everyone kneels in deep water.","Sink, little lieutenant."],taunt:["Your hours are running out. My tide is not.","Two of you on one coast. The air is thick with you.","Look at him, Raphon. All that light, face down in my water."],
   prelude:["(The drowned chapel, Sunday morning, the twelfth. Behind the altar the black water stands up like a wall, and something walks out of it. August lies where he fell.)",
@@ -284,7 +284,7 @@ ENEMY_LINES.Zabulon={intro:["Light. So much of it. ...And you.","You were busy. 
     "Too late, Raphon. Your own kind saw to that, one hour at a time.",
     "Twelve of you came down to wipe their noses. Not one of you ever came down to me."]};
 // Jamil 5 Dec: Zabulon rises whole a second time; then August, forgiven, smites him (augreturn.js)
-ENEMY_LINES.Zabulon.rise=["Did you think I would drown in my own water?"];ENEMY_LINES.Zabulon.smitten=["You? After everything, He takes you back?"];
+ENEMY_LINES.Zabulon.rise=["Did you think I would drown in my own water?"];ENEMY_LINES.Zabulon.smitten=["You? After everything, He takes you back? ...I asked one question."];
 for(const k in CLEAVE_LINES)ENEMY_LINES[k]={...(ENEMY_LINES[k]||{}),...CLEAVE_LINES[k]};
 // bare: said once, as the last armour piece breaks (Jamil 4 Dec: stripping a foe is a reaction, no longer the rage)
 const BARE_LINES={
