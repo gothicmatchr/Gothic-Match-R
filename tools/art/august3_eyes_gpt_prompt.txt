@@ -1,14 +1,15 @@
-ATTACH: august3_w0_gpt.png (your own sheet from before) and august3_eyes_closeup.png (a close-up of his face as it is now).
+ATTACH: august3_heads.png (six close-ups of one character's head, 3x2 on magenta). Use a NEW chat.
 
-This is the sheet you painted earlier: one warrior, six poses in a 3x2 grid on flat magenta (idle, wind-up, strike / hurt, defeated, thrust).
+These are six close-ups of the same man's head from a pixel-art game: a white European man of about forty, light-tanned skin,
+long light-brown hair in thin loose braids with gold beads, short brown beard, in silver-pink plate armour.
 
-One change only: OPEN HIS EYES. In the close-up his eyes read as closed: heavy lids, dark slits, no whites. Paint them clearly open:
-- visible whites (clean, neutral white, not cream or orange) on both sides of a brown iris, with a dark pupil and a thin dark upper lid line
-- a steady, calm gaze straight at the viewer in idle (top left) and thrust (bottom right); fierce and focused, still clearly open, in wind-up and strike (top middle, top right)
-- hurt (bottom left): eyes narrowed in pain, but the whites still show a little; defeated (bottom middle): eyes open, looking down
-- the eyes must read at small size: keep them simple, a few clean pixels each, the same pixel-art style as the rest of the face
+One change only: make his EYES CLEARLY OPEN. In the game the picture is shrunk about five times, and his narrowed eyes turn into dark
+slits that read as closed. Paint each eye a little larger than natural and wide open:
+- clean neutral white on both sides of a brown iris, a dark pupil, a thin dark upper lid line; no cream, orange or pink in the whites
+- top row, left to right: calm steady gaze at the viewer; fierce and focused but open; fierce and focused but open
+- bottom row: left = pained, narrowed, but whites still show; middle = open, looking down; right = calm, steady gaze at the viewer
+- simple, bold shapes so they survive being shrunk
 
-Change NOTHING else. Same sheet size, same grid, same magenta background, the same poses, positions, framing and scale, the same armour,
-braids, beard, sword, colours and lighting. Do not redraw or move the body, the head or the sword; only the eyes (and the lids touching them).
-
-Reply with the whole edited sheet as one image.
+Change NOTHING else: not his skin tone, not his face shape, not his hair, braids, beard, armour or the sword, not the framing,
+size or the magenta background. He must stay exactly the same man; only the eyes and the lids touching them change.
+Reply with the whole image, same size and layout (720 x 440, 3 x 2 cells of 240 x 220).
