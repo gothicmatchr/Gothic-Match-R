@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound audition</title>
+<style>
+body{margin:0;background:#15111a;color:#e8dcc0;font:16px/1.35 Georgia,serif;padding:14px 12px 90px}
+h1{font-size:20px;margin:0 0 4px;color:#e9c46a}p.n{margin:0 0 14px;color:#a99;font-size:14px}
+section{border:1px solid #4a3a2a;background:#1e1824;border-radius:6px;padding:10px;margin:0 0 12px}
+h2{font-size:17px;margin:0;color:#e9c46a}small{display:block;color:#a99;margin:2px 0 8px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}
+button{font:inherit;background:#2c2333;color:#e8dcc0;border:1px solid #6a5238;border-radius:5px;padding:9px 12px;min-width:44px}
+button.now{border-color:#7a6a9a;background:#262038}button.on{background:#6a5238}
+.row span{flex:1;font-size:14px}.row i{color:#887;font-size:12px;font-style:normal;display:block}
+input{width:26px;height:26px;accent-color:#c9a04a}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#0e0b12;border-top:1px solid #4a3a2a;padding:10px;display:flex;gap:8px;align-items:center}
+#bar span{flex:1;font-size:13px;color:#a99}
+</style></head><body>
+<h1>Sound audition</h1>
+<p class="n">"Now" plays the game's current sound. Tick the ones you like (you can tick none or several), then "Copy picks" and paste them to Claude. Clips are loudness-matched to the current one.</p>
+<div id="g"></div>
+<div id="bar"><span id="cnt">0 ticked</span><button id="copy">Copy picks</button></div>
+<script>
+const KEY='gothicmatchr-sfxtry',pick=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));let cur=null,curB=null;
+function play(src,b){if(cur){cur.pause();curB&&curB.classList.remove('on')}cur=new Audio(src);curB=b;b.classList.add('on');cur.onended=()=>b.classList.remove('on');cur.play()}
+const save=()=>{localStorage.setItem(KEY,JSON.stringify([...pick]));document.getElementById('cnt').textContent=pick.size+' ticked'};
+fetch('groups.json?'+Date.now()).then(r=>r.json()).then(G=>{const g=document.getElementById('g');
+  for(const s of G){const e=document.createElement('section');e.innerHTML=`<h2>${s.label}</h2><small>${s.desc}</small>`;
+    const nr=document.createElement('div');nr.className='row';nr.innerHTML='<span>Now</span>';
+    if(!s.cur.length)nr.innerHTML='<span>Now: no sound file</span>';
+    s.cur.forEach((c,i)=>{const b=document.createElement('button');b.className='now';b.textContent='▶ '+(s.cur.length>1?i+1:'');b.onclick=()=>play('../sfx_gpt/'+c+'.ogg',b);nr.appendChild(b)});e.appendChild(nr);
+    for(const c of s.cands){const r=document.createElement('div');r.className='row';const id=s.label+': '+c.n;
+      const b=document.createElement('button');b.textContent='▶';b.onclick=()=>play(c.k+'.ogg',b);
+      const t=document.createElement('span');t.innerHTML=`${c.n}<i>${c.pack}</i>`;
+      const x=document.createElement('input');x.type='checkbox';x.checked=pick.has(id);x.onchange=()=>{x.checked?pick.add(id):pick.delete(id);save()};
+      r.append(b,t,x);e.appendChild(r)}
+    g.appendChild(e)}save()});
+document.getElementById('copy').onclick=()=>{const t=[...pick].join('\n')||'(none ticked)';
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{document.getElementById('cnt').textContent='Copied '+pick.size},()=>prompt('Copy this:',t))};
+</script></body></html>

@@ -1,0 +1,376 @@
+[
+ {
+  "label": "Smite and final blow",
+  "desc": "August smites Zabulon; a Final blow",
+  "cur": [
+   "crush",
+   "boom"
+  ],
+  "cands": [
+   {
+    "k": "a_critical_hit",
+    "n": "critical-hit",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_explosion_big_01",
+    "n": "explosion_big_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_big_explosion",
+    "n": "big-explosion",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_fireball_impact",
+    "n": "fireball-impact",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_damage_thud",
+    "n": "damage-thud",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Foe blows",
+  "desc": "a foe hits you",
+  "cur": [
+   "hit_a",
+   "hit_b",
+   "hit_c"
+  ],
+  "cands": [
+   {
+    "k": "f_sword_hit_shield_01",
+    "n": "sword_hit_shield_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_sword_hit_shield_02",
+    "n": "sword_hit_shield_02",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_sword_hit_01",
+    "n": "sword-hit_01",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_sword_hit_02",
+    "n": "sword-hit_02",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_punch_01",
+    "n": "punch_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_punch_02",
+    "n": "punch_02",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Ward block",
+  "desc": "your ward stops a blow",
+  "cur": [
+   "ward_block"
+  ],
+  "cands": [
+   {
+    "k": "a_parry",
+    "n": "parry",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_shield_block_clang",
+    "n": "shield-block-clang",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_sword_hit_shield_03",
+    "n": "sword_hit_shield_03",
+    "pack": "Fantasy SFX sampler"
+   }
+  ]
+ },
+ {
+  "label": "Ward on",
+  "desc": "the ward plates slide down",
+  "cur": [
+   "ward"
+  ],
+  "cands": [
+   {
+    "k": "a_shield_equip",
+    "n": "shield-equip",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Heal",
+  "desc": "you heal (chalice, draught)",
+  "cur": [
+   "heal"
+  ],
+  "cands": [
+   {
+    "k": "f_heal_01",
+    "n": "heal_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_heal_02",
+    "n": "heal_02",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_heal_03",
+    "n": "heal_03",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_heal_chime",
+    "n": "heal-chime",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_potion_drink_01",
+    "n": "potion_drink_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_potion_pickup",
+    "n": "potion-pickup",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Vial / poison",
+  "desc": "Dask's cult vial",
+  "cur": [
+   "vial"
+  ],
+  "cands": [
+   {
+    "k": "a_potion_shatter",
+    "n": "potion-shatter",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_poison_bubble",
+    "n": "poison-bubble",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_slime_01",
+    "n": "slime_01",
+    "pack": "Fantasy SFX sampler"
+   }
+  ]
+ },
+ {
+  "label": "Gold",
+  "desc": "gold gained",
+  "cur": [
+   "gold_a",
+   "gold_b",
+   "gold_perfect"
+  ],
+  "cands": [
+   {
+    "k": "f_coin_pickup_01",
+    "n": "coin_pickup_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_coin_pickup_02",
+    "n": "coin_pickup_02",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_coins_pouch_01",
+    "n": "coins_pouch_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_coin_pile",
+    "n": "coin-pile",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_coin_01",
+    "n": "coin_01",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Freeze",
+  "desc": "Aisling's frost on a cleave",
+  "cur": [
+   "freeze"
+  ],
+  "cands": [
+   {
+    "k": "f_ice_spell_01",
+    "n": "ice_spell_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_ice_spell_02",
+    "n": "ice_spell_02",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_ice_cast",
+    "n": "ice-cast",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Rage",
+  "desc": "a foe rages (Zabulon heals whole)",
+  "cur": [
+   "eldritch"
+  ],
+  "cands": [
+   {
+    "k": "f_monster_growl_01",
+    "n": "monster_growl_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_monster_growl_02",
+    "n": "monster_growl_02",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_monster_growl_03",
+    "n": "monster_growl_03",
+    "pack": "Fantasy SFX sampler"
+   }
+  ]
+ },
+ {
+  "label": "Summon / portal",
+  "desc": "a summon arrives, a portal opens",
+  "cur": [
+   "summon",
+   "portal"
+  ],
+  "cands": [
+   {
+    "k": "a_charge_up",
+    "n": "charge-up",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_fireball_cast",
+    "n": "fireball-cast",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_lightning_01",
+    "n": "lightning_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_power_up",
+    "n": "power-up",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Slingshot",
+  "desc": "the stone flies",
+  "cur": [
+   "sling"
+  ],
+  "cands": [
+   {
+    "k": "f_arrow_shot_01",
+    "n": "arrow_shot_01",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "f_sword_swing_02",
+    "n": "sword_swing_02",
+    "pack": "Fantasy SFX sampler"
+   },
+   {
+    "k": "a_sword_whoosh",
+    "n": "sword-whoosh",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "a_dash",
+    "n": "dash",
+    "pack": "PixelArtVFX (CC0)"
+   }
+  ]
+ },
+ {
+  "label": "Fire in the room",
+  "desc": "fire crackle under the music (now synth)",
+  "cur": [],
+  "cands": [
+   {
+    "k": "a_torch_crackle_loop",
+    "n": "torch-crackle-loop",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_lava_cave_loop_01",
+    "n": "lava_cave_loop_01",
+    "pack": "Fantasy SFX sampler"
+   }
+  ]
+ },
+ {
+  "label": "Buttons",
+  "desc": "menu taps (none now)",
+  "cur": [],
+  "cands": [
+   {
+    "k": "k_click_002",
+    "n": "click_002",
+    "pack": "Kenney (CC0)"
+   },
+   {
+    "k": "k_select_001",
+    "n": "select_001",
+    "pack": "Kenney (CC0)"
+   },
+   {
+    "k": "k_confirmation_002",
+    "n": "confirmation_002",
+    "pack": "Kenney (CC0)"
+   },
+   {
+    "k": "k_toggle_001",
+    "n": "toggle_001",
+    "pack": "Kenney (CC0)"
+   },
+   {
+    "k": "a_click",
+    "n": "click",
+    "pack": "PixelArtVFX (CC0)"
+   },
+   {
+    "k": "f_click_soft_01",
+    "n": "click_soft_01",
+    "pack": "Fantasy SFX sampler"
+   }
+  ]
+ }
+]
