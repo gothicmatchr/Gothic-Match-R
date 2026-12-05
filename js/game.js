@@ -156,6 +156,9 @@ function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.cr
   if(logMode==='report'){const d=document.createElement('div');d.className='l rep';d.textContent=Stat.full();f.appendChild(d);L.appendChild(f);L.scrollTop=L.scrollHeight;return}
   for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}L.appendChild(f);L.scrollTop=L.scrollHeight}
 $('journalBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open()});
+// Options > Gems: "Secret" (disabled) until a skin is found, then cycles Classic and the found skins
+function gemRow(){const own=Skins.list().filter(Skins.own),b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Classic';b.disabled=!own.length;b.textContent=own.length?'Switch':'Secret'}
+$('gemBtn').addEventListener('click',()=>{const o=['',...Skins.list().filter(Skins.own)];Skins.use(o[(o.indexOf(Skins.on)+1)%o.length]);gemRow()});gemRow();
 $('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
 $('logClose').addEventListener('click',()=>{$('logView').hidden=true});
 $('logMode').addEventListener('click',()=>{logMode=logMode==='report'?'raw':'report';renderLogView()});
@@ -889,7 +892,7 @@ function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,storyD(M
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
 // Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
 // sight, a cloud of grime puffs up, and the piece is strapped back on at full strength.
-let stashUsed=false,foeHealed=false,stripped=false;  // stripped: every piece came off this fight (Jack's hidden breastplate doesn't undo a sound beating, Jamil 4 Dec)
+let stashUsed=false,foeHealed=false,stripped=false,newSkin='';  // newSkin: a gem skin this win unlocked (told once in the win overlay)  // stripped: every piece came off this fight (Jack's hidden breastplate doesn't undo a sound beating, Jamil 4 Dec)
 function stashArmour(){stripped=true;Stat.act('foe','hidden breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   pop('<span style="color:#c8a070">'+fn()+' straps on a hidden breastplate.</span>','foe');Sfx.clunk(true);
   const f=$('foe'),fr=f.getBoundingClientRect();fxAnim('puff',fr.left+fr.width*.2,fr.bottom-4);burstFx(fr.left+fr.width*.2,fr.bottom-10,['#6e4a30','#4a3020','#a89880','#2a1a12'],lowFx?14:30,cell*5);
@@ -1082,7 +1085,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
 function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed (after-battle scene still open)');  // a log copied during the scene says who won
   if(!finaleShown){finaleShown=true;pendWin('won');return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
-    if(!pendTalked()){Prog.beat(foe.key);if(!NIGHT_ON&&!(fightNote&&fightNote.k===foe.key))historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
+    if(!pendTalked()){Prog.beat(foe.key);if(!NIGHT_ON&&!(fightNote&&fightNote.k===foe.key))historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}if(sound)for(const k in GEMSKINS)if(GEMSKINS[k].from===foe.key&&Skins.unlock(k)){newSkin=k;gemRow()}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
     if(fi===Prog.order().length-1)Prog.finishedRun()}  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(!NIGHT_ON&&foe.key==='Zabulon')Night.open();  // the story's end opens the Long Night on the title
@@ -1096,7 +1099,8 @@ function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0)
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
   if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn alt" data-act="pedlar">The Pale Pedlar</button><button class="btn" data-act="next">Next battle</button></div>`));return}
-  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
+  const skinNote=newSkin?`<p class="record">A secret: the ${GEMSKINS[newSkin].n} gems. Options, Gems.</p>`:'';newSkin='';
+  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${skinNote}${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
 let riseN=0;  // August breaks the fourth wall each time you rise (his `risen` lines, in order)

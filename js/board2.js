@@ -2,6 +2,14 @@
 // Gems are 28 px faceted jewels in the master palette (same pixel size as the enemy: one gem pixel is about
 // 1.5 CSS px), keeping the six silhouettes so the board reads without colour. Special gems are shaded pixel orbs.
 // The board is carved stone with gold studs, and panels get a gold 9-slice frame (CSS var --frame).
+// gem skins (Jamil 5 Dec: secrets for the store page): a secret unlocks an alternate gem sheet, Options > Gems switches it.
+// Unlocks are permanent, in their own key (gothicmatchr-skins), so a new journey keeps them. Same 9-gem layout as img/gems.png.
+const GEMSKINS={reliquary:{n:'Reliquary',src:'img/gems_reliquary.png',from:'Miguel'}};
+const Skins=(()=>{const K='gothicmatchr-skins';let s;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||typeof s!=='object')s={};
+  s.own=Array.isArray(s.own)?s.own.filter(k=>GEMSKINS[k]):[];if(!s.own.includes(s.on))s.on='';const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+  return{list:()=>Object.keys(GEMSKINS),own:k=>s.own.includes(k),get on(){return s.on},
+    unlock(k){if(!GEMSKINS[k]||s.own.includes(k))return false;s.own.push(k);save();return true},
+    use(k){s.on=s.own.includes(k)?k:'';save();if(window.loadGems)loadGems()}}})();
 (()=>{if(!ART2)return;
 const GS=28,LX=-.62,LY=-.78,R_=RAMPS;
 const hexv=h=>{const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]};
@@ -121,9 +129,10 @@ function goblet(){const c=canvas(),x=c.getContext('2d'),Gr=R_.garnet,G=R_.gold,p
 const cache={};window.CLEAVE_P=1;
 // imported gem sheet (Jamil's Gemini test): ?gems=img swaps in img/gems.png (9 gems of 28x28 art px, tools/art/import_gems.py);
 // without it, or until it loads, the code-drawn gems below are used. The pressed cleave frame reuses the imported cleave.
+window.loadGems=function(){if(GEMIMG)GEMIMG.src=(Skins.on?GEMSKINS[Skins.on].src:'img/gems.png')+'?v=dev'}
 const GEMIMG=!/[?&]classic/.test(location.search)?new Image():null;  // imported gems are the default; ?classic = code-drawn
 if(GEMIMG){GEMIMG.onload=()=>{for(const k in cache)delete cache[k];try{resize();for(let t=0;t<6;t++)icons[t]=gemCanvas(t,64).toDataURL();
-  document.querySelectorAll('#gauges .g').forEach((g,j)=>g.querySelectorAll('img').forEach(im=>im.src=icons[ATK[j]]))}catch(e){}};GEMIMG.src='img/gems.png?v=dev'}  // V2 has a pressed-pommel cleave frame (gemArt(9))
+  document.querySelectorAll('#gauges .g').forEach((g,j)=>g.querySelectorAll('img').forEach(im=>im.src=icons[ATK[j]]))}catch(e){}};GEMIMG.onerror=()=>{if(Skins.on)GEMIMG.src='img/gems.png?v=dev'};loadGems()}  // a skin sheet that fails to load falls back to the classic gems  // V2 has a pressed-pommel cleave frame (gemArt(9))
 // the Diamond (enemy gem) on the dark board (Jamil, Royal Match study): its obsidian body lifted a step, a pale silver rim
 // lit top-left, then a black outline outside it, so it never reads as an empty tile. ?gems=old keeps it as painted.
 function liftDiamond(c){if(/[?&]gems=old/.test(location.search))return c;const x=c.getContext('2d'),im=x.getImageData(0,0,GS,GS),d=im.data,O=R_.obsidian,UP={};

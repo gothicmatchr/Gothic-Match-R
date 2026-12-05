@@ -359,6 +359,7 @@ button.btn:disabled{opacity:.4;box-shadow:none}.purse{font-size:15px}
 .vnext{font:inherit;font-size:13px;color:#2a0d22;background:var(--gold);border:0;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;box-shadow:0 2px 0 #8a6a10;white-space:nowrap}
 .vnext:active{transform:translateY(1px);box-shadow:0 1px 0 #8a6a10}
 .art2 .vnext{border-radius:0;background:linear-gradient(#fff2c4 0 2px,#e8d08a 2px 6px,#c9a24a 6px 65%,#a07a32 65%);color:#2a1c0a;box-shadow:0 0 0 1px #3a2a10,0 3px 0 1px #3a2a10}
+.vnext:disabled,.art2 .vnext:disabled{opacity:.45;cursor:default;transform:none}
 .art2 .volpanel{border-radius:0;background:linear-gradient(#241a22,#140e14);border:0;box-shadow:inset 0 0 0 1px #6b4e1e,0 0 0 1px #0a080c,0 8px 22px rgba(0,0,0,.6)}
 /* Morwen's eldritch blast: the screen darkens to a violet gloom (a static gradient that fades in by opacity only) */
 #eldritch{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .5s;
