@@ -106,10 +106,7 @@ store assets, privacy policy, closed test).
 - **4 Dec, late:** all live on main. Zabulon wings 1.35x (tools/art/zabulon_wings.py); August3 = "August" until the
   declare reveal, "Augustine" after (enemies.js realName; game.js sets it in the declare callback + fightResume, resets on a fresh battle);
   August3 mirror edge thinned to the glass band's outer 7 rows (drawMirror); still-bust code deleted; script pass done; NO thou/thee/thy
-  anywhere (everyone says you; VOICES.md updated); "It didn't take" -> "Nothing changed". Open questions from the script pass (Jamil hasn't
-  answered): Miguel's journal says the relic came "from the deep"/"family drowned" but his lines say "higher up"/mother taken by the Church;
-  Morwen's "why you have not aged a day" (hint or cut?); Zabulon is androgynous now but the journal says "drove him back down"; NOTES still
-  calls Aisling's armour silk (her lines now say gilt). Next candidates: cross-cleave joining animation, Keller's music theme, whites_neutral
+  anywhere (everyone says you; VOICES.md updated); "It didn't take" -> "Nothing changed". Script open questions closed 5 Dec (Jamil's doc import + Claude's continuity pass: Kostya/Keller/Dask/Miguel slips, Kostya's journal no longer assumes the revolver). Next candidates: cross-cleave joining animation, Keller's music theme, whites_neutral
   for other foes, pre-launch checklist.
 - **4 Dec, end of earlier session:** whole frames live for Jack, Harrow, Keller, Varro, Isolde, Morwen, August (+August2 via ART_ALIAS),
   Oren, Dask, Miguel, Grey Men (4 Dec: GPT redesign kept: deep hood, mace, the second man painted in behind = the twin, so Comp skips
@@ -148,7 +145,10 @@ store assets, privacy policy, closed test).
   Re-imports reproduce exactly; after one: varro_eyes.py --save, morwen_nohorns.py, morwen_pupil.py, morwen_pale.py, morwen_silver.py, august_blade.py, august_pauldrons.py, blade_silver.py August Isolde (coords are post-SIZE).
   FLOOR (Jamil 3 Dec: foes floated): tools/art/floor_whole.py <Key> moves each frame cell down onto the stage floor (hurt/defeated rows also down so the head never rises above idle) and rebuilds _base/.png; import_whole.py calls it, run it by hand after import_frames.py.
   EYE WHITES (Jamil 5 Dec: GPT's eye whites came out cream/orange): `python3 tools/art/eye_whites.py [--preview out.png] <Key>` whitens only the light
-  pixels between each eye's lids/pupil (teeth too), every frame; run on Jack Harrow Kell August Miguel Isolde Aisling August3 (re-run after a re-import).
+  pixels between each eye's lids/pupil (teeth too), every frame; run on Jack Harrow Kell August Miguel Isolde Aisling (re-run after a re-import).
+  August3's eyes OPENED (Jamil 5 Dec, they read closed): GPT repainted only the eyes on close-ups of his heads (art/raw/august3_heads_ref.png/.json ->
+  august3_heads_gpt.png; a full-sheet edit redrew his whole look, never do that); `python3 tools/art/august3_open_eyes.py` matches each frame x state
+  and takes only an oval round each eye. Re-import order: import_whole --ps, clean_strays, august3_halo, august3_eyes, august3_open_eyes.
   Not for Oren/Dask/Lorcan/Varro/Morwen/Gang/Zabulon: shadowed eyes or pale faces, it caught helmets/glasses (preview first).
   STRAYS (Jamil 3 Dec): `tools/art/clean_strays.py <Key>` clears detached clusters of <=4 px (horn remnants, outline dots) from _frames/_base/.png; run it last after any whole-frame import (not Zabulon: his wing tips are small clusters).
   Harrow pupils (Jamil 3 Dec): `tools/art/harrow_eyes.py` repaints each open eye slit as white + brown iris + black pupil (frames 0,1,2,5); run after any Harrow import.

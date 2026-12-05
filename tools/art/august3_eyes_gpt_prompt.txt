@@ -1,0 +1,15 @@
+ATTACH: august3_heads.png (six close-ups of one character's head, 3x2 on magenta). Use a NEW chat.
+
+These are six close-ups of the same man's head from a pixel-art game: a white European man of about forty, light-tanned skin,
+long light-brown hair in thin loose braids with gold beads, short brown beard, in silver-pink plate armour.
+
+One change only: make his EYES CLEARLY OPEN. In the game the picture is shrunk about five times, and his narrowed eyes turn into dark
+slits that read as closed. Paint each eye a little larger than natural and wide open:
+- clean neutral white on both sides of a brown iris, a dark pupil, a thin dark upper lid line; no cream, orange or pink in the whites
+- top row, left to right: calm steady gaze at the viewer; fierce and focused but open; fierce and focused but open
+- bottom row: left = pained, narrowed, but whites still show; middle = open, looking down; right = calm, steady gaze at the viewer
+- simple, bold shapes so they survive being shrunk
+
+Change NOTHING else: not his skin tone, not his face shape, not his hair, braids, beard, armour or the sword, not the framing,
+size or the magenta background. He must stay exactly the same man; only the eyes and the lids touching them change.
+Reply with the whole image, same size and layout (720 x 440, 3 x 2 cells of 240 x 220).

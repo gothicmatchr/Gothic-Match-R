@@ -453,7 +453,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   sent by God to stop him; the finale reveals it (sad ending: August only wanted free will, and you end him gladly). The
   carters' "beasts" are real hounds of the pit from the salt marsh where the cult prays (Dask tells, Aisling confirms).
 - **August's full name is Augustine** (Jamil): only in the finale: Raphon says it after the reveal ("I will end you, Augustine"), and the box labels them Augustine from the reveal on.
-- **Angels have no gender or sex** (Jamil): neither Raphon nor August. "Brother" is simply how angels address one another. Text: humans call August "he" (they see the borrowed man's form; Morwen: "he is not a man, he only wears one"); Aisling knows what August is, so she never says "he" either; Raphon's journal and the screen text use the name or "they".
+- **Angels have no gender or sex** (Jamil): neither Raphon nor August. "Brother" is simply how angels address one another. Text (Jamil 5 Dec): August has a beard, so "he" is fine wherever "they" would read oddly (Morwen: "he is not a man, he only wears one"). Nobody can tell what Raphon or Zabulon are: never he/she for either.
 - **The Envoy's name** (Jamil): **Raphon**, never spoken or shown until the finale reveal (`STORY.declare`): August says it when the Envoy reveals themselves (he always knew it; the Envoy never introduces themselves), and the dialogue box labels them Raphon from the reveal on.
 - **The Envoy's secret** (Jamil): the Envoy is a **lieutenant of heaven**, hence the unnatural strength and the one
   revival per journey. Ancient; over the eras has done terrible things to mankind in the Church's name (Jamil scrapped "the fire" backstory; was: a
@@ -613,6 +613,7 @@ Keep `?v=dev` on any new `<script>`/`<link>` tag, or phones can run a stale cach
   beaten foe panting); the parchment preludes stay. Dialogue is Claude's first draft for Jamil to edit. `?noprelude`
   skips the scenes. Music: Vigil during scenes.
 
+- **The black water** (Jamil 5 Dec): never tears. Nobody can say what it is; it drips into the relic a drop a night. It is Zabulon's own sea seeping up from below: the full glass is a door (like the game's portals), not a summons. Only Zabulon says so, at the end ("It is where I live"). Aisling asked the water and kept the glass; she never filled it.
 - **Zabulon, the real finale** (Jamil, 30 Nov 2026): after August3, hell's lieutenant **Zabulon** is called up anyway at
   Sunday mass in the cathedral of the twelfth (across the bay, in the city) and is the last fight (13th stop, same day,
   `ROUTE_DAY` 12). **How**: the glass weeps one drop a night at low tide (its black water has its own "down", toward the
