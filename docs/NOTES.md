@@ -752,6 +752,38 @@ target audience (teens and adults, to confirm), data safety and ads forms; apply
   blow-up, never a bigger pixel size; (2) Capacitor manifest configChanges orientation|screenSize|smallestScreenSize|screenLayout
   so a fold/rotate never recreates the WebView mid-fight; (3) emulator test: tablet portrait + landscape, 1:1 and 4:3 foldables,
   split-screen, fold/unfold mid-fight (fight state kept); (4) foldable screenshots for the store listing.
+- **Free opening + one unlock (Jamil 5 Dec 2026, decided):** Jack to August free; one non-consumable `full_game` (~$4.99) via
+  Play Billing (Capacitor plugin, e.g. RevenueCat or cordova-plugin-purchase). js/store.js: owned? checked on launch, cached in
+  localStorage (offline play after buying); gate screen when Prog.at would pass August (ROUTE fork 2), Buy + Restore, journey carries
+  on from the same save; the Long Night behind the same flag. Web/Pages build = stub, always owned; `?locked` shows the gate.
+  Play Pass members should read as owned (confirm). Data safety: purchase history. Listing: "Free to try, one purchase unlocks the full story".
+  Unlock points (Jamil 5 Dec: buy when impressed, not only at the wall), all via one Store.buy(): title menu row "Full story" (+ Options;
+  becomes Restore once owned); win screens from Jack on, one small line under the reward ("The road goes on past August..."), once
+  per win; route map shows the locked stops past August dimmed, a tap offers the unlock; journal shows later foes' pages as locked
+  silhouettes (no spoilers). The gate after August stays the hard stop. Rules: never mid-fight, no pop-up to dismiss, nothing timed,
+  once per screen, gothic UI style, no flashing; every trace gone once bought.
+- **Google Play Pass (Jamil 5 Dec 2026):** register interest in the Play Console (Google curates; no ads, no IAP for Pass members,
+  so the full-game unlock must open for them). Paid by engagement share. Check current terms/payout before launch; fits the
+  free opening + one unlock plan. Also pitch for Play editorial featuring.
+- **Marketing (Jamil 5 Dec 2026; detail + sources in docs/MARKETING_PLAYBOOK.md; launch mid-2027, Tue/Wed, never Fri or Nov-Dec):**
+  Budget $500-2,000 on assets, $0 on paid installs (each $1,000 returns ~$20-50).
+  - [ ] NOW: weekly 30-60 min capture -> 3 vertical clips (killing blow, Final blow, armour breaking, five-shatter; payoff in 1-3 s,
+        readable muted), posted unchanged to TikTok/Shorts/Reels; build a real Reddit history; email signup page; Discord only as the
+        playtest channel; soundtrack on Bandcamp/YouTube kept OUT of Content ID; AI-art disclosure line (press kit + listing);
+        check the 2027 Big Indie Pitch (Pocket Gamer Connects) dates.
+  - [ ] PRE-LAUNCH (T-6 to T-1 months): closed test early (personal account must pass it before publishing or pre-registration);
+        weak-phone vitals (crash <1.09%, ANR <0.47%); listing: title/short desc keywords, plain "no ads, offline, one-time unlock",
+        icon, feature graphic, foldable + phone screenshots, 30-45 s portrait trailer; translate the listing into 4-8 languages
+        (machine + native check); pre-registration at T-60 to T-80 days with a one-time reward; $100-300 Reddit/TikTok hook test to
+        pick the best clip and screenshot 1; press kit; review codes (500 promo codes/quarter, cover the unlock) + embargo at T-2/3
+        weeks to Pocket Gamer, 148Apps and niche sites; one Reddit post per target subreddit (~1 a month each).
+  - [ ] LAUNCH WEEK: bunch pre-reg auto-installs, embargoed reviews, creator videos and Reddit posts into the same days (Play weights
+        early install speed); reply to every review; Promotional content card if eligible.
+  - [ ] POST-LAUNCH: in-app review prompt after a boss win; store listing experiments (icon first); timed unlock sales with a
+        Reddit/newsletter push; Play Pass nomination; iOS port a few months on as a second press beat; keep clips going.
+- **Google Play Indie Games Festival (Jamil 5 Dec 2026):** research (5 Dec) found no European edition after ~2021 (Japan/Korea still
+  ran; 2026 indie fund was Sub-Saharan Africa only). Watch for a new European/global call; if one opens, time the closed test to qualify.
+  Marketing plan: docs/MARKETING_PLAYBOOK.md.
 - **Miguel Alberto Ibarra** (secret extra stop after Dask; Jamil): soundly beat Dask, then pay him `BOAT_PRICE` (960) in his
   scene (`if:'gold:960'`, flag `boat`) and his boat takes you to the cult's island fort the next afternoon (Jamil 2 Dec) (ROUTE `{extra:'Miguel',flag:'boat'}`,
   skipped otherwise). A Spaniard, not expecting you: only a leather cuera, in two pieces since 3 Dec (Jamil): skirt 60 then chest 110 (`arm` [0,0,60,110]; rages when both are off, `rageDue`).
