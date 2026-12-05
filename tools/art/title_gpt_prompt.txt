@@ -1,0 +1,51 @@
+TITLE SCREEN KEY ART: two replies (attach every file in this pack)
+
+Paint the title screen of a gothic pixel-art match-3 battle game for phones, "Gothic Match R". It is the first thing
+a player sees, and also the store's key art, so it must look hand-crafted and premium, never like generic AI art.
+1_title_now.png is the current version: keep its idea (two travellers seen from behind at the head of a road that
+winds down to a coastal town at night) but repaint it to match the new map and story below, with better lettering.
+
+SIZE AND PIXELS
+- Portrait 9:16, exactly 1080 x 1920 pixels. It is pixel art of 360 x 640 art pixels, each art pixel a clean 3 x 3 block.
+- ONE pixel size everywhere, lettering included. Hard edges, flat shading, 3-4 tones per material, no soft gradients,
+  no blur, no glow haze, no grain or noise, no painterly texture. Same style as 7_backdrop_style_ref.png.
+- Use only the colours in 9_palette.txt.
+
+LAYOUT (8_layout_ref.png)
+- A, top 23%: the lettering (see LETTERING). Night sky behind it, kept dark and simple so the letters read.
+- B, the middle: the scene. Everything important inside the inner 80% of the width (phones crop the sides).
+- C, bottom 22%: quiet dark ground (grass, stones, the road's start) with no detail that matters: menu buttons sit there.
+
+THE SCENE (the geography follows 2_route_map.png, seen from the hill above the town)
+- Foreground, centre: the two travellers seen from BEHIND, standing side by side at the top of the road, looking down
+  at the town and the bay. Small enough that the place matters as much as they do (about a quarter of the image height).
+  - Left: the Envoy (3_raphon_back.png): deep navy hooded cloak, hood UP, brown leather satchel on a strap. Nothing of
+    the face or hair shows. No halo, no light around them, nothing holy: just a hooded traveller.
+  - Right: August (4_august_front.png shows the front): long dirty-blond hair in many thin braids, bronze-grey
+    segmented plate armour with big rounded pauldrons, bare muscular arms with leather bracers, a sword hanging at
+    the side. Seen from behind: the braids over the back plate. No cloak, no circlet.
+- Below them the road winds down the hill (a pale track) to the old town: steep timber-framed houses packed in narrow
+  lanes, a few warm lit windows, chimney smoke, and the castle ruin on its crag just above the town (5_town_ref.png).
+- Beyond the town: the coast, salt-marsh pools catching moonlight, sandstone cliffs, a ruined chapel's broken gable
+  on a cliff top, a long low ropewalk shed. On the bay's cliff a dark sea-cave mouth with a faint GREEN glow inside
+  (6_bay_ref.png): the one cold, eerie light in the picture. Out at sea a small island fort with one brazier.
+- The far headland on the right stays DARK: plain land and cliffs, no buildings, no lights.
+- Sky: in the upper LEFT, below the lettering, a THIN waxing crescent moon (lit on its RIGHT side, a narrow sliver, not full), low clouds, a few stars.
+  Moonlight from the upper left: cool blue-grey on the sea and the travellers' shoulders; warm gold only in the
+  town's windows. Calm, foreboding, beautiful: the start of a journey.
+
+LETTERING ("Gothic Match R", two lines: "Gothic" above, "Match R" below)
+- Blackletter (gothic) capitals and lowercase, hand-lettered as PIXEL ART on the same 3 x 3 grid as the scene, strokes
+  at least 3 art pixels thick so it reads on a small phone.
+- Shaded metal gold, not flat: a bright top edge on every stroke, mid gold faces, darker gold undersides, and a solid
+  1-art-pixel near-black outline round every letter, plus a 1-pixel dark drop shadow so it lifts off the sky.
+- A slim gold filigree flourish above and below (crosses, small spikes), thinner and quieter than the letters.
+- Spell it exactly: G-o-t-h-i-c  M-a-t-c-h  R. No other text anywhere.
+
+REPLY 2 (after the first): the SAME image, every pixel identical, with the lettering and filigree removed and the sky
+painted in where they were. (So the game can redo or rename the title without a new painting.)
+
+DO NOT
+- No text other than the title, no logo badges, no UI, no buttons, no frame or border, no signature or watermark.
+- No blood, no gore. No halo or wings on anyone. No faces visible on the travellers.
+- No full moon. No likeness of any real town, street or person.
