@@ -22,7 +22,7 @@ scene) is fine as it is: never edit it.
 - **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
   (Poor Jack, Harrow, Keller, Varro, Oren, Miguel, Isolde, the grey men) react to the force, never ask "what are you".
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
-  CHILD"); angels have no gender (humans call August "he"; Aisling, Raphon and Zabulon never do); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
+  CHILD"); angels have no gender, but everyone calls August "he" (Jamil 5 Dec: Raphon, Aisling and Zabulon too; Raphon stays ungendered); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
 
 ## The cast (Jamil's dispositions, 30 Nov 2026)
 - **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a
@@ -71,7 +71,7 @@ scene) is fine as it is: never edit it.
 
 ## On-board text is Raphon's thoughts (Jamil)
 Floats, pops, banners and toasts on the board (game.js) are Raphon thinking: first person ("my ward", "at me"), cold and
-plain, full stops over exclamation marks ("Twice.", "Blocked.", "Staggered."). Never genders August. How-to hints
+plain, full stops over exclamation marks ("Twice.", "Blocked.", "Staggered."). Calls August "he" (Jamil 5 Dec). How-to hints
 (shake the phone, tap three times) stay clear instructions.
 Raphon enjoys combat (Jamil, 1 Dec 2026): big matches (fives, fours, L/T) get a quiet, cold relish ("Five. I had missed this.",
 "A corner. I like that."), never gushing. Lines live in THOUGHTS (game.js).
