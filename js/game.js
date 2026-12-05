@@ -241,7 +241,7 @@ let swingT;
 let zDreadN=0,zDreadT=null;function zDread(on){const st=$('stage');zDreadN=Math.max(0,zDreadN+(on?1:-1));st.classList.toggle('dread',zDreadN>0);clearTimeout(zDreadT);if(zDreadN>0)zDreadT=setTimeout(()=>{zDreadN=0;st.classList.remove('dread')},4000)}
 function enemyStrikeFx(d,col){const z=foe&&foe.key==='Zabulon';if(z)zDread(true);let got=0;
   const st=$('stage');st.classList.add('swing');clearTimeout(swingT);swingT=setTimeout(()=>st.classList.remove('swing'),2500);  // the gold box fades while the foe swings: it hid the weapon arm
-  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j,col);if(last){clearTimeout(swingT);swingT=setTimeout(()=>st.classList.remove('swing'),450)}if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
+  Pose.strike((f,last,j)=>{if(last===undefined){f=1;last=true}Sfx.fx('swing',.95+Math.random()*.1,.8);const s=last?d-got:Math.round(d*f);got+=s;slashLand(d,s,j,col);if(last){clearTimeout(swingT);swingT=setTimeout(()=>st.classList.remove('swing'),450)}if(z&&last)setTimeout(()=>zDread(false),650)})}  // a two-hit strike lands its blow in two shares
 // the blow lands: impact sound, a red damage number by your HP bar, a heavier slam and a short hit-stop for big hits
 let hitStop=0,triumphSaid=false,flares=[];const FLARE=.42;
 // the enemy taunts now and then if you sit idle on your turn
@@ -285,7 +285,7 @@ function hurtMe(d,label,backlash){
   pop('<span style="color:'+hitCol(label)+'">'+label+' -'+d+'</span>','foe');
   if(foe.mockHeal&&hp>0&&hp<=MAXHP*.25&&mockN<MOCK_MAX&&Math.random()<MOCK_CHANCE){mockN++;setTimeout(()=>{if(state==='over'||hp<=0)return;  // August2 (Jamil): he hands you back some life and mocks you
     const h=Math.min(MAXHP-hp,Math.round(MAXHP*MOCK_HEAL));hp+=h;renderMe();const vb=$('vbMe');vb.classList.remove('heal');void vb.offsetWidth;vb.classList.add('heal');
-    say('mock',true);pop('<span style="color:#9a72c4">August hands it back.</span><small>+'+h+' HP. August wants me standing</small>','foe');Stat.note('August2 mock heal '+h);Sfx.drain()},1300)}
+    say('mock',true);pop('<span style="color:#9a72c4">August hands it back.</span><small>+'+h+' HP. August wants me standing</small>','foe');Stat.note('August2 mock heal '+h);Sfx.fx('heal',.9)||Sfx.drain()},1300)}
 }
 let mockN=0;
 // One armour piece breaks per strike (Jamil): only a multi-strike's extra strikes break more in a turn; the rest leaves the next piece hanging by a thread
@@ -295,7 +295,7 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
   if(isMatch&&phase==='enemy'){  // Diamonds in the foe's cascades hit no one: only its own move's Diamonds land (Jamil 2 Dec)
     let hits=0,reds=0,greens=0,coins=0;for(const g of gs){if(g.t>=SP||(g.t===RED&&combo>=2))continue;if(g.t===GREEN)greens++;else if(g.t===COIN)coins++;else{hits++;if(g.t===RED)reds++}}
     if(coins&&learnLv()>0&&!foe.noSteal){const st=Math.min(money,Math.round(coins*STEAL_PER_COIN*mult*(foe.greed||1)));if(st>0){addMoney(-st);robbed(st);pop('<span style="color:#d4af37">'+fn()+' steals '+st+' of my gold.</span>','foe')}}
-    if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+fn()+' '+fv('heals')+' +'+h+'</span>','foe');Sfx.fx('foe_heal')}}
+    if(greens&&!(foe.healOnce&&foeHealed)){foeHealed=true;const h=Math.round(Math.min(greens*3*mult,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;if(h){pop('<span style="color:#5fdc7a">'+fn()+' '+fv('heals')+' +'+h+'</span>','foe');Sfx.fx('foe_heal',.84)}}
     const cm=Math.min(FOE_CHAIN_MAX,Math.max(1,combo));if(hits){const w0=ward,dm=hits*foe.hit*mult*cm;hurtMe(dm,fn()+' '+fv('strikes')+'!');if((foe.eblade||foe.eblade2)&&!w0){hurtMe(dm,'Eldritch edge');floats.push({s:'+eldritch',x:N*.8,y:N*.55,life:1.2,col:'#c89aff'});eldTear()}else if((foe.eblade||foe.eblade2)&&w0)eldFizzle()}
     renderFoe();return}
   if(rageHeal&&isMatch){  // the board settling after her rage is hers: its Plus gems heal her, its diamonds still burn you, nothing else lands
@@ -411,7 +411,7 @@ function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TX
   const g=L[Math.floor(Math.random()*L.length)];Stat.act('foe','counter: '+C);
   {const br=cv.getBoundingClientRect(),x=br.left+(g.x+.5)*cell,y=br.top+(g.y+.5)*cell,FX={smash:[0,BFX2],snatch:[1,BFX2],dig:[2,BFX2],cut:[0,BFX]}[C];  // each counter shows what it does
     if(FX)bfxPlay(FX[0],x,y,0,C==='snatch'?11:14,FX[1])}
-  if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.drain()}else dropCleave(g);
+  if(C==='still'||C==='freeze'){for(const h of L)iceCleave(h);Sfx.fx('freeze',.9)||Sfx.drain()}else dropCleave(g);
   if(C==='snatch'&&typeof Crow!=='undefined'&&Crow.fluster)Crow.fluster();if(C==='dig')Sfx.bark&&Sfx.bark();shake('board');
   const lines=foe.lines.counter;if(lines)sayText(lines[Math.floor(Math.random()*lines.length)]);
   pop('<span style="color:#c4cad2">'+foe.name+' '+COUNTER_TXT[C].replace(/^Silent|^Mutt/,m=>m)+'.</span><small>'+(C==='still'||C==='freeze'?'Useless to me until after my next turn':'It turns ordinary')+'</small>','foe');return true}
@@ -1170,7 +1170,7 @@ function useItem(i,el){const k=satchel[i];if(!k)return;
   if(state!=='idle'||locked||drag){nudge(el);Sfx.clunk(locked);return}
   Stat.act('you','item: '+ITEMS[k].n);
   let ok=true;
-  if(k==='draught'){if(hp>=MAXHP)ok=false;else{hp=Math.min(MAXHP,hp+DRAUGHT_HP);flyIcon(el,$('vbMe'),icons[GREEN],3,()=>{renderMe();healBloom()});Sfx.match(4)}}
+  if(k==='draught'){if(hp>=MAXHP)ok=false;else{hp=Math.min(MAXHP,hp+DRAUGHT_HP);flyIcon(el,$('vbMe'),icons[GREEN],3,()=>{renderMe();healBloom()});Sfx.fx('heal')||Sfx.match(4)}}
   else if(k==='glass'){turns=Math.min(EVERY+1,turns+1);quiet=Math.max(0,quiet-1);renderFoe();flash($('turns'),'bump');Sfx.forge();{const r=$('turns').getBoundingClientRect();bfxPlay(3,r.left-cell*.6,r.top+r.height/2+cell*.3,0,8,BFX3)}}
   else if(k==='holy'){const cells=new Set();for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t===RED)cells.add(r*N+c);
     if(!cells.size)ok=false;else{Sfx.gold(true,2);cells.forEach(q=>{pixels(q%N+.5,Math.floor(q/N)+.5,['#e8f2ff','#8fd3ff','#ffffff'],8,.7);bfxPlay(1,...atCell(q%N,Math.floor(q/N)),Math.random()*.25,12,BFX3)});clearLog();finishBlast(cells,0,N/2,N/2,true,false,true)}}

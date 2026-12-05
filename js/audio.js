@@ -79,7 +79,7 @@ const Sfx=(()=>{
   // extra GPT-only effects (fx()) sound; without it they stay silent and the game is unchanged. Two-take sounds pick one at random.
   let GPT=true;  // 1 Dec 2026 (Jamil): Remix is the only set; the old foley set and the Original/Remix switch are gone
   const BASE=Object.assign({},FILES),TAKES={match:3,clunk:2,hit:3,gold:2,footstep:2,pop0:3,pop1:3,pop2:3,pop3:3,pop4:3,pop5:3,nudge:3};
-  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5,tap:.35,tap_soft:.35};  // tap/tap_soft: button sounds (Jamil 5 Dec, audio/try picks)
+  const EXTRA={bell:.7,armour_drop:.6,blade_draw:.45,footstep:.6,pop0:.55,pop1:.55,pop2:.55,pop3:.55,pop4:.55,pop5:.55,nudge:.3,ward:.5,ward_block:.6,heal:.45,foe_heal:.45,eldritch:.6,freeze:.5,power_full:.4,summon:.5,feathers:.4,star:.45,portal:.55,wind:.5,tap:.35,tap_soft:.35,swing:.4};  // tap/tap_soft: button sounds (Jamil 5 Dec, audio/try picks)
   if(GPT)Object.assign(FILES,EXTRA);
   let ctx=null,master=null;let buf={};const last={};let voices=0;
   function load(name){if(GPT&&TAKES[name]){for(let i=0;i<TAKES[name];i++)get(name,name+'_'+'abcde'[i]);return}get(name,name)}
@@ -120,7 +120,7 @@ const Sfx=(()=>{
     crush:perfect=>play('crush',perfect?.92:1.08,perfect?1.1:.8),
     anvil:()=>play('anvil'),
     boom:n=>play('boom',[1,1,.94,.89,.84][n||0],.75+.1*(n||0),90),
-    hiss:()=>play('hiss'),caw:()=>play('caw',.95+Math.random()*.1,1,250),bark:()=>play('bark',.95+Math.random()*.1,1,200),vial:()=>play('vial'),poison:()=>play('poison'),drain:()=>play('drain'),
+    hiss:()=>play('hiss'),caw:()=>play('caw',.95+Math.random()*.1,1,250),bark:()=>play('bark',.95+Math.random()*.1,1,200),vial:()=>play('vial'),poison:()=>GPT&&buf.vial?play('vial',.8+Math.random()*.08,.8):play('poison'),drain:()=>play('drain'),
     spill:()=>play('spill',.95+Math.random()*.1,1,70),
     tap:soft=>play(soft?'tap_soft':'tap',.97+Math.random()*.06,1,60),
     suspend(){if(ctx&&ctx.state==='running')ctx.suspend()},resume(){if(ctx)ctx.resume()}};
