@@ -22,6 +22,8 @@ When back: read the "Log while Claude was away" section at the end of `AGENTS.md
   prose false positives go in tools/hooks/swallowed_ok.txt). `node tools/tests/smoke.js [full]` before a push that changes rules (PASS/FAIL).
   Save shape changed? bump SAVE_VER + SAVE_MIG (config.js). Crashes on a phone: errlog.js keeps them, shown at the end of the Battle log.
   Version = GAME_VERSION (config.js) + CHANGELOG.md; release steps docs/RELEASE.md; licences docs/CREDITS.md.
+- Android app (6 Dec): app/ (Capacitor 9), tools/release/build.js -> app/www, GitHub workflow android.yml builds the APK/AAB (this container
+  can't reach dl.google.com for the SDK). V2 art is the default now; the app forces it. Steps in docs/RELEASE.md section 3.
 
 ## File map (classic scripts, load order = index.html)
 config (constants, ITEMS) · palette (ART2, RAMPS/PAL) · audio (Music/Sfx, TRACKS) · enemies (FOES, armour, lines) · art_manifest (ART_IMPORTED) ·
