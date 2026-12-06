@@ -949,17 +949,18 @@ function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on',
 function armourSay(){say(!foe.unbreak&&piece()>=4&&foe.lines.bare?'bare':'armour',true)}  // the last piece off: a reaction in the foe's own voice (BARE_LINES)
 function foeEvery(){return rage&&foe.rageEvery||foe.every||EVERY}  // Zabulon (Jamil 4 Dec): acts every 2 once raged, a second phase
 function startRage(){Stat.act('foe','rage');rage=true;turns=Math.min(turns,foeEvery());$('stage').classList.add('rage');renderFoe();
-  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' draws from the black and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
-  if(foe.noArmour){foeHp=Math.max(foeHp,Math.round(foe.hp*ZAB_RISE));Stat.note('rage: draws from the black, '+Math.round(ZAB_RISE*100)+'% HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
+  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' draws from the black and reaps across the board':foe.name+' tears up the board')+'</small>','foe');
+  if(foe.noArmour){foeHp=Math.max(foeHp,Math.round(foe.hp*ZAB_RISE));Stat.note('rage: draws from the black, '+Math.round(ZAB_RISE*100)+'% HP');renderFoe()}buzz(150);shake();  // Zabulon (Jamil): all his HP back
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
-  cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:-RAGE_READ};  // a pause to read the rage line first (Jamil)  // rageAll: Harrow clears the whole board first
+  cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:-RAGE_READ};
+  if(foe.noArmour)reapStart(cells);  // a pause to read the rage line first (Jamil)  // rageAll: Harrow clears the whole board first
 }
 function rageTick(dt){
   rq.t+=dt;
-  while(rq.i<rq.list.length&&rq.t>=rq.i*.11){const[r,c]=rq.list[rq.i++];if(grid[r][c]){grid[r][c].dying=0;Sfx.pop(grid[r][c].t,true)}buzz(10)}
+  while(rq.i<rq.list.length&&rq.t>=(rq.at?rq.at[rq.i]:rq.i*.11)){const[r,c]=rq.list[rq.i++];if(grid[r][c]){grid[r][c].dying=0;Sfx.pop(grid[r][c].t,true)}buzz(10)}
   let busy=false;
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const g=grid[r][c];if(g&&g.dying!==undefined){g.dying+=dt;busy=true;if(g.dying>=.15)grid[r][c]=null}}
-  if(rq.i>=rq.list.length&&!busy&&rq.t>rq.list.length*.11+.45){
+  if(rq.i>=rq.list.length&&!busy&&rq.t>(rq.at?REAP_T:rq.list.length*.11)+.45){
     let nd=grid.flat().filter(g=>g&&g.t===RED).length;  // the rage refill keeps to the foe's Diamond cap (Jamil 3 Dec: Harrow's left 13 on a cap of 7)
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c]){let t=foe.rageMix?foe.rageMix[Math.floor(Math.random()*foe.rageMix.length)]:foe.rageCoins?COIN:foe.rageGem!==undefined?foe.rageGem:GREEN;
       if(t===RED&&nd>=diaCap()){const alt=(foe.rageMix||[]).filter(k=>k!==RED);t=alt.length?alt[Math.floor(Math.random()*alt.length)]:GREEN}if(t===RED)nd++;const g=gem(t,c,r);g.grow=0;grid[r][c]=g}  // Aisling conjures coins, a bribe, instead of healing Plus gems
@@ -1714,6 +1715,30 @@ function drawBfxA(){if(!bfxA.length)return;const w=BFT*cell/30;for(const a of bf
 // Cross Slash with the painted cut: each stroke's tip races along a board diagonal (tiles laid corner to corner), the wake
 // blooms and thins behind it, then a scar lingers. "/" strokes use the art as painted (rising left to right); "\" strokes mirror it.
 const XS_SWEEP=.18;
+// Zabulon's rage (Jamil 6 Dec: was a fist smash): the scythe reaps one wide arc across the board. The arc's centre sits above
+// the board (where Zabulon stands), its radius varies; the gems in a band about the arc die as the blade passes them.
+const REAP_T=.5,REAP_BAND=.95;let reap=null;
+function reapStart(cells){const cy=-3,R=5.6+Math.random()*1.8,dir=Math.random()<.5?1:-1,list=[],ang=[];
+  for(const[r,c]of cells){const dx=c+.5-N/2,dy=r+.5-cy;if(Math.abs(Math.hypot(dx,dy)-R)<REAP_BAND){list.push([r,c]);ang.push(Math.atan2(dy,dx))}}
+  const a0=Math.acos(Math.min(1,(N/2+.5)/R)),A0=dir>0?Math.PI-a0:a0,A1=dir>0?a0:Math.PI-a0;  // sweep across the board's width
+  const k=list.map((_,i)=>i).sort((i,j)=>dir*(ang[j]-ang[i]));
+  rq.list=k.map(i=>list[i]);rq.at=k.map(i=>Math.max(0,Math.min(1,(ang[i]-A0)/(A1-A0)))*REAP_T);
+  reap={t:-RAGE_READ,cy,R,A0,A1}}
+function reapTick(dt){if(!reap)return;const t0=reap.t;reap.t+=dt;if(t0<0&&reap.t>=0){Sfx.snap();setTimeout(()=>Sfx.crush(true),140);buzz([40,30,90]);shake('board')}
+  if(reap.t>REAP_T+.6)reap=null}
+function drawReap(){if(!reap||reap.t<0)return;const br=cv.getBoundingClientRect(),P=Math.max(2,Math.round(cell/15)),t=reap.t,
+    head=Math.min(1,t/REAP_T),Ah=reap.A0+(reap.A1-reap.A0)*head,cx=br.left+br.width/2,cy=br.top+reap.cy*cell,R=reap.R*cell,
+    S=RAMPS.silver,V=RAMPS.violet,fade=t>REAP_T?1-(t-REAP_T)/.6:1;
+  fctx.save();fctx.beginPath();fctx.rect(br.left,br.top,br.width,br.height);fctx.clip();
+  for(let y=Math.floor(br.top/P)*P;y<br.bottom;y+=P)for(let x=Math.floor(br.left/P)*P;x<br.right;x+=P){
+    const dx=x+P/2-cx,dy=y+P/2-cy,dr=(Math.hypot(dx,dy)-R)/P;if(dr<-7||dr>3)continue;
+    const a=Math.atan2(dy,dx),f=(a-reap.A0)/(reap.A1-reap.A0);if(f<-.02||f>head)continue;
+    const age=(head-f)*REAP_T+Math.max(0,t-REAP_T);let col=null,al=1;
+    if(age<.07){col=dr>=0&&dr<1?S[6]:dr>=-1&&dr<0?S[6]:dr>=1&&dr<2?S[4]:dr>=-4&&dr<-1?S[5]:dr>=-7&&dr<-4?V[4]:null}  // the blade: bright edge, steel back, dark trail
+    else if(age<.3){al=1-(age-.07)/.23;col=dr>=-1&&dr<1?S[5]:dr>=-4&&dr<-1?V[3]:null}  // the wake
+    else{al=.9*fade;col=dr>=0&&dr<1?V[4]:dr>=-1&&dr<0?V[2]:null}  // the scar lingers, then fades
+    if(!col||al<=0)continue;fctx.globalAlpha=al;fctx.fillStyle=col;fctx.fillRect(x,y,P,P)}
+  fctx.globalAlpha=1;fctx.restore()}
 function drawXslashArt(){const br=cv.getBoundingClientRect(),t=xslash.t,w=BFT*cell/30,D=br.width,n=Math.ceil(D/w);fctx.save();fctx.beginPath();fctx.rect(br.left,br.top,br.width,br.height);fctx.clip();  // the last tile overshoots the corner: keep the cut on the board
 
   const strokes=xslash.d===0?[[0,0]]:xslash.d===1?[[1,0]]:[[0,0],[1,.14]];
@@ -1775,7 +1800,7 @@ function slingTick(dt){
     else if(proj.vy>=0||proj.y>innerHeight)return endSling(false);
   }
 }
-function fxTick(dt){for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const h of holy)h.t+=dt;holy=holy.filter(h=>h.t<HOLY_T);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<(r.px?.3:.5));if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
+function fxTick(dt){reapTick(dt);for(const b of blades)b.t+=dt;blades=blades.filter(b=>b.t<.45);for(const h of holy)h.t+=dt;holy=holy.filter(h=>h.t<HOLY_T);for(const w of wisps)w.t+=dt;wisps=wisps.filter(w=>w.t<w.dur);for(const v of slivers){v.vy+=500*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.r+=v.vr*dt;v.life-=dt}slivers=slivers.filter(v=>v.life>0);for(const k of slacks)k.t+=dt;slacks=slacks.filter(k=>k.t<.45);for(const sl of slashes)sl.t+=dt;slashes=slashes.filter(sl=>sl.t<.6);if(xslash){xslash.t+=dt;if(xslash.t>(bfxOk()?1.2:.9))xslash=null}for(const a of bfxA)a.t+=dt;if(bfxA.length)bfxA=bfxA.filter(a=>a.t*a.fps<6);for(const a of anims)a.t+=dt;anims=anims.filter(a=>a.s||a.k?a.t*a.fps<a.n:a.t*14<FXN[a.r]);for(const p of fxp){if(!p.puff)p.vy+=cell*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}fxp=fxp.filter(p=>p.life>0);for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<(r.px?.3:.5));if(strikes.length||strikeQ.length||smashT>=0)strikeTick(dt);for(const d of dmgNums)d.t+=dt;dmgNums=dmgNums.filter(d=>d.t<1.3);talTick(dt);if(debris.length)debrisTick(dt)}
 /* enemy blows tear the screen: 2-3 parallel jagged rips (dark inside, dark purple torn edges, tapered ends; Jamil: no crimson)
    that open along the cut, shedding slivers as they go */
 let slivers=[];
@@ -1791,7 +1816,7 @@ function drawShred(sl){if(sl.t<0)return;shredShape(sl);const ux=Math.cos(sl.a),u
     if(!tr.shed&&k>=1){tr.shed=1;if(!lowFx)for(let i=0;i<5&&slivers.length<60;i++){const u=.15+.7*Math.random(),side=Math.random()<.5?1:-1,v=60+Math.random()*120;
       slivers.push({x:sx+ux*L*u,y:sy+uy*L*u,vx:nx*side*v+ux*(Math.random()-.5)*60,vy:ny*side*v-40,r:sl.a,vr:(Math.random()-.5)*14,l:4+Math.random()*7,h:1+Math.random()*1.5,c:Math.random()<.5?'#5e3a8a':'#1e1030',life:.6+Math.random()*.3})}}}}
 function drawFx(){
-  const any=holy.length||ko||xslash||bfxA.length||talFly||knives||diaFly||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
+  const any=holy.length||ko||xslash||reap||bfxA.length||talFly||knives||diaFly||dmgNums.length||aim||debris.length||strikeQ.length||strikes.length||wisps.length||hammer||slivers.length||slacks.length||(drag&&drag.sling)||proj||slashes.length||dust.length||arrow||rings.length||fxp.length||anims.length||blades.length;
   if(!any&&!fxDrawn)return;fxDrawn=!!any;fx.style.visibility=any?'':'hidden';  // an empty full-screen layer is not composited
   fctx.clearRect(0,0,innerWidth,innerHeight);if(!any)return;fctx.imageSmoothingEnabled=false;
   const br=cv.getBoundingClientRect(),im=sprites[SL];if(!im)return;
@@ -1845,6 +1870,7 @@ function drawFx(){
   for(const r of rings)if(r.px){const k=Math.min(1,r.t/.3),u=Math.max(2,Math.round(cell/16)),R=cell*(.3+(r.big?.75:.55)*Math.sqrt(k)),n=Math.max(8,Math.round(R*2*Math.PI/(u*2.2)));  // gem pop: a ring of art pixels
     fctx.globalAlpha=(1-k)*.9;fctx.fillStyle=k<.35?'#ffffff':r.col;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;fctx.fillRect(Math.round((r.x+Math.cos(a)*R)/u)*u-u/2,Math.round((r.y+Math.sin(a)*R)/u)*u-u/2,u,u)}fctx.globalAlpha=1}
   for(const r of rings){if(r.px)continue;const k=r.t/.5;fctx.save();fctx.globalAlpha=1-k;fctx.strokeStyle='#ffffff';fctx.lineWidth=6*(1-k)+1;fctx.beginPath();fctx.arc(r.x,r.y,cell*(.4+k*2.4),0,Math.PI*2);fctx.stroke();fctx.restore()}
+  if(reap)drawReap();
   if(xslash&&bfxOk())drawXslashArt();else if(xslash){const br=cv.getBoundingClientRect(),t=xslash.t,a=t<.4?1:Math.max(0,1-(t-.4)/.5);
     for(const[k,x0,y0,x1,y1]of(xslash.d===0?[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom]]:xslash.d===1?[[Math.min(1,t/.16),br.right,br.top,br.left,br.bottom]]:[[Math.min(1,t/.16),br.left,br.top,br.right,br.bottom],[Math.min(1,Math.max(0,(t-.12)/.16)),br.right,br.top,br.left,br.bottom]])){if(k<=0)continue;
       const ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;fctx.globalAlpha=a;fctx.lineCap='square';
