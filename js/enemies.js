@@ -2,11 +2,11 @@ const HEAD_DY=8;  // design units a man's head sits lower than the original rig
 // Enemy roster: stats, armour [weak gem, resisted gem, durability], looks, backdrop and dialogue.
 // To add an enemy: add an entry to FOES and a matching block in ENEMY_LINES.
 const FOES=[
- {key:'Jack',armIcons:[['pauldrons','leather'],['hood','leather'],['belt','leather'],['leather','leather']],theme:7,wraps:1,name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','jackOwn'],knife:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,stash:1,bite:8,
+ {key:'Jack',armIcons:[['pauldrons','leather'],['hood','leather'],['belt','leather'],['leather','leather']],theme:7,wraps:1,name:'Poor Jack',pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','jackOwn'],knife:1,crutch:1,patch:1,limp:1,mutt:1,vial:1,powerAll:1,greed:3,bite:8,
   expr:'weary',stubble:1,hp:390,hit:2,big:22,cap:16,healOnce:1,arm:[[5,1,105],[3,4,115],[4,5,125],[1,3,150]],skin:'#c8a088',hair:'#4a3a2a',cape:'#3a2a1c',lining:'#5a4430',gem:'#7a8a4a',
   style:'crop',cloth:'#3a3020',armour:'#6e4a30',iris:'#6a6a4a',trim:'#8a6a3a',scene:{win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c',alley:1},eye:'#1a1a10'},
  {key:'Harrow',armHide:1,armIcons:[['bracers','leather'],['cap','leather'],null,['braces','leather']],rest:{rU:-20,rF:-170},padS:1.22,hood:1,counter:'smash',name:"Smilin' Harrow",theme:10,pxFace:1,ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','harrowOwn'],bottle:1,wristKnife:1,beer:14,rageAll:1,rageMix:[0,2,5],powerAll:1,
-  hp:560,hit:2,big:22,cap:14,arm:[[1,3,110],[3,4,110],[4,5,0],[5,1,40]],skin:'#cc9a80',hair:'#1c140e',shirt:1,pieceNames:['Bracers','Cap',,'Braces'],noCape:1,top:'#e8e0d0',cape:'#2a1a12',lining:'#4a3020',gem:'#8a6a3a',cloth:'#3a2a1c',armour:'#6e4a30',iris:'#6a3a2a',trim:'#4a3020',
+  hp:500,hit:2,big:22,cap:14,arm:[[1,3,110],[3,4,110],[4,5,0],[5,1,40]],skin:'#cc9a80',hair:'#1c140e',shirt:1,pieceNames:['Bracers','Cap',,'Braces'],noCape:1,top:'#e8e0d0',cape:'#2a1a12',lining:'#4a3020',gem:'#8a6a3a',cloth:'#3a2a1c',armour:'#6e4a30',iris:'#6a3a2a',trim:'#4a3020',
   scene:{pub:1,win:['#1a0e08','#5a3418','#e8a050'],stone:'#22180f'},eye:'#1a0f0a'},  // Smilin' Harrow (Jamil): Hastinges' street-gang boss, fought in a pub; chest leather only; bottle, chair leg, poker, a hidden wrist knife; beer on every multi-strike; rage empties the board and refills it with diamonds, Plus and goblets
  {key:'Varro',armHide:1,armIcons:[null,['hat','obsidian'],null,['mantle','silver']],name:'Kostya of Szarronetska',pxFace:1,looseMail:1,noCape:1,bowler:'#1f1a24',bandana:'#2c3d63',top:'#2c2533',tunic:1,coat:'#3d3445',noBuckle:1,lackey:1,cleaveArcher:1,serrated:1,rest:{rU:-20,rF:-170},theme:1,powerAll:1,expr:'weary',hp:520,hit:3,big:20,cap:16,healOnce:1,arm:[[3,1,0],[4,5,140],[1,3,0],[5,4,250]],pieceNames:[,'Hat',,'Mail mantle'],skin:'#dcb49c',hair:'#2a1a14',cape:'#2a1418',lining:'#6a1a24',gem:'#c02030',style:'short',beard:1,cloth:'#4a3226',armour:'#9aa2ae',iris:'#5a3a1e',trim:'#c9a23a',scene:{win:['#3a1a2a','#a0503a','#f0b070'],stone:'#2a2026',outdoor:1},eye:'#2a1a12'},
  {key:'August',armIcons:[['pauldrons','pale'],['gorget','pale'],['faulds','pale'],['plate','pale']],name:'August',pieceNames:[,'Gorget'],pxFace:1,flees:1,unbreak:1,noSummon:1,cross:1,noHelm:1,noCollar:1,noCape:1,tabard:'#c8c4bc',beard:1,powerAll:1,theme:11,rest:{rU:-20,rF:-170},ramps:['obsidian','midnight','moon','oxblood','silver','skin','verdigris','bone','leather','varroOwn','augustOwn'],skin:'#e0bca0',hair:'#5a3a22',cape:'#141c34',lining:'#4a6290',gem:'#3ac0b0',style:'long',cloth:'#1a2030',armour:'#3a3e4a',iris:'#8a96a8',trim:'#c4cad2',eye:'#141820',scene:{cliff:1,win:['#0e1424','#2c3d63','#8fa6c8'],stone:'#1c1e26'},hp:750,hit:3,crossMult:.35,big:24,cap:14,arm:[[3,5,150],[4,1,999],[1,3,999],[5,4,999]]},
@@ -44,7 +44,7 @@ const FOES=[
   scene:{win:['#060c10','#12241f','#4f8a7a'],stone:'#141a1c'},eye:'#0a1010'},
  // Kell (Jamil 2 Dec): Vane's missing agent, a captive "hand" forced to guard the cult's carts at the ropewalk, promised his freedom if he drives you off.
  // Civilian clothes, a felt cap and an old rusty breastplate (double durability); a wooden club with an iron-studded ball head. Summon: every Diamond flies at you; now and then his club smashes a 3x3.
- {key:'Kell',shove:1,armHide:1,armIcons:[['gloves','leather'],['cap','midnight'],null,['plate','crimson']],name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:16,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
+ {key:'Kell',shove:1,stash:1,armHide:1,armIcons:[['gloves','leather'],['cap','midnight'],null,['plate','crimson']],name:'Keller',smash:1,diaFly:1,club:1,woodCap:'#3a3226',shirt:1,top:'#d8cfc0',noCape:1,noCollar:1,powerAll:1,theme:16,rest:{rU:-20,rF:-170},expr:'weary',stubble:1,
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','tan','kellOwn'],
   hp:400,hit:2,big:22,cap:15,arm:[[3,1,80],[4,5,100],[1,3,0],[5,4,300]],pieceNames:['Gloves','Cap',,'Breastplate'],
   skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',
@@ -74,7 +74,6 @@ const ENEMY_LINES={
   attack:["Nothin' personal!","I did ask nicely."],heal:["Just a moment... me leg.","Bread first. Then I'll fight you proper."],
   rage:["Nothin' left to lose. Mind that.","I ain't starvin' in a gutter for you."],low:["You ain't no city-folk, are you.","Please, I'll do anythin'! You'll want a guide, yeah?"],beaten:["Alright! Alright... I'm done.","Enough... me leg's gone."],broken:["Please. I've a dog to feed.","Mutt, stay back. Stay back, boy."],dread:["Gawd! Me teeth rattled!","Mutt's whimperin'. Mutt don't whimper.","That ain't city muscle."],
   lackey:["Mutt! Get 'em, boy!","Go on, Mutt!","Mutt! Teeth, boy!"],flinch:["Oi! Mind me leg!"],fall:["Sorry... sorry."],
-  stash:["Wait— wait! I've a spare, hid it meself!","Not done. Always keep a spare, me mum said."],
   vial:["Breathe that in, then!","\'ave some gutter water!","Smells foul, don't it?"]},
  Oren:{intro:["Good. Saves me looking.","Should've stayed where ye was."],
   armour:["Hm.","Leather's cheap."],hurt:["Is that it?","Felt worse at sea."],
@@ -190,7 +189,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, envoy.
     "Twelve of us came down. I mean to be the first who walks away. Break the Church, and Heaven's chain breaks with it.",
     "And you, holding the envoy up to the light. What is it, {hour}? Don't you want to see what happens when no one holds the strings?"]};
 // Kell (Jamil 2 Dec): Vane's lost agent, a captive "hand" made to guard the cult's carts; promised his freedom, threatened with a beating. Says you.
-ENEMY_LINES.Kell={intro:["I'm sorry. They'll let me go after this. They promised.","Stay back. I have orders, and a club, and nothing else."],
+ENEMY_LINES.Kell={stash:["There's more in the carts. There's always more.","They pack spares. For hands like me."],intro:["I'm sorry. They'll let me go after this. They promised.","Stay back. I have orders, and a club, and nothing else."],
   armour:["That cap was the only warm thing they gave me.","Rust. All of it rust. They knew it would be."],hurt:["I've had worse from them. Every morning.","Go on, then. They'll only finish it."],
   attack:["Forgive me.","Please, stay down.","I have to."],heal:["A moment. They never give us one."],
   rage:["They'll beat me either way. Then I'll earn it.","No more sorry. I want to go home."],

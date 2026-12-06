@@ -458,7 +458,7 @@ function cleaveWear(g){const u=Math.max(1,Math.round(cell/30)),X=Math.round((g.x
   else if(g.iced>=myTurnN){ctx.fillStyle='rgba(154,114,196,.38)';ctx.fillRect(X+u*4,Y+u*4,cell-u*8,cell-u*8);ctx.fillStyle='#cdb4ec';
     for(const[a,b]of[[5,5],[6,5],[5,6],[24,5],[23,5],[24,6],[5,24],[5,23],[6,24],[24,24],[23,24],[24,23]])ctx.fillRect(X+a*u,Y+b*u,u,u)}
 }
-function enemyMove(){if(foe.stash&&!stashUsed&&foeHp>0&&foeHp<foe.hp*STASH_AT&&piece()>=4){stashUsed=true;Prog.mark('stash');turnDmg=0;phase='enemy';  // Jack: the hidden breastplate costs him his turn
+function enemyMove(){if(foe.stash&&!stashUsed&&foeHp>0&&piece()>=4){stashUsed=true;Prog.mark('stash');turnDmg=0;phase='enemy';  // Jack: the hidden breastplate costs him his turn
     logIt('turn','—— '+foe.name+'\'s turn ——');renderFoe();return stashArmour()}
   wardAtTurn=ward;crossDone=false;bombDone=false;smashDone=false;tideDone=false;crackDone=false;Stat.act('foe','move');logIt('turn','—— '+foe.name+'\'s turn ——');  // a ward raised when her move began also smothers an eldritch blast
 
@@ -894,11 +894,11 @@ function throwVial(){Stat.act('foe','vial (poison)');state='spell';const L=foe.l
 function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,storyD(Math.round(MAXHP*poisonHit())));hp-=d;poison--;renderMe();flash($('vbMe'),'hurt');Sfx.poison();
   const hb=$('vbMe').getBoundingClientRect();fxAnim('rot',hb.left+hb.width/2,hb.top+hb.height/2);burstFx(hb.left+hb.width/2,hb.top+hb.height*(.3+.4*Math.random()),['#4f8a7a','#2f5e55','#8cc0aa'],lowFx?6:12,cell*2.5);
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
-// Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
-// sight, a cloud of grime puffs up, and the piece is strapped back on at full strength.
-let stashUsed=false,foeHealed=false,stripped=false,newSkin='';  // newSkin: a gem skin this win unlocked (told once in the win overlay)  // stripped: every piece came off this fight (Jack's hidden breastplate doesn't undo a sound beating, Jamil 4 Dec)
-function stashArmour(){stripped=true;Stat.act('foe','hidden breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
-  pop('<span style="color:#c8a070">'+fn()+' straps on a hidden breastplate.</span>','foe');Sfx.clunk(true);
+// Keller, on his first turn stripped bare, pulls a spare breastplate from the cult's carts (once per journey; was Jack's, Jamil 6 Dec):
+// a cloud of grime puffs up and the piece is strapped back on at STASH_ARM strength.
+let stashUsed=false,foeHealed=false,stripped=false,newSkin='';  // newSkin: a gem skin this win unlocked (told once in the win overlay)  // stripped: every piece came off this fight (the spare breastplate doesn't undo a sound beating, Jamil 4 Dec)
+function stashArmour(){stripped=true;Stat.act('foe','spare breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+  pop('<span style="color:#c8a070">'+fn()+' straps on a spare breastplate from the carts.</span>','foe');Sfx.clunk(true);
   const f=$('foe'),fr=f.getBoundingClientRect();fxAnim('puff',fr.left+fr.width*.2,fr.bottom-4);burstFx(fr.left+fr.width*.2,fr.bottom-10,['#6e4a30','#4a3020','#a89880','#2a1a12'],lowFx?14:30,cell*5);
   setTimeout(()=>{if(state!=='spell')return;const p=3;armDur[p]=Math.round(foe.arm[p][2]*STASH_ARM);lastDur[p]=armDur[p];renderFoe();Sfx.anvil();shake();buzz([40,30,80]);
     const el=f.querySelector('.arm[data-p="'+p+'"]');if(el)flash(el,'struck');rings.push({x:fr.left+fr.width/2,y:fr.top+fr.height*.6,t:0});

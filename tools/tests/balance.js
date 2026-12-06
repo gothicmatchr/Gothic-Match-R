@@ -20,7 +20,7 @@ const ix=path.join(dst,'index.html');fs.writeFileSync(ix,fs.readFileSync(ix,'utf
     if(process.env.KEEP){const k=await pg.evaluate(()=>foe.key),eq=KEEP_ROUTE[k]||[];if(!eq.length){await pg.close();continue}await pg.evaluate(eq=>{Prog.p.owned=eq.slice();Prog.p.equipped=eq.slice()},eq)}
     await pg.evaluate(f=>{window.__tick(20);fi=0;if(window.__STEAL!==undefined)FOES.find(f=>f.key==='Morwen').steal=window.__STEAL;battle();Object.assign(__bal,{pt:0,et:0,falls:0,minHp:100,taken:0,foeHeal:0,maxHit:0,hits:[],gold0:money})},fi);
     let res='timeout';for(let s=0;s<6000;s++){await pg.evaluate(()=>{__tick(8);__botAct()});
-      const st=await pg.evaluate(()=>state);if(st==='over'||st==='finale'){res=await pg.evaluate(()=>hp<=0?'LOSE':'win '+armDur.filter(d=>d<=0).length+'/4 armour');break}}
+      const st=await pg.evaluate(()=>state);if(st==='over'||st==='finale'){res=await pg.evaluate(()=>hp<=0?'LOSE':'win '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour'+(stashUsed?' +spare':''));break}}
     const r=await pg.evaluate(()=>({...__bal,gold:money-__bal.gold0,hits:__bal.hits.slice(),avgHit:__bal.hits.length?Math.round(__bal.hits.reduce((a,b)=>a+b,0)/__bal.hits.length):0,err:window.__err||''}));
     const report=await pg.evaluate(()=>Stat.report());if(process.env.REPORT)console.log(report+'\n');  // REPORT=1: print each battle's report
     rows.push({foe:await pg.evaluate(()=>foe.key),res,botProfile:BOT,baseSeed:BASE_SEED,seed,battleIndex:k+1,battlesPerEnemy:N,...r,report});await pg.close()}
