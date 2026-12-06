@@ -1,0 +1,17 @@
+{
+  "name": "gothic-match-r-app",
+  "private": true,
+  "description": "Android wrapper (Capacitor). www/ is built by tools/release/build.js; see docs/RELEASE.md.",
+  "scripts": {
+    "build": "node ../tools/release/build.js && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0",
+    "terser": "^5.36.0"
+  }
+}

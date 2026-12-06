@@ -1,0 +1,60 @@
+# Android app build (6 Dec 2026). Run it from GitHub: Actions > Android app > Run workflow (main).
+# Makes app/www (tools/release/build.js), syncs Capacitor, then builds with Gradle:
+#  - gothic-match-r.apk: a test build to install straight on a phone (signed with the upload key when the secrets are set,
+#    otherwise with Android's debug key)
+#  - gothic-match-r.aab: the bundle for Play Console (only when the upload key secrets are set)
+# Secrets (repo Settings > Secrets and variables > Actions): GM_KEYSTORE_B64 (the keystore file, base64), GM_KEYSTORE_PASSWORD,
+# GM_KEY_ALIAS, GM_KEY_PASSWORD. versionName = GAME_VERSION in js/config.js, versionCode = this workflow's run number.
+name: Android app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Web files
+        run: |
+          cd app && npm ci
+          cd .. && node tools/release/build.js
+          cd app && npx cap sync android
+      - name: Version and key
+        env:
+          KS: ${{ secrets.GM_KEYSTORE_B64 }}
+        run: |
+          echo "GM_VERSION_NAME=$(grep -o "GAME_VERSION='[^']*'" js/config.js | cut -d"'" -f2)" >> $GITHUB_ENV
+          echo "GM_VERSION_CODE=${{ github.run_number }}" >> $GITHUB_ENV
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"; echo "GM_KEYSTORE=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV; echo "SIGNED=1" >> $GITHUB_ENV; fi
+      - name: Gradle
+        env:
+          GM_KEYSTORE_PASSWORD: ${{ secrets.GM_KEYSTORE_PASSWORD }}
+          GM_KEY_ALIAS: ${{ secrets.GM_KEY_ALIAS }}
+          GM_KEY_PASSWORD: ${{ secrets.GM_KEY_PASSWORD }}
+        run: |
+          cd app/android && chmod +x gradlew
+          mkdir -p ../../out
+          if [ "$SIGNED" = 1 ]; then
+            ./gradlew --no-daemon bundleRelease assembleRelease
+            cp app/build/outputs/bundle/release/app-release.aab ../../out/gothic-match-r.aab
+            cp app/build/outputs/apk/release/app-release.apk ../../out/gothic-match-r.apk
+          else
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../../out/gothic-match-r.apk
+          fi
+          rm -f "$RUNNER_TEMP/upload.jks"
+          ls -la ../../out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gothic-match-r-v${{ env.GM_VERSION_NAME }}-${{ github.run_number }}
+          path: out/
+          retention-days: 30

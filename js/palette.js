@@ -1,8 +1,10 @@
 // Gothic Match R: I Remember Your Name V2 art: master palette and the art switch.
-// ?art=v2 turns the new pixel-art pipeline on, ?art=v1 turns it off; the choice is remembered.
+// V2 is the default; ?art=v1 turns it off (playtest only), ?art=v2 back on; the choice is remembered.
 let ART2=false;
 try{const q=new URLSearchParams(location.search).get('art');if(q==='v1'||q==='v2')localStorage.setItem('gothicmatchr-art',q);
-  ART2=(q||localStorage.getItem('gothicmatchr-art'))==='v2'}catch(e){}
+  ART2=(q||localStorage.getItem('gothicmatchr-art')||'v2')==='v2'}catch(e){ART2=true}
+// V2 is the default (6 Dec: a fresh browser or the app got v1); the app is always V2 (tools/release/build.js adds <meta name=release>)
+if(document.querySelector('meta[name=release]'))ART2=true;
 if(ART2)document.documentElement.classList.add('art2');
 // Ramps run dark -> light. Shadows lean violet/blue, highlights lean warm gold.
 const RAMPS={
