@@ -1,0 +1,23 @@
+ATTACH: gems_reliquary_ref.png (nine game gems, 3x3 on magenta). Use a NEW chat.
+
+This is the gem set of a gothic pixel-art match-3 game. Each cell is one gem, 28 x 28 art pixels shown at 12 screen pixels each.
+Paint an ALTERNATE SKIN of the same nine gems called "Reliquary": treasures from an old Spanish cathedral's treasury.
+
+Keep for every gem:
+- the same silhouette and the same footprint inside its cell (players tell the gems apart by shape, some are colour-blind)
+- the same main colour (black, blue, green, gold, violet, wine-red glass, then the three specials)
+- the same pixel size: one art pixel = one 12 x 12 block, hard edges, no anti-aliasing, no blur, no gradients, no noise or grain
+- 3-4 flat tones per material, a dark outline, lit from the top left
+
+Change: each jewel is now set in thin silver-gilt metalwork like a church reliquary: a narrow gold or silver rim along the
+outline, a few filigree studs or claws, maybe one small cross or pearl. Rich but simple; the stone itself stays the biggest part.
+- top row: the black diamond stays dark and menacing (black stone, red heart) in a blackened iron mount, no gold;
+  the blue shield in a silver rim; the green cross in a gold rim with four tiny pearls at its arms' ends
+- middle row: the gold coin with a small cross in place of the crown; the violet square stone in a gold claw setting;
+  the wine glass becomes a jewelled chalice (same outline, gold stem and foot, a garnet stud on the foot)
+- bottom row (special gems, keep their icons exactly readable): the sword on its dark round plate, the plate now with a
+  silver rim and small gold studs; the green-glass chevron stone in a silver rim; the hammer on its plate, its red rim
+  turned to a deep gold rim
+
+Background: flat pure magenta (#FF00FF) everywhere outside the gems, nothing else (no shadows, no text, no grid lines).
+Reply with the whole image, same size and layout: 1008 x 1008, 3 x 3 cells of 336 x 336, one gem centred in each cell.

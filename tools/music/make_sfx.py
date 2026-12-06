@@ -94,7 +94,7 @@ for name, s in FX.items():
     meta[name] = round(s.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build', 'sfx', f'{name}.mid')), 3)
 
 # Combined file for FL Studio: each effect on its own track, two seconds apart
-combo = Song(120, 'Gothic Match R SFX (each effect 2s apart)')
+combo = Song(120, 'Gothic Match R: I Remember Your Name SFX (each effect 2s apart)')
 off = 0
 for name, s in FX.items():
     for tn, tr in s.tracks.items():

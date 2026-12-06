@@ -65,7 +65,7 @@ function chips(){const p=piece(),a=foe.arm[p];
   armDur.forEach((d,i)=>{const e=sg.children[i];e.classList.toggle('cur',i===p);e.firstChild.style.width=(d/(foe.arm[i][2]||1)*100)+'%';
     if(d<chips.d[i]){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}});chips.d=armDur.slice();
   $('chips').innerHTML=foe.unbreak&&p>=4&&armDur.some(d=>d>0)?'Unyielding armour':a?PIECES[p]+' · weak <img src="'+icons[a[0]]+'" alt="'+GEMS[a[0]].n+'"> resists <img src="'+icons[a[1]]+'" alt="'+GEMS[a[1]].n+'">':'No armour'}
-let boardSettled=true,qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
+let pierce=false,boardSettled=true,qDmg=0,dmgNums=[],lastDur=[],strikeQ=[],holdT=0,quietT=0,smashT=-1,strikeFrom=null,killPending=false,killAt=0,heldQ=[],foeDue=false;const pendingSmash=new Set();
 /* An armour piece that breaks is smashed off: it bursts into chunks of its own pixels that tumble away (debris), with a
    crash, a flash of steel sparks and a shake. Hooked in renderFoe, so every way of breaking armour gets it. */
 let debris=[],blades=[],holy=[];const HOLY_T=.6;
@@ -156,6 +156,10 @@ function renderLogView(){const L=$('logList');L.innerHTML='';const f=document.cr
   if(logMode==='report'){const d=document.createElement('div');d.className='l rep';d.textContent=logText();f.appendChild(d);L.appendChild(f);L.scrollTop=L.scrollHeight;return}
   for(const e of LOG){const d=document.createElement('div');d.className='l '+e.s;d.textContent=logLine(e);f.appendChild(d)}{const t=ErrLog.text();if(t){const d=document.createElement('div');d.className='l rep';d.textContent=t;f.appendChild(d)}}L.appendChild(f);L.scrollTop=L.scrollHeight}
 $('journalBtn').addEventListener('click',()=>{$('volPanel').hidden=true;Journal.open()});
+// Options > Gems: Switch cycles Gothic (default), Classic (always free) and any secret skins found
+if(/[?&]strip\b/.test(location.search))document.body.classList.add('strip');  // the message strip is hidden unless ?strip (Jamil 5 Dec)
+function gemRow(){const b=$('gemBtn');$('gemName').textContent=Skins.on?GEMSKINS[Skins.on].n:'Gothic';b.disabled=false;b.textContent='Switch'}  // Gothic, Classic (free), then secrets once found
+$('gemBtn').addEventListener('click',()=>{const o=['',...Skins.list().filter(Skins.own)];Skins.use(o[(o.indexOf(Skins.on)+1)%o.length]);gemRow()});gemRow();
 $('logBtn').addEventListener('click',()=>{$('volPanel').hidden=true;$('logView').hidden=false;renderLogView()});
 $('logClose').addEventListener('click',()=>{$('logView').hidden=true});
 $('logMode').addEventListener('click',()=>{logMode=logMode==='report'?'raw':'report';renderLogView()});
@@ -220,7 +224,7 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop('<span style="color:'+DMG_TINT[t]+'">'+G.atk+' '+d+'</span><small>'+(m>1?'Weak. ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince();buzz(25);renderFoe();return true}
-  if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*(foe.take||1));foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
+  if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*takeOf());foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
     pop('<span style="color:'+DMG_TINT[t]+'">'+(src||G.atk)+' '+dmg+'</span><small>No armour left. My blow lands, softened.</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40);
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
@@ -309,10 +313,10 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
     if(t===RED){reds++;if(!isMatch)pts+=GEMS[RED].pts;continue}
     pts+=GEMS[t].pts;if(t===GREEN)greens++;else add[t]+=GEMS[t].pts;if(t===COIN)coins++}
   pts*=Math.max(1,combo)*mult;
-  const healer=rageHeal;let hits=0;for(const g of gs)if(g.t!==RED&&g.t<SP&&g.t!==COIN&&!(g.t===GREEN&&isMatch&&healer))hits++;
+  const healer=rageHeal;let hits=0;for(const g of gs){if(g.t===COIN){hits+=COIN_HIT;continue}if(g.t!==RED&&g.t<SP&&!(g.t===GREEN&&isMatch&&healer))hits++}  // a Coin hits for COIN_HIT of a gem (Jamil 5 Dec: coin-only moves were dead turns)
   if(coins){const gg=Math.round(coins*COIN_GOLD*mult);addMoney(gg);floats.push({s:'+'+gg+' gold',x,y:y+.45,life:1.3})}
   const cm=isMatch?Math.max(1,combo):1;  // cascade chains multiply damage and bucket fill
-  let ad=0,spill=0,ap=piece();if(isMatch&&ap<4){  // matches also hammer the current armour piece (weakness x2, resisted x0.5)
+  let ad=0,spill=0,ap=piece();if(isMatch&&ap<4&&!pierce){  // matches also hammer the current armour piece (weakness x2, resisted x0.5)
     for(const g of gs){if(!ATK.includes(g.t))continue;const pc=foe.arm[ap],m=pc[0]===g.t?ARMOUR_WEAK:pc[1]===g.t?ARMOUR_RESIST:1;ad+=DMG*ARMOUR_HIT*mult*cm*m}
     if(onArmour)ad+=hits*DMG*mult*cm;  // your extra multi-strikes land on the armour; only what is left once it is all gone reaches HP
     ad=Math.round(ad);const broke=[],left=armHit(ap,ad,broke);
@@ -323,8 +327,8 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
   const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();railKind=kt;  // the match's gem kind
   if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y,false,kt)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
-  talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*(foe.take||1)):0,x,y,false,kt);
-  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*(foe.take||1);foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
+  talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*takeOf()):0,x,y,false,kt);
+  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*takeOf();foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+fn()+' '+fv('recovers')+' +'+h+'</span>','foe')}
@@ -362,7 +366,7 @@ function afterTurn(){rageHeal=false;
       Stat.multi(r.n);if(mine&&NIGHT_ON)nightF.multi+=({2:25,3:35,4:60})[r.n]||0;const ord=ORD_HIT[r.n];strikeBanner(ord,1.6,true,mine&&kindRow?1.1:undefined);shake();buzz([40,30,80]);
       r.gs.forEach(g=>{if(g.t<TYPES)burstCell(g.x,g.y,g.t,true)});
       if(mine&&kindRow){kindRow.fire=performance.now();kindRow.n=r.n;strikeFromRow={x:N/2,y:KROW_Y}}
-      surge=mine?r.n:1;resolve(r.gs,r.bonus,r.x,r.y,true,1,false,false);surge=1;strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
+      surge=mine?r.n:1;pierce=mine&&r.n>=4;resolve(r.gs,r.bonus,r.x,r.y,true,pierce?FINAL_MULT:1,false,false);surge=1;pierce=false;strikeFromRow=null;if(mine&&kindRow){railOnErupt=true;if(!strikeQ.length){railOnErupt=false;railStep()}}if(mine){quietT=STRIKE_DELAY-.45;Sfx.boom(Math.min(4,r.n))}  // your extra strikes escalate and burst on their own, a beat after the banner
       if(r.n===3&&r.ph==='enemy'&&foe.eldritch)spellQ=true;  // her Third strike: the eldritch blast follows
       if(r.n===3&&r.ph==='enemy'&&foe.vial&&learnLv()>0)vialQ=true;  // Jack's Third strike: a vial of gutter-water
       if(r.left>1)replay={...r,left:r.left-1,n:r.n+1};
@@ -418,10 +422,13 @@ function cleaveCounter(){const C=foe.counter,L=savedCleaves();if(!C||!COUNTER_TX
 // taunts as the fight gets intense: once a fight when you hoard 3+ cleave gems, and at each cleave chain of 3 or more
 let hoardSaid=false;
 function cleaveTaunt(){if(hoardSaid||savedCleaves().length<3)return;const L=foe.lines.hoard;if(!L)return;hoardSaid=true;sayText(L[Math.floor(Math.random()*L.length)])}
-// the Diamond's core (Jamil): a brighter red heart that softly pulses (a slow 2.4 s breath, each gem out of step; never
-// flashes). Whole art pixels over the gem art, code-drawn or imported.
-function diamondCore(g){const u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
+// the Diamond's core (Jamil): breathes softly (a slow 2.4 s breath, each gem out of step; never flashes). Classic: its red heart
+// at the centre. Gothic/Cathedral (5 Dec, a drop of black water): the drop's painted shine brightens and dims (DROP_GLINT, art px).
+const DROP_GLINT=[[11,9],[10,10],[11,10],[10,11],[9,12],[10,12],[9,13],[9,14]];
+function diamondCore(g){const red=Skins.on&&GEMSKINS[Skins.on].core==='red',u=cell/28,cx=(g.x+(g.jx||0)+.5)*cell,cy=(g.y+(g.jy||0)+.5)*cell,
   k=.5+.5*Math.sin(performance.now()/2400*Math.PI*2+(g.x*1.7+g.y*2.3)),q=v=>Math.round(v/u)*u,lit=g.unlit?0:g.litAt?Math.min(1,(performance.now()-g.litAt)/LIT_MS):1;if(!lit)return;
+  if(!red){const dx=(Skins.on&&GEMSKINS[Skins.on].glint)||0,x0=cx-14*u,y0=cy-14*u;ctx.fillStyle='#eef2f8';ctx.globalAlpha=lit*.45*k;
+    for(const[a,b]of DROP_GLINT)ctx.fillRect(q(x0+(a+dx)*u),q(y0+b*u),q(u),q(u));ctx.globalAlpha=1;return}
   ctx.globalAlpha=lit*(.25+.3*k);ctx.fillStyle='#9a2a2e';ctx.fillRect(q(cx-3*u),q(cy-2*u),q(6*u),q(4*u));ctx.fillRect(q(cx-2*u),q(cy-3*u),q(4*u),q(6*u));
   ctx.globalAlpha=lit*(.45+.35*k);ctx.fillStyle='#c24a44';ctx.fillRect(q(cx-2*u),q(cy-2*u),q(4*u),q(4*u));
   ctx.globalAlpha=lit*(.6+.4*k);ctx.fillStyle='#e07a60';ctx.fillRect(q(cx-u),q(cy-u),q(2*u),q(2*u));
@@ -889,7 +896,7 @@ function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,storyD(M
   floats.push({s:'-'+d,x:.75,y:N*.5,life:1.4,col:'#8cc0aa'});pop('<span style="color:#9ab060">Poison -'+d+'</span><small>'+(poison?poison+' more':'it wears off')+'</small>')}
 // Poor Jack, stripped bare and in danger, digs a spare breastplate out of a hidden place (once per fight): he ducks out of
 // sight, a cloud of grime puffs up, and the piece is strapped back on at full strength.
-let stashUsed=false,foeHealed=false,stripped=false;  // stripped: every piece came off this fight (Jack's hidden breastplate doesn't undo a sound beating, Jamil 4 Dec)
+let stashUsed=false,foeHealed=false,stripped=false,newSkin='';  // newSkin: a gem skin this win unlocked (told once in the win overlay)  // stripped: every piece came off this fight (Jack's hidden breastplate doesn't undo a sound beating, Jamil 4 Dec)
 function stashArmour(){stripped=true;Stat.act('foe','hidden breastplate');state='spell';const L=foe.lines.stash;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   pop('<span style="color:#c8a070">'+fn()+' straps on a hidden breastplate.</span>','foe');Sfx.clunk(true);
   const f=$('foe'),fr=f.getBoundingClientRect();fxAnim('puff',fr.left+fr.width*.2,fr.bottom-4);burstFx(fr.left+fr.width*.2,fr.bottom-10,['#6e4a30','#4a3020','#a89880','#2a1a12'],lowFx?14:30,cell*5);
@@ -1082,7 +1089,7 @@ function finale(){state='finale';$('foe').classList.remove('flinch','threat');$(
 function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0).length)+'/4 armour destroyed (after-battle scene still open)');  // a log copied during the scene says who won
   if(!finaleShown){finaleShown=true;pendWin('won');return finale()}
   if(!winTalked){winTalked=true;const extra=[],sound=stripped||armDur.every(d=>d<=0);  // soundly beaten (all armour off): the full scene, secrets, recruits; its talk offers one item, a keepsake or a potion (Jamil)
-    if(!pendTalked()){Prog.beat(foe.key);if(!NIGHT_ON&&!(fightNote&&fightNote.k===foe.key))historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
+    if(!pendTalked()){Prog.beat(foe.key);if(!NIGHT_ON&&!(fightNote&&fightNote.k===foe.key))historyNote(sound);if(sound){Prog.apply({flag:'sound_'+foe.key});Gallery.earn(foe.key)}if(sound)for(const k in GEMSKINS)if(GEMSKINS[k].from===foe.key&&Skins.unlock(k)){newSkin=k;gemRow()}  // a sound beating earns the foe's Gallery card (Jamil 4 Dec)
     if(fi===Prog.order().length-1)Prog.finishedRun()}  // relics persist, so each finished run makes the next one tougher (runScale)
     const A=STORY.after[foe.key],S=A&&!sound&&A.plain?A.plain:A;  // a plain win: a grudging line, a little loot and directions
     if(!NIGHT_ON&&foe.key==='Zabulon')Night.open();  // the story's end opens the Long Night on the title
@@ -1096,7 +1103,8 @@ function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0)
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
   if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn alt" data-act="pedlar">The Pale Pedlar</button><button class="btn" data-act="next">Next battle</button></div>`));return}
-  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
+  const skinNote=newSkin?`<p class="record">A secret: the ${GEMSKINS[newSkin].n} gems. Options, Gems.</p>`:'';newSkin='';
+  overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${skinNote}${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
 // the finale, with the one cheat of death spent: Heaven will not let its lieutenant fall. The only all-caps line in the game.
 let riseN=0;  // August breaks the fourth wall each time you rise (his `risen` lines, in order)
@@ -1383,7 +1391,7 @@ let dust=[];
 // Gem dust (Jamil 4 Dec: the first-iteration squares read as confetti): one art pixel size, the gem's own jewel ramp (light/mid tones),
 // mostly 1-px specks and 2-px chips, a few four-point glints that twinkle once; fast specks leave a 1-px trail early on. ?classic keeps the old look.
 const DUST_GR=['','sapphire','emerald','gold','amethyst','garnet'];  // board2.js GR (inside its own closure)
-const DUST_RAMP=t=>t===0?[RAMPS.silver[3],RAMPS.silver[4],RAMPS.oxblood[4],RAMPS.oxblood[5],RAMPS.silver[6]]:(r=>[r[3],r[4],r[4],r[5],r[6]])(RAMPS[DUST_GR[t]]);
+const DUST_RAMP=t=>t===0?[RAMPS.silver[3],RAMPS.silver[4],RAMPS.moon[1],RAMPS.moon[2],RAMPS.silver[6]]:(r=>[r[3],r[4],r[4],r[5],r[6]])(RAMPS[DUST_GR[t]]);
 function dustLook(t,col){if(!ART2||t<0||t>5)return {s:Math.max(2,cell*(.06+Math.random()*.06)),col:Math.random()<.2?'#ffffff':col[Math.floor(Math.random()*3)]};
   const R=DUST_RAMP(t),q=Math.random(),k=q<.07?'g':q<.32?'c':'p';
   return {k,col:k==='g'?R[4]:R[Math.floor(Math.random()*4)],hi:R[4],o:Math.random()<.5?1:0,age:0}}
@@ -1512,7 +1520,7 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
 function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
     burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#6e7684'],h.kind==='perfect'?50:24,cell*8);if(!stkAnim(1,6,h.x,h.y,24,28,14)){fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1)}else fxAnim('strike',h.x,h.y);rings.push({x:h.x,y:h.y,t:0});
-    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*(foe.take||1));  // August: his unyielding plates (999) aren't a measure; his pauldrons are
+    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*takeOf());  // August: his unyielding plates (999) aren't a measure; his pauldrons are
     foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:CRUSH_COL,big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
@@ -1654,7 +1662,7 @@ function fireSling(D){Stat.act('you','slingshot');
 function endSling(hit){
   const p=proj;proj=null;
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
-  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
+  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*takeOf());foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:SLING_COL});logIt('me','Slingshot on bare skin: '+d+' damage');
     pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();Sfx.fx('slinghit');buzz([40,30,90])}
   else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give

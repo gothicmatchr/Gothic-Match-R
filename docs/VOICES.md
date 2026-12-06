@@ -22,7 +22,7 @@ scene) is fine as it is: never edit it.
 - **Only the intelligent wonder what Raphon is** (Jamil 4 Dec): Dask, Morwen, Aisling, Jack Lorcan, August, Zabulon. The rest
   (Poor Jack, Harrow, Keller, Varro, Oren, Isolde, the grey men) react to the force, never ask "what are you".
 - Unchanged rules: mild oaths only (sod, git, rat); **no references to blood at all** (Jamil: not "blood", "bleed", "bloody" or "bloodied"; bruises, cuts and dents are fine); dialogue never in all caps (only "RISE AGAIN MY
-  CHILD"); angels have no gender; August wears a bearded man's form, so calling him "he" is fine where "they" would read oddly (Jamil 5 Dec); **nobody can tell what Raphon or Zabulon are: never he/she for either** (name, "this one", envoy); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
+  CHILD"); angels have no gender; August wears a bearded man's form, so calling him "he" is fine where "they" would read oddly (Jamil 5 Dec); **nobody can tell what Raphon or Zabulon are: never he/she for either** (name, "this one", envoy); exception (Jamil 5 Dec): Raphon knows Zabulon and may say "he"/"his" (journal); **no thou/thee/thy at all** (Jamil 4 Dec: everyone says you; was: the cult, Morwen and Zabulon). Never "it didn't take" (Jamil: say "nothing changed").
 
 ## The cast (Jamil's dispositions, 30 Nov 2026)
 - **Raphon (the Envoy)**: almost silent, cold. Plain words, never explains, never jokes. Could pass for a man or a
@@ -42,7 +42,7 @@ scene) is fine as it is: never edit it.
   magic and a familiar (Silent); pleasure only from pain, hers or anyone's. Close to Aisling somehow (Aisling visits her;
   never say how they met).
 - **Silent** (her crow, renamed from Vesper 3 Dec: "it never chirps"): makes no sound at all (no caws).
-- **August**: teasing "pup" jabs; modern "you". **In the finale, a little nervous about something else** (the time, the
+- **August**: teasing, dry; calls Raphon "envoy", never pup/brother/kin (Jamil 5 Dec); modern "you". **In the finale, a little nervous about something else** (the time, the
   tide, the bells across the bay: the delay; never say what).
 - **Captain Oren**: the fewest words in the game. A lifetime pirate who has fought and killed a great deal: flat,
   unimpressed; sea dialect (ye, yer, ta).
@@ -51,10 +51,13 @@ scene) is fine as it is: never edit it.
 - **The grey men** (gang, Jamil 4 Dec): cult men who know from Aisling who Raphon is (who, never what), sent with the dogs to delay or stop the
   envoy; they know it will be very hard. Few words, quiet, workmanlike; they don't care about the dogs. Little story weight.
 - **Isolde**: blunt; wants to make it out alive to see Jack again.
-- **Aisling**: soft questions that cut; calls Raphon "angel". The maddest of them all (Jamil 4 Dec): everyone, Dask and the
+- **Aisling**: soft questions that cut; calls Raphon "angel". Backstory (Jamil 5 Dec): last child of an old pagan sect that kept the coast before the Church; the Church burned her mother and father with its last false relic (no "Church took her mother", no fishermen). Revenge drives her. August chose her to carry the relic because he could not without God's full wrath; she is mad, and now powerful, which is why everyone fears her. The maddest of them all (Jamil 4 Dec): everyone, Dask and the
   crew included, is afraid of her; nobody asks her anything. Hint it in others' lines (they go quiet, won't ask); she stays soft.
 - **Zabulon**: believes it is the highest being under God. Hates the sight of the two angels (Raphon, August), but shows
   disgust and disdain, not rage: cold, bored, superior; full stops, no exclamation marks; water imagery (Jamil 4 Dec).
+  Tragedy (Jamil 5 Dec): once kept the waters and sang over them before the first morning; fell for asking God why, once, and
+  watched August, who did worse, forgiven. Came up only to see one morning. Raphon, God's enforcer since always, held the door at
+  the fall. The kindness Raphon gives at the end is Zabulon's old name, never written (the box shows "…").
 - **Mutt**: no lines.
 
 ## Who knows whom (Jamil 4 Dec): reveal it a little at a time

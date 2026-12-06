@@ -1,0 +1,14 @@
+ATTACH: title2.png (the game's title screen art, 3:4). Use a NEW chat.
+
+This is the title screen of a pixel-art game. Phones are taller than this picture, so I need the SAME picture extended to 9:16.
+
+Make the canvas 1086 x 1931 pixels (9:16) and extend the scene; change nothing that is already painted:
+- keep the lettering, the plaque, the moon, the town, the sea, the cliffs, the hooded traveller and the cart exactly as they are,
+  same size, same pixel size, same colours
+- add about 80 pixels of night sky above (dark navy, a few small stars, the edge of a cloud), nothing bright
+- add about 400 pixels below: the moor continuing toward the viewer (the path widens and runs out of the bottom edge, dark grass,
+  a few low rocks), getting darker toward the bottom edge. Keep this new bottom area quiet and dark, with no figures or objects:
+  the game's menu buttons sit on top of it.
+- same pixel-art style as the rest: hard pixel edges, no blur, no gradients, no grain, flat tones
+
+Reply with one image, 1086 x 1931.

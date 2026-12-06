@@ -72,7 +72,7 @@ const Title=(()=>{
     const N=o.night||{},Gl=o.gallery||{},rest=o.cont?esc(o.where||''):N.open&&N.best?'Longest night: '+N.best:'Turn the sound up',
       row=[o.cont?'<button type="button" id="newBtn">New journey</button>':'',`<button type="button" id="nightBtn"${N.open?'':' class="locked"'}>The Long Night</button>`,
         `<button type="button" id="galleryBtn"${Gl.open?'':' class="locked"'}>Gallery</button>`].filter(Boolean).join('<i aria-hidden="true">◆</i>');
-    el=document.createElement('div');el.id='title';el.innerHTML='<canvas aria-hidden="true"></canvas><canvas class="tlight" aria-hidden="true"></canvas><div class="tshade" aria-hidden="true"></div><div class="tbox"><p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><h1>Gothic Match R</h1><p class="orn" aria-hidden="true"><i></i><b></b><i></i></p></div>'+
+    el=document.createElement('div');el.id='title';el.innerHTML='<canvas aria-hidden="true"></canvas><canvas class="tlight" aria-hidden="true"></canvas><div class="tshade" aria-hidden="true"></div><div class="tbox"><p class="orn" aria-hidden="true"><i></i><b></b><i></i></p><h1>Gothic Match R: I Remember Your Name</h1><p class="orn" aria-hidden="true"><i></i><b></b><i></i></p></div>'+
       `<div class="tmenu"><button type="button" id="beginBtn" class="tplq"><canvas aria-hidden="true"></canvas><span>${o.cont?'Continue':'Begin'}</span></button><p class="where" id="modeNote">${rest}</p><div class="trow">${row}</div></div><p class="tver">${ver()}</p>`;
     document.body.appendChild(el);paint(el.querySelector('canvas'));plaque(el.querySelector('.tplq canvas'));if(!raf)lightTick(el.querySelector('.tlight'));
     try{Music.setTrack(MUS_VIGIL)}catch(e){}

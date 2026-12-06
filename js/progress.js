@@ -22,6 +22,7 @@ const RELICS={
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Lord Dask soundly, and choose it.',col:'#6e7684',from:'Lord Dask'},
   gauche:{n:'Vial of Eldritch Liquid',d:'Black, and it never dries on your sword: your perfect cleaves cut 5% more armour.',how:'Beat Lord Dask soundly, and choose it.',col:'#7a5aa8',from:'Lord Dask'},
   credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: every trader asks 20% less.",how:"The Long Night: beat Smilin' Harrow soundly, and choose it.",night:1,col:'#c9a24a',from:"Smilin' Harrow"},
+  knuckles:{n:'Brass Knuckles',d:"Keller's own, worn under the glove: every blow that reaches flesh lands 10% harder.",how:'Beat Keller soundly, and choose it.',col:'#b08a3a',from:'Kell'},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'The Long Night: beat Aisling soundly, and choose it.',night:1,col:'#c4cad2',act:{uses:1},from:'Aisling'}};
 // night:1 = a Long Night keepsake (Jamil 4 Dec: the strong ones made the story too easy); in the story its reply gives fx.day instead
 const relicSlots=()=>2+(Prog.flag('sound_Aisling')?1:0);  // you keep every keepsake; two active at once, a third once Aisling is soundly beaten (Jamil)
@@ -107,6 +108,7 @@ const ordinal=d=>d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13
 const journalDateFor=i=>ordinal(ROUTE_DAY[i]||i+1)+' August, 18xx';
 const journalDate=k=>{if(k==='Vane')return '31st July, 18xx';const d=TEST_FOE>=0?FOES.findIndex(f=>f.key===k)+1:ROUTE_DAY[fi]||fi+1;return d+(d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th')+' August, 18xx'};
 // relic numbers used by game.js
+const takeOf=()=>(foe.take||1)*(Prog.on('knuckles')?1.1:1);  // damage to HP (Keller's keepsake, Jamil 6 Dec)
 const capOf=()=>foe.cap*(Prog.on('hush')?1.45:1);
 const PB=()=>PERFECT;
 const poisonTurns=()=>POISON_TURNS,poisonHit=()=>POISON_HIT;

@@ -1,4 +1,4 @@
-"""Eight more tracks for Gothic Match R, composed and rendered in one go (python3 make_suite.py [key ...]).
+"""Eight more tracks for Gothic Match R: I Remember Your Name, composed and rendered in one go (python3 make_suite.py [key ...]).
 
 Each track is written as MIDI (composer below: chord progression, sections with an energy level, pad / bass /
 arpeggio / lead / counter-line / bell parts, melodies built from 2-bar motifs on D harmonic minor bent to each chord),

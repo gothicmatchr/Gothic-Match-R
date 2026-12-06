@@ -1,4 +1,4 @@
-# Gothic Match R (V2 art redesign) — lean notes for Claude
+# Gothic Match R: I Remember Your Name (V2 art redesign) — lean notes for Claude
 Gothic match-3 battle game for Android by Jamil (tests on a Xiaomi 13T). Plain JS/HTML/CSS on 2D canvas, no build step.
 Full design history and rules per mechanic: `docs/NOTES.md` (read only the section a task needs).
 Match-3 research, benchmark, balance findings and open items (30 Nov 2026): `docs/RESEARCH_FINDINGS.md`.
@@ -89,6 +89,10 @@ store assets, privacy policy, closed test).
   backdrop `import_bg.py kell_ropewalk` + BG_ART/hd2d SCENE. Own theme done 4 Dec: Rust and Rope (track 16, make_suite.py kell); Dask (The Counting House) and Zabulon (Sunday Mass, cold) remade for the new story; moment themes now 17-20.
 
 ## Session handoff (2 Dec 2026, night 3) — START HERE
+- **5 Dec, gem skins (secrets for the store page):** GEMSKINS/Skins at the top of js/board2.js (unlocks in gothicmatchr-skins, kept across journeys);
+  Options > Gems cycles Gothic, Classic (free, GEMSKINS free/lift/core red) and found secrets. Cathedral = soundly beat Miguel (win(): GEMSKINS[k].from), told once in the win overlay.
+  Default gems = GPT's gothic set (5 Dec; Diamond = a drop of black water, cell 0 pasted from art/raw/gems_drop_gpt.png into gems_*2_gpt.png, its shine breathes (diamondCore DROP_GLINT); cleave: gilt rim + brighter blade (--lift=6:1:bone,silver --swap=6:leather>gold, Jamil 5 Dec); the Diamond drawn as painted, LIFT_DIA false). Cathedral skin: art/raw/gems_cathedral_gpt.png ->
+  `python3 tools/art/import_gems.py art/raw/gems_cathedral2_gpt.png ramps.json img/gems_cathedral.png --strict --cold0 --fam=0:bone --swap=2:silver>emerald --swap=3:silver>gold --swap=4:emerald>amethyst` (kind colours kept).
 - **5 Dec, finale rework (Jamil):** Zabulon fights in the drowned chapel (backdrop/light = August3's altar). He rises whole at 25% (rage), then a light falls on August (js/augreturn.js light(), after the first rage); at 0 HP he rises whole again (zabRises) and August, repentant, smites him for SMITE_PART .8 (augreturn.js smite(): August3's bare frames, halo+wings back, bone blade recoloured to gold light, finalBlow on Zabulon), says sorry, player finishes. Script doc (Google Doc 1ikmO5...) holds the new finale lines; story.js/enemies.js not yet imported from it (Jamil to say when). August/Raphon: not family, no 'pup' (memory note).
 - **4-5 Dec overnight, /next/ ONLY (branch ccr-1be670a4-3a59e6, not main; Jamil reviews before merging):** https://gothicmatchr.github.io/gothic-match-r-graphic-redesign/next/
   (pages.yml publishes main at / and this branch at /next/ with its own saves; Pages deploys from main only, so after a branch push run
@@ -424,7 +428,7 @@ Work in this order:
 - Foe blows (Jamil 4 Dec): Dask hit 4 -> 3.5, August2 hit 5 -> 3.5 (his eldritch edge doubles every blow).
 - Summons (Jamil 4 Dec): Dask = cult vial (summons row 3): tendrils hit once (vialDmg 8 = 10), then VIAL_POISON 2 turns (10 each); Harrow = thrown stool (STOOL_DMG 18, row 8; GPT couldn't paint the thug, Jamil kept the stool alone); summons2_a.png + summons2_b.png = Jamil's take 2 sheets (every portrait repainted; Jack now from the sheet); Miguel sumFill .25, HENCH_DMG 8, STONE_DMG 4; bites + Silent go through foeD (x1.3, story, curse; Jack bite 8 = 10); Varro under 40% HP: Andressa's second arrow at my HP (archerAgain, ARCHER_DMG 14 = 18).
 - **Flurry** (Jamil 4 Dec) = the multi-strike's name from now on (say Flurry in notes, talk and any text). Banners Once./Twice./Thrice./**Final blow.**;
-  a Final blow ends in finalBlow() (game.js): one huge blow at the chest centre (figBox .5/.55), hitStop .22, crush+boom, screen shake, HD moment.
+  a Final blow skips armour and lands on HP at FINAL_MULT 2 (Jamil 5 Dec: it barely moved Kostya's HP; `pierce` in resolve) and ends in finalBlow() (game.js): one huge blow at the chest centre (figBox .5/.55), hitStop .22, crush+boom, screen shake, HD moment.
   Art: GPT sheet img/final_blow.png (tools/art/final_blow_gpt_prompt.txt, zip art/final_blow_gpt.zip, ref art/refs/final_blow_ref.png;
   `python3 tools/art/import_final_blow.py`): GPT drew 4x3 cells of ~308x412 px at ~4 px/art px (not the asked format); the importer finds the grid,
   keys magenta + its pink fringe, lifts frames 2-3 by 32 px; cells 77x103 art px, anchor (38,76). The thud fires on frame 4 (3/16 s in).

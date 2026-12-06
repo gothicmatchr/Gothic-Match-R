@@ -1,4 +1,4 @@
-// Gothic Match R V2 art pipeline (active only with ?art=v2, see palette.js).
+// Gothic Match R: I Remember Your Name V2 art pipeline (active only with ?art=v2, see palette.js).
 // 1. rasterV2: every enemy layer is snapped to the master palette and lit with palette steps
 //    (key light upper-left, form shading, bevelled edges, ordered dither only on soft transitions),
 //    then given a selective outline and a cool moonlight rim on the right.
