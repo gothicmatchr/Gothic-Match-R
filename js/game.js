@@ -738,8 +738,8 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;lastHeld=false;
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
 // Zabulon beaten (Jamil 5 Dec): he rises whole a second time, then August, repentant, smites him for SMITE_PART of it (augreturn.js)
-function zabRises(){zabSaved=true;finaleHit=finaleShown=false;lastHeld=false;state='spell';Stat.note('Zabulon rises, '+Math.round(ZAB_RISE*100)+'% HP');hitStop=0;
-  const L=foe.lines.rise;if(L)sayText(L[0]);pop('<span style="color:#ff4d5e">'+foe.name+' rises whole.</span><small>Again.</small>','foe');
+function zabRises(){zabSaved=true;finaleHit=finaleShown=false;lastHeld=false;state='spell';Stat.note('Zabulon draws from the black again, '+Math.round(ZAB_RISE*100)+'% HP');hitStop=0;
+  const L=foe.lines.rise;if(L)sayText(L[0]);pop('<span style="color:#ff4d5e">'+foe.name+' draws from the black.</span><small>Again.</small>','foe');
   sparks(3);shake('foe',true);buzz([100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*ZAB_RISE);Sfx.boom(3);renderFoe();flinch();const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10);
     setTimeout(()=>{const go=()=>AugReturn.smite(smiteHit,()=>{if(state==='spell'){state='idle';afterTurn()}});if(augLit)go();else{augLit=true;AugReturn.light(go)}},1800)},1400)}
@@ -953,8 +953,8 @@ function endFamiliar(ms){famT=setTimeout(()=>{$('lackey').classList.remove('on',
 function armourSay(){say(!foe.unbreak&&piece()>=4&&foe.lines.bare?'bare':'armour',true)}  // the last piece off: a reaction in the foe's own voice (BARE_LINES)
 function foeEvery(){return rage&&foe.rageEvery||foe.every||EVERY}  // Zabulon (Jamil 4 Dec): acts every 2 once raged, a second phase
 function startRage(){Stat.act('foe','rage');rage=true;turns=Math.min(turns,foeEvery());$('stage').classList.add('rage');renderFoe();
-  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' rises whole and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
-  if(foe.noArmour){foeHp=foe.hp;Stat.note('rage: back to full HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
+  state='rage';say('rage',true);pop('<span style="color:#ff4d5e">Rage.</span><small>'+(foe.noArmour?foe.name+' draws from the black and smashes the board with his fist':foe.name+' tears up the board')+'</small>','foe');
+  if(foe.noArmour){foeHp=Math.max(foeHp,Math.round(foe.hp*ZAB_RISE));Stat.note('rage: draws from the black, '+Math.round(ZAB_RISE*100)+'% HP');renderFoe();setTimeout(()=>{const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10)},RAGE_READ*1000)}buzz(150);shake();  // Zabulon (Jamil): all his HP back
   const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c].t<SP)cells.push([r,c]);
   cells.sort(()=>Math.random()-.5);rq={list:foe.rageAll?cells:cells.slice(0,Math.round(N*N*.3)),i:0,t:-RAGE_READ};  // a pause to read the rage line first (Jamil)  // rageAll: Harrow clears the whole board first
 }
