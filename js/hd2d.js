@@ -50,7 +50,7 @@ const HD=(()=>{
       x.globalAlpha=wx==='rain'?.55:.4;x.fillStyle=d.c?M[3]:M[2];for(let j=0;j<d.l;j++)x.fillRect(Math.round(d.x+j*.22),Math.round(d.y-j),1,1)}  // a streak slanting with the wind, one art px wide
     if(wx==='drip'){dripT-=dt;if(dripT<=0&&drops.length<3){dripT=.9+Math.random()*2.2;drops.push({x:Math.round(W*.12+Math.random()*W*.76),y:HUD_Y+4,v:0,l:1,d:1})}
       for(const d of drops){d.v+=260*dt;d.y+=d.v*dt;x.globalAlpha=.75;x.fillStyle=M[2];x.fillRect(d.x,Math.round(d.y),1,2)}
-      drops=drops.filter(d=>{if(d.y<floor+6)return true;splash.push({x:d.x,y:Math.round(floor+6),t:0,r:1});if(typeof Amb!=='undefined')Amb.drip();return false})}
+      drops=drops.filter(d=>{if(d.y<floor+6)return true;splash.push({x:d.x,y:Math.round(floor+6),t:0,r:1});return false})}
     splash=splash.filter(p=>(p.t+=dt)<(p.r?.7:.18));x.fillStyle=M[2];
     for(const p of splash){const k=p.t/(p.r?.7:.18);x.globalAlpha=(1-k)*.6;
       if(p.r){const w=1+Math.round(k*5);x.fillRect(p.x-w,p.y,1,1);x.fillRect(p.x+w,p.y,1,1)}else{x.fillRect(p.x-1,p.y-1,1,1);x.fillRect(p.x+1,p.y-1,1,1)}}
