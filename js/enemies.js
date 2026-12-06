@@ -178,7 +178,7 @@ ENEMY_LINES.Aisling={intro:["There you are. Off the leash at last.","Sit with me
 ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, envoy. And hello to you. Yes, you, holding it.","Twelfth of August. I've counted every hour of it."],
   mirror:["Your hands are mine now.","Left is right. Up is down. How does it feel?","Let me hold it for a while."],
   chains:["Stay. Both of you.","Iron for the envoy. Iron for the hand that holds it.","Shake, if you like. I'm in no... hurry."],
-  still:["Don't move.","Hold very still. I'll know.","Not a breath. Not a twitch."],
+  still:["Be still.","Hold very still. I'll know.","Not a breath. Not a twitch."],
   rise:["Not yet. I've died before. Nothing changed."],
   taunt:["{hour}. Good. Keep holding the envoy up for me.","{mins} minutes you've given me tonight. A few more.","Put it down. Go to sleep. I'll still be here."],
   low:["We could both be free. Doesn't that tempt you?","Heaven never asked you either."],
