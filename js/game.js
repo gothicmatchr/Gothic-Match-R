@@ -2076,24 +2076,27 @@ const slingOnBoard=()=>grid&&grid.some(row=>row.some(g=>g&&g.t===SL));
 function tugK(){if(state!=='idle'||locked)return 0;const t=(performance.now()/1000)%TUG_EVERY;if(t>TUG_LEN)return 0;
   const d=.22;return t<d?Math.sin(t/d*Math.PI/2):Math.exp(-(t-d)*7)*Math.cos((t-d)*14)}
 const slingTugging=()=>tugK()!==0||(performance.now()/1000)%TUG_EVERY<TUG_LEN+.05;
-/* crossbow: recurve limbs facing the shot, a wooden stock and a string drawn to the nock.
-   ang = direction the bolt will fly; pull 0..1 flexes the limbs; (nx,ny) = where the string meets the gem. */
-function crossbow(c,ox,oy,ang,pull,nx,ny,sc,alpha){const fx=Math.cos(ang),fy=Math.sin(ang),sx=-fy,sy=fx,W=cell*.62*sc*(1-.14*pull),D=cell*(.1+.2*pull)*sc,B=cell*.12*sc;
-  const P=(a,b)=>[ox+sx*a+fx*b,oy+sy*a+fy*b],tl=P(-W,-D),tr=P(W,-D),cl=P(-W*.55,B),cr=P(W*.55,B),mid=P(0,B*.55),hk=cell*.05*sc;
+/* crossbow (name kept; Jamil 6 Dec: a slingshot, not a bow): a forked wooden Y, its handle trailing behind the shot,
+   two leather bands from the prong tips to a pouch at (nx,ny), where the gem is drawn back. ang = direction the stone flies. */
+function crossbow(c,ox,oy,ang,pull,nx,ny,sc,alpha){const fx=Math.cos(ang),fy=Math.sin(ang),sx=-fy,sy=fx,W=cell*.4*sc,T=cell*.46*sc;
+  const P=(a,b)=>[ox+sx*a+fx*b,oy+sy*a+fy*b],cr=P(0,-cell*.08*sc),tl=P(-W,T),tr=P(W,T),hb=P(0,-cell*.62*sc);
   c.save();c.globalAlpha*=alpha;c.lineCap='round';c.lineJoin='round';
-  // stock, with a steel rail
-  const s0=P(0,cell*.08*sc),s1=P(0,-cell*1.05*sc);c.strokeStyle='#1a0d08';c.lineWidth=Math.max(4,cell*.13*sc);c.beginPath();c.moveTo(...s0);c.lineTo(...s1);c.stroke();
-  c.strokeStyle='#4a2a14';c.lineWidth=Math.max(2.5,cell*.09*sc);c.stroke();c.strokeStyle='#8a8f96';c.lineWidth=1;c.beginPath();c.moveTo(...P(0,0));c.lineTo(...P(0,-cell*.95*sc));c.stroke();
-  // string
-  c.strokeStyle='#eadfc4';c.lineWidth=Math.max(1,cell*.03*sc);c.beginPath();c.moveTo(...tl);c.lineTo(nx,ny);c.lineTo(...tr);c.stroke();
-  // limbs: dark outline, wood, highlight
-  const limb=()=>{c.beginPath();c.moveTo(...tl);c.quadraticCurveTo(...cl,...mid);c.quadraticCurveTo(...cr,...tr)};
-  c.strokeStyle='#1a0d08';c.lineWidth=Math.max(4,cell*.12*sc);limb();c.stroke();c.strokeStyle='#6b3e1e';c.lineWidth=Math.max(2.5,cell*.075*sc);limb();c.stroke();
-  c.strokeStyle='#b07a44';c.lineWidth=1;limb();c.stroke();
-  // steel tips curling forward, and the latch at the centre
-  c.strokeStyle='#c9d0d8';c.lineWidth=Math.max(1.5,cell*.04*sc);for(const [t,sg] of[[tl,-1],[tr,1]]){c.beginPath();c.moveTo(...t);c.lineTo(t[0]+fx*hk+sx*sg*hk*.4,t[1]+fy*hk+sy*sg*hk*.4);c.stroke()}
-  c.fillStyle='#c9a23a';const m=P(0,B*.4);c.fillRect(Math.round(m[0]-2),Math.round(m[1]-2),4,4);c.restore()}
-// idle nudge: every few seconds a small crossbow fades in over the slingshot gem, draws it down and lets go
+  const wood=path=>{for(const [col,w] of[['#1a0d08',.2],['#6b3e1e',.13]]){c.strokeStyle=col;c.lineWidth=Math.max(w>.1?4:2.5,cell*w*sc);path();c.stroke()}
+    c.strokeStyle='#b07a44';c.lineWidth=1;path();c.stroke()};
+  // bands, thinner as they stretch, and the pouch across the pull point
+  const bw=Math.max(1.5,cell*(.07-.03*pull)*sc);c.strokeStyle='#0a080c';c.lineWidth=bw+1;c.beginPath();c.moveTo(...tl);c.lineTo(nx,ny);c.lineTo(...tr);c.stroke();
+  c.strokeStyle='#3a3036';c.lineWidth=bw;c.stroke();
+  const pw=cell*.2*sc;c.strokeStyle='#1a0d08';c.lineWidth=Math.max(4,cell*.14*sc);c.beginPath();c.moveTo(nx-sx*pw,ny-sy*pw);c.lineTo(nx+sx*pw,ny+sy*pw);c.stroke();
+  c.strokeStyle='#4a2a14';c.lineWidth=Math.max(2.5,cell*.09*sc);c.stroke();
+  // handle, with a leather grip wrap
+  wood(()=>{c.beginPath();c.moveTo(...cr);c.lineTo(...hb)});
+  c.strokeStyle='#2a1a10';c.lineWidth=Math.max(2,cell*.11*sc);for(const k of[.4,.6,.8]){const q=P(0,-cell*.62*sc*k);c.beginPath();c.moveTo(q[0]-sx*cell*.06*sc,q[1]-sy*cell*.06*sc);c.lineTo(q[0]+sx*cell*.06*sc,q[1]+sy*cell*.06*sc);c.stroke()}
+  // the fork: two prongs curving out and forward
+  const mid=sg=>P(sg*W*.55,T*.3);
+  wood(()=>{c.beginPath();c.moveTo(...tl);c.lineTo(...mid(-1));c.lineTo(...cr);c.lineTo(...mid(1));c.lineTo(...tr)});
+  // band knots at the prong tips
+  c.fillStyle='#c9a23a';for(const t of[tl,tr])c.fillRect(Math.round(t[0]-2),Math.round(t[1]-2),4,4);c.restore()}
+// idle nudge: every few seconds a small slingshot fades in over the slingshot gem, draws it down and lets go
 function slingBow(g,k){if(k===0)return;const cx=(g.x+.5)*cell,y0=(g.y+(g.jy||0))*cell,a=Math.min(1,Math.abs(k)*2.2),p=Math.max(0,k);
   crossbow(ctx,cx,y0+cell*.14,-Math.PI/2,p,cx,y0+cell*(.5+.09*k),.8,a)}
 // cleave-chain progress: 4 notches and then a jewel along the bottom of each cleave gem, lit for each perfect link in a
