@@ -15,10 +15,11 @@ const Title=(()=>{
   // art's own pixel size and scaled up unsmoothed: town windows flicker, the island beacon burns, the sea-cave breathes green,
   // the moon glows, stars twinkle, glints run on the bay and a slow shine crosses the gold lettering every few seconds.
   // Spots are found from the art's own colours (warm windows below the lettering, gold lettering above, the green cave).
+  // Bands fit title v2 (6 Dec, tools/art/import_title2.py): lettering above row .32h, the bay .33-.4h, the moon pale and left of x 78.
   let LP=null,LS=null,raf=0;
   function lightSetup(){if(LS)return LS;const w=art.naturalWidth,h=art.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;
     const cx=c.getContext('2d');cx.drawImage(art,0,0);let d;try{d=cx.getImageData(0,0,w,h).data}catch(e){return LS=false}
-    const TY=Math.round(h*.275),seen=new Uint8Array(w*h),gold=document.createElement('canvas');gold.width=w;gold.height=TY;const gx=gold.getContext('2d'),gi=gx.createImageData(w,TY);
+    const TY=Math.round(h*.32),seen=new Uint8Array(w*h),gold=document.createElement('canvas');gold.width=w;gold.height=TY;const gx=gold.getContext('2d'),gi=gx.createImageData(w,TY);
     const warm=i=>{const r=d[i*4],g=d[i*4+1],b=d[i*4+2];return r>170&&g>90&&b<100&&r-b>90},green=i=>{const r=d[i*4],g=d[i*4+1];return g>140&&r<120&&g-r>60};
     const win=[],cave=[],stars=[],water=[];let moon=null;
     const blob=(i0,test)=>{const st=[i0],px=[];seen[i0]=1;while(st.length){const i=st.pop();px.push(i);const x=i%w,y=(i/w)|0;
@@ -29,8 +30,8 @@ const Title=(()=>{
       if(seen[i])continue;
       if(warm(i)){win.push(blob(i,warm));continue}
       if(green(i)){cave.push(blob(i,green));continue}
-      if(y<h*.4&&L>330&&!(x>=40&&x<=318&&y<=172)){const B=blob(i,j=>d[j*4]+d[j*4+1]+d[j*4+2]>330);if(B.px.length>40)moon=moon||B;else if(B.px.length<10)stars.push(B)}
-      else if(y>h*.4&&y<h*.55&&b>110&&b-r>40&&(i%3===0))water.push([x,y])}
+      if(y<h*.4&&L>330&&Math.max(r,g,b)-Math.min(r,g,b)<70&&!(x>=78&&x<=318&&y<=TY)){const B=blob(i,j=>d[j*4]+d[j*4+1]+d[j*4+2]>330);if(B.px.length>40)moon=moon||B;else if(B.px.length<10)stars.push(B)}
+      else if(y>h*.33&&y<h*.4&&b>110&&b-r>40&&(i%3===0))water.push([x,y])}
     gx.putImageData(gi,0,0);const L=document.createElement('canvas');L.width=w;L.height=h;const T=document.createElement('canvas');T.width=w;T.height=TY;
     return LS={w,h,gold,L,T,win:win.filter(b=>b.px.length>2),cave:cave.filter(b=>b.px.length>8),stars,moon,water,glints:[],sweep:3}}
   const halo=(x,cx,cy,r,rgb,a)=>{if(a<=0)return;const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)};
