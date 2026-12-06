@@ -124,7 +124,7 @@ const KNIVES=5,KNIFE_DMG=4,FREEZE_CHANCE=.35,RAGE_COIN_GOLD=3;  // RAGE_COIN_GOL
 const GOBLET_N=3,GOBLET_GAP=.32;  // GOBLET_GAP: seconds between each diamond shattering  // diamonds the Goblet power shatters (a board holds ~8; Varro's pistols add 3)
 const LIT_MS=350;  // a Diamond's red core fades in over this once it settles on the board (it falls in dark)
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
-const STASH_ARM=.5;  // Keller's spare breastplate (was Jack's until 6 Dec): his first turn bare, the plate back at half (Jamil 6 Dec)
+const FOE_POT_AT=.4,FOE_POT_HEAL=.08;  // Keller's weak potions (foe.potions a fight): drunk under 40% HP, +8% max HP each, he still moves (Jamil 6 Dec)
 const JACK_STABS=3,JACK_LINES=['For you, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times
 const VOLLEY_N=8,VOLLEY_FALL=.32;  // Dask's arrow barrage: arrows onto the board, seconds each takes to fall  // Jack's hidden breastplate comes back at half strength  // seconds between the end of your move and the enemy's turn
 // Idle taunts: seconds of no input on your turn before the enemy may taunt (min, random extra).
