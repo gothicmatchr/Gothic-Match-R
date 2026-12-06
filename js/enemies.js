@@ -189,7 +189,7 @@ ENEMY_LINES.August3={...ENEMY_LINES.August,...AUGUST_LATER,intro:["Hello, envoy.
     "Twelve of us came down. I mean to be the first who walks away. Break the Church, and Heaven's chain breaks with it.",
     "And you, holding the envoy up to the light. What is it, {hour}? Don't you want to see what happens when no one holds the strings?"]};
 // Kell (Jamil 2 Dec): Vane's lost agent, a captive "hand" made to guard the cult's carts; promised his freedom, threatened with a beating. Says you.
-ENEMY_LINES.Kell={potion:["They gave us these. Tastes of the river.","One more. They said it'd keep me on my feet."],intro:["I'm sorry. They'll let me go after this. They promised.","Stay back. I have orders, and a club, and nothing else."],
+ENEMY_LINES.Kell={potion:["Hold on. ...Ugh. Tastes of the river.","They give us these to keep us hauling.","One swig. Just one. ...God, that's foul.","Not done. Not yet. Hold on."],potionLast:["Last one. ...Rank. All of it rank.","That's the bottle gone. That's all they gave me."],intro:["I'm sorry. They'll let me go after this. They promised.","Stay back. I have orders, and a club, and nothing else."],
   armour:["That cap was the only warm thing they gave me.","Rust. All of it rust. They knew it would be."],hurt:["I've had worse from them. Every morning.","Go on, then. They'll only finish it."],
   attack:["Forgive me.","Please, stay down.","I have to."],heal:["A moment. They never give us one."],
   rage:["They'll beat me either way. Then I'll earn it.","No more sorry. I want to go home."],

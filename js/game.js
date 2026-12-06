@@ -896,7 +896,7 @@ function poisonTick(){Stat.act('foe','poison tick');const d=Math.min(hp,storyD(M
 // Keller (Jamil 6 Dec): the cult supplied him a few weak potions; under FOE_POT_AT HP he drinks one at the start of his turn
 // (+FOE_POT_HEAL of max HP, foe.potions a fight) and still moves.
 let potN=0,foeHealed=false,stripped=false,newSkin='';  // newSkin: a gem skin this win unlocked (told once in the win overlay)  // stripped: kept for old saves (the spare breastplate is gone)
-function drinkPotion(){potN++;Stat.act('foe','weak potion');const L=foe.lines.potion;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
+function drinkPotion(){potN++;Stat.act('foe','weak potion');const L=(potN>=foe.potions&&foe.lines.potionLast)||foe.lines.potion;if(L)sayText(L[Math.floor(Math.random()*L.length)]);
   const h=Math.round(Math.min(foe.hp*FOE_POT_HEAL,foe.hp-foeHp));foeHp+=h;pendHeal.foe+=h;logIt('foe',foe.name+' drinks a weak potion: +'+h+' HP');
   pop('<span style="color:#5fdc7a">'+fn()+' '+fv('drinks')+' a weak potion +'+h+'</span>','foe');Sfx.fx('foe_heal',.84);
   const fr=$('foe').getBoundingClientRect();burstFx(fr.left+fr.width/2,fr.top+fr.height*.55,['#5fdc7a','#2f8a4a','#c8f0c0'],lowFx?6:14,cell*2.5)}
