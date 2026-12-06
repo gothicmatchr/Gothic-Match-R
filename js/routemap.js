@@ -6,11 +6,11 @@ const RouteMap=(()=>{
   // place, so no code icons on it; beaten places' lit windows go dark. V1 / no image: the old code-drawn map at 128 x 88.
   const MAP=new Image();let painted=false;if(ART2){MAP.onload=()=>{painted=true};MAP.src='img/ui/route_map.png?v=dev'}
   let AW=128,AH=88;  // art pixels
-  const PLACE={Jack:[18,16,'Hastinges alleys'],Harrow:[26,22,'The Old Golden Cross'],Kell:[22,34,'The ropewalk'],Varro:[12,48,'The salt-marsh road'],
+  const PLACE={Jack:[18,16,'Hastinges alleys'],Harrow:[26,22,'The Old Golden Cross'],Kell:[22,34,'The ropewalk'],Varro:[12,48,'The coast road'],
     Morwen:[56,10,'The cliff chapel'],August:[44,30,'The cliff road'],Oren:[86,30,"The smugglers' cove"],Dask:[58,54,"Dask's hall"],
     August2:[72,62,'The road to the bay'],Lorcan:[86,70,'The road to the bay'],Isolde:[100,64,'The sea-caves'],
     Gang:[82,72,'The bay road'],Miguel:[72,44,'The island fort'],Aisling:[108,78,'The drowned chapel'],August3:[112,82,'The black water'],Zabulon:[120,72,'The drowned chapel']};
-  const DESC={Kell:'The men in grey load their carts at the ropewalk by night. Someone guards them.',Varro:'A highwayman holds the marsh road. He robs purses, he says, never caravans.',
+  const DESC={Kell:'The men in grey load their carts at the ropewalk by night. Someone guards them.',Varro:'A highwayman holds the coast road. He robs purses, he says, never caravans.',
     Morwen:'A woman folk call a witch keeps the ruined chapel, and a crow keeps her.',
     Oren:"A pirate captain hides his ship in the cove below the cliffs.",
     Lorcan:'A man who limps when it suits him watches the road down to the bay.',
