@@ -738,10 +738,10 @@ function augustRises(){augRisen=true;finaleHit=finaleShown=false;lastHeld=false;
   sparks(3);Sfx.boom(4);Sfx.drain();shake('foe',true);buzz([100,60,100,60,300]);
   setTimeout(()=>{foeHp=Math.round(foe.hp*RISE_HP);renderFoe();flinch();setTimeout(()=>{if(state==='spell'){state='idle';afterTurn()}},900)},1400)}
 // Zabulon beaten (Jamil 5 Dec): he rises whole a second time, then August, repentant, smites him for SMITE_PART of it (augreturn.js)
-function zabRises(){zabSaved=true;finaleHit=finaleShown=false;lastHeld=false;state='spell';Stat.note('Zabulon rises whole');hitStop=0;
+function zabRises(){zabSaved=true;finaleHit=finaleShown=false;lastHeld=false;state='spell';Stat.note('Zabulon rises, '+Math.round(ZAB_RISE*100)+'% HP');hitStop=0;
   const L=foe.lines.rise;if(L)sayText(L[0]);pop('<span style="color:#ff4d5e">'+foe.name+' rises whole.</span><small>Again.</small>','foe');
   sparks(3);shake('foe',true);buzz([100,60,300]);
-  setTimeout(()=>{foeHp=foe.hp;Sfx.boom(3);renderFoe();flinch();const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10);
+  setTimeout(()=>{foeHp=Math.round(foe.hp*ZAB_RISE);Sfx.boom(3);renderFoe();flinch();const b=cv.getBoundingClientRect();spellAnim(9,b.left+b.width/2,b.top+b.height/2,0,10);
     setTimeout(()=>{const go=()=>AugReturn.smite(smiteHit,()=>{if(state==='spell'){state='idle';afterTurn()}});if(augLit)go();else{augLit=true;AugReturn.light(go)}},1800)},1400)}
 function smiteHit(){const d=Math.min(foeHp-1,Math.round(foe.hp*SMITE_PART));foeHp-=d;Stat.note('August smites: -'+d);finalBlow();sparks(3);HD.moment();
   floats.push({s:'-'+d,x:N/2,y:N*.25,life:2,col:'#ffe9a8'});renderFoe();flinch();

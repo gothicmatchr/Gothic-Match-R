@@ -118,6 +118,7 @@ const TIDE_MOVES=3;  // Zabulon's Undertow: your moves with sideways gravity (Ja
 // August's finale: phone mechanics (motion in m/s² from devicemotion)
 const BIND_SHAKES=3,BIND_SECS=3,BIND_DMG=15;  // Aisling's Be still: shakes to break the board's chains, seconds you have, the hit if you don't
 const SHAKE_MS2=10,STILL_MS2=2.2,STILL_SECS=3,STILL_COUNTER=60,CHAINS=5,MIRROR_CHANCE=.3,RISE_HP=.5;  // a fresh board holds at most this many diamonds
+const ZAB_RISE=.8;  // Zabulon's rage heals him to this share of his HP (Jamil 6 Dec: was full; bots showed ~90-turn fights)
 const STONES=5,STONE_DMG=4,RAGE_AT=.25;  // Zabulon (Jamil): flaming stones through his portal; every foe rages once at RAGE_AT of HP, on its turn (Zabulon: back to full HP)
 const KNIVES=5,KNIFE_DMG=4,FREEZE_CHANCE=.35,RAGE_COIN_GOLD=3;  // RAGE_COIN_GOLD: gold per coin in Aisling's rage cascade (her bribe)  // Aisling: eldritch knives through her portal; her freeze, at the start of your turn
 const GOBLET_N=3,GOBLET_GAP=.32;  // GOBLET_GAP: seconds between each diamond shattering  // diamonds the Goblet power shatters (a board holds ~8; Varro's pistols add 3)
