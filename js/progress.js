@@ -20,7 +20,7 @@ const RELICS={
   shuffle:{n:'Powder Horn',d:'Once a fight: a charge of black powder blasts the board up anew.',how:'Beat Miguel soundly, and choose it.',col:'#c24a44',act:{uses:1},from:'Miguel'},
   flask:{n:"Lorcan's Hip Flask",d:'Your chalices start each fight a third full.',how:'The Long Night: beat Jack Lorcan soundly, and choose it.',night:1,col:'#b0a2c8',from:'Jack Lorcan'},
   coif:{n:'Mail Coif',d:'You start each fight with a Ward raised.',how:'Beat Lord Dask soundly, and choose it.',col:'#6e7684',from:'Lord Dask'},
-  gauche:{n:'Vial of Eldritch Liquid',d:'Black, and it never dries on your sword: your perfect cleaves cut 5% more armour.',how:'Beat Lord Dask soundly, and choose it.',col:'#7a5aa8',from:'Lord Dask'},
+  gauche:{n:'Vial of Liquid Darkness',d:'Black, and it never dries on your sword: your perfect cleaves cut 5% more armour.',how:'Beat Lord Dask soundly, and choose it.',col:'#7a5aa8',from:'Lord Dask'},
   credit:{n:"Harrow's Marker",d:"Harrow's chalk mark, known in every shop in town: every trader asks 20% less.",how:"The Long Night: beat Smilin' Harrow soundly, and choose it.",night:1,col:'#c9a24a',from:"Smilin' Harrow"},
   salt:{n:'Transmuting Salt',d:'Once a fight: every diamond on the board turns to another gem.',how:'The Long Night: beat Aisling soundly, and choose it.',night:1,col:'#c4cad2',act:{uses:1},from:'Aisling'}};
 // night:1 = a Long Night keepsake (Jamil 4 Dec: the strong ones made the story too easy); in the story its reply gives fx.day instead
