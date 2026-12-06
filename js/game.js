@@ -224,7 +224,7 @@ function fire(t,src,only){Sfx.bucket();L8(COLORS[t][0],.2,1.02,.7,.7,.5);
   if(only!==undefined&&only>p&&armDur[only]>0){const G=GEMS[t],pc=foe.arm[only],m=pc[0]===t?SLING_WEAK:pc[1]===t?.5:1,dmg=Math.round(G.dmg*m*fireBoost),d=Math.min(dmg,armDur[only]-1);
     armDur[only]-=d;Scars.armour(only,m>1);pop('<span style="color:'+DMG_TINT[t]+'">'+G.atk+' '+d+'</span><small>'+(m>1?'Weak. ':'')+PIECES[only]+(armDur[only]<=1?' is hanging by a thread':' weakened')+'</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince();buzz(25);renderFoe();return true}
-  if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*(foe.take||1));foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
+  if(p>=4){const G=GEMS[t],dmg=Math.round(G.dmg*.4*takeOf());foeHp=Math.max(0,foeHp-dmg);strikeFx(dmg,undefined,1);logIt('me',(src||G.atk)+' on bare flesh: '+dmg+' damage');Scars.skin(2);
     pop('<span style="color:'+DMG_TINT[t]+'">'+(src||G.atk)+' '+dmg+'</span><small>No armour left. My blow lands, softened.</small>');
     const f=$('foe');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');wince(dmg>=40);
     if(!src){const b=$('gauges').children[ATK.indexOf(t)];b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')}
@@ -327,8 +327,8 @@ function resolve(gs,bonus,x,y,isMatch,mult,healGreens,onArmour){mult=mult||1;str
   const kt=(()=>{const c={};for(const g of gs)if(g.t<TYPES)c[g.t]=(c[g.t]||0)+1;let b,bn=0;for(const k in c)if(c[k]>bn){bn=c[k];b=+k}return b})();railKind=kt;  // the match's gem kind
   if(onArmour&&ap<4){const sp=spill&&foeHp>0?spill:0;if(sp){foeHp=Math.max(0,foeHp-sp);strikeFx(sp+ad,ap)}else if(ad)strikeFx(ad,ap);talAdd(ad,sp,x,y,false,kt)}
   else{if(ad&&!(hits&&foeHp>0))strikeFx(ad,ap);
-  talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*(foe.take||1)):0,x,y,false,kt);
-  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*(foe.take||1);foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
+  talAdd(ad,hits&&foeHp>0?Math.round(hits*DMG*mult*cm*takeOf()):0,x,y,false,kt);
+  if(hits&&foeHp>0){const dm=hits*DMG*mult*cm*takeOf();foeHp=Math.max(0,foeHp-Math.round(dm));strikeFx(dm+ad,ad?ap:undefined);if(dm>=15)Scars.skin(dm>=27?2:1)}}  // he reacts when the held blows go off (erupt)
   if(pts)score+=pts;
   if((isMatch||healGreens)&&greens){
     if(healer){const h=Math.min(greens*3*mult,foe.hp-foeHp);foeHp+=h;pendHeal.foe+=h;if(h)pop('<span style="color:#5fdc7a">'+fn()+' '+fv('recovers')+' +'+h+'</span>','foe')}
@@ -1520,7 +1520,7 @@ function crushAt(ch,kind){Stat.act('you','crush ('+kind+')');const cut=CRUSH_CUT
 function hammerTick(dt){const h=hammer;h.t+=dt;
   if(!h.hit&&h.t>=.28){h.hit=true;const p=piece();Sfx.crush(h.kind==='perfect');hitStop=.1;shake('foe',true);buzz([90,40,200]);
     burstFx(h.x,h.y,['#d8dde4','#9aa0aa','#4a4e58','#ffffff','#6e7684'],h.kind==='perfect'?50:24,cell*8);if(!stkAnim(1,6,h.x,h.y,24,28,14)){fxAnim('strike',h.x,h.y);fxAnim('puff',h.x,h.y+cell*.8,.1)}else fxAnim('strike',h.x,h.y);rings.push({x:h.x,y:h.y,t:0});
-    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*(foe.take||1));  // August: his unyielding plates (999) aren't a measure; his pauldrons are
+    if(p>=4){const d=Math.round(foe.arm[foe.unbreak?0:3][2]*h.cut*CRUSH_BARE*takeOf());  // August: his unyielding plates (999) aren't a measure; his pauldrons are
     foeHp=Math.max(0,foeHp-d);strikeFx(d,undefined,1);logIt('me','Crush on bare flesh: '+d+' damage');Scars.skin(2);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:CRUSH_COL,big:h.kind==='perfect'})}
     else{let d=Math.min(armDur[p],Math.round(foe.arm[p][2]*h.cut));if(d>=armDur[p]&&brkN>=brkCap)d=armDur[p]-1;armDur[p]-=d;if(armDur[p]<=0)brkN++;Scars.armour(p,true);if(h.kind==='perfect')Scars.armour(p,false);
       const el=$('foe').querySelector('.arm[data-p="'+p+'"]');if(el){flash(el,'struck')}
@@ -1662,7 +1662,7 @@ function fireSling(D){Stat.act('you','slingshot');
 function endSling(hit){
   const p=proj;proj=null;
   const boost=1+SLING_BUFF*(p.lv||0);fireBoost=boost;
-  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*(foe.take||1));foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
+  if(hit&&p.skin){const d=Math.round(SLING_SKIN*boost*takeOf());foeHp=Math.max(0,foeHp-d);renderFoe();flash($('pwBar').parentNode,'bump');
     strikeFx(d,undefined,1);Scars.skin(1);floats.push({s:'-'+d,x:N/2,y:.6,life:1.4,col:SLING_COL});logIt('me','Slingshot on bare skin: '+d+' damage');
     pop('<span style="color:#7ff5e1">Body hit.</span><small>−'+d+'</small>');Stat.note('sling body');flinch();shake('foe',true);Sfx.drain();Sfx.fx('slinghit');buzz([40,30,90])}
   else if(hit&&foe.unbreak&&p.hitP>=1&&p.hitP<4&&armDur[p.hitP]>0){pop('<span style="color:#7ff5e1">Unyielding.</span><small>The stone rings off '+PIECES[p.hitP]+'</small>');Sfx.clunk();shake('foe');buzz(20)}  // August's plates past the pauldrons don't give
