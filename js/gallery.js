@@ -14,7 +14,7 @@ const GALLERY=[
   {id:'harrow',n:'Smilin\' Harrow',r:'The Old Golden Cross',foes:['Harrow'],bg:'harrow_pub',art:'Harrow',
     t:'Harrow grew up in the Old Golden Cross: under the tables, then behind the bar, then in charge of it. Nobody remembers him smiling before the night someone came up behind him with a blade. The scar runs from his mouth to his ear, and the name stuck. He knows who did it. Nobody has seen them since, and nobody asks. Twenty years of the Captain\'s rum have paid for the pub twice over.'},
   {id:'keller',n:'Keller',r:'The ropewalk',foes:['Kell'],bg:'kell_ropewalk',art:'Kell',
-    t:'Keller was the Gilt Anchor\'s man on the coast, sent ahead by Vane to find where the wagons went. He found it. The cult took him at the ropewalk and gave him a cap, a club and a cart to guard, He wrote to the company every night; every morning the grey men burned the letters in front of him. He still keeps its ledger in his waistcoat. The last page is a list of names. His is at the bottom.'},
+    t:'Keller was the Gilt Anchor\'s man on the coast, sent ahead by Vane to find where the wagons went. He found it. The cult took him off the road and gave him a cap, a club and a cart to guard. He wrote to the company every night; every morning the grey men burned the letters in front of him. He still keeps the cult\'s ledger in his waistcoat. The last page is a list of names. His is at the bottom.'},
   {id:'kostya',n:'Kostya of Szarronetska',r:'The coast road',foes:['Varro'],bg:'varro_road',art:'Varro',
     t:'Kostya tells everyone his home town is famous. No one has heard of it, and he has never said where it is. He came west with a forged letter of service and a coat he could not pay for, and found a crew that let him stay because Andressa said so. He calls himself the terror of the coast road. The coast road has not noticed.'},
   {id:'andressa',n:'Andressa',r:'The coast road',foes:['Varro'],bg:'varro_road',cameo:2,
@@ -39,9 +39,9 @@ const GALLERY=[
     t:'Jack Lorcan has soldiered for twenty years under six flags, and is good at it the way some men are good at carpentry. The cult paid well for his crew, and he took the job because it kept them together. Poor Jack was his idea: who looks twice at a beggar? He regrets the job now. He does not regret the beggar. Andi still laughs at the cough.'},
   {id:'aisling',n:'Aisling',r:'The drowned chapel',foes:['Aisling'],bg:'aisling_chapel',art:'Aisling',
     t:'Aisling was eleven when the Church burned a false relic off this coast, and her mother and father with it: the last of an old sect that kept the coast before any church. She watched from the crowd, and has not wept since. Everyone on the coast is afraid of her, the crew included: she was always mad, and now she is strong. Nobody asks her anything. She speaks softly. She hired swords with the cult\'s gold and kept them with something stronger. The relic is hers to carry, and Sunday is hers to choose.'},
-  {id:'zabulon',n:'Zabulon',r:'The cathedral of the twelfth',foes:['Zabulon'],bg:'cathedral',art:'Zabulon',
+  {id:'zabulon',n:'Zabulon',r:'The drowned chapel',foes:['Zabulon'],bg:'august3_altar',art:'Zabulon',
     t:'Zabulon kept the waters once, and sang over them before the first morning. Then Zabulon asked God one question, and fell for it, and the waters went dark with the fall. Zabulon says there is nothing higher under God, and believes it most days. Angels are tiresome. Men are worse. In all the long dark, only one person ever asked for Zabulon: a girl at the water\'s edge.'},
-  {id:'raphon',n:'Raphon',r:'The Envoy',foes:['Zabulon'],bg:'cathedral',envoy:1,
+  {id:'raphon',n:'Raphon',r:'The Envoy',foes:['Zabulon'],bg:'august3_altar',envoy:1,
     t:'Raphon has carried heaven\'s orders since before the Church had a name, and has carried out every one. Some of it the histories remember; most of it they were never allowed to. Raphon does not ask what the orders are for. That was never the question. Twelve were sent. Raphon is the one who comes back.'}];
 
 const Gallery=(()=>{

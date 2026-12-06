@@ -1098,7 +1098,7 @@ function win(){fightClear();Stat.mark('WIN, '+(stripped?4:armDur.filter(d=>d<=0)
   const n=stripped?4:armDur.filter(d=>d<=0).length,bonus=n*300+(n===4?1000:0);score+=bonus;
   state='over';$('foe').classList.add('down');$('stage').classList.remove('rage');saveBest();if(TEST_FOE<0)Prog.at(nextFi());  // a reload continues at the next stop
   talEnd();const rec=TALLY?Prog.record(fightBest,fightBestChain):0;  // once, at the end of the fight: my heaviest move yet
-  if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn breaks over the cathedral. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn alt" data-act="pedlar">The Pale Pedlar</button><button class="btn" data-act="next">Next battle</button></div>`));return}
+  if(NIGHT_ON){const tl=nightTally(n===4),last=fi===Prog.order().length-1;overlay(`<h3>${foe.name} is beaten</h3>${tl}`+(last?`<p class="q">Dawn comes up over the bay. The Long Night is over.</p>${nightEnd(true)}<div class="btns"><button class="btn" data-act="nightend">Back to the title</button></div>`:`<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn alt" data-act="pedlar">The Pale Pedlar</button><button class="btn" data-act="next">Next battle</button></div>`));return}
   const skinNote=newSkin?`<p class="record">A secret: the ${GEMSKINS[newSkin].n} gems. Options, Gems.</p>`:'';newSkin='';
   overlay(`<h3>${foe.name} is beaten</h3><p>Armour destroyed ${n}/4 · +${bonus}${n===4?' (soundly beaten!)':''}</p>${skinNote}${rec?`<p class="record">My heaviest blow yet. ${fightBest}${fightBestChain>=2?', a ×'+fightBestChain+' chain':''}.</p>`:''}${fightFives?`<p class="record">${fightFives===1?'A five in a line.':fightFives+' fives in a line.'} ${Prog.p.fives||0} in all.</p>`:''}<div class="btns"><button class="btn alt" data-act="merchant">Merchant</button><button class="btn" data-act="next">Next battle</button></div>`);
 }
@@ -2355,12 +2355,12 @@ const NIGHT_AGAIN={Jack:["You again. ...I've nothin' left to take.","Back for mo
   Aisling:["Back again? Did you miss me?","Angel. Why do you keep coming back?"],
   Zabulon:["You again. The tide returns too. Tedious.","Again. Even the sea tires of you."]};
 const NIGHT_KEEP={Jack:"That's my lantern. ...Keep it lit, then.",Lorcan:"That's my flask. Andi gave me that.",Harrow:"Is that my mark? Oi. That's mine.",
-  Kell:"That's my candle. I'm glad someone has it.",Varro:"My revolver! Careful. It pulls left.",Morwen:"My vitriol. Does it burn you yet?",
+  Kell:"That's my candle. I'm glad someone has it.",knuckles:"My knuckles. Use them on the grey men.",Varro:"My revolver! Careful. It pulls left.",Morwen:"My vitriol. Does it burn you yet?",
   Oren:"That's my chest. Ye'll want the brown bottle.",Dask:"My gifts suit you. I did say we'd get along.",Miguel:"My powder horn! Thief!",
   Isolde:"That's my jerkin. Jack bought me that.",Aisling:"My salt, angel. What will you change?"};
 function nightLine(){const k=foe.key,R=Night.run()||{},kept=R.kept||[];
   const mine=Prog.p.equipped.some(id=>{const f=RELICS[id]&&RELICS[id].from;return f&&(f===k||FOES.some(F=>F.key===k&&F.name===f))});
-  if(mine&&NIGHT_KEEP[k]&&!kept.includes(k)){R.kept=[...kept,k];Night.put(R);return NIGHT_KEEP[k]}
+  if(mine&&NIGHT_KEEP[k]&&!kept.includes(k)){R.kept=[...kept,k];Night.put(R);return Prog.p.equipped.includes('knuckles')&&k==='Kell'&&!Prog.p.equipped.includes('hush')?NIGHT_KEEP.knuckles:NIGHT_KEEP[k]}
   const L=NIGHT_AGAIN[k];return L?L[Math.random()*L.length|0]:null}
 const Night={
   run(){try{return JSON.parse(localStorage.getItem(NIGHT_KEY)||'null')}catch(e){return null}},

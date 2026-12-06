@@ -35,7 +35,7 @@ const FOES=[
   hp:560,hit:3,big:22,cap:14,arm:[[1,3,0],[3,4,0],[4,5,60],[5,1,110]],pieceNames:[,,'Cuera skirt','Cuera'],
   skin:'#c8946c',hair:'#14100e',cape:'#1a1418',lining:'#2a2024',gem:'#c9a24a',style:'short',cloth:'#2a2024',armour:'#6a5038',iris:'#3a2a1a',trim:'#b89a5a',
   scene:{win:['#0a1424','#1e3a54','#8aa6b8'],stone:'#262022'},eye:'#1a120c'},
- // Zabulon (Jamil): hell's lieutenant, called up through the cathedral's font at Sunday mass; the real final fight.
+ // Zabulon (Jamil): hell's lieutenant, called up in the drowned chapel at Sunday mass; the real final fight.
  // Summon: a portal of flaming stones; every 3rd of his turns the Undertow (gravity pulls sideways for TIDE_MOVES of your moves). Code-drawn: an angel in hell, black wings, two gold halo rings crossed low like a crown, angry or furious, muscular, no armour or clothes (nothing shown), wavy medium hair, a sickle (Jamil); GPT sheet next.
  {key:'Zabulon',name:'Zabulon',pxFace:1,noArmour:1,rageEvery:2,take:.75,stones:1,tideEvery:3,rageMix:[0,1,2,3,4,5],zab:1,scythe:1,noHelm:1,noCape:1,noCollar:1,powerAll:1,theme:14,rest:{rU:-20,rF:-170},
   ramps:['obsidian','midnight','moon','oxblood','silver','verdigris','bone','leather','gold','zabulonOwn'],
@@ -48,7 +48,7 @@ const FOES=[
   ramps:['obsidian','midnight','moon','oxblood','gold','verdigris','skin','leather','bone','silver','tan','kellOwn'],
   hp:400,hit:2,big:22,cap:15,arm:[[3,1,80],[4,5,100],[1,3,0],[5,4,300]],pieceNames:['Gloves','Cap',,'Breastplate'],
   skin:'#d0a68a',hair:'#5a4a3a',cape:'#2a2420',lining:'#4a3a2a',gem:'#8a6a3a',style:'short',cloth:'#3a3226',armour:'#8a5434',iris:'#5a5a4a',trim:'#6e4a30',
-  scene:{alley:1,win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c'},eye:'#1a1a10'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in silk and cloth only; knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
+  scene:{alley:1,win:['#0a0e1a','#1e2a44','#8a9a7a'],stone:'#22201c'},eye:'#1a1a10'}];  // Miguel Alberto Ibarra (Jamil): a Spaniard holding the cult's island fort; only reached by Dask's boat (BOAT_PRICE, soundly beat Dask). Unexpected, so only a leather cuera; heals first, henchmen heal him, riposte on your chalices (Jamil): 12 August; he can rise once; he reaches through the phone (mirror, chains, hold still).  // Aisling: a temptress of the occult in bronze-gold plate over a white robe (silk before 4 Dec); knives from behind her back, eldritch knives through a portal, an eldritch freeze. Last before August's finale. // Isolde: occult enforcer, Jack's partner; leather with a mail coif and faulds, an eldritch short sword
 const ENEMY_LINES={
  Varro:{intro:["Hah! Another fool come to die upon Kostya's blade!","Stand aside, whelp! I've bested better. ...Many."],
   armour:["Mere scratch!","You'll pay for that dent, cur!"],hurt:["Was that meant to sting? Ha! Ha...","My humours are merely... restless."],
@@ -119,7 +119,7 @@ Object.assign(ENEMY_LINES.Jack,{prelude:[
   "Your purse, and we part as strangers. ...Nobody here'd miss a city-folk anyway."]});
 Object.assign(ENEMY_LINES.August,{prelude:[
   "(Halfway up the cliff road, a hooded figure steps out of the dark. Not the one you came looking for.) Of all the roads in the realm, you take this one. Hello, envoy.",
-  "You were climbing to {next}. They'll keep. Kostya isn't the only one who watches this road.",
+  "You were heading for {next}. They'll keep. Kostya isn't the only one who watches this road.",
   "Go home. Tell the Gilt Anchor their cargo sank. It's kinder than the truth."]});
 const AUGUST_LATER={intro:["Hello, envoy. You should not be here.","Draw, then. Let's get this over with, gently."],taunt:["Take your time. I've had plenty.","Thinking won't make you faster.","Go home. The offer stands."],
   dread:["There it is. Don't let them see that.","Careful. You know what that costs.","Easy. People will start asking questions."],armour:["Ha. You always did aim for my shoulders.","That one was for show. The rest is not."]};  // Jamil edited only the first meeting's lines

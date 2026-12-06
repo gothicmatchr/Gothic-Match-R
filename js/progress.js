@@ -91,7 +91,7 @@ const Prog=(()=>{
   function beat(key){const first=!p.wins[key];p.wins[key]=(p.wins[key]||0)+1;save();return first}
   function stripped(){if(p.strip)return false;p.strip=true;save();return true}
   function log(entry){run.journal.push(entry);if(run.pend&&entry&&entry.key===run.pend.key)run.pend.logged=1;save()}
-  function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events (Jack's breastplate)
+  function mark(k){run.marks=run.marks||{};run.marks[k]=1;save()}const marked=k=>!!(run.marks&&run.marks[k]);  // once-per-journey events
   function five(){p.fives=(p.fives||0)+1;save();return p.fives}  // lifetime fives in a line (ten gild the board's edge)
   return{save,on,record,five,revive,at,pend,took,mark,marked,grant,toggle,finishedRun,newRun,order,forkOpts,choose,skipped,flag,apply,takeNext,beat,stripped,log,get p(){return p},get run(){return run},ally:key=>(run.allies||[]).includes(key),beaten:key=>!!(run.journal||[]).find(e=>e.key===key)};
 })();

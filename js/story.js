@@ -45,7 +45,7 @@ const STORY={
       {ask:[{l:"Who watches the marsh road?",fx:{gold:40},then:[{s:'npc',t:"A highwayman called Kostya, and his archer. The grey men never touch them. She shoots whatever shines: your special things. Spend them before she does."},{s:'npc',t:"Here. Forty the grey men never counted."}]},
             {l:"Who's at the cliff chapel?",fx:{next:'chalice'},then:[{s:'npc',t:"A woman they call a witch. The grey men climb up to her with candles. Her crow's a smart bird. You'll have to watch it."},{s:'npc',t:"Fill your cups before you climb."}]}]},
       {ask:[{l:"Go home, Keller.",fx:{item:'draught'},then:[{s:'npc',t:"Home. ...I'd forgotten the word. Here, their draught. I stole it for the walk."}]},
-            {l:"What's in the carts?",fx:{relic:'hush',day:{gold:50,relic:'knuckles'}},then:[{s:'npc',t:"Crates, mostly. Chapel candles, more than any chapel burns. And their pay, under the straw. Take it. Don't ask me how I know."},{s:'npc',t:"And these. Mine. I never got to use them on the grey men."}]}]},
+            {l:"What's in the carts?",fx:{relic:'hush',day:{gold:50,relic:'knuckles'}},then:[{s:'npc',t:"Crates, mostly. Chapel candles, more than any chapel burns. And their pay, under the straw. Take it. Don't ask me how I know."},{if:'night:1',then:[],else:[{s:'npc',t:"And these. Mine. I never got to use them on the grey men."}]}]}]},
       {s:'npc',t:"Tell Vane to send help, for the love of God."}]},
     Harrow:{plain:{h:'Smilin\' Harrow, beaten',t:"In the Old Golden Cross, Smilin' Harrow, who runs Hastinges' streets, came at me with a bottle, a chair leg and the fire poker. Beaten, he told me the men in grey load their carts at the old ropewalk.",lines:[{s:'npc',t:"Get out of my pub. ...Carts? Old ropewalk, end of town. Grey men load there after dark."},{fx:{gold:25}},{s:'npc',t:"Don't come back. I don't die, see. I'll be right here."}]},
       h:'Smilin\' Harrow',t:"In the Old Golden Cross, Smilin' Harrow, who runs Hastinges' streets and swears nothing can kill him, came at me with whatever was to hand. Soundly beaten, he admitted the men in grey pay him to look the other way, and told me where they load their carts.",lines:[
@@ -259,7 +259,7 @@ const Story=(()=>{
   function pick(i){const node=box._ask;if(!node)return;box._ask=null;const o=node.ask[i];picks.push('You: “'+o.l+'”');q=[...(o.quiet?[]:[{s:'you',t:o.l}]),...o.then,...(o.fx?[{fx:o.fx}]:[]),...q];step()}
   function tap(){if(box._ask)return;if(typing){clearInterval(typing);typing=null;box.querySelector('.line').textContent=txt;box.classList.add('typed');return}step()}
   function step(){const node=q.shift();if(!node)return end();
-    if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'?Prog.beaten(v):k==='flag'?Prog.flag(v):k==='gold'?money>=+v:false;q=[...(ok?node.then:node.else||[]),...q];return step()}
+    if(node.if){const[k,v]=node.if.split(':'),ok=k==='beat'?Prog.beaten(v):k==='night'?!!NIGHT_ON:k==='flag'?Prog.flag(v):k==='gold'?money>=+v:false;q=[...(ok?node.then:node.else||[]),...q];return step()}
     if(node.reveal){revealed=true;drawEnvoy();Sfx.boom(3);Music.hush(3.5,2.5);  /* silence on purpose: the music cuts at the reveal, then returns */buzz([60,40,120]);return step()}
     if(node.fx){const t=Prog.apply(node.fx);Prog.took();if(!t)return step();Sfx.gold(false);picks.push(t);return show({s:'fx',t})}
     if(node.ask)ask(node);else show(node)}

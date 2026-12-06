@@ -126,7 +126,7 @@ const LIT_MS=350;  // a Diamond's red core fades in over this once it settles on
 const SELF_BURN=.5;  // diamonds you burst burn you at half the enemy's per-gem hit
 const FOE_POT_AT=.4,FOE_POT_HEAL=.08;  // Keller's weak potions (foe.potions a fight): drunk under 40% HP, +8% max HP each, he still moves (Jamil 6 Dec)
 const JACK_STABS=3,JACK_LINES=['For you, love!','Sorry, city-folk. Not sorry.','She asked nicely.','Hold still!'];  // Isolde's summon: Jack stabs this many times
-const VOLLEY_N=8,VOLLEY_FALL=.32;  // Dask's arrow barrage: arrows onto the board, seconds each takes to fall  // Jack's hidden breastplate comes back at half strength  // seconds between the end of your move and the enemy's turn
+const VOLLEY_N=8,VOLLEY_FALL=.32;  // Dask's arrow barrage: arrows onto the board, seconds each takes to fall  // seconds between the end of your move and the enemy's turn
 // Idle taunts: seconds of no input on your turn before the enemy may taunt (min, random extra).
 const IDLE_TAUNT=[14,10];
 // Enemy AI: goes for a heal only below this share of its HP, and then only this often.
