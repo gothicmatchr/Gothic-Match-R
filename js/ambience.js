@@ -2,6 +2,7 @@
 // (no files): surf on the coast, wind on the heights, fire crackle by hearths and
 // braziers. Cave drips are visual only (Jamil 6 Dec: their synth plip read as chirping, like the rain ticks before). Rides the Effects volume. hd2d.js build() calls
 // Amb.set(key, wx) for each stage; '' fades everything out.
+const AMB_ON=false;  // Jamil 6 Dec: synth ambience off (not strong enough for atmosphere); real recordings later, post closed test
 const Amb=(()=>{
   const SURF={Oren:1,August:.55,August2:.85,Lorcan:.45,Gang:.75,Miguel:.9,Varro:.6,Isolde:.35},
     WIND={August:.8,Morwen:.55,Miguel:.6,Gang:.45,Lorcan:.35,Varro:.3},FIRE={Harrow:1,Miguel:.7},
@@ -24,7 +25,7 @@ const Amb=(()=>{
     for(let i=0;i<n;i++){const t=ctx.currentTime+i*.035+Math.random()*.02,len=.006+Math.random()*.012,s=ctx.createBufferSource(),b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),d=b.getChannelData(0);
       for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);s.buffer=b;const f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='bandpass';f.frequency.value=1800+Math.random()*2400;
       g.gain.value=LV.fire*fireK*(.4+Math.random()*.6);s.connect(f);f.connect(g);g.connect(out);s.start(t)}}
-  function set(k,wx){want=[k,wx];if(!ctx&&!build())return;
+  function set(k,wx){if(!AMB_ON)return;want=[k,wx];if(!ctx&&!build())return;
     ramp(L.surf,(SURF[k]||0)*LV.surf);ramp(L.wind,(WIND[k]||0)*LV.wind);  // no rain sound (Jamil 5 Dec: hiss, then ticks, then 'take it out'); the rain stays visual only
     fireK=FIRE[k]||0;clearInterval(fireT);if(fireK)fireT=setInterval(()=>{if(Math.random()<.4)crackle()},140)}
   document.addEventListener('visibilitychange',vol);
