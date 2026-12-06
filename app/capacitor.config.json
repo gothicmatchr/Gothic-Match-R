@@ -1,0 +1,14 @@
+{
+  "appId": "com.gothicmatchr.game",
+  "appName": "Gothic Match R",
+  "webDir": "www",
+  "backgroundColor": "#0a080c",
+  "android": {
+    "backgroundColor": "#0a080c",
+    "webContentsDebuggingEnabled": false,
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native" }
+  }
+}

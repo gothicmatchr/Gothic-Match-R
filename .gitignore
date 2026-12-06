@@ -17,3 +17,7 @@ art/gpt_pack/
 art/gpt_pack.zip
 art/*_gpt.zip
 tools/music/foley_private/
+
+# Android app (6 Dec): the project is kept, its built web files are not (tools/release/build.js makes app/www)
+!/app/android/
+app/www/

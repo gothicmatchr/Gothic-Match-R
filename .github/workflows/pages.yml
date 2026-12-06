@@ -32,7 +32,7 @@ jobs:
       - name: Collect game files only
         run: |
           mkdir -p _site/next
-          cp -r m/index.html m/css m/js m/audio m/fonts m/img _site/
+          cp -r m/index.html m/privacy.html m/css m/js m/audio m/fonts m/img _site/  # privacy.html: the Play Store's privacy policy link
           cp -r n/index.html n/css n/js n/audio n/fonts n/img _site/next/
           # stamp each build on every script, stylesheet and sound URL so phones never mix cached old files with new ones
           stamp(){ D=$1; V=$(git -C $2 rev-parse --short=7 HEAD)

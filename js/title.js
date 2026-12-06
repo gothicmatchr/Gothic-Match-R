@@ -64,7 +64,7 @@ const Title=(()=>{
     for(let y=1;y<H-1;y++){const a=ins(y);if(Math.abs(y-mid)<1){P(a+1,y,G[5]);P(W-2-a,y,G[5])}}  // a glint at each point
     const lz=(cx,cy)=>{P(cx,cy-1,G[4]);P(cx-1,cy,G[3]);P(cx,cy,G[5]);P(cx+1,cy,G[3]);P(cx,cy+1,G[2])};lz(Math.round(H*.75)+3,Math.round(mid));lz(W-1-Math.round(H*.75)-3,Math.round(mid))}
   // the build shown small in the corner (Jamil 5 Dec): the commit the Pages build stamps into <meta name=build>; the store version goes here at 1.0
-  function ver(){const m=document.querySelector('meta[name=build]'),v=m&&m.content||'dev';return 'v'+GAME_VERSION+'  build '+v.replace(/[^\w.-]/g,'')}
+  function ver(){const m=document.querySelector('meta[name=build]'),v=m&&m.content||'dev';return v===GAME_VERSION?'v'+v:'v'+GAME_VERSION+'  build '+v.replace(/[^\w.-]/g,'')}  // the app build stamps the version itself
   function show(then,o){o=o||{};
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     // mock A (Jamil 2 Dec): one plaque and a row of small-caps links on the path below the heroes; locked modes greyed, a tap says

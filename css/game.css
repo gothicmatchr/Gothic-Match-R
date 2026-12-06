@@ -717,6 +717,7 @@ body.uiarm :is(#over button,#routemap button,#sceneBox .replies button,#finaleBt
 #title #modeNote{min-height:1.4em}#title #modeNote.nudge{animation:mnote .35s}@keyframes mnote{0%,100%{transform:none}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
 
 /* the phone's bottom bar (gesture/3-button): the browser reports it as env(); the app wrapper may set --cap-sab (Jamil 2 Dec) */
+/* In the app Capacitor's SystemBars (insetsHandling 'native', app/capacitor.config.json) fills env() on new WebViews and pads old ones */
 :root{--sab:max(env(safe-area-inset-bottom,0px),var(--cap-sab,0px));--sat:max(env(safe-area-inset-top,0px),var(--cap-sat,0px))}
 /* title menu, mock A (Jamil 2 Dec): on the path below the heroes, lifted above the phone's bottom bar */
 #title .tshade{position:absolute;left:0;right:0;bottom:0;height:calc(19% + var(--sab));background:linear-gradient(rgba(10,8,12,0),rgba(10,8,12,.86) 45%);pointer-events:none}

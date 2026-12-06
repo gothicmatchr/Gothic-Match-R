@@ -6,7 +6,7 @@ for(let run=0;run<RUNS;run++){const pg=await b.newPage({viewport:{width:393,heig
   const errs=[];pg.on('pageerror',e=>errs.push(String(e.stack||e.message).split('\n').slice(0,3).join(' | ')));
   await pg.addInitScript({path:''+require('path').join(__dirname,'..','vclock.js')+''});
   await pg.addInitScript(`window.__PROF='${PROF}'`);
-  await pg.goto('http://localhost:8765/?art=v2&notitle&from=1&noassist&hp=999'+EXTRA);
+  await pg.goto((process.env.BASE||'http://localhost:8765/')+'?art=v2&notitle&from=1&noassist&hp=999'+EXTRA);  // BASE=http://localhost:8766/ tests the release build (app/www, query ignored)
   await pg.evaluate('__tick(60)');
   await pg.addScriptTag({url:'/tools/tests/balance_bot.js'});
   const foes=[],acts={},stuck=[];let last='',same=0,papers=0;
